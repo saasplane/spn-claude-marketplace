@@ -6,11 +6,11 @@ description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/02-agent/02-skills.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
       "seen": "00d468e8"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/02-scm.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-scm.md",
       "seen": "4b2c61f5"
     }
   ]
@@ -140,7 +140,7 @@ A module owned by one app, such as `WSP` — a scaffold target rather than a wor
 
 ## Depth
 
-The kind registry, structure profiles, and toolchain rules are restated in this plugin and are the authority at the seat. Their owning chapters are the foundation provider set (`docs/04-capabilities/02-support/02-apps/10-providers/ts`: `kinds.md`, 02-structure, 08-toolchain) — cited for provenance, **not as a lookup**. The book is not delivered, so never send anyone there to finish a task. If something you need is missing from the restatement, that is a regeneration owed, not a checkout to go find. Read `refs/devex/workspace/docs/doc-sets.md` in the **spn-devex** plugin for the node grammar in full. After scaffolding, hand off to the `implement` skill.
+The kind registry, structure profiles, and toolchain rules are restated in this plugin and are the authority at the seat. Their owning chapters are the foundation provider set (`docs/04-capabilities/02-support/03-apps/10-providers/ts`: `kinds.md`, 02-structure, 08-toolchain) — cited for provenance, **not as a lookup**. The book is not delivered, so never send anyone there to finish a task. If something you need is missing from the restatement, that is a regeneration owed, not a checkout to go find. Read `refs/devex/workspace/docs/doc-sets.md` in the **spn-devex** plugin for the node grammar in full. After scaffolding, hand off to the `implement` skill.
 
 ## The rules this step holds
 

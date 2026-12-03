@@ -2,15 +2,15 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/02-agent/03-lenses.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
       "seen": "45172363"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "seen": "f31dfe81"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The agent loads what the work needs",
       "seen": "8afe8c0e"
     }

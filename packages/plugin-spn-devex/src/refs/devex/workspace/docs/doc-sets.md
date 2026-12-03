@@ -2,33 +2,33 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/README.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/README.md",
       "seen": "28b8f32b"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "seen": "3c5739fe"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
       "seen": "b8b710da"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/08-stylesheet.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
       "section": "The outline is fixed for an argument and borrowed for an explanation",
       "seen": "2c6b68b6"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/03-tree.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
       "seen": "201e2daf"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/02-document.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "seen": "4eef18fc"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/04-workspace/04-docs.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
       "seen": "b51d1966"
     },
     {

@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/02-apps/08-agent-surface.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/03-apps/08-agent-surface.md",
       "seen": "35f5d0a3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/08-agent-surface/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/08-agent-surface/",
       "seen": "d85d8ff6"
     }
   ]

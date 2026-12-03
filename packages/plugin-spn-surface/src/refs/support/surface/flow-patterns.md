@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/04-standards-patterns/01-common/02-flow-patterns.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/04-standards-patterns/01-common/02-flow-patterns.md",
       "seen": "3edd0389"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/04-standards-patterns/02-web/02-flow-patterns.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/04-standards-patterns/02-web/02-flow-patterns.md",
       "seen": "6e4788da"
     }
   ]
@@ -15,7 +15,7 @@
 
 # Flow Patterns — One Path to Each Outcome
 
-Source of truth: the foundation's flow patterns chapter (`docs/04-capabilities/02-support/01-surface/04-standards-patterns/01-common/02-flow-patterns.md`) and the web's part of it (`docs/04-capabilities/02-support/01-surface/04-standards-patterns/02-web/02-flow-patterns.md`), chapters of the Patterns construct.
+Source of truth: the foundation's flow patterns chapter (`docs/04-capabilities/02-support/02-surface/04-standards-patterns/01-common/02-flow-patterns.md`) and the web's part of it (`docs/04-capabilities/02-support/02-surface/04-standards-patterns/02-web/02-flow-patterns.md`), chapters of the Patterns construct.
 
 Flow patterns are the second of the two groups of surface patterns. The task patterns say how one task runs (`standards-patterns.md`); the app page kinds say how a screen of an app is arranged (`standards-patterns.md`); the site page kinds order the sections of a site's page and the container kinds shape each section (`site-patterns.md`). A flow pattern orders them into a path. Flow patterns hold on every surface category, and a flow may cross categories, as a sign-up flow runs from a MARKETING page into a PORTAL.
 

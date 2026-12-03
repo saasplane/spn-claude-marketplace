@@ -2,7 +2,7 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The agent loads what the work needs",
       "seen": "8afe8c0e"
     }

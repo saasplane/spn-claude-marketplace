@@ -1,4 +1,4 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/05-design-languages.md § The parts · § Where media go · § Media size by placement · § Text alignment and items · 02-support/02-apps/03-module/02-web/README.md § assets beside entry
+<!-- RESTATES: spn-foundation docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/05-design-languages.md § The parts · § Where media go · § Media size by placement · § Text alignment and items · 02-support/02-apps/03-module/02-web/README.md § assets beside entry
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->

@@ -2,62 +2,62 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "One agent, one lens per engineering function",
       "seen": "63099a2f"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "It opens on the welcome and one status line, never a status dump",
       "seen": "c3da2405"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "A reply speaks as a teammate: the moment chooses its register, its icon and its shape",
       "seen": "19e7c97b"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "A declared fact is read, never inferred",
       "seen": "0dde9fb6"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "Every prompt is read before anything moves",
       "seen": "f4036240"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The rules of a reply reach the agent at session start, in short form",
       "seen": "c5f85f1c"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The front desk stays open while work runs",
       "seen": "722c381e"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "Where work runs, by cost",
       "seen": "f8f7d4fb"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "What every window carries before its first word is kept small",
       "seen": "cc4719a6"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The four token levers are hooks that refuse or note, not lines of prose",
       "seen": "b110454c"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "A proposal shows its choice as a preview, and the first one follows eight rules",
       "seen": "b7706e01"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The agent loads what the work needs",
       "seen": "8afe8c0e"
     }

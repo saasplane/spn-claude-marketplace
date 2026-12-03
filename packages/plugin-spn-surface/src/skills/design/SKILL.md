@@ -6,15 +6,15 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/02-agent/02-skills.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
       "seen": "00d468e8"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/03-ideate.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
       "seen": "d4e2fa97"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
       "seen": "7806afdb"
     }
   ]

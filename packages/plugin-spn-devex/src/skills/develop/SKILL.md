@@ -6,15 +6,15 @@ description: The contract-first build loop - the order work is done in, what eac
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/02-agent/02-skills.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
       "seen": "00d468e8"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/04-develop.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
       "seen": "98c39c23"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/04-develop.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
       "section": "Model",
       "seen": "64acc376"
     }

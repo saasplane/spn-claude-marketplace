@@ -2,7 +2,7 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/14-delivery-library/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/14-delivery-library/",
       "seen": "2e4543be"
     }
   ]

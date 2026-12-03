@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/01-bootstrap.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
       "seen": "8ebca29b"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-function/01-bootstrap.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
       "seen": "239aba5e"
     },
     {
@@ -14,7 +14,7 @@
       "seen": "d794fa5e"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-utils/01-spnutils/01-utils.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "seen": "74fef39c"
     }
   ]

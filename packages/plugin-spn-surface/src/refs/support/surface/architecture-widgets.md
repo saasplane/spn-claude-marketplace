@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/01-surface/08-architecture-widgets.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/02-surface/08-architecture-widgets.md",
       "seen": "0ce66507"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/08-architecture-widgets/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/08-architecture-widgets/",
       "seen": "e4f213bc"
     }
   ]
@@ -15,7 +15,7 @@
 
 # Widgets — Units Placed Beside Others
 
-Source of truth: the foundation's Widgets construct (`docs/02-constructs/02-support/01-surface/08-architecture-widgets.md`) and its capability chapters (`docs/04-capabilities/02-support/01-surface/08-architecture-widgets/`). Widgets is the eighth of sixteen Surface constructs.
+Source of truth: the foundation's Widgets construct (`docs/02-constructs/02-support/02-surface/08-architecture-widgets.md`) and its capability chapters (`docs/04-capabilities/02-support/02-surface/08-architecture-widgets/`). Widgets is the eighth of sixteen Surface constructs.
 
 Read this before you place a card drawn from data, or before you decide whether a new block is a widget, a component or a composition of the page. **The thing to unlearn: a widget is not just a bigger component.** A component is the smallest block; a widget is built *from* components, and it stands beside others or in a sidebar, inside a container or not. A block built from components for one task and placed nowhere in particular, such as a data table, is a composite, and it is a component (`architecture-components.md`).
 

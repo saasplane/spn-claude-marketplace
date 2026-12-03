@@ -6,15 +6,15 @@ description: Prove SaaS Plane TS work is sound by running gates. Use when the as
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/02-agent/02-skills.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
       "seen": "00d468e8"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/05-test.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
       "seen": "bcf1ada3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/03-standards-surface-catalogue/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/",
       "seen": "b209f28e"
     }
   ]

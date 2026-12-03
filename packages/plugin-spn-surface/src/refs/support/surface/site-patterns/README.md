@@ -2,7 +2,7 @@
 {
   "files": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/03-standards-surface-catalogue/01-common/site-container-kinds",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/site-container-kinds",
       "seen": "0cb0e6f3"
     }
   ]
@@ -11,7 +11,7 @@
 # The specs of the site patterns, as a partner has them
 
 **The book owns every file here and this folder is a copy.** They are byte-identical to
-`spn-foundation/docs/04-capabilities/02-support/01-surface/03-standards-surface-catalogue/01-common/site-container-kinds/`, and when the two disagree the book wins.
+`spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/site-container-kinds/`, and when the two disagree the book wins.
 `restates files write` writes them and `restates check` reports a copy that has fallen behind.
 
 **Each file is a skeleton spec of one site pattern, and a section of a site's page starts from it.** The `design` skill

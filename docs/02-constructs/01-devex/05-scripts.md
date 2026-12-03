@@ -145,7 +145,7 @@ An author writes markdown and a reader opens HTML, and the whole of what sits be
 `audit` | produces a page again and compares it byte for byte, so a hand edit is found rather than inherited
 ```
 
-What the tool must not decide is what a page is made of. **The block vocabulary, the figure grammar and the furniture a page carries are the foundation's**, stated in `spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md` with the templates beside it, and this folder only realizes them. Where the two disagree, the chapter wins.
+What the tool must not decide is what a page is made of. **The block vocabulary, the figure grammar and the furniture a page carries are the foundation's**, stated in `spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md` with the templates beside it, and this folder only realizes them. Where the two disagree, the chapter wins.
 
 ## Boundary
 

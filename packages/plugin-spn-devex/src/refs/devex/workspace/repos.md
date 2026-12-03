@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/04-workspace/03-repos.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/03-repos.md",
       "seen": "09e06159"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/03-repos/01-repos.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
       "seen": "d686e31c"
     }
   ]

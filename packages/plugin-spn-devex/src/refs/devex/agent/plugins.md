@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/02-agent/04-plugins.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/04-plugins.md",
       "seen": "7c6732f3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/04-plugins/01-plugins.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md",
       "seen": "79721d42"
     }
   ]
@@ -84,14 +84,14 @@ An edit to the folder changes nothing about the cache until an install copies on
   // Documents the ref REWRITES in its own words. You read the chapter and restate it.
   "docs": [
     { "path": "spn-foundation/CONCEPT.md", "section": "Kind Tests", "seen": "3f9c1e7a" },
-    { "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/06-tests/README.md", "seen": "b204d81c" }
+    { "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md", "seen": "b204d81c" }
   ],
 
   // Files you COPY rather than rewrite — a template, a schema, a sample.
   // A path may name a FOLDER, and then the hash covers every file's path and contents,
   // so an addition, a removal, a rename and an edit all move the same stamp.
   "files": [
-    { "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/templates/", "seen": "c41b90d2" }
+    { "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/", "seen": "c41b90d2" }
   ],
 
   // Register rows the ref carries the ruling of. `repo` names the workspace member carrying the

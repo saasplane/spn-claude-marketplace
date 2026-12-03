@@ -2,7 +2,7 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/12-language-design-language/01-common/01-design-language.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
       "section": "A site's review walks the site",
       "seen": "bb7fc835"
     }

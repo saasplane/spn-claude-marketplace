@@ -2,33 +2,33 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
       "seen": "8169b106"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-infra/README.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/README.md",
       "seen": "1a0c4a52"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-function/02-scm.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-scm.md",
       "seen": "09bade2b"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-function/07-deliver.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "seen": "8702365d"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-utils/01-spnutils/02-delivery.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
       "seen": "10ef72b5"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-function/02-scm.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-scm.md",
       "section": "A task has three possible fates, and promotion is only one of them",
       "seen": "2c989bf3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-function/02-scm.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-scm.md",
       "section": "Repo tasks",
       "seen": "5639c6c7"
     }

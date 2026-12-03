@@ -2,7 +2,7 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-infra/10-providers/gcp/01-realization.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/01-realization.md",
       "seen": "a7713e1c"
     }
   ]
@@ -10,7 +10,7 @@
 -->
 # Realization — Google Cloud is named and not rendered
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/03-infra/10-providers/gcp/01-realization.md`. Read this as the restatement; that node governs.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/gcp/01-realization.md`. Read this as the restatement; that node governs.
 
 **No Google Cloud realization exists, and none is being designed.** Nothing turns an estate declaration into folders, projects, networks or compute here.
 

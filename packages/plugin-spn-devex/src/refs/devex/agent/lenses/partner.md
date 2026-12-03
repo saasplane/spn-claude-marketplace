@@ -2,25 +2,25 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
       "seen": "8169b106"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The workspace's consumer",
       "seen": "26f3c41f"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/07-comments/01-intent.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/07-comments/01-intent.md",
       "seen": "089e7781"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/08-agent-surface/README.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/08-agent-surface/README.md",
       "seen": "9c5db8ab"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/03-module/01-server/01-contract/01-states.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
       "seen": "3443fda0"
     },
     {

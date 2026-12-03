@@ -2,32 +2,32 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
       "seen": "8169b106"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/03-module/02-web/README.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/README.md",
       "seen": "08059872"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/02-support/02-web/README.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/02-support/02-web/README.md",
       "seen": "8bf462e6"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/07-comments/README.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/07-comments/README.md",
       "seen": "57e8804a"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/11-architecture-app/01-common/01-contexts.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/11-architecture-app/01-common/01-contexts.md",
       "seen": "e2293e2a"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/02-standards-interaction/01-common/01-interaction.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/02-standards-interaction/01-common/01-interaction.md",
       "seen": "cf339169"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/01-standards-core/01-common/02-accessibility.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/01-standards-core/01-common/02-accessibility.md",
       "seen": "e0fcdc8a"
     }
   ]

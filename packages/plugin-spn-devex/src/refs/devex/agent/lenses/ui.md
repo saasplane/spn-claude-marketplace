@@ -2,36 +2,36 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
       "seen": "8169b106"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
       "seen": "7806afdb"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/14-delivery-library/01-common/01-library.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/14-delivery-library/01-common/01-library.md",
       "section": "Each shared state has one picture",
       "seen": "6efa5271"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/09-architecture-containers/01-common/01-container.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/09-architecture-containers/01-common/01-container.md",
       "section": "A frame is drawn once",
       "seen": "7951e694"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/11-architecture-app/01-common/02-settings-and-theme.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/11-architecture-app/01-common/02-settings-and-theme.md",
       "section": "The theme",
       "seen": "8eced3a7"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/04-standards-patterns/01-common/01-task-patterns.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/04-standards-patterns/01-common/01-task-patterns.md",
       "section": "Interrupt",
       "seen": "17c63eb1"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/10-architecture-layouts/01-common/01-layout.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/10-architecture-layouts/01-common/01-layout.md",
       "section": "The three parts",
       "seen": "1eb4e639"
     }

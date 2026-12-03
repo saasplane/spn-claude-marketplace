@@ -11,7 +11,7 @@
       "seen": "2b960cfd"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/10-providers/ts/06-service.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
       "section": "`@SPAuthorize` + the module `_AUTHZ` table",
       "seen": "6f3d3f50"
     }

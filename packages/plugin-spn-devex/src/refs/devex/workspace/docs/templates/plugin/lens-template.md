@@ -1,5 +1,5 @@
 <!-- restates: {{the chapters this role produces to}} @ {{hash}} -->
-<!-- RESTATES: spn-foundation docs/02-constructs/01-devex/02-agent/03-lenses.md § A lens is a senior teammate, in one shape
+<!-- RESTATES: spn-foundation docs/02-constructs/01-devex/03-agent/03-lenses.md § A lens is a senior teammate, in one shape
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->

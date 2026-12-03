@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/01-surface/09-architecture-containers.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/02-surface/09-architecture-containers.md",
       "seen": "fe34fe14"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/09-architecture-containers/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/09-architecture-containers/",
       "seen": "fc758fe6"
     }
   ]
@@ -15,7 +15,7 @@
 
 # Containers — How a Part of a Page Is Framed
 
-Source of truth: the foundation's Containers construct (`docs/02-constructs/02-support/01-surface/09-architecture-containers.md`) and its capability chapters (`docs/04-capabilities/02-support/01-surface/09-architecture-containers/`). Containers is the ninth of sixteen Surface constructs.
+Source of truth: the foundation's Containers construct (`docs/02-constructs/02-support/02-surface/09-architecture-containers.md`) and its capability chapters (`docs/04-capabilities/02-support/02-surface/09-architecture-containers/`). Containers is the ninth of sixteen Surface constructs.
 
 Read this before you frame a part of a page, or before you draw or build the panel on a new stack.
 

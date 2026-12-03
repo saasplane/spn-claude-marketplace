@@ -2,12 +2,12 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/07-figures.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
       "section": "`SKELETON` — a mock of a layout",
       "seen": "5dbe783b"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/01-surface/07-architecture-components.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/02-surface/07-architecture-components.md",
       "section": "The choice table",
       "seen": "5c7c26f4"
     }

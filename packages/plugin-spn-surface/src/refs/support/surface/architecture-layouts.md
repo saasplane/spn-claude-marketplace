@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/01-surface/10-architecture-layouts.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/02-surface/10-architecture-layouts.md",
       "seen": "f7351507"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/10-architecture-layouts/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/10-architecture-layouts/",
       "seen": "2cdfb8ca"
     }
   ]
@@ -15,7 +15,7 @@
 
 # Layouts — How a Page Is Framed
 
-Source of truth: the foundation's Layouts construct (`docs/02-constructs/02-support/01-surface/10-architecture-layouts.md`) and its capability chapters (`docs/04-capabilities/02-support/01-surface/10-architecture-layouts/`). Layouts is the tenth of sixteen Surface constructs.
+Source of truth: the foundation's Layouts construct (`docs/02-constructs/02-support/02-surface/10-architecture-layouts.md`) and its capability chapters (`docs/04-capabilities/02-support/02-surface/10-architecture-layouts/`). Layouts is the tenth of sixteen Surface constructs.
 
 Read this before you choose a layout for an app, or before you build or draw a layout type on a new stack. A layout owns the navigation and the content of a page, and nothing inside the content. A page chooses its layout, and no rule restricts where the page places a block in the content. The layout types are `RAIL`, `DOCK`, `TOPNAV` and `CANVAS`, the body alone. A layout builds its navigation from the navigation units, fills places named by where they stand, and alone reads the theme. Each layout also marks the place a section reaches, so a section's fill stops at the navigation in an app and runs to the window's edges on a site. A part of a page that runs from edge to edge is a section, and the layout has no flush for it. A layout names no routing library.
 
