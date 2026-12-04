@@ -244,10 +244,11 @@ const NO_CASE_YET = "no case yet";
 function refusalOf(runFile: string, tier: Tier, content: string, hasCase: boolean): string | null {
   let run: { results?: Array<{ status?: string }> };
   try { run = JSON.parse(read(runFile)); } catch { return "the run file cannot be read"; }
-  let stamp: { content?: string; narrowed?: boolean; tier?: string };
+  let stamp: { content?: string; isNarrowed?: boolean; narrowed?: boolean; tier?: string };
   try { stamp = JSON.parse(read(runFile.replace(/\.json$/, ".stamp.json"))); } catch { return "no stamp file beside it, so no proof"; }
   if (stamp.tier && stamp.tier.toLowerCase() !== tier) return `its stamp is for the ${stamp.tier} tier`;
-  if (stamp.narrowed !== false) return "the run was narrowed by files, names or a phase";
+  // SUPPORT 12 SPELLS THE FLAG `isNarrowed`; a stamp written by an earlier spnutils still says `narrowed`, so either is read.
+  if ((stamp.isNarrowed ?? stamp.narrowed) !== false) return "the run was narrowed by files, names or a phase";
   if (stamp.content !== content) return "it ran on other content than the tree this push carries";
   if (!Array.isArray(run.results) || run.results.length === 0) return hasCase ? "it ran no case, so it proved nothing" : NO_CASE_YET;
   // A skipped case reports PENDING: an opt-in live case, which the offline tier does not owe (02-scm.md § Push).
