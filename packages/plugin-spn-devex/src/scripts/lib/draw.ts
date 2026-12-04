@@ -1,11 +1,11 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § The figures · § A connector is a claim
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The figures · § A connector is a claim
 // The chapter is the source of truth. A rule change is edited there first, then here, in the same change.
 //
 // The `.dg` drawer. A figure's single source is its spec — a fenced ```dg block in the seat file —
 // and this turns one into inline SVG. Nothing is drawn by eye: every box is measured from its own
 // text, so a connector lands on an edge and a label fits by construction rather than by luck.
 //
-// The look is the Docs look's (spn-foundation docs/02-constructs/01-devex/04-workspace/06-docs-look.md):
+// The look is the Docs look's (spn-foundation docs/02-constructs/01-devex/05-workspace/06-docs-look.md):
 // a figure is a `dl-figure` of one `dl-svg` on the docs column's 928 frame, drawn 1:1, its units a tile of radius 10, a plate of
 // radius 12 and a wire of weight 1 with soft corners and no arrowhead. No colour and no size is written here: every mark is a class
 // of docs-language.css, which reads the `--sds-*` tokens. Every length is the drawing scale's, step M (grid 4): a name 12, a detail 10,

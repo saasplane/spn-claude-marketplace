@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § Once an arc is decided, it runs in three passes per repository · § The formats
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Once an arc is decided, it runs in three passes per repository · § The formats
 //           RULE.DEVEX.WORKSPACE.485, a go's first plan and each release part wait for a panel's verdict on record
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //

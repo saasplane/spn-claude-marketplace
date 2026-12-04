@@ -1,5 +1,5 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/03-tree.md § The five seats · § The two pockets · § A seat may carry `templates/`
-//           docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § What the pocket holds · § The approach document — a workstream's, never a repository's
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § The five seats · § The two pockets · § A seat may carry `templates/`
+//           docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § What the pocket holds · § The approach document — a workstream's, never a repository's
 // The chapters are the source of truth; a rule change is edited there first, then here.
 //
 // The docs layout, stated once: every plugin script builds and recognizes a docs path through this

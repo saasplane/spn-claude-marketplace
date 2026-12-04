@@ -82,7 +82,14 @@
         },
         "style": {
           "look": "THEME.LAYOUT_LOOK",
-          "body": "read from the theme's layout look; the layout fixes none"
+          "notes": [
+            {
+              "on": "body",
+              "value": "read from the theme's layout look; the layout fixes none",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       },
@@ -167,7 +174,14 @@
         },
         "style": {
           "look": "THEME.LAYOUT_LOOK",
-          "body": "read from the theme's layout look; the layout fixes none"
+          "notes": [
+            {
+              "on": "body",
+              "value": "read from the theme's layout look; the layout fixes none",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT",
         "cases": [
@@ -260,7 +274,14 @@
         },
         "style": {
           "look": "THEME.LAYOUT_LOOK",
-          "body": "read from the theme's layout look; the layout fixes none"
+          "notes": [
+            {
+              "on": "body",
+              "value": "read from the theme's layout look; the layout fixes none",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       }
@@ -313,11 +334,26 @@
         ],
         "placement": {
           "order": [
-            "HEAD_GREETING",
-            "HOME_WAITING",
-            "MEASURE_TILES",
-            "HOME_AREAS",
-            "HOME_SETUP"
+            {
+              "kind": "HEAD_GREETING",
+              "case": null
+            },
+            {
+              "kind": "HOME_WAITING",
+              "case": null
+            },
+            {
+              "kind": "MEASURE_TILES",
+              "case": null
+            },
+            {
+              "kind": "HOME_AREAS",
+              "case": null
+            },
+            {
+              "kind": "HOME_SETUP",
+              "case": null
+            }
           ]
         },
         "style": {},
@@ -345,7 +381,9 @@
               "notes": [
                 {
                   "on": "areas",
-                  "value": "HOME_AREAS"
+                  "value": "HOME_AREAS",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -464,15 +502,26 @@
         "placement": {
           "frame": "STACK, one part under another, is the default; ASIDE, LIST_DETAIL and GROUPS are cases that name their unit, their parts and the order of each part",
           "order": [
-            "HEAD_PAGE",
-            "BROWSE_FILTERS",
-            "LISTING_TABLE | LISTING_LIST | LISTING_GRID | LISTING_GROUPS | LISTING_TIMELINE"
+            {
+              "kind": "HEAD_PAGE",
+              "case": null
+            },
+            {
+              "kind": "BROWSE_FILTERS",
+              "case": null
+            },
+            {
+              "kind": "LISTING_TABLE | LISTING_LIST | LISTING_GRID | LISTING_GROUPS | LISTING_TIMELINE",
+              "case": null
+            }
           ],
           "combine": "cases combine when they do not conflict",
           "notes": [
             {
               "on": "cards",
-              "value": "a set split by a fixed list of kinds holding records is cards on this one page, up to 4 kinds of up to 6 records each; past that, the GROUPS case with LISTING_LIST"
+              "value": "a set split by a fixed list of kinds holding records is cards on this one page, up to 4 kinds of up to 6 records each; past that, the GROUPS case with LISTING_LIST",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -531,7 +580,9 @@
               "notes": [
                 {
                   "on": "uses",
-                  "value": "BROWSE_FILTERS SAVED_VIEWS"
+                  "value": "BROWSE_FILTERS SAVED_VIEWS",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -554,18 +605,24 @@
                 "MAIN",
                 "ASIDE"
               ],
-              "order": {
-                "MAIN": [
-                  "BROWSE_FILTERS",
-                  "LISTING_TABLE or LISTING_LIST or LISTING_GRID"
-                ],
-                "ASIDE": [
-                  "CARD_STAT",
-                  "LINE_RECORD SIDE_LIST"
-                ]
-              },
               "limit": "never more than two containers side by side (RULE.SUPPORT.SURFACE.625)",
-              "onPhone": "the aside follows the main part"
+              "onPhone": "the aside follows the main part",
+              "regions": [
+                {
+                  "code": "MAIN",
+                  "order": [
+                    "BROWSE_FILTERS",
+                    "LISTING_TABLE or LISTING_LIST or LISTING_GRID"
+                  ]
+                },
+                {
+                  "code": "ASIDE",
+                  "order": [
+                    "CARD_STAT",
+                    "LINE_RECORD SIDE_LIST"
+                  ]
+                }
+              ]
             },
             "style": {},
             "status": "BUILT"
@@ -587,20 +644,26 @@
                 "LIST",
                 "DETAIL"
               ],
-              "order": {
-                "LIST": [
-                  "BROWSE_SEARCH",
-                  "BROWSE_FILTERS",
-                  "LISTING_LIST"
-                ],
-                "DETAIL": [
-                  "HEAD_RECORD",
-                  "RECORD_FACTS",
-                  "RECORD_RELATED"
-                ]
-              },
               "emptyDetail": "shown where no row is chosen",
-              "onPhone": "the detail replaces the list, with its way back"
+              "onPhone": "the detail replaces the list, with its way back",
+              "regions": [
+                {
+                  "code": "LIST",
+                  "order": [
+                    "BROWSE_SEARCH",
+                    "BROWSE_FILTERS",
+                    "LISTING_LIST"
+                  ]
+                },
+                {
+                  "code": "DETAIL",
+                  "order": [
+                    "HEAD_RECORD",
+                    "RECORD_FACTS",
+                    "RECORD_RELATED"
+                  ]
+                }
+              ]
             },
             "style": {},
             "status": "BUILT"
@@ -653,11 +716,15 @@
               "notes": [
                 {
                   "on": "heading",
-                  "value": "the day, with its count of events"
+                  "value": "the day, with its count of events",
+                  "values": [],
+                  "data": null
                 },
                 {
                   "on": "time",
-                  "value": "relative within a day, then Yesterday, then the date"
+                  "value": "relative within a day, then Yesterday, then the date",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -713,19 +780,42 @@
         "placement": {
           "frame": "STACK, one part under another, is the default; ASIDE, LIST_DETAIL, TABS and SUB_PAGES are cases that name their unit, their parts and the order of each part",
           "order": [
-            "HEAD_RECORD",
-            "RECORD_STEPS",
-            "RECORD_FACTS",
-            "RECORD_RELATED",
-            "RECORD_EDIT",
-            "RECORD_DISCUSSION",
-            "RECORD_DANGER"
+            {
+              "kind": "HEAD_RECORD",
+              "case": null
+            },
+            {
+              "kind": "RECORD_STEPS",
+              "case": null
+            },
+            {
+              "kind": "RECORD_FACTS",
+              "case": null
+            },
+            {
+              "kind": "RECORD_RELATED",
+              "case": null
+            },
+            {
+              "kind": "RECORD_EDIT",
+              "case": null
+            },
+            {
+              "kind": "RECORD_DISCUSSION",
+              "case": null
+            },
+            {
+              "kind": "RECORD_DANGER",
+              "case": null
+            }
           ],
           "combine": "cases combine when they do not conflict",
           "notes": [
             {
               "on": "last",
-              "value": "RECORD_DANGER, where the record has actions that cannot be undone"
+              "value": "RECORD_DANGER, where the record has actions that cannot be undone",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -754,19 +844,25 @@
                 "MAIN",
                 "ASIDE"
               ],
-              "order": {
-                "MAIN": [
-                  "RECORD_RELATED",
-                  "RECORD_FACTS"
-                ],
-                "ASIDE": [
-                  "CARD_DEFAULT",
-                  "VALUE_STATE",
-                  "VALUE_READ"
-                ]
-              },
               "limit": "never more than two containers side by side (RULE.SUPPORT.SURFACE.625)",
-              "onPhone": "the aside follows the main part"
+              "onPhone": "the aside follows the main part",
+              "regions": [
+                {
+                  "code": "MAIN",
+                  "order": [
+                    "RECORD_RELATED",
+                    "RECORD_FACTS"
+                  ]
+                },
+                {
+                  "code": "ASIDE",
+                  "order": [
+                    "CARD_DEFAULT",
+                    "VALUE_STATE",
+                    "VALUE_READ"
+                  ]
+                }
+              ]
             },
             "style": {},
             "status": "BUILT"
@@ -788,23 +884,34 @@
                 "TABS",
                 "BODY"
               ],
-              "order": {
-                "HEAD": [
-                  "HEAD_RECORD"
-                ],
-                "TABS": [
-                  "one tab for each attached list, the one used most first"
-                ],
-                "BODY": [
-                  "RECORD_RELATED",
-                  "LISTING_TABLE | LISTING_LIST"
-                ]
-              },
               "onPhone": "the tabs stay in view as a strip",
               "notes": [
                 {
                   "on": "rule",
-                  "value": "tabs are for the parts of one record; a strip whose tabs are different kinds of page is navigation, not TABS"
+                  "value": "tabs are for the parts of one record; a strip whose tabs are different kinds of page is navigation, not TABS",
+                  "values": [],
+                  "data": null
+                }
+              ],
+              "regions": [
+                {
+                  "code": "HEAD",
+                  "order": [
+                    "HEAD_RECORD"
+                  ]
+                },
+                {
+                  "code": "TABS",
+                  "order": [
+                    "one tab for each attached list, the one used most first"
+                  ]
+                },
+                {
+                  "code": "BODY",
+                  "order": [
+                    "RECORD_RELATED",
+                    "LISTING_TABLE | LISTING_LIST"
+                  ]
                 }
               ]
             },
@@ -828,28 +935,41 @@
                 "DOCK",
                 "BODY"
               ],
-              "order": {
-                "HEAD": [
-                  "HEAD_RECORD"
-                ],
-                "DOCK": [
-                  "one entry for each sub-page"
-                ],
-                "BODY": [
-                  "HEAD_PAGE",
-                  "the containers of the sub-page"
-                ]
-              },
               "notes": [
                 {
                   "on": "account",
-                  "value": [
+                  "value": null,
+                  "values": [
                     "the account's sub-pages, in the dock's order: Profile, Sign-in and security, Two-step methods, Sessions and devices, Security activity, Notifications, Privacy, Preferences, Organizations, Members, Plan and billing"
-                  ]
+                  ],
+                  "data": null
                 },
                 {
                   "on": "members",
-                  "value": "Members is a sub-page of the account that holds a household's members; each member is a record page, and each signs in with their own account"
+                  "value": "Members is a sub-page of the account that holds a household's members; each member is a record page, and each signs in with their own account",
+                  "values": [],
+                  "data": null
+                }
+              ],
+              "regions": [
+                {
+                  "code": "HEAD",
+                  "order": [
+                    "HEAD_RECORD"
+                  ]
+                },
+                {
+                  "code": "DOCK",
+                  "order": [
+                    "one entry for each sub-page"
+                  ]
+                },
+                {
+                  "code": "BODY",
+                  "order": [
+                    "HEAD_PAGE",
+                    "the containers of the sub-page"
+                  ]
                 }
               ]
             },
@@ -900,16 +1020,33 @@
             ],
             "placement": {
               "order": [
-                "THE_PLAN",
-                "USAGE_AGAINST_LIMITS",
-                "PLANS_TO_MOVE_TO",
-                "PAYMENT_AND_INVOICES",
-                "END_THE_PLAN"
+                {
+                  "kind": "THE_PLAN",
+                  "case": null
+                },
+                {
+                  "kind": "USAGE_AGAINST_LIMITS",
+                  "case": null
+                },
+                {
+                  "kind": "PLANS_TO_MOVE_TO",
+                  "case": null
+                },
+                {
+                  "kind": "PAYMENT_AND_INVOICES",
+                  "case": null
+                },
+                {
+                  "kind": "END_THE_PLAN",
+                  "case": null
+                }
               ],
               "notes": [
                 {
                   "on": "moving",
-                  "value": {
+                  "value": null,
+                  "values": [],
+                  "data": {
                     "periodSwitch": "a Monthly and Yearly switch above the plans to move to, with the saving, where the plans price both",
                     "effectLine": "under the title, when a change takes effect, such as at the start of the next cycle",
                     "cardActions": "the plan in force says Current plan and has no action; every other card says Switch to <plan>; a plan priced on request says Contact sales",
@@ -979,12 +1116,30 @@
         "placement": {
           "frame": "a dialog or a sheet takes 1 to 4 fields in a dialog, and groups or a growing list in a sheet, both at their own address; a page takes the rest",
           "order": [
-            "HEAD_PAGE",
-            "ENTRY_STEPS",
-            "ENTRY_FORM",
-            "ENTRY_PREVIEW",
-            "ENTRY_REVEAL",
-            "ENTRY_STEP_UP"
+            {
+              "kind": "HEAD_PAGE",
+              "case": null
+            },
+            {
+              "kind": "ENTRY_STEPS",
+              "case": null
+            },
+            {
+              "kind": "ENTRY_FORM",
+              "case": null
+            },
+            {
+              "kind": "ENTRY_PREVIEW",
+              "case": null
+            },
+            {
+              "kind": "ENTRY_REVEAL",
+              "case": null
+            },
+            {
+              "kind": "ENTRY_STEP_UP",
+              "case": null
+            }
           ],
           "combine": "cases combine when they do not conflict"
         },
@@ -1010,13 +1165,21 @@
             ],
             "placement": {
               "order": [
-                "HEAD_PAGE",
-                "ENTRY_FORM"
+                {
+                  "kind": "HEAD_PAGE",
+                  "case": null
+                },
+                {
+                  "kind": "ENTRY_FORM",
+                  "case": null
+                }
               ],
               "notes": [
                 {
                   "on": "actions",
-                  "value": "the sticky footer holds the actions"
+                  "value": "the sticky footer holds the actions",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -1042,16 +1205,23 @@
             ],
             "placement": {
               "order": [
-                "ENTRY_FORM"
+                {
+                  "kind": "ENTRY_FORM",
+                  "case": null
+                }
               ],
               "notes": [
                 {
                   "on": "fields",
-                  "value": "1 to 4"
+                  "value": "1 to 4",
+                  "values": [],
+                  "data": null
                 },
                 {
                   "on": "invite",
-                  "value": "Invite a member is this case: a dialog, with a role chosen from the default roles only, one role for each member; no role is made on the way"
+                  "value": "Invite a member is this case: a dialog, with a role chosen from the default roles only, one role for each member; no role is made on the way",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -1077,7 +1247,10 @@
             ],
             "placement": {
               "order": [
-                "ENTRY_FORM"
+                {
+                  "kind": "ENTRY_FORM",
+                  "case": null
+                }
               ]
             },
             "style": {},
@@ -1102,9 +1275,18 @@
             ],
             "placement": {
               "order": [
-                "HEAD_PAGE",
-                "ENTRY_STEPS",
-                "ENTRY_FORM"
+                {
+                  "kind": "HEAD_PAGE",
+                  "case": null
+                },
+                {
+                  "kind": "ENTRY_STEPS",
+                  "case": null
+                },
+                {
+                  "kind": "ENTRY_FORM",
+                  "case": null
+                }
               ]
             },
             "style": {},
@@ -1123,7 +1305,10 @@
             ],
             "placement": {
               "order": [
-                "ENTRY_FORM"
+                {
+                  "kind": "ENTRY_FORM",
+                  "case": null
+                }
               ]
             },
             "style": {},
@@ -1154,7 +1339,10 @@
             ],
             "placement": {
               "order": [
-                "ENTRY_REVEAL"
+                {
+                  "kind": "ENTRY_REVEAL",
+                  "case": null
+                }
               ]
             },
             "style": {},
@@ -1179,8 +1367,14 @@
             ],
             "placement": {
               "order": [
-                "ENTRY_STEP_UP",
-                "ENTRY_FORM"
+                {
+                  "kind": "ENTRY_STEP_UP",
+                  "case": null
+                },
+                {
+                  "kind": "ENTRY_FORM",
+                  "case": null
+                }
               ]
             },
             "style": {},
@@ -1226,8 +1420,14 @@
         ],
         "placement": {
           "order": [
-            "HEAD_PAGE",
-            "SETUP_COMPARISON"
+            {
+              "kind": "HEAD_PAGE",
+              "case": null
+            },
+            {
+              "kind": "SETUP_COMPARISON",
+              "case": null
+            }
           ]
         },
         "style": {},
@@ -1282,15 +1482,21 @@
           "notes": [
             {
               "on": "groups",
-              "value": "the account's areas in their groups, each group a titled grid of cards; the areas are the dock's entries"
+              "value": "the account's areas in their groups, each group a titled grid of cards; the areas are the dock's entries",
+              "values": [],
+              "data": null
             },
             {
               "on": "card",
-              "value": "each area a card: its icon, one line, its state where it has one, and the way into it"
+              "value": "each area a card: its icon, one line, its state where it has one, and the way into it",
+              "values": [],
+              "data": null
             },
             {
               "on": "search",
-              "value": "one search over every area, at the head of the page"
+              "value": "one search over every area, at the head of the page",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -1335,13 +1541,21 @@
         ],
         "placement": {
           "order": [
-            "AUTH_PANEL",
-            "COMMON_FOOTER"
+            {
+              "kind": "AUTH_PANEL",
+              "case": null
+            },
+            {
+              "kind": "COMMON_FOOTER",
+              "case": null
+            }
           ],
           "notes": [
             {
               "on": "layout",
-              "value": "CANVAS"
+              "value": "CANVAS",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -1367,8 +1581,14 @@
             ],
             "placement": {
               "order": [
-                "AUTH_PANEL",
-                "COMMON_FOOTER"
+                {
+                  "kind": "AUTH_PANEL",
+                  "case": null
+                },
+                {
+                  "kind": "COMMON_FOOTER",
+                  "case": null
+                }
               ]
             },
             "style": {},
@@ -1393,8 +1613,14 @@
             ],
             "placement": {
               "order": [
-                "AUTH_PANEL",
-                "COMMON_FOOTER"
+                {
+                  "kind": "AUTH_PANEL",
+                  "case": null
+                },
+                {
+                  "kind": "COMMON_FOOTER",
+                  "case": null
+                }
               ]
             },
             "style": {},
@@ -1419,8 +1645,14 @@
             ],
             "placement": {
               "order": [
-                "AUTH_PANEL",
-                "COMMON_FOOTER"
+                {
+                  "kind": "AUTH_PANEL",
+                  "case": null
+                },
+                {
+                  "kind": "COMMON_FOOTER",
+                  "case": null
+                }
               ]
             },
             "style": {},
@@ -1445,8 +1677,14 @@
             ],
             "placement": {
               "order": [
-                "AUTH_PANEL",
-                "COMMON_FOOTER"
+                {
+                  "kind": "AUTH_PANEL",
+                  "case": null
+                },
+                {
+                  "kind": "COMMON_FOOTER",
+                  "case": null
+                }
               ]
             },
             "style": {},
@@ -1471,8 +1709,14 @@
             ],
             "placement": {
               "order": [
-                "AUTH_PANEL",
-                "COMMON_FOOTER"
+                {
+                  "kind": "AUTH_PANEL",
+                  "case": null
+                },
+                {
+                  "kind": "COMMON_FOOTER",
+                  "case": null
+                }
               ]
             },
             "style": {},
@@ -1497,8 +1741,14 @@
             ],
             "placement": {
               "order": [
-                "AUTH_PANEL",
-                "COMMON_FOOTER"
+                {
+                  "kind": "AUTH_PANEL",
+                  "case": null
+                },
+                {
+                  "kind": "COMMON_FOOTER",
+                  "case": null
+                }
               ]
             },
             "style": {},
@@ -1736,7 +1986,9 @@
           "notes": [
             {
               "on": "floor",
-              "value": true
+              "value": "true",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -1788,7 +2040,9 @@
           "notes": [
             {
               "on": "first",
-              "value": "the first container of a page"
+              "value": "the first container of a page",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -1905,7 +2159,9 @@
         ],
         "placement": {
           "standsIn": "HOME_APP",
-          "order": "the first part after the greeting"
+          "order": [
+            "the first part after the greeting"
+          ]
         },
         "style": {},
         "status": "BUILT"
@@ -2463,25 +2719,36 @@
           }
         ],
         "placement": {
-          "grid": "3 across on a desktop, 2 on a tablet, 1 on a phone",
           "notes": [
             {
               "on": "default",
-              "value": "a card for each kind: CARD_DEFAULT ITEMS, the mark, the name and Add in its head, the records as lines"
+              "value": "a card for each kind: CARD_DEFAULT ITEMS, the mark, the name and Add in its head, the records as lines",
+              "values": [],
+              "data": null
             },
             {
               "on": "covers",
-              "value": [
+              "value": null,
+              "values": [
                 "Notifications: Templates, Integrations",
                 "Two-step methods",
                 "Organization: Sign-in",
                 "Orgs: Overview",
                 "Apps"
-              ]
+              ],
+              "data": null
             },
             {
               "on": "limit",
-              "value": "up to 4 kinds of up to 6 records each; past that, RECORD_HOME GROUPS with LISTING_LIST (Notifications Actions, Orgs Fields, tags and custom fields by record type)"
+              "value": "up to 4 kinds of up to 6 records each; past that, RECORD_HOME GROUPS with LISTING_LIST (Notifications Actions, Orgs Fields, tags and custom fields by record type)",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "grid",
+              "value": "3 across on a desktop, 2 on a tablet, 1 on a phone",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -2929,7 +3196,9 @@
               "notes": [
                 {
                   "on": "eachAction",
-                  "value": "opens a confirm before it runs"
+                  "value": "opens a confirm before it runs",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -3061,7 +3330,9 @@
           }
         ],
         "placement": {
-          "parts": "HEADER, CONTENT, FOOTER"
+          "parts": [
+            "HEADER, CONTENT, FOOTER"
+          ]
         },
         "style": {
           "look": "THEME.PANEL_LOOK"
@@ -3421,7 +3692,9 @@
           "notes": [
             {
               "on": "look",
-              "value": "THEME.CARD_WIDGET_LOOK"
+              "value": "THEME.CARD_WIDGET_LOOK",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -3449,11 +3722,15 @@
               "notes": [
                 {
                   "on": "head",
-                  "value": "the mark, the name and Add"
+                  "value": "the mark, the name and Add",
+                  "values": [],
+                  "data": null
                 },
                 {
                   "on": "records",
-                  "value": "LINE_RECORD LIST_ROW"
+                  "value": "LINE_RECORD LIST_ROW",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -3473,7 +3750,9 @@
             ],
             "placement": {
               "parts": "FREE",
-              "standsIn": "HOME_AREAS"
+              "standsIn": [
+                "HOME_AREAS"
+              ]
             },
             "style": {},
             "status": "BUILT"
@@ -3519,7 +3798,9 @@
           }
         ],
         "placement": {
-          "standsIn": "LISTING_GRID"
+          "standsIn": [
+            "LISTING_GRID"
+          ]
         },
         "style": {},
         "status": "BUILT",
@@ -3610,7 +3891,9 @@
           }
         ],
         "placement": {
-          "standsIn": "HOME_APP",
+          "standsIn": [
+            "HOME_APP"
+          ],
           "also": [
             "LINKS_TO_ITS_LIST: a tile is a link: pressing it opens the list the figure counts, already filtered"
           ]
@@ -3637,7 +3920,9 @@
               }
             ],
             "placement": {
-              "standsIn": "GRID_CELL",
+              "standsIn": [
+                "GRID_CELL"
+              ],
               "holds": [
                 "WORDS_ONLY"
               ]
@@ -3686,11 +3971,15 @@
               }
             ],
             "placement": {
-              "standsIn": "RECORD_HOME",
+              "standsIn": [
+                "RECORD_HOME"
+              ],
               "notes": [
                 {
                   "on": "above",
-                  "value": "the records"
+                  "value": "the records",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -3698,7 +3987,9 @@
               "notes": [
                 {
                   "on": "chosen",
-                  "value": "SELECTED"
+                  "value": "SELECTED",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -3739,11 +4030,15 @@
           }
         ],
         "placement": {
-          "standsIn": "RECORD_VIEW",
+          "standsIn": [
+            "RECORD_VIEW"
+          ],
           "alignment": "START"
         },
         "style": {
-          "surface": "DEFAULT",
+          "surface": {
+            "surface": "DEFAULT"
+          },
           "raised": true
         },
         "status": "BUILT",
@@ -3816,7 +4111,9 @@
           }
         ],
         "placement": {
-          "standsIn": "a panel's content, a row, a header"
+          "standsIn": [
+            "a panel's content, a row, a header"
+          ]
         },
         "style": {
           "rule": "RULE.SUPPORT.SURFACE.056 to 063: line"
@@ -3836,7 +4133,9 @@
               }
             ],
             "placement": {
-              "standsIn": "LIST_ROW",
+              "standsIn": [
+                "LIST_ROW"
+              ],
               "holds": [
                 "WITH_PICTURE",
                 "WORDS_ONLY"
@@ -3860,15 +4159,21 @@
               }
             ],
             "placement": {
-              "standsIn": "LIST_ROW",
+              "standsIn": [
+                "LIST_ROW"
+              ],
               "notes": [
                 {
                   "on": "mark",
-                  "value": "a bar at the start edge"
+                  "value": "a bar at the start edge",
+                  "values": [],
+                  "data": null
                 },
                 {
                   "on": "title",
-                  "value": "heavier"
+                  "value": "heavier",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -3893,11 +4198,15 @@
               }
             ],
             "placement": {
-              "standsIn": "LISTING_LIST, LISTING_TIMELINE",
+              "standsIn": [
+                "LISTING_LIST, LISTING_TIMELINE"
+              ],
               "notes": [
                 {
                   "on": "end",
-                  "value": "the time"
+                  "value": "the time",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -3917,7 +4226,9 @@
               }
             ],
             "placement": {
-              "standsIn": "SIDE_LIST",
+              "standsIn": [
+                "SIDE_LIST"
+              ],
               "holds": [
                 "WITH_PICTURE",
                 "WORDS_ONLY"
@@ -3926,7 +4237,9 @@
               "notes": [
                 {
                   "on": "size",
-                  "value": "one step smaller than the panel's rows"
+                  "value": "one step smaller than the panel's rows",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -4002,7 +4315,9 @@
           }
         ],
         "placement": {
-          "standsIn": "a panel's content, a row, a header"
+          "standsIn": [
+            "a panel's content, a row, a header"
+          ]
         },
         "style": {
           "rule": "RULE.SUPPORT.SURFACE.056 to 063: read"
@@ -4064,7 +4379,9 @@
           }
         ],
         "placement": {
-          "standsIn": "a panel's content, a row, a header"
+          "standsIn": [
+            "a panel's content, a row, a header"
+          ]
         },
         "style": {
           "rule": "RULE.SUPPORT.SURFACE.056 to 063: entered"
@@ -4146,7 +4463,9 @@
           }
         ],
         "placement": {
-          "standsIn": "a panel's content, a row, a header"
+          "standsIn": [
+            "a panel's content, a row, a header"
+          ]
         },
         "style": {
           "rule": "RULE.SUPPORT.SURFACE.056 to 063: state"
@@ -4188,7 +4507,9 @@
           }
         ],
         "placement": {
-          "standsIn": "a panel's content, a row, a header"
+          "standsIn": [
+            "a panel's content, a row, a header"
+          ]
         },
         "style": {},
         "status": "BUILT"
@@ -4229,7 +4550,9 @@
           }
         ],
         "placement": {
-          "standsIn": "the header of LISTING_TABLE",
+          "standsIn": [
+            "the header of LISTING_TABLE"
+          ],
           "also": [
             "SORT_CONTROL: a sort control in the bar when the list has no column headers (LIST and GRID layouts); a TABLE sorts in its column header, one column sorted by default"
           ]
@@ -4250,12 +4573,16 @@
               }
             ],
             "placement": {
-              "standsIn": "DSFilterBar pills: groups side by side in a row of their own above the controls",
+              "standsIn": [
+                "DSFilterBar pills: groups side by side in a row of their own above the controls"
+              ],
               "phone": "the pills stay in view; the other fields fold into the button that counts them",
               "notes": [
                 {
                   "on": "props",
-                  "value": "one group a dimension: options each with its count, allLabel, allCount, valueLink null for All; a bar may hold pills and no fields"
+                  "value": "one group a dimension: options each with its count, allLabel, allCount, valueLink null for All; a bar may hold pills and no fields",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -4290,7 +4617,9 @@
               "notes": [
                 {
                   "on": "keeps",
-                  "value": "the filters, the sort and the column set, as one view"
+                  "value": "the filters, the sort and the column set, as one view",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -4354,7 +4683,9 @@
           }
         ],
         "placement": {
-          "standsIn": "the top of a listing"
+          "standsIn": [
+            "the top of a listing"
+          ]
         },
         "style": {},
         "status": "BUILT"
@@ -4391,7 +4722,9 @@
           }
         ],
         "placement": {
-          "standsIn": "the layout, opened by a key"
+          "standsIn": [
+            "the layout, opened by a key"
+          ]
         },
         "style": {},
         "status": "BUILT"
@@ -4426,7 +4759,9 @@
           }
         ],
         "placement": {
-          "standsIn": "RECORD_DANGER, a row action"
+          "standsIn": [
+            "RECORD_DANGER, a row action"
+          ]
         },
         "style": {},
         "status": "BUILT"
@@ -4475,7 +4810,9 @@
           }
         ],
         "placement": {
-          "standsIn": "the top of a page or a panel",
+          "standsIn": [
+            "the top of a page or a panel"
+          ],
           "also": [
             "DISMISSIBLE: a notice about a feature or a promotion, not a problem, may be closed and stays closed"
           ]
@@ -4495,7 +4832,9 @@
               }
             ],
             "placement": {
-              "standsIn": "the top of the page"
+              "standsIn": [
+                "the top of the page"
+              ]
             },
             "style": {},
             "status": "BUILT"
@@ -4542,7 +4881,9 @@
           }
         ],
         "placement": {
-          "standsIn": "a panel's content",
+          "standsIn": [
+            "a panel's content"
+          ],
           "picture": "an icon in a plate over the words, DSEmpty's own; never a picture of its own kind"
         },
         "style": {},
@@ -4705,7 +5046,9 @@
           }
         ],
         "placement": {
-          "standsIn": "MEASURE_PROGRESS, a card, a header"
+          "standsIn": [
+            "MEASURE_PROGRESS, a card, a header"
+          ]
         },
         "style": {},
         "status": "BUILT"
@@ -4913,11 +5256,15 @@
           "notes": [
             {
               "on": "density",
-              "value": "DENSE for a Team, ROOMY for an Individual"
+              "value": "DENSE for a Team, ROOMY for an Individual",
+              "values": [],
+              "data": null
             },
             {
               "on": "mode",
-              "value": "THE_PERSON_CHOOSES"
+              "value": "THE_PERSON_CHOOSES",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -4959,7 +5306,9 @@
           "notes": [
             {
               "on": "scrim",
-              "value": "ONE_FOR_ALL"
+              "value": "ONE_FOR_ALL",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -5005,11 +5354,15 @@
           "notes": [
             {
               "on": "set",
-              "value": "LUCIDE"
+              "value": "LUCIDE",
+              "values": [],
+              "data": null
             },
             {
               "on": "emptyState",
-              "value": "ICON_IN_A_PLATE"
+              "value": "ICON_IN_A_PLATE",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -5062,11 +5415,15 @@
           "notes": [
             {
               "on": "fallback",
-              "value": "the picture, else the initials on the entity's colour (color CUSTOM, customColor), else on the palette colour its id picks, which the page passes as color"
+              "value": "the picture, else the initials on the entity's colour (color CUSTOM, customColor), else on the palette colour its id picks, which the page passes as color",
+              "values": [],
+              "data": null
             },
             {
               "on": "fields",
-              "value": "…AvatarUrl and …AvatarColor a person's circle; logoUrl and brandColor a rounded logo; wideLogoUrl a wordmark, never in a square slot; coverUrl or imageUrl a cover (FILE_ATTACHED)"
+              "value": "…AvatarUrl and …AvatarColor a person's circle; logoUrl and brandColor a rounded logo; wideLogoUrl a wordmark, never in a square slot; coverUrl or imageUrl a cover (FILE_ATTACHED)",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -5131,11 +5488,15 @@
               "notes": [
                 {
                   "on": "inGrid",
-                  "value": "ACROSS_THE_TOP"
+                  "value": "ACROSS_THE_TOP",
+                  "values": [],
+                  "data": null
                 },
                 {
                   "on": "inListOrTable",
-                  "value": "SMALL_SQUARE_IN_THE_LEAD"
+                  "value": "SMALL_SQUARE_IN_THE_LEAD",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -5223,11 +5584,15 @@
           "notes": [
             {
               "on": "overlays",
-              "value": "THE_DESIGN_SYSTEM_SPEED"
+              "value": "THE_DESIGN_SYSTEM_SPEED",
+              "values": [],
+              "data": null
             },
             {
               "on": "rows",
-              "value": "NONE"
+              "value": "NONE",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -5304,7 +5669,14 @@
           "standsIn": "text of a section, a feature, an item or a row; the page writes the step"
         },
         "style": {
-          "length": "not measured yet"
+          "notes": [
+            {
+              "on": "length",
+              "value": "not measured yet",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       },
@@ -5338,7 +5710,14 @@
           "standsIn": "text of a section, a feature, an item or a row; the page writes the step"
         },
         "style": {
-          "length": "not measured yet"
+          "notes": [
+            {
+              "on": "length",
+              "value": "not measured yet",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       },
@@ -5375,7 +5754,14 @@
           ]
         },
         "style": {
-          "length": "not measured yet"
+          "notes": [
+            {
+              "on": "length",
+              "value": "not measured yet",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       },
@@ -5412,7 +5798,14 @@
           ]
         },
         "style": {
-          "length": "not measured yet"
+          "notes": [
+            {
+              "on": "length",
+              "value": "not measured yet",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       },
@@ -5443,7 +5836,14 @@
           "standsIn": "text of a section, a feature, an item or a row; the page writes the step"
         },
         "style": {
-          "length": "not measured yet"
+          "notes": [
+            {
+              "on": "length",
+              "value": "not measured yet",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       },
@@ -5477,7 +5877,14 @@
           "standsIn": "text of a section, a feature, an item or a row; the page writes the step"
         },
         "style": {
-          "length": "not measured yet"
+          "notes": [
+            {
+              "on": "length",
+              "value": "not measured yet",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       },
@@ -5511,7 +5918,14 @@
           "standsIn": "text of a section, a feature, an item or a row; the page writes the step"
         },
         "style": {
-          "length": "not measured yet"
+          "notes": [
+            {
+              "on": "length",
+              "value": "not measured yet",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       },
@@ -5548,7 +5962,14 @@
           ]
         },
         "style": {
-          "length": "not measured yet"
+          "notes": [
+            {
+              "on": "length",
+              "value": "not measured yet",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       },
@@ -5579,7 +6000,14 @@
           "standsIn": "text of a section, a feature, an item or a row; the page writes the step"
         },
         "style": {
-          "length": "not measured yet"
+          "notes": [
+            {
+              "on": "length",
+              "value": "not measured yet",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       },
@@ -5618,7 +6046,9 @@
           "standsIn": "a row, a note, a tooltip"
         },
         "style": {
-          "typography": "CONTENT_XS",
+          "typography": {
+            "typography": "CONTENT_XS"
+          },
           "look": "keycap"
         },
         "status": "BUILT"

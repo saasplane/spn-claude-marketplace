@@ -1,4 +1,4 @@
-// RESTATES: docs/04-capabilities/02-support/02-apps/06-tests/README.md § Kind decides the tier — the kind
+// RESTATES: docs/04-capabilities/02-support/03-apps/06-tests/README.md § Kind decides the tier — the kind
 // sits in the node's own `spkind.json`, and its runtime is the kind's second word.
 //
 // Which files the Surface check reads: a `.tsx` file in the `src/` of a node whose kind runs in a browser.

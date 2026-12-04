@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/03-tree.md · 05-pages.md · 02-document.md
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md · 05-pages.md · 02-document.md
 // This file carries rules it does not own. Those chapters are the source of truth. A rule change is
 // edited there first, then here, in the same change. `restates check` reports this copy when a
 // source moves, and reports this header too when a chapter it names is not where it says.

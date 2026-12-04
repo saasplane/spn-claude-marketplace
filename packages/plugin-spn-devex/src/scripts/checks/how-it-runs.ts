@@ -1,6 +1,6 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § The card section,
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The card section,
 //           which keeps how the work runs (RULE.DEVEX.WORKSPACE.467) out of Needs you and out of a closing ask;
-//           docs/04-capabilities/01-devex/03-utils/01-spnutils/02-delivery.md § The three permission tiers; and
+//           docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md § The three permission tiers; and
 //           RULE.DEVEX.WORKSPACE.069, which releases a minor or patch bump without asking.
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md § Where work runs, by cost
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md § Where work runs, by cost
 // A row of the agent chapter's table 'Where work runs, by cost', and advice rather than a rule with an id: a long command
 // typed in the foreground costs the window more than the same command started in the background and read when it ends.
 //

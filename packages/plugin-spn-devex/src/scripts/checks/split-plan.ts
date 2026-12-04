@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § The approach document · § The split plan is the arcs' step rows, and Repo is the scope
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The approach document · § The split plan is the arcs' step rows, and Repo is the scope
 //           RULE.DEVEX.WORKSPACE.485, a go's first plan and each release part wait for a panel's verdict on record
-//           docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § The workstream is a scope of work, not a window · § A step row says where, what work, and how · § Documents first, and the order they are written in · § Retirement is close-or-graduate · § Closing a workstream is a check; closing a window is nothing
+//           docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The workstream is a scope of work, not a window · § A step row says where, what work, and how · § Documents first, and the order they are written in · § Retirement is close-or-graduate · § Closing a workstream is a check; closing a window is nothing
 // The chapters are the source of truth. A rule change is edited there first, then here, in the same change.
 //
 // The two gates a workstream's split plan carries, and the parser both read it with. This script

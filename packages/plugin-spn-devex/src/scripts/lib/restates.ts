@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: RULE.DEVEX.WORKSPACE.118, and `docs/04-capabilities/01-devex/04-workspace/04-docs/04-discipline.md` § Restatement discipline, which makes
+// RESTATES: RULE.DEVEX.WORKSPACE.118, and `docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md` § Restatement discipline, which makes
 // it a MUST in both directions.
 //
 // The `spn:restates` block: how it is written, and what a hash covers.
@@ -16,7 +16,7 @@
 //     {
 //       "docs": [
 //         { "path": "CONCEPT.md", "section": "Kind Tests", "seen": "3f9c1e7a" },
-//         { "path": "docs/04-capabilities/02-support/02-apps/06-tests/README.md", "seen": "b204d81c" }
+//         { "path": "docs/04-capabilities/02-support/03-apps/06-tests/README.md", "seen": "b204d81c" }
 //       ],
 //       "decisions": ["RULE.SUPPORT.APPS.086"]
 //     }

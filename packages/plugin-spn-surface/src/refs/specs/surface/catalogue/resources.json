@@ -105,7 +105,9 @@
           "notes": [
             {
               "on": "longPage",
-              "value": "ITS_OWN_HEADINGS_AT_ITS_SIDE_IN_THE_CONTENT"
+              "value": "ITS_OWN_HEADINGS_AT_ITS_SIDE_IN_THE_CONTENT",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -228,7 +230,9 @@
           "notes": [
             {
               "on": "longPage",
-              "value": "ITS_OWN_HEADINGS_AT_ITS_SIDE_IN_THE_CONTENT"
+              "value": "ITS_OWN_HEADINGS_AT_ITS_SIDE_IN_THE_CONTENT",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -270,19 +274,27 @@
               "notes": [
                 {
                   "on": "start",
-                  "value": "a DSNavList of the group's topics, the open one marked"
+                  "value": "a DSNavList of the group's topics, the open one marked",
+                  "values": [],
+                  "data": null
                 },
                 {
                   "on": "end",
-                  "value": "CONTENT_OUTLINE, the topic's headings"
+                  "value": "CONTENT_OUTLINE, the topic's headings",
+                  "values": [],
+                  "data": null
                 },
                 {
                   "on": "phone",
-                  "value": "both fold into a menu under the bar"
+                  "value": "both fold into a menu under the bar",
+                  "values": [],
+                  "data": null
                 },
                 {
                   "on": "widget",
-                  "value": {
+                  "value": null,
+                  "values": [],
+                  "data": {
                     "kind": "CARD_LIST",
                     "case": "SIDE_LIST",
                     "holds": "WORDS_ONLY"
@@ -316,11 +328,15 @@
               "notes": [
                 {
                   "on": "bar",
-                  "value": "the switch after the brand, naming the product in view"
+                  "value": "the switch after the brand, naming the product in view",
+                  "values": [],
+                  "data": null
                 },
                 {
                   "on": "phone",
-                  "value": "the switch at the top of the menu"
+                  "value": "the switch at the top of the menu",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -389,14 +405,16 @@
           }
         ],
         "placement": {
-          "level": 2,
+          "level": "2",
           "languageOrder": {
             "reading": "INTRO_HERO (one search across every set, a DSSearchBar with a scope for each set), EXPLAIN_DOORS (a card per set, with counts), BROWSE_SHELF (what's new across them), ACTION_CLOSING (still need help), COMMON_FOOTER"
           },
           "notes": [
             {
               "on": "inApp",
-              "value": "a help centre may stand inside an app: a RESOURCES route group under the app's layout, wrapped in DSPageCategory RESOURCES; its pages keep their kinds and the layout stays the app's; Contact support leads to the site's CONTACT"
+              "value": "a help centre may stand inside an app: a RESOURCES route group under the app's layout, wrapped in DSPageCategory RESOURCES; its pages keep their kinds and the layout stays the app's; Contact support leads to the site's CONTACT",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -415,11 +433,26 @@
         },
         "status": "BUILT",
         "order": [
-          "INTRO_HERO",
-          "EXPLAIN_DOORS",
-          "BROWSE_SHELF",
-          "ACTION_CLOSING",
-          "COMMON_FOOTER"
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "BROWSE_SHELF",
+            "case": null
+          },
+          {
+            "kind": "ACTION_CLOSING",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ],
         "cases": [
           {
@@ -448,7 +481,10 @@
             ],
             "placement": {
               "order": [
-                "INTRO_HERO",
+                {
+                  "kind": "INTRO_HERO",
+                  "case": null
+                },
                 {
                   "kind": "EXPLAIN_DOORS",
                   "case": "DOOR_CARDS"
@@ -479,7 +515,14 @@
               }
             ],
             "placement": {
-              "order": "the set's own home page, in the order of its purpose"
+              "notes": [
+                {
+                  "on": "order",
+                  "value": "the set's own home page, in the order of its purpose",
+                  "values": [],
+                  "data": null
+                }
+              ]
             },
             "style": {},
             "status": "BUILT"
@@ -528,18 +571,22 @@
           }
         ],
         "placement": {
-          "level": 2,
+          "level": "2",
           "languageOrder": {
             "reading": "INTRO_HERO, EXPLAIN_DOORS (start here: a CARD_LIST per group), EXPLAIN_DOORS (browse by product: a CARD_LIST per group), BROWSE_SHELF (what changed lately), COMMON_FOOTER"
           },
           "notes": [
             {
               "on": "example",
-              "value": "the showcase's Home"
+              "value": "the showcase's Home",
+              "values": [],
+              "data": null
             },
             {
               "on": "doors",
-              "value": "start here, and browse by product: EXPLAIN_DOORS, a CARD_LIST for each group"
+              "value": "start here, and browse by product: EXPLAIN_DOORS, a CARD_LIST for each group",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -558,11 +605,26 @@
         },
         "status": "BUILT",
         "order": [
-          "INTRO_HERO",
-          "EXPLAIN_DOORS",
-          "EXPLAIN_DOORS",
-          "BROWSE_SHELF",
-          "COMMON_FOOTER"
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "BROWSE_SHELF",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -631,11 +693,26 @@
         },
         "status": "BUILT",
         "order": [
-          "DOC_HERO",
-          "READ_ARTICLE",
-          "EXPLAIN_DOORS",
-          "DOC_COMMENTS",
-          "COMMON_FOOTER"
+          {
+            "kind": "DOC_HERO",
+            "case": null
+          },
+          {
+            "kind": "READ_ARTICLE",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "DOC_COMMENTS",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -688,7 +765,7 @@
           }
         ],
         "placement": {
-          "level": 2,
+          "level": "2",
           "rows": "BROWSE_RESULTS PAGED_LIST, each row a CARD_ITEM LIST_ROW; the search keeps the query at the top and a tab for each kind of result",
           "states": "a count line, such as 1 result for plan, each row its group and reading time over its title; before a query, Enter a search term to find articles; with none found, what to try and the way to ask",
           "languageOrder": {
@@ -710,12 +787,18 @@
         },
         "status": "BUILT",
         "order": [
-          "INTRO_HERO",
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
           {
             "kind": "BROWSE_RESULTS",
             "case": "PAGED_LIST"
           },
-          "COMMON_FOOTER"
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -764,7 +847,7 @@
           }
         ],
         "placement": {
-          "level": 2,
+          "level": "2",
           "languageOrder": {
             "reading": "INTRO_HERO, BROWSE_FEATURED (featured topics), BROWSE_SHELF (featured guides, latest guides), BROWSE_RESULTS (all topics, A to Z), COMMON_FOOTER"
           }
@@ -784,14 +867,26 @@
         },
         "status": "BUILT",
         "order": [
-          "INTRO_HERO",
-          "BROWSE_FEATURED",
-          "BROWSE_SHELF",
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
+          {
+            "kind": "BROWSE_FEATURED",
+            "case": null
+          },
+          {
+            "kind": "BROWSE_SHELF",
+            "case": null
+          },
           {
             "kind": "BROWSE_RESULTS",
             "case": "A_TO_Z"
           },
-          "COMMON_FOOTER"
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -851,7 +946,9 @@
           "notes": [
             {
               "on": "overview",
-              "value": "the path's guides in order: GUIDE_HERO, then EXPLAIN_DOORS"
+              "value": "the path's guides in order: GUIDE_HERO, then EXPLAIN_DOORS",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -870,11 +967,26 @@
         },
         "status": "BUILT",
         "order": [
-          "GUIDE_HERO",
-          "READ_ARTICLE",
-          "EXPLAIN_DOORS",
-          "GUIDE_COMMENTS",
-          "COMMON_FOOTER"
+          {
+            "kind": "GUIDE_HERO",
+            "case": null
+          },
+          {
+            "kind": "READ_ARTICLE",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "GUIDE_COMMENTS",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -927,7 +1039,7 @@
           }
         ],
         "placement": {
-          "level": 2,
+          "level": "2",
           "rows": "BROWSE_RESULTS PAGED_LIST, each row a CARD_ITEM LIST_ROW; the search keeps the query at the top and a tab for each kind of result",
           "states": "a count line, such as 1 result for plan, each row its group and reading time over its title; before a query, Enter a search term to find articles; with none found, what to try and the way to ask",
           "languageOrder": {
@@ -949,12 +1061,18 @@
         },
         "status": "BUILT",
         "order": [
-          "INTRO_HERO",
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
           {
             "kind": "BROWSE_RESULTS",
             "case": "PAGED_LIST"
           },
-          "COMMON_FOOTER"
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -1003,14 +1121,16 @@
           }
         ],
         "placement": {
-          "level": 2,
+          "level": "2",
           "languageOrder": {
             "reading": "INTRO_HERO (the search band, a DSSearchBar, a DSSearchBar, a DSSearchBar, a DSSearchBar, \"Chat with a human\"), BROWSE_PROMO, BROWSE_FEATURED (what most people need), EXPLAIN_DOORS (a CARD_LIST per category), ACTION_CLOSING (still need help), COMMON_FOOTER"
           },
           "notes": [
             {
               "on": "categories",
-              "value": "the categories stand as EXPLAIN_DOORS, a CARD_LIST for each: the category name, its first five topics as links and View all N; as DOOR_CARDS (its mark, name, line and count) where a category holds fewer than five"
+              "value": "the categories stand as EXPLAIN_DOORS, a CARD_LIST for each: the category name, its first five topics as links and View all N; as DOOR_CARDS (its mark, name, line and count) where a category holds fewer than five",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -1029,18 +1149,30 @@
         },
         "status": "BUILT",
         "order": [
-          "INTRO_HERO",
-          "BROWSE_PROMO",
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
+          {
+            "kind": "BROWSE_PROMO",
+            "case": null
+          },
           {
             "kind": "BROWSE_FEATURED",
             "case": "FEATURED_FIRST"
           },
-          "EXPLAIN_DOORS",
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
           {
             "kind": "ACTION_CLOSING",
             "case": "STILL_NEED_HELP"
           },
-          "COMMON_FOOTER"
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -1102,35 +1234,51 @@
           "notes": [
             {
               "on": "underAnother",
-              "value": "a category may sit under another, and the breadcrumb under the bar names each; a help centre always shows its breadcrumb"
+              "value": "a category may sit under another, and the breadcrumb under the bar names each; a help centre always shows its breadcrumb",
+              "values": [],
+              "data": null
             },
             {
               "on": "subCategories",
-              "value": "EXPLAIN_DOORS, a CARD_LIST GRID_CELL for each in DSFeatureGridSectionContainer: two across on a desktop and a tablet, one on a phone; each cell a DSFeature at WIDGET holding a group of links: the sub-category's name as its title, its first five topics as a DSList of DSLink, each with the topic's mark as its startIcon, and View all N, a DSLink, under them; a group of plain links, and never DSNavList, which marks the open page and belongs to the side list"
+              "value": "EXPLAIN_DOORS, a CARD_LIST GRID_CELL for each in DSFeatureGridSectionContainer: two across on a desktop and a tablet, one on a phone; each cell a DSFeature at WIDGET holding a group of links: the sub-category's name as its title, its first five topics as a DSList of DSLink, each with the topic's mark as its startIcon, and View all N, a DSLink, under them; a group of plain links, and never DSNavList, which marks the open page and belongs to the side list",
+              "values": [],
+              "data": null
             },
             {
               "on": "whyGroupOfLinks",
-              "value": "the developer, 2026-11-25: 'feels like section of widget with some kind of nav group?'"
+              "value": "the developer, 2026-11-25: 'feels like section of widget with some kind of nav group?'",
+              "values": [],
+              "data": null
             },
             {
               "on": "whyShelves",
-              "value": "the developer, 2026-11-25, on support.freshdesk.com/support/solutions/45923: 'it feels like support pages like freshdesk are using sectons mostly with grid section features containers?'"
+              "value": "the developer, 2026-11-25, on support.freshdesk.com/support/solutions/45923: 'it feels like support pages like freshdesk are using sectons mostly with grid section features containers?'",
+              "values": [],
+              "data": null
             },
             {
               "on": "inThisSection",
-              "value": "EXPLAIN_DOORS, in this section: the category's own topics, one a row with when each was updated"
+              "value": "EXPLAIN_DOORS, in this section: the category's own topics, one a row with when each was updated",
+              "values": [],
+              "data": null
             },
             {
               "on": "depth",
-              "value": "at most three levels of categories under the help centre home; a help centre that needs more is two"
+              "value": "at most three levels of categories under the help centre home; a help centre that needs more is two",
+              "values": [],
+              "data": null
             },
             {
               "on": "holds",
-              "value": "only sub-categories, only its own topics, or both, the sub-categories first; each sub-category a CARD_LIST GRID_CELL with its own links, its first five or its most read, and View all N, which opens that category"
+              "value": "only sub-categories, only its own topics, or both, the sub-categories first; each sub-category a CARD_LIST GRID_CELL with its own links, its first five or its most read, and View all N, which opens that category",
+              "values": [],
+              "data": null
             },
             {
               "on": "featured",
-              "value": "a picked topic's row carries a Featured fact; the head carries the category's mark, title, line, count and the way back to all categories"
+              "value": "a picked topic's row carries a Featured fact; the head carries the category's mark, title, line, count and the way back to all categories",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -1149,11 +1297,26 @@
         },
         "status": "BUILT",
         "order": [
-          "INTRO_HERO",
-          "EXPLAIN_DOORS",
-          "EXPLAIN_DOORS",
-          "COMMON_FAQ",
-          "COMMON_FOOTER"
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FAQ",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -1221,15 +1384,21 @@
           "notes": [
             {
               "on": "outline",
-              "value": "CONTENT_OUTLINE at the end side on a desktop, from TOPNAV's case SIDE_LIST; folded under the head on a phone"
+              "value": "CONTENT_OUTLINE at the end side on a desktop, from TOPNAV's case SIDE_LIST; folded under the head on a phone",
+              "values": [],
+              "data": null
             },
             {
               "on": "feedback",
-              "value": "FORM_FEEDBACK after READ_ARTICLE"
+              "value": "FORM_FEEDBACK after READ_ARTICLE",
+              "values": [],
+              "data": null
             },
             {
               "on": "aside",
-              "value": "a DSPageFrameAside at END on a desktop: CONTENT_OUTLINE for a long topic, else CARD_LIST SIDE_LIST, the category's other answers (More in <category>), each its title and reading time, and all categories with their counts; under the topic on a phone"
+              "value": "a DSPageFrameAside at END on a desktop: CONTENT_OUTLINE for a long topic, else CARD_LIST SIDE_LIST, the category's other answers (More in <category>), each its title and reading time, and all categories with their counts; under the topic on a phone",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -1248,16 +1417,34 @@
         },
         "status": "BUILT",
         "order": [
-          "TOPIC_HERO",
-          "READ_ARTICLE",
-          "EXPLAIN_DOORS",
-          "TOPIC_QUESTIONS",
-          "TOPIC_COMMENTS",
+          {
+            "kind": "TOPIC_HERO",
+            "case": null
+          },
+          {
+            "kind": "READ_ARTICLE",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "TOPIC_QUESTIONS",
+            "case": null
+          },
+          {
+            "kind": "TOPIC_COMMENTS",
+            "case": null
+          },
           {
             "kind": "ACTION_CLOSING",
             "case": "STILL_NEED_HELP"
           },
-          "COMMON_FOOTER"
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ],
         "level": "LAST"
       },
@@ -1311,7 +1498,7 @@
           }
         ],
         "placement": {
-          "level": 2,
+          "level": "2",
           "rows": "BROWSE_RESULTS PAGED_LIST, each row a CARD_ITEM LIST_ROW; the search keeps the query at the top and a tab for each kind of result",
           "states": "a count line, such as 1 result for plan, each row its group and reading time over its title; before a query, Enter a search term to find articles; with none found, what to try and the way to ask",
           "languageOrder": {
@@ -1333,13 +1520,22 @@
         },
         "status": "BUILT",
         "order": [
-          "INTRO_HERO",
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
           {
             "kind": "BROWSE_RESULTS",
             "case": "PAGED_LIST"
           },
-          "ACTION_CLOSING",
-          "COMMON_FOOTER"
+          {
+            "kind": "ACTION_CLOSING",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -1387,14 +1583,16 @@
           }
         ],
         "placement": {
-          "level": 2,
+          "level": "2",
           "languageOrder": {
             "reading": "INTRO_HERO (words alone), BROWSE_RESULTS (tabs by kind; a dated feed of CARD_RELEASE; \"Older updates\"), FEATURE_CTA (subscribe), COMMON_FOOTER"
           },
           "notes": [
             {
               "on": "entries",
-              "value": "BROWSE_RESULTS DATED_FEED, each entry a CARD_RELEASE; FEATURE_CTA (subscribe) after the feed"
+              "value": "BROWSE_RESULTS DATED_FEED, each entry a CARD_RELEASE; FEATURE_CTA (subscribe) after the feed",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -1421,7 +1619,10 @@
             "kind": "BROWSE_RESULTS",
             "case": "DATED_FEED"
           },
-          "COMMON_FOOTER"
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -1476,7 +1677,9 @@
           "notes": [
             {
               "on": "entry",
-              "value": "RELEASE_HERO, then READ_ARTICLE for what changed"
+              "value": "RELEASE_HERO, then READ_ARTICLE for what changed",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -1495,10 +1698,22 @@
         },
         "status": "BUILT",
         "order": [
-          "RELEASE_HERO",
-          "READ_ARTICLE",
-          "EXPLAIN_DOORS",
-          "COMMON_FOOTER"
+          {
+            "kind": "RELEASE_HERO",
+            "case": null
+          },
+          {
+            "kind": "READ_ARTICLE",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -1537,7 +1752,7 @@
           }
         ],
         "placement": {
-          "level": 2,
+          "level": "2",
           "records": "BROWSE_RESULTS BY_HORIZON; FEATURE_CTA (suggest an idea) after it",
           "languageOrder": {
             "reading": "INTRO_HERO, BROWSE_RESULTS (by horizon: now, next, later), FEATURE_CTA (suggest an idea), COMMON_FOOTER"
@@ -1546,12 +1761,18 @@
         "style": {},
         "status": "PLANNED",
         "order": [
-          "INTRO_HERO",
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
           {
             "kind": "BROWSE_RESULTS",
             "case": "BY_HORIZON"
           },
-          "COMMON_FOOTER"
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -1606,8 +1827,14 @@
             "kind": "INTRO_HERO",
             "case": "WORDS_ALONE"
           },
-          "READ_ARTICLE",
-          "COMMON_FOOTER"
+          {
+            "kind": "READ_ARTICLE",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -1671,8 +1898,14 @@
             "kind": "INTRO_HERO",
             "case": "WORDS_ALONE"
           },
-          "EXPLAIN_DOORS",
-          "COMMON_FOOTER"
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -1738,8 +1971,14 @@
             "kind": "INTRO_HERO",
             "case": "WORDS_ALONE"
           },
-          "EXPLAIN_DOORS",
-          "COMMON_FOOTER"
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       },
       {
@@ -1805,7 +2044,10 @@
             "kind": "INTRO_HERO",
             "case": "WORDS_ALONE"
           },
-          "COMMON_FOOTER"
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
         ]
       }
     ],
@@ -1867,7 +2109,7 @@
                 "BACKDROP",
                 "MEDIA_BOTTOM"
               ],
-              "centreWordsOnlyWhen": "nothing stands beside or under them"
+              "centerWordsOnlyWhen": "nothing stands beside or under them"
             }
           }
         ],
@@ -1920,15 +2162,21 @@
               "notes": [
                 {
                   "on": "size",
-                  "value": "XL"
+                  "value": "XL",
+                  "values": [],
+                  "data": null
                 },
                 {
                   "on": "pattern",
-                  "value": "DOTS"
+                  "value": "DOTS",
+                  "values": [],
+                  "data": null
                 },
                 {
                   "on": "fadedEdges",
-                  "value": true
+                  "value": "true",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -2026,11 +2274,15 @@
             "notes": [
               {
                 "on": "whyGround",
-                "value": "the developer, 2026-11-25: 'so like hero bg goes on container same way slideshow carousel on media goes on bg of conatiner'"
+                "value": "the developer, 2026-11-25: 'so like hero bg goes on container same way slideshow carousel on media goes on bg of conatiner'",
+                "values": [],
+                "data": null
               },
               {
                 "on": "whySupport",
-                "value": "Support cb6ee27a6: DSSectionContainer takes mediaScrim beside mediaNode"
+                "value": "Support cb6ee27a6: DSSectionContainer takes mediaScrim beside mediaNode",
+                "values": [],
+                "data": null
               }
             ]
           }
@@ -2597,7 +2849,9 @@
           "notes": [
             {
               "on": "outline",
-              "value": "CONTENT_OUTLINE beside the body at the end side on a desktop; folded under the head on a phone"
+              "value": "CONTENT_OUTLINE beside the body at the end side on a desktop; folded under the head on a phone",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -2681,11 +2935,15 @@
           "notes": [
             {
               "on": "emptyBox",
-              "value": "the searches this reader made last and the most searched, while the box is empty and focused"
+              "value": "the searches this reader made last and the most searched, while the box is empty and focused",
+              "values": [],
+              "data": null
             },
             {
               "on": "onSearch",
-              "value": "the words kept in the field, with the count of what answers them"
+              "value": "the words kept in the field, with the count of what answers them",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -2751,7 +3009,9 @@
           "notes": [
             {
               "on": "perPage",
-              "value": "AT_MOST_ONE"
+              "value": "AT_MOST_ONE",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -2817,9 +3077,16 @@
           "space": {
             "section": "MD"
           },
-          "columns": "BY_COUNT, 3_2_1",
           "paging": "DSPagination when past one screen",
-          "runs": "the cards of the section are one grid in it, a run of cards never a container of its own, so rows stand at the grid's gap"
+          "runs": "the cards of the section are one grid in it, a run of cards never a container of its own, so rows stand at the grid's gap",
+          "notes": [
+            {
+              "on": "columns",
+              "value": "BY_COUNT, 3_2_1",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "style": {
           "ground": "BASE",
@@ -2827,8 +3094,15 @@
             "form": "GROUND",
             "fill": "NONE"
           },
-          "item": "THE_DOORS_ITEM_LOOK",
-          "more": "PAGES (DSPagination) or MORE_BUTTON (a DSButton that loads the next page)"
+          "more": "PAGES (DSPagination) or MORE_BUTTON (a DSButton that loads the next page)",
+          "notes": [
+            {
+              "on": "item",
+              "value": "THE_DOORS_ITEM_LOOK",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT",
         "cases": [
@@ -2914,9 +3188,16 @@
           "space": {
             "section": "MD"
           },
-          "columns": "BY_COUNT, 3_2_1",
           "paging": "DSPagination when past one screen",
-          "runs": "the cards of the section are one grid in it, a run of cards never a container of its own, so rows stand at the grid's gap"
+          "runs": "the cards of the section are one grid in it, a run of cards never a container of its own, so rows stand at the grid's gap",
+          "notes": [
+            {
+              "on": "columns",
+              "value": "BY_COUNT, 3_2_1",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "style": {
           "ground": "BASE",
@@ -2924,8 +3205,15 @@
             "form": "GROUND",
             "fill": "NONE"
           },
-          "item": "THE_DOORS_ITEM_LOOK",
-          "more": "PAGES (DSPagination) or MORE_BUTTON (a DSButton that loads the next page)"
+          "more": "PAGES (DSPagination) or MORE_BUTTON (a DSButton that loads the next page)",
+          "notes": [
+            {
+              "on": "item",
+              "value": "THE_DOORS_ITEM_LOOK",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT",
         "cases": [
@@ -3023,8 +3311,15 @@
           "space": {
             "section": "MD"
           },
-          "columns": "BY_COUNT, 3_2_1",
-          "paging": "DSPagination when past one screen"
+          "paging": "DSPagination when past one screen",
+          "notes": [
+            {
+              "on": "columns",
+              "value": "BY_COUNT, 3_2_1",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "style": {
           "ground": "BASE",
@@ -3032,8 +3327,15 @@
             "form": "GROUND",
             "fill": "NONE"
           },
-          "item": "THE_DOORS_ITEM_LOOK",
-          "more": "PAGES (DSPagination) or MORE_BUTTON (a DSButton that loads the next page)"
+          "more": "PAGES (DSPagination) or MORE_BUTTON (a DSButton that loads the next page)",
+          "notes": [
+            {
+              "on": "item",
+              "value": "THE_DOORS_ITEM_LOOK",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT",
         "cases": [
@@ -3068,7 +3370,9 @@
               }
             ],
             "placement": {
-              "items": "LIST",
+              "items": {
+                "type": "LIST"
+              },
               "row": "the title as a link, then the snippet with the words that matched, then where it lives (its group) and when it was updated",
               "paging": "DSPagination under the list",
               "phone": "one row under another; the tabs scroll sideways",
@@ -3080,7 +3384,9 @@
               "notes": [
                 {
                   "on": "tabs",
-                  "value": "on a search, a tab for each kind of result, All first, each with its count"
+                  "value": "on a search, a tab for each kind of result, All first, each with its count",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -3118,11 +3424,15 @@
               }
             ],
             "placement": {
-              "items": "LIST",
+              "items": {
+                "type": "LIST"
+              },
               "notes": [
                 {
                   "on": "newestFirst",
-                  "value": true
+                  "value": "true",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -3490,12 +3800,19 @@
           },
           "question": "What do people ask before they start?",
           "section": "width NARROW (DSSectionContainer width, a DSLayoutWidthType), centred; its ground and media still edge to edge",
-          "feature": "DSFeature draws the head, centred, and the bordered DSAccordionGroup at the section's width, each question's words starting at the start",
           "width": "READING_MEASURE, drawn by the section's width NARROW",
           "align": "CENTRED",
           "why": "the developer, 2026-11-25, Q54 A: the questions are prose, so they take the reading measure, centred, the head centred above them; each question's words start at the start",
           "whyPlacement": "the developer, 2026-11-25, Q57 C and Q62 C: 'each DSfeature take its full width then we have cusom node … its job of agent to decide how to place in cusotm'",
-          "whyWidth": "the developer, 2026-11-25, Q71 A: 'should we add width to section also for scutom?', 'Q71 - A'"
+          "whyWidth": "the developer, 2026-11-25, Q71 A: 'should we add width to section also for scutom?', 'Q71 - A'",
+          "notes": [
+            {
+              "on": "feature",
+              "value": "DSFeature draws the head, centred, and the bordered DSAccordionGroup at the section's width, each question's words starting at the start",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "style": {
           "ground": "BASE",
@@ -3614,7 +3931,9 @@
             "why": "the developer, 2026-11-24: 'soemthing wrong with footer reduce one column', 'u can align footer better'",
             "align": "every list's title stands the same gap above its first link, so the first links of every column share one line"
           },
-          "order": "the brand row, the columns, a hairline, the legal bar (the legal line and links at the start, the social links at the end; stacked on a narrow window)",
+          "order": [
+            "the brand row, the columns, a hairline, the legal bar (the legal line and links at the start, the social links at the end; stacked on a narrow window)"
+          ],
           "question": "Where is everything else? Who is behind this?",
           "why2": "the developer, 2026-11-24: 'get in touch footer can be small', 'also what about social media links'"
         },
@@ -3675,7 +3994,9 @@
               }
             ],
             "placement": {
-              "parts": "brand row, columns, hairline, legal bar"
+              "parts": [
+                "brand row, columns, hairline, legal bar"
+              ]
             },
             "style": {},
             "status": "BUILT"
@@ -3716,7 +4037,9 @@
               }
             ],
             "placement": {
-              "parts": "brand row, hairline, legal bar"
+              "parts": [
+                "brand row, hairline, legal bar"
+              ]
             },
             "style": {},
             "status": "BUILT"
@@ -3763,7 +4086,9 @@
           }
         ],
         "placement": {
-          "standsIn": "BROWSE_FEATURED, BROWSE_SHELF and BROWSE_RESULTS"
+          "standsIn": [
+            "BROWSE_FEATURED, BROWSE_SHELF and BROWSE_RESULTS"
+          ]
         },
         "style": {},
         "status": "BUILT",
@@ -3793,7 +4118,9 @@
               }
             ],
             "placement": {
-              "standsIn": "GRID_CELL",
+              "standsIn": [
+                "GRID_CELL"
+              ],
               "holds": [
                 "WITH_PICTURE",
                 "WORDS_ONLY"
@@ -3829,14 +4156,18 @@
               }
             ],
             "placement": {
-              "standsIn": "LIST_ROW",
+              "standsIn": [
+                "LIST_ROW"
+              ],
               "holds": [
                 "WORDS_ONLY"
               ],
               "notes": [
                 {
                   "on": "row",
-                  "value": "the title as a link, the words that matched or its line, where it lives and when it was updated"
+                  "value": "the title as a link, the words that matched or its line, where it lives and when it was updated",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -3879,7 +4210,9 @@
           }
         ],
         "placement": {
-          "standsIn": "the side of a long read, beside CONTENT_OUTLINE or under it on a phone, and the homes' boxes"
+          "standsIn": [
+            "the side of a long read, beside CONTENT_OUTLINE or under it on a phone, and the homes' boxes"
+          ]
         },
         "style": {
           "tone": "QUIET"
@@ -3955,13 +4288,13 @@
         ],
         "placement": {
           "text": "START",
-          "centredOnlyFor": [
+          "centeredOnlyFor": [
             "A_STATEMENT",
             "A_CLOSING_CALL",
             "A_HERO_WITH_NO_PICTURE",
             "SHORT_FRAMING_OVER_ONE_CENTREPIECE_MEDIUM"
           ],
-          "neverCentred": [
+          "neverCentered": [
             "A_PARAGRAPH",
             "AN_ITEM_GRID"
           ],
@@ -3972,7 +4305,9 @@
             "medium": "CENTRED_ON_THE_ITEMS"
           },
           "gridOfPeers": "NO_DRAWING_BESIDE_IT",
-          "standsIn": "BROWSE_SHELF, and TOPNAV's case SIDE_LIST"
+          "standsIn": [
+            "BROWSE_SHELF, and TOPNAV's case SIDE_LIST"
+          ]
         },
         "style": {
           "surface": {
@@ -4008,7 +4343,9 @@
               }
             ],
             "placement": {
-              "standsIn": "GRID_CELL",
+              "standsIn": [
+                "GRID_CELL"
+              ],
               "holds": [
                 "WORDS_ONLY"
               ],
@@ -4016,7 +4353,9 @@
               "notes": [
                 {
                   "on": "links",
-                  "value": "each topic a DSLink with the topic's mark as its startIcon"
+                  "value": "each topic a DSLink with the topic's mark as its startIcon",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -4036,7 +4375,9 @@
               }
             ],
             "placement": {
-              "standsIn": "SIDE_LIST",
+              "standsIn": [
+                "SIDE_LIST"
+              ],
               "holds": [
                 "WORDS_ONLY"
               ],
@@ -4085,14 +4426,20 @@
           }
         ],
         "placement": {
-          "standsIn": "BROWSE_RESULTS DATED_FEED on CHANGELOG_HOME",
-          "order": "NEWEST_FIRST"
+          "standsIn": [
+            "BROWSE_RESULTS DATED_FEED on CHANGELOG_HOME"
+          ],
+          "order": [
+            "NEWEST_FIRST"
+          ]
         },
         "style": {
           "notes": [
             {
               "on": "badge",
-              "value": "the release's areas"
+              "value": "the release's areas",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -4131,8 +4478,12 @@
           }
         ],
         "placement": {
-          "standsIn": "TOPIC_QUESTIONS, one under another",
-          "order": "the accepted answer first"
+          "standsIn": [
+            "TOPIC_QUESTIONS, one under another"
+          ],
+          "order": [
+            "the accepted answer first"
+          ]
         },
         "style": {
           "tone": "QUIET"
@@ -4172,11 +4523,15 @@
           }
         ],
         "placement": {
-          "standsIn": "DOC_COMMENTS, GUIDE_COMMENTS and TOPIC_COMMENTS, one under another",
+          "standsIn": [
+            "DOC_COMMENTS, GUIDE_COMMENTS and TOPIC_COMMENTS, one under another"
+          ],
           "notes": [
             {
               "on": "replies",
-              "value": "indented under the comment they answer"
+              "value": "indented under the comment they answer",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -4218,7 +4573,9 @@
           }
         ],
         "placement": {
-          "standsIn": "the layout's content, at its side, beside READ_ARTICLE"
+          "standsIn": [
+            "the layout's content, at its side, beside READ_ARTICLE"
+          ]
         },
         "style": {
           "marker": "the heading in view"
@@ -4257,7 +4614,9 @@
           }
         ],
         "placement": {
-          "standsIn": "after READ_ARTICLE, on a docs page, a guide page and a help topic"
+          "standsIn": [
+            "after READ_ARTICLE, on a docs page, a guide page and a help topic"
+          ]
         },
         "style": {
           "tone": "QUIET"
@@ -4297,11 +4656,15 @@
           }
         ],
         "placement": {
-          "standsIn": "TOPIC_QUESTIONS, after its questions",
+          "standsIn": [
+            "TOPIC_QUESTIONS, after its questions"
+          ],
           "notes": [
             {
               "on": "signIn",
-              "value": "after sign-in; before it, a line asks the reader to sign in"
+              "value": "after sign-in; before it, a line asks the reader to sign in",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -4343,11 +4706,15 @@
           }
         ],
         "placement": {
-          "standsIn": "DOC_COMMENTS, GUIDE_COMMENTS and TOPIC_COMMENTS, after their comments",
+          "standsIn": [
+            "DOC_COMMENTS, GUIDE_COMMENTS and TOPIC_COMMENTS, after their comments"
+          ],
           "notes": [
             {
               "on": "signIn",
-              "value": "after sign-in; before it, a line asks the reader to sign in"
+              "value": "after sign-in; before it, a line asks the reader to sign in",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -4389,7 +4756,9 @@
           }
         ],
         "placement": {
-          "standsIn": "the changelog, in FEATURE_CTA",
+          "standsIn": [
+            "the changelog, in FEATURE_CTA"
+          ],
           "line": "the field and the button side by side; stacked on a phone"
         },
         "style": {
@@ -4438,7 +4807,9 @@
           }
         ],
         "placement": {
-          "standsIn": "a section that asks for the page's own fields"
+          "standsIn": [
+            "a section that asks for the page's own fields"
+          ]
         },
         "style": {
           "frame": "raised where it stands beside words, flat inside a band"
@@ -4495,14 +4866,18 @@
         ],
         "placement": {
           "perPage": "AT_MOST_ONE",
-          "standsIn": "CHANGELOG_HOME and ROADMAP_HOME, before COMMON_FOOTER"
+          "standsIn": [
+            "CHANGELOG_HOME and ROADMAP_HOME, before COMMON_FOOTER"
+          ]
         },
         "style": {
           "frame": "RAISED",
           "notes": [
             {
               "on": "backdrop",
-              "value": "a background effect behind the words, as a pattern"
+              "value": "a background effect behind the words, as a pattern",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -4571,21 +4946,27 @@
           "notes": [
             {
               "on": "never",
-              "value": [
+              "value": null,
+              "values": [
                 "FIRST",
                 "INTRO_HERO",
                 "A_PLAIN_SECTION"
-              ]
+              ],
+              "data": null
             },
             {
               "on": "space",
-              "value": {
+              "value": null,
+              "values": [],
+              "data": {
                 "section": "MD"
               }
             },
             {
               "on": "mayStandAs",
-              "value": "the closing band's first feature"
+              "value": "the closing band's first feature",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -4598,15 +4979,21 @@
           "notes": [
             {
               "on": "inside",
-              "value": "FLAT"
+              "value": "FLAT",
+              "values": [],
+              "data": null
             },
             {
               "on": "gradient",
-              "value": false
+              "value": "false",
+              "values": [],
+              "data": null
             },
             {
               "on": "toOnePage",
-              "value": {
+              "value": null,
+              "values": [],
+              "data": {
                 "band": "BRANDED",
                 "solidAction": "View the Showcase"
               }
@@ -4779,11 +5166,15 @@
           "notes": [
             {
               "on": "withList",
-              "value": "a numbered list beside it"
+              "value": "a numbered list beside it",
+              "values": [],
+              "data": null
             },
             {
               "on": "neverBeside",
-              "value": "a grid of peers"
+              "value": "a grid of peers",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -4834,27 +5225,39 @@
           "notes": [
             {
               "on": "perPage",
-              "value": 1
+              "value": "1",
+              "values": [],
+              "data": null
             },
             {
               "on": "landWidth",
-              "value": 2560
+              "value": "2560",
+              "values": [],
+              "data": null
             },
             {
               "on": "landEnds",
-              "value": "FADE"
+              "value": "FADE",
+              "values": [],
+              "data": null
             },
             {
               "on": "subjects",
-              "value": "INSIDE_CONTENT_BOX"
+              "value": "INSIDE_CONTENT_BOX",
+              "values": [],
+              "data": null
             },
             {
               "on": "behindFeatureMedia",
-              "value": false
+              "value": "false",
+              "values": [],
+              "data": null
             },
             {
               "on": "onPhone",
-              "value": "UNDER_THE_WORDS"
+              "value": "UNDER_THE_WORDS",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -4900,7 +5303,9 @@
           "notes": [
             {
               "on": "screenshotInDrawnWindow",
-              "value": "CROP_TO_TOP_OF_PAGE"
+              "value": "CROP_TO_TOP_OF_PAGE",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -5114,7 +5519,9 @@
           "notes": [
             {
               "on": "reducedMotion",
-              "value": "a moving backdrop stands still"
+              "value": "a moving backdrop stands still",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -5158,7 +5565,9 @@
           "notes": [
             {
               "on": "properties",
-              "value": "the book states none"
+              "value": "the book states none",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -5244,11 +5653,15 @@
           "notes": [
             {
               "on": "height",
-              "value": "GIVEN"
+              "value": "GIVEN",
+              "values": [],
+              "data": null
             },
             {
               "on": "title",
-              "value": "REQUIRED"
+              "value": "REQUIRED",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -5257,7 +5670,9 @@
           "notes": [
             {
               "on": "sandbox",
-              "value": "srcDoc runs with nothing allowed"
+              "value": "srcDoc runs with nothing allowed",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -5306,11 +5721,15 @@
           "notes": [
             {
               "on": "text",
-              "value": "RISE"
+              "value": "RISE",
+              "values": [],
+              "data": null
             },
             {
               "on": "angle",
-              "value": "NONE_SET"
+              "value": "NONE_SET",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -5413,7 +5832,9 @@
           "notes": [
             {
               "on": "reducedMotion",
-              "value": "STILL"
+              "value": "STILL",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -5475,7 +5896,9 @@
           "standsIn": "text of a section, a feature, an item or a row; the page writes the step"
         },
         "style": {
-          "typography": "CONTENT_MD",
+          "typography": {
+            "typography": "CONTENT_MD"
+          },
           "unitValue": {
             "unit": "DSText",
             "typography": "CONTENT_MD"
@@ -5523,7 +5946,9 @@
           "standsIn": "text of a section, a feature, an item or a row; the page writes the step"
         },
         "style": {
-          "typography": "CONTENT_SM",
+          "typography": {
+            "typography": "CONTENT_SM"
+          },
           "unitValue": {
             "typography": "CONTENT_SM"
           },
@@ -5730,7 +6155,6 @@
           "standsIn": "text of a section, a feature, an item or a row; the page writes the step"
         },
         "style": {
-          "typography": "TITLE_SM..TITLE_LG by level",
           "length": {
             "pageTitle": {
               "words": {
@@ -5750,7 +6174,15 @@
               "comma": false
             }
           },
-          "lengthSource": "the book's docs rules: a heading below a section's at most five words with no comma (RULE.DEVEX.WORKSPACE.451); a page's short name at most three words (05-pages.md, the short name); a paragraph gives a reason in at most 60 words and a list holds at most 7 items each under 25 words (06-blocks.md); one clause per sentence, none past twenty-five words (RULE.DEVEX.WORKSPACE.106)"
+          "lengthSource": "the book's docs rules: a heading below a section's at most five words with no comma (RULE.DEVEX.WORKSPACE.451); a page's short name at most three words (05-pages.md, the short name); a paragraph gives a reason in at most 60 words and a list holds at most 7 items each under 25 words (06-blocks.md); one clause per sentence, none past twenty-five words (RULE.DEVEX.WORKSPACE.106)",
+          "notes": [
+            {
+              "on": "typography",
+              "value": "TITLE_SM..TITLE_LG by level",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       },
@@ -5784,7 +6216,6 @@
           "standsIn": "text of a section, a feature, an item or a row; the page writes the step"
         },
         "style": {
-          "typography": "HEADING_LG and up as the container kinds give it",
           "length": {
             "heroTitle": {
               "words": {
@@ -5795,7 +6226,15 @@
               }
             }
           },
-          "lengthSource": "the book's docs rules: a heading below a section's at most five words with no comma (RULE.DEVEX.WORKSPACE.451); a page's short name at most three words (05-pages.md, the short name); a paragraph gives a reason in at most 60 words and a list holds at most 7 items each under 25 words (06-blocks.md); one clause per sentence, none past twenty-five words (RULE.DEVEX.WORKSPACE.106)"
+          "lengthSource": "the book's docs rules: a heading below a section's at most five words with no comma (RULE.DEVEX.WORKSPACE.451); a page's short name at most three words (05-pages.md, the short name); a paragraph gives a reason in at most 60 words and a list holds at most 7 items each under 25 words (06-blocks.md); one clause per sentence, none past twenty-five words (RULE.DEVEX.WORKSPACE.106)",
+          "notes": [
+            {
+              "on": "typography",
+              "value": "HEADING_LG and up as the container kinds give it",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "status": "BUILT"
       },
@@ -5942,7 +6381,9 @@
           "standsIn": "a row, a note, a tooltip"
         },
         "style": {
-          "typography": "CONTENT_XS",
+          "typography": {
+            "typography": "CONTENT_XS"
+          },
           "look": "keycap"
         },
         "status": "BUILT"

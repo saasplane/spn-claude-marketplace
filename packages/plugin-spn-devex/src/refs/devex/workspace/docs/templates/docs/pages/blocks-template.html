@@ -1,4 +1,4 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/06-blocks.md § The templates — the pages, and the two seat files behind them · § The blocks are an HTML vocabulary; markdown keeps its own · § The blocks — what a page reaches for instead of prose · § The figures — what sits inside a block, and the closed set of them · § One stylesheet, served in versions
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md § The templates — the pages, and the two seat files behind them · § The blocks are an HTML vocabulary; markdown keeps its own · § The blocks — what a page reaches for instead of prose · § The figures — what sits inside a block, and the closed set of them · § One stylesheet, served in versions
      This file shows every block and every figure kind rendered, beside a page template, and states no rule.
      The sections above state when a page reaches for each one. -->
 <!-- Placeholders:
@@ -687,10 +687,10 @@ deploy:
   <p class="sds-small"><strong>Use when</strong> a page shows code. The code is read from its file, and the page shows the part that matters.</p>
   <p>A fence whose tag reads <code>file=&lt;path&gt; lines=a-b</code> and whose body is empty draws that excerpt of the file. The frame is titled with the path and the lines, links the whole file, and numbers each line as the file does. <code>mark=a-b</code> shades the lines you want the reader to see. Every frame takes syntax colours in light and in dark, and a copy button.</p>
   <p class="sds-small">an excerpt with one marked line: the fence is</p>
-  <pre data-lang="text">```json file=docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json lines=1-8 mark=3
+  <pre data-lang="text">```json file=docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json lines=1-8 mark=3
 ```</pre>
   <figure class="sds-file sds-code sds-code-numbered">
-    <figcaption><a class="sds-file-path" href="https://github.com/saasplane/spn-foundation/blob/HEAD/docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json">docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json<span class="sds-file-lines">:1-8</span></a><span class="sds-file-lang">json</span></figcaption>
+    <figcaption><a class="sds-file-path" href="https://github.com/saasplane/spn-foundation/blob/HEAD/docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json">docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json<span class="sds-file-lines">:1-8</span></a><span class="sds-file-lang">json</span></figcaption>
     <pre data-lang="json"><span class="sds-ln" data-n="1">{</span>
 <span class="sds-ln" data-n="2"> <span class="sds-tk-s">"kind"</span>: <span class="sds-tk-s">"skeleton"</span>,</span>
 <span class="sds-ln sds-mark" data-n="3"> <span class="sds-tk-s">"title"</span>: <span class="sds-tk-s">"A value from an enum"</span>,</span>
@@ -701,10 +701,10 @@ deploy:
 <span class="sds-ln" data-n="8">   {</span></pre>
   </figure>
   <p class="sds-small">code past 20 lines folds, with its first 10 lines showing: the fence is</p>
-  <pre data-lang="text">```json file=docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json lines=1-22
+  <pre data-lang="text">```json file=docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json lines=1-22
 ```</pre>
   <figure class="sds-file sds-code sds-code-numbered">
-    <figcaption><a class="sds-file-path" href="https://github.com/saasplane/spn-foundation/blob/HEAD/docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json">docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json<span class="sds-file-lines">:1-22</span></a><span class="sds-file-lang">json</span></figcaption>
+    <figcaption><a class="sds-file-path" href="https://github.com/saasplane/spn-foundation/blob/HEAD/docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json">docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json<span class="sds-file-lines">:1-22</span></a><span class="sds-file-lang">json</span></figcaption>
     <pre data-lang="json"><span class="sds-ln" data-n="1">{</span>
 <span class="sds-ln" data-n="2"> <span class="sds-tk-s">"kind"</span>: <span class="sds-tk-s">"skeleton"</span>,</span>
 <span class="sds-ln" data-n="3"> <span class="sds-tk-s">"title"</span>: <span class="sds-tk-s">"A value from an enum"</span>,</span>
@@ -731,10 +731,10 @@ deploy:
   <p class="sds-small">two forms of one thing are tabs, one excerpt in each panel: the fence is</p>
   <pre data-lang="text">~~~tabs look=LINE
 --- The head
-```json file=docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json lines=1-4
+```json file=docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json lines=1-4
 ```
 --- The first row
-```json file=docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json lines=6-9
+```json file=docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json lines=6-9
 ```
 ~~~</pre>
   <div class="sds-tabset" data-type="LINE">
@@ -744,7 +744,7 @@ deploy:
     </div>
     <div class="sds-tabset-panel" role="tabpanel" id="p-cf-1" aria-labelledby="t-cf-1">
   <figure class="sds-file sds-code sds-code-numbered">
-    <figcaption><a class="sds-file-path" href="https://github.com/saasplane/spn-foundation/blob/HEAD/docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json">docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json<span class="sds-file-lines">:1-4</span></a><span class="sds-file-lang">json</span></figcaption>
+    <figcaption><a class="sds-file-path" href="https://github.com/saasplane/spn-foundation/blob/HEAD/docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json">docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json<span class="sds-file-lines">:1-4</span></a><span class="sds-file-lang">json</span></figcaption>
     <pre data-lang="json"><span class="sds-ln" data-n="1">{</span>
 <span class="sds-ln" data-n="2"> <span class="sds-tk-s">"kind"</span>: <span class="sds-tk-s">"skeleton"</span>,</span>
 <span class="sds-ln" data-n="3"> <span class="sds-tk-s">"title"</span>: <span class="sds-tk-s">"A value from an enum"</span>,</span>
@@ -753,7 +753,7 @@ deploy:
     </div>
     <div class="sds-tabset-panel" role="tabpanel" id="p-cf-2" aria-labelledby="t-cf-2">
   <figure class="sds-file sds-code sds-code-numbered">
-    <figcaption><a class="sds-file-path" href="https://github.com/saasplane/spn-foundation/blob/HEAD/docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json">docs/04-capabilities/02-support/01-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json<span class="sds-file-lines">:6-9</span></a><span class="sds-file-lang">json</span></figcaption>
+    <figcaption><a class="sds-file-path" href="https://github.com/saasplane/spn-foundation/blob/HEAD/docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json">docs/04-capabilities/02-support/02-surface/03-standards-patterns/01-common/app-patterns/a-value-from-an-enum.dg.json<span class="sds-file-lines">:6-9</span></a><span class="sds-file-lang">json</span></figcaption>
     <pre data-lang="json"><span class="sds-ln" data-n="6">  <span class="sds-tk-s">"label"</span>: <span class="sds-tk-s">"How a value is shown"</span>,</span>
 <span class="sds-ln" data-n="7">  <span class="sds-tk-s">"rows"</span>: [</span>
 <span class="sds-ln" data-n="8">   {</span>

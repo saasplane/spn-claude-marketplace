@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md § Three classes of rule
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md § Three classes of rule
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The book check: every parenthesis in the book reads, names a level, and names a holder that exists.

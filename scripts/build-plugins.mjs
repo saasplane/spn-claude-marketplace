@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/04-plugins/02-shape.md § The build
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/04-plugins/02-shape.md § The build
 // a session commits. The chapter is the source of truth; a rule change is edited there first, then
 // here, in the same change.
 //

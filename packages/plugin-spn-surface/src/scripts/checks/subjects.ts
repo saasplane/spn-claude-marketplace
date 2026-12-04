@@ -1,4 +1,4 @@
-// RESTATES: `docs/02-constructs/02-support/02-apps/10-providers.md` § The claim, and what grants it — the
+// RESTATES: `docs/02-constructs/02-support/03-apps/10-providers.md` § The claim, and what grants it — the
 // stack is the repository's own claim; RULE.DEVEX.AGENT.066 — a gate never names an instance; and
 // RULE.DEVEX.AGENT.107 — the Surface check reaches its stack's reader.
 //

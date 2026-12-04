@@ -1,6 +1,6 @@
 // The corpus check's verdict store, in `~/.saasplane/cache/plugins/spn-devex/corpus/`: one immutable file per verdict,
 // named by the content it describes, shared safely by every window on the machine. The rule it
-// follows is spn-foundation `docs/02-constructs/01-devex/02-agent/04-plugins.md` § The shape of a
+// follows is spn-foundation `docs/02-constructs/01-devex/03-agent/04-plugins.md` § The shape of a
 // plugin: a plugin's state lives in the machine store, never in the shared `.spndevex/` folder.
 
 import { createHash, randomBytes } from "node:crypto";

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/03-tree.md § The tree
-//           docs/04-capabilities/01-devex/04-workspace/01-workspace/01-workspace.md § The arc
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § The tree
+//           docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md § The arc
 // The chapters are the source of truth. A rule change is edited there first, then here, in the same change.
 //
 // THE CORPUS CHECK, AND THE ONLY THING IN THIS PLUGIN THAT ASKS A CORPUS QUESTION WITHOUT BEING TYPED.

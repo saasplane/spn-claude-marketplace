@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § The guide page — stages, and steps that number themselves · § The index of artifacts — one page that opens every other · § One stylesheet, served in versions
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The guide page — stages, and steps that number themselves · § The index of artifacts — one page that opens every other · § One stylesheet, served in versions
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // What `docs index` and `docs guide` share: each takes the shell of a template of the book, fills its

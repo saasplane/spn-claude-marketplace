@@ -1,6 +1,6 @@
 {
   "$comment": [
-    "RESTATES: spn-foundation docs/02-constructs/02-support/01-surface/12-language-design-language.md § The spec file",
+    "RESTATES: spn-foundation docs/02-constructs/02-support/02-surface/12-language-design-language.md § The spec file",
     "A DESIGN LANGUAGE SPEC, spdl.json in the language's folder, docs/specs/surface/languages/<language>/, beside types.json, samples.json, data/ and assets/ when samples are drawn, in the repository that owns the language; its name matches the folder. It holds only the language's decisions, and its keys are the ones of the catalogue, the folder docs/specs/surface/catalogue/ (03 Surface Catalogue).",
     "A language depends on no app and names none. A web app names it in its spsurface.json and keeps its own theme in src/spn.surface.json, never written from the language: a language holds no colour or theme value. A language has no version: it only grows.",
     "shared holds BRAND, DRAWING, MOTION and VOICE. categories holds MARKETING, MARKETPLACE, RESOURCES, DASHBOARD and PORTAL, each with LAYOUTS, PAGES, CONTAINERS and WIDGETS (Structure) and MEDIA, MOTION and WORDS (Style); a category holds no THEME part; a language keeps the categories it states and inherits the rest from its parent. A category of its own is NEW and carries family, person and from.",

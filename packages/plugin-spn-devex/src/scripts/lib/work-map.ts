@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md § The agent loads what the work needs
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md § The agent loads what the work needs
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The work map: one table in `refs/devex/agent/work-map.md` with a row for each kind of work. It says which skill covers the work,

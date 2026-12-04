@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md § The cost of a window is
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md § The cost of a window is
 // read from telemetry, never from a transcript. The chapter is the source of truth; a rule change is edited there
 // first, then here, in the same change.
 //

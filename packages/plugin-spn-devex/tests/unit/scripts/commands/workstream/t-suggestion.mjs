@@ -53,7 +53,7 @@ console.log("\n=== a code suggestion that shows names cites the chapter it read"
   ok("[MKT.SCRIPTS.578] red: a CODE suggestion whose option carries `code` and whose `settled.answered` cites no `docs/...md` path or `RULE.` id is refused, saying to cite the chapter",
     refused.code !== 0 && refused.out.includes("cites no chapter or rule") && refused.out.includes("refuses"), refused.out);
   ok("[MKT.SCRIPTS.578] and the refusal writes no record", lines(file).length === before);
-  const byChapter = raise("docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md names the field and does not settle it.", "a code card citing a chapter");
+  const byChapter = raise("docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md names the field and does not settle it.", "a code card citing a chapter");
   ok("[MKT.SCRIPTS.578] green: the same raise with `answered` naming a `docs/...md` chapter is accepted", byChapter.code === 0 && lines(file).length === before + 1, byChapter.out);
   const byRule = raise("RULE.DEVEX.WORKSPACE.491 names the field and does not settle it.", "a code card citing a rule");
   ok("[MKT.SCRIPTS.578] and so is one naming a `RULE.` id", byRule.code === 0 && lines(file).length === before + 2, byRule.out);

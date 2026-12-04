@@ -425,7 +425,7 @@ console.log("\n=== a changed book file: its generated copies are named (MKT.SCRI
     without.code === 1 && without.out.includes(`${inRepo}/foo.md`) && without.out.includes("refs/rules.json") && without.out.includes("Nothing was written"), without.out);
   const withCopies = sheet("write", "N001", "--file", put("book-b.json", sheetOf([bookEntry, entry("E2", { file: `spn-claude-marketplace:${inRepo}/foo.md`, book: [`spn-foundation:${book}`] }), entry("E3", { file: `spn-claude-marketplace:${inRepo}/rules.json`, book: [`spn-foundation:${book}`] })])), "--because", "the developer: a book change");
   ok("[MKT.SCRIPTS.419] with an entry for each copy it is written", withCopies.code === 0, withCopies.out);
-  const template = "docs/04-capabilities/01-devex/04-workspace/04-docs/templates/workstream/x-template.md";
+  const template = "docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/x-template.md";
   const tpl = sheet("write", "N001", "--file", put("book-c.json", sheetOf([entry("E1", { file: `spn-foundation:${template}` }), entry("E2", { file: `spn-claude-marketplace:${inRepo}/rules.json` })])), "--because", "the developer: a template");
   ok("[MKT.SCRIPTS.419] a template names the plugin's copy, its templates README and its index",
     tpl.code === 1 && ["docs/templates/workstream/x-template.md", "docs/templates/README.md", "docs/templates/index.md"].every((one) => tpl.out.includes(one)), tpl.out);
