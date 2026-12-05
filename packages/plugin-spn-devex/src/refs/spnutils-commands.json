@@ -275,7 +275,15 @@
     },
     {
       "command": "workspace init",
-      "signature": "spnutils workspace init [options] [name]"
+      "signature": "spnutils workspace init [options] <code>"
+    },
+    {
+      "command": "workspace scaffold devex",
+      "signature": "spnutils workspace scaffold devex [options]"
+    },
+    {
+      "command": "workspace scaffold workspace",
+      "signature": "spnutils workspace scaffold workspace [options]"
     },
     {
       "command": "workspace status",

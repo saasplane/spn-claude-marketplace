@@ -25,7 +25,6 @@
 - **A mock of a layout is a `SKELETON` figure drawn by its helper, with a flow file ordering the pages and each page drawn once** (`RULE.DEVEX.WORKSPACE.454` · MUST · skill:spn-surface/design)
 - **A vertical item line spaces its text by its level** (`RULE.SUPPORT.SURFACE.228` · MUST · skill:spn-surface/design)
 - **A unit has its pages in one order, and each page exists only when the unit has something for it** (`RULE.SUPPORT.SURFACE.425` · MUST · skill:spn-surface/design)
-- **The Main page holds these sections in this order, each in one format** (`RULE.SUPPORT.SURFACE.426` · MUST · skill:spn-surface/design)
 - **The States section has its groups in one order, always, and each group is named by what sets its states** (`RULE.SUPPORT.SURFACE.427` · MUST · skill:spn-surface/design)
 - **The other pages hold fixed sections too, read from the book and drawn in this order** (`RULE.SUPPORT.SURFACE.428` · MUST · skill:spn-surface/design)
 - **A unit's samples stand in one fenced `json` block in its chapter, under `#### The samples of` and the unit's name** (`RULE.SUPPORT.SURFACE.429` · MUST · skill:spn-surface/design)
@@ -34,7 +33,6 @@
 - **A unit's states are listed in its samples block, each with how it is made, and the showcase and the library draw exactly that list** (`RULE.SUPPORT.SURFACE.432` · MUST · skill:spn-surface/design)
 - **Every value a unit accepts is shown once, a prop with kinds or parts included, and a variation finds its place by what it varies** (`RULE.SUPPORT.SURFACE.433` · MUST · skill:spn-surface/design)
 - **Art, a picture or the product running, keeps the level's gap in every form** (`RULE.SUPPORT.SURFACE.434` · MUST · skill:spn-surface/design)
-- **The library draws coverage, and never combinations** (`RULE.SUPPORT.SURFACE.435` · MUST · skill:spn-surface/design)
 - **A unit's usage is one primary use, at the width one cell of its row takes, in light and in dark** (`RULE.SUPPORT.SURFACE.436` · MUST · skill:spn-surface/design)
 - **Every prop of a unit is sorted into exactly one category, and the category stands in the library column of its props table** (`RULE.SUPPORT.SURFACE.437` · MUST · skill:spn-surface/design)
 
