@@ -347,3 +347,8 @@ Three more that decide whether a symbol appears at all:
 - **A key's first segment says whose world it belongs to, and its second says who writes it** (`RULE.SUPPORT.APPS.271` · MUST · skill:spn-apps/implement)
 - **Code lengths say whose a code is** (`RULE.SUPPORT.APPS.272` · MUST · skill:spn-apps/implement)
 - **A module lists only the keys its own app's env holds** (`RULE.SUPPORT.APPS.274` · MUST · skill:spn-apps/implement)
+- **A service keeps one pool for each pod, and its size follows the environment's size** (`RULE.SUPPORT.APPS.282` · MUST · skill:spn-apps/implement)
+- **The search path is set on the database role, never on the connection** (`RULE.SUPPORT.APPS.283` · MUST · skill:spn-apps/implement)
+- **A read that may lag asks for it with the transaction option `allowReplica`** (`RULE.SUPPORT.APPS.284` · MUST · skill:spn-apps/implement)
+- **A replica may cancel a long read, and the service tries it once more on the primary** (`RULE.SUPPORT.APPS.285` · MUST · skill:spn-apps/implement)
+- **A breaker for each remote module opens after five unanswered calls in thirty seconds, and stays open for fifteen** (`RULE.SUPPORT.APPS.286` · MUST · skill:spn-apps/implement)

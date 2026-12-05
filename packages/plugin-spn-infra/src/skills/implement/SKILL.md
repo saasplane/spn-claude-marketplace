@@ -164,3 +164,5 @@ Use the `release` skill (bump `version` in `spinfrapkg.json` → `spnutils infra
 - **The edge and the app split a web app's headers: the edge sends transport and framing, and the app sends the content policy** (`RULE.SUPPORT.INFRA.159` · MUST · skill:spn-infra/implement)
 - **The prefix says the level, and only `RESOURCE` has two** (`RULE.SUPPORT.INFRA.161` · MUST · skill:spn-infra/implement)
 - **The organization keeps its name and a structured legal part** (`RULE.SUPPORT.INFRA.162` · MUST · skill:spn-infra/implement)
+- **Each replica is one estate record, `{env}-{host}-database-ro-{n}`, in the private zone** (`RULE.SUPPORT.INFRA.164` · MUST · skill:spn-infra/implement)
+- **A size also sets the pool a pod keeps to the database** (`RULE.SUPPORT.INFRA.165` · MUST · skill:spn-infra/implement)

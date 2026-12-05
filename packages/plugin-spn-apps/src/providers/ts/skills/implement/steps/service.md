@@ -51,6 +51,10 @@ Use one template for every module service — **this template is the standard**.
 - Code-keyed entities: master data (code IS the key) mirrors the reader tier by code; surrogate-id catalogs resolve `code → id` then hit the cached `getById` — never a second code-keyed cache.
 - Bounded catalogs may serve whole from one `AL`-suffixed cache entry; everything org-authored goes through search.
 
+## Reads that may use a replica
+
+A read takes `allowReplica` only when it may be a moment behind the primary, and every other read stays as it is (`RULE.SUPPORT.APPS.284` · MUST · skill:spn-apps/implement). Mark a read that feeds a list, a report or a search. **Never mark a read a decision is made on** (the payment check before a charge, a permission, a balance a write depends on) **and never a page shown right after a save**, because a replica can be behind and the person expects to see what they wrote. The option implies read-only, so the method writes nothing, and it must open its own transaction: a read that joins an open one runs where that transaction runs. Nothing else changes in the method. The platform marks none of a module's reads: each module marks its own, in its own change.
+
 ## Search
 
 Repo returns `{ total, entityIds }` (mode-split TOTAL/RECORDS/BOTH, ids-only select); the service hydrates via the cached bulk reader **in `entityIds` order** (never `Object.values`). Twin methods: `search<X>s` (State, `_VIEW`) and `search<X>Infos` (Info, authenticated). No cache decorator on the search result itself. Search commands carry `active: boolean | null` (null = all).
