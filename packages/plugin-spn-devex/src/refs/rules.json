@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "e0204170"
+    "commit": "811ffcce"
   },
   "rules": [
     {
@@ -23170,6 +23170,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/apps/resources.md",
           "heading": "Database — the record of truth"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -23189,6 +23194,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/apps/resources.md",
           "heading": "Database — the record of truth"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -23213,6 +23223,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/apps/resources.md",
           "heading": "Database — the record of truth"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -23232,6 +23247,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/apps/resources.md",
           "heading": "Database — the record of truth"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -23256,6 +23276,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/apps/providers/ts/06-service.md",
           "heading": "The three managers"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26616,6 +26641,11 @@
           "plugin": "spn-infra",
           "path": "refs/support/infra/resources.md",
           "heading": "The replicas a service may read"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26635,6 +26665,11 @@
           "plugin": "spn-infra",
           "path": "refs/support/infra/blueprints.md",
           "heading": "An environment is derived — three things may vary"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
