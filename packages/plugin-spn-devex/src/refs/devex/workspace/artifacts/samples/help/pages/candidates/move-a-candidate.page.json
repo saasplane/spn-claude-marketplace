@@ -1,0 +1,123 @@
+{
+  "code": "MOVE_A_CANDIDATE",
+  "slug": "move-a-candidate",
+  "status": "PUBLISHED",
+  "publishedAt": null,
+  "updatedAt": null,
+  "name": "Move a candidate",
+  "mtype": "ARTICLE",
+  "categoryCode": "CANDIDATES",
+  "language": "en-US",
+  "title": "Move a candidate to another stage",
+  "description": "Drag a candidate to the next stage, or use the Move button.",
+  "image": null,
+  "tagCodes": [
+    "GETTING_STARTED",
+    "INTERVIEWS"
+  ],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "padding": null,
+        "look": null,
+        "text": "Candidates sit in one stage at a time. Move them as they progress.",
+        "textParts": null
+      },
+      {
+        "mtype": "VIDEO",
+        "padding": null,
+        "look": null,
+        "video": {
+          "mtype": "VIDEO",
+          "name": "Moving a candidate",
+          "url": "assets/media/pipeline-tour.mp4",
+          "id": null,
+          "mimeType": "video/mp4",
+          "size": null,
+          "seconds": 2,
+          "poster": {
+            "mtype": "IMAGE",
+            "name": "Poster",
+            "url": "assets/media/pipeline-tour-poster.png",
+            "id": null,
+            "mimeType": "image/png",
+            "size": null,
+            "width": 640,
+            "height": 360,
+            "alt": "The pipeline board",
+            "isAnimated": false
+          },
+          "captions": []
+        },
+        "caption": "A two-second tour of the board.",
+        "credit": null
+      },
+      {
+        "mtype": "IMAGE",
+        "padding": null,
+        "look": null,
+        "image": {
+          "mtype": "IMAGE",
+          "name": "The board",
+          "url": "assets/images/pipeline-board.svg",
+          "id": null,
+          "mimeType": "image/svg+xml",
+          "size": null,
+          "width": 800,
+          "height": 420,
+          "alt": "The pipeline board with stage columns",
+          "isAnimated": false
+        },
+        "darkImage": null,
+        "shape": null,
+        "caption": "Each column is one stage.",
+        "credit": null
+      },
+      {
+        "mtype": "ACCORDION",
+        "padding": null,
+        "look": null,
+        "items": [
+          {
+            "title": "Why can't I move a candidate to Offer?",
+            "titleParts": null,
+            "isOpen": true,
+            "blocks": [
+              {
+                "mtype": "PARAGRAPH",
+                "padding": null,
+                "look": null,
+                "text": "The stage before Offer needs a finished scorecard. Ask the interviewer to submit theirs.",
+                "textParts": null
+              }
+            ]
+          },
+          {
+            "title": "Can I move several at once?",
+            "titleParts": null,
+            "isOpen": false,
+            "blocks": [
+              {
+                "mtype": "PARAGRAPH",
+                "padding": null,
+                "look": null,
+                "text": "Select the cards, then choose Move selected.",
+                "textParts": null
+              }
+            ]
+          }
+        ],
+        "isBordered": true,
+        "isMultiple": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "mtype": "BLOG",
+  "product": {
+    "brand": {
+      "name": "The Brightpath blog",
+      "websiteUrl": "https://blog.brightpath.example",
+      "logo": {
+        "mtype": "IMAGE",
+        "name": "Brightpath",
+        "url": "assets/brand/logo.svg",
+        "id": null,
+        "mimeType": "image/svg+xml",
+        "size": null,
+        "width": 32,
+        "height": 32,
+        "alt": "Brightpath Hiring",
+        "isAnimated": false
+      }
+    },
+    "contact": {
+      "channels": [],
+      "apps": [],
+      "socials": []
+    }
+  },
+  "org": {
+    "org": {
+      "name": "Brightpath"
+    },
+    "legal": {
+      "legalName": "Brightpath Labs, Inc.",
+      "countryCode": "US",
+      "address": {
+        "mtype": "REGION",
+        "city": "Denver",
+        "countryCode": "US"
+      }
+    },
+    "contact": {
+      "channels": [],
+      "apps": [],
+      "socials": []
+    }
+  },
+  "app": {
+    "themes": {
+      "main": "MARKETING",
+      "categories": {}
+    },
+    "context": {
+      "localePreferences": {
+        "languageCode": "en-US",
+        "countryCode": "US",
+        "timezone": "UTC",
+        "currencyCode": "USD",
+        "firstDayOfWeek": "MONDAY"
+      }
+    },
+    "layout": {
+      "type": "TOPNAV",
+      "toolActions": [
+        "SEARCH",
+        "THEME"
+      ],
+      "nav": [
+        {
+          "mtype": "TITLE",
+          "data": null,
+          "label": "Brightpath",
+          "href": "/"
+        },
+        {
+          "mtype": "GROUP",
+          "data": null,
+          "label": "Engineering",
+          "isOpen": false,
+          "link": {
+            "label": "Engineering",
+            "href": "/engineering/",
+            "startIcon": null,
+            "endIcon": null,
+            "color": null,
+            "count": null,
+            "countLook": null
+          },
+          "entries": [
+            {
+              "mtype": "ITEM",
+              "data": null,
+              "label": "Why scorecards have weights",
+              "href": "/engineering/why-scorecards-have-weights",
+              "startIcon": null,
+              "endIcon": null,
+              "color": null,
+              "count": null,
+              "countLook": null
+            }
+          ],
+          "startIcon": null,
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null
+        },
+        {
+          "mtype": "GROUP",
+          "data": null,
+          "label": "Hiring practice",
+          "isOpen": false,
+          "link": {
+            "label": "Hiring practice",
+            "href": "/hiring-practice/",
+            "startIcon": null,
+            "endIcon": null,
+            "color": null,
+            "count": null,
+            "countLook": null
+          },
+          "entries": [
+            {
+              "mtype": "ITEM",
+              "data": null,
+              "label": "Running a fair interview panel",
+              "href": "/hiring-practice/running-a-fair-panel",
+              "startIcon": null,
+              "endIcon": null,
+              "color": null,
+              "count": null,
+              "countLook": null
+            }
+          ],
+          "startIcon": null,
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null
+        },
+        {
+          "mtype": "GROUP",
+          "data": null,
+          "label": "Company",
+          "isOpen": false,
+          "link": {
+            "label": "Company",
+            "href": "/company/",
+            "startIcon": null,
+            "endIcon": null,
+            "color": null,
+            "count": null,
+            "countLook": null
+          },
+          "entries": [
+            {
+              "mtype": "ITEM",
+              "data": null,
+              "label": "We opened a Denver office",
+              "href": "/company/we-opened-a-denver-office",
+              "startIcon": null,
+              "endIcon": null,
+              "color": null,
+              "count": null,
+              "countLook": null
+            }
+          ],
+          "startIcon": null,
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null
+        },
+        {
+          "mtype": "ITEM",
+          "data": null,
+          "label": "Authors",
+          "href": "/authors",
+          "startIcon": null,
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null
+        },
+        {
+          "mtype": "ITEM",
+          "data": null,
+          "label": "Tags",
+          "href": "/tags",
+          "startIcon": null,
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null
+        }
+      ]
+    }
+  },
+  "seo": {
+    "baseUrl": "https://blog.brightpath.example",
+    "titleSuffix": "The Brightpath blog",
+    "isIndexable": true
+  }
+}

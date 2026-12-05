@@ -1,0 +1,151 @@
+{
+  "code": "TESTS_2026_12_01",
+  "slug": "tests-2026-12-01",
+  "status": "PUBLISHED",
+  "publishedAt": null,
+  "updatedAt": null,
+  "name": "Tests, December 1",
+  "mtype": "REPORT",
+  "categoryCode": "REPORTS",
+  "language": "en-US",
+  "title": "What the tests proved on December 1",
+  "description": "Passing and missing proof for the scoring and pipeline domains.",
+  "image": null,
+  "tagCodes": [],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "readers": [],
+  "lenses": null,
+  "reportType": "TESTS",
+  "measuredAt": "2026-12-01",
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "FACTS",
+        "padding": null,
+        "look": null,
+        "facts": [
+          {
+            "mtype": "TEXT",
+            "label": "Measured",
+            "text": "December 1, 2026",
+            "textParts": null
+          },
+          {
+            "mtype": "TEXT",
+            "label": "Suites",
+            "text": "212 passing, 0 failing",
+            "textParts": null
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "padding": null,
+        "look": null,
+        "caption": null,
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Domain",
+            "align": null,
+            "width": null,
+            "wrap": null
+          },
+          {
+            "code": "c2",
+            "title": "Proved",
+            "align": null,
+            "width": null,
+            "wrap": null
+          },
+          {
+            "code": "c3",
+            "title": "Not yet proved",
+            "align": null,
+            "width": null,
+            "wrap": null
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Pipeline",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "41 behaviours",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Bulk moves",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "text": "Scoring",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "28 behaviours",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Calibration",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": [],
+        "isStriped": null,
+        "size": null,
+        "stickyColumns": null
+      },
+      {
+        "mtype": "CALLOUT",
+        "padding": null,
+        "look": null,
+        "callout": "WARNING",
+        "title": "Not yet proved",
+        "text": null,
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Calibration has no tests because it is not built.",
+            "style": null
+          }
+        ]
+      }
+    ]
+  }
+}

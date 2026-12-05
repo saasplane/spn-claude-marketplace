@@ -1,0 +1,99 @@
+{
+  "code": "WE_OPENED_A_DENVER_OFFICE",
+  "slug": "we-opened-a-denver-office",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-10-15T10:00:00.000Z",
+  "updatedAt": "2026-10-15T10:00:00.000Z",
+  "name": "We opened a Denver",
+  "mtype": "POST",
+  "categoryCode": "COMPANY",
+  "language": "en-US",
+  "title": "We opened a Denver office",
+  "description": "Brightpath Labs now has a home, and a desk for you if you are visiting.",
+  "image": {
+    "mtype": "IMAGE",
+    "name": "Cover",
+    "url": "assets/covers/cover-c.png",
+    "id": null,
+    "mimeType": "image/png",
+    "size": null,
+    "width": 1200,
+    "height": 630,
+    "alt": "An orange cover",
+    "isAnimated": false
+  },
+  "tagCodes": [
+    "PRODUCT"
+  ],
+  "authorCodes": [
+    "MAYA_ORTIZ"
+  ],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "padding": null,
+        "look": null,
+        "text": "After two years of working remotely, the team now has a small office in Denver.",
+        "textParts": null
+      },
+      {
+        "mtype": "GALLERY",
+        "padding": null,
+        "look": null,
+        "type": "SLIDES",
+        "arrange": null,
+        "items": [
+          {
+            "media": {
+              "mtype": "IMAGE",
+              "name": "Office",
+              "url": "assets/covers/cover-c.png",
+              "id": null,
+              "mimeType": "image/png",
+              "size": null,
+              "width": 1200,
+              "height": 630,
+              "alt": "The office",
+              "isAnimated": false
+            },
+            "caption": "The front room.",
+            "credit": null
+          },
+          {
+            "media": {
+              "mtype": "IMAGE",
+              "name": "Desks",
+              "url": "assets/covers/cover-b.png",
+              "id": null,
+              "mimeType": "image/png",
+              "size": null,
+              "width": 1200,
+              "height": 630,
+              "alt": "The desks",
+              "isAnimated": false
+            },
+            "caption": "The desks.",
+            "credit": null
+          }
+        ],
+        "caption": null
+      },
+      {
+        "mtype": "HTML",
+        "padding": null,
+        "look": null,
+        "url": null,
+        "content": "<p style=\"font-family:sans-serif\">Visit us: <strong>1801 Market Street, Denver</strong>. Doors open at nine.</p>",
+        "title": "Where to find us",
+        "caption": "Plain HTML in a sealed frame."
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "CARD_ITEM LIST_ROW",
+  "category": "MARKETING",
+  "notes": [
+    "The card shows a role and where it is."
+  ],
+  "sections": [
+    {
+      "unit": "COLUMN",
+      "props": {
+        "gap": "SM"
+      },
+      "children": [
+        {
+          "unit": "DSText",
+          "props": {
+            "typography": "HEADING_SM",
+            "element": "h3"
+          },
+          "children": [
+            {
+              "unit": "TEXT",
+              "props": {
+                "text": "Backend engineer"
+              },
+              "children": [],
+              "note": null
+            }
+          ],
+          "note": "The role."
+        },
+        {
+          "unit": "DSText",
+          "props": {
+            "typography": "CONTENT_MD"
+          },
+          "children": [
+            {
+              "unit": "TEXT",
+              "props": {
+                "text": "Remote · Full time"
+              },
+              "children": [],
+              "note": null
+            }
+          ],
+          "note": "Where and how."
+        }
+      ],
+      "note": null
+    }
+  ]
+}

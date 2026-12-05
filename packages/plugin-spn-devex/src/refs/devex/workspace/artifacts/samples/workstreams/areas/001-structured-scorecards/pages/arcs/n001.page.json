@@ -1,0 +1,80 @@
+{
+  "code": "N001",
+  "slug": "n001",
+  "status": "PUBLISHED",
+  "publishedAt": null,
+  "updatedAt": null,
+  "name": "N001 · Scorecard weights",
+  "mtype": "ARC",
+  "categoryCode": "ARCS",
+  "language": "en-US",
+  "title": "N001 · Scorecard weights",
+  "description": "Store a weight per rating and roll the ratings into one weighted score.",
+  "image": null,
+  "tagCodes": [],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "arcType": "BUILD",
+  "arc": 1,
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "padding": null,
+        "look": null,
+        "text": "The first build arc adds weights to the contract, computes the score and draws it on the candidate card.",
+        "textParts": null
+      },
+      {
+        "mtype": "EXTENSION",
+        "padding": null,
+        "look": null,
+        "kind": "DEVEX.WORKSTREAM_PROGRESS",
+        "data": {
+          "mtype": "WORKSTREAM_PROGRESS",
+          "arcType": "BUILD",
+          "arc": 1
+        },
+        "fallback": {
+          "text": "Progress of arc N001.",
+          "textParts": null
+        }
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "questions",
+        "level": 2,
+        "text": "Questions",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "EXTENSION",
+        "padding": null,
+        "look": null,
+        "kind": "DEVEX.WORKSTREAM_QUESTIONS",
+        "data": {
+          "mtype": "WORKSTREAM_QUESTIONS",
+          "arcType": "BUILD",
+          "arc": 1,
+          "ids": null,
+          "status": "ALL"
+        },
+        "fallback": {
+          "text": "Questions of arc N001.",
+          "textParts": null
+        }
+      }
+    ]
+  }
+}

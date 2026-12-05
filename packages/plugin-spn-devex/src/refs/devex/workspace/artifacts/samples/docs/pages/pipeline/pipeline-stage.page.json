@@ -1,0 +1,432 @@
+{
+  "code": "PIPELINE_STAGE",
+  "slug": "pipeline-stage",
+  "status": "PUBLISHED",
+  "publishedAt": null,
+  "updatedAt": null,
+  "name": "Pipeline stage",
+  "mtype": "SEAT",
+  "categoryCode": "PIPELINE",
+  "language": "en-US",
+  "title": "Pipeline stage",
+  "description": "A stage is one column of the pipeline: its name, its kind and the moves allowed out of it.",
+  "image": null,
+  "tagCodes": [],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": "One column of the board, and the rules for leaving it.",
+  "fields": {},
+  "restates": [],
+  "readers": [
+    "Engineer"
+  ],
+  "lenses": [
+    "SERVER_DEV"
+  ],
+  "variant": "CONSTRUCT",
+  "docStatus": "DONE",
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "padding": null,
+        "look": null,
+        "text": "A stage names one step of a hire. A candidate sits in exactly one stage, and a move is allowed only along the stage's listed exits.",
+        "textParts": null
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "the-model",
+        "level": 2,
+        "text": "The model",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "CODE",
+        "padding": null,
+        "look": null,
+        "title": "The contract",
+        "path": "src/contract/pipeline/stage.ts",
+        "language": "ts",
+        "code": "export enum PipelineStageKindType {\n  OPEN = 'OPEN',\n  TERMINAL = 'TERMINAL',\n}\n\nexport interface PipelineStage {\n  code: string;\n  name: string;\n  kind: PipelineStageKindType;\n  /** Stage codes a candidate may move to from here. */\n  exits: string[];\n}",
+        "startLine": null,
+        "marks": []
+      },
+      {
+        "mtype": "TABLE",
+        "padding": null,
+        "look": null,
+        "caption": "The fields of a stage",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Field",
+            "align": null,
+            "width": null,
+            "wrap": null
+          },
+          {
+            "code": "c2",
+            "title": "Type",
+            "align": null,
+            "width": null,
+            "wrap": null
+          },
+          {
+            "code": "c3",
+            "title": "Meaning",
+            "align": null,
+            "width": null,
+            "wrap": null
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "code",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "text",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Capitals and underscores, fixed once saved.",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "text": "kind",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "OPEN or TERMINAL",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "A terminal stage ends the journey.",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "text": "exits",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "list of codes",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Where a candidate may go next; empty for a terminal stage.",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": [],
+        "isStriped": null,
+        "size": null,
+        "stickyColumns": null
+      },
+      {
+        "mtype": "JSON",
+        "padding": null,
+        "look": null,
+        "title": "A stage as stored",
+        "path": "data/stages/screening.json",
+        "value": {
+          "code": "SCREENING",
+          "name": "Screening",
+          "kind": "OPEN",
+          "exits": [
+            "INTERVIEW",
+            "REJECTED"
+          ]
+        }
+      },
+      {
+        "mtype": "TREE",
+        "padding": null,
+        "look": null,
+        "title": "Where it lives",
+        "path": null,
+        "nodes": [
+          {
+            "name": "src/",
+            "note": null,
+            "children": [
+              {
+                "name": "contract/",
+                "note": null,
+                "children": [
+                  {
+                    "name": "pipeline/",
+                    "note": null,
+                    "children": [
+                      {
+                        "name": "stage.ts",
+                        "note": "the model above",
+                        "children": [],
+                        "startIcon": null,
+                        "endIcon": null
+                      },
+                      {
+                        "name": "candidate.ts",
+                        "note": null,
+                        "children": [],
+                        "startIcon": null,
+                        "endIcon": null
+                      }
+                    ],
+                    "startIcon": null,
+                    "endIcon": null
+                  }
+                ],
+                "startIcon": null,
+                "endIcon": null
+              },
+              {
+                "name": "service/",
+                "note": null,
+                "children": [
+                  {
+                    "name": "move-candidate.ts",
+                    "note": null,
+                    "children": [],
+                    "startIcon": null,
+                    "endIcon": null
+                  }
+                ],
+                "startIcon": null,
+                "endIcon": null
+              }
+            ],
+            "startIcon": null,
+            "endIcon": null
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "the-rules",
+        "level": 2,
+        "text": "The rules",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "CALLOUT",
+        "padding": null,
+        "look": null,
+        "callout": "MUST",
+        "title": "A move names its stage",
+        "text": null,
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A move into a stage that is not in the current stage's ",
+            "style": null
+          },
+          {
+            "mtype": "CODE",
+            "text": "exits"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " is refused.",
+            "style": null
+          }
+        ]
+      },
+      {
+        "mtype": "FACTS",
+        "padding": null,
+        "look": null,
+        "facts": [
+          {
+            "mtype": "TEXT",
+            "label": "Owner",
+            "text": "Pipeline domain",
+            "textParts": null
+          },
+          {
+            "mtype": "TEXT",
+            "label": "Stored in",
+            "text": "The stages table",
+            "textParts": null
+          },
+          {
+            "mtype": "TEXT",
+            "label": "Read by",
+            "text": "The board and the move service",
+            "textParts": null
+          }
+        ]
+      },
+      {
+        "mtype": "DIAGRAM",
+        "padding": null,
+        "look": null,
+        "diagram": {
+          "title": "How a move is decided",
+          "caption": "A move is allowed only along an exit.",
+          "boxes": [
+            {
+              "note": null,
+              "em": null,
+              "off": null,
+              "warn": null,
+              "in": null,
+              "shape": "terminator",
+              "icon": null,
+              "tone": null,
+              "id": "s",
+              "label": "Move requested"
+            },
+            {
+              "note": null,
+              "em": null,
+              "off": null,
+              "warn": null,
+              "in": null,
+              "shape": "decision",
+              "icon": null,
+              "tone": null,
+              "id": "q",
+              "label": "Is the target an exit?"
+            },
+            {
+              "note": null,
+              "em": null,
+              "off": null,
+              "warn": null,
+              "in": null,
+              "shape": "process",
+              "icon": null,
+              "tone": null,
+              "id": "y",
+              "label": "Move the candidate"
+            },
+            {
+              "note": null,
+              "em": null,
+              "off": null,
+              "warn": null,
+              "in": null,
+              "shape": "process",
+              "icon": null,
+              "tone": null,
+              "id": "n",
+              "label": "Refuse the move"
+            }
+          ],
+          "links": [
+            {
+              "label": null,
+              "dashed": null,
+              "card": null,
+              "from": "s",
+              "to": "q"
+            },
+            {
+              "label": "yes",
+              "dashed": null,
+              "card": null,
+              "from": "q",
+              "to": "y"
+            },
+            {
+              "label": "no",
+              "dashed": null,
+              "card": null,
+              "from": "q",
+              "to": "n"
+            }
+          ],
+          "layers": null,
+          "outside": null,
+          "frame": null,
+          "views": null,
+          "layout": null,
+          "planned": null,
+          "motion": null,
+          "kind": "FLOWCHART"
+        },
+        "url": "assets/figures/pipeline-stage/move.svg"
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "a-change",
+        "level": 2,
+        "text": "A change in review",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "DIFF",
+        "padding": null,
+        "look": null,
+        "title": "Proposed: require a scorecard to leave",
+        "path": "src/contract/pipeline/stage.ts",
+        "language": "ts",
+        "before": "exits: string[];",
+        "after": "exits: string[];\n  /** Whether leaving needs a scorecard first. */\n  needsScorecard: boolean;"
+      }
+    ]
+  }
+}
