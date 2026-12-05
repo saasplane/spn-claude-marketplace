@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md § The cost of a window is
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md § The cost of a window is
 // read from telemetry, never from a transcript (RULE.DEVEX.AGENT.082). The chapter is the source of truth; a rule
 // change is edited there first, then here, in the same change.
 //
@@ -19,6 +19,7 @@ import { workstreamsDir, type WorkstreamState } from "../../../../plugin-support
 import {
   SPDevExStageType, SPDevExWorkspaceTelemetryEventType, SPDevExWorkspaceTelemetryRowType, SPDevExWorkspaceTelemetryVersionType, known, stageOf,
 } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
+import { eventValue, workstreamNumber } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 import { priceOf } from "./model-prices.ts";
 import { USAGE_LOG } from "./usage.ts";
 import { ARC_ID } from "./workstream-schema.ts";
@@ -36,12 +37,49 @@ type Line = {
 };
 
 const text = (value: unknown): string | null => (typeof value === "string" && value ? value : null);
+
+/** The workstream folders of a workspace by number, wherever each sits in the lifecycle. */
+export function foldersByNumber(root: string): Map<number, string> {
+  const out = new Map<number, string>();
+  for (const state of STATES) {
+    let names: string[] = [];
+    try { names = readdirSync(workstreamsDir(root, state as WorkstreamState)); } catch { continue; }
+    for (const name of names) { const at = workstreamNumber(name); if (at !== null && !out.has(at)) out.set(at, name); }
+  }
+  return out;
+}
+
+/**
+ * A row's workstream as the readers key it: the folder name. A row writes the number (`42`) and a row written before that wrote the folder
+ * name, which is read as it stands; a number with no folder left reads as its three digits.
+ */
+export function workstreamKey(value: unknown, folders: Map<number, string>): string | null {
+  if (typeof value === "number" && Number.isInteger(value)) return folders.get(value) ?? String(value).padStart(3, "0");
+  return text(value);
+}
+
+/** A row's arc as its address: `N017` for a BUILD arc and its number, `ideate`, `follow-ups`; a row written before the split holds the address itself. */
+export function arcKey(type: unknown, arc: unknown): string | null {
+  if (type === "IDEATE") return "ideate";
+  if (type === "FOLLOW_UPS") return "follow-ups";
+  if (type === "BUILD" && typeof arc === "number" && Number.isInteger(arc)) return `N${String(arc).padStart(3, "0")}`;
+  return text(arc);
+}
+
+/** What a display calls a workstream and an arc, built from the records: `042 Restructure first · N017`. */
+export function displayName(workstream: string | null, arc: string | null = null): string {
+  const found = workstream ? /^(\d{3})-(.+)$/.exec(workstream) : null;
+  const words = found ? found[2].replace(/-/g, " ") : "";
+  const name = found ? `${found[1]} ${words.charAt(0).toUpperCase()}${words.slice(1)}` : (workstream ?? "(no workstream)");
+  return arc ? `${name} \u00b7 ${arc}` : name;
+}
 const count = (value: unknown): number => (typeof value === "number" && Number.isFinite(value) ? value : 0);
 
 /** Every `TURN` row, rotated log first and live log second, each reply once by its id; a row the writer could not have produced is skipped. */
 function readLines(root: string): Line[] {
   const seen = new Set<string>();
   const lines: Line[] = [];
+  const folders = foldersByNumber(root);
   for (const file of logFiles(join(telemetryFolder(root), USAGE_LOG))) {
     for (const raw of readFileSync(file, "utf8").split("\n")) {
       if (!raw.trim()) continue;
@@ -51,8 +89,8 @@ function readLines(root: string): Line[] {
         const id = text(one.id);
         if (id) { if (seen.has(id)) continue; seen.add(id); }
         const tokens = (one.tokens && typeof one.tokens === "object" ? one.tokens : {}) as Record<string, unknown>;
-        lines.push({ at: text(one.at), session: text(one.session), agent: text(one.agent), workstream: text(one.workstream),
-          arc: text(one.arc), part: text(one.part), skill: text(one.skill), stage: text(one.stage), work: text(one.work), id, model: text(one.model), ms: count(one.ms),
+        lines.push({ at: text(one.at), session: text(one.session), agent: text(one.agent), workstream: workstreamKey(one.workstream, folders),
+          arc: arcKey(one.arcType, one.arc), part: text(one.part), skill: text(one.skill), stage: text(one.stage), work: text(one.work), id, model: text(one.model), ms: count(one.ms),
           input: count(tokens.in), cacheRead: count(tokens.cacheRead), cacheWrite: count(tokens.cacheWrite), output: count(tokens.out) });
       } catch { /* a torn last line is skipped */ }
     }
@@ -441,7 +479,7 @@ export function loadedVersions(root: string): Map<string, string[]> {
       try {
         const one = JSON.parse(raw) as Record<string, unknown>;
         const session = text(one.session), version = text(one.pluginVersion);
-        if (one.v === SPDevExWorkspaceTelemetryVersionType.V1 && one.event === SPDevExWorkspaceTelemetryEventType.SESSION_START && session && version && !bySession.has(session))
+        if (one.v === SPDevExWorkspaceTelemetryVersionType.V1 && eventValue(one.event) === SPDevExWorkspaceTelemetryEventType.SESSION_START && session && version && !bySession.has(session))
           bySession.set(session, version);
       } catch { /* a torn line is skipped */ }
     }

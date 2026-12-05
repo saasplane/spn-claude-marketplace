@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/06-blocks.md § Which block a content takes, and how its fence is written
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md § Which block a content takes, and how its fence is written
 //
 // A COMMAND A PAGE SHOWS IS ONE THE COMMAND LINE ACCEPTS TODAY, as decision 046 holds a permission rule to the command table.
 // The table is `refs/commands.md` of each plugin, generated from the commands tree. A `node <name>.ts` line is a form that is gone, and a

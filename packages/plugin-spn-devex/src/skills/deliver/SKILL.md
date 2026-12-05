@@ -1,16 +1,16 @@
 ---
 name: deliver
-description: How a change reaches a running setup - what must be true before a release, what a version means, and what is never part of the payload. Use when publishing a package, cutting a release, promoting a change, or judging whether work is releasable. Stack-agnostic; the domain plugin supplies the release commands and lifecycle bins.
+description: How a change reaches a running setup - the delivery path and the branch targets, what must be true before a release, what a version means, what is never part of the payload, and how a cloud layer is planned and applied. Use when publishing a package, cutting a release, promoting a change, opening a pull request, or judging whether work is releasable. Stack-agnostic; the domain plugin supplies the release commands and lifecycle bins.
 ---
 <!-- spn:restates
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/02-agent/02-skills.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
       "seen": "00d468e8"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/07-deliver.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
       "seen": "8ac74c9d"
     }
   ]
@@ -58,6 +58,20 @@ A published package carries the artifacts that describe it. Generate them at bui
 
 A change reaches a running setup by moving through setups, not by being rebuilt for each one. The artifact promoted is the artifact tested; configuration differs per setup, the build does not. Where a setup needs different behavior, that is configuration read at runtime — never a separate build.
 
+## Branches, promotion and releases
+
+- **A workstream commits on `feat/<NNN>-<subject>` in its worktree set, and one pull request per repository carries it into `develop`.** A commit on `develop`, `qa`, `uat` or `main` is refused, and the branch takes `origin/develop` at the start of each pass and again before each push and each pull request, rebasing where `develop` moved.
+- **A commit subject, a pull request title and a pull request body are written for a developer reviewing on GitHub** (`RULE.DEVEX.FUNCTION.069` · MUST · skill:spn-devex/scm). They say what changed for someone using the code, in the words of the approach page and the preview, and name no workstream, arc, row, order or card number. A commit already pushed is not rewritten to fit this.
+- **Each check runs at the first step that can run it.** The push check runs the offline tiers; the stack tiers run on the pull request into `develop`; a promotion reruns nothing.
+- **The path to `main` is chosen at each promotion** with `spnutils repo promote <to> [--from <branch>]`, a merge commit each time. `main` takes merges from `develop`, `qa`, `uat` or a `hotfix/*`, never from a feature branch. A required job, `promotion-source`, refuses any other head into `qa`, `uat` or `main`, a fork's included, and names `spnutils repo promote`. The agent names the path and asks which branch a change goes to when the developer has not said.
+- **A fix takes its own path.** `hotfix/<subject>` is cut from `main`, `uat` or `qa`, never `develop`, is tested in its own pull request back into its source, and `spnutils repo backmerge <branch>` merges it down to `develop`.
+- **A release is cut only from `main`,** from a clean tree at `origin/main`.
+- **A red required check is fixed, never bypassed.** The checks ruleset has no bypass actor, so nobody merges past a failing check, administrators included.
+
+## A cloud layer, and a branch's path to it
+
+**The environment layer is cloud only.** The machine is one environment, so no local form exists and targeting it locally is refused by name. A cloud change asks the developer each time, in alpha and after: in alpha an apply, a cloud reset or teardown, and a push to spn-infra's main wait for the developer's approval, asked each time. Read the plan before any apply, and never hand-run `tofu apply` or `tofu destroy`; the CLI's own doors are the only way.
+
 ## Lenses
 
 Wear `refs/devex/agent/lenses/infra.md` and `refs/devex/agent/lenses/partner.md` — the release gates are where a surface reduction or an unversioned break is caught last and cheapest.
@@ -77,5 +91,15 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **A version names what is published, never what you are working on** (`RULE.DEVEX.AGENT.129` · MUST · skill:spn-devex/deliver)
 - **The tool is released before the plugins are synced** (`RULE.DEVEX.AGENT.135` · MUST · skill:spn-devex/deliver)
 - **A plugins release that changes the ideate skill, the panel or the card grammar runs the fixed proposal cases first, and does not ship on a failed one** (`RULE.DEVEX.AGENT.169` · MUST · skill:spn-devex/deliver)
+- **The set is five plugins, and `spn-product` is loaded in every world beside `spn-devex`** (`RULE.DEVEX.AGENT.189` · MUST · skill:spn-devex/deliver)
+- **`spnutils repo promote <to> [--from <branch>]` moves a change up** (`RULE.DEVEX.FUNCTION.066` · MUST · skill:spn-devex/deliver)
+- **A release is cut only from `main`** (`RULE.DEVEX.FUNCTION.067` · MUST · skill:spn-devex/deliver)
+- **A commit subject, a pull request title and a pull request body are written for a developer reviewing on GitHub** (`RULE.DEVEX.FUNCTION.069` · MUST · skill:spn-devex/deliver)
+- **The checks are switched off until the cloud runs them** (`RULE.DEVEX.FUNCTION.070` · MUST · skill:spn-devex/deliver)
+- **A `hotfix/<subject>` is cut from `main` for production, or from `uat` or `qa` where only that environment needs the fix, never from `develop`. It merges by a pull request back into the branch it came from, and `spnutils repo backmerge <branch>` then merges it into each permanent branch below that one, in order, down to `develop`** (`RULE.DEVEX.FUNCTION.072` · MUST · skill:spn-devex/deliver)
 - **Nothing lands in a person's own agent settings** (`RULE.DEVEX.FUNCTION.073` · MUST · skill:spn-devex/deliver)
+- **A check that cannot fail is not written** (`RULE.DEVEX.FUNCTION.074` · MUST · skill:spn-devex/deliver)
+- **Every action is pinned by its commit and every image by its digest, with its release written beside it** (`RULE.DEVEX.FUNCTION.075` · MUST · skill:spn-devex/deliver)
+- **The workflows a repository already runs follow the same pinning rule** (`RULE.DEVEX.FUNCTION.076` · MUST · skill:spn-devex/deliver)
+- **A platform's repository runs its checks on the platform's own build runners** (`RULE.DEVEX.FUNCTION.104` · MUST · skill:spn-devex/deliver)
 - **spnutils and the plugin ship on their own trains, so Support 5.50.0 goes out first and plugins 0.89.0 after it** (`RULE.DEVEX.WORKSPACE.343` · MUST · skill:spn-devex/deliver)

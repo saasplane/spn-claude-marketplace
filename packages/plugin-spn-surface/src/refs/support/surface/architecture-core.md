@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/01-surface/06-architecture-core.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/02-surface/06-architecture-core.md",
       "seen": "045e26f1"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/06-architecture-core/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/06-architecture-core/",
       "seen": "eb8c1fad"
     }
   ]
@@ -15,7 +15,7 @@
 
 # Core — The Tokens Every Block Reads
 
-Source of truth: the foundation's Core construct (`docs/02-constructs/02-support/01-surface/06-architecture-core.md`) and its capability chapters (`docs/04-capabilities/02-support/01-surface/06-architecture-core/`), which are **done**: every role, every step of the scale and every type step carries a value there. Core is the sixth of sixteen Surface constructs, and the first of the Architecture group, and names the tokens every block is drawn with.
+Source of truth: the foundation's Core construct (`docs/02-constructs/02-support/02-surface/06-architecture-core.md`) and its capability chapters (`docs/04-capabilities/02-support/02-surface/06-architecture-core/`), which are **done**: every role, every step of the scale and every type step carries a value there. Core is the sixth of sixteen Surface constructs, and the first of the Architecture group, and names the tokens every block is drawn with.
 
 Read this before you ask what a block may read, or before you add a role, a step of the scale, a scale size or an icon.
 

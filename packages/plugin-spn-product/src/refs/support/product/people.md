@@ -1,0 +1,46 @@
+<!-- spn:restates
+{
+  "docs": [
+    {
+      "path": "spn-foundation/docs/02-constructs/02-support/01-product/03-people.md",
+      "seen": "a03601f2"
+    },
+    {
+      "path": "spn-foundation/docs/04-capabilities/02-support/01-product/03-people/",
+      "seen": "1678168d"
+    }
+  ]
+}
+-->
+
+# People — who a product serves, and who decides each area
+
+Write or check a people page. Say who the product is for, and the page, the flow and the goal each get an easy question: does this help that person do their job?
+
+## Terms
+
+| Term | Contract term | What it means |
+| --- | --- | --- |
+| Industry | — | the field a product works in |
+| Audience | — | a kind of person the product serves |
+| Job | — | what an audience comes to the product to get done |
+| Area | — | a part of the work with its own deciders, such as `PRODUCT` or `ENGINEERING` |
+| Decider | `SPDevExRepoDeciders` | a person, named by GitHub login, who decides an area |
+
+## The people a product serves
+
+**A product names its industry, each audience it serves, and the job each audience comes to do** (`RULE.SUPPORT.PRODUCT.007` · MUST · skill:spn-product/brief). Say who sells to whom where an audience is a buyer rather than a user. These pages shape the purpose pages and brief the lenses that review the work.
+
+## The people who decide
+
+**The workspace repository names, for each area, the people who decide it, each by GitHub login, and a card reads its decider from there** (`RULE.SUPPORT.PRODUCT.008` · MUST · skill:spn-product/brief). The list is in the repository's `sprepo.json`; nobody guesses who to ask.
+
+**A decision is added to its register in the workspace repository by pull request** (`RULE.SUPPORT.PRODUCT.009` · MUST · skill:spn-product/review).
+
+A person drawn on a page is an `SPPerson`: a display name, an avatar or a colour behind initials, and a website if they have one.
+
+not decided yet: which areas a new workspace starts with beyond the ones the Team area names.
+
+## Where it stops
+
+It does not say what each person does on the team (the Team area's roles) nor what each audience's pages look like (`journeys.md`).

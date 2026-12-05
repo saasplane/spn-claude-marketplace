@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/04-plugins/01-plugins.md § A plugins release that changes the ideate skill, the panel or the card grammar runs the fixed proposal cases first (RULE.DEVEX.AGENT.169)
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md § A plugins release that changes the ideate skill, the panel or the card grammar runs the fixed proposal cases first (RULE.DEVEX.AGENT.169)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //     node scripts/proposal-cases.mjs [--cwd <the workspace root>]

@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 import { PLUGIN } from "../../../helpers/harness.mjs";
 
 const EVENT = resolve(PLUGIN, "src", "scripts", "events", "pretooluse.ts");
-const KEYS = ["v", "mtype", "id", "at", "ms", "event", "session", "agent", "workstream", "arc", "part", "skill", "stage", "work", "retryOf",
+const KEYS = ["v", "mtype", "id", "at", "ms", "event", "session", "agent", "workstream", "arcType", "arc", "part", "skill", "stage", "work", "retryOf",
   "check", "verdict", "out", "pluginVersion"];
 
 let total = 0, failed = 0;
@@ -43,9 +43,9 @@ console.log("=== spn-infra — every line carries its plugin and the call's work
   };
   execFileSync("node", [EVENT], { input: JSON.stringify(payload), env, encoding: "utf8", cwd: payload.cwd });
   const lines = readFileSync(join(root, ".spndevex", ".debug", "telemetry", "hooks.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
-  same("every line is a v 1 CHECK row with the book's keys, in order", lines.every((l) => JSON.stringify(Object.keys(l)) === JSON.stringify(KEYS) && l.v === 1 && l.mtype === "CHECK" && l.event === "PreToolUse"), true);
+  same("every line is a v 1 CHECK row with the book's keys, in order", lines.every((l) => JSON.stringify(Object.keys(l)) === JSON.stringify(KEYS) && l.v === 1 && l.mtype === "CHECK" && l.event === "PRE_TOOL_USE"), true);
   same("every line has a check name and a PASS verdict", lines.every((l) => typeof l.check === "string" && l.check && l.verdict === "PASS"), true);
-  same("every line carries the work tags", lines.every((l) => l.workstream === "008-plain-language" && l.part === "2p-plugin" && l.agent === "lane-2p" && l.session === "sess-infra"), true);
+  same("every line carries the work tags", lines.every((l) => l.workstream === 8 && l.arcType === "BUILD" && l.arc === 8 && l.part === "2p-plugin" && l.agent === "lane-2p" && l.session === "sess-infra"), true);
   same("a provider's subject is its name and its cloud, structured", lines.some((l) => l.check === "aws"), true);
   same("a cloud-free subject names itself twice", lines.some((l) => l.check === "test-tree-shape"), true);
   same("no whole-run row is written: every row is one check's", lines.some((l) => l.check === "pretooluse" || l.check === "events"), false);

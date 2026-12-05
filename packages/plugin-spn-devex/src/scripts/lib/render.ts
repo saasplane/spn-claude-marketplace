@@ -1,5 +1,5 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § The header · § The blocks · § The shape of a section, on every page kind · § One stylesheet, served in versions
-//           docs/04-capabilities/01-devex/04-workspace/04-docs/02-document.md § Metadata
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The header · § The blocks · § The shape of a section, on every page kind · § One stylesheet, served in versions
+//           docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md § Metadata
 // The chapters are the source of truth. A rule change is edited there first, then here, in the same change.
 //
 // The page, produced from the seat file. The agent authors the markdown; this writes the HTML —

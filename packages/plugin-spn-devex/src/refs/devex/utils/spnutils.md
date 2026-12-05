@@ -2,25 +2,25 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-utils/01-spnutils.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
       "seen": "bea979d8"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-utils/01-spnutils/01-utils.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "seen": "74fef39c"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-utils/01-spnutils/01-utils.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "section": "`infra` — the estate",
       "seen": "cea20733"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-utils/01-spnutils/01-utils.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "section": "The machine's own layout",
       "seen": "844a13da"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/01-workspace/01-workspace.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "section": "The state file has a node for each owner",
       "seen": "e46a5048"
     }

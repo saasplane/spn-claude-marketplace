@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/03-infra/04-resources.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/04-infra/04-resources.md",
       "seen": "bdab51de"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-infra/04-resources/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/04-resources/",
       "seen": "a0adff05"
     }
   ]
@@ -15,7 +15,7 @@
 
 # Estate resources — what a node may declare, and what an app never asks for
 
-**Source of truth:** the foundation book's `docs/02-constructs/02-support/03-infra/04-resources.md` and `docs/04-capabilities/02-support/03-infra/04-resources/`. Read this card as the restatement; the book governs.
+**Source of truth:** the foundation book's `docs/02-constructs/02-support/04-infra/04-resources.md` and `docs/04-capabilities/02-support/04-infra/04-resources/`. Read this card as the restatement; the book governs.
 
 ## What a resource is
 

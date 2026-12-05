@@ -265,7 +265,7 @@ try {
     const data = json(root, "042-time");
     const line = data.stages.find((one) => one.arc === "N001");
     ok("[MKT.SCRIPTS.326] a reply's stage comes from its skill and work: the ideate skill is IDEATE, an execute reply takes it from its work, one with neither has none",
-      line?.stages.IDEATE === 60000 && line.stages.DEVELOP === 60000 && line.stages.TEST === 180000 && line.stages.none === 120000, JSON.stringify(line));
+      line?.stages.IDEATE === 60000 && line.stages.BUILD === 60000 && line.stages.TEST === 180000 && line.stages.none === 120000, JSON.stringify(line));
     ok("[MKT.SCRIPTS.326] a reply before its arc's DECIDED line is planning, the rest executing", line?.phases.planning === 120000 && line.phases.executing === 300000 && line.modelMs === 420000, JSON.stringify(line?.phases));
     const block = data.goBlocks[0];
     const by = (label) => block?.lines.find((one) => one.label === label);
@@ -303,7 +303,7 @@ try {
     const data = json(root, "043-stage");
     const line = data.stages.find((one) => one.arc === "N001");
     ok("[MKT.SCRIPTS.473] a turn with stage DELIVER and no skill prints under DELIVER, and a stored stage wins over the skill", line?.stages.DELIVER === 240000 && line.stages.OPERATE === 60000, JSON.stringify(line?.stages));
-    ok("[MKT.SCRIPTS.473] a row with work and no stage falls back to the work's stage", line?.stages.DEVELOP === 60000, JSON.stringify(line?.stages));
+    ok("[MKT.SCRIPTS.473] a row with work and no stage falls back to the work's stage", line?.stages.BUILD === 60000, JSON.stringify(line?.stages));
     ok("[MKT.SCRIPTS.473] under No stage only a row with no stage, no work and no carried stage", line?.stages.none === 60000, JSON.stringify(line?.stages));
     const printed = typed(root, "show", "043-stage").out;
     ok("[MKT.SCRIPTS.473] the printed table holds the DELIVER column", /DELIVER/.test(printed) && /No stage/.test(printed), printed);
@@ -349,7 +349,7 @@ try {
 
   console.log("\n=== compare — two plugin versions, before and after (MKT.SCRIPTS.476)");
   {
-    const turn = (id, session, extra = {}) => reply({ turn: id, at: "2026-10-24T09:00:00Z", session, workstream: "047-cmp", arc: "N001", part: "code-spn-x-1", work: "CODE", stage: "DEVELOP", ...extra });
+    const turn = (id, session, extra = {}) => reply({ turn: id, at: "2026-10-24T09:00:00Z", session, workstream: "047-cmp", arc: "N001", part: "code-spn-x-1", work: "CODE", stage: "BUILD", ...extra });
     writeFileSync(join(telemetry, "usage.jsonl"), [turn("c1", "sA"), turn("c2", "sA"), turn("c3", "sB"), turn("c4", "sB", { part: null, work: null, stage: null })].join("\n") + "\n");
     const loaded = (id, session, pluginVersion) => JSON.stringify({ v: 1, mtype: "CHECK", id, event: "SessionStart", at: "2026-10-24T08:59:00Z", session, agent: null, workstream: null, arc: null,
       part: null, skill: null, stage: null, work: null, retryOf: null, check: "orientation", verdict: "PASS", ms: 5, out: 2000, pluginVersion });
@@ -357,10 +357,10 @@ try {
     const both = JSON.parse(typed(root, "compare", "0.41.0", "0.42.0", "--json").out);
     const kind = (reading, key) => reading.parts.find((one) => one.key === key);
     ok("[MKT.SCRIPTS.476] two versions that two sessions loaded print both, each with its windows", both.versions.join() === "0.41.0,0.42.0" && both.readings.every((one) => one.windows === 1), JSON.stringify(both.versions));
-    ok("[MKT.SCRIPTS.476] each reading holds the replies by kind of part, and the stage's model minutes", kind(both.readings[0], "CODE")?.replies === 2 && kind(both.readings[1], "CODE")?.replies === 1 && both.readings[0].stages.DEVELOP === 120000, JSON.stringify(both.readings));
+    ok("[MKT.SCRIPTS.476] each reading holds the replies by kind of part, and the stage's model minutes", kind(both.readings[0], "CODE")?.replies === 2 && kind(both.readings[1], "CODE")?.replies === 1 && both.readings[0].stages.BUILD === 120000, JSON.stringify(both.readings));
     const change = both.difference.parts.find((one) => one.key === "CODE");
     ok("[MKT.SCRIPTS.476] the difference is the second less the first, in model time, tokens and money per kind of part", change?.modelMs === -60000 && change.tokens === -6400 && change.money < 0, JSON.stringify(both.difference.parts));
-    ok("[MKT.SCRIPTS.476] and in the hook bytes carried and in the stage minutes", both.difference.stagesMs.DEVELOP === -60000 && typeof both.difference.carried === "number", JSON.stringify(both.difference));
+    ok("[MKT.SCRIPTS.476] and in the hook bytes carried and in the stage minutes", both.difference.stagesMs.BUILD === -60000 && typeof both.difference.carried === "number", JSON.stringify(both.difference));
     const printed = typed(root, "compare", "0.41.0", "0.42.0").out;
     ok("[MKT.SCRIPTS.476] the printed form names both versions and the difference", /Plugin 0\.41\.0/.test(printed) && /Plugin 0\.42\.0/.test(printed) && /Difference, 0\.42\.0 less 0\.41\.0/.test(printed) && /Hook bytes carried/.test(printed), printed);
     const refused = typed(root, "compare", "0.41.0", "9.9.9");

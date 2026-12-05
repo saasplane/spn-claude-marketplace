@@ -58,7 +58,7 @@ console.log("=== the reader — the shapes that break a pattern");
   ok("`=>` in a prop is code, and the attributes after it are read",
     arrow?.attrs.map((attr) => attr.name).join(" ") === "anchor variant label", JSON.stringify(arrow?.attrs));
   ok("a spread may carry what a tag seems to lack, so `CUSTOM` beside one is not noted",
-    !rulesOf(page("    <DSBadge {...tagProps} color={DSColorType.CUSTOM} label=\"Tag\" />")).includes("custom-no-colour"));
+    !rulesOf(page("    <DSBadge {...tagProps} color={DSColorType.CUSTOM} label=\"Tag\" />")).includes("custom-no-color"));
   const template = page("    <DSBadge label={`${name}'s ${count > 1 ? 'items' : 'item'}`} variant={DSVariantType.SOLID} />");
   ok("a template literal with a quote and a `>` inside is stepped over", rulesOf(template).includes("badge-solid"));
   ok("a ternary of two `SOLID` is two branches of one condition, and gets no note", !rulesOf(page(
@@ -94,7 +94,7 @@ const PAIRS = [
   ["hand-set-look", "RULE.SUPPORT.APPS.150",
     "    <DSButton className=\"ds:mt-2 ds:px-4 ds:bg-red-500 ds:rounded-lg\" label=\"Go\" />",
     "    <DSButton className=\"ds:mt-2\" label=\"Go\" />"],
-  ["custom-no-colour", "RULE.SUPPORT.SURFACE.382",
+  ["custom-no-color", "RULE.SUPPORT.SURFACE.382",
     "    <DSBadge label=\"VIP\" color={DSColorType.CUSTOM} />",
     "    <DSBadge label=\"VIP\" color={DSColorType.CUSTOM} customColor={tag.color} />"],
   ["header-one-main", "RULE.SUPPORT.SURFACE.390",

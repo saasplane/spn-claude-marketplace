@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § The arc · § A step row says where, what work, and how · § Say what you opened, and know when to wait for the answer · § Stopping in the middle is a handover · § A prompt while an arc runs
-//           docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § The approach document
-//           docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md § The reply while work runs shows what needs you, then what moved
-//           docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § A card is only for what the rules leave open
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The arc · § A step row says where, what work, and how · § Say what you opened, and know when to wait for the answer · § Stopping in the middle is a handover · § A prompt while an arc runs
+//           docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The approach document
+//           docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md § The reply while work runs shows what needs you, then what moved
+//           docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A card is only for what the rules leave open
 //           RULE.DEVEX.WORKSPACE.486, a question is named Q<n> and a suggestion S<n>, with a capital letter, wherever a person reads it
 //           RULE.DEVEX.WORKSPACE.206, a close is a milestone, and the agent writes its message before it asks, or right after it closes on a standing grant
 //           RULE.DEVEX.WORKSPACE.499, a run in flight never ends the coordinator's turn while unlocked work is open
-//           docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § A new window by presence
+//           docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A new window by presence
 // The chapters are the source of truth. A rule change is edited there first, then here, in the same change.
 //
 // The Stop checks. They read what the turn is about to leave behind, and warn — never refuse, because

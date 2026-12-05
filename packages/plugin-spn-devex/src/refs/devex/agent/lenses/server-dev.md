@@ -2,16 +2,16 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
       "seen": "8169b106"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/03-module/01-server/README.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/README.md",
       "seen": "c8ffabd9"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/07-comments/README.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/07-comments/README.md",
       "seen": "57e8804a"
     }
   ]

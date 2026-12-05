@@ -1,5 +1,5 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § A review's findings and the developer's corrections are records
-//           docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md § The agent loads what the work needs
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A review's findings and the developer's corrections are records
+//           docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md § The agent loads what the work needs
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //   spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind>

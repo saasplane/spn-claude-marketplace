@@ -6,25 +6,25 @@ description: Decide what a node IS, and design a requirement inside that shape -
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/02-agent/02-skills.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
       "seen": "00d468e8"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/03-ideate.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
       "seen": "d4e2fa97"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
       "seen": "b8b710da"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/08-stylesheet.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
       "section": "The outline is fixed for an argument and borrowed for an explanation",
       "seen": "2c6b68b6"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/06-blocks.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "A page is written in two passes",
       "seen": "b428fcc6"
     }
@@ -247,6 +247,12 @@ When the arc changes code, the idea is worked in the code itself, one connected 
 6. **A proposal carries its preview.** It shows a code preview for apps code or a journey for a flow, and its row of the work map says what the block holds ([`refs/devex/agent/work-map.md`](../../refs/devex/agent/work-map.md); the agent chapter's section *The agent loads what the work needs*).
 7. **Shape a first proposal by the agent chapter's eight rules,** in its section *A proposal shows its choice as a preview, and the first one follows eight rules*. They are stated there once; this step points at them and does not restate them.
 
+## A discussion keeps one proposal page
+
+**While a shape is discussed, there is one proposal page and no other.** At the first proposal of a discussion the agent writes one proposal page and changes it in place after every answer: a superseded line is rewritten, never followed by a note that it is superseded, and each point reads decided, proposed or open. The page always carries the full detail (each decision, its shape, its commands and its open points), and a reply picks the depth the developer asked for: a summary with one line and a status for each section, one section in full, or the whole page. A reply that shows the whole proposal is the page's own text, never a fresh summary written from memory, and the page is never thinned to match a short reply. When the work starts, the arcs and the workstream are made from the page.
+
+Read `refs/devex/workspace/workstream.md` for where the page lives and how the arcs are made from it.
+
 ## While the shape is discussed, a find stays on the ideate arc
 
 **A find is a section of the ideate arc's preview, with its facts and its cards on the ideate arc, and no build arc opens until the ideate arc proposes it** (`RULE.DEVEX.WORKSPACE.519` · MUST · skill:spn-devex/ideate). `workstream arc edit` refuses a numbered arc the ideate arc has not proposed, unless the developer's own words in `--note` open it; its refusal says the line stays in How until then.
@@ -270,10 +276,23 @@ When the arc changes code, the idea is worked in the code itself, one connected 
 - **The agent shortens a view's words for the card, and keeps its name and its meaning** (`RULE.DEVEX.AGENT.123` · MUST · skill:spn-devex/ideate)
 - **Ideation writes each change as a patch from the moment you ask for an arc or a preview to be prepared, and never while a shape is only discussed** (`RULE.DEVEX.AGENT.176` · MUST · skill:spn-devex/ideate)
 - **A panel's reply opens with its verdict, in one of the three words: Pass, Pass with advice or Blocked** (`RULE.DEVEX.AGENT.181` · MUST · skill:spn-devex/ideate)
+- **The agent covers a function a team lacks by wearing its lenses, and says which it wore** (`RULE.DEVEX.AGENT.184` · MUST · skill:spn-devex/ideate)
+- **One proposal is kept current while a shape is discussed** (`RULE.DEVEX.AGENT.185` · MUST · skill:spn-devex/ideate)
+- **A review walk shows the current item whole, with a one-line tally** (`RULE.DEVEX.AGENT.186` · MUST · skill:spn-devex/ideate)
+- **A change is shown as a diff against what is there today** (`RULE.DEVEX.AGENT.187` · MUST · skill:spn-devex/ideate)
 - **spec-first** (`RULE.DEVEX.FUNCTION.007` · MUST · skill:spn-devex/ideate)
 - **`IDEATE` decides the shape, and designing a requirement inside that shape is part of it** (`RULE.DEVEX.FUNCTION.016` · MUST · skill:spn-devex/ideate)
-- **The DevEx stages are eight, and this phase covers both deciding a node's shape and designing a requirement inside it** (`RULE.DEVEX.FUNCTION.062` · MUST · skill:spn-devex/ideate)
+- **The DevEx stages are seven, and this phase covers both deciding a node's shape and designing a requirement inside it** (`RULE.DEVEX.FUNCTION.062` · MUST · skill:spn-devex/ideate)
 - **A partner's or developer's idea is unfolded in one order, the one their own words lead** (`RULE.DEVEX.FUNCTION.098` · MUST · skill:spn-devex/ideate)
+- **A stage is a step of the lifecycle, and a function is a discipline of the team; the two are never one list** (`RULE.DEVEX.TEAM.001` · MUST · skill:spn-devex/ideate)
+- **SaaS Plane serves the functions that build the product, and no others** (`RULE.DEVEX.TEAM.003` · MUST · skill:spn-devex/ideate)
+- **A lens names the measures its function is judged by, so a review says which one a change moves, and which way** (`RULE.DEVEX.TEAM.004` · MUST · skill:spn-devex/ideate)
+- **A measure lives in four places, and each place holds one thing** (`RULE.DEVEX.TEAM.005` · MUST · skill:spn-devex/ideate)
+- **Who decides each area is read from the workspace repository, and a card is routed to its decider** (`RULE.DEVEX.TEAM.008` · MUST · skill:spn-devex/ideate)
+- **A person carries no role flag, and nothing in the platform reads one** (`RULE.DEVEX.TEAM.009` · MUST · skill:spn-devex/ideate)
+- **A view from one of those lenses, in a card or a review, names the measure it moves and which way, or says it moves none** (`RULE.DEVEX.TEAM.013` · MUST · skill:spn-devex/ideate)
+- **When the agent covers a function the team lacks, the work it touches names the lens it wore** (`RULE.DEVEX.TEAM.015` · MUST · skill:spn-devex/ideate)
+- **A card names its area, and the agent reads that area's decider from the workspace before it asks, where [RULE.DEVEX.TEAM.008](../../../02-constructs/01-devex/02-team/02-roles.md) says deciders are read** (`RULE.DEVEX.TEAM.017` · MUST · skill:spn-devex/ideate)
 - **A step acting on a set carries that set** (`RULE.DEVEX.WORKSPACE.064` · MUST · skill:spn-devex/ideate)
 - **`migrations/` earns you none either** (`RULE.DEVEX.WORKSPACE.086` · MUST · skill:spn-devex/ideate)
 - **The agent picks the form of a preview, and your word overrides it** (`RULE.DEVEX.WORKSPACE.201` · MUST · skill:spn-devex/ideate)

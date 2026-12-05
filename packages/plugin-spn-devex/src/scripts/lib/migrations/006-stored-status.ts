@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § An arc's status is one of six, stored or worked out · § The agent's steps carry their own states · § The formats
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An arc's status is one of six, stored or worked out · § The agent's steps carry their own states · § The formats
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // Migration 006: each arc of an open or backlog workstream kept as data comes to `schemaVersion` 2

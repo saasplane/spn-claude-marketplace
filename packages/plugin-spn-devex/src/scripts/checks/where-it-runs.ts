@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/01-workspace/01-workspace.md § The worktree set
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md § The worktree set
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // Two refusals about where a command that converges something runs, read from the command's words (a `cd` moves the folder):

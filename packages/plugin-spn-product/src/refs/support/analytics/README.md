@@ -1,0 +1,27 @@
+<!-- spn:restates
+{
+  "docs": [
+    {
+      "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/README.md",
+      "seen": "36a0423c"
+    }
+  ]
+}
+-->
+
+# Analytics — the seam a product's numbers pass through
+
+Read this before you write a goal, name a measure or ask what may be counted. This plugin carries Analytics' few refs for Product's sake, until the analytics workstream decides where they live: the shape of a figure, the record event, consent, and the standard measures.
+
+**This domain states the seam, and no analytics module exists in 042.** The contract's types are decided and a module's live figures need nothing more. History, saved dashboards, exports and the warehouse wait for the analytics module.
+
+| Ref | Holds |
+| --- | --- |
+| [`shape.md`](shape.md) | a catalogue, a query, an answer in columns, and the charts and widgets that draw it |
+| [`events.md`](events.md) | what a module reports when one of its records changes |
+| [`consent.md`](consent.md) | what may be counted about a person, and what is not decided |
+| [`measures.md`](measures.md) | the standard measures, one word each, which a goal names |
+
+**Not carried here:** the sources' two hooks, what a module ships, and the warehouse provider. They concern a module being built and belong to the apps plugin's side of the book. Analytics does not run a product analytics tool and does not watch servers: observability belongs to Infra, and billing's usage to billing's module.
+
+Read `shape.md` first. A goal's measure is `measures.md`; `../product/goals.md` sets the target.

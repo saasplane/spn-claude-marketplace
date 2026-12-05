@@ -1,6 +1,6 @@
 // The corpus check's verdict store, in `~/.saasplane/cache/plugins/spn-devex/corpus/`: one immutable file per verdict,
 // named by the content it describes, shared safely by every window on the machine. The rule it
-// follows is spn-foundation `docs/02-constructs/01-devex/02-agent/04-plugins.md` § The shape of a
+// follows is spn-foundation `docs/02-constructs/01-devex/03-agent/04-plugins.md` § The shape of a
 // plugin: a plugin's state lives in the machine store, never in the shared `.spndevex/` folder.
 
 import { createHash, randomBytes } from "node:crypto";
@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { missingHomeLine, roomPath } from "./machine-home.ts";
+import { POCKET } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 
 /**
  * The one way to move the store, and it exists for the plugin's own tests and measurements only.
@@ -74,7 +75,7 @@ function sleep(ms: number): void {
  * Every file under `dir` fed into `hash`, sorted by relative path, as path, size and bytes.
  *
  * Content, never modification times: a `touch` changes nothing a tool reads, and two checkouts
- * holding the same bytes should share one verdict. Dot-files, `node_modules`, `.git` and `dist` are
+ * holding the same bytes should share one verdict. Dot-files, `node_modules`, `.git`, `dist`, `content` and `artifacts` are
  * skipped. Returns false when the walk passed `limit` files, which makes the subject uncacheable
  * rather than cached from a partial read.
  */
@@ -84,7 +85,7 @@ export function hashFiles(hash: ReturnType<typeof createHash>, dir: string, limi
     let entries: string[];
     try { entries = readdirSync(at); } catch { return true; }
     for (const entry of entries) {
-      if (entry.startsWith(".") || entry === "node_modules" || entry === "dist") continue;
+      if (entry.startsWith(".") || entry === "node_modules" || entry === "dist" || entry === "content" || entry === POCKET.artifacts) continue;
       const full = join(at, entry);
       let st;
       try { st = statSync(full); } catch { continue; }

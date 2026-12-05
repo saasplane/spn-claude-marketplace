@@ -6,60 +6,60 @@ description: What proves a behaviour, at which tier, and what a passing suite do
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/02-agent/02-skills.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
       "seen": "00d468e8"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/05-test.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
       "seen": "bcf1ada3"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/05-test.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
       "section": "Case ids — Which case carries an id",
       "seen": "62048c29"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/05-test.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
       "section": "Phase duty — What the phase owes",
       "seen": "630b9bd2"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/06-tests/README.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
       "section": "A case title carries the id and the sentence",
       "seen": "e5e10894"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/06-tests/README.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
       "section": "Code coverage is reported, never enforced",
       "seen": "64be0e7c"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/06-tests/README.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
       "section": "The selective loop — what runs while work is under way",
       "seen": "a48ae7c9"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/10-providers/ts/13-tests.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/13-tests.md",
       "section": "Coverage — how the model is rendered here",
       "seen": "53abf69c"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-infra/02-packages/02-tests.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/02-packages/02-tests.md",
       "section": "One entry, and one printer",
       "seen": "d697a45a"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/03-tree.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
       "section": "How — guides: steps, and nothing proven",
       "seen": "511321f3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "An order is one delegated execution, and every order follows the same rules",
       "seen": "662b9a27"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/06-tests/README.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
       "section": "When a whole tier runs",
       "seen": "e7e72e51"
     }

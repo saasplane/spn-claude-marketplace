@@ -1,5 +1,5 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § Reports and templates
-//           docs/04-capabilities/01-devex/04-workspace/04-docs/02-document.md § Metadata
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § Reports and templates
+//           docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md § Metadata
 // The chapters are the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // Measure a report again and write its numbers into its page.

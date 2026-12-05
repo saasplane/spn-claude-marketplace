@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § An arc's status is one of six, stored or worked out · § The formats · § Open and backlog workstreams follow the standard as it moves
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An arc's status is one of six, stored or worked out · § The formats · § Open and backlog workstreams follow the standard as it moves
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // Migration 004: rows that were design work take the kind `design` (RULE.DEVEX.WORKSPACE.278), as the command gives it

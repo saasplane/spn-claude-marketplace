@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § A major release is agreed while the arc is planned (RULE.DEVEX.WORKSPACE.069)
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A major release is agreed while the arc is planned (RULE.DEVEX.WORKSPACE.069)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // WHAT IT CATCHES. A release the developer never agreed to, at a version that cannot be taken back.

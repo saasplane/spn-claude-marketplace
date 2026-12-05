@@ -1,6 +1,6 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § `How` ends in Cycles, and the arcs are the state
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § `How` ends in Cycles, and the arcs are the state
 //           RULE.DEVEX.WORKSPACE.487, an approach page reads Why, What, Plan, How, Open, Deferred, and Plan lists the arcs at `approach.html#arcs`
-//           docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § An arc's status is one of six, stored or worked out
+//           docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An arc's status is one of six, stored or worked out
 // The chapters are the source of truth; a rule change is edited there first, then here.
 //
 // A workstream's arcs table (the page's *Plan* section; the command keeps its name, `docs cycles`), read from its arcs' data (`arcs/N<nnn>/state.json`): one row per arc, in

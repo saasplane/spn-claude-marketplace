@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md § The reply as a teammate,
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md § The reply as a teammate,
 //           which speaks a partner's words (RULE.DEVEX.AGENT.160) and sets a product choice beside its trade-off (RULE.DEVEX.AGENT.161).
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //

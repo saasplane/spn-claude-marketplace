@@ -15,7 +15,8 @@ const ok = (label, condition, detail = "") => {
   failed += 1;
   console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`);
 };
-const json = (path) => JSON.parse(readFileSync(path, "utf8"));
+import { arcFromWire, lineFromWire } from "../../../../../src/scripts/lib/workstream-wire.ts";
+const json = (path) => { const one = JSON.parse(readFileSync(path, "utf8")); return path.endsWith("state.json") ? arcFromWire(one) : one; };
 
 const BLOCK = {
   subject: "probe-reach", goal: "The probe reaches every partner.", whyNow: "Partners ask for it every week.",
@@ -126,11 +127,11 @@ console.log("\n=== close: an unfinished plan refuses it");
   writeFileSync(arcFile, JSON.stringify({ ...arcData, rows: arcData.rows.map((row) => ({ ...row, state: "landed" })) }, null, 2));
   // THE RETROSPECTIVE'S OWN SUGGESTIONS HOLD THE CLOSE (RULE.DEVEX.WORKSPACE.489): the first close raises them and refuses; the developer decides them; the next passes.
   const first = cli(root, ["workstream", "close", "031"]);
-  const raisedNow = readFileSync(suggestionsFile, "utf8").trim().split("\n").map((line) => JSON.parse(line)).filter((one) => one.title.startsWith("Retrospective · ") && one.state === "raised");
+  const raisedNow = readFileSync(suggestionsFile, "utf8").trim().split("\n").map((line) => lineFromWire("suggestions.jsonl", JSON.parse(line))).filter((one) => one.title.startsWith("Retrospective · ") && one.state === "raised");
   ok("[MKT.SCRIPTS.432] the retrospective's own raised suggestions refuse the close that raised them, naming each, and nothing moves",
     first.code === 1 && raisedNow.length >= 1 && raisedNow.every((one) => first.out.includes(`S${one.id.slice(1)} `)) && first.out.includes("RULE.DEVEX.WORKSPACE.489") && !existsSync(closed) && existsSync(ws), first.out);
   const countBefore = readFileSync(suggestionsFile, "utf8").trim().split("\n").length;
-  suggest(readFileSync(suggestionsFile, "utf8").trim().split("\n").map((line) => ({ ...JSON.parse(line), state: "decided" })));
+  suggest(readFileSync(suggestionsFile, "utf8").trim().split("\n").map((line) => ({ ...lineFromWire("suggestions.jsonl", JSON.parse(line)), state: "decided" })));
   const done = cli(root, ["workstream", "close", "031"]);
   const keptTitles = existsSync(join(closed, "suggestions.jsonl")) ? readFileSync(join(closed, "suggestions.jsonl"), "utf8").trim().split("\n").length : -1;
   ok("[MKT.SCRIPTS.432] once the developer has decided them the next close raises none again and passes", done.code === 0 && keptTitles === countBefore, `${keptTitles} ${countBefore}\n${done.out}`);

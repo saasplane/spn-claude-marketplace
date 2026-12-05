@@ -2,27 +2,27 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The approach document — a workstream's, never a repository's",
       "seen": "e4f15726"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "A card is only for what the rules leave open",
       "seen": "49db021f"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The reply while work runs shows what needs you, then what moved",
       "seen": "303f59ac"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "A proposal shows its choice as a preview, and the first one follows eight rules",
       "seen": "b7706e01"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "Questions are records, and every card is one rendered",
       "seen": "b5dc9396"
     }
@@ -32,7 +32,7 @@
 # Decision cards — the shape, and where it is defined
 
 **The book owns this grammar.** It is stated in the foundation's
-`docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md`, under *The approach document — a workstream's, never a repository's* → `Open`, and
+`docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md`, under *The approach document — a workstream's, never a repository's* → `Open`, and
 several of its clauses are **MUST**. This file exists because the plugins ship without the
 book beside them. It restates the grammar for an agent that cannot open that chapter, and it
 must be kept in step with it. **When the two disagree, the book wins.**

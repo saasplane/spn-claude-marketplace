@@ -2,12 +2,12 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/01-surface/07-architecture-components.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/02-surface/07-architecture-components.md",
       "section": "The choice table",
       "seen": "5c7c26f4"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/02-agent/04-plugins.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/04-plugins.md",
       "section": "Apps into Surface",
       "seen": "fa81624b"
     }
@@ -50,6 +50,7 @@ Run the `design` skill. It names the surface category first: MARKETING (a Visito
 | the panels | which parts are framed, a panel's parts, the card and the section | `architecture-containers.md` |
 | the tasks | the six parts of a pattern, the task patterns and the six task states | `standards-interaction.md` |
 | the blocks: widgets | the card widget and what a widget holds | `architecture-widgets.md` |
+| the tokens | the one name of each token, its family and its tier: the book's token spec, which this plugin carries at `refs/specs/surface/tokens/sptokens.json` | `refs/specs/surface/tokens/` |
 | the blocks: units and their props | the choice tables, through `spn-surface unit show <Unit>` | route 3 |
 
 With the Figma connector in the window, the skill draws the tree in Figma (`skills/design/steps/draw.md`).
@@ -73,7 +74,7 @@ Read the page beside its tree, in the same order: route 1's pattern, its spec at
 
 ## 5. Change the design library
 
-Run the `design` skill's library step, `skills/design/steps/change-library.md`, through the Figma connector.
+Run the `library` skill, whose change step is `skills/library/steps/change-library.md`, through the Figma connector.
 
 | What it settles | Ref |
 | --- | --- |

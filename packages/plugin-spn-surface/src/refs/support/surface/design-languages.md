@@ -2,7 +2,7 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/12-language-design-language/01-common/01-design-language.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
       "seen": "06edf22c"
     }
   ]
@@ -11,7 +11,7 @@
 
 # Design Languages — One Look for a Whole Site or App
 
-Source of truth: the foundation's design languages chapter (`docs/04-capabilities/02-support/01-surface/12-language-design-language/01-common/01-design-language.md`), a chapter of the Design Language construct, of Surface's Language group. The kinds a language picks from are the Surface Catalogue's, and every product language extends `base`, Surface's own, which this plugin carries in `refs/specs/surface/languages/base/` beside the catalogue's folder.
+Source of truth: the foundation's design languages chapter (`docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md`), a chapter of the Design Language construct, of Surface's Language group. The kinds a language picks from are the Surface Catalogue's, and every product language extends `base`, Surface's own, which this plugin carries in `refs/specs/surface/languages/base/` beside the catalogue's folder.
 
 Read this before you build or review a page of a site, and before you make a design language for an app. The container kinds of a site decide where a section's emphasis goes; the design language decides how it looks, and keeps it the same on every page. With nothing to tie the sections together, each page picks its own backgrounds, frames and pictures, and the pages look like they came from different hands.
 
@@ -60,7 +60,7 @@ The groups and parts are the language's outline and the outline of its samples. 
 - **A language's samples read as a real product, drawn from its data** (`RULE.SUPPORT.SURFACE.648` · MUST · skill:spn-surface/design). A record carries the media its type has, each a picture `{ caption, ratio }` listed in `assets/sources.json`: a logo and a wide logo on an Org, a banner on an Org and on an Item, an avatar on a Person and on a Review, a picture on a Category. A mark, an icon on a tinted square, is never a logo, and a proof strip draws logo images or wide logos alone. A page carries the counts that read as real: 5 to 8 logos, 3 to 6 testimonials, 3 plans with an 8 to 12 row comparison, 5 to 9 FAQ, 3 or 4 stats, 4 KPI cards, 5 or 6 table rows, 6 to 9 posts, a team of 6 to 8. The marketing words are data, by section, each item with its icon, picture and link. Pages, containers and widgets draw from that data, never from placeholder words, and a section is composed from design-system components where no one unit fits, so no section has to be a `DSFeature`. A thin page shows none of these gaps: text-only logos, initials for people, a card with no cover, a hero with no visual, no stats band, identical icons, a pricing page of cards only, a short FAQ, a missing signature section, a table under 5 rows, a flat settings form.
 - **No part holds a pointer in place of its rule, and a part with nothing of the app's own names the design system's default it follows** (`RULE.SUPPORT.SURFACE.590` · MUST · skill:spn-surface/design). A part the language sets holds the choice; one it leaves to the design system has the status `DEFAULT` and names the default; one it does not use has `NONE`. `spn-surface language check` refuses a part whose words are a pointer alone, such as *Decided in the hiring arc.*
 - **A sample page draws each drawing in a frame that scales it whole and carries the app's own tokens** (`RULE.SUPPORT.SURFACE.591` · MUST · skill:spn-surface/design). A drawing placed at a width of its own making with no token map draws black fills and overlapping units.
-- **A review of a site, and an arc's final re-check of one, walks every page of the live site at a phone, a tablet and a desktop width, in light and dark, by computed values** (`RULE.SUPPORT.SURFACE.592` · MUST · skill:spn-surface/design), with `skills/design/scripts/site-walk.mjs`.
+- **A review of a site, and an arc's final re-check of one, walks every page of the live site at a phone, a tablet and a desktop width, in light and dark, by computed values** (`RULE.SUPPORT.SURFACE.592` · MUST · skill:spn-surface/design), with `skills/review/scripts/site-walk.mjs`.
 - **A reference site is read into the same parts.** One reference read for each site, written from the reference template, records part by part what the site does, the values measured from it, our choice, and whether that choice is MAPPED, a GAP in the design system or NOT_TAKEN. The construct's references compare each site with the language part by part.
 
 - **A backdrop may move, and stands still for a visitor who asked for reduced motion** (`RULE.SUPPORT.SURFACE.444` · MUST · skill:spn-surface/design). The visitor's setting outranks the interaction style, and the backdrop stands still too where the app's own motion setting is off.

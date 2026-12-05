@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-utils/01-spnutils/02-delivery.md § The three permission tiers
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md § The three permission tiers
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // A refusal with the plain form: a Bash call the workspace's floor would send for approval only by its

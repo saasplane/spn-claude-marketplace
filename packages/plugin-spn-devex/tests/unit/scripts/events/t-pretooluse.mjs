@@ -650,7 +650,7 @@ console.log("\n=== pretooluse — the chain's cost per call");
   const refused = call(generated("sb-pre-1", WORKSPACE), WORKSPACE);
   const lines = sendbacks().slice(before);
   check("[MKT.HOOKS.343] a refusal the hook says writes one CHECK row, verdict DENY, with the event and the check",
-    refused.includes("deny") && lines.length === 1 && lines[0].event === "PreToolUse" && lines[0].check === "generated-file"
+    refused.includes("deny") && lines.length === 1 && lines[0].event === "PRE_TOOL_USE" && lines[0].check === "generated-file"
       && lines[0].session === "sb-pre-1" && lines[0].v === 1 && lines[0].mtype === "CHECK" && !("finding" in lines[0]), `${refused.slice(0, 120)} · ${JSON.stringify(lines)}`);
   const mid = sendbacks().length;
   call({ tool_name: "Bash", session_id: "sb-pre-2", cwd: WORKSPACE, tool_input: { command: "git status --short" } }, WORKSPACE);

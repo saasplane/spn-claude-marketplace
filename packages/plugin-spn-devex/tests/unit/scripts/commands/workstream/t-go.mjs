@@ -8,6 +8,7 @@ import { writeSwitch, telemetryFolder } from "../../../../../../plugin-support-l
 import { arcData, cli, ownPlugins, dataWorkspace as bareWorkspace, put } from "../../../../helpers/workstream-fixture.mjs";
 
 // `go write` finds the passes through installed_plugins.json: this repository's own refs speak, never the installed copy.
+import { arcFromWire, lineFromWire } from "../../../../../src/scripts/lib/workstream-wire.ts";
 const putBackConfig = ownPlugins();
 
 // `go write` reads the workspace map and refuses a repository it cannot place: spn-x is placed here as a GENERAL repository
@@ -28,7 +29,7 @@ const ok = (label, condition, detail = "") => {
   failed += 1;
   console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`);
 };
-const json = (path) => JSON.parse(readFileSync(path, "utf8"));
+const json = (path) => { const one = JSON.parse(readFileSync(path, "utf8")); return path.endsWith("state.json") ? arcFromWire(one) : one; };
 
 const rows = [
   { id: "1", parent: "N001", title: "write the book", kind: "change", repo: "spn-x", work: "DOCS", blockedBy: [], touches: ["spn-x:docs"], state: "waiting", entries: ["E1"] },

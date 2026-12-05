@@ -926,7 +926,7 @@ export function parkedLines(root: string, named: number = PARKED_NAMED): string[
       if (!line.trim()) continue;
       let one: Record<string, unknown>;
       try { one = JSON.parse(line); } catch { continue; }
-      if (one.state !== "parked" || one.changesWork !== true) continue;
+      if (String(one.state ?? one.status ?? "").toLowerCase() !== "parked" || one.changesWork !== true) continue;
       const title = String(one.title ?? "").replace(/\s+/g, " ").trim();
       found.push(`Parked, changes your work: ${numbered(folder)[0] || folder} S${String(one.id).replace(/^s/, "")} "${title.length > PARKED_TITLE ? `${title.slice(0, PARKED_TITLE - 1)}…` : title}"`);
     }

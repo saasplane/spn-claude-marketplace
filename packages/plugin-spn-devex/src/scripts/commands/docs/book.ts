@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § In an arc that keeps a sheet, a row lands on a run of its tests
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § In an arc that keeps a sheet, a row lands on a run of its tests
 // The chapter is the source of truth; a rule change is edited there first, then here.
 //
 // The book check over the whole book: every chapter's parentheses read, name a level and name a holder that exists.

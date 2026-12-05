@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § Overviews kept in step
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § Overviews kept in step
 // The chapter is the source of truth; a rule change is edited there first, then here.
 //
 // An overview records the construct pages it summarises, each with the seen hash of its seat file

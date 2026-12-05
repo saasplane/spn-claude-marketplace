@@ -82,8 +82,8 @@ export function answeredCardsIn(text: string, workstream: string, where: string)
   for (const line of text.split("\n")) {
     if (!line.trim()) continue;
     try {
-      const one = JSON.parse(line) as { id?: string; title?: string; state?: string; answer?: { key?: string | null; words?: string } };
-      if (one.state !== "answered" || !one.id) continue;
+      const one = JSON.parse(line) as { id?: string; title?: string; state?: string; status?: string; answer?: { key?: string | null; words?: string } };
+      if ((one.state ?? one.status)?.toLowerCase() !== "answered" || !one.id) continue;
       const key = one.answer?.key ? ` (answered ${one.answer.key})` : "";
       out.push({ kind: "card", id: `${workstream}/${one.id.toUpperCase()}`, text: `${one.title ?? ""}${key} ${one.answer?.words ?? ""}`.trim(), where });
     } catch { /* a line that is no record */ }

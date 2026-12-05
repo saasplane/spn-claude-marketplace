@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § The guide page — stages, and steps that number themselves
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The guide page — stages, and steps that number themselves
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // A guide's page, produced from its markdown: the command reads the guide and places what it finds.

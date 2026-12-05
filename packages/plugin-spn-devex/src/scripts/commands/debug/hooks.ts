@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/01-agent/01-agent.md § The cost of a window is
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md § The cost of a window is
 // read from telemetry, never from a transcript. The chapter is the source of truth; a rule change is edited there
 // first, then here, in the same change.
 //
@@ -18,7 +18,7 @@ import { type Action, FLAG, UsageFault, readWords } from "../../../../../plugin-
 import { logFiles, telemetryFolder } from "../../../../../plugin-support-lib/src/lib/debug-store.ts";
 import { workspaceRoot } from "../../../../../plugin-support-lib/src/lib/timing.ts";
 import {
-  SPDevExAgentHookVerdictType, SPDevExWorkspaceTelemetryEventType, SPDevExWorkspaceTelemetryRowType, SPDevExWorkspaceTelemetryVersionType,
+  SPDevExAgentHookVerdictType, SPDevExWorkspaceTelemetryEventType, SPDevExWorkspaceTelemetryRowType, SPDevExWorkspaceTelemetryVersionType, eventValue,
 } from "../../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 import { carriedBytes, readReplies, type Replies } from "../../lib/cost.ts";
 import { REPLY_CHECKS } from "../../lib/payload.ts";
@@ -26,6 +26,10 @@ import { REPLY_CHECKS } from "../../lib/payload.ts";
 export const describe = "every hook check's runs, time, notes and refusals, then every event's runs, time and bytes put into the context, each with the size those bytes carried over the replies after them";
 
 const HOOKS_LOG = "hooks.jsonl";
+/** A row's workstream for matching a send-back to the rows after it: the number a row writes, or the folder name an older row holds. */
+/** A row's event as the contract holds it: a row written before the translation holds Claude Code's own name, which reads as its value. */
+const eventText = (value: unknown): string | null => eventValue(value) ?? (typeof value === "string" && value ? value : null);
+const wsText = (value: unknown): string | null => (typeof value === "number" ? String(value) : typeof value === "string" && value ? value : null);
 const { STOP, PRE_TOOL_USE } = SPDevExWorkspaceTelemetryEventType;
 const { PASS, NOTE, DENY } = SPDevExAgentHookVerdictType;
 
@@ -33,7 +37,7 @@ type Check = { check: string; event: string | null; runs: number; ms: number; no
 type Event = { event: string; runs: number; ms: number; out: number; carried: number };
 /** A row of the hook log that a send-back is judged by, kept in file order: a check's run, or a call (a command or a test run). */
 type Logged = { seq: number; session: string | null; workstream: string | null; call: boolean; event: string | null; check: string; verdict: string | null };
-type SendBack = { seq: number; session: string | null; workstream: string | null; event: "Stop" | "PreToolUse"; check: string };
+type SendBack = { seq: number; session: string | null; workstream: string | null; event: string; check: string };
 type Standing = { check: string; sent: number; per100: number; judged: number; unanswered: number | null };
 type Part = { runs: number; sent: number; per100: number; checks: Standing[] };
 type SendBacks = { turnEnd: Part; toolCalls: Part };
@@ -52,14 +56,14 @@ function read(root: string, replies: Replies): { checks: Check[]; events: Event[
       try {
         const one = JSON.parse(raw) as Record<string, unknown>;
         if (one.v !== SPDevExWorkspaceTelemetryVersionType.V1) continue;
-        const session = text(one.session), workstream = text(one.workstream), seq = logged.length;
+        const session = text(one.session), workstream = wsText(one.workstream), seq = logged.length;
         if (one.mtype === SPDevExWorkspaceTelemetryRowType.COMMAND || one.mtype === SPDevExWorkspaceTelemetryRowType.TEST) {
-          logged.push({ seq, session, workstream, call: true, event: text(one.event), check: "", verdict: null });
+          logged.push({ seq, session, workstream, call: true, event: eventText(one.event), check: "", verdict: null });
           continue;
         }
         const name = text(one.check), verdict = text(one.verdict);
         if (one.mtype !== SPDevExWorkspaceTelemetryRowType.CHECK || !name || !verdict) continue;
-        const event = text(one.event);
+        const event = eventText(one.event);
         logged.push({ seq, session, workstream, call: false, event, check: name, verdict });
         if (verdict === DENY && (event === STOP || event === PRE_TOOL_USE)) backs.push({ seq, session, workstream, event, check: name });
         const key = `${event ?? "-"} ${name}`;

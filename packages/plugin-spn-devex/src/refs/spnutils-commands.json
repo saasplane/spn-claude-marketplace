@@ -90,6 +90,10 @@
       "signature": "spnutils infra bases publish [options] <version>"
     },
     {
+      "command": "infra config check",
+      "signature": "spnutils infra config check [options] <spc> <env> <code>"
+    },
+    {
       "command": "infra config diff",
       "signature": "spnutils infra config diff [options] <spc> <env> <against>"
     },
@@ -111,7 +115,7 @@
     },
     {
       "command": "infra config render",
-      "signature": "spnutils infra config render [options] <spc> <env> <kindcode>"
+      "signature": "spnutils infra config render [options] <spc> <env> <code>"
     },
     {
       "command": "infra config set",
@@ -242,6 +246,22 @@
       "signature": "spnutils repo agent-sync [options]"
     },
     {
+      "command": "repo artifacts add",
+      "signature": "spnutils repo artifacts add [options] <code>"
+    },
+    {
+      "command": "repo artifacts check",
+      "signature": "spnutils repo artifacts check [options] [code]"
+    },
+    {
+      "command": "repo artifacts gen",
+      "signature": "spnutils repo artifacts gen [options] [code]"
+    },
+    {
+      "command": "repo artifacts list",
+      "signature": "spnutils repo artifacts list [options]"
+    },
+    {
       "command": "repo backmerge",
       "signature": "spnutils repo backmerge [options] <branch>"
     },
@@ -275,7 +295,15 @@
     },
     {
       "command": "workspace init",
-      "signature": "spnutils workspace init [options] [name]"
+      "signature": "spnutils workspace init [options] <code>"
+    },
+    {
+      "command": "workspace scaffold devex",
+      "signature": "spnutils workspace scaffold devex [options]"
+    },
+    {
+      "command": "workspace scaffold workspace",
+      "signature": "spnutils workspace scaffold workspace [options]"
     },
     {
       "command": "workspace status",

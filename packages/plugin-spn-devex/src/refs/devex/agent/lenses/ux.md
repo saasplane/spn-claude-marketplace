@@ -2,31 +2,31 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
       "seen": "8169b106"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
       "seen": "7806afdb"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/10-architecture-layouts/01-common/01-layout.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/10-architecture-layouts/01-common/01-layout.md",
       "section": "The layout",
       "seen": "e8543e54"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/09-architecture-containers/01-common/01-container.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/09-architecture-containers/01-common/01-container.md",
       "section": "The panel",
       "seen": "4a927a9f"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/02-standards-interaction/01-common/01-interaction.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/02-standards-interaction/01-common/01-interaction.md",
       "section": "The six parts of a pattern",
       "seen": "18f10cf2"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/10-architecture-layouts/01-common/01-layout.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/10-architecture-layouts/01-common/01-layout.md",
       "section": "How the navigation behaves",
       "seen": "ee1849f3"
     }

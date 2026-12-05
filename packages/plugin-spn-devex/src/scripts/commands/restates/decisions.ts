@@ -1,4 +1,4 @@
-// RESTATES: RULE.DEVEX.WORKSPACE.118, and `docs/04-capabilities/01-devex/04-workspace/04-docs/04-discipline.md` §
+// RESTATES: RULE.DEVEX.WORKSPACE.118, and `docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md` §
 // Restatement discipline.
 //
 // The `decisions`-kind restatement alone: a plugin document citing a register row by id, and whether

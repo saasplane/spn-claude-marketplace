@@ -1,0 +1,5588 @@
+{
+  "families": [
+    {
+      "code": "SEED",
+      "title": "Seed",
+      "tier": "SEED",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "neutral-chroma",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0"
+        },
+        {
+          "name": "neutral-hue",
+          "valueType": "TEXT",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "none"
+        },
+        {
+          "name": "seed-primary",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "#084a75"
+        }
+      ]
+    },
+    {
+      "code": "RAMP",
+      "title": "Ramps",
+      "tier": "RAMPS",
+      "pattern": "color-<hue>-<step>",
+      "tokens": [
+        {
+          "name": "color-error-100",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #fef1ef l c h)"
+        },
+        {
+          "name": "color-error-200",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #fde4e1 l c h)"
+        },
+        {
+          "name": "color-error-300",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #fcc7c3 l c h)"
+        },
+        {
+          "name": "color-error-400",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #faa19b l c h)"
+        },
+        {
+          "name": "color-error-50",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #fef7f6 l c h)"
+        },
+        {
+          "name": "color-error-500",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #f87b72 l c h)"
+        },
+        {
+          "name": "color-error-600",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #f6564a l c h)"
+        },
+        {
+          "name": "color-error-700",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #f54336 l c h)"
+        },
+        {
+          "name": "color-error-800",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #d93529 l c h)"
+        },
+        {
+          "name": "color-error-900",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #b32a20 l c h)"
+        },
+        {
+          "name": "color-error-950",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #7a1a13 l c h)"
+        },
+        {
+          "name": "color-info-100",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #eff8ff l c h)"
+        },
+        {
+          "name": "color-info-200",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #e0f2fe l c h)"
+        },
+        {
+          "name": "color-info-300",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #b3dbfb l c h)"
+        },
+        {
+          "name": "color-info-400",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #80bff8 l c h)"
+        },
+        {
+          "name": "color-info-50",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #f5fbff l c h)"
+        },
+        {
+          "name": "color-info-500",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #4da3f5 l c h)"
+        },
+        {
+          "name": "color-info-600",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #1a85f0 l c h)"
+        },
+        {
+          "name": "color-info-700",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #0073e7 l c h)"
+        },
+        {
+          "name": "color-info-800",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #005fbd l c h)"
+        },
+        {
+          "name": "color-info-900",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #004a94 l c h)"
+        },
+        {
+          "name": "color-info-950",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #00305f l c h)"
+        },
+        {
+          "name": "color-neutral-0",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "#ffffff"
+        },
+        {
+          "name": "color-neutral-100",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(0.97 calc(var(--neutral-chroma) * 0.35) var(--neutral-hue))"
+        },
+        {
+          "name": "color-neutral-200",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(0.922 calc(var(--neutral-chroma) * 0.45) var(--neutral-hue))"
+        },
+        {
+          "name": "color-neutral-300",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(0.87 calc(var(--neutral-chroma) * 0.55) var(--neutral-hue))"
+        },
+        {
+          "name": "color-neutral-400",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(0.708 calc(var(--neutral-chroma) * 0.7) var(--neutral-hue))"
+        },
+        {
+          "name": "color-neutral-50",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(0.985 calc(var(--neutral-chroma) * 0.3) var(--neutral-hue))"
+        },
+        {
+          "name": "color-neutral-500",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(0.556 calc(var(--neutral-chroma) * 0.85) var(--neutral-hue))"
+        },
+        {
+          "name": "color-neutral-600",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(0.439 var(--neutral-chroma) var(--neutral-hue))"
+        },
+        {
+          "name": "color-neutral-700",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(0.371 var(--neutral-chroma) var(--neutral-hue))"
+        },
+        {
+          "name": "color-neutral-800",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(0.269 var(--neutral-chroma) var(--neutral-hue))"
+        },
+        {
+          "name": "color-neutral-900",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(0.205 var(--neutral-chroma) var(--neutral-hue))"
+        },
+        {
+          "name": "color-neutral-950",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(0.145 var(--neutral-chroma) var(--neutral-hue))"
+        },
+        {
+          "name": "color-popover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--popover)"
+        },
+        {
+          "name": "color-primary-100",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from var(--seed-primary) 0.936 calc(c * 0.35) h)"
+        },
+        {
+          "name": "color-primary-200",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from var(--seed-primary) 0.885 calc(c * 0.55) h)"
+        },
+        {
+          "name": "color-primary-300",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from var(--seed-primary) 0.808 calc(c * 0.75) h)"
+        },
+        {
+          "name": "color-primary-400",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from var(--seed-primary) 0.704 calc(c * 0.9) h)"
+        },
+        {
+          "name": "color-primary-50",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from var(--seed-primary) 0.971 calc(c * 0.2) h)"
+        },
+        {
+          "name": "color-primary-500",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from var(--seed-primary) 0.637 c h)"
+        },
+        {
+          "name": "color-primary-600",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from var(--seed-primary) 0.577 c h)"
+        },
+        {
+          "name": "color-primary-700",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from var(--seed-primary) 0.505 calc(c * 0.95) h)"
+        },
+        {
+          "name": "color-primary-800",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from var(--seed-primary) 0.444 calc(c * 0.88) h)"
+        },
+        {
+          "name": "color-primary-900",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from var(--seed-primary) 0.396 calc(c * 0.8) h)"
+        },
+        {
+          "name": "color-primary-950",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from var(--seed-primary) 0.262 calc(c * 0.65) h)"
+        },
+        {
+          "name": "color-success-100",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #f2f9f1 l c h)"
+        },
+        {
+          "name": "color-success-200",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #e6f3e5 l c h)"
+        },
+        {
+          "name": "color-success-300",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #b8dfb9 l c h)"
+        },
+        {
+          "name": "color-success-400",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #a0d4a1 l c h)"
+        },
+        {
+          "name": "color-success-50",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #f8fcf8 l c h)"
+        },
+        {
+          "name": "color-success-500",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #83c785 l c h)"
+        },
+        {
+          "name": "color-success-600",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #71bf74 l c h)"
+        },
+        {
+          "name": "color-success-700",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #4eaf51 l c h)"
+        },
+        {
+          "name": "color-success-800",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #3d9440 l c h)"
+        },
+        {
+          "name": "color-success-900",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #2f7233 l c h)"
+        },
+        {
+          "name": "color-success-950",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #1d4d24 l c h)"
+        },
+        {
+          "name": "color-warning-100",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #fff5e6 l c h)"
+        },
+        {
+          "name": "color-warning-200",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #ffedd9 l c h)"
+        },
+        {
+          "name": "color-warning-300",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #ffdcb2 l c h)"
+        },
+        {
+          "name": "color-warning-400",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #ffc580 l c h)"
+        },
+        {
+          "name": "color-warning-50",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #fffaf0 l c h)"
+        },
+        {
+          "name": "color-warning-500",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #ffad4d l c h)"
+        },
+        {
+          "name": "color-warning-600",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #ff961a l c h)"
+        },
+        {
+          "name": "color-warning-700",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #ff8a00 l c h)"
+        },
+        {
+          "name": "color-warning-800",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #e67d00 l c h)"
+        },
+        {
+          "name": "color-warning-900",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #bd6600 l c h)"
+        },
+        {
+          "name": "color-warning-950",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "oklch(from #7a4200 l c h)"
+        }
+      ]
+    },
+    {
+      "code": "CONTENT",
+      "title": "Content",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "content-fill",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface)"
+        }
+      ]
+    },
+    {
+      "code": "CONTROL",
+      "title": "Control",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "control-fill",
+          "valueType": "COLOR",
+          "use": "the ground of a select and a combobox at rest, which a look names",
+          "light": "var(--surface-raised)",
+          "dark": "var(--field-fill)",
+          "value": null
+        },
+        {
+          "name": "control-on-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "oklch(from var(--seed-primary) calc(l * 1.1) c h)",
+          "dark": "oklch(from var(--seed-primary) 0.6 c h)",
+          "value": null
+        },
+        {
+          "name": "control-padding-x",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "12px"
+        },
+        {
+          "name": "control-thumb",
+          "valueType": "COLOR",
+          "use": "the thumb of a switch",
+          "light": "var(--surface)",
+          "dark": "var(--fg)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "ERROR",
+      "title": "Error",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "error",
+          "valueType": "COLOR",
+          "use": "#7a1a13ff",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-error-800)"
+        },
+        {
+          "name": "error-hover",
+          "valueType": "COLOR",
+          "use": "#b32a20ff",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-error-900)"
+        },
+        {
+          "name": "error-line",
+          "valueType": "COLOR",
+          "use": "#f54336ff",
+          "light": "var(--color-error-300)",
+          "dark": "var(--color-error-700)",
+          "value": null
+        },
+        {
+          "name": "error-quiet",
+          "valueType": "COLOR",
+          "use": "#f87b7259",
+          "light": "color-mix(in oklch, var(--color-error-500) 30%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-error-500) 35%, transparent)",
+          "value": null
+        },
+        {
+          "name": "error-quiet-hover",
+          "valueType": "COLOR",
+          "use": "#f87b726e",
+          "light": "color-mix(in oklch, var(--color-error-500) 42%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-error-500) 43%, transparent)",
+          "value": null
+        },
+        {
+          "name": "error-subtle",
+          "valueType": "COLOR",
+          "use": "#f87b722e",
+          "light": "color-mix(in oklch, var(--color-error-500) 14%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-error-500) 18%, transparent)",
+          "value": null
+        },
+        {
+          "name": "error-subtle-hover",
+          "valueType": "COLOR",
+          "use": "#f87b723d",
+          "light": "color-mix(in oklch, var(--color-error-500) 20%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-error-500) 24%, transparent)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "FG",
+      "title": "Foreground",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "fg",
+          "valueType": "COLOR",
+          "use": "the body text, and every title but the title of a group with no description under it",
+          "light": "var(--color-neutral-900)",
+          "dark": "var(--color-neutral-100)",
+          "value": null
+        },
+        {
+          "name": "fg-hover",
+          "valueType": "COLOR",
+          "use": "the hover fill of the default solid block, whose own fill is fg",
+          "light": "var(--color-neutral-950)",
+          "dark": "var(--color-neutral-0)",
+          "value": null
+        },
+        {
+          "name": "fg-inverse",
+          "valueType": "COLOR",
+          "use": "words on a dark or a filled surface, light in both modes",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-neutral-0)"
+        },
+        {
+          "name": "fg-muted",
+          "valueType": "COLOR",
+          "use": "descriptions, facts and other secondary words",
+          "light": "var(--color-neutral-500)",
+          "dark": "oklch(0.66 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "fg-quiet",
+          "valueType": "COLOR",
+          "use": "a title that stands a step back from the body: the title of a group with no description under it",
+          "light": "var(--color-neutral-600)",
+          "dark": "oklch(0.76 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "fg-subtle",
+          "valueType": "COLOR",
+          "use": "a mark that is not words, such as the dot between two facts, a placeholder and a disabled state",
+          "light": "var(--color-neutral-400)",
+          "dark": "var(--color-neutral-500)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "FIELD",
+      "title": "Field",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "field-fill",
+          "valueType": "COLOR",
+          "use": "the fill of a field at rest",
+          "light": "transparent",
+          "dark": "color-mix(in oklab, var(--color-neutral-700) 30%, transparent)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "FOCUS",
+      "title": "Focus",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "focus-primitive-border",
+          "valueType": "COLOR",
+          "use": "the border of a focused field",
+          "light": "var(--focus-ring)",
+          "dark": "var(--focus-ring)",
+          "value": null
+        },
+        {
+          "name": "focus-primitive-border-error",
+          "valueType": "COLOR",
+          "use": "the border of a focused field that holds an error",
+          "light": "var(--error)",
+          "dark": "var(--error)",
+          "value": null
+        },
+        {
+          "name": "focus-primitive-ring",
+          "valueType": "COLOR",
+          "use": "the soft ring around a focused field, drawn with the border above",
+          "light": "color-mix(in oklab, var(--color-primary-500) 50%, transparent)",
+          "dark": "color-mix(in oklab, var(--color-primary-400) 50%, transparent)",
+          "value": null
+        },
+        {
+          "name": "focus-primitive-ring-error",
+          "valueType": "COLOR",
+          "use": "the soft ring around a focused field that holds an error",
+          "light": "color-mix(in oklab, var(--color-error-800) 50%, transparent)",
+          "dark": "color-mix(in oklab, var(--color-error-800) 50%, transparent)",
+          "value": null
+        },
+        {
+          "name": "focus-primitive-width",
+          "valueType": "LENGTH",
+          "use": "the width of the ring a focused block draws",
+          "light": "3px",
+          "dark": "3px",
+          "value": null
+        },
+        {
+          "name": "focus-ring",
+          "valueType": "COLOR",
+          "use": "the ring a focused block draws",
+          "light": "var(--color-primary-500)",
+          "dark": "var(--color-primary-400)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "GLASS",
+      "title": "Glass",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "glass-blur",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": "16px",
+          "dark": "16px",
+          "value": null
+        },
+        {
+          "name": "glass-edge",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "color-mix(in oklch, white 70%, transparent)",
+          "dark": "color-mix(in oklch, white 14%, transparent)",
+          "value": null
+        },
+        {
+          "name": "glass-sheen",
+          "valueType": "EASING",
+          "use": null,
+          "light": "linear-gradient(180deg, color-mix(in oklch, white 45%, transparent), transparent 40%)",
+          "dark": "linear-gradient(180deg, color-mix(in oklch, white 10%, transparent), transparent 40%)",
+          "value": null
+        },
+        {
+          "name": "glass-tint",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "color-mix(in oklch, white 55%, transparent)",
+          "dark": "color-mix(in oklch, white 8%, transparent)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "INFO",
+      "title": "Info",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "info",
+          "valueType": "COLOR",
+          "use": "#00305fff",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-info-700)"
+        },
+        {
+          "name": "info-hover",
+          "valueType": "COLOR",
+          "use": "#005fbdff",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-info-800)"
+        },
+        {
+          "name": "info-line",
+          "valueType": "COLOR",
+          "use": "#0073e7ff",
+          "light": "var(--color-info-300)",
+          "dark": "var(--color-info-700)",
+          "value": null
+        },
+        {
+          "name": "info-quiet",
+          "valueType": "COLOR",
+          "use": "#4da3f557",
+          "light": "color-mix(in oklch, var(--color-info-500) 30%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-info-500) 34%, transparent)",
+          "value": null
+        },
+        {
+          "name": "info-quiet-hover",
+          "valueType": "COLOR",
+          "use": "#4da3f56e",
+          "light": "color-mix(in oklch, var(--color-info-500) 40%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-info-500) 43%, transparent)",
+          "value": null
+        },
+        {
+          "name": "info-subtle",
+          "valueType": "COLOR",
+          "use": "#4da3f52e",
+          "light": "color-mix(in oklch, var(--color-info-500) 13%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-info-500) 18%, transparent)",
+          "value": null
+        },
+        {
+          "name": "info-subtle-hover",
+          "valueType": "COLOR",
+          "use": "#4da3f53d",
+          "light": "color-mix(in oklch, var(--color-info-500) 19%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-info-500) 24%, transparent)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "MEDIA",
+      "title": "Media",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "media-frame",
+          "valueType": "COLOR",
+          "use": "the edge of a framed picture",
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-border)"
+        },
+        {
+          "name": "media-radius",
+          "valueType": "LENGTH",
+          "use": "the corners of a picture, a capture or a drawing's frame; DSImage clips its shapes at it",
+          "light": null,
+          "dark": null,
+          "value": "var(--radius)"
+        },
+        {
+          "name": "media-scrim",
+          "valueType": "COLOR",
+          "use": "the wash under words laid over a picture",
+          "light": "color-mix(in oklch, var(--surface) 70%, transparent)",
+          "dark": "color-mix(in oklch, var(--surface) 75%, transparent)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "NEUTRAL",
+      "title": "Neutral",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "neutral-line",
+          "valueType": "COLOR",
+          "use": "#484848ff",
+          "light": "var(--surface-border-strong)",
+          "dark": "var(--surface-border-strong)",
+          "value": null
+        },
+        {
+          "name": "neutral-quiet",
+          "valueType": "COLOR",
+          "use": "#f5f5f524",
+          "light": "color-mix(in oklch, var(--fg) 11%, transparent)",
+          "dark": "color-mix(in oklch, var(--fg) 14%, transparent)",
+          "value": null
+        },
+        {
+          "name": "neutral-quiet-hover",
+          "valueType": "COLOR",
+          "use": "#f5f5f52b",
+          "light": "color-mix(in oklch, var(--fg) 18%, transparent)",
+          "dark": "color-mix(in oklch, var(--fg) 17%, transparent)",
+          "value": null
+        },
+        {
+          "name": "neutral-subtle",
+          "valueType": "COLOR",
+          "use": "#f5f5f50f",
+          "light": "color-mix(in oklch, var(--fg) 6%, transparent)",
+          "dark": "color-mix(in oklch, var(--fg) 6%, transparent)",
+          "value": null
+        },
+        {
+          "name": "neutral-subtle-hover",
+          "valueType": "COLOR",
+          "use": "#f5f5f51c",
+          "light": "color-mix(in oklch, var(--fg) 11%, transparent)",
+          "dark": "color-mix(in oklch, var(--fg) 11%, transparent)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "ON",
+      "title": "Text on a fill",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "on-error",
+          "valueType": "COLOR",
+          "use": "#ffffffff",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-neutral-0)"
+        },
+        {
+          "name": "on-error-quiet",
+          "valueType": "COLOR",
+          "use": "#fde4e1ff",
+          "light": "var(--color-error-950)",
+          "dark": "var(--color-error-200)",
+          "value": null
+        },
+        {
+          "name": "on-error-subtle",
+          "valueType": "COLOR",
+          "use": "#faa19bff",
+          "light": "var(--color-error-900)",
+          "dark": "var(--color-error-400)",
+          "value": null
+        },
+        {
+          "name": "on-fg",
+          "valueType": "COLOR",
+          "use": "the words on the default solid block, whose fill is fg: the page's own surface, so they turn over with the mode",
+          "light": "var(--surface)",
+          "dark": "var(--surface)",
+          "value": null
+        },
+        {
+          "name": "on-info",
+          "valueType": "COLOR",
+          "use": "#ffffffff",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-neutral-0)"
+        },
+        {
+          "name": "on-info-quiet",
+          "valueType": "COLOR",
+          "use": "#e0f2feff",
+          "light": "var(--color-info-900)",
+          "dark": "var(--color-info-200)",
+          "value": null
+        },
+        {
+          "name": "on-info-subtle",
+          "valueType": "COLOR",
+          "use": "#80bff8ff",
+          "light": "var(--color-info-800)",
+          "dark": "var(--color-info-400)",
+          "value": null
+        },
+        {
+          "name": "on-primary",
+          "valueType": "COLOR",
+          "use": "#ffffffff",
+          "light": "var(--color-neutral-0)",
+          "dark": "var(--color-neutral-0)",
+          "value": null
+        },
+        {
+          "name": "on-primary-quiet",
+          "valueType": "COLOR",
+          "use": "#bddefaff",
+          "light": "var(--color-primary-900)",
+          "dark": "var(--color-primary-200)",
+          "value": null
+        },
+        {
+          "name": "on-primary-subtle",
+          "valueType": "COLOR",
+          "use": "#9ac6ebff",
+          "light": "var(--color-primary-900)",
+          "dark": "var(--color-primary-300)",
+          "value": null
+        },
+        {
+          "name": "on-shown-primary-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklch, var(--surface-fg-muted) 30%, var(--surface-fg-quiet))"
+        },
+        {
+          "name": "on-shown-primary-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklch, var(--surface-fg-muted) 30%, var(--surface-fg-quiet))"
+        },
+        {
+          "name": "on-success",
+          "valueType": "COLOR",
+          "use": "#171717ff",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-neutral-900)"
+        },
+        {
+          "name": "on-success-quiet",
+          "valueType": "COLOR",
+          "use": "#e6f3e5ff",
+          "light": "var(--color-success-950)",
+          "dark": "var(--color-success-200)",
+          "value": null
+        },
+        {
+          "name": "on-success-subtle",
+          "valueType": "COLOR",
+          "use": "#a0d4a1ff",
+          "light": "var(--color-success-900)",
+          "dark": "var(--color-success-400)",
+          "value": null
+        },
+        {
+          "name": "on-warning",
+          "valueType": "COLOR",
+          "use": "#171717ff",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-neutral-900)"
+        },
+        {
+          "name": "on-warning-quiet",
+          "valueType": "COLOR",
+          "use": "#ffedd9ff",
+          "light": "var(--color-warning-950)",
+          "dark": "var(--color-warning-200)",
+          "value": null
+        },
+        {
+          "name": "on-warning-subtle",
+          "valueType": "COLOR",
+          "use": "#ffc580ff",
+          "light": "var(--color-warning-950)",
+          "dark": "var(--color-warning-400)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "PAGE",
+      "title": "Page colours",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "page-accent",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--accent)"
+        },
+        {
+          "name": "page-accent-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--accent-foreground)"
+        },
+        {
+          "name": "page-border",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--border)"
+        },
+        {
+          "name": "page-error-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--error-quiet)"
+        },
+        {
+          "name": "page-error-quiet-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--error-quiet-hover)"
+        },
+        {
+          "name": "page-error-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--error-subtle)"
+        },
+        {
+          "name": "page-error-subtle-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--error-subtle-hover)"
+        },
+        {
+          "name": "page-fg",
+          "valueType": "COLOR",
+          "use": "the body text of a control that stands on the page inside a surface",
+          "light": null,
+          "dark": null,
+          "value": "var(--fg)"
+        },
+        {
+          "name": "page-fg-hover",
+          "valueType": "COLOR",
+          "use": "the hover fill of the default solid block, for a control that stands on the page inside a surface",
+          "light": null,
+          "dark": null,
+          "value": "var(--fg-hover)"
+        },
+        {
+          "name": "page-fg-muted",
+          "valueType": "COLOR",
+          "use": "the muted tone, for a control that stands on the page inside a surface",
+          "light": null,
+          "dark": null,
+          "value": "var(--fg-muted)"
+        },
+        {
+          "name": "page-fg-quiet",
+          "valueType": "COLOR",
+          "use": "the quiet tone, for a control that stands on the page inside a surface",
+          "light": null,
+          "dark": null,
+          "value": "var(--fg-quiet)"
+        },
+        {
+          "name": "page-fg-subtle",
+          "valueType": "COLOR",
+          "use": "the subtle tone, for a control that stands on the page inside a surface",
+          "light": null,
+          "dark": null,
+          "value": "var(--fg-subtle)"
+        },
+        {
+          "name": "page-field-fill",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-raised)"
+        },
+        {
+          "name": "page-fill",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface)"
+        },
+        {
+          "name": "page-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--foreground)"
+        },
+        {
+          "name": "page-info-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--info-quiet)"
+        },
+        {
+          "name": "page-info-quiet-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--info-quiet-hover)"
+        },
+        {
+          "name": "page-info-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--info-subtle)"
+        },
+        {
+          "name": "page-info-subtle-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--info-subtle-hover)"
+        },
+        {
+          "name": "page-muted",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--muted)"
+        },
+        {
+          "name": "page-muted-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--muted-foreground)"
+        },
+        {
+          "name": "page-neutral-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--neutral-quiet)"
+        },
+        {
+          "name": "page-neutral-quiet-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--neutral-quiet-hover)"
+        },
+        {
+          "name": "page-neutral-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--neutral-subtle)"
+        },
+        {
+          "name": "page-neutral-subtle-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--neutral-subtle-hover)"
+        },
+        {
+          "name": "page-on-error-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-error-quiet)"
+        },
+        {
+          "name": "page-on-error-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-error-subtle)"
+        },
+        {
+          "name": "page-on-fg",
+          "valueType": "COLOR",
+          "use": "the words on the default solid block, for a control that stands on the page inside a surface",
+          "light": null,
+          "dark": null,
+          "value": "var(--on-fg)"
+        },
+        {
+          "name": "page-on-info-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-info-quiet)"
+        },
+        {
+          "name": "page-on-info-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-info-subtle)"
+        },
+        {
+          "name": "page-on-primary",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-primary)"
+        },
+        {
+          "name": "page-on-primary-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-primary-quiet)"
+        },
+        {
+          "name": "page-on-primary-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-primary-subtle)"
+        },
+        {
+          "name": "page-on-success-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-success-quiet)"
+        },
+        {
+          "name": "page-on-success-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-success-subtle)"
+        },
+        {
+          "name": "page-on-warning-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-warning-quiet)"
+        },
+        {
+          "name": "page-on-warning-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-warning-subtle)"
+        },
+        {
+          "name": "page-primary",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--primary)"
+        },
+        {
+          "name": "page-primary-fg",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--primary-fg)"
+        },
+        {
+          "name": "page-primary-fg-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--primary-fg-hover)"
+        },
+        {
+          "name": "page-primary-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--primary-foreground)"
+        },
+        {
+          "name": "page-primary-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--primary-hover)"
+        },
+        {
+          "name": "page-primary-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--primary-quiet)"
+        },
+        {
+          "name": "page-primary-quiet-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--primary-quiet-hover)"
+        },
+        {
+          "name": "page-primary-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--primary-subtle)"
+        },
+        {
+          "name": "page-primary-subtle-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--primary-subtle-hover)"
+        },
+        {
+          "name": "page-success-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--success-quiet)"
+        },
+        {
+          "name": "page-success-quiet-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--success-quiet-hover)"
+        },
+        {
+          "name": "page-success-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--success-subtle)"
+        },
+        {
+          "name": "page-success-subtle-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--success-subtle-hover)"
+        },
+        {
+          "name": "page-surface-border",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-border)"
+        },
+        {
+          "name": "page-surface-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-hover)"
+        },
+        {
+          "name": "page-surface-soft-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-soft-hover)"
+        },
+        {
+          "name": "page-warning-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--warning-quiet)"
+        },
+        {
+          "name": "page-warning-quiet-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--warning-quiet-hover)"
+        },
+        {
+          "name": "page-warning-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--warning-subtle)"
+        },
+        {
+          "name": "page-warning-subtle-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--warning-subtle-hover)"
+        }
+      ]
+    },
+    {
+      "code": "POPUP",
+      "title": "Popup",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "popup-ring",
+          "valueType": "COLOR",
+          "use": "the fine ring around a popup, a menu or a popover",
+          "light": "color-mix(in oklab, var(--color-neutral-800) 10%, transparent)",
+          "dark": "color-mix(in oklab, var(--color-neutral-100) 10%, transparent)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "PRIMARY",
+      "title": "Primary",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "primary",
+          "valueType": "COLOR",
+          "use": "#032740ff",
+          "light": "var(--seed-primary)",
+          "dark": "oklch(from var(--seed-primary) 0.54 c h)",
+          "value": null
+        },
+        {
+          "name": "primary-fg",
+          "valueType": "COLOR",
+          "use": "the brand as text and as a line: a link, PRIMARY text and icons, the text and the line of a selected tab, the ring of a chosen card",
+          "light": "var(--primary)",
+          "dark": "var(--color-primary-400)",
+          "value": null
+        },
+        {
+          "name": "primary-fg-hover",
+          "valueType": "COLOR",
+          "use": "#9ac6ebff",
+          "light": "var(--primary-hover)",
+          "dark": "var(--color-primary-300)",
+          "value": null
+        },
+        {
+          "name": "primary-hover",
+          "valueType": "COLOR",
+          "use": "#2b6592ff",
+          "light": "oklch(from var(--seed-primary) calc(l * 0.85) c h)",
+          "dark": "oklch(from var(--seed-primary) 0.49 c h)",
+          "value": null
+        },
+        {
+          "name": "primary-line",
+          "valueType": "COLOR",
+          "use": "#336994ff",
+          "light": "var(--color-primary-300)",
+          "dark": "var(--color-primary-700)",
+          "value": null
+        },
+        {
+          "name": "primary-quiet",
+          "valueType": "COLOR",
+          "use": "#5791c159",
+          "light": "color-mix(in oklch, var(--color-primary-500) 32%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-primary-500) 35%, transparent)",
+          "value": null
+        },
+        {
+          "name": "primary-quiet-hover",
+          "valueType": "COLOR",
+          "use": "#5791c16e",
+          "light": "color-mix(in oklch, var(--color-primary-500) 54%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-primary-500) 43%, transparent)",
+          "value": null
+        },
+        {
+          "name": "primary-subtle",
+          "valueType": "COLOR",
+          "use": "#5791c12e",
+          "light": "color-mix(in oklch, var(--color-primary-500) 12%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-primary-500) 18%, transparent)",
+          "value": null
+        },
+        {
+          "name": "primary-subtle-hover",
+          "valueType": "COLOR",
+          "use": "#5791c13d",
+          "light": "color-mix(in oklch, var(--color-primary-500) 18%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-primary-500) 24%, transparent)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "SCRIM",
+      "title": "Scrim",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "scrim-fade",
+          "valueType": "COLOR",
+          "use": "the dim that DSHScroll draws at the edge of its content",
+          "light": null,
+          "dark": null,
+          "value": "rgb(0 0 0 / 0.6)"
+        },
+        {
+          "name": "scrim-media",
+          "valueType": "COLOR",
+          "use": "the dim that DSImagePickerDialog draws over a picture",
+          "light": null,
+          "dark": null,
+          "value": "rgb(0 0 0 / 0.8)"
+        }
+      ]
+    },
+    {
+      "code": "SHADOW",
+      "title": "Shadow",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "shadow-color",
+          "valueType": "COLOR",
+          "use": "the elevation of a raised block",
+          "light": "rgb(0 0 0 / 0.1)",
+          "dark": "rgb(0 0 0 / 0.6)",
+          "value": null
+        },
+        {
+          "name": "shadow-elevation-lg",
+          "valueType": "SHADOW",
+          "use": "an LG raised frame",
+          "light": "0 3px 6px -2px rgb(0 0 0 / 0.12), 0 14px 32px -6px rgb(0 0 0 / 0.12)",
+          "dark": "0 3px 6px -2px rgb(0 0 0 / 0.45), 0 14px 32px -6px rgb(0 0 0 / 0.45)",
+          "value": null
+        },
+        {
+          "name": "shadow-elevation-md",
+          "valueType": "SHADOW",
+          "use": "an MD raised frame, and every popover, menu and dropdown",
+          "light": "0 2px 4px -1px rgb(0 0 0 / 0.1), 0 8px 20px -4px rgb(0 0 0 / 0.1)",
+          "dark": "0 2px 4px -1px rgb(0 0 0 / 0.4), 0 8px 20px -4px rgb(0 0 0 / 0.4)",
+          "value": null
+        },
+        {
+          "name": "shadow-elevation-sm",
+          "valueType": "SHADOW",
+          "use": "the default lift of a raised frame",
+          "light": "0 1px 2px 0 rgb(0 0 0 / 0.08), 0 4px 12px -2px rgb(0 0 0 / 0.08)",
+          "dark": "0 1px 2px 0 rgb(0 0 0 / 0.35), 0 4px 12px -2px rgb(0 0 0 / 0.35)",
+          "value": null
+        },
+        {
+          "name": "shadow-elevation-xl",
+          "valueType": "SHADOW",
+          "use": "an XL raised frame",
+          "light": "0 6px 10px -3px rgb(0 0 0 / 0.14), 0 24px 56px -8px rgb(0 0 0 / 0.14)",
+          "dark": "0 6px 10px -3px rgb(0 0 0 / 0.5), 0 24px 56px -8px rgb(0 0 0 / 0.5)",
+          "value": null
+        },
+        {
+          "name": "shadow-elevation-xs",
+          "valueType": "SHADOW",
+          "use": "how far an XS raised frame stands off the page",
+          "light": "0 1px 1px 0 rgb(0 0 0 / 0.06), 0 2px 6px -2px rgb(0 0 0 / 0.06)",
+          "dark": "0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px -2px rgb(0 0 0 / 0.3)",
+          "value": null
+        },
+        {
+          "name": "shadow-inset",
+          "valueType": "LENGTH",
+          "use": "the edge of a section that takes inset, over its fill and its media",
+          "light": "inset 0 10px 10px -10px var(--shadow-color), inset 0 -10px 10px -10px var(--shadow-color)",
+          "dark": "inset 0 14px 12px -12px var(--shadow-color), inset 0 -14px 12px -12px var(--shadow-color)",
+          "value": null
+        },
+        {
+          "name": "shadow-shade",
+          "valueType": "COLOR",
+          "use": "the shadow of every raised picture or tile: a shadow, never a glow in dark",
+          "light": "oklch(from var(--color-primary-950) 0.2 c h)",
+          "dark": "rgb(0 0 0)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "SHOWN",
+      "title": "Shown fills",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "shown-neutral-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-tint-subtle)"
+        },
+        {
+          "name": "shown-neutral-quiet-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-tint-subtle-hover)"
+        },
+        {
+          "name": "shown-neutral-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklch, var(--surface-fg) 12%, transparent)"
+        },
+        {
+          "name": "shown-neutral-subtle-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklch, var(--surface-fg) 18%, transparent)"
+        },
+        {
+          "name": "shown-primary-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-tint-subtle)"
+        },
+        {
+          "name": "shown-primary-quiet-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-tint-subtle-hover)"
+        },
+        {
+          "name": "shown-primary-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklch, var(--surface-fg) 12%, transparent)"
+        },
+        {
+          "name": "shown-primary-subtle-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklch, var(--surface-fg) 18%, transparent)"
+        }
+      ]
+    },
+    {
+      "code": "SUCCESS",
+      "title": "Success",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "success",
+          "valueType": "COLOR",
+          "use": "#1d4d24ff",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-success-600)"
+        },
+        {
+          "name": "success-hover",
+          "valueType": "COLOR",
+          "use": "#4eaf51ff",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-success-700)"
+        },
+        {
+          "name": "success-line",
+          "valueType": "COLOR",
+          "use": "#4eaf51ff",
+          "light": "var(--color-success-300)",
+          "dark": "var(--color-success-700)",
+          "value": null
+        },
+        {
+          "name": "success-quiet",
+          "valueType": "COLOR",
+          "use": "#83c78559",
+          "light": "color-mix(in oklch, var(--color-success-500) 30%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-success-500) 35%, transparent)",
+          "value": null
+        },
+        {
+          "name": "success-quiet-hover",
+          "valueType": "COLOR",
+          "use": "#83c7856e",
+          "light": "color-mix(in oklch, var(--color-success-500) 57%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-success-500) 43%, transparent)",
+          "value": null
+        },
+        {
+          "name": "success-subtle",
+          "valueType": "COLOR",
+          "use": "#83c7852e",
+          "light": "color-mix(in oklch, var(--color-success-500) 18%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-success-500) 18%, transparent)",
+          "value": null
+        },
+        {
+          "name": "success-subtle-hover",
+          "valueType": "COLOR",
+          "use": "#83c7853d",
+          "light": "color-mix(in oklch, var(--color-success-500) 24%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-success-500) 24%, transparent)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "SURFACE",
+      "title": "Surface",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "surface",
+          "valueType": "COLOR",
+          "use": "the page background, the content, and the fill of a dialog, a sheet and a drawer",
+          "light": "var(--color-neutral-0)",
+          "dark": "oklch(0.22 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "surface-blur",
+          "valueType": "LENGTH",
+          "use": "the blur behind a TRANSLUCENT block",
+          "light": null,
+          "dark": null,
+          "value": "12px"
+        },
+        {
+          "name": "surface-border",
+          "valueType": "COLOR",
+          "use": "the edge of a card, a panel, a popover and the shell",
+          "light": "var(--color-neutral-200)",
+          "dark": "oklch(0.32 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "surface-border-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "var(--color-neutral-400)",
+          "dark": "oklch(0.48 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "surface-border-strong",
+          "valueType": "COLOR",
+          "use": "the edge of a control, and the line of an outline badge",
+          "light": "var(--color-neutral-300)",
+          "dark": "oklch(0.4 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "surface-brand",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "oklch(from var(--seed-primary) min(l, 0.5) c h)",
+          "dark": "var(--primary)",
+          "value": null
+        },
+        {
+          "name": "surface-brand-fg",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "var(--surface-brand)",
+          "dark": "var(--primary-fg)",
+          "value": null
+        },
+        {
+          "name": "surface-brand-fg-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "var(--surface-brand-hover)",
+          "dark": "var(--primary-fg-hover)",
+          "value": null
+        },
+        {
+          "name": "surface-brand-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "oklch(from var(--seed-primary) calc(min(l, 0.5) * 0.85) c h)",
+          "dark": "var(--primary-hover)",
+          "value": null
+        },
+        {
+          "name": "surface-color-fill",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface)"
+        },
+        {
+          "name": "surface-color-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-hover)"
+        },
+        {
+          "name": "surface-divider",
+          "valueType": "COLOR",
+          "use": "the line between two rows",
+          "light": "var(--color-neutral-100)",
+          "dark": "oklch(0.27 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "surface-entry-fg",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-brand-fg)"
+        },
+        {
+          "name": "surface-entry-fg-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-brand-fg-hover)"
+        },
+        {
+          "name": "surface-entry-line",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-entry-fg)"
+        },
+        {
+          "name": "surface-entry-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-step-2)"
+        },
+        {
+          "name": "surface-entry-quiet-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-step-3)"
+        },
+        {
+          "name": "surface-entry-solid",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-brand)"
+        },
+        {
+          "name": "surface-entry-solid-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-brand-hover)"
+        },
+        {
+          "name": "surface-entry-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-color-hover)"
+        },
+        {
+          "name": "surface-entry-subtle-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-step-2)"
+        },
+        {
+          "name": "surface-fg",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg)"
+        },
+        {
+          "name": "surface-fg-muted",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg-muted)"
+        },
+        {
+          "name": "surface-fg-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg-quiet)"
+        },
+        {
+          "name": "surface-fill",
+          "valueType": "TEXT",
+          "use": "the fill of the block, a colour or an image such as a gradient. Where it is unset, the block draws the preset fill of its color and strength",
+          "light": null,
+          "dark": null,
+          "value": "initial"
+        },
+        {
+          "name": "surface-fill-preset",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "transparent"
+        },
+        {
+          "name": "surface-hover",
+          "valueType": "COLOR",
+          "use": "the soft fill under the pointer: a row, and a button with words",
+          "light": "var(--color-neutral-100)",
+          "dark": "oklch(0.29 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "surface-inset",
+          "valueType": "COLOR",
+          "use": "a fill with no border beside it to carry contrast: a skeleton block, the progress track, the empty-state frame. It is also the fill of SUBTLE in the default hue",
+          "light": "var(--color-neutral-100)",
+          "dark": "oklch(0.275 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "surface-line",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-border)"
+        },
+        {
+          "name": "surface-on-brand",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "var(--color-neutral-0)",
+          "dark": "var(--on-primary)",
+          "value": null
+        },
+        {
+          "name": "surface-on-entry-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg)"
+        },
+        {
+          "name": "surface-on-entry-solid",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-on-brand)"
+        },
+        {
+          "name": "surface-on-entry-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg)"
+        },
+        {
+          "name": "surface-overlay",
+          "valueType": "COLOR",
+          "use": "the dim a dialog, a sheet and a drawer draw over the page. DSBackdrop draws it",
+          "light": "rgb(0 0 0 / 0.4)",
+          "dark": "rgb(0 0 0 / 0.6)",
+          "value": null
+        },
+        {
+          "name": "surface-panel-fill",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--popover)"
+        },
+        {
+          "name": "surface-raised",
+          "valueType": "COLOR",
+          "use": "a field, a menu, a popover and a tooltip",
+          "light": "var(--color-neutral-0)",
+          "dark": "oklch(0.265 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "surface-ref-entry",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-soft-hover)"
+        },
+        {
+          "name": "surface-ref-fg-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg-quiet)"
+        },
+        {
+          "name": "surface-ref-fill",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-sunken)"
+        },
+        {
+          "name": "surface-ref-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-hover)"
+        },
+        {
+          "name": "surface-ref-line",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-border)"
+        },
+        {
+          "name": "surface-ref-page",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface)"
+        },
+        {
+          "name": "surface-ref-text",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg)"
+        },
+        {
+          "name": "surface-soft-hover",
+          "valueType": "COLOR",
+          "use": "the strong fill under the pointer: a fill that is already tinted, such as SUBTLE in the default hue, the chosen entry of the side bar, and an icon-only button",
+          "light": "var(--color-neutral-200)",
+          "dark": "oklch(0.34 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "surface-step-2",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "var(--color-neutral-300)",
+          "dark": "oklch(0.45 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "surface-step-3",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "oklch(0.8 calc(var(--neutral-chroma) * 0.6) var(--neutral-hue))",
+          "dark": "oklch(0.52 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "surface-sunken",
+          "valueType": "COLOR",
+          "use": "a tinted card, the recessed canvas, a muted fill, the side bar",
+          "light": "var(--color-neutral-50)",
+          "dark": "oklch(0.2 var(--neutral-chroma) var(--neutral-hue))",
+          "value": null
+        },
+        {
+          "name": "surface-tile-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-ref-hover)"
+        },
+        {
+          "name": "surface-tile-rest",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "transparent"
+        },
+        {
+          "name": "surface-tint-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklch, var(--surface-fg) 30%, transparent)"
+        },
+        {
+          "name": "surface-tint-quiet-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklch, var(--surface-fg) 38%, transparent)"
+        },
+        {
+          "name": "surface-tint-subtle",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklch, var(--surface-fg) 22%, transparent)"
+        },
+        {
+          "name": "surface-tint-subtle-hover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklch, var(--surface-fg) 30%, transparent)"
+        },
+        {
+          "name": "surface-translucent-fill",
+          "valueType": "TEXT",
+          "use": "how much of a TRANSLUCENT block's fill is kept",
+          "light": null,
+          "dark": null,
+          "value": "82%"
+        }
+      ]
+    },
+    {
+      "code": "TABLE",
+      "title": "Table",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "table-pin-shadow",
+          "valueType": "COLOR",
+          "use": "the edge on the far side of a pinned column of a table: a hint that the content slides under it, far softer than shadow-color, since it is no divider",
+          "light": "rgb(0 0 0 / 0.04)",
+          "dark": "rgb(0 0 0 / 0.32)",
+          "value": null
+        },
+        {
+          "name": "table-row-hover",
+          "valueType": "COLOR",
+          "use": "the fill of a row of a hoverable table under the pointer",
+          "light": "var(--surface-hover)",
+          "dark": "color-mix(in srgb, var(--surface-hover) 50%, var(--surface))",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "TONE",
+      "title": "Tone",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "tone-lilac",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#efe9f8",
+          "dark": "#292331",
+          "value": null
+        },
+        {
+          "name": "tone-lilac-deep",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#4f3f64",
+          "dark": "#171020",
+          "value": null
+        },
+        {
+          "name": "tone-lilac-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#ded1f0",
+          "dark": "#201928",
+          "value": null
+        },
+        {
+          "name": "tone-peach",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#fbefe3",
+          "dark": "#2f2419",
+          "value": null
+        },
+        {
+          "name": "tone-peach-deep",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#5f401e",
+          "dark": "#1e1003",
+          "value": null
+        },
+        {
+          "name": "tone-peach-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#ecd3b9",
+          "dark": "#261a0d",
+          "value": null
+        },
+        {
+          "name": "tone-sage",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#e6f2ee",
+          "dark": "#192b25",
+          "value": null
+        },
+        {
+          "name": "tone-sage-deep",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#175345",
+          "dark": "#011913",
+          "value": null
+        },
+        {
+          "name": "tone-sage-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#bae2d5",
+          "dark": "#0c221c",
+          "value": null
+        },
+        {
+          "name": "tone-sand",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#f4efe8",
+          "dark": "#2d2519",
+          "value": null
+        },
+        {
+          "name": "tone-sand-deep",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#5b431b",
+          "dark": "#1d1102",
+          "value": null
+        },
+        {
+          "name": "tone-sand-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#e9d4b7",
+          "dark": "#251b0c",
+          "value": null
+        },
+        {
+          "name": "tone-sky",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#e5f1f6",
+          "dark": "#192930",
+          "value": null
+        },
+        {
+          "name": "tone-sky-deep",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#164f62",
+          "dark": "#00171f",
+          "value": null
+        },
+        {
+          "name": "tone-sky-quiet",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "#b9dfee",
+          "dark": "#0b2027",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "WARNING",
+      "title": "Warning",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "warning",
+          "valueType": "COLOR",
+          "use": "#7a4200ff",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-warning-600)"
+        },
+        {
+          "name": "warning-hover",
+          "valueType": "COLOR",
+          "use": "#ff8a00ff",
+          "light": null,
+          "dark": null,
+          "value": "var(--color-warning-700)"
+        },
+        {
+          "name": "warning-line",
+          "valueType": "COLOR",
+          "use": "#ff8a00ff",
+          "light": "var(--color-warning-300)",
+          "dark": "var(--color-warning-700)",
+          "value": null
+        },
+        {
+          "name": "warning-quiet",
+          "valueType": "COLOR",
+          "use": "#ffad4d59",
+          "light": "color-mix(in oklch, var(--color-warning-500) 30%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-warning-500) 35%, transparent)",
+          "value": null
+        },
+        {
+          "name": "warning-quiet-hover",
+          "valueType": "COLOR",
+          "use": "#ffad4d6e",
+          "light": "color-mix(in oklch, var(--color-warning-500) 43%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-warning-500) 43%, transparent)",
+          "value": null
+        },
+        {
+          "name": "warning-subtle",
+          "valueType": "COLOR",
+          "use": "#ffad4d2e",
+          "light": "color-mix(in oklch, var(--color-warning-500) 20%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-warning-500) 18%, transparent)",
+          "value": null
+        },
+        {
+          "name": "warning-subtle-hover",
+          "valueType": "COLOR",
+          "use": "#ffad4d3d",
+          "light": "color-mix(in oklch, var(--color-warning-500) 26%, transparent)",
+          "dark": "color-mix(in oklch, var(--color-warning-500) 24%, transparent)",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "Y",
+      "title": "Y",
+      "tier": "ROLES",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "y",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "translateY(calc(-100% * var(--motion-amount)))"
+        }
+      ]
+    },
+    {
+      "code": "BORDER",
+      "title": "Border",
+      "tier": "SCALE",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "border-width-default",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1px"
+        }
+      ]
+    },
+    {
+      "code": "CONTAINER",
+      "title": "Container",
+      "tier": "SCALE",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "container-data-table-footer-row",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "55rem"
+        },
+        {
+          "name": "container-pagination-row",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "43rem"
+        }
+      ]
+    },
+    {
+      "code": "DARK",
+      "title": "Dark",
+      "tier": "SCALE",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "dark-mode-weight",
+          "valueType": "TEXT",
+          "use": null,
+          "light": "0%",
+          "dark": "100%",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "DRAW",
+      "title": "Draw",
+      "tier": "SCALE",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "draw-accent",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "var(--primary)",
+          "dark": "var(--primary-fg)",
+          "value": null
+        },
+        {
+          "name": "draw-bend",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-bend-m)"
+        },
+        {
+          "name": "draw-bend-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "8px"
+        },
+        {
+          "name": "draw-bend-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "8px"
+        },
+        {
+          "name": "draw-bend-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "8px"
+        },
+        {
+          "name": "draw-dash",
+          "valueType": "TEXT",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "4 4"
+        },
+        {
+          "name": "draw-dash-color",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-muted)"
+        },
+        {
+          "name": "draw-dot",
+          "valueType": "TEXT",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1 3"
+        },
+        {
+          "name": "draw-dot-color",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-plate-edge)"
+        },
+        {
+          "name": "draw-dot-strong-color",
+          "valueType": "COLOR",
+          "use": null,
+          "light": "color-mix(in oklab, var(--primary) 45%, var(--background))",
+          "dark": "color-mix(in oklab, var(--primary-fg) 55%, var(--background))",
+          "value": null
+        },
+        {
+          "name": "draw-edge",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklch, var(--foreground) 14%, var(--background))"
+        },
+        {
+          "name": "draw-font-mono",
+          "valueType": "FONT",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--font-code)"
+        },
+        {
+          "name": "draw-font-name",
+          "valueType": "FONT",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--font-text)"
+        },
+        {
+          "name": "draw-ground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--card)"
+        },
+        {
+          "name": "draw-icon",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-icon-m)"
+        },
+        {
+          "name": "draw-icon-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-icon-gap-m)"
+        },
+        {
+          "name": "draw-icon-gap-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "12px"
+        },
+        {
+          "name": "draw-icon-gap-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "10px"
+        },
+        {
+          "name": "draw-icon-gap-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "8px"
+        },
+        {
+          "name": "draw-icon-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "20px"
+        },
+        {
+          "name": "draw-icon-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "16px"
+        },
+        {
+          "name": "draw-icon-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "12px"
+        },
+        {
+          "name": "draw-ink",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--foreground)"
+        },
+        {
+          "name": "draw-muted",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--muted-foreground)"
+        },
+        {
+          "name": "draw-plate",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklab, var(--primary) 4.5%, var(--background))"
+        },
+        {
+          "name": "draw-plate-edge",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklab, var(--primary) 24%, var(--background))"
+        },
+        {
+          "name": "draw-radius-plate",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "calc(var(--radius-lg) + 2px)"
+        },
+        {
+          "name": "draw-radius-tile",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--radius-lg)"
+        },
+        {
+          "name": "draw-shadow",
+          "valueType": "SHADOW",
+          "use": null,
+          "light": "drop-shadow(0 1px 1px color-mix(in oklch, var(--foreground) 8%, transparent))",
+          "dark": "none",
+          "value": null
+        },
+        {
+          "name": "draw-space-frame",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-space-frame-m)"
+        },
+        {
+          "name": "draw-space-frame-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "20px"
+        },
+        {
+          "name": "draw-space-frame-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "16px"
+        },
+        {
+          "name": "draw-space-frame-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "12px"
+        },
+        {
+          "name": "draw-space-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-space-gap-m)"
+        },
+        {
+          "name": "draw-space-gap-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "16px"
+        },
+        {
+          "name": "draw-space-gap-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "12px"
+        },
+        {
+          "name": "draw-space-gap-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "12px"
+        },
+        {
+          "name": "draw-space-join",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-space-join-m)"
+        },
+        {
+          "name": "draw-space-join-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "68px"
+        },
+        {
+          "name": "draw-space-join-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "56px"
+        },
+        {
+          "name": "draw-space-join-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "48px"
+        },
+        {
+          "name": "draw-space-label",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-space-label-m)"
+        },
+        {
+          "name": "draw-space-label-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "8px"
+        },
+        {
+          "name": "draw-space-label-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "8px"
+        },
+        {
+          "name": "draw-space-label-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "8px"
+        },
+        {
+          "name": "draw-space-parallel",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-space-parallel-m)"
+        },
+        {
+          "name": "draw-space-parallel-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "20px"
+        },
+        {
+          "name": "draw-space-parallel-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "16px"
+        },
+        {
+          "name": "draw-space-parallel-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "12px"
+        },
+        {
+          "name": "draw-space-plate",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-space-plate-m)"
+        },
+        {
+          "name": "draw-space-plate-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "20px"
+        },
+        {
+          "name": "draw-space-plate-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "16px"
+        },
+        {
+          "name": "draw-space-plate-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "12px"
+        },
+        {
+          "name": "draw-space-plates",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-space-plates-m)"
+        },
+        {
+          "name": "draw-space-plates-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "28px"
+        },
+        {
+          "name": "draw-space-plates-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "24px"
+        },
+        {
+          "name": "draw-space-plates-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "20px"
+        },
+        {
+          "name": "draw-space-tile",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-space-tile-m)"
+        },
+        {
+          "name": "draw-space-tile-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "16px"
+        },
+        {
+          "name": "draw-space-tile-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "12px"
+        },
+        {
+          "name": "draw-space-tile-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "12px"
+        },
+        {
+          "name": "draw-stroke-detail",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.75"
+        },
+        {
+          "name": "draw-stroke-focus",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.25"
+        },
+        {
+          "name": "draw-stroke-line",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1"
+        },
+        {
+          "name": "draw-text-detail",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-text-detail-m)"
+        },
+        {
+          "name": "draw-text-detail-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "11.5px"
+        },
+        {
+          "name": "draw-text-detail-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "10px"
+        },
+        {
+          "name": "draw-text-detail-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "9.5px"
+        },
+        {
+          "name": "draw-text-label",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-text-label-m)"
+        },
+        {
+          "name": "draw-text-label-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "10.5px"
+        },
+        {
+          "name": "draw-text-label-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "9.5px"
+        },
+        {
+          "name": "draw-text-label-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "9px"
+        },
+        {
+          "name": "draw-text-name",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-text-name-m)"
+        },
+        {
+          "name": "draw-text-name-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "14px"
+        },
+        {
+          "name": "draw-text-name-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "12px"
+        },
+        {
+          "name": "draw-text-name-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "11px"
+        },
+        {
+          "name": "draw-tile-1",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-tile-1-m)"
+        },
+        {
+          "name": "draw-tile-1-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "44px"
+        },
+        {
+          "name": "draw-tile-1-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "36px"
+        },
+        {
+          "name": "draw-tile-1-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "32px"
+        },
+        {
+          "name": "draw-tile-2",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-tile-2-m)"
+        },
+        {
+          "name": "draw-tile-2-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "56px"
+        },
+        {
+          "name": "draw-tile-2-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "48px"
+        },
+        {
+          "name": "draw-tile-2-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "40px"
+        },
+        {
+          "name": "draw-tile-stacked",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-tile-stacked-m)"
+        },
+        {
+          "name": "draw-tile-stacked-detail",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--draw-tile-stacked-detail-m)"
+        },
+        {
+          "name": "draw-tile-stacked-detail-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "96px"
+        },
+        {
+          "name": "draw-tile-stacked-detail-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "80px"
+        },
+        {
+          "name": "draw-tile-stacked-detail-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "68px"
+        },
+        {
+          "name": "draw-tile-stacked-l",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "76px"
+        },
+        {
+          "name": "draw-tile-stacked-m",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "64px"
+        },
+        {
+          "name": "draw-tile-stacked-s",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "56px"
+        },
+        {
+          "name": "draw-track-label",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.08em"
+        },
+        {
+          "name": "draw-warn",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--error)"
+        },
+        {
+          "name": "draw-weight-detail",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--font-weight-regular)"
+        },
+        {
+          "name": "draw-weight-label",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--font-weight-semibold)"
+        },
+        {
+          "name": "draw-weight-name",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--font-weight-medium)"
+        },
+        {
+          "name": "draw-wire",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "color-mix(in oklch, var(--foreground) 30%, var(--background))"
+        }
+      ]
+    },
+    {
+      "code": "FEATURE",
+      "title": "Feature",
+      "tier": "SCALE",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "feature-items-column-width",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "20rem"
+        }
+      ]
+    },
+    {
+      "code": "FONT",
+      "title": "Font",
+      "tier": "SCALE",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "font-code",
+          "valueType": "FONT",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "'DSThemeCode', 'DSDefaultCode', ui-monospace, monospace"
+        },
+        {
+          "name": "font-content-lg-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5"
+        },
+        {
+          "name": "font-content-lg-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1rem"
+        },
+        {
+          "name": "font-content-md-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5"
+        },
+        {
+          "name": "font-content-md-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.875rem"
+        },
+        {
+          "name": "font-content-sm-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5"
+        },
+        {
+          "name": "font-content-sm-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.8125rem"
+        },
+        {
+          "name": "font-content-xl-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5"
+        },
+        {
+          "name": "font-content-xl-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.125rem"
+        },
+        {
+          "name": "font-content-xs-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5"
+        },
+        {
+          "name": "font-content-xs-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.75rem"
+        },
+        {
+          "name": "font-content-xxl-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5"
+        },
+        {
+          "name": "font-content-xxl-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.25rem"
+        },
+        {
+          "name": "font-content-xxl2-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.45"
+        },
+        {
+          "name": "font-content-xxl2-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5rem"
+        },
+        {
+          "name": "font-content-xxl3-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.4"
+        },
+        {
+          "name": "font-content-xxl3-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.75rem"
+        },
+        {
+          "name": "font-content-xxl4-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.35"
+        },
+        {
+          "name": "font-content-xxl4-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2rem"
+        },
+        {
+          "name": "font-content-xxl5-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.3"
+        },
+        {
+          "name": "font-content-xxl5-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2.25rem"
+        },
+        {
+          "name": "font-content-xxs-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5"
+        },
+        {
+          "name": "font-content-xxs-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.625rem"
+        },
+        {
+          "name": "font-display",
+          "valueType": "FONT",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "'DSThemeDisplay', 'DSDefaultDisplay', var(--font-text)"
+        },
+        {
+          "name": "font-heading",
+          "valueType": "FONT",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--font-text)"
+        },
+        {
+          "name": "font-heading-lg-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.2"
+        },
+        {
+          "name": "font-heading-lg-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2.125rem"
+        },
+        {
+          "name": "font-heading-md-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.2"
+        },
+        {
+          "name": "font-heading-md-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.75rem"
+        },
+        {
+          "name": "font-heading-sm-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.2"
+        },
+        {
+          "name": "font-heading-sm-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.375rem"
+        },
+        {
+          "name": "font-heading-xl-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.2"
+        },
+        {
+          "name": "font-heading-xl-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2.5rem"
+        },
+        {
+          "name": "font-heading-xs-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.2"
+        },
+        {
+          "name": "font-heading-xs-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.125rem"
+        },
+        {
+          "name": "font-heading-xxl-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.1"
+        },
+        {
+          "name": "font-heading-xxl-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "3rem"
+        },
+        {
+          "name": "font-heading-xxl2-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.1"
+        },
+        {
+          "name": "font-heading-xxl2-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "3.5rem"
+        },
+        {
+          "name": "font-heading-xxl3-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.1"
+        },
+        {
+          "name": "font-heading-xxl3-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "4rem"
+        },
+        {
+          "name": "font-heading-xxl4-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.1"
+        },
+        {
+          "name": "font-heading-xxl4-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "4.5rem"
+        },
+        {
+          "name": "font-heading-xxl5-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.1"
+        },
+        {
+          "name": "font-heading-xxl5-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "5rem"
+        },
+        {
+          "name": "font-heading-xxs-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.2"
+        },
+        {
+          "name": "font-heading-xxs-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.875rem"
+        },
+        {
+          "name": "font-text",
+          "valueType": "FONT",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "'DSThemeText', 'DSDefaultText', system-ui, sans-serif"
+        },
+        {
+          "name": "font-title-lg-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.3"
+        },
+        {
+          "name": "font-title-lg-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1rem"
+        },
+        {
+          "name": "font-title-md-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.3"
+        },
+        {
+          "name": "font-title-md-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.875rem"
+        },
+        {
+          "name": "font-title-sm-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.3"
+        },
+        {
+          "name": "font-title-sm-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.8125rem"
+        },
+        {
+          "name": "font-title-xl-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.3"
+        },
+        {
+          "name": "font-title-xl-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.125rem"
+        },
+        {
+          "name": "font-title-xs-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.3"
+        },
+        {
+          "name": "font-title-xs-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.75rem"
+        },
+        {
+          "name": "font-title-xxl-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.3"
+        },
+        {
+          "name": "font-title-xxl-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5rem"
+        },
+        {
+          "name": "font-title-xxl2-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.3"
+        },
+        {
+          "name": "font-title-xxl2-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2rem"
+        },
+        {
+          "name": "font-title-xxl3-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.3"
+        },
+        {
+          "name": "font-title-xxl3-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2.5rem"
+        },
+        {
+          "name": "font-title-xxl4-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.3"
+        },
+        {
+          "name": "font-title-xxl4-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "3rem"
+        },
+        {
+          "name": "font-title-xxl5-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.3"
+        },
+        {
+          "name": "font-title-xxl5-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "3.5rem"
+        },
+        {
+          "name": "font-title-xxs-line-height",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.3"
+        },
+        {
+          "name": "font-title-xxs-size",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.625rem"
+        },
+        {
+          "name": "font-weight-bold",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "700"
+        },
+        {
+          "name": "font-weight-medium",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "500"
+        },
+        {
+          "name": "font-weight-regular",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "400"
+        },
+        {
+          "name": "font-weight-semibold",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "600"
+        }
+      ]
+    },
+    {
+      "code": "ICON",
+      "title": "Icon",
+      "tier": "SCALE",
+      "pattern": "icon-size-<step>",
+      "tokens": [
+        {
+          "name": "icon-size-lg",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.125rem"
+        },
+        {
+          "name": "icon-size-md",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1rem"
+        },
+        {
+          "name": "icon-size-sm",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.875rem"
+        },
+        {
+          "name": "icon-size-xl",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.25rem"
+        },
+        {
+          "name": "icon-size-xs",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.75rem"
+        },
+        {
+          "name": "icon-size-xxl",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5rem"
+        },
+        {
+          "name": "icon-size-xxl2",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2rem"
+        },
+        {
+          "name": "icon-size-xxl3",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2.5rem"
+        },
+        {
+          "name": "icon-size-xxl4",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "3rem"
+        },
+        {
+          "name": "icon-size-xxl5",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "3.5rem"
+        },
+        {
+          "name": "icon-size-xxs",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.625rem"
+        }
+      ]
+    },
+    {
+      "code": "LAYOUT",
+      "title": "Layout",
+      "tier": "SCALE",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "layout-bar",
+          "valueType": "LENGTH",
+          "use": "the height of the bar at MD. A layout writes the step's height, from the size of its entries",
+          "light": null,
+          "dark": null,
+          "value": "3.5rem"
+        },
+        {
+          "name": "layout-content-line",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0px"
+        },
+        {
+          "name": "layout-dock-column",
+          "valueType": "LENGTH",
+          "use": "the width of the dock's column at XS. The column writes the step's width, from the size of its entries",
+          "light": null,
+          "dark": null,
+          "value": "14rem"
+        },
+        {
+          "name": "layout-medium",
+          "valueType": "LENGTH",
+          "use": "the widest the body's box stands at MEDIUM",
+          "light": null,
+          "dark": null,
+          "value": "64rem"
+        },
+        {
+          "name": "layout-narrow",
+          "valueType": "LENGTH",
+          "use": "the widest the body's box stands at NARROW: a page to read",
+          "light": null,
+          "dark": null,
+          "value": "48rem"
+        },
+        {
+          "name": "layout-rail",
+          "valueType": "LENGTH",
+          "use": "the width of the open rail at MD. A rail layout writes the step's width, from the size of its entries, as the table below shows",
+          "light": null,
+          "dark": null,
+          "value": "16rem"
+        },
+        {
+          "name": "layout-rail-narrow",
+          "valueType": "LENGTH",
+          "use": "the width of the rail on a narrow screen, where it opens as a sheet",
+          "light": null,
+          "dark": null,
+          "value": "18rem"
+        },
+        {
+          "name": "layout-rail-shut",
+          "valueType": "LENGTH",
+          "use": "the width of the shut rail",
+          "light": null,
+          "dark": null,
+          "value": "3rem"
+        },
+        {
+          "name": "layout-shell",
+          "valueType": "LENGTH",
+          "use": "the widest the body's box stands at WIDE",
+          "light": null,
+          "dark": null,
+          "value": "80rem"
+        },
+        {
+          "name": "layout-space",
+          "valueType": "LENGTH",
+          "use": "the room at the edge of the body where no layout names a size. Under a layout it follows the device and the size: 16px on a phone, 24px or 32px on a tablet, 32px on a desktop",
+          "light": null,
+          "dark": null,
+          "value": "1rem"
+        },
+        {
+          "name": "layout-xwide",
+          "valueType": "LENGTH",
+          "use": "the widest the body's box stands at XWIDE",
+          "light": null,
+          "dark": null,
+          "value": "87.5rem"
+        }
+      ]
+    },
+    {
+      "code": "LEVEL",
+      "title": "Level",
+      "tier": "SCALE",
+      "pattern": "level-<level>-<part>",
+      "tokens": [
+        {
+          "name": "level-container-actions-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2rem"
+        },
+        {
+          "name": "level-container-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1rem"
+        },
+        {
+          "name": "level-container-media-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "3rem"
+        },
+        {
+          "name": "level-container-title",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--font-heading-xl-size)"
+        },
+        {
+          "name": "level-group-actions-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1rem"
+        },
+        {
+          "name": "level-group-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.5rem"
+        },
+        {
+          "name": "level-group-media-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1rem"
+        },
+        {
+          "name": "level-group-title",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--font-heading-xs-size)"
+        },
+        {
+          "name": "level-page-actions-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2.5rem"
+        },
+        {
+          "name": "level-page-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5rem"
+        },
+        {
+          "name": "level-page-media-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "4rem"
+        },
+        {
+          "name": "level-page-title",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--font-heading-xxl2-size)"
+        },
+        {
+          "name": "level-widget-actions-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5rem"
+        },
+        {
+          "name": "level-widget-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.75rem"
+        },
+        {
+          "name": "level-widget-media-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5rem"
+        },
+        {
+          "name": "level-widget-title",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--font-heading-sm-size)"
+        }
+      ]
+    },
+    {
+      "code": "MARK",
+      "title": "Mark",
+      "tier": "SCALE",
+      "pattern": "mark-size-<step>",
+      "tokens": [
+        {
+          "name": "mark-size-lg",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--size-lg-height)"
+        },
+        {
+          "name": "mark-size-md",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--size-md-height)"
+        },
+        {
+          "name": "mark-size-sm",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--size-sm-height)"
+        },
+        {
+          "name": "mark-size-xl",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--size-xl-height)"
+        },
+        {
+          "name": "mark-size-xs",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--size-xs-height)"
+        },
+        {
+          "name": "mark-size-xxl",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "3rem"
+        },
+        {
+          "name": "mark-size-xxl2",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "3.5rem"
+        },
+        {
+          "name": "mark-size-xxl3",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "4rem"
+        },
+        {
+          "name": "mark-size-xxl4",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "5rem"
+        },
+        {
+          "name": "mark-size-xxl5",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "6rem"
+        },
+        {
+          "name": "mark-size-xxs",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5rem"
+        }
+      ]
+    },
+    {
+      "code": "MOTION",
+      "title": "Motion",
+      "tier": "SCALE",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "motion-amount",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1"
+        },
+        {
+          "name": "motion-collapse",
+          "valueType": "DURATION",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "150ms"
+        },
+        {
+          "name": "motion-dialog",
+          "valueType": "DURATION",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--motion-hover)"
+        },
+        {
+          "name": "motion-duration-slow",
+          "valueType": "DURATION",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5s"
+        },
+        {
+          "name": "motion-ease-enter",
+          "valueType": "EASING",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "ease-out"
+        },
+        {
+          "name": "motion-ease-exit",
+          "valueType": "EASING",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "ease-in"
+        },
+        {
+          "name": "motion-ease-move",
+          "valueType": "EASING",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "ease-in-out"
+        },
+        {
+          "name": "motion-hover",
+          "valueType": "DURATION",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "clamp(100ms, calc(150ms * var(--motion-speed)), 200ms)"
+        },
+        {
+          "name": "motion-icon-emphasis",
+          "valueType": "DURATION",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "clamp(200ms, calc(300ms * var(--motion-speed)), 400ms)"
+        },
+        {
+          "name": "motion-menu",
+          "valueType": "DURATION",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--motion-hover)"
+        },
+        {
+          "name": "motion-nudge-direction",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1"
+        },
+        {
+          "name": "motion-nudge-x",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0"
+        },
+        {
+          "name": "motion-nudge-y",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "-1"
+        },
+        {
+          "name": "motion-rail",
+          "valueType": "DURATION",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "250ms"
+        },
+        {
+          "name": "motion-reveal",
+          "valueType": "DURATION",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--motion-hover)"
+        },
+        {
+          "name": "motion-reveal-stagger",
+          "valueType": "DURATION",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "60ms"
+        },
+        {
+          "name": "motion-sheet",
+          "valueType": "DURATION",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--motion-hover)"
+        },
+        {
+          "name": "motion-speed",
+          "valueType": "NUMBER",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1"
+        },
+        {
+          "name": "motion-toast",
+          "valueType": "DURATION",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--motion-hover)"
+        },
+        {
+          "name": "motion-tooltip",
+          "valueType": "DURATION",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--motion-hover)"
+        }
+      ]
+    },
+    {
+      "code": "OPACITY",
+      "title": "Opacity",
+      "tier": "SCALE",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "opacity-disabled",
+          "valueType": "TEXT",
+          "use": "the strength of a block that is disabled",
+          "light": "50%",
+          "dark": "50%",
+          "value": null
+        }
+      ]
+    },
+    {
+      "code": "RADIUS",
+      "title": "Radius",
+      "tier": "SCALE",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "radius",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.625rem"
+        },
+        {
+          "name": "radius-lg",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--radius)"
+        },
+        {
+          "name": "radius-md",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "calc(var(--radius) - 2px)"
+        },
+        {
+          "name": "radius-sm",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "calc(var(--radius) - 4px)"
+        },
+        {
+          "name": "radius-xl",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "calc(var(--radius) + 4px)"
+        }
+      ]
+    },
+    {
+      "code": "SECTION",
+      "title": "Section",
+      "tier": "SCALE",
+      "pattern": "section-<step>-<part>",
+      "tokens": [
+        {
+          "name": "section-box-inset",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "calc( (100cqw - min(100cqw, var(--layout-box-width, 100cqw))) / 2 + var(--layout-space) - var(--layout-content-line, 0px) )"
+        },
+        {
+          "name": "section-lg-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2.5rem"
+        },
+        {
+          "name": "section-lg-room",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "7rem"
+        },
+        {
+          "name": "section-lg-stack",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "4.5rem"
+        },
+        {
+          "name": "section-md-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2rem"
+        },
+        {
+          "name": "section-md-room",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "6rem"
+        },
+        {
+          "name": "section-md-stack",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "4rem"
+        },
+        {
+          "name": "section-sm-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5rem"
+        },
+        {
+          "name": "section-sm-room",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "3.5rem"
+        },
+        {
+          "name": "section-sm-stack",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2.5rem"
+        },
+        {
+          "name": "section-xl-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "3rem"
+        },
+        {
+          "name": "section-xl-room",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "8rem"
+        },
+        {
+          "name": "section-xl-stack",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "5.5rem"
+        },
+        {
+          "name": "section-xs-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1rem"
+        },
+        {
+          "name": "section-xs-room",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2rem"
+        },
+        {
+          "name": "section-xs-stack",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5rem"
+        }
+      ]
+    },
+    {
+      "code": "SIZE",
+      "title": "Size",
+      "tier": "SCALE",
+      "pattern": "size-<step>-<measure>",
+      "tokens": [
+        {
+          "name": "size-lg-box",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2rem"
+        },
+        {
+          "name": "size-lg-control-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.5rem"
+        },
+        {
+          "name": "size-lg-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.25rem"
+        },
+        {
+          "name": "size-lg-height",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2.5rem"
+        },
+        {
+          "name": "size-lg-icon",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--icon-size-lg)"
+        },
+        {
+          "name": "size-lg-padding",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.25rem"
+        },
+        {
+          "name": "size-lg-padding-x",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.875rem"
+        },
+        {
+          "name": "size-lg-padding-y",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.5rem"
+        },
+        {
+          "name": "size-lg-page-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--size-lg-gap)"
+        },
+        {
+          "name": "size-lg-radius",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--radius-lg)"
+        },
+        {
+          "name": "size-md-box",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5rem"
+        },
+        {
+          "name": "size-md-control-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.5rem"
+        },
+        {
+          "name": "size-md-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1rem"
+        },
+        {
+          "name": "size-md-height",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2.25rem"
+        },
+        {
+          "name": "size-md-icon",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--icon-size-md)"
+        },
+        {
+          "name": "size-md-padding",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1rem"
+        },
+        {
+          "name": "size-md-padding-x",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.75rem"
+        },
+        {
+          "name": "size-md-padding-y",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.375rem"
+        },
+        {
+          "name": "size-md-page-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--size-md-gap)"
+        },
+        {
+          "name": "size-md-radius",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--radius-md)"
+        },
+        {
+          "name": "size-sm-box",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.25rem"
+        },
+        {
+          "name": "size-sm-control-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.5rem"
+        },
+        {
+          "name": "size-sm-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.75rem"
+        },
+        {
+          "name": "size-sm-height",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2rem"
+        },
+        {
+          "name": "size-sm-icon",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--icon-size-sm)"
+        },
+        {
+          "name": "size-sm-padding",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.75rem"
+        },
+        {
+          "name": "size-sm-padding-x",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.625rem"
+        },
+        {
+          "name": "size-sm-padding-y",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.25rem"
+        },
+        {
+          "name": "size-sm-page-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--size-sm-gap)"
+        },
+        {
+          "name": "size-sm-radius",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--radius-md)"
+        },
+        {
+          "name": "size-xl-box",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2.5rem"
+        },
+        {
+          "name": "size-xl-control-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.5rem"
+        },
+        {
+          "name": "size-xl-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5rem"
+        },
+        {
+          "name": "size-xl-height",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "2.75rem"
+        },
+        {
+          "name": "size-xl-icon",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--icon-size-xl)"
+        },
+        {
+          "name": "size-xl-padding",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.5rem"
+        },
+        {
+          "name": "size-xl-padding-x",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1rem"
+        },
+        {
+          "name": "size-xl-padding-y",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.625rem"
+        },
+        {
+          "name": "size-xl-page-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--size-xl-gap)"
+        },
+        {
+          "name": "size-xl-radius",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--radius-lg)"
+        },
+        {
+          "name": "size-xs-box",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1rem"
+        },
+        {
+          "name": "size-xs-control-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.5rem"
+        },
+        {
+          "name": "size-xs-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.5rem"
+        },
+        {
+          "name": "size-xs-height",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.75rem"
+        },
+        {
+          "name": "size-xs-icon",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--icon-size-xs)"
+        },
+        {
+          "name": "size-xs-padding",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.5rem"
+        },
+        {
+          "name": "size-xs-padding-x",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.5rem"
+        },
+        {
+          "name": "size-xs-padding-y",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "0.125rem"
+        },
+        {
+          "name": "size-xs-page-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--size-xs-gap)"
+        },
+        {
+          "name": "size-xs-radius",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--radius-sm)"
+        }
+      ]
+    },
+    {
+      "code": "STACK",
+      "title": "Stack",
+      "tier": "SCALE",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "stack-backdrop",
+          "valueType": "NUMBER",
+          "use": "a backdrop over the whole screen",
+          "light": null,
+          "dark": null,
+          "value": "900"
+        },
+        {
+          "name": "stack-overlay",
+          "valueType": "NUMBER",
+          "use": "a dialog, a drawer or a sheet",
+          "light": null,
+          "dark": null,
+          "value": "950"
+        },
+        {
+          "name": "stack-popup",
+          "valueType": "NUMBER",
+          "use": "the popup of a select, above every overlay",
+          "light": null,
+          "dark": null,
+          "value": "9999"
+        },
+        {
+          "name": "stack-scrim",
+          "valueType": "NUMBER",
+          "use": "the scrim behind a dialog or a sheet",
+          "light": null,
+          "dark": null,
+          "value": "940"
+        },
+        {
+          "name": "stack-sticky",
+          "valueType": "NUMBER",
+          "use": "a sticky block, such as a pinned header",
+          "light": null,
+          "dark": null,
+          "value": "850"
+        }
+      ]
+    },
+    {
+      "code": "ALIAS",
+      "title": "Borrowed names",
+      "tier": "ALIAS",
+      "pattern": null,
+      "tokens": [
+        {
+          "name": "accent",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-hover)"
+        },
+        {
+          "name": "accent-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg)"
+        },
+        {
+          "name": "background",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface)"
+        },
+        {
+          "name": "border",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-border)"
+        },
+        {
+          "name": "card",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-raised)"
+        },
+        {
+          "name": "card-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg)"
+        },
+        {
+          "name": "destructive",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--error)"
+        },
+        {
+          "name": "destructive-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-error)"
+        },
+        {
+          "name": "foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg)"
+        },
+        {
+          "name": "input",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-border-strong)"
+        },
+        {
+          "name": "muted",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-sunken)"
+        },
+        {
+          "name": "muted-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg-muted)"
+        },
+        {
+          "name": "popover",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-raised)"
+        },
+        {
+          "name": "popover-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg)"
+        },
+        {
+          "name": "primary-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-primary)"
+        },
+        {
+          "name": "rdp-months-gap",
+          "valueType": "LENGTH",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "1.25rem"
+        },
+        {
+          "name": "rdp-nav-height",
+          "valueType": "TEXT",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "none"
+        },
+        {
+          "name": "ring",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--focus-ring)"
+        },
+        {
+          "name": "secondary",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-sunken)"
+        },
+        {
+          "name": "secondary-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg)"
+        },
+        {
+          "name": "sidebar",
+          "valueType": "COLOR",
+          "use": "the fill of the rail of a layout. A surface that colours the shell points it at its own fill",
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-sunken)"
+        },
+        {
+          "name": "sidebar-accent",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-soft-hover)"
+        },
+        {
+          "name": "sidebar-accent-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg)"
+        },
+        {
+          "name": "sidebar-border",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--surface-border)"
+        },
+        {
+          "name": "sidebar-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--fg)"
+        },
+        {
+          "name": "sidebar-primary",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--primary)"
+        },
+        {
+          "name": "sidebar-primary-foreground",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--on-primary)"
+        },
+        {
+          "name": "sidebar-ring",
+          "valueType": "COLOR",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--focus-ring)"
+        },
+        {
+          "name": "sidebar-width",
+          "valueType": "TEXT",
+          "use": null,
+          "light": null,
+          "dark": null,
+          "value": "var(--layout-rail-narrow) !important"
+        }
+      ]
+    }
+  ]
+}

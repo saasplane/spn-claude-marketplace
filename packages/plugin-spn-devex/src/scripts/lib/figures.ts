@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § The figures · § A connector is a claim
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The figures · § A connector is a claim
 //           § One stylesheet, served in versions · § Prose and lists have limits (RULE.DEVEX.WORKSPACE.523, a figure comes from a spec)
 // The chapter is the source of truth. A rule change is edited there first, then here, in the same change.
 //

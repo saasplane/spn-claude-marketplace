@@ -2,7 +2,7 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/10-providers/ts/06-service.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
       "seen": "b1f264a3"
     }
   ]
@@ -57,7 +57,11 @@
 
 **A service reaches its repositories and its siblings through the module singleton at call time**, never through constructor wiring. That is what makes the pattern cycle-proof.
 
-**A module's runtime manager answers every method the interface names.** A module has a typed interface (`SPModule<MOD>`, extending `SPServiceAppRuntimeModule`, with a member of its own such as an SDK client declared on that type), a runtime manager `<MOD>RuntimeModuleManager` (`moduleConfig`, `initModule`, `getEntities`, `getMigrations`, `getMigrationContributions`, `getMigrationContributionHooks`, `getAPIControllers`, `getAPIRemoteServices`, `getQueueListeners`, `getCLIControllers`, `getContractSchemas`, `shutdownModule` — all mandatory), and a remote manager `<MOD>RemoteModuleManager` in `remote/`. A module with no CLI commands returns an empty list, stating the absence rather than omitting the key, and a module that accepts no contribution returns `null` from `getMigrationContributionHooks`. `moduleConfig` is the module's own `<MOD>_MODULE_CONFIG`, and `initModule(app)` takes no config.
+**A module's runtime manager answers every method the interface names.** A module has a typed interface (`SPModule<MOD>`, extending `SPServiceAppRuntimeModule`, with a member of its own such as an SDK client declared on that type), a runtime manager `<MOD>RuntimeModuleManager` (`moduleConfig`, `initModule`, `getEntities`, `getMigrations`, `getMigrationContributions`, `getMigrationContributionHooks`, `getAPIControllers`, `getAPIRemoteServices`, `getQueueListeners`, `getAnalyticsHandlers`, `getRecordHandlers`, `getCLIControllers`, `getContractSchemas`, `shutdownModule` — all mandatory), and a remote manager `<MOD>RemoteModuleManager` in `remote/`. A module with no CLI commands returns an empty list, stating the absence rather than omitting the key, and a module that accepts no contribution returns `null` from `getMigrationContributionHooks`. `moduleConfig` is the module's own `<MOD>_MODULE_CONFIG`, and `initModule(app)` takes no config.
+
+**A module hands the framework two hooks beside its queue listeners: `getAnalyticsHandlers` for its figures and `getRecordHandlers` for everything about each record type it owns.** Each returns a list, and `[]` where the module has none; the module scaffold writes both returning `[]`, and a platform module overrides only what it answers. A record type's handler (`ISPRecordHandler`) is plain functions that call the owning module's service under its own gates, and it writes four methods: `getSchemaView(orgId)`, the type's fields as a reader's list and filters see them; `searchRecords(command)`, its rows with the chosen columns, under the module's own list gate; `getEventFields(orgId, entityIds)`, the field values that may ride on a lifecycle event, with the classes `PII`, `PHI` and `RESTRICTED` left out by the owner; and `getOptions(entityIds)`, the records as options, where the platform's reference-data module registers the type as an option source. **A method for a capability the type does not offer is written, and throws not implemented** (`throwErrorNotImplemented({ entityType })`), because the framework calls a method only for what the type offers, so the throw guards a wrong call and is never the normal path. A module's event base extends `SPEventRecord`, and its `mtype` is the module's own `<Mod>EventType` enum.
+
+**A key the service reads is declared in its group.** A module exports `<MOD>_ENV_KEYS`, a list of `SPEnvKeyGroup` in the order its env file holds them, and reads no key it does not list. A key is `CONFIG` (read at boot and while the service runs) or `SEED` (written into the database once, by the first-run migration). A group is `PLAIN` where its keys are read together, and `CASES` where a provider is picked: its type key names the case, the type key's allowed values are the cases' values, and each case adds its own keys. A key the estate publishes is in no module's list.
 
 ### The three managers
 

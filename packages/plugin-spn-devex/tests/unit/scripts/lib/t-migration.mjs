@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { BASE, workspace } from "../../../helpers/fixture.mjs";
 import { arcData, cli, dataWorkspace } from "../../../helpers/workstream-fixture.mjs";
 
+import { arcFromWire, lineFromWire } from "../../../../src/scripts/lib/workstream-wire.ts";
 const lib = await import("../../../../src/scripts/lib/migration.ts");
 const { MIGRATIONS } = await import("../../../../src/scripts/lib/migrations/index.ts");
 const { applyMigrations, ledgerOf, readLedger, record, standings, windowStartLines } = lib;
@@ -94,7 +95,7 @@ console.log("\n=== 007 — a planning job is never a step: it leaves a decided a
   mkdirSync(closed, { recursive: true });
   writeFileSync(join(closed, "state.json"), `${JSON.stringify(arc("N001", "DECIDED", [step("N001", "0", "question", "landed")]), null, 2)}\n`);
   const closedText = readFileSync(join(closed, "state.json"), "utf8");
-  const read = (id) => JSON.parse(readFileSync(join(ws, "arcs", id, "state.json"), "utf8"));
+  const read = (id) => arcFromWire(JSON.parse(readFileSync(join(ws, "arcs", id, "state.json"), "utf8")));
   const log = (id) => existsSync(join(ws, "arcs", id, "log.jsonl"))
     ? readFileSync(join(ws, "arcs", id, "log.jsonl"), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)) : [];
   const { arcStatus } = await import("../../../../src/scripts/lib/workstream.ts");
@@ -328,13 +329,13 @@ console.log("\n=== 004 — every row of an arc at PROPOSED, and every row landed
       && found.includes("open/031-probe/arcs/N003: 2 row(s) landed before the go not design → design")
       && found.includes("open/031-probe/arcs/N004: 1 row(s) landed before the go not design → design"), found.join(" | "));
   const lines = m004.script(root);
-  const rows = JSON.parse(readFileSync(join(ws, "arcs", "N002", "state.json"), "utf8")).rows;
+  const rows = arcFromWire(JSON.parse(readFileSync(join(ws, "arcs", "N002", "state.json"), "utf8"))).rows;
   ok("its script gives every row of those arcs the kind design, and nothing else changes",
     lines.length === 4 && rows.every((row) => row.kind === "design") && rows.map((row) => row.state).join() === "landed,running,waiting" && rows.map((row) => row.title).join() === "read the code,draw the preview,a design row already", lines.join(" | "));
-  const third = JSON.parse(readFileSync(join(ws, "arcs", "N003", "state.json"), "utf8"));
+  const third = arcFromWire(JSON.parse(readFileSync(join(ws, "arcs", "N003", "state.json"), "utf8")));
   ok("a row landed before the arc's first move out of PROPOSED takes design, one added landed included; one landed after it and one not landed keep their kind",
     third.rows.map((row) => row.kind).join() === "design,design,change,change" && third.status === "RUNNING", JSON.stringify(third.rows));
-  const fourth = JSON.parse(readFileSync(join(ws, "arcs", "N004", "state.json"), "utf8"));
+  const fourth = arcFromWire(JSON.parse(readFileSync(join(ws, "arcs", "N004", "state.json"), "utf8")));
   ok("only a row landed while the arc read PROPOSED takes design: one built while an arc opened at DECIDED ran keeps its kind",
     fourth.rows.map((row) => row.kind).join() === "change,design", JSON.stringify(fourth.rows));
   ok("an arc whose log shows no move out of PROPOSED, and a closed workstream, stay as they are",
@@ -370,7 +371,7 @@ console.log("\n=== 005 — no row writes a plan, and the stamp follows the arc's
   ok("red: 005 names the arc whose row 0 writes the plan and whose Cycles row carries the stamp of its rows",
     found.length === 1 && found[0] === "open/031-probe/arcs/N001: row 0 writes plan.md → discarded · a stamp of its rows → its goal, title and repositories", found.join(" | "));
   const lines = m005.script(root);
-  const after = JSON.parse(readFileSync(join(ws, "arcs", "N001", "state.json"), "utf8"));
+  const after = arcFromWire(JSON.parse(readFileSync(join(ws, "arcs", "N001", "state.json"), "utf8")));
   const { arcStamp, stampsOn } = await import("../../../../src/scripts/lib/workstream.ts");
   const page = readFileSync(join(ws, "approach.html"), "utf8");
   ok("its script takes row 0 out, and out of every blockedBy that named it",
@@ -380,7 +381,7 @@ console.log("\n=== 005 — no row writes a plan, and the stamp follows the arc's
       .some((line) => line.kind === "discarded" && line.row === "0" && line.note.includes("write notes/N001/plan.md")));
   ok("the Plan row is restamped from the arc's goal, title and repositories", stampsOn(page).get("N001")?.stamp === arcStamp(after), lines.join(" | "));
   ok("a plan row that landed, and a closed workstream, stay as they are",
-    JSON.parse(readFileSync(join(ws, "arcs", "N002", "state.json"), "utf8")).rows.some((row) => row.id === "0")
+    arcFromWire(JSON.parse(readFileSync(join(ws, "arcs", "N002", "state.json"), "utf8"))).rows.some((row) => row.id === "0")
       && readFileSync(join(closed, "state.json"), "utf8") === closedText);
   const { checkWorkstream } = await import("../../../../src/scripts/checks/workstream-state.ts");
   ok("the arc it migrated is whole to the state check", !checkWorkstream(ws).some((one) => one.arc === "N001"), JSON.stringify(checkWorkstream(ws)));
@@ -416,7 +417,7 @@ console.log("\n=== 006 — the state's version 2: the developer's words stored, 
       && found.some((line) => line.includes("arcs/N004: 2 design row(s) became change · version 1 → 2"))
       && !found.some((line) => line.includes("arcs/N001")), found.join(" | "));
   const lines = m006.script(root);
-  const read = (id) => JSON.parse(readFileSync(join(ws, "arcs", id, "state.json"), "utf8"));
+  const read = (id) => arcFromWire(JSON.parse(readFileSync(join(ws, "arcs", id, "state.json"), "utf8")));
   ok("HELD becomes DECIDED with its reason as the wait, at version 2",
     read("N002").status === "DECIDED" && read("N002").wait === "waits on q4" && read("N002").reason === null && read("N002").schemaVersion === 2, JSON.stringify(read("N002")));
   ok("PART-LANDED becomes DECIDED, which the steps work out as RUNNING", read("N003").status === "DECIDED", JSON.stringify(read("N003")));

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/08-stylesheet.md § Nothing is published unless the developer asks · § What a stored page carries, and what a published one carries
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md § Nothing is published unless the developer asks · § What a stored page carries, and what a published one carries
 //           docs/registers/decisions.md RULE.DEVEX.WORKSPACE.117 · RULE.DEVEX.WORKSPACE.215
 // The chapter is the source of truth.
 //

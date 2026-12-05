@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/05-test.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
       "seen": "bcf1ada3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-function/05-test.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/04-test.md",
       "seen": "24d801fe"
     }
   ]
