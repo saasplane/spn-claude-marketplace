@@ -1475,7 +1475,7 @@ export function watched(path: string): boolean {
   if (base.endsWith(BUNDLED_SUFFIX)) return false;
   if (base.endsWith(".md") && p.includes("/.spndevex/")) return false;
   // THE DOC CHECK READS `docs/` ONLY BY PATH: a Markdown file under a `content/` or an `artifacts/` folder is no seat file and is never read.
-  if (base.endsWith(".md") && parts.slice(0, -1).some((d) => d === "content" || d === "artifacts")) return false;
+  if (base.endsWith(".md") && parts.slice(0, -1).some((d) => d === "content" || d === POCKET.artifacts)) return false;
   if (base.endsWith(".html"))
     return isApproachPage(base) || base.endsWith("-overview.html")
         || inArtifacts(p) || p.includes("/.spndevex/notes/") || ARC_PREVIEW.test(p);

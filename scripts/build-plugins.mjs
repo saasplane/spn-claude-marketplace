@@ -191,7 +191,7 @@ function writeSpnutilsCommands() {
 }
 
 /** The book's templates folder, from the book's root. */
-const BOOK_TEMPLATES = join("docs", "04-capabilities", "01-devex", "04-workspace", "04-docs", "templates");
+const BOOK_TEMPLATES = join("docs", "04-capabilities", "01-devex", "05-workspace", "04-docs", "templates");
 /** Where spn-devex carries its copy. */
 const PLUGIN_TEMPLATES = join(PACKAGES, "plugin-spn-devex", "src", "refs", "devex", "workspace", "docs", "templates");
 /** The book's own index of its templates. It stays in the book, as `restates files` holds it (`bookOwn`), and the plugin keeps its own `README.md`. */

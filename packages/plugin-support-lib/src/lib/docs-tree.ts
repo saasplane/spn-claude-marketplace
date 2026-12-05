@@ -335,7 +335,7 @@ export function docsRootOf(path: string): string | null {
  * The foundation's page templates, relative to the foundation's root. Every produced page is
  * rendered with them, in every tree.
  */
-export const BOOK_TEMPLATES = [DOCS, SEAT.capabilities, "01-devex", "04-workspace", "04-docs", TEMPLATES].join("/");
+export const BOOK_TEMPLATES = [DOCS, SEAT.capabilities, "01-devex", "05-workspace", "04-docs", TEMPLATES].join("/");
 /** The foundation's page templates, under a foundation checkout. */
 export function bookTemplatesDir(foundation: string): string { return join(foundation, BOOK_TEMPLATES); }
 

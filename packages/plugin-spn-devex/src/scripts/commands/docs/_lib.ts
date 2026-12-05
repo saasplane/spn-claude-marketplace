@@ -1752,7 +1752,8 @@ export function walkFiles(dir: string, keep: (p: string) => boolean, out: string
     // is never a mirror of anything — so no walk of a seat may pick one up as a document.
     if (e === TEMPLATES) continue;
     // `content/` and `artifacts/` sit at a repository's root and are no seat: the face generator reads none of what they hold.
-    if (e === "content" || e === "artifacts") continue;
+    // The artifacts pocket inside `docs/` is the producer's own place until the pages move out, so a walk of `docs/` still reads it.
+    if (e === "content" || (e === POCKET.artifacts && basename(dir) !== DOCS)) continue;
     const p = join(dir, e);
     let st; try { st = statSync(p); } catch { continue; }
     if (st.isDirectory()) walkFiles(p, keep, out);
