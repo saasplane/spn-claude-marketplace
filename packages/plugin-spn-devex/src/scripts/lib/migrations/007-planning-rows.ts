@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § The agent's steps carry their own states
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The agent's steps carry their own states
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // Migration 007: a planning job is never a step (RULE.DEVEX.WORKSPACE.278). On a decided arc whose build steps have not

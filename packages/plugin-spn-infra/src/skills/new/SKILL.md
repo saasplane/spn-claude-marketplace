@@ -6,11 +6,11 @@ description: Stand up a new estate node or a new estate repository with spnutils
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/02-agent/02-skills.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
       "seen": "00d468e8"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-function/02-scm.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-scm.md",
       "seen": "4b2c61f5"
     }
   ]
@@ -55,7 +55,7 @@ What each type's `config` owes:
 
 | Type | `config` carries |
 | --- | --- |
-| `ORGANIZATION` | `name` · `org` · the `blueprint` pin · `packages` · `emailDomain` · `legal` · `regions` · `providers` · `modules` |
+| `ORGANIZATION` | `name` · `org` · the `blueprint` pin · `packages` · `emailDomain` · `legal` (`SPOrgLegal`) · `regions` · `providers` · `modules` |
 | `PLATFORM` | `org` · `spc` · `name` · `domains` · `owner` · `network` — then the declaration (`resources` · `apps` · `modules`) and the realization (`providers`) |
 | `MODULE` | `mtype` · `name` — **identity only**. Usage stays on the referencing `modules[]` row; nothing about a consumer ever enters the module |
 

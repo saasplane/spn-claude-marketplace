@@ -28,30 +28,34 @@ export const SPDevExAgentHookVerdictType = Object.freeze({
 export type SPDevExAgentHookVerdictType = (typeof SPDevExAgentHookVerdictType)[keyof typeof SPDevExAgentHookVerdictType];
 
 export const SPDevExWorkspaceTelemetryEventType = Object.freeze({
-  SESSION_START: 'SessionStart',
-  USER_PROMPT_SUBMIT: 'UserPromptSubmit',
-  PRE_TOOL_USE: 'PreToolUse',
-  POST_TOOL_USE: 'PostToolUse',
-  POST_TOOL_USE_FAILURE: 'PostToolUseFailure',
-  SUBAGENT_STOP: 'SubagentStop',
-  STOP: 'Stop',
-  COMMAND: 'command',
+  SESSION_START: 'SESSION_START',
+  USER_PROMPT_SUBMIT: 'USER_PROMPT_SUBMIT',
+  PRE_TOOL_USE: 'PRE_TOOL_USE',
+  POST_TOOL_USE: 'POST_TOOL_USE',
+  POST_TOOL_USE_FAILURE: 'POST_TOOL_USE_FAILURE',
+  SUBAGENT_STOP: 'SUBAGENT_STOP',
+  STOP: 'STOP',
+  COMMAND: 'COMMAND',
 });
 export type SPDevExWorkspaceTelemetryEventType = (typeof SPDevExWorkspaceTelemetryEventType)[keyof typeof SPDevExWorkspaceTelemetryEventType];
 
 export const SPDevExAgentSkillType = Object.freeze({
   DEVEX_BOOTSTRAP: 'DEVEX_BOOTSTRAP',
-  DEVEX_SCM: 'DEVEX_SCM',
   DEVEX_IDEATE: 'DEVEX_IDEATE',
-  DEVEX_DEVELOP: 'DEVEX_DEVELOP',
+  DEVEX_BUILD: 'DEVEX_BUILD',
   DEVEX_TEST: 'DEVEX_TEST',
-  DEVEX_PROVISION: 'DEVEX_PROVISION',
   DEVEX_DELIVER: 'DEVEX_DELIVER',
   DEVEX_OPERATE: 'DEVEX_OPERATE',
   DEVEX_CHECK: 'DEVEX_CHECK',
   DEVEX_REPORT: 'DEVEX_REPORT',
   DEVEX_EXECUTE: 'DEVEX_EXECUTE',
+  PRODUCT_BRIEF: 'PRODUCT_BRIEF',
+  PRODUCT_SHAPE: 'PRODUCT_SHAPE',
+  PRODUCT_REVIEW: 'PRODUCT_REVIEW',
   SURFACE_DESIGN: 'SURFACE_DESIGN',
+  SURFACE_LANGUAGE: 'SURFACE_LANGUAGE',
+  SURFACE_LIBRARY: 'SURFACE_LIBRARY',
+  SURFACE_REVIEW: 'SURFACE_REVIEW',
   APPS_NEW: 'APPS_NEW',
   APPS_IMPLEMENT: 'APPS_IMPLEMENT',
   APPS_REVIEW: 'APPS_REVIEW',
@@ -101,15 +105,21 @@ export type SPDevExAgentPanelVerdictType = (typeof SPDevExAgentPanelVerdictType)
 
 export const SPDevExStageType = Object.freeze({
   BOOTSTRAP: 'BOOTSTRAP',
-  SCM: 'SCM',
   IDEATE: 'IDEATE',
-  DEVELOP: 'DEVELOP',
+  BUILD: 'BUILD',
   TEST: 'TEST',
-  PROVISION: 'PROVISION',
   DELIVER: 'DELIVER',
+  MEASURE: 'MEASURE',
   OPERATE: 'OPERATE',
 });
 export type SPDevExStageType = (typeof SPDevExStageType)[keyof typeof SPDevExStageType];
+
+export const SPDevExWorkstreamArcType = Object.freeze({
+  IDEATE: 'IDEATE',
+  BUILD: 'BUILD',
+  FOLLOW_UPS: 'FOLLOW_UPS',
+});
+export type SPDevExWorkstreamArcType = (typeof SPDevExWorkstreamArcType)[keyof typeof SPDevExWorkstreamArcType];
 
 export const SPAppsTestTierType = Object.freeze({
   UNIT: 'UNIT',
@@ -153,6 +163,56 @@ export const SPDevExWorkspaceTelemetryVersionType = Object.freeze({
 export type SPDevExWorkspaceTelemetryVersionType = (typeof SPDevExWorkspaceTelemetryVersionType)[keyof typeof SPDevExWorkspaceTelemetryVersionType];
 
 
+/** Claude Code's own hook event names, each translated once to the contract's value when a row is written. */
+const CLAUDE_EVENTS: Readonly<Record<string, SPDevExWorkspaceTelemetryEventType>> = Object.freeze({
+  SessionStart: SPDevExWorkspaceTelemetryEventType.SESSION_START,
+  UserPromptSubmit: SPDevExWorkspaceTelemetryEventType.USER_PROMPT_SUBMIT,
+  PreToolUse: SPDevExWorkspaceTelemetryEventType.PRE_TOOL_USE,
+  PostToolUse: SPDevExWorkspaceTelemetryEventType.POST_TOOL_USE,
+  PostToolUseFailure: SPDevExWorkspaceTelemetryEventType.POST_TOOL_USE_FAILURE,
+  SubagentStop: SPDevExWorkspaceTelemetryEventType.SUBAGENT_STOP,
+  Stop: SPDevExWorkspaceTelemetryEventType.STOP,
+  command: SPDevExWorkspaceTelemetryEventType.COMMAND,
+});
+
+/** The contract's event value for Claude Code's hook event name (`SessionStart`, `command`), or for a value already in the contract's form; null for one the contract does not hold. */
+export function eventValue(name: unknown): SPDevExWorkspaceTelemetryEventType | null {
+  if (typeof name !== "string") return null;
+  return CLAUDE_EVENTS[name] ?? known(SPDevExWorkspaceTelemetryEventType, name);
+}
+
+/** The workstream's number from its folder name (`042-restructure-first` is 42), or null where the value is not a workstream folder. */
+export function workstreamNumber(folder: unknown): number | null {
+  const found = typeof folder === "string" ? /^(\d{3})(?:-[a-z0-9][a-z0-9-]*)?$/.exec(folder) : null;
+  return found ? Number(found[1]) : null;
+}
+
+/** An arc folder split into its type and number: `N017` is BUILD and 17, `ideate` IDEATE, `follow-ups` FOLLOW_UPS; null and null where it is none of them. */
+export function arcSplit(folder: unknown): { arcType: SPDevExWorkstreamArcType | null; arc: number | null } {
+  if (folder === "ideate") return { arcType: SPDevExWorkstreamArcType.IDEATE, arc: null };
+  if (folder === "follow-ups") return { arcType: SPDevExWorkstreamArcType.FOLLOW_UPS, arc: null };
+  const found = typeof folder === "string" ? /^N(\d{3})$/.exec(folder) : null;
+  return found ? { arcType: SPDevExWorkstreamArcType.BUILD, arc: Number(found[1]) } : { arcType: null, arc: null };
+}
+
+/** The workstream and arc fields a row's head holds, from the folders a call touched. */
+export function workHead(workstream: unknown, arc: unknown): { workstream: number | null; arcType: SPDevExWorkstreamArcType | null; arc: number | null } {
+  return { workstream: workstreamNumber(held(workstream, WORKSTREAM_PATTERN)), ...arcSplit(held(arc, ARC_PATTERN)) };
+}
+
+/** Whether a row belongs to the workstream folder: its number matches, or (a row written before the split) its folder name does. */
+export function rowInWorkstream(row: { workstream?: unknown }, folder: string): boolean {
+  return typeof row.workstream === "number" ? row.workstream === workstreamNumber(folder) : row.workstream === folder;
+}
+
+/** An arc's address (`N017`, `ideate`, `follow-ups`) as a row names its arc: by type and number, or (a row written before the split) by the address itself. */
+export function rowArcAddress(row: { arcType?: unknown; arc?: unknown }): string | null {
+  if (row.arcType === "IDEATE") return "ideate";
+  if (row.arcType === "FOLLOW_UPS") return "follow-ups";
+  if (row.arcType === "BUILD" && typeof row.arc === "number") return `N${String(row.arc).padStart(3, "0")}`;
+  return typeof row.arc === "string" ? row.arc : null;
+}
+
 /** The workstream, arc, part and retry patterns a row's free-text fields are held to; the first three are the contract's own. */
 export const WORKSTREAM_PATTERN = /^\d{3}-[a-z0-9][a-z0-9-]*$/;
 export const ARC_PATTERN = /^(N\d{3}|ideate|follow-ups)$/;
@@ -184,30 +244,29 @@ export function skillValue(name: unknown): SPDevExAgentSkillType | null {
 
 /**
  * The one mapping from a row's skill and work to a DevEx stage, written when the row is written (the
- * skills construct). A devex stage skill gives its own stage; a provider's NEW gives SCM, VERIFY TEST, IMPLEMENT,
- * REVIEW and RUN DEVELOP, RELEASE DELIVER, and SURFACE_DESIGN IDEATE; every other skill, and no skill, takes it from the work: DOCS, CODE and GENERATED are DEVELOP, TEST and PROOF are TEST, RELEASE is DELIVER; no
+ * skills construct). A devex stage skill gives its own stage; a provider's NEW gives BUILD, VERIFY TEST, IMPLEMENT,
+ * REVIEW and RUN BUILD, RELEASE DELIVER, and a surface or product skill IDEATE; every other skill, and no skill, takes it from the work: DOCS, CODE and GENERATED are BUILD, TEST and PROOF are TEST, RELEASE is DELIVER; no
  * work, no stage.
  */
 export function stageOf(skill: string | null | undefined, work: string | null | undefined): SPDevExStageType | null {
   const S = SPDevExStageType;
   switch (skill) {
     case "DEVEX_BOOTSTRAP": return S.BOOTSTRAP;
-    case "DEVEX_SCM": return S.SCM;
     case "DEVEX_IDEATE": return S.IDEATE;
-    case "DEVEX_DEVELOP": return S.DEVELOP;
+    case "DEVEX_BUILD": return S.BUILD;
     case "DEVEX_TEST": return S.TEST;
-    case "DEVEX_PROVISION": return S.PROVISION;
     case "DEVEX_DELIVER": return S.DELIVER;
     case "DEVEX_OPERATE": return S.OPERATE;
-    case "APPS_NEW": case "INFRA_NEW": return S.SCM;
+    case "APPS_NEW": case "INFRA_NEW": return S.BUILD;
     case "APPS_VERIFY": case "INFRA_VERIFY": return S.TEST;
-    case "APPS_IMPLEMENT": case "INFRA_IMPLEMENT": case "APPS_REVIEW": case "INFRA_REVIEW": case "APPS_RUN": case "INFRA_RUN": return S.DEVELOP;
+    case "APPS_IMPLEMENT": case "INFRA_IMPLEMENT": case "APPS_REVIEW": case "INFRA_REVIEW": case "APPS_RUN": case "INFRA_RUN": return S.BUILD;
     case "APPS_RELEASE": case "INFRA_RELEASE": return S.DELIVER;
-    case "SURFACE_DESIGN": return S.IDEATE;
+    case "SURFACE_DESIGN": case "SURFACE_LANGUAGE": case "SURFACE_LIBRARY": case "PRODUCT_BRIEF": case "PRODUCT_SHAPE": return S.IDEATE;
+    case "SURFACE_REVIEW": case "PRODUCT_REVIEW": return S.IDEATE;
     default: {
       // A skill that gives no stage of its own (or none) takes it from the work.
       const W = SPDevExWorkstreamWorkType;
-      if (work === W.DOCS || work === W.CODE || work === W.GENERATED) return S.DEVELOP;
+      if (work === W.DOCS || work === W.CODE || work === W.GENERATED) return S.BUILD;
       if (work === W.TEST || work === W.PROOF) return S.TEST;
       if (work === W.RELEASE) return S.DELIVER;
       return null;
@@ -218,6 +277,6 @@ export function stageOf(skill: string | null | undefined, work: string | null | 
 /** Every enum the copy holds, by the contract's name, for a reader that looks one up. */
 export const TELEMETRY_VALUES = Object.freeze({
   SPDevExWorkstreamWorkType, SPDevExAgentHookVerdictType, SPDevExWorkspaceTelemetryEventType, SPDevExAgentSkillType,
-  SPDevExAgentLensType, SPDevExAgentPanelVerdictType, SPDevExStageType, SPAppsTestTierType, SPAppsTestBehaviourStatusType,
+  SPDevExAgentLensType, SPDevExAgentPanelVerdictType, SPDevExStageType, SPDevExWorkstreamArcType, SPAppsTestTierType, SPAppsTestBehaviourStatusType,
   SPDevExWorkspaceTelemetryRowType, SPDevExWorkspaceTelemetryToolType, SPDevExWorkspaceTelemetryVersionType,
 });

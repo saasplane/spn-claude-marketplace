@@ -1,7 +1,9 @@
 // The surface catalogue as the book keeps it: a folder, `docs/specs/surface/catalogue/`, holding `spcatalogue.json` (the
 // outline a tool finds it by, with the file of each category) and one file for each category, `{ category, parts }`.
 // A kind's units are one list `{ unit, part, role, props }`, and its placement and style hold the fields their part types,
-// with every other value a note `{ on, value }`. This reads the folder, and gives the drawing and the page renderers,
+// with every other value a note `{ on, value, values, data }`: one field holds one shape, so words where the others hold a value are
+// a note on that field, and its text is `value`, its list `values`, its object `data`. An app page's region orders are `regions:
+// { code, order }[]`, and an order lists `{ kind, case }`. This reads the folder, and gives the drawing and the page renderers,
 // which read a kind's units by role and its placement by key, the same values in that older in-memory shape.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -58,12 +60,19 @@ function unitsByRole(units: Json): Json {
   return out;
 }
 
+/** What a note holds, whichever of its three fields the writer used: `value` (words), else `values` (a list), else `data` (an object). */
+function noteValue(note: Obj): Json {
+  if (note.value !== null && note.value !== undefined) return note.value;
+  if (Array.isArray(note.values) && note.values.length) return note.values;
+  return note.data ?? null;
+}
+
 /** Placement or style with its notes laid back under their own keys. */
 function withNotes(value: Json): Json {
   if (!isObj(value)) return value;
   const { notes, ...rest } = value;
   const out: Obj = { ...rest };
-  if (Array.isArray(notes)) for (const note of notes) if (isObj(note) && typeof note.on === "string") out[note.on] = note.value;
+  if (Array.isArray(notes)) for (const note of notes) if (isObj(note) && typeof note.on === "string") out[note.on] = noteValue(note);
   return out;
 }
 
@@ -71,7 +80,7 @@ function withNotes(value: Json): Json {
 function legacyItem(item: Obj): Obj {
   const out: Obj = { ...item, units: unitsByRole(item.units), placement: withNotes(item.placement), style: withNotes(item.style) };
   if (Array.isArray(item.notes)) {
-    for (const note of item.notes) if (isObj(note) && typeof note.on === "string") out[note.on] = note.value;
+    for (const note of item.notes) if (isObj(note) && typeof note.on === "string") out[note.on] = noteValue(note);
     delete out.notes;
   }
   if (Array.isArray(item.cases)) out.cases = item.cases.map((one) => (isObj(one) ? legacyItem(one) : one));

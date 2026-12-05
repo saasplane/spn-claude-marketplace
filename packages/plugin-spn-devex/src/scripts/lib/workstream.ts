@@ -1,5 +1,5 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § An arc is cut by what is reviewed and released together, and named for its domain · § The workstream is kept as data, and every file has one owner · § The folder · § The formats · § The approach page keeps up with its arcs · § An arc carries its specification, or names the note that holds it
-//           docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § After `How` comes a section of its own, Plan (RULE.DEVEX.WORKSPACE.487) · § The approach document — a workstream's, never a repository's
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An arc is cut by what is reviewed and released together, and named for its domain · § The workstream is kept as data, and every file has one owner · § The folder · § The formats · § The approach page keeps up with its arcs · § An arc carries its specification, or names the note that holds it
+//           docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § After `How` comes a section of its own, Plan (RULE.DEVEX.WORKSPACE.487) · § The approach document — a workstream's, never a repository's
 // The chapters are the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The shared state library: where each file a script owns sits, how it is read and written, the
@@ -15,6 +15,7 @@ import { namedRun, worst, type Run } from "../../../../plugin-support-lib/src/li
 import { STATUSES, TERMINAL, type Status } from "../checks/arc-status.ts";
 import { contentHash } from "../checks/push-tiers.ts";
 import { withOffset } from "./clock.ts";
+import { arcFromWire, arcToWire, lineFromWire, lineToWire } from "./workstream-wire.ts";
 import { isDir, isFile, listdir, workspaceRoot } from "./payload.ts";
 import { APPROACH_PAGE, ARCS, PLUGIN_TEMPLATES, WORKSTREAM_STATES, isApproachPage, workstreamPrefixSource, workstreamsDir, type WorkstreamState } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import {
@@ -357,7 +358,8 @@ export function readJsonl(path: string): unknown[] {
     // A LINE WITHOUT `v` IS VERSION 1; a higher one is refused, naming what to do.
     const fault = checked ? recordVersionFault(record, path) : null;
     if (fault) throw new Error(fault);
-    return record;
+    // THE CONTRACT'S FORM IS TRANSLATED AT THE EDGE: a card or a suggestion read either way is the shape the scripts work on.
+    return lineFromWire(basename(path), record);
   });
 }
 
@@ -370,12 +372,13 @@ export function writeWhole(path: string, text: string): void {
 }
 
 export function writeJsonl(path: string, records: readonly unknown[]): void {
-  writeWhole(path, records.map((record) => JSON.stringify(record)).join("\n") + (records.length ? "\n" : ""));
+  const file = basename(path);
+  writeWhole(path, records.map((record) => JSON.stringify(lineToWire(file, record))).join("\n") + (records.length ? "\n" : ""));
 }
 
 export function appendJsonl(path: string, record: unknown): void {
   mkdirSync(dirname(path), { recursive: true });
-  appendFileSync(path, `${JSON.stringify(record)}\n`, "utf8");
+  appendFileSync(path, `${JSON.stringify(lineToWire(basename(path), record))}\n`, "utf8");
 }
 
 /** An arc's change sheet, or null where it keeps none: the arc is then judged as it was before sheets. */
@@ -386,7 +389,7 @@ export function readSheet(ws: string, arc: string): Sheet | null {
 
 /** An arc's data, or null where its `state.json` is absent or does not parse. */
 export function readArc(ws: string, arc: string): ArcData | null {
-  const data = readJson(stateFileOf(ws, arc));
+  const data = arcFromWire(readJson(stateFileOf(ws, arc)));
   if (!data || typeof data !== "object") return null;
   const one = data as ArcData;
   // AN IDEATE ARC'S STATUS NEEDS THE WORKSPACE (RULE.DEVEX.WORKSPACE.494): whether each arc it proposes exists is read here, once, and carried
@@ -407,7 +410,7 @@ const asStored = (data: ArcData): ArcData => {
 export function writeArc(ws: string, data: ArcData): void {
   const faults = arcFaults(data, `${data.arc}'s state.json`);
   if (faults.length) throw new Error(faults.join("; "));
-  writeWhole(stateFileOf(ws, data.arc), `${JSON.stringify(asStored(data), null, 2)}\n`);
+  writeWhole(stateFileOf(ws, data.arc), `${JSON.stringify(arcToWire(asStored(data)), null, 2)}\n`);
   writeNameFile(ws, data);
 }
 
@@ -1430,7 +1433,7 @@ export function withEntryLink(text: string, arc: string, from: string, to: strin
 
 /**
  * Where a repository's run files can be: its checkout in the workspace, each worktree of the workstream's set that begins with
- * its name, and, where a place is a GENERAL repository, the `packages/*` folders that hold `tests/.output/unit/runs/`.
+ * its name, and, where a place is a CLAUDE_MARKETPLACE repository, the `packages/*` folders that hold `tests/.output/unit/runs/`.
  */
 function runPlaces(ws: string, repo: string): string[] {
   const root = dirname(dirname(dirname(dirname(ws))));
@@ -1438,7 +1441,7 @@ function runPlaces(ws: string, repo: string): string[] {
   const set = join(base, ".worktrees", basename(ws));
   const repos = [join(base, repo), ...listdir(set).filter((name) => name.startsWith(repo)).map((name) => join(set, name))].filter(isDir);
   const general = (place: string): boolean => {
-    try { return JSON.parse(readFileSync(join(place, "sprepo.json"), "utf8")).type === "GENERAL"; } catch { return false; }
+    try { return JSON.parse(readFileSync(join(place, "sprepo.json"), "utf8")).type === "CLAUDE_MARKETPLACE" || JSON.parse(readFileSync(join(place, "sprepo.json"), "utf8")).type === "GENERAL"; } catch { return false; }
   };
   const runs = repos.filter(general).flatMap((place) =>
     listdir(join(place, "packages")).map((name) => join(place, "packages", name, "tests", ".output", "unit", "runs")).filter(isDir));

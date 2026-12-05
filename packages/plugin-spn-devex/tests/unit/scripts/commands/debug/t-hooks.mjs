@@ -60,20 +60,20 @@ try {
   const data = JSON.parse(typed(root, "show", "--json").out);
   const docs = data.checks.find((one) => one.check === "docs-face");
   ok("a check is one row over its name, the rotated and the live log both read, and a row without v 1 is skipped",
-    docs.check === "docs-face" && docs.event === "PreToolUse" && docs.runs === 3, JSON.stringify(docs));
+    docs.check === "docs-face" && docs.event === "PRE_TOOL_USE" && docs.runs === 3, JSON.stringify(docs));
   ok("with its time, its notes, its refusals and the bytes it put into the context", docs.ms === 12 && docs.notes === 1 && docs.denies === 1 && docs.out === 420, JSON.stringify(docs));
   ok("a check of another file is its own row", data.checks.find((one) => one.check === "split-plan")?.runs === 1);
   ok("the costliest check is first", data.checks[0].check === "cards");
   ok("a command's row is no check", data.checks.length === 3, JSON.stringify(data.checks.map((one) => one.check)));
-  const pre = data.events.find((one) => one.event === "PreToolUse");
+  const pre = data.events.find((one) => one.event === "PRE_TOOL_USE");
   ok("[MKT.SCRIPTS.328] an event's time is the sum of its checks' time, its runs those of its busiest check, its bytes the sum of theirs",
     pre.runs === 3 && pre.ms === 32 && pre.out === 470, JSON.stringify(pre));
-  ok("and the events are listed beside the checks, the costliest first", data.events.length === 2 && data.events[0].event === "Stop" && data.events[0].ms === 100 && data.events[0].out === 0, JSON.stringify(data.events));
+  ok("and the events are listed beside the checks, the costliest first", data.events.length === 2 && data.events[0].event === "STOP" && data.events[0].ms === 100 && data.events[0].out === 0, JSON.stringify(data.events));
 
   console.log("\n=== the printed form");
   const printed = typed(root, "show").out;
   ok("it prints the checks, then the events, always both", printed.indexOf("Check") >= 0 && printed.indexOf("Event") > printed.indexOf("Check")
-    && /^docs-face\s+3\s/m.test(printed) && /PreToolUse/.test(printed) && /Out bytes/.test(printed), printed);
+    && /^docs-face\s+3\s/m.test(printed) && /PRE_TOOL_USE/.test(printed) && /Out bytes/.test(printed), printed);
 
   console.log("\n=== the send-backs (MKT.HOOKS.341)");
   ok("[MKT.SCRIPTS.328] a send-back is a DENY check row, so the live log's one refusal is the one tool-call send-back, counted against the PreToolUse runs",
@@ -183,7 +183,7 @@ try {
   const shown = JSON.parse(typed(carriedRoot, "show", "--json").out);
   const carrier = shown.checks.find((one) => one.check === "carrier"), helper = shown.checks.find((one) => one.check === "helper-check");
   ok("[MKT.HOOKS.470] a check row with out 1000 followed by 4 turns of its window carries 4000", carrier?.carried === 4000, JSON.stringify(carrier));
-  ok("[MKT.HOOKS.470] and its event carries the same", shown.events.find((one) => one.event === "UserPromptSubmit")?.carried === 4000, JSON.stringify(shown.events));
+  ok("[MKT.HOOKS.470] and its event carries the same", shown.events.find((one) => one.event === "USER_PROMPT_SUBMIT")?.carried === 4000, JSON.stringify(shown.events));
   ok("[MKT.HOOKS.470] a turn of another window, and one before the row, add nothing", carrier?.carried === 4000);
   ok("[MKT.HOOKS.470] a helper's row counts only that helper's later replies", helper?.carried === 200, JSON.stringify(helper));
   ok("[MKT.HOOKS.470] the printed form puts Carried beside Out bytes", /Out bytes\s+Carried/.test(typed(carriedRoot, "show").out));

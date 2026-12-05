@@ -1,6 +1,6 @@
 // Where a plugin script finds its folder under `~/.saasplane/`, the home spnutils makes.
 // A missing folder is told in the one line that names the spnutils command; a hook says nothing.
-// The rule is spn-foundation `docs/04-capabilities/01-devex/03-utils/01-spnutils/01-utils.md`.
+// The rule is spn-foundation `docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md`.
 
 import { existsSync, statSync } from "node:fs";
 import { homedir } from "node:os";

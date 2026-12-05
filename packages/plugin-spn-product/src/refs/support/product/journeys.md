@@ -1,0 +1,39 @@
+<!-- spn:restates
+{
+  "docs": [
+    {
+      "path": "spn-foundation/docs/02-constructs/02-support/01-product/05-journeys.md",
+      "seen": "6f3dea3c"
+    },
+    {
+      "path": "spn-foundation/docs/04-capabilities/02-support/01-product/05-journeys/",
+      "seen": "28a3df5c"
+    }
+  ]
+}
+-->
+
+# Journeys — the walk a person takes across domains
+
+Write or check a journey. A domain knows its own records; it does not know the whole walk: signing up, setting up, paying, getting help. A **journey** is that walk, the one place where several domains meet in a story a person would recognise.
+
+## Terms
+
+| Term | Contract term | What it means |
+| --- | --- | --- |
+| Journey | — | a path one audience walks across one or more domains |
+| Step | — | one thing the person does or sees along the way |
+| Surface | — | a site or console where a step happens |
+| Behaviour row | — | the line in the behaviours seat that code and tests cite by id |
+
+## One journey, written once
+
+**A journey is written once, for one audience, and names the surfaces it crosses** (`RULE.SUPPORT.PRODUCT.013` · MUST · skill:spn-product/shape). For each app, the sites and consoles, the flows each audience walks and the page kinds are decided here. They shape the design trees, the journey tests, and the help and guides each page needs.
+
+## From a step to a behaviour
+
+**Each step of a journey reaches a behaviour row that code and tests carry by id** (`RULE.SUPPORT.PRODUCT.014` · MUST · skill:spn-product/shape). A journey is only as real as its steps' rows.
+
+## Where it stops
+
+It does not say what a single page owes its visitor (the surface plugin) nor what proves a behaviour (the Test stage).

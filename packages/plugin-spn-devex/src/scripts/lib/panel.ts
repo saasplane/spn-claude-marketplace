@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § A go's first plan and each release part wait for a panel's verdict on record (RULE.DEVEX.WORKSPACE.485)
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A go's first plan and each release part wait for a panel's verdict on record (RULE.DEVEX.WORKSPACE.485)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // A review panel's verdict, read from the transcript of the helper that gave it, for `events/subagentstop.ts` to record.

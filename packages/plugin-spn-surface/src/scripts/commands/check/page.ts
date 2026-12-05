@@ -15,7 +15,7 @@ import { refusals as heroForm } from "./_page/hero-form.ts";
 import { refusals as iconOutsideSet } from "./_page/icon-outside-set.ts";
 import { refusals as mediaLevel } from "./_page/media-level.ts";
 import { type Page, pageOf } from "./_page/page.ts";
-import { refusals as rawColour } from "./_page/raw-colour.ts";
+import { refusals as rawColor } from "./_page/raw-color.ts";
 import { refusals as twoEmphases } from "./_page/two-emphases.ts";
 import { refusals as underPlaced } from "./_page/under-placed.ts";
 
@@ -45,7 +45,7 @@ export function run(args: string[]): number {
   if (!app) throw new UsageFault("needs `--app <app root>`, where the icon set is read from.");
   const content = words.value("content");
   const page = pageOf(JSON.parse(readFileSync(spec, "utf8")), resolve(words.value("media") ?? dirname(spec)), iconsOf(app), content ? Number(content) : null);
-  const found = [rawColour, classOnUnit, iconOutsideSet, heroForm, twoEmphases, mediaLevel, underPlaced].flatMap((refuse) => refuse(page));
+  const found = [rawColor, classOnUnit, iconOutsideSet, heroForm, twoEmphases, mediaLevel, underPlaced].flatMap((refuse) => refuse(page));
   if (found.length) { console.log(found.join("\n")); return 1; }
   console.log(`OK ${basename(spec)}: no raw colour, no class on a unit, every icon in lucide-react ${page.icons?.version}, hero form matches its media, one emphasis per section, media on its level`);
   return 0;

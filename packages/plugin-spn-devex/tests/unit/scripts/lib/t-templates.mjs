@@ -18,7 +18,7 @@ const ok = (label, condition, detail = "") => {
 };
 
 const CHECKOUT = resolve(PLUGIN, "..", "..");
-const BOOK_TEMPLATES = join("docs", "04-capabilities", "01-devex", "04-workspace", "04-docs", "templates");
+const BOOK_TEMPLATES = join("docs", "04-capabilities", "01-devex", "05-workspace", "04-docs", "templates");
 const COPY = join(PLUGIN, "src", "refs", "devex", "workspace", "docs", "templates");
 const filesUnder = (folder) => {
   const out = [];

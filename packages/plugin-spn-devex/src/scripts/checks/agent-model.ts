@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/04-plugins/01-plugins.md § The PreToolUse `agent-model`
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md § The PreToolUse `agent-model`
 // check holds every launch to its model (RULE.DEVEX.AGENT.104).
 //
 // The one owner of the launch's model: refuses a fork, which runs on the window's own model with its whole context. A launch that names no model but an

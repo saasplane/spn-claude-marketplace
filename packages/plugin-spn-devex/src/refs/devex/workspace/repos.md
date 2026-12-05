@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/04-workspace/03-repos.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/03-repos.md",
       "seen": "09e06159"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/03-repos/01-repos.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
       "seen": "d686e31c"
     }
   ]
@@ -26,7 +26,7 @@ export enum SPDevExRepoType {
   FOUNDATION = 'FOUNDATION',  // states the standards — the book and the providers, no runtime
   APPS = 'APPS',              // realizes them — its nodes declare a kind, and `apps` commands act
   INFRA = 'INFRA',            // provisions for them — its nodes declare an estate type
-  GENERAL = 'GENERAL',        // no nodes and one docs tree; `apps` and `infra` refuse it by name
+  CLAUDE_MARKETPLACE = 'CLAUDE_MARKETPLACE',        // no nodes and one docs tree; `apps` and `infra` refuse it by name
 }
 
 export interface SPDevExRepo {
@@ -48,7 +48,7 @@ export interface SPDevExRepo {
 | `FOUNDATION` | **states** the standards — the book, and the providers that realize it | nothing; the root itself is the corpus |
 | `APPS` | **realizes** them as one repository holding a stack's projects | an apps node manifest, naming one of the declared kinds |
 | `INFRA` | **provisions** for the stacks — an estate, or the shared material behind one | an estate node manifest, naming one of the estate types |
-| `GENERAL` | grants **no nodes and one docs tree**; it answers to no stack | nothing beneath it declares a kind |
+| `CLAUDE_MARKETPLACE` | is a plugin marketplace: it grants **no nodes and one docs tree**, loads spn-devex and spn-product and no stack plugin, and answers to no stack | nothing beneath it declares a kind |
 
 **A general repository is the one worth reading twice.** The `apps` and `infra` command families refuse it by name rather than failing through to a default. What you manage there is the docs tree and the repository's own files. Its source may be laid out any way at all, and it may carry no conventional source or test folder — the documentation still mirrors whatever the source **is**, and the face declares where that root is rather than assuming one.
 
@@ -122,7 +122,7 @@ You change a pin by editing this one file, and the one-line difference is the wh
 | `FOUNDATION` | the book, authored by hand, and the providers tree with one folder per domain and one per instance beneath it; **no source** |
 | `APPS` | the deployable projects, everything else a node may be, the repository's own operations, the journeys that cross projects, and one docs tree — plus the stack's workspace manifest, lockfile and build graph |
 | `INFRA` | self-declaring estate nodes, the repository's own operations, and one docs tree; **no workspace manifest, no lockfile, no build graph** |
-| `GENERAL` | one docs tree, its manifest, and whatever shape its own work takes |
+| `CLAUDE_MARKETPLACE` | one docs tree, its manifest, and whatever shape its own work takes |
 
 **Every root shares exactly two things: the manifest and the docs tree.** Nothing else has to agree, because nothing else is shared work — an apps root builds and ships, an estate root provisions, a foundation root publishes, and a general root does whatever it is for.
 
@@ -153,11 +153,11 @@ A team's workspace then holds its own service, and usually the organization's bo
 
 | If you… | Then |
 | --- | --- |
-| write a config claim in a `FOUNDATION`, `INFRA` or `GENERAL` repository | there is nothing for the claim to be about — write `null` instead |
+| write a config claim in a `FOUNDATION`, `INFRA` or `CLAUDE_MARKETPLACE` repository | there is nothing for the claim to be about — write `null` instead |
 | infer a repository's world from what you find inside it | you have replaced a declared fact with a guess, and the guess disagrees with the next reader's guess |
 | add a second `sprepo.json` beneath the root | roots are never nodes — no system expects to find one there, and nothing reads it |
 | write a "demand" file naming what the estate must grant | there is no such file — a grant belongs where it is reviewed, in the estate's own row |
 | use a path package reference in a pipeline | it resolves only where the sibling checkout exists, which a pipeline does not have |
-| run an `apps` or `infra` command against a `GENERAL` repository | it refuses by name — that repository grants no nodes for the command to act on |
+| run an `apps` or `infra` command against a `CLAUDE_MARKETPLACE` repository | it refuses by name — that repository grants no nodes for the command to act on |
 | carry a value from one identity manifest into another | each is read by exactly one system, and a value the wrong system reads means nothing there |
 | read a service through another service's source rather than its published client | the two repositories cannot change or release alone |

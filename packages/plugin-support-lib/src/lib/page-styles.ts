@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/08-stylesheet.md § One stylesheet, served in versions
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md § One stylesheet, served in versions
 // The chapter is the source of truth; a change is made there first, then here, in the same change.
 
 // What every command and check needs to know about the shared page styles lives once, here: the

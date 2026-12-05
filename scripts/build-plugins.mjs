@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/04-plugins/02-shape.md § The build
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/04-plugins/02-shape.md § The build
 // a session commits. The chapter is the source of truth; a rule change is edited there first, then
 // here, in the same change.
 //
@@ -74,7 +74,7 @@ if (PINNED !== esbuild.version) {
 }
 const PACKAGES = join(ROOT, "packages");
 const SUPPORT_LIB_DIR = join(PACKAGES, "plugin-support-lib");
-const ALL_PLUGINS = ["plugin-spn-devex", "plugin-spn-surface", "plugin-spn-apps", "plugin-spn-infra"];
+const ALL_PLUGINS = ["plugin-spn-devex", "plugin-spn-product", "plugin-spn-surface", "plugin-spn-apps", "plugin-spn-infra"];
 // Naming plugins on the command line builds only those, so a change to one plugin rebuilds (and
 // cleans) that plugin's `dist/` alone, never a neighbour's that another run may be reading.
 const named = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
@@ -191,7 +191,7 @@ function writeSpnutilsCommands() {
 }
 
 /** The book's templates folder, from the book's root. */
-const BOOK_TEMPLATES = join("docs", "04-capabilities", "01-devex", "04-workspace", "04-docs", "templates");
+const BOOK_TEMPLATES = join("docs", "04-capabilities", "01-devex", "05-workspace", "04-docs", "templates");
 /** Where spn-devex carries its copy. */
 const PLUGIN_TEMPLATES = join(PACKAGES, "plugin-spn-devex", "src", "refs", "devex", "workspace", "docs", "templates");
 /** The book's own index of its templates. It stays in the book, as `restates files` holds it (`bookOwn`), and the plugin keeps its own `README.md`. */

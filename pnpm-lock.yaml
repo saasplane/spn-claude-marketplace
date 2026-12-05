@@ -9,11 +9,11 @@ importers:
   .:
     devDependencies:
       '@saasplane/support-contract-ts':
-        specifier: 11.30.0
-        version: 11.30.0
+        specifier: 13.1.0
+        version: 13.1.0
       '@saasplane/support-ts':
-        specifier: 11.30.0
-        version: 11.30.0(@saasplane/support-contract-ts@11.30.0)
+        specifier: 13.1.0
+        version: 13.1.0(@saasplane/support-contract-ts@13.1.0)
       '@tailwindcss/cli':
         specifier: 4.3.3
         version: 4.3.3
@@ -289,13 +289,13 @@ packages:
     resolution: {integrity: sha512-dfUnCxiN9H4ap84DvD2ubjw+3vUNpstxa0TneY/Paat8a3R4uQZDLSvWjmznAY/DoahqTHl9V46HF/Zs3F29pg==}
     engines: {node: '>= 10.0.0'}
 
-  '@saasplane/support-contract-ts@11.30.0':
-    resolution: {integrity: sha512-8cBwwgkBymEoIedRvs4VIxshTE3APkDD34Vr1Og+IoeVAy9wXDtmqb78Qsn19TMy4jexLpZfGuQS2vHnx4mS1Q==}
+  '@saasplane/support-contract-ts@13.1.0':
+    resolution: {integrity: sha512-gdq9QY9jqRV9Kkn3AUbCTRGLEfJG+qfYw80OM/h8R8OrefeXZk09pp36hD2XT1AA9Czel/erLDNLa9X5jj6O0w==}
 
-  '@saasplane/support-ts@11.30.0':
-    resolution: {integrity: sha512-Hlhb92vnvo6W4vPi57Zy92FW5e+yxJaD+IxDtvhdWUB80RxvpDUfMwRNxZIolCIJIallj6g4wH6wjD2+pytBSg==}
+  '@saasplane/support-ts@13.1.0':
+    resolution: {integrity: sha512-eDFDvM6+E8VDnHmFiiyc9SKIxn000MfpheOubcs27PTYD7CipoHj00zMDK57MQDfxrbM2uiyNqMnBC3goraCPg==}
     peerDependencies:
-      '@saasplane/support-contract-ts': 11.30.0
+      '@saasplane/support-contract-ts': 13.1.0
 
   '@tailwindcss/cli@4.3.3':
     resolution: {integrity: sha512-ZvS/n1ZHOBKcVlhkt8l5NNr1EDXk1NboYO5CYDOs6NUmvT9z6bzkwsosaJftY57T/3gWNzWMJzIXLodZC8ssdw==}
@@ -829,15 +829,15 @@ snapshots:
       '@parcel/watcher-win32-ia32': 2.5.1
       '@parcel/watcher-win32-x64': 2.5.1
 
-  '@saasplane/support-contract-ts@11.30.0':
+  '@saasplane/support-contract-ts@13.1.0':
     dependencies:
       tslib: 2.9.1
       zod: 4.6.7
 
-  '@saasplane/support-ts@11.30.0(@saasplane/support-contract-ts@11.30.0)':
+  '@saasplane/support-ts@13.1.0(@saasplane/support-contract-ts@13.1.0)':
     dependencies:
       '@date-fns/utc': 2.1.1
-      '@saasplane/support-contract-ts': 11.30.0
+      '@saasplane/support-contract-ts': 13.1.0
       axios: 1.21.1
       date-fns: 4.4.0
       tslib: 2.9.1

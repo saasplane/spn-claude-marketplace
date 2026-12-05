@@ -60,7 +60,7 @@ try {
   same("[MKT.SCRIPTS.326] the turn is one row, a TURN of version 1 whose id is the message id", [rows.length, rows[0]?.v, rows[0]?.mtype, rows[0]?.id], [1, 1, "TURN", "msg_s"]);
   same("its tokens are the line's own counts: fresh, output, cache read and cache write", rows[0]?.tokens, { in: 3, out: 40, cacheRead: 520, cacheWrite: 9 });
   same("its at is when the turn started, the reply's own stamp less its model time, to the second", [rows[0]?.at, rows[0]?.ms], ["2026-10-31T12:20:00Z", 1000]);
-  same("its head names the window, the workstream and the arc, and the event Stop", [rows[0]?.session, rows[0]?.workstream, rows[0]?.arc, rows[0]?.event], ["w1", "036-x", "N017", "Stop"]);
+  same("its head names the window, the workstream number, the arc type and number, and the event STOP", [rows[0]?.session, rows[0]?.workstream, rows[0]?.arcType, rows[0]?.arc, rows[0]?.event], ["w1", 36, "BUILD", 17, "STOP"]);
   recordUsage(root, facts, transcript);
   same("reading the same transcript again adds no row", readFileSync(log, "utf8").split("\n").filter(Boolean).length, 1);
 

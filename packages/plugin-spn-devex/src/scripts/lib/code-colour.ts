@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/06-blocks.md § Code forms · 08-stylesheet.md § One stylesheet, served in versions
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md § Code forms · 08-stylesheet.md § One stylesheet, served in versions
 // The chapters are the source of truth. A rule change is edited there first, then here, in the same change.
 //
 // The colour of a code excerpt, written into the page with the shared script's rules and its `sds-tk-*` token classes.

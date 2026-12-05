@@ -1,5 +1,5 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/08-stylesheet.md § One stylesheet, served in versions
-//           docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § Open and backlog workstreams follow the standard as it moves
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md § One stylesheet, served in versions
+//           docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Open and backlog workstreams follow the standard as it moves
 // The chapters are the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // Migration 009: the approach page of each open and backlog workstream, and the preview of each of its arcs, move to

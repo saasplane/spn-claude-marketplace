@@ -2,33 +2,33 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/README.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/README.md",
       "seen": "28b8f32b"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "seen": "3c5739fe"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
       "seen": "b8b710da"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/08-stylesheet.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
       "section": "The outline is fixed for an argument and borrowed for an explanation",
       "seen": "2c6b68b6"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/03-tree.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
       "seen": "201e2daf"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-workspace/04-docs/02-document.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "seen": "4eef18fc"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/04-workspace/04-docs.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
       "seen": "b51d1966"
     },
     {
@@ -92,7 +92,6 @@ Documentation is not one place. Resolve which surface a change belongs to **befo
 | domain folder | beneath a seat, named for a domain the **concept** names | that domain's share of the seat's answer | `plan` lands rows, `develop` proves them | rows land or change |
 | capability chapter | `04-capabilities/<domain>/<package>/`, carrying the number of the **construct** it realizes | what this package does that the pattern does not | `develop` | the construct or the package moves |
 | `registers/` | pocket, **governing nodes only** | the node's own rules and decision log | on a decision | a rule is decided |
-| `artifacts/` | pocket, **authoring nodes only** | what the node authors — a moment captured | on request, never on initiative | someone asks |
 | **intent comment** | every contract method and exported component | why this exists, in one line, harvested into the symbol index | `develop` (`RULE.SUPPORT.APPS.006` · MUST · skill:spn-apps/implement) | the symbol's intent moves |
 
 **Three rules resolve almost every case.**
@@ -121,8 +120,7 @@ Documentation is not one place. Resolve which surface a change belongs to **befo
 ├── 03-behaviors/          WHAT, as product — what a person can do
 ├── 04-capabilities/       WHAT, as engineering — what must exist for that to be possible
 ├── 05-guides/             HOW — how to use what was realized
-├── registers/             POCKET — the repository's own rules and decisions
-└── artifacts/             POCKET — the overview and construct pages, and deliberate reports
+└── registers/             POCKET — the repository's own rules and decisions
 ```
 
 **The numbering IS the mental model, so the folder listing teaches it.** The concept's framework runs
@@ -136,13 +134,13 @@ contract's — so neither can be written until the words exist. Put the model se
 invents the vocabulary it needs, which is how one noun ends up meaning two things.
 
 - **Seats are numbered** because they are read in order; **pockets are never numbered** because they
-  are consulted.
+  are consulted. Artifacts sit at each repository's root, beside `docs/`, and `docs/` holds no artifacts folder.
 - **Open every folder with `README.md`** — never `INDEX.md`. A seat's README is its **face**: the
   complete distilled answer plus the map of what sits below it, never a bare table of contents.
 - **A seat holding nothing but its face is the compact state, not a defect.**
 - **Number what is ordered; never number what is named.** The seats, the area and domain levels, and
   every construct file with the behaviour and capability files carrying its number, are numbered.
-  `README.md`, `data-model.md`, `surface-map.md`, `route-map.md`, `schema.sql`, `personas.md`, `registers/`, `artifacts/`,
+  `README.md`, `data-model.md`, `surface-map.md`, `route-map.md`, `schema.sql`, `personas.md`, `registers/`,
   `templates/` and **every package folder in the capabilities seat** are not — a package folder's
   name must stay identical to the package it is named for.
 - **One level holds numbered folders or numbered files, never both.** A file browser sorts every
@@ -223,7 +221,7 @@ Which makes the seat checkable in every direction:
 ### A repository may have no `src/`, and the grammar still holds
 
 Every rule above is written against `src/` because that is where almost every repository keeps its
-source — but a repository declaring `GENERAL` has no nodes, and may have no `src/` and no `tests/`
+source — but a repository declaring `CLAUDE_MARKETPLACE` has no nodes, and may have no `src/` and no `tests/`
 at all. The marketplace's source is `packages/plugin-<name>/`; another general repository's is
 whatever it is. **The grammar is untouched**: the seats are the same five, a chapter is still numbered as its
 construct, and a construct with no behaviours file at its own path is still a finding.
@@ -251,7 +249,6 @@ and a repository that cannot run a tier today may ship a runner tomorrow (`RULE.
 | `04-capabilities` | what must exist for that to be possible — in this book the standard for one topic; in a built repository **one chapter per construct per package that realizes it** | engineering content in the one voice (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), and **normative wherever a consumer can violate the statement** — the sequence, the guard, the reason a rule exists (`RULE.DEVEX.WORKSPACE.098` · MUST · check:book-classes) (`RULE.DEVEX.WORKSPACE.133` · GUIDE); see the altitude note below |
 | `05-guides` | how to use what was realized | task-shaped — install, mount, configure, run. It carries no id and nothing tests it; the face is the adoption path in phases, each naming the guides it takes. **An app's design language guide is a page in that app's own docs, never the repository's** (`RULE.DEVEX.WORKSPACE.521` · GUIDE), because the apps of one repository serve different people; it says the pick in plain words, and the app's code holds the same pick as a data file |
 | `registers/` | the repository's own rules and decisions | lookup material, consulted rather than read start to end |
-| `artifacts/` | the overview and construct pages, and deliberate reports | authored source of truth. Nested folders allowed here and nowhere else; sub-folders carry no README |
 
 **A domain face carries its glossary, and it is generated.** One table, three columns — the word a
 consumer uses, the term the contract uses, and what it means — joined from every construct `Terms`
@@ -868,11 +865,10 @@ Every document opens with an invisible block holding **strict JSON**, marked `sp
 
 - `stages` is optional — only where a document belongs to one DevEx stage, such as a guide.
 - **A construct's block keeps eight keys and no more**: `id`, `variant`, `title`, `subtitle`, `lenses`, `status`, `dependsOn` and `summary`. `subtitle` is the one plain sentence under the title, and `summary` is the Description's first sentence.
-- **A report carries no `status`, and adds `reportType`, `repository` and `generatedAt`** (`RULE.DEVEX.WORKSPACE.192` · MUST · skill:spn-devex/report). `reportType` is one `SPDevExDocReportType` value: `COVERAGE` · `TESTS` · `AUDIT` · `CODE` · `DOCS`. `repository` is the repository it measured, by its folder name, and the header shows it as `Repo:`. A report is a snapshot, so neither its block nor its header carries a status, and it makes no comparison with an earlier report. `generatedAt` is the moment the page was generated, a date and a time with its offset, such as `2026-09-30T12:57+05:30`; the header's second line reads `Repo: … | Commit: … | Generated: …`, with Generated in the reader's own time zone and format. A `tests` report also carries `measuredAt`, the newest `Updated at` among the rows it read, stated in *Measured* and never in the header. No other report carries `measuredAt`. A `tests` report with no stamped run leaves `measuredAt` out of its block, and says in *Measured* that no run is stamped. It never writes `null`.
 - **There is no `part` and no `altitude`.** Everything else is derived: the **seat** from the path and the **kind** from the node's manifest. The voice is one (`RULE.DEVEX.WORKSPACE.096` · MUST · check:doc-check). The seat decides what a document carries, never its temperature.
 - **`lenses` are derived from the kind, not authored per page** (`RULE.DEVEX.WORKSPACE.100` · GUIDE) — one derivation, two clauses, because runtime says *where code runs* and `lenses` says *who reads it*. A kind you **build on** (support, module, app, client) derives from its declared runtime: `SERVER` → `SERVER_DEV`, `WEB` → `WEB_DEV`, `UNIVERSAL` → both. A kind that **serves building** — `TOOLCHAIN` and `APP_UTILITY`, and only those two — carries both whatever its runtime, because every builder uses it. Read the declared runtime, never parse the name. `ARCHITECT` is added by **seat**, never by kind. A node's doc face (`docs/README.md`) is the orientation page and carries it for every kind, leaf nodes included. The seat faces beneath it (purpose, constructs, behaviors, capabilities, guides, artifacts) carry the derived developer lenses alone. `ARCHITECT` there is authorship a scaffold never emits. The other six lenses are authored, never derived. A page MAY narrow the derived set where its subject genuinely serves one runtime, and MUST NOT widen it. **A scaffold template emits the derived set**, which is what makes generated pages compliant by construction.
 - `id` is identity and **never changes**, however the path does. The path is only its current address.
-- **Status is the state of what the document governs, never of the prose**: `DONE` ✅ · `IMPLEMENTING` 🚧 · `PLANNING` 🔮. An overview, a construct in a `FOUNDATION` repository and a report carry none.
+- **Status is the state of what the document governs, never of the prose**: `DONE` ✅ · `IMPLEMENTING` 🚧 · `PLANNING` 🔮. A construct in a `FOUNDATION` repository carries none.
 
 ## One voice — the warm learning register
 

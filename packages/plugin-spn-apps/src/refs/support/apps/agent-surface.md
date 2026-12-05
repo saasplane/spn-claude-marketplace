@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/02-apps/08-agent-surface.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/03-apps/08-agent-surface.md",
       "seen": "35f5d0a3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-apps/08-agent-surface/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/08-agent-surface/",
       "seen": "d85d8ff6"
     }
   ]
@@ -80,7 +80,7 @@ export interface SPAppsSymbol {
 A role that cannot be filtered on is a role that does not exist, so the set stays worth having only while it is small and identical across every stack:
 
 ```
-SERVICE · IMPLEMENTATION · OPERATION · MANAGER · STATE · COMMAND · EVENT · ENUM · ERROR · PERMISSION
+SERVICE · IMPLEMENTATION · OPERATION · MANAGER · STATE · COMMAND · EVENT · ENUM · ERROR · PERMISSION · ENV
 ENTITY · REPOSITORY
 API · QUEUE · CLI
 PAGE · COMPONENT · WIDGET · HOOK
@@ -89,7 +89,7 @@ UTIL · TYPE · CONFIG
 
 | Group | Roles | Decided by |
 | --- | --- | --- |
-| The contract — what a consumer may call | `SERVICE` `OPERATION` `STATE` `COMMAND` `EVENT` `ENUM` `ERROR` `PERMISSION` | shape, then name — an enum named in the error or permission vocabulary takes that role; every other closed vocabulary is `ENUM` |
+| The contract — what a consumer may call | `SERVICE` `OPERATION` `STATE` `COMMAND` `EVENT` `ENUM` `ERROR` `PERMISSION` `ENV` | shape, then name — an enum named in the error or permission vocabulary takes that role, and `<MOD>_ENV_KEYS` takes `ENV`; every other closed vocabulary is `ENUM` |
 | The implementation | `IMPLEMENTATION` `MANAGER` `ENTITY` `REPOSITORY` | shape, then a name suffix; `REPOSITORY` is always internal |
 | Transports — mounted by a host, never called by a consumer | `API` `QUEUE` `CLI` | the entry folder the symbol sits under — not the class suffix, which differs by stack |
 | The web surface | `PAGE` `COMPONENT` `WIDGET` `HOOK` | shape, and path for `PAGE` — structurally a component, position alone says it is a destination |

@@ -27,7 +27,7 @@ function readTable(ref: { plugin: string; path: string }, places?: Places, world
     // The declaration is the table headed exactly PASS_HEADER; a chapter restated beside it may hold a table of its own that also starts `| Pass |`.
     const text = readFileSync(file, "utf8");
     const at = text.indexOf(PASS_HEADER);
-    return tableRowsOf(at < 0 ? "" : text.slice(at), "Pass").filter((row) => row.pass && (world === undefined || row.world === world)).map((row) => ({
+    return tableRowsOf(at < 0 ? "" : text.slice(at), "Pass").filter((row) => row.pass && (world === undefined || row.world === (world === "GENERAL" ? "CLAUDE_MARKETPLACE" : world))).map((row) => ({
       id: row.pass.replace(/`/g, "").toLowerCase().replace(/\s+/g, "-"), title: row.pass.replace(/`/g, ""), kinds: listOf(row.holds), proof: row.proof ?? "",
       after: listOf(row.after).map((one) => one.replace(/`/g, "").toLowerCase()), runsWith: textOf(row["runs with"]), waitsOn: textOf(row["waits on"]),
     }));
@@ -37,14 +37,14 @@ function readTable(ref: { plugin: string; path: string }, places?: Places, world
 
 /** The ref a world's passes are declared in, or null for a world or stack no plugin serves. */
 function refOfWorld(world: string | null, stack: string | null): { plugin: string; path: string } | null {
-  if (world === "FOUNDATION" || world === "GENERAL") return WORLD_REF;
+  if (world === "FOUNDATION" || world === "CLAUDE_MARKETPLACE" || world === "GENERAL") return WORLD_REF;
   if (world === "INFRA") return INFRA_REF;
   if (world === "APPS" && stack) return { plugin: "apps", path: `support/apps/providers/${stack.toLowerCase()}/03-structure.md` };
   return null;
 }
 
 /**
- * The passes of a repository's world (the rows whose `World` cell names it), in the table's order: FOUNDATION and GENERAL from the devex plugin, APPS from the apps plugin's
+ * The passes of a repository's world (the rows whose `World` cell names it), in the table's order: FOUNDATION and CLAUDE_MARKETPLACE from the devex plugin, APPS from the apps plugin's
  * restate of the stack's structure chapter, INFRA from the infra plugin. Returns `[]` where no plugin carries a ref for the world
  * (a stack with no provider); `passFindingOf` says why, and the plan reports it and never fills in a default list.
  */

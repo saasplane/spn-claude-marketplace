@@ -2,7 +2,7 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
       "seen": "8169b106"
     },
@@ -11,12 +11,12 @@
       "seen": "c11637bf"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/04-standards-patterns/01-common/02-flow-patterns.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/04-standards-patterns/01-common/02-flow-patterns.md",
       "section": "First run",
       "seen": "2e12bede"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/03-standards-surface-catalogue/01-common/03-app-page-kinds.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/03-app-page-kinds.md",
       "section": "HOME_APP",
       "seen": "29096dcc"
     }

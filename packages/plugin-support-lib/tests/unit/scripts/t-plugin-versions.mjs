@@ -61,11 +61,11 @@ console.log("\n=== the five tags and their messages");
   ok("one tag per plugin", tags[1].name === "spn-devex--v0.76.0" && tags[1].message === "spn-devex 0.76.0");
 }
 
-console.log("\n=== this repository's own four plugins carry one version");
+console.log("\n=== this repository's own five plugins carry one version");
 {
   const root = fileURLToPath(new URL("../../../../../", import.meta.url));
   const plugins = readVersions(root);
-  ok("four plugins are listed", plugins.length === 4, plugins.map((plugin) => plugin.name).join(", "));
+  ok("five plugins are listed", plugins.length === 5, plugins.map((plugin) => plugin.name).join(", "));
   const said = refusal(() => agreedVersion(plugins));
   ok("their versions agree", said === null, said);
 }

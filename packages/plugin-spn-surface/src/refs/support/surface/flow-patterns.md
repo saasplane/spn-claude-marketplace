@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/04-standards-patterns/01-common/02-flow-patterns.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/04-standards-patterns/01-common/02-flow-patterns.md",
       "seen": "3edd0389"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/04-standards-patterns/02-web/02-flow-patterns.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/04-standards-patterns/02-web/02-flow-patterns.md",
       "seen": "6e4788da"
     }
   ]
@@ -15,7 +15,7 @@
 
 # Flow Patterns — One Path to Each Outcome
 
-Source of truth: the foundation's flow patterns chapter (`docs/04-capabilities/02-support/01-surface/04-standards-patterns/01-common/02-flow-patterns.md`) and the web's part of it (`docs/04-capabilities/02-support/01-surface/04-standards-patterns/02-web/02-flow-patterns.md`), chapters of the Patterns construct.
+Source of truth: the foundation's flow patterns chapter (`docs/04-capabilities/02-support/02-surface/04-standards-patterns/01-common/02-flow-patterns.md`) and the web's part of it (`docs/04-capabilities/02-support/02-surface/04-standards-patterns/02-web/02-flow-patterns.md`), chapters of the Patterns construct.
 
 Flow patterns are the second of the two groups of surface patterns. The task patterns say how one task runs (`standards-patterns.md`); the app page kinds say how a screen of an app is arranged (`standards-patterns.md`); the site page kinds order the sections of a site's page and the container kinds shape each section (`site-patterns.md`). A flow pattern orders them into a path. Flow patterns hold on every surface category, and a flow may cross categories, as a sign-up flow runs from a MARKETING page into a PORTAL.
 
@@ -72,7 +72,7 @@ Fourteen flow patterns are named (`RULE.SUPPORT.SURFACE.360` · MUST · skill:sp
 | A group that is one page | Where a group's parts are short and read in one go, the group is one page (case `ONE_PAGE` of `MAIN_GROUP`): its parts are its own sections, each with an id, and the bar's menu links to them by anchor. It holds no doors to child pages. AI-native does this with its two parts. A group is one page when its parts are short and read together; it holds child pages when each part needs a page's room |
 | A group inside a group | Never by default. A group sits inside a group, level 3 with topics at level 4, only when its topics are too many for one page and one menu even in named sets, and they fall into parts each worth a page of its own. A subgroup is then a `MAIN_GROUP` of its own, and the flow gains one step of the same kind |
 | On a marketplace | `MARKET_HOME`, its search and its categories as door tiles → a `MARKET_CATEGORY`, level 2 or deeper, from the categories menu in the bar → its smaller categories, then a category narrowed by its filters or an item's page, `MARKET_ITEM`. The bar holds the search and the categories menu on every page, and the breadcrumb stands under it, so a Seeker who arrives deep from a search engine sees where the page stands. Finding a record among many and choosing it is Find one and choose it |
-| On a help centre | `RESOURCES_HOME` or, for a help centre alone, `HELP_HOME`: its search band first (`INTRO_HERO`), with the most asked topics under it → a category, `HELP_CATEGORY`: its smaller categories, each a `CARD_LIST`, and what is in this section; a category may sit under another → a topic, `HELP_TOPIC`, one help answer: the breadcrumb, its title and when it was updated, the answer, *Was this useful?*, the related topics, and *Still need help?*. On category and topic pages the top nav takes its side list: the category's topics at the start side and `CONTENT_OUTLINE` at the end side, folding into a menu under the bar on a phone. A search from any page opens `HELP_SEARCH`, a paged list of results |
+| On a help centre | `RESOURCES_HOME` or, for a help centre alone, `HELP_HOME`: its search band first (`INTRO_HERO`), with the most asked topics under it → a group, `HELP_GROUP`: its smaller categories, each a `CARD_LIST`, and what is in this section; a category may sit under another → a topic, `HELP_TOPIC`, one help answer: the breadcrumb, its title and when it was updated, the answer, *Was this useful?*, the related topics, and *Still need help?*. On category and topic pages the top nav takes its side list: the category's topics at the start side and `CONTENT_OUTLINE` at the end side, folding into a menu under the bar on a phone. A search from any page opens `HELP_SEARCH`, a paged list of results |
 | A landing page | A `MAIN_LANDING` page sits off the tree, at level OUTSIDE: it is entered from a campaign, an advert or an email, never from the bar, and it names no group. It ends on its own ask in one place, so it has no doors to the tree and no *Next topic*. A reader who wants the site goes to the home through the brand mark in the bar |
 | Starts | Any level of a MARKETING, MARKETPLACE or RESOURCES site, from a link or a search; the home from the address; a landing page from its campaign |
 | Ends | The topic that answers the reader, and the closing call or the demo that follows it. A reader who is lost ends at `COMMON_NOT_FOUND`, which says so and leads back to the home or to a person (*Way back*) |

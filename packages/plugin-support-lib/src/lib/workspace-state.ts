@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/01-workspace/01-workspace.md § The state file has a node for each owner
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md § The state file has a node for each owner
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // `.spndevex/state.json`, one node for each owner: spnutils writes `workspace`, `workstreams` and `developer`, and THIS

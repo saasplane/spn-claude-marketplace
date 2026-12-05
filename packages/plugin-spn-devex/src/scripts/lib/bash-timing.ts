@@ -27,13 +27,14 @@ import { carryTags, repoOf, rowId, tagsOf, telemetryDir, utcNow, workOfPart, typ
 import {
   ARC_PATTERN, ID_PATTERN, NODE_PATTERN, PART_PATTERN, WORKSTREAM_PATTERN, SPDevExAgentSkillType, SPDevExWorkspaceTelemetryEventType,
   SPDevExWorkspaceTelemetryRowType, SPDevExWorkspaceTelemetryToolType, SPDevExWorkspaceTelemetryVersionType, SPDevExWorkstreamWorkType, SPAppsTestBehaviourStatusType, SPAppsTestTierType,
-  SPDevExStageType, held, known,
+  SPDevExStageType, held, known, workHead,
 } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 import { isTestCommand } from "../checks/test-run.ts";
 import { loadPrograms, readCommand, type Reading } from "./command-reader.ts";
 import { readGo } from "./go-plan.ts";
 import { eventWorkspace, type Payload } from "./payload.ts";
 import { findWorkstream, readSheet } from "./workstream.ts";
+import { arcAddressOf } from "./workstream-wire.ts";
 
 const PENDING = "pending";
 const MARKERS = "tests";
@@ -179,7 +180,7 @@ function headOf(root: string, payload: Payload, tags: WorkTags): Record<string, 
   const part = held(work.part, PART_PATTERN);
   return {
     session, agent: tags.agent,
-    workstream: held(work.workstream, WORKSTREAM_PATTERN), arc: held(work.arc, ARC_PATTERN), part,
+    ...workHead(work.workstream, work.arc), part,
     skill: known(SPDevExAgentSkillType, work.skill), stage: known(SPDevExStageType, (work as { stage?: string | null }).stage ?? null),
     work: workOfPart(part) ?? null,
   };
@@ -244,10 +245,11 @@ const FILE_TOOLS: Record<string, string> = {
  */
 /** The entry a file serves: among the entries of the part the call runs under, the one whose file it is, as the go names it (`N013/E3`). */
 function entryOf(root: string, head: Record<string, unknown>, file: string | null): string | null {
-  const { workstream, arc, part } = head;
-  if (!file || typeof workstream !== "string" || typeof arc !== "string" || typeof part !== "string") return null;
+  const { workstream, arcType, arc: arcNumber, part } = head;
+  const arc = arcAddressOf(arcType, arcNumber);
+  if (!file || typeof workstream !== "number" || !arc || typeof part !== "string") return null;
   try {
-    const ws = findWorkstream(workstream, root);
+    const ws = findWorkstream(String(workstream).padStart(3, "0"), root);
     if (!ws) return null;
     for (const ref of readGo(ws, arc)?.parts.find((one) => one.id === part)?.entries ?? []) {
       const [owner, id] = ref.split("/");

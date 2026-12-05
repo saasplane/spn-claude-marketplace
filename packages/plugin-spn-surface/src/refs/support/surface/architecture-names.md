@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/01-surface/05-standards-names.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/02-surface/05-standards-names.md",
       "seen": "4df7827a"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-surface/05-standards-names/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/05-standards-names/",
       "seen": "ca230e58"
     }
   ]
@@ -15,7 +15,7 @@
 
 # Names — One Name for a Block, a Prop and a Value
 
-Source of truth: the foundation's Names construct (`docs/02-constructs/02-support/01-surface/05-standards-names.md`) and its capability chapters (`docs/04-capabilities/02-support/01-surface/05-standards-names/`). Names is the fifth of sixteen Surface constructs, and the last of the Standards group — what every surface owes, and the catalogue of what can exist.
+Source of truth: the foundation's Names construct (`docs/02-constructs/02-support/02-surface/05-standards-names.md`) and its capability chapters (`docs/04-capabilities/02-support/02-surface/05-standards-names/`). Names is the fifth of sixteen Surface constructs, and the last of the Standards group — what every surface owes, and the catalogue of what can exist.
 
 > **Built.** `@saasplane/support-web-ds-ts` carries the names `DSFeatureGridSectionContainer`, `DSDataTablePanelContainer`, `IDSGrid`, `IDSFrameSurface`, `DSBoxPartType` and the props `surface`, `section`, `panel`, `heading` and `grid` from support 5.22.0, and the library is owed.
 

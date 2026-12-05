@@ -46,7 +46,7 @@ const passes = (label, run) => ok(label, run.code === 0 && run.out.startsWith("O
 
 console.log("=== check page — a raw colour in a drawing");
 refused("[MKT.SCRIPTS.599] a hex colour in a drawing is refused with its line", check(section({}, hero()), { "plane.svg": svg('<rect x="1" y="1" width="9" height="9" fill="#084A75"/>') }),
-  "REFUSED raw-colour plane.svg:2: #084A75 written in the drawing; use a theme token, as var(--...) or currentColor");
+  "REFUSED raw-color plane.svg:2: #084A75 written in the drawing; use a theme token, as var(--...) or currentColor");
 passes("[MKT.SCRIPTS.599] a drawing in tokens and currentColor passes", check(section({}, hero()), { "plane.svg": svg('<rect x="1" y="1" width="9" height="9" style="fill:var(--card)" stroke="currentColor"/>') }));
 
 console.log("\n=== check page — a class on a design-system unit");

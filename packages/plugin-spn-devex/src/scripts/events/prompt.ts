@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § A session is named for the work it is on.
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A session is named for the work it is on.
 // The chapter is the source of truth. A rule change is edited there first, then here, in the same change.
 //
 // What a session is called (RULE.DEVEX.WORKSPACE.222): the hook for `UserPromptSubmit`. The design and

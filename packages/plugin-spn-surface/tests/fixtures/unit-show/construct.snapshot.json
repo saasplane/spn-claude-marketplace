@@ -7,7 +7,7 @@
       "layer": "COMPONENTS",
       "group": "Overlays",
       "line": "a dialog pinned to one edge of the screen.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#overlays",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#overlays",
       "props": [
         { "mtype": "NO", "name": "placement", "kind": "choice", "values": ["LEFT", "RIGHT"], "default": "RIGHT" },
         { "mtype": "CROSSED", "name": "size", "kind": "choice", "values": ["SM", "MD"], "default": "SM" },
@@ -22,7 +22,7 @@
       "layer": "COMPONENTS",
       "group": "Data display",
       "line": "a list of rows.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "props": [
         { "mtype": "CROSSED", "name": "size", "kind": "choice", "values": ["SM", "MD"], "default": "SM" }
       ],

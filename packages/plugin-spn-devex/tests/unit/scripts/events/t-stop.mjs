@@ -2073,8 +2073,8 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
     const lines = sendbacks(root).filter((line) => line.check === "runnable");
     check("[MKT.HOOKS.341] a said finding writes one CHECK row, verdict DENY, with its check",
       first.includes("[runnable]") && lines.length === 1 && lines[0].check === "runnable"
-        && lines[0].event === "Stop" && lines[0].session === "sb-1" && lines[0].v === 1 && !("finding" in lines[0]), `${first.slice(0, 200)} · ${JSON.stringify(lines)}`);
-    check("[MKT.HOOKS.341] and the workstream the window is bound to", lines[0]?.workstream === basename(ws), JSON.stringify(lines[0] ?? null));
+        && lines[0].event === "STOP" && lines[0].session === "sb-1" && lines[0].v === 1 && !("finding" in lines[0]), `${first.slice(0, 200)} · ${JSON.stringify(lines)}`);
+    check("[MKT.HOOKS.341] and the workstream the window is bound to", lines[0]?.workstream === Number(basename(ws).slice(0, 3)), JSON.stringify(lines[0] ?? null));
     run("node", [HOOK], payload, root);
     check("[MKT.HOOKS.341] a finding already said writes none", sendbacks(root).filter((line) => line.check === "runnable").length === 1, JSON.stringify(sendbacks(root)));
     check("[MKT.HOOKS.341] the transcript count is gone: sendBackStats and recordSendBacks are not exported",

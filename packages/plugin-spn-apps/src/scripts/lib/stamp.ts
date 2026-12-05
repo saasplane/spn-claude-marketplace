@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: `spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/04-discipline.md`
+// RESTATES: `spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md`
 // § Restatement discipline — the `seen` hash and what it covers. The chapter is the source of truth.
 //
 // The `seen` hash, computed here because a plugin may not read another plugin's files.

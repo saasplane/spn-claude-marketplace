@@ -20,16 +20,16 @@ const run = (...args) => {
 
 const dir = mkdtempSync(join(tmpdir(), "language-write-"));
 const construct = join(dir, "design-language.md");
-const HEADINGS = { drawingStyle: "Drawing style", colourAndStrength: "Colour and strength", characters: "Characters" };
+const HEADINGS = { drawingStyle: "Drawing style", colorAndStrength: "Colour and strength", characters: "Characters" };
 const block = (language) => ["### The language as data", "", "```json", JSON.stringify({ language }, null, 2), "```", ""];
 const text = (keys, language = {}) => ["# Design Language", "", "Words the author wrote.", "", ...block(language), ...keys.flatMap((key) => [`### ${HEADINGS[key]}`, "", "{{Filled by `spn-surface language write`.}}", ""]), "After the blocks."].join("\n");
 
 console.log("=== language write — fills the marked blocks from the data");
 const LANGUAGE = {
   drawingStyle: [{ element: "Wire", style: "thin, round caps" }],
-  colourAndStrength: [{ element: "Wire", token: "--ds-drawing-wire", strength: "30% of the text" }],
+  colorAndStrength: [{ element: "Wire", token: "--ds-drawing-wire", strength: "30% of the text" }],
 };
-writeFileSync(construct, text(["drawingStyle", "colourAndStrength"], LANGUAGE));
+writeFileSync(construct, text(["drawingStyle", "colorAndStrength"], LANGUAGE));
 const filled = run(dir, "--construct", construct);
 const after = readFileSync(construct, "utf8");
 ok("[MKT.SCRIPTS.606] it prints one OK line and exits 0", filled.code === 0 && filled.out.trim() === `OK ${construct}: figures filled from its language block`, filled.out);

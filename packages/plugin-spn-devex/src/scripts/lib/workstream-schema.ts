@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § An arc is cut by what is reviewed and released together, and named for its domain · § The formats · § An arc's status is one of six, stored or worked out · § Questions are records, and every card is one rendered · § A suggestion is recorded the moment it is raised · § Ideation is kept as it happens
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An arc is cut by what is reviewed and released together, and named for its domain · § The formats · § An arc's status is one of six, stored or worked out · § Questions are records, and every card is one rendered · § A suggestion is recorded the moment it is raised · § Ideation is kept as it happens
 //           RULE.DEVEX.WORKSPACE.491 and .492, a proposal starts from the construct that exists, and its views are fresh and on record; RULE.DEVEX.AGENT.168
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
@@ -8,6 +8,7 @@
 // A FIELD IS ADDED AND NEVER REPURPOSED, so a field this schema does not know is left alone.
 
 import { STORED_STATUSES } from "../checks/arc-status.ts";
+import { arcFromWire } from "./workstream-wire.ts";
 import { TELEMETRY_VALUES } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 
 /** The version this plugin reads and writes. Migration 006 brings a version 1 file to 2. */
@@ -271,7 +272,9 @@ export function recordVersionFault(line: unknown, where: string): string | null 
 }
 
 /** Every fault of an arc's `state.json`, read as JSON already. Empty where it holds to the schema. */
-export function arcFaults(data: unknown, where = "state.json"): string[] {
+export function arcFaults(given: unknown, where = "state.json"): string[] {
+  // EITHER FORM IS HELD TO THE SAME SCHEMA: a file written in the contract's form is read back to the shape the scripts work on first.
+  const data = arcFromWire(given);
   if (!isObject(data)) return [`${where} is not a JSON object`];
   const out: string[] = [];
   if (data.schemaVersion !== SCHEMA_VERSION) out.push(versionFault(data.schemaVersion, where));

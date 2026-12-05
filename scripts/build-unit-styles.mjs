@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-artifacts.md § The blocks · § One stylesheet, served in versions
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-artifacts.md § The blocks · § One stylesheet, served in versions
 // The chapter is the source of truth; a rule change is edited there first, then here.
 //
 // The cut of `design-system-units.css`: the design system's own `style.css`, every rule of it scoped under `.sds-unit`, so a unit's markup

@@ -1,5 +1,5 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § A script or an agent writes each file, never both · § The approach page keeps up with its arcs · § An arc carries its specification, or names the note that holds it
-//           docs/04-capabilities/01-devex/02-agent/04-plugins/01-plugins.md § A release carries its migration, and a window runs what is pending first
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A script or an agent writes each file, never both · § The approach page keeps up with its arcs · § An arc carries its specification, or names the note that holds it
+//           docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md § A release carries its migration, and a window runs what is pending first
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The refusal that makes one owner per file hold by force: a direct write to a file the `workstream`

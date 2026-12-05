@@ -1,4 +1,4 @@
-// RESTATES: `docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md` § The figures, and
+// RESTATES: `docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md` § The figures, and
 // `docs/05-guides/README.md` § Before step 1 — your machine, which names the browser this needs.
 // The chapters are the source of truth; a rule change is edited there first, then here.
 //

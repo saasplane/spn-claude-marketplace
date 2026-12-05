@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/04-plugins/01-plugins.md § A release carries its migration, and a window runs what is pending first
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md § A release carries its migration, and a window runs what is pending first
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //   spn-devex plugin migration show [--json]     each migration: applied, pending, or nothing to do

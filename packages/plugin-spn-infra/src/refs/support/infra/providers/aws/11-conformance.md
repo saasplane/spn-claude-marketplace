@@ -2,7 +2,7 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-infra/10-providers/aws/11-conformance.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/11-conformance.md",
       "seen": "14212450"
     }
   ]
@@ -10,7 +10,7 @@
 -->
 # Conformance — what AWS would have to prove, and nothing proves it today
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/03-infra/10-providers/aws/11-conformance.md`. Read this as the restatement; that node governs.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/aws/11-conformance.md`. Read this as the restatement; that node governs.
 
 ## What is not here
 

@@ -15,7 +15,7 @@ import { workspace } from "../../../helpers/fixture.mjs";
 
 const EVENTS = resolve(PLUGIN, "src", "scripts", "events");
 // Every row of the family holds the base, in this order; a variant adds only what its kind needs.
-const BASE = ["v", "mtype", "id", "at", "ms", "event", "session", "agent", "workstream", "arc", "part", "skill", "stage", "work", "retryOf"];
+const BASE = ["v", "mtype", "id", "at", "ms", "event", "session", "agent", "workstream", "arcType", "arc", "part", "skill", "stage", "work", "retryOf"];
 const COMMAND_KEYS = [...BASE, "call", "exit", "refusal"];
 const CHECK_KEYS = [...BASE, "check", "verdict", "out", "pluginVersion"];
 const TEST_KEYS = [...BASE, "call", "status", "test"];
@@ -40,7 +40,7 @@ const logOf = (root) => {
   const log = join(root, ".spndevex", ".debug", "telemetry", "hooks.jsonl");
   return existsSync(log) ? readFileSync(log, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
 };
-const commands = (root) => logOf(root).filter((line) => line.mtype === "COMMAND" && line.event === "command");
+const commands = (root) => logOf(root).filter((line) => line.mtype === "COMMAND" && line.event === "COMMAND");
 const checks = (root) => logOf(root).filter((line) => line.mtype === "CHECK");
 
 const ON = { ".spndevex/.debug/switches.json": "{\"telemetry\": true}\n", "spn-infra-ts/README.md": "x\n" };
@@ -63,7 +63,7 @@ console.log("=== a matched command, paired before and after");
   same("PostToolUse writes one line", lines.length, 1);
   const line = lines[0] ?? {};
   same("with every key, in the family's order: the base, then `call`, `exit` and `refusal`", Object.keys(line), COMMAND_KEYS);
-  same("[MKT.HOOKS.41] the row is a version 1 COMMAND of the command event", [line.v, line.mtype, line.event], [1, "COMMAND", "command"]);
+  same("[MKT.HOOKS.41] the row is a version 1 COMMAND of the command event", [line.v, line.mtype, line.event], [1, "COMMAND", "COMMAND"]);
   same("the call is the program, the group and the action, a plugin command's subgroup written into the action",
     line.call, { program: "spnutils", group: "infra", action: "platform up" });
   same("it worked", line.exit, 0);
@@ -307,8 +307,8 @@ console.log("\n=== a file tool writes a FILE row — MKT.SCRIPTS.500");
   hook("closed", { ...edit, tool_name: "Grep", tool_use_id: "toolu_g1" });
   const rows = logOf(root).filter((line) => line.mtype === "FILE");
   same("[MKT.SCRIPTS.500] an Edit call writes one FILE row, and a tool that is not a file tool writes none", rows.length, 1);
-  same("[MKT.SCRIPTS.500] the row names the tool, the file as <repo>:<path>, a null entry and the tool's own time", [rows[0]?.event, rows[0]?.tool, rows[0]?.file, rows[0]?.entry, rows[0]?.ms], ["PostToolUse", "EDIT", "spn-infra-ts:src/a.ts", null, 12]);
-  same("[MKT.SCRIPTS.500] the row carries the call's workstream and arc", [rows[0]?.workstream, rows[0]?.arc], ["035-org-shape", "N013"]);
+  same("[MKT.SCRIPTS.500] the row names the tool, the file as <repo>:<path>, a null entry and the tool's own time", [rows[0]?.event, rows[0]?.tool, rows[0]?.file, rows[0]?.entry, rows[0]?.ms], ["POST_TOOL_USE", "EDIT", "spn-infra-ts:src/a.ts", null, 12]);
+  same("[MKT.SCRIPTS.500] the row carries the call's workstream and arc", [rows[0]?.workstream, rows[0]?.arcType, rows[0]?.arc], [35, "BUILD", 13]);
 }
 
 console.log("\n=== a FILE row names the entry the file serves in the call's part — MKT.SCRIPTS.500");

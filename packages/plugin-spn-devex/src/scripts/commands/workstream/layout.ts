@@ -1,5 +1,5 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § Written from a layout
-//           docs/04-capabilities/01-devex/01-function/01-bootstrap.md § The foundation workstream
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Written from a layout
+//           docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md § The foundation workstream
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //   spn-devex workstream layout write <workstream> [--known <section>=<words> …] [--layout <file>]

@@ -132,17 +132,17 @@ console.log("\n=== the row — one family, one row for each check");
   same("[MKT.SCRIPTS.330] every row holds the base and the head, in order, then the check's own keys", lines.map((l) => Object.keys(l).join(",")),
     lines.map(() => [...LINE_KEYS, "check", "verdict", "out", "pluginVersion"].join(",")));
   same("[MKT.SCRIPTS.330] the keys are the family's base and head", LINE_KEYS, ["v", "mtype", "id", "at", "ms", "event", "session", "agent",
-    "workstream", "arc", "part", "skill", "stage", "work", "retryOf"]);
+    "workstream", "arcType", "arc", "part", "skill", "stage", "work", "retryOf"]);
   same("[MKT.SCRIPTS.330] a check's row is version 1, mtype CHECK, named by its action", [lines[0].v, lines[0].mtype, lines[0].check, lines[1].check],
     [1, "CHECK", "close", "saasplane-env"]);
   same("[MKT.SCRIPTS.471] every written row holds `stage`, right after `skill`, in LINE_KEYS order", lines.map((l) => Object.keys(l).slice(0, LINE_KEYS.length).join(",")),
     lines.map(() => LINE_KEYS.join(",")));
   same("[MKT.SCRIPTS.471] and `stage` follows `skill` in LINE_KEYS", LINE_KEYS.indexOf("stage"), LINE_KEYS.indexOf("skill") + 1);
-  same("[MKT.SCRIPTS.330] its event is the hook's", lines.map((l) => l.event), ["PreToolUse", "PreToolUse"]);
+  same("[MKT.SCRIPTS.330] its event is the hook's", lines.map((l) => l.event), ["PRE_TOOL_USE", "PRE_TOOL_USE"]);
   same("[MKT.SCRIPTS.330] a row's id is short and its own", [lines.every((l) => /^[A-Za-z0-9_-]{1,64}$/.test(l.id)), lines[0].id !== lines[1].id], [true, true]);
   same("[MKT.SCRIPTS.330] `at` is UTC ending in Z", lines.every((l) => /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(l.at)), true);
-  same("[MKT.SCRIPTS.330] with the call's work and agent", [lines[0].workstream, lines[0].arc, lines[0].part, lines[0].agent, lines[0].session],
-    ["008-plain-language", "N116", null, "ag1", "s1"]);
+  same("[MKT.SCRIPTS.330] with the call's work and agent", [lines[0].workstream, lines[0].arcType, lines[0].arc, lines[0].part, lines[0].agent, lines[0].session],
+    [8, "BUILD", 116, null, "ag1", "s1"]);
   same("[MKT.SCRIPTS.330] no skill, no work and no retry where the call names none", [lines[0].skill, lines[0].work, lines[0].retryOf], [null, null, null]);
   same("[MKT.SCRIPTS.330] no row holds a path, a script or a repo", Object.keys(lines[0]).filter((k) => ["script", "repo", "tool", "pid", "order", "row"].includes(k)), []);
 }
@@ -157,7 +157,7 @@ console.log("\n=== the row — one family, one row for each check");
     end();`);
   const lines = logOf(root);
   same("[MKT.SCRIPTS.330] a workstream, arc or part off its pattern is written null, and a skill the copy does not know too",
-    [lines[0].workstream, lines[0].arc, lines[0].part, lines[0].skill], [null, null, null, null]);
+    [lines[0].workstream, lines[0].arcType, lines[0].part, lines[0].skill], [null, null, null, null]);
   same("[MKT.SCRIPTS.330] a check whose name is off its pattern writes no row", lines.map((l) => l.check), ["ok-check"]);
   same("[MKT.SCRIPTS.330] the work a caller names is kept", lines[0].work, "CODE");
 }
@@ -169,8 +169,8 @@ console.log("\n=== the row — one family, one row for each check");
     record({ group: "a", action: "a-check" }, 1);
     end();`);
   const row = logOf(root)[0];
-  same("[MKT.SCRIPTS.330] a part names its work by its prefix when the caller names none", [row.workstream, row.arc, row.part, row.skill, row.work],
-    ["036-agent-follows-rules", "N017", "code-spn-claude-marketplace-4", "DEVEX_EXECUTE", "CODE"]);
+  same("[MKT.SCRIPTS.330] a part names its work by its prefix when the caller names none", [row.workstream, row.arcType, row.arc, row.part, row.skill, row.work],
+    [36, "BUILD", 17, "code-spn-claude-marketplace-4", "DEVEX_EXECUTE", "CODE"]);
 }
 {
   const root = workspace("n8-cli", ON);
@@ -182,7 +182,7 @@ console.log("\n=== the row — one family, one row for each check");
   const lines = logOf(root);
   same("[MKT.SCRIPTS.330] a command writes one COMMAND row: its call and its exit, and never what was typed", [lines.length, lines[0].mtype, lines[0].call, lines[0].exit, JSON.stringify(lines).includes("audit x")],
     [1, "COMMAND", { program: "spn-apps", group: "cli", action: "cli" }, 1, false]);
-  same("[MKT.SCRIPTS.330] a command's row holds no verdict and no check", [lines[0].event, "verdict" in lines[0], "check" in lines[0]], ["command", false, false]);
+  same("[MKT.SCRIPTS.330] a command's row holds no verdict and no check", [lines[0].event, "verdict" in lines[0], "check" in lines[0]], ["COMMAND", false, false]);
 }
 {
   const root = workspace("n8-async", ON);
@@ -217,7 +217,7 @@ console.log("\n=== stage — written with the row, from the skill and work, else
   command("st3", null, null, null);
   command("st4", null, null, null);
   const bySession = (id) => logOf(root).filter((row) => row.session === id).map((row) => row.stage);
-  same("[MKT.SCRIPTS.470] a helper's COMMAND row with no skill and the part 'docs-spn-x-1' carries stage DEVELOP", bySession("st1"), ["DEVELOP"]);
+  same("[MKT.SCRIPTS.470] a helper's COMMAND row with no skill and the part 'docs-spn-x-1' carries stage BUILD", bySession("st1"), ["BUILD"]);
   same("[MKT.SCRIPTS.470] a release part gives DELIVER", bySession("st2"), ["DELIVER"]);
   same("[MKT.SCRIPTS.470] a row with neither skill nor work, in a window that last carried IDEATE, carries IDEATE", bySession("st3"), ["IDEATE", "IDEATE"]);
   same("[MKT.SCRIPTS.470] a fresh window with nothing carries null", bySession("st4"), [null]);
@@ -251,13 +251,13 @@ console.log("\n=== 2o — the tags carry forward to a call that touches no works
   call({ session_id: "other", agent_id: "lane-h", tool_input: repoFile });
   const rows = logOf(root).filter((row) => row.check === "a-check").map((row) => [row.workstream, row.arc, row.part]);
   same("2o: a lane's call after reading its order carries the order's workstream, arc and part", rows[1],
-    ["008-plain-language", "N122", "h-marketplace"]);
+    [8, 122, "h-marketplace"]);
   same("2o: another agent in the same session does not inherit the lane's tags", rows[2], [null, null, null]);
   same("2o: the main window (no agent) does not inherit a lane's tags", rows[3], [null, null, null]);
-  same("2o: a call inside the same arc keeps the part it carries", rows[4], ["008-plain-language", "N122", "h-marketplace"]);
-  same("2o: and the untagged call after it still carries the order", rows[5], ["008-plain-language", "N122", "h-marketplace"]);
-  same("2o: a call that names other work replaces the tags", rows[6], ["008-plain-language", "N008", null]);
-  same("2o: and the untagged call after it carries the new work", rows[7], ["008-plain-language", "N008", null]);
+  same("2o: a call inside the same arc keeps the part it carries", rows[4], [8, 122, "h-marketplace"]);
+  same("2o: and the untagged call after it still carries the order", rows[5], [8, 122, "h-marketplace"]);
+  same("2o: a call that names other work replaces the tags", rows[6], [8, 8, null]);
+  same("2o: and the untagged call after it carries the new work", rows[7], [8, 8, null]);
   same("2o: another session inherits nothing", rows[8], [null, null, null]);
 }
 {
@@ -349,7 +349,7 @@ console.log("\n=== part — read from the order's name or the go start a Bash ca
     call({ session_id: "sp", tool_input: { file_path: "/private/tmp/x.ts" } });`);
   const rows = logOf(root);
   same("[MKT.SCRIPTS.329] a row carries the part and its work, and the next call that names none carries both",
-    rows.map((r) => [r.workstream, r.arc, r.part, r.work]), [["036-agent-follows-rules", "N017", "proof-the-lot", "PROOF"], ["036-agent-follows-rules", "N017", "proof-the-lot", "PROOF"]]);
+    rows.map((r) => [r.workstream, r.arc, r.part, r.work]), [[36, 17, "proof-the-lot", "PROOF"], [36, 17, "proof-the-lot", "PROOF"]]);
 }
 
 console.log("\n=== callOf — the program of a Bash command and the kind of file a call touches, never the path (MKT.HOOKS.321)");

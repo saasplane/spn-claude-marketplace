@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § A new window by presence
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A new window by presence
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The one writer of the `presence` node for the three commands that set it. It writes no other node.

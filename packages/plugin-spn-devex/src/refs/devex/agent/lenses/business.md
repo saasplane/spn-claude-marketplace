@@ -2,12 +2,12 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
       "seen": "8169b106"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/02-agent/03-lenses.md",
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
       "seen": "45172363"
     },
     {
@@ -17,6 +17,11 @@
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/02-organizations.md",
       "seen": "1e8791bd"
+    },
+    {
+      "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/05-measures.md",
+      "section": "The standard set",
+      "seen": "1d43321b"
     }
   ],
   "decisions": []
@@ -33,6 +38,7 @@
 ## Asks it owns
 
 - *Who pays for this, and what does each plan include?* — billable or deliberately free; the entitlement as data; the limit and its counter.
+- *Which standard measures is this function judged by?* — **churn**, **net revenue retention** (not measured yet), **expansion**, each by the one word the book gives it (`02-constructs/02-support/05-analytics/05-measures.md` § The standard set), which a goal and a report use too. A measure whose source is not decided reads *not measured yet* and raises no card; a card for a miss names the measure and which way the change moves it.
 
 ## Mastery
 

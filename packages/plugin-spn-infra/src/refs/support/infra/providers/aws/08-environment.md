@@ -2,7 +2,7 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-infra/10-providers/aws/08-environment.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/08-environment.md",
       "seen": "8050c975"
     }
   ]
@@ -10,7 +10,7 @@
 -->
 # Environment up — network, then resources, then compute
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/03-infra/10-providers/aws/08-environment.md`. Read this as the restatement; that node governs.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/aws/08-environment.md`. Read this as the restatement; that node governs.
 
 **The command is `spnutils infra environment up <spc> <env> --cloud`.** The environment layer has **no local form** — the machine is one environment, and targeting it locally is refused by name. The runbook behind this names `cinfra env up`, which never shipped.
 

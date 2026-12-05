@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/03-tree.md · 05-pages.md · 02-document.md
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md · 05-pages.md · 02-document.md
 // This file carries rules it does not own. Those chapters are the source of truth. A rule change is
 // edited there first, then here, in the same change. `restates check` reports this copy when a
 // source moves, and reports this header too when a chapter it names is not where it says.
@@ -1111,7 +1111,7 @@ export function repoOf(file: string): string | null {
 }
 
 /**
- * The world a repository declares in its `sprepo.json` — FOUNDATION · APPS · INFRA · GENERAL.
+ * The world a repository declares in its `sprepo.json` — FOUNDATION · APPS · INFRA · CLAUDE_MARKETPLACE.
  *
  * Null where nothing declares one, which is what a fixture directory looks like. A caller reading
  * null judges the file as an ordinary repository's, because a missing declaration is another check's
@@ -1751,6 +1751,9 @@ export function walkFiles(dir: string, keep: (p: string) => boolean, out: string
     // `templates/`*). A template's block carries placeholders, it sits in no reading order, and it
     // is never a mirror of anything — so no walk of a seat may pick one up as a document.
     if (e === TEMPLATES) continue;
+    // `content/` and `artifacts/` sit at a repository's root and are no seat: the face generator reads none of what they hold.
+    // The artifacts pocket inside `docs/` is the producer's own place until the pages move out, so a walk of `docs/` still reads it.
+    if (e === "content" || (e === POCKET.artifacts && basename(dir) !== DOCS)) continue;
     const p = join(dir, e);
     let st; try { st = statSync(p); } catch { continue; }
     if (st.isDirectory()) walkFiles(p, keep, out);

@@ -16,7 +16,7 @@ const APP_FILE = /\/apps\/[^/]+\/.+\.(?:tsx|css)$/;
 // A utility forced with `!` in front of it or `!` after it, as a class token.
 const FORCED_UTILITY = /(?:^|[\s"'`{])(!(?:[a-z][a-z0-9]*:)*[a-z][a-z0-9]*-[\w/[\]#.%-]+|(?:[a-z][a-z0-9]*:)*[a-z][a-z0-9]*-[\w/[\]#.%-]+!)(?=[\s"'`}]|$)/gm;
 
-const COLOUR = /(?:^|[\s"'`])((?:bg|text|border|ring|fill|stroke)-(?:[a-z]+-\d{2,3}|\[#[^\]]+\]|white|black))(?=[\s"'`]|$)/;
+const COLOR = /(?:^|[\s"'`])((?:bg|text|border|ring|fill|stroke)-(?:[a-z]+-\d{2,3}|\[#[^\]]+\]|white|black))(?=[\s"'`]|$)/;
 const SPACING = /(?:^|[\s"'`])((?:p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|gap|space-x|space-y)-(?:\d+(?:\.\d+)?|\[[^\]]+\]))(?=[\s"'`]|$)/;
 const STYLE_PROP = /\bstyle=\{\{[^}]*\b(color|background(?:Color)?|margin\w*|padding\w*|gap)\s*:/;
 
@@ -47,8 +47,8 @@ export function findings(text: string, css: boolean): string[] {
   }
   for (const tag of text.matchAll(DS_TAG)) {
     const [, unit, attributes] = tag;
-    const colour = COLOUR.exec(attributes), spacing = SPACING.exec(attributes), style = STYLE_PROP.exec(attributes);
-    if (colour) found.push(`${colour[1]} sets a colour by hand on ${unit}. ${WAY}`);
+    const color = COLOR.exec(attributes), spacing = SPACING.exec(attributes), style = STYLE_PROP.exec(attributes);
+    if (color) found.push(`${color[1]} sets a colour by hand on ${unit}. ${WAY}`);
     if (spacing) found.push(`${spacing[1]} sets spacing by hand on ${unit}. ${WAY}`);
     if (style) found.push(`style={{ ${style[1]} }} sets a look by hand on ${unit}. ${WAY}`);
   }

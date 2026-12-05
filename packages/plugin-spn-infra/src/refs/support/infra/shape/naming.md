@@ -2,16 +2,16 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-infra/01-shape/02-coordinates.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/01-shape/02-coordinates.md",
       "seen": "9259c4a9"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-infra/06-modules/02-config.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/06-modules/02-config.md",
       "section": "The published vocabulary",
       "seen": "0eb9aa8a"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/03-infra/06-modules.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/04-infra/06-modules.md",
       "section": "The rungs",
       "seen": "10174c8d"
     }
@@ -21,7 +21,7 @@
 
 # Names, DNS and the published vocabulary — quick reference
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/03-infra/01-shape/02-coordinates.md`, `docs/04-capabilities/02-support/03-infra/06-modules/02-config.md` and `docs/02-constructs/02-support/03-infra/06-modules.md`. Read this card as a restatement; the book governs. Examples use SPN Demo — org `spn`, platform `dmo`, domain `spndemo.app` — the only sample platform.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/01-shape/02-coordinates.md`, `docs/04-capabilities/02-support/04-infra/06-modules/02-config.md` and `docs/02-constructs/02-support/04-infra/06-modules.md`. Read this card as a restatement; the book governs. Examples use SPN Demo — org `spn`, platform `dmo`, domain `spndemo.app` — the only sample platform.
 
 **Compose every name from coordinates; a name that cannot be composed is a defect.** Nothing is ever derived from a setup name — `{env}` = `{region}-{setup}` is a label; posture comes from `{workload}` (`PROD` · `NP`) alone. The provider's own region is a **mapping on the cloud entry, never a coordinate**.
 
@@ -75,7 +75,7 @@ Written by blueprints into each **resource world's own seat**. **Every configura
 {SPC}_DEPLOYMENT_SPACE                              the resource space the deployment's app is bound to; blank for the platform's world — rendered, never authored (`RULE.SUPPORT.INFRA.154` · MUST · skill:spn-infra/implement)
 {SPC}_DEPLOYMENT_VERSION                            what is running: the commit on a push, the tag on a promotion; blank on a laptop
 {SPC}_PLATFORM_OBSERVABILITY_TRACES_ENDPOINT        the OTLP/HTTP address of the collector in the deployment's own cluster, published in each environment's store by the platform's world; on a laptop it points at the local observability module when it runs
-{SPC}_ORG_LEGAL_*                                   {SPC}_PLATFORM_CODE · _NAME · _DOMAIN · _ENV · _WORKLOAD (`PROD` or `NP`, derived from the environment's declared workload) · _APPS_{APP}_SUBDOMAIN · _OWNER_*
+{SPC}_PLATFORM_*                                    {SPC}_PLATFORM_CODE · _NAME · _DOMAIN · _ENV · _WORKLOAD (`PROD` or `NP`, derived from the environment's declared workload) · _APPS_{APP}_SUBDOMAIN · _OWNER_EMAIL (the owner's email alone: the estate publishes no legal fact and no other name of the owner; an app seeds its own, from `{PLATFORM}_SEED_*` keys)
 {SPC}_RESOURCE_{FAM}_{WORLD}_ENDPOINTS              per connection block (RULE.SUPPORT.INFRA.055): DB_APP · DB_MIGRATION ·
                                                     DB_{SCHEMA} · CACHE_{NAME} · QUEUE_{NAME} · STORAGE_{NAME}
                                                     (one block per engine, `APP` the default; a `PUBLIC` store adds _PUBLIC_ENDPOINTS)

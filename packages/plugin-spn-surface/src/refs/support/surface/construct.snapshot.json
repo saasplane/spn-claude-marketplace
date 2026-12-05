@@ -286,7 +286,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "the action control",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#actions",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#actions",
       "crosses": [
         "variant",
         "size",
@@ -553,7 +553,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "arranges buttons in a row or column, either joined as one segmented group or spaced apart",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#actions",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#actions",
       "crosses": [
         "attached",
         "size"
@@ -671,7 +671,7 @@
       ],
       "drawnProps": [],
       "line": "a row of controls that the arrow keys move between, with its items, groups and separators as `DSToolbar.Item`, `DSToolbar.Group` and `DSToolbar.Separator`.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#actions",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#actions",
       "crosses": [
         "size",
         "states"
@@ -847,7 +847,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "one collapsible section",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [
         "size",
         "states"
@@ -1034,7 +1034,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a group of collapsible sections built from a list of options, where more than one can stay open",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -1152,7 +1152,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows a stored address read-only, as a block of mailing-label lines or on one line",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [
         "size"
       ],
@@ -1355,7 +1355,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "says who: shows the image of a person, a company or a workspace, falling back to the initials of its name, in a circle, a rounded square or a square, with an optional corner badge.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [
         "size"
       ],
@@ -1619,7 +1619,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows several avatars as an overlapping stack, folding the rest into a count after a limit.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [
         "size"
       ],
@@ -1854,7 +1854,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a coloured status mark that takes the same corner radius a button takes, and can also be a link, a button or a removable chip",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [
         "variant",
         "size",
@@ -2158,7 +2158,7 @@
       ],
       "drawnProps": [],
       "line": "a surface that frames one thing, with `surface` and `frames` for its look, and can be made clickable as a whole, pressed whole with its flat header.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [
         "size"
       ],
@@ -2384,7 +2384,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a sliding row of items with optional autoplay, arrows and dots, which a caller can also move from outside",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -2612,7 +2612,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows sample code read-only, with syntax colours, so it can be selected and copied",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [
         "size"
       ],
@@ -2766,7 +2766,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows a stored colour read-only: a small swatch of it, and its value as text, or a dash where there is none",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -2885,7 +2885,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows a stored custom-field value read-only, using the field's own configuration to read it",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -2981,7 +2981,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "one label with its value below it — the read-only partner of a form field on a detail page",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [
         "size",
         "states"
@@ -3223,7 +3223,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a row with an icon or picture, a title, a description, a line of facts and what stands at its end, and an arrow at its end where the row leads somewhere.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -3556,7 +3556,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "an item line in the box of a card: `card` takes the props of `DSCard` that apply, `item` the props of `DSItem` without its anchors, and `selected` is its own.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -3639,7 +3639,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a line of facts placed alone, drawn as the item line draws its own.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -3772,7 +3772,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows a JSON value read-only as a tree whose nodes open and close",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -3957,7 +3957,7 @@
       ],
       "drawnProps": [],
       "line": "a list, with its rows as `DSList.Item`, so a list is built from one import.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [
         "size",
         "states"
@@ -4195,7 +4195,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a table, with its head, body, rows and cells as properties of `DSTable`, and optional pinned columns while it scrolls sideways.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-display",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-display",
       "crosses": [
         "size"
       ],
@@ -4506,7 +4506,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a single-line text field that can hold an icon or an add-on inside its border",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size",
         "states"
@@ -4811,7 +4811,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a number field with optional lowest, highest and step values",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size",
         "states"
@@ -4941,7 +4941,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a field for a one-time code of four or six digits",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size",
         "states"
@@ -5048,7 +5048,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a phone-number field: a country-code picker beside the national number, kept as two values",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size",
         "states"
@@ -5206,7 +5206,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a text field of several lines whose height follows the size unless set",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size",
         "states"
@@ -5305,7 +5305,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a label linked to a control, with an optional required mark",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size",
         "states"
@@ -5425,7 +5425,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "one checkbox bound to a true-or-false value",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size",
         "states"
@@ -5535,7 +5535,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a set of checkboxes bound to one list of values, in a row or a grid",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size"
       ],
@@ -5650,7 +5650,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "one radio button used on its own as a true-or-false choice",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "type",
         "size",
@@ -5812,7 +5812,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a set of radio buttons bound to one value, in a row or a grid",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "type",
         "size"
@@ -5937,7 +5937,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "an on-or-off switch in every design-system size, with its own `label` drawn beside it",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size",
         "states"
@@ -6069,7 +6069,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "one button that stays pressed or not pressed",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size",
         "states"
@@ -6234,7 +6234,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a group of toggle buttons where one, or none, is pressed",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "attached",
         "size"
@@ -6373,7 +6373,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a group of toggle buttons where any number can be pressed",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "attached",
         "size"
@@ -6502,7 +6502,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a slider with one handle that picks a number in a range",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size",
         "states"
@@ -6615,7 +6615,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a slider with two handles that picks a start and an end in a range",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size",
         "states"
@@ -6697,7 +6697,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a set of tags a person removes from, each drawn as a badge with its close action",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--fields",
       "crosses": [
         "size",
         "states"
@@ -6863,7 +6863,7 @@
       ],
       "drawnProps": [],
       "line": "a drop-down that picks one option, and can blend into another field as an add-on",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
       "crosses": [
         "size",
         "states"
@@ -7044,7 +7044,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a drop-down that picks several options, shown as removable chips",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
       "crosses": [
         "size",
         "states"
@@ -7261,7 +7261,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a search-as-you-type picker for one option, whose value is the option's id",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
       "crosses": [
         "size",
         "states"
@@ -7462,7 +7462,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a search-as-you-type picker for several options, whose value is a list of ids",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
       "crosses": [
         "size",
         "states"
@@ -7575,7 +7575,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a searchable list of grouped actions, shown on the page",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
       "crosses": [
         "size",
         "states"
@@ -7731,7 +7731,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "the same searchable action list opened in a dialog, as a keyboard-shortcut palette",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -7828,7 +7828,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "picks one date, shown in the app's date format unless one is given",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
       "crosses": [
         "size",
         "states"
@@ -7964,7 +7964,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "picks a start and an end date through a calendar and preset shortcuts",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
       "crosses": [
         "size",
         "states"
@@ -8100,7 +8100,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "picks a time of day, with translated AM and PM labels",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
       "crosses": [
         "type",
         "size",
@@ -8265,7 +8265,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "picks a date and a time together, held as one ISO date-time text",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
       "crosses": [
         "size",
         "states"
@@ -8336,7 +8336,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "the month grid by itself on the page, with no field and no popover around it.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -8426,7 +8426,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a swatch that opens the colour picker of the device, with the colour's hex code beside it in a field a person may type in.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--pickers",
       "crosses": [
         "size",
         "states"
@@ -8510,7 +8510,7 @@
       ],
       "drawnProps": [],
       "line": "a form, with `DSForm.Field` and `DSForm.ButtonSubmit`, which runs each field's checks when submitted",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -8600,7 +8600,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "edits an address inside a form",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
       "crosses": [
         "size"
       ],
@@ -8750,7 +8750,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "uploads one file and keeps only its id, and turns a stored id back into a preview, in a neutral drop area with its own `title` and `description`",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
       "crosses": [
         "size",
         "states"
@@ -8920,7 +8920,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "the several-file form of `DSAttachment`, keeping a list of ids with an optional limit, in the same neutral drop area",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -9048,7 +9048,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a JSON editor inside a form, which can show a sample and the expected schema",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
       "crosses": [
         "size",
         "states"
@@ -9166,7 +9166,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows the right entry control for one configured custom field inside a form, and binds it to the field's value",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -9251,7 +9251,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "lets an author set up one custom field: its label, help text, whether it is required, and the limits its type allows",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -9347,7 +9347,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows an image, and in edit mode lets a person choose, crop, replace or remove it.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#data-entry--compound-fields",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -9491,7 +9491,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a message banner in the page whose colour and icon follow its tone, and which can be closed",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#feedback",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#feedback",
       "crosses": [
         "size"
       ],
@@ -9650,7 +9650,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a turning loading sign, with an optional label beside it",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#feedback",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#feedback",
       "crosses": [
         "size"
       ],
@@ -9801,7 +9801,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a short message in a corner of the screen that closes itself after a time.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#feedback",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#feedback",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -9987,7 +9987,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a progress bar, either filled to a value or looping while the end is unknown.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#feedback",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#feedback",
       "crosses": [
         "size"
       ],
@@ -10147,7 +10147,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "progress as a ring, either filled to a value or turning while the end is unknown",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#feedback",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#feedback",
       "crosses": [
         "size"
       ],
@@ -10267,7 +10267,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a loading placeholder in one of several preset shapes, which stays still for a viewer who asked for reduced motion.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#feedback",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#feedback",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -10479,7 +10479,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "an empty-state placeholder with a dashed frame, which can drop the frame inside another bordered surface.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#feedback",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#feedback",
       "crosses": [
         "size"
       ],
@@ -10617,7 +10617,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "one section that opens and closes, and follows `expanded` whenever the caller changes it",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#structure",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#structure",
       "crosses": [
         "size",
         "states"
@@ -10741,7 +10741,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a row of items that scrolls sideways, with optional arrow buttons at the edges",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#structure",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#structure",
       "crosses": [
         "size"
       ],
@@ -10846,7 +10846,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a scroll box with themed scrollbars, which scrolls once its content passes a set size",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#structure",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#structure",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -10977,7 +10977,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a dividing line, across or down, with an optional label in the middle",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#structure",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#structure",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -11107,7 +11107,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a block on a fill, whose text, lines and main action read the fill, or on a picture the page paints, in the mode of the picture",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#structure",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#structure",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -11254,7 +11254,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "keeps its children at a fixed width-to-height ratio",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#media",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#media",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -11364,7 +11364,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows a page from another address, or a document the page wrote, inside the page, at a given height.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#media",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#media",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -11547,7 +11547,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "draws a named design-system icon, or a custom one, at a given scale size and colour",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#media",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#media",
       "crosses": [
         "scaleSize",
         "states"
@@ -11767,7 +11767,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "says what: draws an icon, or a symbol of one to three characters, as a mark, on a background that is a circle, a rounded square or a square, at a scale size.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#media",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#media",
       "crosses": [
         "size"
       ],
@@ -12157,7 +12157,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows an image at a size that suits the screen, with a placeholder while loading and on failure",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#media",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#media",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -12328,7 +12328,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a trail of links to the current page, which hides the middle ones when it grows long",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#navigation",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#navigation",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -12435,7 +12435,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a bar of menus across the top, whose items can be shown by permission",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#navigation",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#navigation",
       "crosses": [
         "size",
         "states"
@@ -12601,7 +12601,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "the vertical list of the navigation: sections, groups that open in place one level deep, and entries with their actions",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#navigation",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#navigation",
       "crosses": [
         "size",
         "states"
@@ -12735,7 +12735,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "the horizontal row of the navigation, where a group opens a wide panel: rows as tight as a menu bar's, or the app's own drawing",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#navigation",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#navigation",
       "crosses": [
         "size",
         "states"
@@ -12890,7 +12890,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a bar of the navigation at the side, a surface holding a start, a `DSNavList` and an end.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#navigation",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#navigation",
       "crosses": [
         "size"
       ],
@@ -13077,7 +13077,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a bar of the navigation across the top, a surface holding a start, a `DSNavMenu` and an end",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#navigation",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#navigation",
       "crosses": [
         "size"
       ],
@@ -13201,7 +13201,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "one entry of the navigation: its link, hover, focus, open mark and actions.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#navigation",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#navigation",
       "crosses": [
         "size",
         "states"
@@ -13329,7 +13329,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "page controls bound to the current page and page size, counting pages from the total records.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#navigation",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#navigation",
       "crosses": [
         "size",
         "states"
@@ -13536,7 +13536,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a row of tabs that remembers the open one and leaves out tabs the viewer may not use.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#navigation",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#navigation",
       "crosses": [
         "type",
         "size",
@@ -13911,7 +13911,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "the steps of a run, drawn from data: a form in parts or a timeline.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#navigation",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#navigation",
       "crosses": [
         "type",
         "size",
@@ -14214,7 +14214,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a styled text link that always goes somewhere, for use inside sentences and table cells.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#navigation",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#navigation",
       "crosses": [
         "size",
         "states"
@@ -14402,7 +14402,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "the unstyled link element: turns an address or a click handler into one anchor, and refuses the click when disabled.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#navigation",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#navigation",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -14539,7 +14539,7 @@
       ],
       "drawnProps": [],
       "line": "the base modal dialog",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#overlays",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#overlays",
       "crosses": [
         "size"
       ],
@@ -14730,7 +14730,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a confirmation dialog that stays open and locked while the confirm action runs, and shows its error in place.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#overlays",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#overlays",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -14944,7 +14944,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a panel that slides in from one edge and is closed by swiping back to that edge",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#overlays",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#overlays",
       "crosses": [
         "size"
       ],
@@ -15129,7 +15129,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a dialog pinned to one edge of the screen.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#overlays",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#overlays",
       "crosses": [
         "size"
       ],
@@ -15234,7 +15234,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a dark layer over the whole screen, behind a dialog or drawer.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#overlays",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#overlays",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -15335,7 +15335,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a menu opened by right-click or long press on the caller's own content",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#popovers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#popovers",
       "crosses": [
         "size"
       ],
@@ -15502,7 +15502,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a menu opened by a click on its trigger, whose items can be shown by permission",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#popovers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#popovers",
       "crosses": [
         "size"
       ],
@@ -15646,7 +15646,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a rich preview that opens when a pointer rests on its trigger",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#popovers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#popovers",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -15785,7 +15785,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a general panel attached to a trigger, opened by hover or by click",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#popovers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#popovers",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -15954,7 +15954,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a question with a cancel and a confirm, in a popover that opens from the control that was pressed.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#popovers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#popovers",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -16131,7 +16131,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "a short text hint shown on hover or focus",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#popovers",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#popovers",
       "crosses": [
         "size"
       ],
@@ -16306,7 +16306,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "the base text element, in a type style and colour, taking its parent's colour when none is set",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#typography",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#typography",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -16481,7 +16481,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows a keyboard shortcut, one key cap per key",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#typography",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#typography",
       "crosses": [
         "size"
       ],
@@ -16551,7 +16551,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows an amount in a currency, using the app's configured currency unless one is given.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#utility",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#utility",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -16639,7 +16639,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows a date in the viewer's configured date format and time zone unless others are given.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#utility",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#utility",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -16766,7 +16766,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows a full timestamp as a date and a time, both read in the same time zone.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#utility",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#utility",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -16873,7 +16873,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows a number in the app's configured number format unless one is given.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#utility",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#utility",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -16941,7 +16941,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows a time of day in the app's configured time format unless one is given.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#utility",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#utility",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -17011,7 +17011,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "shows a region only when the viewer holds the permissions and the organization has the enablements it names",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#utility",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#utility",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -17089,7 +17089,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "makes non-text content clickable when an anchor is given, and a plain element when not",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#utility",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#utility",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -17156,7 +17156,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "reports when its children come into view or leave it",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#utility",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#utility",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -17229,7 +17229,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "keeps its children fixed to the top or bottom of the screen once scrolled past.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#utility",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#utility",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -17316,7 +17316,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "`DSDataTable` shows many records as one block.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#dsdatatable",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#dsdatatable",
       "crosses": [
         "size"
       ],
@@ -17469,7 +17469,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "`DSFilterBar` is a row of fields a person narrows records by, and what is narrowed shows back to them.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#dsfilterbar",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#dsfilterbar",
       "crosses": [
         "size"
       ],
@@ -17567,7 +17567,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "`DSComparison` sets subjects side by side across the same settings.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#dscomparison",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#dscomparison",
       "crosses": [
         "size"
       ],
@@ -17860,7 +17860,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "`DSFeature` pitches one thing and ends on what to do.",
-      "link": "docs/04-capabilities/02-support/01-surface/06-architecture-components/01-common/01-components.md#dsfeature",
+      "link": "docs/04-capabilities/02-support/02-surface/06-architecture-components/01-common/01-components.md#dsfeature",
       "crosses": [
         "type"
       ],
@@ -18510,7 +18510,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "`DSCardWidget` shows one thing as a card: a head, its parts, and a footer, always in that order.",
-      "link": "docs/04-capabilities/02-support/01-surface/07-architecture-widgets/01-common/01-widgets.md#dscardwidget",
+      "link": "docs/04-capabilities/02-support/02-surface/07-architecture-widgets/01-common/01-widgets.md#dscardwidget",
       "crosses": [
         "size"
       ],
@@ -18757,7 +18757,7 @@
       ],
       "drawnProps": [],
       "line": "The unit is `DSPanelContainer`, the head, content and foot unit, and its look is the theme's `container.panel`.",
-      "link": "docs/04-capabilities/02-support/01-surface/08-architecture-containers/01-common/01-container.md#the-container",
+      "link": "docs/04-capabilities/02-support/02-surface/08-architecture-containers/01-common/01-container.md#the-container",
       "crosses": [
         "size"
       ],
@@ -18853,7 +18853,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "`DSDataTablePanelContainer` is built on it, for a data table, and takes the panel's props as `panel`.",
-      "link": "docs/04-capabilities/02-support/01-surface/08-architecture-containers/01-common/01-container.md#the-container",
+      "link": "docs/04-capabilities/02-support/02-surface/08-architecture-containers/01-common/01-container.md#the-container",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -18962,7 +18962,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "The unit is `DSSectionContainer`, and it draws a `<section>`.",
-      "link": "docs/04-capabilities/02-support/01-surface/08-architecture-containers/01-common/01-container.md#the-section-of-a-page",
+      "link": "docs/04-capabilities/02-support/02-surface/08-architecture-containers/01-common/01-container.md#the-section-of-a-page",
       "crosses": [
         "size"
       ],
@@ -19042,7 +19042,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "A grid of features under a heading is `DSFeatureGridSectionContainer`.",
-      "link": "docs/04-capabilities/02-support/01-surface/08-architecture-containers/01-common/01-container.md#the-grid-section",
+      "link": "docs/04-capabilities/02-support/02-surface/08-architecture-containers/01-common/01-container.md#the-grid-section",
       "crosses": [],
       "states": [],
       "levelForms": [],
@@ -19084,7 +19084,7 @@
       "parts": [],
       "drawnProps": [],
       "line": "A layout is the block that frames a page.",
-      "link": "docs/04-capabilities/02-support/01-surface/09-architecture-layouts/01-common/01-layout.md#the-layout",
+      "link": "docs/04-capabilities/02-support/02-surface/09-architecture-layouts/01-common/01-layout.md#the-layout",
       "crosses": [],
       "states": [],
       "levelForms": [],

@@ -2,11 +2,11 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/03-infra/06-modules.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/04-infra/06-modules.md",
       "seen": "d7a485a3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-infra/06-modules/",
+      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/06-modules/",
       "seen": "43cdf226"
     }
   ]
@@ -15,7 +15,7 @@
 
 # Estate modules and config — what `implement` reads when authoring an estate module
 
-**Source of truth:** the foundation book's `docs/02-constructs/02-support/03-infra/06-modules.md` and `docs/04-capabilities/02-support/03-infra/06-modules/`. Read this card as the restatement; the book governs.
+**Source of truth:** the foundation book's `docs/02-constructs/02-support/04-infra/06-modules.md` and `docs/04-capabilities/02-support/04-infra/06-modules/`. Read this card as the restatement; the book governs.
 
 ## A module is the estate's one extension point
 

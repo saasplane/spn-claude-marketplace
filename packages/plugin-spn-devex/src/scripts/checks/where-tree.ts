@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § The approach document — a workstream's, never a repository's
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The approach document — a workstream's, never a repository's
 // A PREVIEW'S TWO STRUCTURAL RULES THAT NO HOOK READ: `Where it lands` is one folder tree for each repository
 // (RULE.DEVEX.WORKSPACE.238), and each layer of `Proposed` carries a `data-layer` mark (RULE.DEVEX.WORKSPACE.233); a part carries no For, Layer or Reads line. The page is read as it is saved, at every Stop and in `docs check`; a page that is not a
 // preview, or has no such section yet, has nothing to find.

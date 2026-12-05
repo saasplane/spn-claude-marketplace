@@ -15,9 +15,12 @@ const SURFACES = /^\d+-surfaces$/;
 const CONSTRUCT_FILE = /^\d+-design-language\.md$/;
 export const CONSTRUCT_WORDS = `\`${DOCS}/${SEAT.constructs}/<NN>-surfaces/<NN>-design-language.md\``;
 
-/** A heading's words as the data's key: `Drawing style` is `drawingStyle`. */
+/** The spellings a heading may use that a key spells American: a key is `color`, `center`, `behavior`, whichever way the heading's prose is spelled. */
+const AMERICAN: Record<string, string> = { colour: "color", colours: "colors", centre: "center", behaviour: "behavior", behaviours: "behaviors" };
+
+/** A heading's words as the data's key: `Drawing style` is `drawingStyle`, and `Colour and strength` is `colorAndStrength`. */
 export const keyOf = (heading: string): string =>
-  heading.trim().split(/\s+/).map((word, at) => (at ? word.charAt(0).toUpperCase() + word.slice(1) : word.toLowerCase())).join("");
+  heading.trim().split(/\s+/).map((word) => AMERICAN[word.toLowerCase()] ?? word.toLowerCase()).map((word, at) => (at ? word.charAt(0).toUpperCase() + word.slice(1) : word)).join("");
 
 /** A part id's words as the data's key: `media-style` is `mediaStyle`. */
 export const camel = (id: string): string => id.split("-").map((word, at) => (at ? word.charAt(0).toUpperCase() + word.slice(1) : word)).join("");

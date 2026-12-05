@@ -16,7 +16,8 @@ const ok = (label, condition, detail = "") => {
 
 const { root, ws } = await dataWorkspace("ideate-arc");
 const open = (arc, ...more) => cli(root, ["workstream", "arc", "edit", `031/${arc}`, "--title", `the ${arc}`, "--subject", "the-shape", "--goal", "the shape is settled", ...more]);
-const stateOf = (arc) => JSON.parse(readFileSync(join(ws, "arcs", arc, "state.json"), "utf8"));
+import { arcFromWire } from "../../../../../src/scripts/lib/workstream-wire.ts";
+const stateOf = (arc) => arcFromWire(JSON.parse(readFileSync(join(ws, "arcs", arc, "state.json"), "utf8")));
 
 console.log("\n=== opening");
 {

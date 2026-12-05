@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/04-plugins/01-plugins.md § What
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md § What
 // names a plugin, and what a version means, and § The place you are standing decides the install
 // mode (RULE.DEVEX.AGENT.110). The chapter is the source of truth; a rule change is edited there
 // first, then here, in the same change.

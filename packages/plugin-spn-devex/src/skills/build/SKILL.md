@@ -1,0 +1,239 @@
+---
+name: build
+description: The contract-first build loop and the repository standard it is built inside - the declaration a node makes, the order work is done in, what each layer may and may not do, what must be regenerated before anything is committed, and how a repository is wired for the agent. Use when creating a repo or project, adding a package or app, implementing a capability, changing an existing one, or judging whether code sits in the right layer. Stack-agnostic; the domain plugin supplies the scaffold and validate commands, the per-layer step files and the commands.
+---
+<!-- spn:restates
+{
+  "docs": [
+    {
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+      "seen": "00d468e8"
+    },
+    {
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
+      "seen": "98c39c23"
+    }
+  ]
+}
+-->
+
+# build — contract first, every time
+
+**Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+
+**Write the contract before the code implementing it.** Not as ceremony: the contract is what generates the validators, the specification, the client, and the tool definitions, so writing it first is what makes those derivations possible at all. Code written before its contract has to be retrofitted into one, and the retrofit is where shapes go wrong.
+
+**Every node declares exactly one kind, in `spkind.json` at its root, and everything derivable from that kind is never declared again.** Runtime, toolchain profile, structure, packaging, and whether the project publishes at all — all follow. A node without a kind is unfinished; a node that restates what its kind already implies has introduced a second source of truth. A folder with `spkind.json` **is** a node — which is how a module living inside an app is validated and scaffolded exactly like the packaged form. **A node carries `README.md` and no docs tree**: the seats live once, in the repository's own tree, and the node's README links into the ones it realizes.
+
+## The kind decides, and it decides once
+
+| Derived from the kind | Never re-declared per project |
+| --- | --- |
+| **Runtime** — server, web, or universal | where the artifact runs |
+| **Structure profile** — the folders the kind requires | the layout |
+| **Toolchain profile** — build, lint, test configuration | the tool wiring |
+| **Publishing** — whether it ships to a registry at all | the release behavior |
+
+Apps are deployed, not installed, so they publish nothing. A generated API client publishes nothing about itself either — its types are its index. Both absences are deliberate: an empty artifact would claim a surface that does not exist.
+
+Kinds exist only for runtimes a stack actually covers. A stack that covers only the server side has no web kinds, and a requirement outside its coverage is answered *out of coverage*, never silently skipped.
+
+## Never hand-build layout
+
+1. **Scaffold** — the stack's scaffold command writes the structure the kind requires and sets the manifest key. Copying an existing project by hand reproduces its accidents along with its shape.
+2. **Validate** — the stack's validate command walks every project and reports where one disagrees with what its own declared kind requires. It exits non-zero on findings and changes nothing on disk.
+3. **Apply the remedy the finding names.** Each message names the rule *and* its remedy; inventing a different fix is how a workspace ends up with two conventions.
+
+Run validate after any structural change, not only after scaffolding — it is the only mechanical check that a project still is what it says it is.
+
+## The loop
+
+**The loop runs in four stages — documents, source, tests, run — and each part of a change runs all four before the next part starts.** Source is the contract, the regeneration, the implementation and the entry, in that order.
+
+1. **Documents** — update the seat the change touches so it says what will be true, before any code. Documents lead code (`RULE.DEVEX.WORKSPACE.081` · MUST · skill:spn-devex/develop), so the code is written against a page rather than a page written to match the code.
+2. **Contract** — the states, then the service interface. One method: one command in, one state out. Write the **intent** as you create each published declaration; it is harvested into what agents read, and an intent added later is an intent nobody wrote.
+3. **Regenerate** — the validators derive from the contract states. They are never hand-written and never hand-edited.
+4. **Implementation** — the service behind the contract, plus its storage access. Policy, authorization, and transactional integrity live at this boundary and nowhere else.
+5. **Entry** — the transport adapter. Parse input into the command, invoke the service, render the state.
+6. **Tests** — at the tier that proves the behavior, never the tier that is easiest to write.
+7. **Run** — the cases of what the part touched run until they pass, under one working run name. Then one freshly named run goes over every touched case, and the rows are stamped from it (`RULE.DEVEX.WORKSPACE.207` · MUST · check:doc-check). The part's acceptance is its named behaviour ids, read as `SUCCESS` from that run's file. No whole tier runs here: the `test` skill, § When a whole tier runs, names the release step and the five cases that call for one. A fresh regeneration finds no diff. A finding goes back to the step that owns it. A case written to fail first is one narrow run on the unchanged code, and no source or test file changes while a test run for that repository is in flight.
+
+Steps 2–4 are ordered by dependency and cannot be reordered: the validators derive from the states, and the service is written against the interface the contract declares. **A part runs all its documents, then all its source, then all its tests, then the run — never one function at a time.** Going function by function leaves you, at every moment, with code nobody has described and tests for half a shape.
+
+**This phase never provisions and never releases.** Bringing the local stack up is `bootstrap`, and publishing is `deliver`. What this phase owes them is code whose generated artifacts are fresh and whose behavior is instrumented.
+
+## What each layer may do
+
+| Layer | Owns | Must never |
+| --- | --- | --- |
+| **contract** | the public surface — commands, states, events, enums, the service interface | contain logic, or reference the implementation |
+| **app** | the behavior — services, storage access, internal helpers | be reached by another module, directly or through its storage |
+| **entry** | adapting one transport | hold business logic of any kind |
+
+**An entry that cannot be rewritten for a different transport without touching a service is a defect.** That is the test — not whether the code looks thin.
+
+**Cross-module calls go through the other module's contract services, never its implementation and never its storage.** Code that reaches around a contract is a defect regardless of how well it works today, because it is the coupling that makes a module impossible to change later.
+
+## Where code goes
+
+The layer model is the same in every stack and every kind:
+
+- **contract** — the module's public surface. The only thing another module may see.
+- **app** — the implementation behind it. Invisible across modules, reachable only through the contract.
+- **entry** — transport adapters over the contract. One folder per transport, each parsing input into a command, invoking the same service, rendering the returned state.
+
+A package organized by feature rather than by layer — a support library — has no contract layer to implement behind, because its exports *are* its contract. That is a property of what it is for, not an exemption from the model.
+
+**Keep tests in their own tree, never beside the code they test.** A test co-located with an implementation ships with it, or gets excluded by a rule that then has to be maintained.
+
+## Generated artifacts
+
+**Everything derived is regenerated, never edited.** Validators, export indexes, label manifests, symbol indexes, API clients — the source plus a re-run is the only edit path.
+
+**Regenerate before committing**, and before restarting anything that loads the code. A repo whose generated artifacts disagree with their source fails at runtime rather than at review, which is the most expensive place to find it.
+
+Edit the generator or its source when a generated file needs to be different. An edited generated file is overwritten by the next regeneration.
+
+## Wiring a repo for agents
+
+`agent-sync` registers the plugin marketplace, enables the plugins, writes a managed block in the repo's instruction file, and generates the local inventory. It also writes the delivery path the world implies: `.github/workflows/checks.yml`, `.github/CODEOWNERS` and `SECURITY.md`. `agent-sync` refreshes that wiring afterwards. Neither parses code — both are pure reference refreshes from the manifests and workspace state. Read `refs/devex/function/scm.md` § The delivery path for the checks each world runs.
+
+**A stack-agnostic command reads SPN manifests and nothing else.** `sprepo.json` gives the world and the stack claim, `spkind.json` names an apps node, and `spinfrapkg.json` with `src/spestate.json` names an estate node. Everything a stack invents sits **behind the claim** — a package manifest, a lockfile, an installed-dependency tree. A command that reaches for one unasked refuses the first repo that does not carry it. The node inventory is a **per-world** question rather than a per-stack one: an estate repo declares its packages too, and it must open with them listed.
+
+**The plugin set is derived from the manifest, never typed.** `FOUNDATION` takes the core plugin, `INFRA` takes core plus the estate plugin, and an `APPS` repo takes core plus the plugin matching its stack claim. A repo with no claim at all falls back to the core plugin alone.
+
+**Do not hand-edit inside the managed markers**, and do not restate a plugin's rules in a repo's instruction file. A repo's own file carries only what is true of that repo alone.
+
+**The agent reads a pull request's failed checks and proposes the fix, and the pipeline stays agent-free.** A pipeline run is the repository's own workflow, started by a push and judged by its checks. The agent comes after it: it reads which checks failed and why, and proposes the change that answers each. It never runs inside the pipeline, and a green pipeline never depends on an agent.
+
+## Repo tasks — invoke, never reconstruct
+
+A repository's own operations live in `tasks/` — one file per task, reached through a declared `task:<name>` entry point. Each file opens with what it does, what it gates on, and what it mutates.
+
+- **Read the header and run the task.** Reassembling its steps by hand bypasses every gate inside it — the build, the test, the confirmation before anything is published or provisioned.
+- **The repo's own instructions name its tasks.** A task that is not listed there is invisible; if one exists and is unlisted, say so rather than inventing an invocation.
+- **Never create a task on your own.** If the work looks like it wants one, say so — what it would do, what it would gate on, what it would mutate — and let the developer decide. A task is a repository's own machinery, and adding one is their call; once approved it belongs to every agent that follows.
+- **What generalizes is not a task.** Codegen is `spnutils apps`, local infrastructure is `infra`, repo standardization is `repo`; `tasks/` holds only what this repository alone needs.
+
+## The lines that hold
+
+- **A gate carries a permission and an enablement, so classify before you declare one.** A permission says which person may act. An enablement says what the caller's organization is offered at all, by its category. Read the `spn-apps` plugin's `refs/platform/core/tenancy/permission-vs-enablement.md` before you write the gate. It settles the code's grammar, whether the term sits on the gate or in the service body, and why you never gate a read.
+- **Contracts are additive.** A published field is never removed, retyped, or repurposed; new optional fields may be added at any time. A breaking change is a planned, versioned event with a migration path.
+- **Errors are contracts too.** Namespaced codes, each mapped once to a response class, retryability classified rather than guessed. A failure never discloses the existence of something the caller could not otherwise see.
+- **Reuse the shared primitives** — get, bulk get, key lookup, active toggle — before minting a bespoke command for a single identifier.
+- **Read the interface before using it.** Exact values, exact parameter order, optional versus required, nullable versus absent. Never invent an API; if unsure a symbol exists, look it up in the symbol index or the source.
+- **Match the code beside you.** New code is written by pattern-matching its neighbors — same layering, same ordering, same naming, same comment density. A one-off that reads better in isolation reads worse in the codebase.
+- **Name things so they need no explanation.** A name that requires a comment saying *what* it is, is the wrong name. Rename before annotating; the only comments worth keeping state a constraint the code cannot show.
+- **A doc comment on a published declaration is an interface.** It is harvested into the symbol index, the interface document, the API client and the tool definitions an agent calls — one comment, several surfaces, none written by hand. The full rules are in the `spn-apps` plugin's `refs/support/apps/comments.md`. Four of them matter every day. Write **one sentence** as the opening line. Write it **once on the contract**, so implementations and transport adapters inherit rather than restate. **Never name what the package does not depend on** — no table names, no codes from other packages. And write **constraints as tags** in the same comment, never re-described in prose.
+- **One kind per project, declared in the manifest, never inferred from the folder it sits in.**
+- **A directory name is not a declaration.** Naming a folder after a kind does not make a project that kind, and validate will say so.
+- **Structure is a rule, not a preference.** Where a project deviates, either the project is fixed or the kind's profile changes deliberately — never a local exception that the next reader has to learn.
+- **A new kind is a recorded decision**, not an addition someone makes while scaffolding.
+
+## Lenses
+
+Wear per layer: `refs/devex/agent/lenses/server-dev.md` on contract, service, and entry; `refs/devex/agent/lenses/web-dev.md` on ui; `refs/devex/agent/lenses/trust.md` on any mutation; `refs/devex/agent/lenses/partner.md` while writing contract states. Convene no lens over the code as a routine; the hooks refuse at write time. A fresh `spn-panel` reading is held only at a judgment gate: `partner` when the published surface changed, and the lenses `LEAD` picks at the design gate and at a release.
+
+Wear `refs/devex/agent/lenses/lead.md` when shaping repo standards and process — the paved road, the branch model, and the ladder are its checks.
+
+## Finish
+
+A change is not done when it compiles. It is done when three things hold. The doc seat the change touched says what is now true, the derived artifacts are fresh, and the behavior is proven at a tier that means something. Hand to the test and verify skills for the proving.
+
+## The rules this step holds
+
+<!-- Generated by the plugins build from `spn-devex/src/refs/rules.json`. Change the book, never these lines. -->
+
+- **A repository's plugin set derives from the world in its own `sprepo.json` alone, and the declared stack selects no plugin** (`RULE.DEVEX.AGENT.039` · MUST · skill:spn-devex/build)
+- **A `spn:restates` citation names a file, a section of a file, or a whole folder** (`RULE.DEVEX.AGENT.072` · MUST · skill:spn-devex/build)
+- **A stamp lives in a marketplace plugin, and cites another repository — never its own** (`RULE.DEVEX.AGENT.073` · MUST · skill:spn-devex/build)
+- **A command of the plugin reads what a window cost from telemetry alone, and the agent never reads a transcript to answer that question** (`RULE.DEVEX.AGENT.082` · MUST · skill:spn-devex/build)
+- **A match needs the description in front of the session, so a skill's file opens with it** (`RULE.DEVEX.AGENT.108` · MUST · skill:spn-devex/build)
+- **A lookup reads every member at the workspace root, and names the repository each answer came from** (`RULE.DEVEX.AGENT.112` · MUST · skill:spn-devex/build)
+- **The world decides the set, and nothing else does** (`RULE.DEVEX.AGENT.134` · MUST · skill:spn-devex/build)
+- **A ref restates a rule with the same parenthesis, the id in a code span** (`RULE.DEVEX.AGENT.156` · MUST · skill:spn-devex/build)
+- **A book file that a check reads as data lands in the same commit as the code that reads it** (`RULE.DEVEX.FUNCTION.081` · MUST · skill:spn-devex/build)
+- **What a person may change is decided by their access on GitHub, and the book adds no permission layer of its own** (`RULE.DEVEX.TEAM.010` · MUST · skill:spn-devex/build)
+- **Who may change a repository is read from GitHub access, and no file in the book or the plugins grants or denies a change** (`RULE.DEVEX.TEAM.019` · MUST · skill:spn-devex/build)
+- **it is addressed by coordinate** (`RULE.DEVEX.UTILS.027` · MUST · skill:spn-devex/build)
+- **A stack-agnostic command reads SPN manifests and nothing else** (`RULE.DEVEX.UTILS.041` · MUST · skill:spn-devex/build)
+- **Nothing long-lived is stored anywhere** (`RULE.DEVEX.UTILS.042` · MUST · skill:spn-devex/build)
+- **Every `APP_UTILITY` answers `help` and `help --json`** (`RULE.DEVEX.UTILS.050` · MUST · skill:spn-devex/build)
+- **The platform layer is named by its spc, always and first** (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build)
+- **Locally, `organization up` installs the root door only when it is missing or out of date, and asks for the password once** (`RULE.DEVEX.UTILS.073` · MUST · skill:spn-devex/build)
+- **The tool's home folder is the tool's own** (`RULE.DEVEX.UTILS.075` · MUST · skill:spn-devex/build)
+- **The core half reads no stack's file** (`RULE.DEVEX.UTILS.077` · MUST · skill:spn-devex/build)
+- **The node inventory is a per-world question** (`RULE.DEVEX.UTILS.078` · MUST · skill:spn-devex/build)
+- **The stack half sits behind the claim** (`RULE.DEVEX.UTILS.079` · MUST · skill:spn-devex/build)
+- **The package scope comes from the declared organization** (`RULE.DEVEX.UTILS.080` · MUST · skill:spn-devex/build)
+- **Nothing lands in a person's own agent settings** (`RULE.DEVEX.UTILS.081` · MUST · skill:spn-devex/build)
+- **A repo with no claim gets the core plugin and never a stack's** (`RULE.DEVEX.UTILS.083` · MUST · skill:spn-devex/build)
+- **The allow tier is derived, never learned** (`RULE.DEVEX.UTILS.084` · MUST · skill:spn-devex/build)
+- **A workspace is minted by a command; its members are discovered** (`RULE.DEVEX.WORKSPACE.036` · MUST · skill:spn-devex/build)
+- **So the rails sit on the floor, and the tier a command sits in is a property of the command rather than of the repo somebody typed it in** (`RULE.DEVEX.WORKSPACE.040` · MUST · skill:spn-devex/build)
+- **A permission rule names only a command form the CLI accepts, and the tier writer proves each one against the command table** (`RULE.DEVEX.WORKSPACE.046` · MUST · skill:spn-devex/build)
+- **The reading strip is generated, never authored, and it walks the seats** (`RULE.DEVEX.WORKSPACE.075` · MUST · skill:spn-devex/build)
+- **`group` is the source axis; `area` is the folder's division** (`RULE.DEVEX.WORKSPACE.084` · MUST · skill:spn-devex/build)
+- **every file that ships inside a repository, agent instruments included** (`RULE.DEVEX.WORKSPACE.099` · MUST · skill:spn-devex/build)
+- **A file that carries a rule it does not own is a restatement, and the command that reads it is `restates`** (`RULE.DEVEX.WORKSPACE.118` · MUST · skill:spn-devex/build)
+- **The place is read from the repository itself** (`RULE.DEVEX.WORKSPACE.178` · MUST · skill:spn-devex/build)
+- **A telemetry row holds ids, times, counts and the names of things, never what was typed, and a field off its pattern is written as null** (`RULE.DEVEX.WORKSPACE.185` · MUST · skill:spn-devex/build)
+- **The `workstreams` node holds only what the folder tree cannot show** (`RULE.DEVEX.WORKSPACE.190` · MUST · skill:spn-devex/build)
+- **Every level that has a box is outlined and carries its name, and holds its own header. The navigation's chosen entry is the page's own.** (`RULE.DEVEX.WORKSPACE.268` · MUST · skill:spn-devex/build)
+- **The default frame of a container is one dotted extent with an unframed header, and one thin rounded box round its content and its footer** (`RULE.DEVEX.WORKSPACE.269` · MUST · skill:spn-devex/build)
+- **A skeleton draws a rail shut to its icons on every device, desktop included, so the content gets the room** (`RULE.DEVEX.WORKSPACE.270` · MUST · skill:spn-devex/build)
+- **Tabs that stand at the page level, in the content or in the page head's actions, are drawn as pills, and tabs inside a container, a card or a widget as the line** (`RULE.DEVEX.WORKSPACE.271` · MUST · skill:spn-devex/build)
+- **A row found invalid or not needed is discarded, never deferred** (`RULE.DEVEX.WORKSPACE.279` · MUST · skill:spn-devex/build)
+- **A feature's head is drawn as a head item, in `DSFeature`'s own names, and it leads the items under it** (`RULE.DEVEX.WORKSPACE.284` · MUST · skill:spn-devex/build)
+- **A section of a page is drawn with its fill and its room, in `DSSectionContainer`'s own names** (`RULE.DEVEX.WORKSPACE.285` · MUST · skill:spn-devex/build)
+- **A feature's frames are drawn where the design system takes them, in `DSFeature`'s own names** (`RULE.DEVEX.WORKSPACE.286` · MUST · skill:spn-devex/build)
+- **A field that a skeleton does not have is a finding** (`RULE.DEVEX.WORKSPACE.287` · MUST · skill:spn-devex/build)
+- **A feature's item lines stand each in a frame of their own where it takes `items.surface`, as `DSItemCard` draws them** (`RULE.DEVEX.WORKSPACE.288` · MUST · skill:spn-devex/build)
+- **The lines between a feature's items, and between the cells of a grid section, are drawn in `DSGridBorderType`'s own words** (`RULE.DEVEX.WORKSPACE.289` · MUST · skill:spn-devex/build)
+- **A skeleton draws a feature's numbered items with their number before the title, as `items.numbered` writes it in the design system** (`RULE.DEVEX.WORKSPACE.290` · MUST · skill:spn-devex/build)
+- **A feature's `textAlign` lines up the rows that stand with its head, as the design system aligns a feature's words, its actions and its items** (`RULE.DEVEX.WORKSPACE.291` · MUST · skill:spn-devex/build)
+- **A feature's `verticalAlign` stands the two sides of a split against each other, and each side keeps its own height** (`RULE.DEVEX.WORKSPACE.292` · MUST · skill:spn-devex/build)
+- **An item line's media is read in `IDSItemMedia`'s own kinds, and a bare icon is drawn bare** (`RULE.DEVEX.WORKSPACE.294` · MUST · skill:spn-devex/build)
+- **The arrow at the end of an item line is drawn bare, in `DSIconType`'s own names** (`RULE.DEVEX.WORKSPACE.297` · MUST · skill:spn-devex/build)
+- **The chosen item line of a feature's boxed items is marked inside its box, as `DSItemCard` marks a selected tile** (`RULE.DEVEX.WORKSPACE.298` · MUST · skill:spn-devex/build)
+- **A grid section's columns are read in each view of their screen class, as `IDSGrid` names them** (`RULE.DEVEX.WORKSPACE.299` · MUST · skill:spn-devex/build)
+- **A feature's statistics are drawn as the design system draws a stat, its value large over its label, as `items.type` `STATS` writes them** (`RULE.DEVEX.WORKSPACE.300` · MUST · skill:spn-devex/build)
+- **A `DSAccordionGroup` is drawn with its entries and the open one's body, in `IDSAccordionGroupOption`'s own names** (`RULE.DEVEX.WORKSPACE.301` · MUST · skill:spn-devex/build)
+- **A row of tabs that names its `type` is drawn in it wherever it stands, as `DSTabs` draws the type a page names** (`RULE.DEVEX.WORKSPACE.302` · MUST · skill:spn-devex/build)
+- **Words that run past their column wrap at a word inside it, as `DSItem` and `DSItemFacts` wrap them** (`RULE.DEVEX.WORKSPACE.303` · MUST · skill:spn-devex/build)
+- **Code and a row of tabs wider than their column keep their width and scroll inside it, as `DSCodeBlockView` and `DSTabs` let them** (`RULE.DEVEX.WORKSPACE.304` · MUST · skill:spn-devex/build)
+- **A feature of `type` `BACKDROP` stands its media behind its words and its actions, as `DSFeature` lays a backdrop** (`RULE.DEVEX.WORKSPACE.305` · MUST · skill:spn-devex/build)
+- **The set is the folder `.worktrees/<NNN>-<subject>/` in the workspace root** (`RULE.DEVEX.WORKSPACE.315` · MUST · skill:spn-devex/build)
+- **One command per target, and a positional word is the target and its one value** (`RULE.DEVEX.WORKSPACE.321` · MUST · skill:spn-devex/build)
+- **The `debug` group of the plugin reads the agent's own machinery, takes a target and `--json`, and no other option except the time bounds and `--lead` of `cost show`; every `show` takes `--json`** (`RULE.DEVEX.WORKSPACE.323` · MUST · skill:spn-devex/build)
+- **`.spndevex/state.json` is the one file where the workspace's commands record what the tree cannot show, with one node for each owner and one writer for each node** (`RULE.DEVEX.WORKSPACE.324` · MUST · skill:spn-devex/build)
+- **An open card headed with the id its row will take is where that id resolves until the card compresses to the row** (`RULE.DEVEX.WORKSPACE.334` · MUST · skill:spn-devex/build)
+- **A hook keeps its notes in `.debug/` only inside a workspace it found, and a `.spndevex/` holding nothing but `.debug/` is no workspace** (`RULE.DEVEX.WORKSPACE.338` · MUST · skill:spn-devex/build)
+- **A name is lower-case letters, digits and hyphens, starting with a letter, at most 40 characters** (`RULE.DEVEX.WORKSPACE.341` · MUST · skill:spn-devex/build)
+- **`.spndevex/` is a git repository, made by `workspace init` and never by hand** (`RULE.DEVEX.WORKSPACE.344` · MUST · skill:spn-devex/build)
+- **No remote is configured, and none is offered** (`RULE.DEVEX.WORKSPACE.345` · MUST · skill:spn-devex/build)
+- **The set holds no `CLAUDE.md`** (`RULE.DEVEX.WORKSPACE.346` · MUST · skill:spn-devex/build)
+- **The set is not a member** (`RULE.DEVEX.WORKSPACE.347` · MUST · skill:spn-devex/build)
+- **`spnutils workspace worktree remove <NNN>` removes the set and refuses work that is not on origin** (`RULE.DEVEX.WORKSPACE.349` · MUST · skill:spn-devex/build)
+- **The window itself is never tracked here** (`RULE.DEVEX.WORKSPACE.350` · MUST · skill:spn-devex/build)
+- **Every workstream folder carries a number, assigned once in creation order** (`RULE.DEVEX.WORKSPACE.355` · MUST · skill:spn-devex/build)
+- **The next number is one past the higher of two things** (`RULE.DEVEX.WORKSPACE.356` · MUST · skill:spn-devex/build)
+- **A command validates each entry as it is written, so a gap is refused where it is made** (`RULE.DEVEX.WORKSPACE.359` · MUST · skill:spn-devex/build)
+- **The progress block shows what is built** (`RULE.DEVEX.WORKSPACE.377` · MUST · skill:spn-devex/build)
+- **A milestone is committed, not left in the working tree** (`RULE.DEVEX.WORKSPACE.382` · MUST · skill:spn-devex/build)
+- **A window is held only for work it did** (`RULE.DEVEX.WORKSPACE.387` · MUST · skill:spn-devex/build)
+- **A message about a workstream names it** (`RULE.DEVEX.WORKSPACE.388` · MUST · skill:spn-devex/build)
+- **A new workstream numbers its cards from `Q1`, or from the first free number across its arcs** (`RULE.DEVEX.WORKSPACE.445` · MUST · skill:spn-devex/build)
+- **Every workspace command takes one address form, and a card is settled by one command** (`RULE.DEVEX.WORKSPACE.474` · MUST · skill:spn-devex/build)
+- **Every write of a `workstream` command commits what it wrote in `.spndevex`, and `report write` lands the row** (`RULE.DEVEX.WORKSPACE.475` · MUST · skill:spn-devex/build)
+- **A refusal to land, to write a sheet or to write the plan names every fault it finds, and a run lands a row when its tree is the commit's tree** (`RULE.DEVEX.WORKSPACE.476` · MUST · skill:spn-devex/build)
+- **The managing ratio is printed at each landing and at the close** (`RULE.DEVEX.WORKSPACE.477` · MUST · skill:spn-devex/build)
+- **The plugins keep a copy of the contract's telemetry values beside the writer, in the contract's structure, and `toolchain-ts` holds it to the contract enum for enum** (`RULE.DEVEX.WORKSPACE.482` · MUST · skill:spn-devex/build)
+- **`spndesk/` at the workspace root is that place, with one folder for each app that takes a file, and the first command that writes into it makes it** (`RULE.DEVEX.WORKSPACE.506` · MUST · skill:spn-devex/build)
+- **A domain with several reading paths names, in its face's block, the one overview that carries its generated glossary** (`RULE.DEVEX.WORKSPACE.582` · MUST · skill:spn-devex/build)
+- **A construct declares the contract it names, as code copied from the contract** (`RULE.DEVEX.WORKSPACE.583` · MUST · skill:spn-devex/build)
+- **Several organizations on one machine are kept apart by the workspace each command runs in** (`RULE.DEVEX.WORKSPACE.587` · MUST · skill:spn-devex/build)
+- **A workstream lives in its organization's devex repository, and its record holds its status, its number and its type, never a folder name** (`RULE.DEVEX.WORKSPACE.588` · MUST · skill:spn-devex/build)
+- **A workstream is one goal with its done-when and one owner, and what ships together is `go.json`** (`RULE.DEVEX.WORKSPACE.589` · MUST · skill:spn-devex/build)
+- **Each standard measure has one word, and a lens file, a goal and a report use that word and no other for it** (`RULE.SUPPORT.ANALYTICS.020` · MUST · skill:spn-devex/build)
+- **A target lives in Product › Goals, as [RULE.SUPPORT.PRODUCT.021](../../01-product/08-goals/01-goals.md) says, and Lifecycle › Measure reads the measure against it** (`RULE.SUPPORT.ANALYTICS.023` · MUST · skill:spn-devex/build)

@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § The workstream is a scope of work, not a window · § A check at the end of a turn speaks once, and only about this window's work
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The workstream is a scope of work, not a window · § A check at the end of a turn speaks once, and only about this window's work
 // The chapter is the source of truth. A rule change is edited there first, then here, in the same change.
 //
 // Which workstreams a window works on (RULE.DEVEX.WORKSPACE.236), and the one reader every hook uses.

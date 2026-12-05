@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/02-agent/04-plugins/01-plugins.md § The
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md § The
 // place you are standing decides the install mode, and § What names a plugin, and what a version
 // means (RULE.DEVEX.AGENT.109, RULE.DEVEX.AGENT.110). The chapter is the source of truth; a rule change
 // is edited there first, then here, in the same change.

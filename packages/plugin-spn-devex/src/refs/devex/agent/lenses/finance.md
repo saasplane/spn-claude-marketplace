@@ -2,17 +2,22 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
       "seen": "8169b106"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-infra/10-providers/aws/05-tagging.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/05-tagging.md",
       "seen": "25d2b6a5"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/02-organizations.md",
       "seen": "1e8791bd"
+    },
+    {
+      "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/05-measures.md",
+      "section": "The standard set",
+      "seen": "1d43321b"
     }
   ]
 }
@@ -28,6 +33,7 @@
 ## Asks it owns
 
 - *What does this cost to run, per tenant and per feature?* — the cost of the design choice, and the margin against the plans.
+- *Which standard measures is this function judged by?* — **revenue**, **recurring revenue**, **cost to serve**, **gross margin** (not measured yet), each by the one word the book gives it (`02-constructs/02-support/05-analytics/05-measures.md` § The standard set), which a goal and a report use too. A measure whose source is not decided reads *not measured yet* and raises no card; a card for a miss names the measure and which way the change moves it.
 
 ## Mastery
 
