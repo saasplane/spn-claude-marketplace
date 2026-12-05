@@ -50,7 +50,7 @@ const CATALOGUE = {
     DASHBOARD: { LAYOUTS: [kind("RAIL", "Rail")], PAGES: [kind("RECORD_HOME", "Record home", { cases: [{ code: "WITH_STATS", when: "the records stand under their numbers" }] })], CONTAINERS: [kind("RECORD_FACTS", "Record facts")], WIDGETS: [kind("VALUE_STATE", "Value state")], THEME: [], MEDIA: [], MOTION: [], WORDS: [] },
   },
 };
-const part = (pick = "ALL") => ({ source: "OWN", pick, notUsed: [], add: [] });
+const part = (pick = "ALL") => ({ source: "OWN", why: "A sample part.", values: null, kinds: { isPickAll: pick === "ALL", pick: pick === "ALL" ? [] : pick, customize: [], notUsed: [], add: [] } });
 const SPEC = { name: "Sample", shared: { BRAND: { source: "NONE", values: { theBrand: { primary: "THE_DESIGN_SYSTEMS", greys: "THE_DESIGN_SYSTEMS" } }, why: "Sample sets no brand." }, VOICE: { source: "NONE", values: { howItSpeaks: null }, why: "Sample writes no voice yet." } }, categories: { MARKETING: { LAYOUTS: part(), PAGES: part(), CONTAINERS: part(), WIDGETS: part(), THEME: { ...part(), values: { mtype: "THEME", radius: "MEDIUM" }, why: "A site takes its looks from its brand." }, MEDIA: part(), MOTION: part(), WORDS: part() }, DASHBOARD: { LAYOUTS: part(), PAGES: part(), CONTAINERS: part(), WIDGETS: part() } } };
 const book = join(dir, "book");
 mkdirSync(join(book, "docs", "specs", "design-languages"), { recursive: true });
@@ -107,7 +107,7 @@ run(...common);
 ok("[MKT.SCRIPTS.706] a second run writes the same bytes", files(out).every((f) => readFileSync(join(out, f), "utf8") === snapshot[f]) && files(out).length === Object.keys(snapshot).length);
 
 console.log("\n=== language samples write — what the spec picks, and where the assets are");
-const narrow = { ...SPEC, categories: { MARKETING: { ...SPEC.categories.MARKETING, CONTAINERS: part(["INTRO_HERO"]), WIDGETS: { ...part(), notUsed: ["LIVE_COUNTDOWN"] } } } };
+const narrow = { ...SPEC, categories: { MARKETING: { ...SPEC.categories.MARKETING, CONTAINERS: part(["INTRO_HERO"]), WIDGETS: { ...part(), kinds: { ...part().kinds, notUsed: ["LIVE_COUNTDOWN"] } } } } };
 writeFileSync(join(dir, "narrow.spdl.json"), JSON.stringify(narrow));
 const out2 = join(dir, "out2");
 const assets = join(dir, "assets");

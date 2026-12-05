@@ -376,7 +376,7 @@
             },
             {
               "condition": "The home of one set or one group, under the hub",
-              "instead": "DOCS_HOME, GUIDE_HOME, HELP_HOME or HELP_CATEGORY"
+              "instead": "DOCS_HOME, GUIDE_HOME, HELP_HOME or HELP_GROUP"
             }
           ],
           "rules": [
@@ -628,7 +628,7 @@
         ]
       },
       {
-        "code": "DOCS_PAGE",
+        "code": "DOCS_TOPIC",
         "title": "Docs page",
         "description": "The title and when it was updated → the reading → was this useful → where next",
         "guidance": {
@@ -646,7 +646,7 @@
             },
             {
               "condition": "The reader follows steps end to end",
-              "instead": "GUIDE_PAGE"
+              "instead": "GUIDE_TOPIC"
             }
           ]
         },
@@ -820,7 +820,7 @@
             },
             {
               "condition": "One guide, read from its first step",
-              "instead": "GUIDE_PAGE"
+              "instead": "GUIDE_TOPIC"
             }
           ],
           "why": "the developer, 2026-11-25: 'scope is clear' (Q79 A)"
@@ -890,7 +890,7 @@
         ]
       },
       {
-        "code": "GUIDE_PAGE",
+        "code": "GUIDE_TOPIC",
         "title": "Guide page",
         "description": "The guide's head → the reading → was this useful → next steps and related pages → comments",
         "guidance": {
@@ -908,11 +908,11 @@
             },
             {
               "condition": "The reader looks one fact up",
-              "instead": "DOCS_PAGE"
+              "instead": "DOCS_TOPIC"
             },
             {
               "condition": "The reader reads a piece for its own sake",
-              "instead": "DOCS_PAGE"
+              "instead": "DOCS_TOPIC"
             }
           ]
         },
@@ -1094,7 +1094,7 @@
             },
             {
               "condition": "One category inside the help centre",
-              "instead": "HELP_CATEGORY"
+              "instead": "HELP_GROUP"
             }
           ],
           "why": "the developer, 2026-11-25: 'scope is clear' (Q79 A)"
@@ -1176,7 +1176,7 @@
         ]
       },
       {
-        "code": "HELP_CATEGORY",
+        "code": "HELP_GROUP",
         "title": "Help category",
         "description": "What is this category → its sub-categories, a few topics each → what is in this section → what will I ask",
         "guidance": {
@@ -1333,15 +1333,15 @@
           "notWhen": [
             {
               "condition": "The reader follows steps end to end",
-              "instead": "GUIDE_PAGE"
+              "instead": "GUIDE_TOPIC"
             },
             {
               "condition": "The reader looks one fact up",
-              "instead": "DOCS_PAGE"
+              "instead": "DOCS_TOPIC"
             },
             {
               "condition": "The reader reads a piece for its own sake",
-              "instead": "DOCS_PAGE"
+              "instead": "DOCS_TOPIC"
             }
           ],
           "research": "help-centre analysis, 2026-11-25: support.freshdesk.com and its sub pages",
@@ -1553,7 +1553,7 @@
           "notWhen": [
             {
               "condition": "One release, read whole",
-              "instead": "CHANGELOG_ENTRY"
+              "instead": "CHANGELOG_TOPIC"
             },
             {
               "condition": "What will be built next",
@@ -1626,7 +1626,7 @@
         ]
       },
       {
-        "code": "CHANGELOG_ENTRY",
+        "code": "CHANGELOG_TOPIC",
         "title": "Changelog entry",
         "description": "One release: its date, version and title → what changed → back to the changelog, previous and next",
         "guidance": {
@@ -1644,7 +1644,7 @@
             },
             {
               "condition": "A piece read for its own sake",
-              "instead": "DOCS_PAGE"
+              "instead": "DOCS_TOPIC"
             }
           ]
         },
@@ -1734,7 +1734,7 @@
             },
             {
               "condition": "A piece read for its own sake",
-              "instead": "DOCS_PAGE"
+              "instead": "DOCS_TOPIC"
             }
           ]
         },
@@ -2565,7 +2565,7 @@
         "placement": {
           "position": "AFTER_THE_BODY",
           "on": [
-            "DOCS_PAGE"
+            "DOCS_TOPIC"
           ],
           "space": {
             "section": "MD"
@@ -2630,7 +2630,7 @@
         "placement": {
           "position": "AFTER_THE_BODY",
           "on": [
-            "GUIDE_PAGE"
+            "GUIDE_TOPIC"
           ],
           "space": {
             "section": "MD"
@@ -2839,10 +2839,10 @@
           },
           "headings": "ITS_OWN_HEADINGS_AT_ITS_SIDE_IN_THE_CONTENT",
           "on": [
-            "DOCS_PAGE",
-            "GUIDE_PAGE",
+            "DOCS_TOPIC",
+            "GUIDE_TOPIC",
             "HELP_TOPIC",
-            "CHANGELOG_ENTRY",
+            "CHANGELOG_TOPIC",
             "COMMON_POLICY"
           ],
           "whyWidth": "the developer, 2026-11-25, Q71 A: 'should we add width to section also for scutom?', 'Q71 - A'",
@@ -3666,7 +3666,7 @@
             },
             {
               "condition": "Steps followed end to end",
-              "instead": "GUIDE_PAGE"
+              "instead": "GUIDE_TOPIC"
             }
           ],
           "rules": [],
@@ -4409,7 +4409,7 @@
             },
             {
               "condition": "One release, read whole",
-              "instead": "CHANGELOG_ENTRY"
+              "instead": "CHANGELOG_TOPIC"
             }
           ],
           "rules": []

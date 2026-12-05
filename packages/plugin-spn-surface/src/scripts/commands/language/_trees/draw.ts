@@ -19,7 +19,9 @@ import { APP_WORDS } from "./words.ts";
 
 export type OutlinePart = { code: string; title: string; description: string; values?: { ALL?: string[] } };
 export type Catalogue = { version: string; outline: { groups?: Array<{ code: string; parts: OutlinePart[] }>; categories: Record<string, { family: string; person: string; description: string }> }; categories: Record<string, Record<string, CatKind[]>> };
-export type PartSetting = { source?: string; pick?: string | string[]; notUsed?: unknown[]; add?: unknown[] };
+/** A part's `kinds` in a language's spec: which of the catalogue's kinds it takes (`isPickAll`, or the `pick` codes), `customize` for the ones it changes, `add` for new ones, and `notUsed` for the ones it leaves out. Null for a Shared part and an INHERITED one. */
+export type PartKinds = { isPickAll?: boolean; pick?: Array<string | { code: string }>; customize?: unknown[]; add?: unknown[]; notUsed?: Array<string | { code: string }> };
+export type PartSetting = { source?: string; why?: string; values?: unknown; kinds?: PartKinds | null };
 export type Spec = { name: string; shared?: Record<string, Record<string, unknown>>; categories: Record<string, Record<string, PartSetting>> };
 export type Options = { indexShell: string; language: string; catalogue: Catalogue; spec: Spec; out: string; template: string; ds: string; theme: ThemeChoice; assets: string | null; place: string; only: string | null; log: (line: string) => void; samples: unknown; languageFolder: string | null; assetFile?: AssetFile; data?: LanguageData | null };
 
@@ -28,13 +30,15 @@ const ALL_PARTS = ["OVERVIEW", ...PARTS, "THEME", "MEDIA", "MOTION", "WORDS", "B
 const TITLES: Record<string, string> = { site: "Site", app: "App", shared: "Shared" };
 const num = (n: number): string => String(n).padStart(2, "0");
 
-/** The kinds of a part a language takes: all, or the codes it picks, less those it does not use, and the kinds it adds built from units. */
+/** The kinds of a part a language takes: all where `kinds.isPickAll`, else the codes `kinds.pick` names, less those `kinds.notUsed` leaves out, and the kinds it adds built from units. */
 export function pickKinds(catalogue: Catalogue, spec: Spec, category: string, part: string): CatKind[] {
   const all = catalogue.categories[category]?.[part] ?? [];
-  const setting = spec.categories[category]?.[part] ?? {};
-  const picked = setting.pick === undefined || setting.pick === "ALL" ? all : all.filter((kind) => (setting.pick as string[]).includes(kind.code));
-  const out = new Set((setting.notUsed ?? []).map((one) => (typeof one === "string" ? one : (one as { code?: string }).code)));
-  const added = (setting.add ?? []).filter((one): one is CatKind => typeof one === "object" && one !== null && "code" in (one as object) && "title" in (one as object));
+  const kinds = spec.categories[category]?.[part]?.kinds ?? null;
+  const code = (one: string | { code: string }): string => (typeof one === "string" ? one : one.code).split(".")[0];
+  const named = new Set((kinds?.pick ?? []).map(code));
+  const picked = kinds === null || kinds.isPickAll ? all : all.filter((kind) => named.has(kind.code));
+  const out = new Set((kinds?.notUsed ?? []).map(code));
+  const added = (kinds?.add ?? []).filter((one): one is CatKind => typeof one === "object" && one !== null && "code" in (one as object) && "title" in (one as object));
   return [...picked.filter((kind) => !out.has(kind.code)), ...added.map((kind) => ({ status: "BUILT", description: "", ...kind }))];
 }
 

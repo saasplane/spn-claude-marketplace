@@ -24,7 +24,7 @@ import { appendLog, sessionDir } from "../../../../plugin-support-lib/src/lib/de
 import { carryTags, telemetryDir, workOfPart, type Facts } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import {
   ARC_PATTERN, PART_PATTERN, WORKSTREAM_PATTERN, SPDevExAgentSkillType, SPDevExWorkspaceTelemetryEventType, SPDevExWorkspaceTelemetryRowType,
-  SPDevExWorkspaceTelemetryVersionType, SPDevExStageType, SPDevExWorkstreamWorkType, held, known, stageOf,
+  SPDevExWorkspaceTelemetryVersionType, SPDevExStageType, SPDevExWorkstreamWorkType, held, known, stageOf, workHead,
 } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 import { workstreamPrefixSource } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 
@@ -140,7 +140,7 @@ export function recordUsage(root: string | null, facts: Facts, transcript: strin
     // The stage the skill and work give first, else the one the window last carried.
     const stage = stageOf(skill, work) ?? known(SPDevExStageType, tags.stage) ?? null;
     const head = {
-      session, agent: facts.agent ?? null, workstream: held(tags.workstream, WORKSTREAM_PATTERN), arc: held(tags.arc, ARC_PATTERN), part,
+      session, agent: facts.agent ?? null, ...workHead(tags.workstream, tags.arc), part,
       skill, stage, work, retryOf: null,
     };
     appendLog(join(dir, USAGE_LOG), turns.map((one) => {

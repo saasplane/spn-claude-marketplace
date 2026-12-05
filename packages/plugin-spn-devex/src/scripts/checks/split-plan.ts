@@ -55,7 +55,8 @@ import { logLinesOf, arcStatus as readArcStatus, readArc, readQuestions } from "
 import { planScope, readGo, staleEntries, unheldEntries } from "../lib/go-plan.ts";
 import { logFiles, telemetryFolder } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
 import { telemetryDir } from "../../../../plugin-support-lib/src/lib/timing.ts";
-import { SPDevExAgentPanelVerdictType, SPDevExWorkspaceTelemetryRowType } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
+import { arcFromWire } from "../lib/workstream-wire.ts";
+import { SPDevExAgentPanelVerdictType, SPDevExWorkspaceTelemetryRowType, rowArcAddress, rowInWorkstream } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 
 // The state a row reaches. `landed` is the only one that satisfies the documents pass; all three
 // named states satisfy the close. A mark nobody wrote is what the close refuses.
@@ -233,7 +234,7 @@ export function dataRowsOf(folder: string): Row[] {
   for (const arc of dataArcsOf(folder)) {
     type DataRow = { id: string; parent?: string; title?: string; repo?: string | null; state?: string | null; proof?: string | null; blockedBy?: string[] };
     let data: { rows?: DataRow[] } | null = null;
-    try { data = JSON.parse(read(join(folder, "arcs", arc, "state.json"))); } catch { continue; }
+    try { data = arcFromWire(JSON.parse(read(join(folder, "arcs", arc, "state.json")))) as typeof data; } catch { continue; }
     if (!data || !Array.isArray(data.rows)) continue;
     const lines = logLinesOf(folder, arc) as Array<{ at?: string; kind?: string; row?: string | null } | undefined>;
     const runningSince = (id: string): string => [...lines].reverse().find((line) => line?.kind === "running" && line.row === id)?.at ?? "";
@@ -1409,7 +1410,7 @@ export function panelOnRecord(root: string, workstream: string, arc: string, par
           if (!raw.includes(SPDevExWorkspaceTelemetryRowType.PANEL)) continue;
           let row: Record<string, unknown>;
           try { row = JSON.parse(raw); } catch { continue; }
-          if (row.v !== 1 || row.mtype !== SPDevExWorkspaceTelemetryRowType.PANEL || row.workstream !== workstream || row.arc !== arc) continue;
+          if (row.v !== 1 || row.mtype !== SPDevExWorkspaceTelemetryRowType.PANEL || !rowInWorkstream(row, workstream) || rowArcAddress(row) !== arc) continue;
           if (row.verdict === SPDevExAgentPanelVerdictType.BLOCKED) continue;
           if (lens !== null && row.lens !== lens) continue;
           if (part !== null && row.part !== null && row.part !== undefined && row.part !== part) continue;

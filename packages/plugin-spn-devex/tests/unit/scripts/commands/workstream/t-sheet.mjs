@@ -17,8 +17,10 @@ const ok = (label, condition, detail = "") => {
   failed += 1;
   console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`);
 };
-const json = (path) => JSON.parse(readFileSync(path, "utf8"));
-const lines = (path) => (existsSync(path) ? readFileSync(path, "utf8") : "").split("\n").filter(Boolean).map((line) => JSON.parse(line));
+import { arcFromWire, lineFromWire } from "../../../../../src/scripts/lib/workstream-wire.ts";
+/** A record as the scripts read it: the contract's form read back to the shape the tests were written in. */
+const json = (path) => { const one = JSON.parse(readFileSync(path, "utf8")); return path.endsWith("state.json") ? arcFromWire(one) : one; };
+const lines = (path) => (existsSync(path) ? readFileSync(path, "utf8") : "").split("\n").filter(Boolean).map((line) => lineFromWire(path.split("/").pop(), JSON.parse(line)));
 
 const { root, ws } = await dataWorkspace("sheet");
 const sheetFile = join(ws, "arcs", "N001", "sheet.json");

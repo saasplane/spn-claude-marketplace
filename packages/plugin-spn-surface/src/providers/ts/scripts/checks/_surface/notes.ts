@@ -91,10 +91,10 @@ export function notesOf(source: string, read: Read): Finding[] {
 
     if (color === "CUSTOM" && !spreads(tag)) {
       if (isUnit(tag, "DSBadge") && !attrOf(tag, "customColor"))
-        add("custom-no-colour", tag, 0, signature(tag),
+        add("custom-no-color", tag, 0, signature(tag),
           `${where} is \`CUSTOM\` with no \`customColor\`, so it draws \`DEFAULT\`. \`CUSTOM\` is a label a person coloured, and its colour goes in \`customColor\` (RULE.SUPPORT.SURFACE.382); give it that colour, or write the hue the badge means.`);
       if (isUnit(tag, "DSButton") || isUnit(tag, "DSMark"))
-        add("custom-no-colour", tag, 0, signature(tag),
+        add("custom-no-color", tag, 0, signature(tag),
           `${where} is \`CUSTOM\`, and a ${tag.name === "DSButton" ? "button" : "mark"} has no colour of its own to draw from, so it draws \`DEFAULT\` (${tag.name === "DSButton" ? "RULE.SUPPORT.SURFACE.384" : "RULE.SUPPORT.SURFACE.385"}). Write the colour its ${tag.name === "DSButton" ? "act" : "state or brand"} gives, or leave \`color\` out.`);
     }
 
@@ -162,17 +162,17 @@ export function notesOf(source: string, read: Read): Finding[] {
   // `ERROR` beside it, at most two secondaries standing, a menu's "⋯" trigger not counted. A colour from a list
   // or a spread may be the main action, so a header with no literal `PRIMARY` counts one such button as it.
   for (const { header, buttons } of headerButtons.values()) {
-    const colourOf = (tag: Tag): string | null => memberOf(tag, "color", "DSColorType");
-    const mains = buttons.filter((tag) => colourOf(tag) === "PRIMARY");
+    const colorOf = (tag: Tag): string | null => memberOf(tag, "color", "DSColorType");
+    const mains = buttons.filter((tag) => colorOf(tag) === "PRIMARY");
     for (const tag of mains.slice(1))
       add("header-one-main", tag, 0, `${signature(tag)}|after|${signature(mains[0])}`,
         `\`DSButton\` at line ${lineOf(source, tag.start)} is a second \`PRIMARY\` in the header at line ${lineOf(source, header.start)}; the first is at line ${lineOf(source, mains[0].start)}. A header shows one main action, the move its record's state expects next (RULE.SUPPORT.SURFACE.390). Leave this one's \`color\` out so it draws as a secondary.`);
     if (mains.length)
-      for (const tag of buttons.filter((one) => colourOf(one) === "ERROR"))
+      for (const tag of buttons.filter((one) => colorOf(one) === "ERROR"))
         add("header-error-beside-main", tag, 0, `${signature(tag)}|beside|${signature(mains[0])}`,
           `\`DSButton\` at line ${lineOf(source, tag.start)} is \`ERROR\` in a header whose main action is the \`PRIMARY\` at line ${lineOf(source, mains[0].start)}. \`ERROR\` is a main action that deletes or ends something, so beside a \`PRIMARY\` it is a secondary and takes \`DEFAULT\` (RULE.SUPPORT.SURFACE.384, RULE.SUPPORT.SURFACE.390). Leave its \`color\` out, and give its confirmation \`ERROR\`.`);
-    const unread = buttons.some((tag) => spreads(tag) || (attrOf(tag, "color") !== null && colourOf(tag) === null));
-    const secondaries = buttons.filter((tag) => colourOf(tag) !== "PRIMARY").length - (!mains.length && unread ? 1 : 0);
+    const unread = buttons.some((tag) => spreads(tag) || (attrOf(tag, "color") !== null && colorOf(tag) === null));
+    const secondaries = buttons.filter((tag) => colorOf(tag) !== "PRIMARY").length - (!mains.length && unread ? 1 : 0);
     if (secondaries > 2)
       add("header-secondaries", header, 0, `${signature(header)}|${secondaries}`,
         `The header at line ${lineOf(source, header.start)} shows ${secondaries} secondary buttons. A header shows one or two, the two a person takes most, and the rest stand behind "⋯": a \`DSDropdownMenu\` whose trigger is a \`DSButton\` with \`MORE_HORIZONTAL\` alone (RULE.SUPPORT.SURFACE.390). Move the others into it.`);
@@ -190,9 +190,9 @@ export function notesOf(source: string, read: Read): Finding[] {
   return found.sort((a, b) => a.line - b.line);
 }
 
-const COLOURS = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black|transparent|current|inherit";
-const TEXT_NOT_COLOUR = /^text-(xs|sm|base|lg|xl|\d+xl|left|center|right|justify|start|end|wrap|nowrap|balance|pretty|ellipsis|clip|\[\d)/;
-type Look = "colour" | "padding" | "radius" | "gap";
+const COLORS = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black|transparent|current|inherit";
+const TEXT_NOT_COLOR = /^text-(xs|sm|base|lg|xl|\d+xl|left|center|right|justify|start|end|wrap|nowrap|balance|pretty|ellipsis|clip|\[\d)/;
+type Look = "color" | "padding" | "radius" | "gap";
 
 /**
  * The looks a unit's own `className` is for, as the design system states them on the prop. `DSSurface`
@@ -211,8 +211,8 @@ export function lookOf(written: string): Look | null {
   if (/^-?p[xytrblse]?-/.test(name)) return "padding";
   if (/^(gap(-[xy])?|space-[xy])-/.test(name)) return "gap";
   if (/^rounded(-|$)/.test(name)) return "radius";
-  if (/^bg-/.test(name) && !/^bg-(cover|contain|center|no-repeat|repeat|fixed|local|scroll|clip-|origin-|none|gradient-|left|right|top|bottom|auto)/.test(name)) return "colour";
-  if (/^text-/.test(name) && !TEXT_NOT_COLOUR.test(name)) return "colour";
-  if (new RegExp(`^(border(-[xytrblse])?|ring|outline|fill|stroke|divide)-(${COLOURS})(-|/|$)`).test(name)) return "colour";
-  return /^(border(-[xytrblse])?|ring|fill|stroke)-\[(#|rgb|hsl|var\()/.test(name) ? "colour" : null;
+  if (/^bg-/.test(name) && !/^bg-(cover|contain|center|no-repeat|repeat|fixed|local|scroll|clip-|origin-|none|gradient-|left|right|top|bottom|auto)/.test(name)) return "color";
+  if (/^text-/.test(name) && !TEXT_NOT_COLOR.test(name)) return "color";
+  if (new RegExp(`^(border(-[xytrblse])?|ring|outline|fill|stroke|divide)-(${COLORS})(-|/|$)`).test(name)) return "color";
+  return /^(border(-[xytrblse])?|ring|fill|stroke)-\[(#|rgb|hsl|var\()/.test(name) ? "color" : null;
 }

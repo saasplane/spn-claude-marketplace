@@ -20,6 +20,7 @@ import {
   strayLevels, strayNotes, suggestionsFileOf, readJson, readArc, workstreamsOf, previewWithStatus, builtOf,
   holdsArcEntries, localLinks, planRowOf, previewHrefOf, previewOwners, slotsIn, whatEntryOf, whatId, whatRange, workstreamName,
 } from "../lib/workstream.ts";
+import { arcFromWire } from "../lib/workstream-wire.ts";
 import { ARC_ID, WORK, DONE_STATES, arcFaults, factFaults, findingFaults, type Finding as ReviewFinding, sheetFaults, logFaults, questionFaults, cardName, subjectFault, suggestionFaults, type ArcData, type ArcRow, type Fact } from "../lib/workstream-schema.ts";
 
 export type Finding = { workstream: string; arc: string | null; check: string; message: string };
@@ -496,7 +497,7 @@ export function checkWorkstream(ws: string): Finding[] {
   const text = page ? readFileSync(page, "utf8") : "";
   const owners = previewOwners(ws);
   for (const arc of arcIdsOf(ws)) {
-    const raw = readJson(stateFileOf(ws, arc));
+    const raw = arcFromWire(readJson(stateFileOf(ws, arc)));
     const faults = raw === null ? [`arcs/${arc}/state.json is not JSON`] : arcFaults(raw, `arcs/${arc}/state.json`);
     out.push(...faults.map(say(arc, "schema")));
     out.push(...linesFindings(logFileOf(ws, arc), `arcs/${arc}/${LOG_FILE}`, logFaults).map(say(arc, "schema")));

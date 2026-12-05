@@ -1306,11 +1306,11 @@
             },
             {
               "condition": "One piece, read whole",
-              "instead": "BLOG_ARTICLE"
+              "instead": "BLOG_TOPIC"
             },
             {
               "condition": "Every piece of one category, narrowed by tags",
-              "instead": "BLOG_CATEGORY"
+              "instead": "BLOG_GROUP"
             },
             {
               "condition": "The reader types words to find a piece",
@@ -1407,7 +1407,7 @@
         "level": "2"
       },
       {
-        "code": "BLOG_CATEGORY",
+        "code": "BLOG_GROUP",
         "title": "Blog category",
         "description": "The category → its smaller categories → every piece of it, narrowed → where to read next",
         "guidance": {
@@ -1428,11 +1428,11 @@
             },
             {
               "condition": "One piece, read whole",
-              "instead": "BLOG_ARTICLE"
+              "instead": "BLOG_TOPIC"
             }
           ],
           "rules": [],
-          "why": "the developer, 2026-11-26/27: the approved MARKETING final list (chat turn 2026-11-26T15:42:26Z and the decided lines of the log after 2026-11-26T17:46); Q103 A, log 2026-11-26T17:46+05:30; log 2026-11-26T18:32+05:30: a category shows its smaller categories as doors (picture tiles) or as shelves, then the results section; log 2026-11-26T21:04+05:30: BLOG_CATEGORY's search box opens BLOG_SEARCH"
+          "why": "the developer, 2026-11-26/27: the approved MARKETING final list (chat turn 2026-11-26T15:42:26Z and the decided lines of the log after 2026-11-26T17:46); Q103 A, log 2026-11-26T17:46+05:30; log 2026-11-26T18:32+05:30: a category shows its smaller categories as doors (picture tiles) or as shelves, then the results section; log 2026-11-26T21:04+05:30: BLOG_GROUP's search box opens BLOG_SEARCH"
         },
         "config": {
           "mtype": "PAGES"
@@ -1522,7 +1522,7 @@
         "level": "2 OR DEEPER"
       },
       {
-        "code": "BLOG_ARTICLE",
+        "code": "BLOG_TOPIC",
         "title": "Blog article",
         "description": "The title, who wrote it and when → the reading → where next",
         "guidance": {
@@ -1626,7 +1626,7 @@
           "notWhen": [
             {
               "condition": "The reader browses one category",
-              "instead": "BLOG_CATEGORY"
+              "instead": "BLOG_GROUP"
             },
             {
               "condition": "The reader wants the blog as a whole",
@@ -1634,7 +1634,7 @@
             },
             {
               "condition": "One piece, read whole",
-              "instead": "BLOG_ARTICLE"
+              "instead": "BLOG_TOPIC"
             }
           ],
           "rules": [],
@@ -1659,7 +1659,7 @@
             "field": "the words the reader typed stay in the search field, with the count of matches",
             "tabs": "tabs by kind where the blog has them: posts, authors, tags, each with its count",
             "overlay": "a blog served by a tool that searches in an overlay keeps the overlay; the kind says what the results must give",
-            "opens": "BLOG_CATEGORY's search box opens this page"
+            "opens": "BLOG_GROUP's search box opens this page"
           }
         },
         "style": {
@@ -5269,7 +5269,7 @@
           },
           "headings": "ITS_OWN_HEADINGS_AT_ITS_SIDE_IN_THE_CONTENT",
           "on": [
-            "BLOG_ARTICLE",
+            "BLOG_TOPIC",
             "REFERENCE",
             "CHANGELOG",
             "COMMON_POLICY"

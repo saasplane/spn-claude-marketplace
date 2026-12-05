@@ -22,11 +22,16 @@ export const usage = "<CATEGORY> [<PART>] [<KIND>] [--case <CASE>] [--json]";
 
 export const CATALOGUE = CATALOGUE_FOLDER;
 
-type Case = { code: string; when?: string; units?: unknown; placement?: unknown; style?: unknown; status?: string; why?: string };
+/** A note on a field, as the catalogue types it: words in `value`, a list in `values`, an object in `data`; the others are empty. */
+type Note = { on: string; value: string | null; values: unknown[]; data: unknown };
+type Region = { code: string; order: Array<{ kind: string; case: string | null } | string> };
+/** A kind's or a case's placement and style: the fields their part types, `notes` for what a field holds in another shape, and on an app page `regions`. */
+type Fields = Record<string, unknown> & { notes?: Note[]; regions?: Region[] };
+type Case = { code: string; when?: string; units?: unknown; placement?: Fields; style?: Fields; status?: string; why?: string };
 type Kind = {
   code: string; title: string; description: string; status: string;
   guidance?: { for?: { persons?: string[] }; chooseWhen?: string; rules?: string[] };
-  config?: unknown; units?: unknown; placement?: unknown; style?: unknown;
+  config?: unknown; units?: unknown; placement?: Fields; style?: Fields;
   order?: unknown; level?: unknown; cases?: Case[]; defaultCase?: string;
 };
 type CategoryInfo = { family: string; person: string; description: string };
@@ -48,7 +53,7 @@ export function specsRoot(): string {
 
 /**
  * The catalogue the plugin carries. As the book writes it (units as one list, placement and style in their typed fields
- * with notes) for `catalogue show`; or, for the drawing, in the older shape it reads a kind by: units by role, notes by key.
+ * with notes `{ on, value, values, data }`, an app page's `regions`) for `catalogue show`; or, for the drawing, in the older shape it reads a kind by: units by role, notes by key.
  */
 export function readCarriedCatalogue(folder: string = join(specsRoot(), CATALOGUE), legacy = true): Catalogue | null {
   const read = readCatalogueFolder(folder);

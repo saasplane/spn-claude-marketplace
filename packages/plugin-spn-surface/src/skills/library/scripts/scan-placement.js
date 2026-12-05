@@ -1,4 +1,4 @@
-// The scan before a publish, part 3 of 4: the properties a unit has and what the page draws of them.
+// The scan before a publish, part 2 of 4: where things stand in their sections.
 //
 // Passed to the Figma connector's `use_figma` as it is. A plain script with top-level `await` and `return`, no
 // wrapper. Fill INPUTS, change nothing else. Never writes to the file. It is one part of the scan before a publish:
@@ -13,21 +13,14 @@
 //   (The connector refuses a returned value over 20,480 bytes: `answerBytes` stays 18000 or under. The lists give up
 //   items, down to 3 and then to counts alone, the counts always whole; `shortened` says what was left out.)
 //
-// Holds: propertyNotDrawn, propertyClearedByNameAlone, behaviourNamesHeldProperty.
-//          These do not block: propertyClearedByNameAlone, behaviourNamesHeldProperty. The answer's `propertyChecks` says `run`, or
-//          `skipped: ...` on a page that is not in sections.
+// Holds: topLevelPairsMeeting, strays, outsideUnitSection, childOutsideSection, topLevelNotSection, meetingInSection, sectionOutOfOrder, usagesWithoutCaption, partSectionTooWide.
+//          These do not block: usagesWithoutCaption, partSectionTooWide.
 //
-// `propertyNotDrawn` blocks: it names each BOOLEAN, INSTANCE_SWAP and TEXT property of a unit (a part too) that nothing on the
-// page draws off its default and that the unit's header does not name after `behaviour: ` (a note of the header, such as
-// `behaviour: collapsible, sticky` on its last line), with the unit, property, type and default. A property is drawn when an instance of the
-// unit outside its set holds it off its default, or when a case of the unit's sheet (or a loose case component in its section)
-// is named for it, `<property>=`. A swap named `startIcon` is judged with the boolean `withStartIcon` of the unit. An instance that
-// stands inside a set or lone component of any unit draws nothing. A case's name counts for a property only where the case
-// holds no instance of the unit (an instance speaks for itself); a loose case component is credited to the unit it belongs to
-// (the unit of an instance in it, a unit named by a layer in it, else the one unit of its section).
-// `behaviourNamesHeldProperty` follows the book: a property of behaviour changes nothing a person can see, so it has nothing to
-// draw and the unit's set does not hold it, and the header names it in the `behaviour:` clause. A name in the clause that the
-// set DOES hold as a property is the finding, because a held property is drawn and is not behaviour.
+// `childOutsideSection` names each child that lies beyond its section's box (by its box or by what it draws) by more than
+// 1 px, with the side and the px. `partSectionTooWide` names a part's section with more than the padding empty at its right,
+// the content measured as the arranging measures it: each child's right edge and what it draws beyond that edge. `unitsWithoutUsage`
+// blocks: it names each top-level unit with no usage (a part owes none; a unit drawn as cases alone, with no component in
+// its section, takes its first case for its usage).
 //
 // Boxes are [x, y, width, height], in the page's coordinates (a node's own x and y plus the origins of the
 // sections above it). A node is one of: a section, a set, a component, a sheet (a frame named `<unit> cases`), a
@@ -60,7 +53,7 @@ const MAIN_SECTIONS = ["Usage", "Sizes", "Levels", "Colors", "Looks", "Content",
 // A text that names a value, a group or a caption of a table: `column · `, `row · `, `group · ` and `caption · `, beside `label · `.
 const VALUE_LABEL = /^(column|row|group|caption) · /;
 const UNIT_SEPARATOR = " — ";
-const BEHAVIOUR_NOTE = /^behaviour(?: \(web only\))?: /i;
+const BEHAVIOR_NOTE = /^behaviou?r(?: \(web only\))?: /i;
 const LAYOUT_NAMESPACE = "saasplane";
 const LAYOUT_KEY = "layout";
 const LAYOUT_SHAPES = ["set", "one component", "no set of versions, shown as cases"];
@@ -72,23 +65,23 @@ const UNIT_LIKE = /^\.?[A-Z][A-Za-z0-9.]*[a-z][A-Za-z0-9.]*( cases)?$/;
 // A header, in the book's form: the unit's name; on the line under it, what the unit is in one line; then
 // `behaviour: ` and the props that change only how the unit behaves. A header holds no layout: a header that still
 // carries the old layout clauses (`<unit> — <line> · rows: …`) is reported, and nothing is read from them. A Core
-// file's header reads `<group> — <line>`, with no layout. Returns { unit, line, behaviour, error }.
+// file's header reads `<group> — <line>`, with no layout. Returns { unit, line, behavior, error }.
 function parseHeader(text) {
   const lines = text.split("\n").map((line) => line.trim()).filter((line) => line.length > 0);
-  if (lines.length === 0) return { unit: null, line: null, behaviour: [], error: "the header is empty" };
+  if (lines.length === 0) return { unit: null, line: null, behavior: [], error: "the header is empty" };
   const cut = lines[0].indexOf(UNIT_SEPARATOR);
   const unit = cut > 0 ? lines[0].slice(0, cut) : lines[0];
   const rest = cut > 0 ? [lines[0].slice(cut + UNIT_SEPARATOR.length), ...lines.slice(1)] : lines.slice(1);
   if (rest.some((line) => OLD_LAYOUT_CLAUSE.test(line))) {
-    return { unit, line: null, behaviour: [], error: "the header states a layout: a header holds the unit's name, its one line and its `behaviour:` note, and the layout is the section's plugin data" };
+    return { unit, line: null, behavior: [], error: "the header states a layout: a header holds the unit's name, its one line and its `behaviour:` note, and the layout is the section's plugin data" };
   }
-  const note = rest.find((line) => BEHAVIOUR_NOTE.test(line));
-  const behaviour = note ? note.replace(BEHAVIOUR_NOTE, "").split(", ").map((name) => name.trim()).filter((name) => name.length > 0) : [];
-  return { unit, line: rest.find((line) => !BEHAVIOUR_NOTE.test(line)) ?? null, behaviour, error: null };
+  const note = rest.find((line) => BEHAVIOR_NOTE.test(line));
+  const behavior = note ? note.replace(BEHAVIOR_NOTE, "").split(", ").map((name) => name.trim()).filter((name) => name.length > 0) : [];
+  return { unit, line: rest.find((line) => !BEHAVIOR_NOTE.test(line)) ?? null, behavior, error: null };
 }
 
 // The layout a unit's section keeps as shared plugin data (`saasplane`, `layout`): { shape, tables, default, cases,
-// behaviour }, each table a `caption`, `rowGroups` and `columnGroups`, each group a `prop` and its `values` in the
+// behavior }, each table a `caption`, `rowGroups` and `columnGroups`, each group a `prop` and its `values` in the
 // order they run, the default first. A script reads the layout here and never from a label's text. Returns
 // { layout, error }, where a section that holds none answers `layout: null` and says so.
 function layoutOf(section) {
@@ -101,7 +94,7 @@ function layoutOf(section) {
   if (tables.some((table) => typeof table?.caption !== "string" || !Array.isArray(table.rowGroups) || !Array.isArray(table.columnGroups) || [...table.rowGroups, ...table.columnGroups].some(bad))) {
     return { layout: null, error: "a table of the layout lacks its caption, a group, or a group's prop or values" };
   }
-  return { layout: { shape: data.shape, tables, default: data.default ?? {}, cases: data.cases ?? [], behaviour: data.behaviour ?? [] }, error: null };
+  return { layout: { shape: data.shape, tables, default: data.default ?? {}, cases: data.cases ?? [], behavior: data.behavior ?? data.behaviour ?? [] }, error: null };
 }
 
 // The values a label marks as the default: each is the candidates for the value before the mark, the whole
@@ -247,18 +240,18 @@ const inside = (point, spans) => spans.some(([start, end]) => point >= start && 
 // A row or column label names values only. It belongs to the row (or column) of one set that it sits by:
 // its centre lies inside that row's own span in the set, and it stands beside the set, within `labelReach`.
 function tieOfValueLabel(entry) {
-  const centreX = entry.box[0] + entry.box[2] / 2;
-  const centreY = entry.box[1] + entry.box[3] / 2;
+  const centerX = entry.box[0] + entry.box[2] / 2;
+  const centerY = entry.box[1] + entry.box[3] / 2;
   let best = null;
   for (const candidate of sets) {
     const { rows, columns } = spansOfSet(candidate);
     const [setX, setY, setWidth, setHeight] = candidate.box;
     const beside = Math.max(setX - (entry.box[0] + entry.box[2]), entry.box[0] - (setX + setWidth));
     const above = Math.max(setY - (entry.box[1] + entry.box[3]), entry.box[1] - (setY + setHeight));
-    if (beside >= 0 && beside <= INPUTS.labelReach && inside(centreY, rows) && (best === null || beside < best.gap)) {
+    if (beside >= 0 && beside <= INPUTS.labelReach && inside(centerY, rows) && (best === null || beside < best.gap)) {
       best = { axis: "row", gap: beside, name: candidate.node.name, setId: candidate.node.id };
     }
-    if (above >= 0 && above <= INPUTS.labelReach && inside(centreX, columns) && (best === null || above < best.gap)) {
+    if (above >= 0 && above <= INPUTS.labelReach && inside(centerX, columns) && (best === null || above < best.gap)) {
       best = { axis: "column", gap: above, name: candidate.node.name, setId: candidate.node.id };
     }
   }
@@ -305,120 +298,137 @@ function unitOfUsage(node) {
 const unitEntries = entries.filter((entry) => entry.kind === "set" || (entry.kind === "component" && !isCaseEntry(entry)));
 // ---- the page's reading: end
 
-const propertyName = (key) => key.replace(/#.*$/, "");
-function definitionsOf(node) {
-  try { return node.componentPropertyDefinitions ?? {}; } catch { return {}; }
-}
+const PART = "placement";
+const NOT_BLOCKING = ["usagesWithoutCaption", "partSectionTooWide"];
+const SCAN_FACTS = {};
+// The distances of a section (the book's table): the padding, the gap a caption may stand above its usage, the edge a caption may be off.
+const SECTION_PADDING = 80;
+const CAPTION_REACH = 48;
+const CAPTION_EDGE = 2;
+// A child may lie this far (px) beyond its section's box before it is named: the sums of fractional origins.
+const OUTSIDE_TOLERANCE = 1;
 
-const PART = "properties";
-const NOT_BLOCKING = ["propertyClearedByNameAlone", "behaviourNamesHeldProperty"];
-const SCAN_FACTS = { propertyChecks: form === "sections" ? "run" : `skipped: the page is ${form}, and the property checks read only a page in sections` };
-const DRAWABLE_TYPES = ["BOOLEAN", "INSTANCE_SWAP", "TEXT"];
+const meets = (first, second) =>
+  first[0] < second[0] + second[2] && second[0] < first[0] + first[2] &&
+  first[1] < second[1] + second[3] && second[1] < first[1] + first[3];
 
-const unitOfComponent = new Map();
-for (const { node } of unitEntries) for (const component of node.type === "COMPONENT_SET" ? node.children : [node]) unitOfComponent.set(component.id, node);
-const unitNodeIds = new Set(unitEntries.map((entry) => entry.node.id));
-function isInsideAUnit(node) {
-  for (let up = node.parent; up; up = up.parent) if (unitNodeIds.has(up.id)) return true;
-  return false;
-}
-// For each unit, the names of its boolean, swap and text properties that an instance on the page holds at a value other
-// than the default. An instance that stands inside any unit's set or lone component draws nothing: it is a part of that
-// unit's own drawing. The main component is read the way a page that loads on demand allows.
-async function drawnByInstances() {
-  const definitionsOfUnit = new Map();
-  const drawn = new Map();
-  for (const { node } of unitEntries) {
-    drawn.set(node.id, new Set());
-    definitionsOfUnit.set(node.id, definitionsOf(node));
-  }
-  for (const instance of page.findAllWithCriteria({ types: ["INSTANCE"] })) {
-    const main = await instance.getMainComponentAsync();
-    const unit = main ? unitOfComponent.get(main.id) : undefined;
-    if (unit === undefined || isInsideAUnit(instance)) continue;
-    const definitions = definitionsOfUnit.get(unit.id);
-    for (const [key, held] of Object.entries(instance.componentProperties ?? {})) {
-      const definition = definitions[key];
-      if (definition && DRAWABLE_TYPES.includes(definition.type) && held.value !== definition.defaultValue) drawn.get(unit.id).add(propertyName(key));
+// Pairs that meet, found by sorting on x and comparing only the nodes whose x ranges overlap.
+function pairsThatMeet(entries) {
+  const sorted = [...entries].sort((first, second) => first.box[0] - second.box[0]);
+  const pairs = [];
+  for (let at = 0; at < sorted.length; at += 1) {
+    const right = sorted[at].box[0] + sorted[at].box[2];
+    for (let next = at + 1; next < sorted.length && sorted[next].box[0] < right; next += 1) {
+      if (meets(sorted[at].box, sorted[next].box)) pairs.push([sorted[at].id, sorted[next].id]);
     }
   }
-  return drawn;
+  return pairs;
 }
-// What each case holds: the units of the instances in it (the case itself or a layer of it; an instance is not entered), and
-// the unit a layer of it is named for. A case is a child of a sheet, or a loose case component.
-async function readCase(root, sectionUnits) {
-  const holds = new Set();
-  const named = [];
-  const walk = async (node, isRoot) => {
-    if (!isRoot) {
-      for (const unit of sectionUnits) if (node.name === unit.node.name || node.name.startsWith(unit.node.name + " ")) named.push(unit);
-    }
-    if (node.type === "INSTANCE") {
-      const main = await node.getMainComponentAsync();
-      const unit = main ? unitOfComponent.get(main.id) : undefined;
-      if (unit !== undefined) holds.add(unit.id);
-      return;
-    }
-    for (const child of node.children ?? []) await walk(child, false);
+
+const rectOfBox = (box) => ({ x: box[0], y: box[1], width: box[2], height: box[3] });
+// How far `drawn` reaches beyond `room` (both { x, y, width, height } in page coordinates): the side that reaches
+// furthest and by how many px, or null when no side reaches past the tolerance.
+function overshoot(room, drawn) {
+  const by = {
+    left: room.x - drawn.x,
+    top: room.y - drawn.y,
+    right: drawn.x + drawn.width - (room.x + room.width),
+    bottom: drawn.y + drawn.height - (room.y + room.height),
   };
-  await walk(root, true);
-  named.sort((first, second) => second.node.name.length - first.node.name.length);
-  return { holds, named: named[0] ?? null };
+  const [side, px] = Object.entries(by).sort((first, second) => second[1] - first[1])[0];
+  return px > OUTSIDE_TOLERANCE ? { side, px: Math.round(px * 100) / 100 } : null;
 }
-async function readCases() {
-  const readings = new Map();
-  for (const entry of entries) {
-    const isLoose = entry.kind === "component" && CASE_NAME.test(entry.node.name);
-    if (entry.kind !== "sheet" && !isLoose) continue;
-    const sectionUnits = unitEntries.filter((unit) => unit.parentId === entry.parentId);
-    for (const node of isLoose ? [entry.node] : entry.node.children.filter((child) => !isSheetLabel(child))) readings.set(node, await readCase(node, sectionUnits));
-  }
-  return readings;
+
+// How far what a node draws reaches beyond its box on the right, in whole px (the way the arranging reads it).
+function drawnRightOf(node) {
+  if (node.type === "TEXT" || node.type === "SECTION") return 0;
+  const drawn = node.absoluteRenderBounds;
+  const box = node.absoluteBoundingBox;
+  if (!drawn || !box) return 0;
+  const over = drawn.x + drawn.width - box.x - box.width;
+  return over > 0.5 ? Math.ceil(over) : 0;
 }
-const drawnOffDefault = form === "sections" ? await drawnByInstances() : new Map();
-const caseReadings = form === "sections" ? await readCases() : new Map();
 
 async function scanFindings() {
-  const propertyNotDrawn = [];
-  const propertyClearedByNameAlone = [];
-  const behaviourNamesHeldProperty = [];
-  for (const unit of form === "sections" ? unitEntries : []) {
-    const definitions = Object.entries(definitionsOf(unit.node)).map(([key, definition]) => ({ name: propertyName(key), definition }));
-    const header = labelEntries.find((label) => label.part === "header" && label.unit === unit.node.name && label.entry.parentId === unit.parentId);
-    // The `behaviour:` note is the one note a script reads on the canvas: the header's last line.
-    const behaviour = header ? parseHeader(header.text).behaviour : [];
-    // A case's name credits a property only where the case holds no instance of the unit: an instance speaks for itself,
-    // and the page's instances are read above. A loose case component belongs to one unit, not to every unit of its section.
-    const sectionUnits = unitEntries.filter((one) => one.parentId === unit.parentId);
-    const namedByCases = new Set();
-    for (const candidate of entries.filter((one) => one.parentId === unit.parentId)) {
-      const isOwnSheet = candidate.kind === "sheet" && candidate.node.name === unit.node.name + SHEET_SUFFIX;
-      const isLooseCase = candidate.kind === "component" && CASE_NAME.test(candidate.node.name);
-      if (!isOwnSheet && !isLooseCase) continue;
-      for (const caseNode of isOwnSheet ? candidate.node.children.filter((child) => !isSheetLabel(child)) : [candidate.node]) {
-        const reading = caseReadings.get(caseNode);
-        if (reading === undefined || reading.holds.has(unit.node.id)) continue;
-        const belongs = !isLooseCase || (reading.holds.size > 0 ? false : reading.named !== null ? reading.named === unit : sectionUnits.length === 1);
-        if (!belongs) continue;
-        for (const cell of caseNode.name.split(", ")) if (cell.includes("=")) namedByCases.add(cell.slice(0, cell.indexOf("=")).trim());
-      }
-    }
-    const drawn = (name) => (drawnOffDefault.get(unit.node.id)?.has(name) ?? false) || behaviour.includes(name);
-    const booleans = definitions.filter((one) => one.definition.type === "BOOLEAN").map((one) => one.name);
-    for (const { name, definition } of definitions.filter((one) => DRAWABLE_TYPES.includes(one.definition.type))) {
-      // a swap is judged with the boolean that turns it on: `startIcon` with `withStartIcon`
-      const partner = `with${name.charAt(0).toUpperCase()}${name.slice(1)}`;
-      const names = definition.type === "INSTANCE_SWAP" && booleans.includes(partner) ? [name, partner] : [name];
-      if (names.some(drawn)) continue;
-      const item = { unit: unit.node.name.slice(0, 80), id: unit.node.id, property: name.slice(0, 80), type: definition.type, default: String(definition.defaultValue).slice(0, 40), in: unit.parentId };
-      if (names.some((one) => namedByCases.has(one))) propertyClearedByNameAlone.push(item);
-      else propertyNotDrawn.push(item);
-    }
-    for (const name of behaviour.filter((one) => definitions.some((known) => known.name === one))) {
-      behaviourNamesHeldProperty.push({ unit: unit.node.name.slice(0, 80), id: unit.node.id, name: name.slice(0, 80), in: unit.parentId });
+  const topLevelPairs = pairsThatMeet(topLevel.map((entry) => ({ id: entry.node.id, box: entry.box })));
+  const strays = topLevel.filter((entry) => entry.kind === "other")
+    .map((entry) => ({ id: entry.node.id, nodeType: entry.node.type, name: entry.node.name }));
+  // The unit that a thing names must stand in the same section as the thing: a header, a row or column label,
+  // a sheet of cases and a usage are the unit's own.
+  const outsideUnitSection = [];
+  for (const entry of entries.filter((candidate) => ["sheet", "usage", "label"].includes(candidate.kind))) {
+    const name = entry.kind === "sheet" ? entry.node.name.slice(0, -SHEET_SUFFIX.length)
+      : entry.kind === "usage" ? unitOfUsage(entry.node) : labelOf.get(entry).unit;
+    const owner = unitEntryByName.get(name);
+    if (owner && owner !== entry && owner.parentId !== entry.parentId) {
+      outsideUnitSection.push({ id: entry.node.id, kind: entry.kind, unit: name, in: entry.parentId, unitIn: owner.parentId });
     }
   }
-  return { propertyNotDrawn, propertyClearedByNameAlone, behaviourNamesHeldProperty };
+  // A section does not clip, so a child can lie outside the white box and still be its child. Each direct child of
+  // each section, at any depth, must lie wholly inside the section's box, by its box and by what it draws.
+  const childOutsideSection = [];
+  if (form === "sections") {
+    for (const owner of entries.filter((candidate) => candidate.kind === "section")) {
+      const room = owner.node.absoluteBoundingBox ?? rectOfBox(owner.box);
+      for (const child of entries.filter((candidate) => candidate.holder === owner.node)) {
+        const drawn = [
+          ["box", child.node.absoluteBoundingBox ?? rectOfBox(child.box)],
+          // a SECTION has no render bounds and Figma throws on the read, so a section is judged by its box alone
+          ["render", child.node.type === "SECTION" ? null : child.node.absoluteRenderBounds ?? null],
+        ];
+        let worst = null;
+        for (const [bounds, rect] of drawn) {
+          const found = rect === null ? null : overshoot(room, rect);
+          if (found !== null && (worst === null || found.px > worst.px)) worst = { ...found, bounds };
+        }
+        if (worst !== null) childOutsideSection.push({ child: child.node.id, name: child.node.name.slice(0, 80), section: owner.node.id, side: worst.side, px: worst.px, bounds: worst.bounds });
+      }
+    }
+  }
+  // A usage's caption stands directly above it, level at the left edge, within the reach of the section's distances. A usage in a
+  // cell of the arranged form is captioned by a text of the cell above it.
+  const usagesWithoutCaption = entries.filter((entry) => entry.kind === "usage" && entry.node.type !== "TEXT" && entry.parentId !== null &&
+    !(entry.holder.name.startsWith("cell · ") && entry.holder.children.some((child) => child.type === "TEXT" && child.y < entry.node.y)) &&
+    !entries.some((caption) => caption.kind === "usage" && caption.node.type === "TEXT" && caption.parentId === entry.parentId &&
+      Math.abs(caption.box[0] - entry.box[0]) <= CAPTION_EDGE && caption.box[1] + caption.box[3] <= entry.box[1] + CAPTION_EDGE &&
+      entry.box[1] - (caption.box[1] + caption.box[3]) <= CAPTION_REACH))
+    .map((entry) => ({ id: entry.node.id, name: entry.node.name.slice(0, 80), in: entry.parentId }));
+  // A part's section is as wide as its content and its padding, the content judged by what it draws as well as by its box (the book:
+  // "A thing MUST be given room for what it draws", and the section "is as large as its content and its padding"); a top-level
+  // section is as wide as the widest of the page. the arranging reads a part's section the same way.
+  const partSectionTooWide = entries.filter((entry) => entry.kind === "section" && entry.depth > 0).map((entry) => {
+    const children = entries.filter((child) => child.holder === entry.node);
+    const right = Math.max(0, ...children.map((child) => child.node.x + child.node.width + drawnRightOf(child.node)));
+    return { id: entry.node.id, name: entry.node.name.slice(0, 80), emptyAtRight: Math.round((entry.node.width - right) * 100) / 100, children: children.length };
+  }).filter((one) => one.children > 0 && one.emptyAtRight > SECTION_PADDING + OUTSIDE_TOLERANCE)
+    .map(({ id, name, emptyAtRight }) => ({ id, name, emptyAtRight }));
+  const topLevelNotSection = form === "sections"
+    ? topLevel.filter((entry) => entry.kind !== "section").map((entry) => ({ id: entry.node.id, nodeType: entry.node.type, name: entry.node.name }))
+    : [];
+  // Pieces that meet are found among the children of one holder: a section, or a frame of the arranged form.
+  const holderIds = [...new Set(entries.map((entry) => entry.holder?.id ?? null).filter((id) => id !== null))];
+  const meetingInSection = holderIds.flatMap((at) => pairsThatMeet(
+    entries.filter((entry) => entry.holder?.id === at).map((entry) => ({ id: entry.node.id, box: entry.box })))
+    .map((pair) => ({ section: at, pair })));
+  // A unit's section, from the top: the header, then the body, whose sections stand in Main's order (Usage, Sizes, Levels, Colors,
+  // Looks, Content, Data, States, Parts). Read by the top of each; a piece that stands above one that Main puts before it is named.
+  const sectionOutOfOrder = [];
+  const orderOf = (name) => MAIN_SECTIONS.indexOf(name.replace(/^section · /, ""));
+  for (const body of entries.filter((entry) => entry.kind === "wrapper" && entry.node.name.startsWith("body · "))) {
+    const header = entries.find((entry) => entry.kind === "label" && entry.parentId === body.parentId && entry.node.name.startsWith(HEADER_PREFIX));
+    if (header && header.box[1] > body.box[1]) sectionOutOfOrder.push({ section: body.parentId, id: header.node.id, name: header.node.name.slice(0, 80), band: "header", standsBelow: "body" });
+    let deepest = -1;
+    for (const one of entries.filter((entry) => entry.holder === body.node && entry.kind === "wrapper" && orderOf(entry.node.name) >= 0).sort((first, second) => first.box[1] - second.box[1])) {
+      const at = orderOf(one.node.name);
+      if (at < deepest) sectionOutOfOrder.push({ section: body.parentId, id: one.node.id, name: one.node.name.slice(0, 80), band: MAIN_SECTIONS[at], standsBelow: MAIN_SECTIONS[deepest] });
+      deepest = Math.max(deepest, at);
+    }
+  }
+
+  return {
+    topLevelPairsMeeting: topLevelPairs.map((pair) => ({ pair })), strays, topLevelNotSection, meetingInSection, sectionOutOfOrder,
+    outsideUnitSection, childOutsideSection, usagesWithoutCaption, partSectionTooWide,
+  };
 }
 
 const allFindings = await scanFindings();

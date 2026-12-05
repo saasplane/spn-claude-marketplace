@@ -49,7 +49,7 @@ import { randomBytes } from "node:crypto";
 import { appendLog, readSwitch, sessionDir, telemetryFolder } from "./debug-store.ts";
 import { isWorkspaceDevex, workstreamPrefixSource } from "./docs-tree.ts";
 import {
-  ARC_PATTERN, CHECK_PATTERN, NODE_PATTERN, PART_PATTERN, SPAppsTestBehaviourStatusType, SPAppsTestTierType, WORKSTREAM_PATTERN, SPDevExAgentHookVerdictType, SPDevExAgentSkillType,
+  eventValue, workHead, ARC_PATTERN, CHECK_PATTERN, NODE_PATTERN, PART_PATTERN, SPAppsTestBehaviourStatusType, SPAppsTestTierType, WORKSTREAM_PATTERN, SPDevExAgentHookVerdictType, SPDevExAgentSkillType,
   SPDevExAgentLensType, SPDevExAgentPanelVerdictType, SPDevExWorkspaceTelemetryEventType, SPDevExWorkspaceTelemetryRowType,
   SPDevExWorkspaceTelemetryVersionType, SPDevExWorkstreamWorkType, SPDevExStageType, held, known, stageOf,
 } from "./telemetry-values.ts";
@@ -58,7 +58,7 @@ const DEVEX = ".spndevex", LOG = "hooks.jsonl";
 const CARRIED = "tags.json";
 
 /** Every key each row carries, in the order it is written; a variant adds its own after them. */
-export const LINE_KEYS = ["v", "mtype", "id", "at", "ms", "event", "session", "agent", "workstream", "arc", "part", "skill", "stage",
+export const LINE_KEYS = ["v", "mtype", "id", "at", "ms", "event", "session", "agent", "workstream", "arcType", "arc", "part", "skill", "stage",
   "work", "retryOf"] as const;
 
 /** What a hook check decided: said nothing, added words to the context, or refused the call or held the turn. */
@@ -415,13 +415,13 @@ export function write(root: string | null, facts: Facts, entries: Entry[], cwd?:
     if (!entries.length) return;
     const dir = telemetryDir(root);
     if (!dir) return;
-    const event = known(SPDevExWorkspaceTelemetryEventType, facts.event);
+    const event = eventValue(facts.event);
     if (!event) return;
     let work: Work = { workstream: facts.workstream ?? null, arc: facts.arc ?? null, part: facts.part ?? null, skill: facts.skill ?? null };
     try { if (root) work = carryTags(root, facts); } catch { /* the call's own ids stand */ }
     const head = {
       session: facts.session ?? null, agent: facts.agent ?? null,
-      workstream: held(work.workstream, WORKSTREAM_PATTERN), arc: held(work.arc, ARC_PATTERN), part: held(work.part, PART_PATTERN),
+      ...workHead(work.workstream, work.arc), part: held(work.part, PART_PATTERN),
       skill: known(SPDevExAgentSkillType, work.skill), stage: known(SPDevExStageType, work.stage),
       work: known(SPDevExWorkstreamWorkType, facts.work) ?? workOfPart(held(work.part, PART_PATTERN)),
       retryOf: null,
@@ -440,7 +440,7 @@ export function write(root: string | null, facts: Facts, entries: Entry[], cwd?:
                                 exit: entry.exit ?? null })];
       return [JSON.stringify({ ...base, ...head, check,
                               verdict: VERDICTS[entry.verdict ?? "pass"], out: entry.out ?? null,
-                              pluginVersion: event === "SessionStart" && typeof facts.pluginVersion === "string" ? facts.pluginVersion : null })];
+                              pluginVersion: event === SPDevExWorkspaceTelemetryEventType.SESSION_START && typeof facts.pluginVersion === "string" ? facts.pluginVersion : null })];
     });
     if (lines.length) appendLog(join(dir, LOG), lines.join("\n"));
   } catch { /* a tool never fails because timing failed */ }
@@ -473,7 +473,7 @@ export function writePanel(root: string | null, facts: Facts, panel: { lens: str
       v: SPDevExWorkspaceTelemetryVersionType.V1, mtype: SPDevExWorkspaceTelemetryRowType.PANEL, id: rowId(), at: utcNow(ms), ms,
       event: SPDevExWorkspaceTelemetryEventType.SUBAGENT_STOP,
       session: facts.session ?? null, agent: facts.agent ?? null,
-      workstream: held(work.workstream, WORKSTREAM_PATTERN), arc: held(work.arc, ARC_PATTERN), part,
+      ...workHead(work.workstream, work.arc), part,
       skill: known(SPDevExAgentSkillType, work.skill), stage: known(SPDevExStageType, work.stage),
       work: known(SPDevExWorkstreamWorkType, facts.work) ?? workOfPart(part), retryOf: null,
       lens, verdict,
@@ -508,7 +508,7 @@ export function writeTest(root: string | null, facts: Facts, row: {
       v: SPDevExWorkspaceTelemetryVersionType.V1, mtype: SPDevExWorkspaceTelemetryRowType.TEST, id: rowId(), at: utcNow(ms), ms,
       event: SPDevExWorkspaceTelemetryEventType.COMMAND,
       session: facts.session ?? null, agent: facts.agent ?? null,
-      workstream: held(work.workstream, WORKSTREAM_PATTERN), arc: held(work.arc, ARC_PATTERN), part: held(work.part, PART_PATTERN),
+      ...workHead(work.workstream, work.arc), part: held(work.part, PART_PATTERN),
       skill: known(SPDevExAgentSkillType, work.skill), stage: known(SPDevExStageType, work.stage),
       work: SPDevExWorkstreamWorkType.TEST, retryOf: null,
       call: row.call, status: row.status === "SUCCESS" ? SPAppsTestBehaviourStatusType.SUCCESS : SPAppsTestBehaviourStatusType.FAILED,

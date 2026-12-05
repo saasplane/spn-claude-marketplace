@@ -219,7 +219,7 @@ one("a loose file moved into closed/ is not a scope finishing",
   const workedRoot = workspace("n006-cl-worked", files);
   const cheer = messageOf(hook(call(workedRoot, "PostToolUse", move), recording()));
   same("a call that worked writes its check's row under PostToolUse, and no whole-run line",
-    checkRows(workedRoot), ["PostToolUse closed NOTE"]);
+    checkRows(workedRoot), ["POST_TOOL_USE closed NOTE"]);
   same("and the close is still cheered", /1 row landed/.test(cheer), true);
   const offRoot = workspace("n006-cl-off", { [`.spndevex/${WORKSTREAMS}/closed/001-a-subject/a-subject-approach.html`]: files[`.spndevex/${WORKSTREAMS}/closed/001-a-subject/a-subject-approach.html`] });
   hook(call(offRoot, "PostToolUseFailure", move), recording());

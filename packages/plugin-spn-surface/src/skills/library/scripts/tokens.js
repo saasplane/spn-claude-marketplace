@@ -22,8 +22,8 @@ const INPUTS = {
 };
 
 const hexPart = (channel) => Math.round(channel * 255).toString(16).padStart(2, "0");
-const isColour = (value) => value !== null && typeof value === "object" && "r" in value && "g" in value && "b" in value;
-const toHex = (colour) => "#" + hexPart(colour.r) + hexPart(colour.g) + hexPart(colour.b) + hexPart(colour.a === undefined ? 1 : colour.a);
+const isColor = (value) => value !== null && typeof value === "object" && "r" in value && "g" in value && "b" in value;
+const toHex = (color) => "#" + hexPart(color.r) + hexPart(color.g) + hexPart(color.b) + hexPart(color.a === undefined ? 1 : color.a);
 
 const localCollections = await figma.variables.getLocalVariableCollectionsAsync();
 const localVariables = await figma.variables.getLocalVariablesAsync();
@@ -41,7 +41,7 @@ async function variableName(id) {
 
 async function valueOf(value) {
   if (value && typeof value === "object" && value.type === "VARIABLE_ALIAS") return { alias: await variableName(value.id) };
-  return isColour(value) ? toHex(value) : value;
+  return isColor(value) ? toHex(value) : value;
 }
 
 // The items, in order, each knowing where it belongs.

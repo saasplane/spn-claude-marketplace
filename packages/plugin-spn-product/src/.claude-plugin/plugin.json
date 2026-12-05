@@ -1,0 +1,8 @@
+{
+  "name": "spn-product",
+  "version": "0.159.0",
+  "description": "SaaS Plane product domain, stack-agnostic — what a product is, written before any code is. Three skills in the Ideate stage: brief researches a partner's industry lens by lens and writes it into the purpose part, shape writes a product's purpose, people, domains, journeys, requirements and goals in the workspace repository, and review reads that shape back against the book before Build takes the approved pages. The Product refs, and the few Analytics refs a goal's measure leans on. No commands and no hooks: the docs tooling stays spn-devex's. A ref reaches a session only when something names it.",
+  "author": {
+    "name": "SaaS Plane"
+  }
+}

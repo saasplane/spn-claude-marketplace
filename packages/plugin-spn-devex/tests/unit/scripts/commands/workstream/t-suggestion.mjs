@@ -5,6 +5,8 @@ import { join } from "node:path";
 import { CARD, cli, dataWorkspace, put } from "../../../../helpers/workstream-fixture.mjs";
 
 let total = 0, failed = 0;
+/** A suggestion's state, from either form: the record is written with `status` in capitals. */
+const stateOf = (one) => String(one?.state ?? one?.status ?? "").toLowerCase();
 const ok = (label, condition, detail = "") => {
   total += 1;
   if (condition) { console.log(`  PASS  ${label}`); return; }
@@ -24,10 +26,10 @@ console.log("=== parking takes the mark");
 {
   const parked = cli(root, ["workstream", "suggestion", "state", "031", "S1", "parked", "--changes-work", "--words", "waits for the next window"]);
   const one = lines(file).find((line) => line.id === "s1");
-  ok("[MKT.HOOKS.500] parking with --changes-work keeps the mark on the suggestion and parks it", parked.code === 0 && one.state === "parked" && one.changesWork === true, parked.out + JSON.stringify(one));
+  ok("[MKT.HOOKS.500] parking with --changes-work keeps the mark on the suggestion and parks it", parked.code === 0 && stateOf(one) === "parked" && one.changesWork === true, parked.out + JSON.stringify(one));
   const plain = cli(root, ["workstream", "suggestion", "state", "031", "S2", "parked"]);
   const two = lines(file).find((line) => line.id === "s2");
-  ok("[MKT.HOOKS.500] parking without the flag leaves no mark, so the start does not show it", plain.code === 0 && two.state === "parked" && two.changesWork === undefined, plain.out + JSON.stringify(two));
+  ok("[MKT.HOOKS.500] parking without the flag leaves no mark, so the start does not show it", plain.code === 0 && stateOf(two) === "parked" && two.changesWork === undefined, plain.out + JSON.stringify(two));
 }
 
 console.log("\n=== the mark goes only with parking");
@@ -35,7 +37,7 @@ console.log("\n=== the mark goes only with parking");
   const refused = cli(root, ["workstream", "suggestion", "state", "031", "S3", "dropped", "--changes-work"]);
   const three = lines(file).find((line) => line.id === "s3");
   ok("[MKT.HOOKS.500] red: --changes-work with any move but parked is refused and writes nothing",
-    refused.code !== 0 && refused.out.includes("--changes-work") && refused.out.includes("parked") && three.state === "raised" && three.changesWork === undefined, refused.out);
+    refused.code !== 0 && refused.out.includes("--changes-work") && refused.out.includes("parked") && stateOf(three) === "raised" && three.changesWork === undefined, refused.out);
 }
 
 console.log("\n=== a code suggestion that shows names cites the chapter it read");
@@ -64,7 +66,7 @@ console.log("\n=== a code suggestion that shows names cites the chapter it read"
   ok("[MKT.SCRIPTS.578] but an existing record read with no citation has no fault", suggestionFaults(old, "S9").length === 0, suggestionFaults(old, "S9").join("; "));
   put(root, ".spndevex/workstreams/open/031-probe/suggestions.jsonl", `${lines(file).concat([old]).map((one) => JSON.stringify(one)).join("\n")}\n`);
   const moved = cli(root, ["workstream", "suggestion", "state", "031", "S9", "parked"]);
-  ok("[MKT.SCRIPTS.578] and moving it on is never refused for the missing citation", moved.code === 0 && lines(file).find((one) => one.id === "s9")?.state === "parked", moved.out);
+  ok("[MKT.SCRIPTS.578] and moving it on is never refused for the missing citation", moved.code === 0 && lines(file).find((one) => one.id === "s9")?.status === "PARKED", moved.out);
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — workstream suggestion` : `\n  all ${total} passed — workstream suggestion`);

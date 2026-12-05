@@ -74,7 +74,7 @@ function sleep(ms: number): void {
  * Every file under `dir` fed into `hash`, sorted by relative path, as path, size and bytes.
  *
  * Content, never modification times: a `touch` changes nothing a tool reads, and two checkouts
- * holding the same bytes should share one verdict. Dot-files, `node_modules`, `.git` and `dist` are
+ * holding the same bytes should share one verdict. Dot-files, `node_modules`, `.git`, `dist`, `content` and `artifacts` are
  * skipped. Returns false when the walk passed `limit` files, which makes the subject uncacheable
  * rather than cached from a partial read.
  */
@@ -84,7 +84,7 @@ export function hashFiles(hash: ReturnType<typeof createHash>, dir: string, limi
     let entries: string[];
     try { entries = readdirSync(at); } catch { return true; }
     for (const entry of entries) {
-      if (entry.startsWith(".") || entry === "node_modules" || entry === "dist") continue;
+      if (entry.startsWith(".") || entry === "node_modules" || entry === "dist" || entry === "content" || entry === "artifacts") continue;
       const full = join(at, entry);
       let st;
       try { st = statSync(full); } catch { continue; }

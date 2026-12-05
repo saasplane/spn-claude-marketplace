@@ -36,7 +36,7 @@ console.log("=== a child's stop logs its turns under its agent id");
   const out = stop(root, { cwd: root, session_id: "s1", hook_event_name: "SubagentStop", agent_id: "a1", transcript_path: window, agent_transcript_path: child });
   const lines = existsSync(log) ? readFileSync(log, "utf8").trim().split("\n").map((line) => JSON.parse(line)) : [];
   check("the child's two turns are logged, once each, by message id, with the counts of the last line of each",
-    lines.length === 2 && lines.every((line) => line.v === 1 && line.mtype === "TURN" && line.event === "SubagentStop") && lines[0].id === "c1" && lines[0].tokens.out === 11 && lines[1].id === "c2" && lines[1].tokens.out === 20, JSON.stringify(lines));
+    lines.length === 2 && lines.every((line) => line.v === 1 && line.mtype === "TURN" && line.event === "SUBAGENT_STOP") && lines[0].id === "c1" && lines[0].tokens.out === 11 && lines[1].id === "c2" && lines[1].tokens.out === 20, JSON.stringify(lines));
   check("every line carries the child's agent id and the session", lines.every((line) => line.agent === "a1" && line.session === "s1"), JSON.stringify(lines));
   check("the window's own transcript is not read: its turn is not logged", !lines.some((line) => line.id === "w1"));
   check("the hook says nothing to the child", out === "");
@@ -82,11 +82,11 @@ console.log("\n=== a TURN row says the model, the model's own time and the work 
   const log = join(root, ".spndevex", ".debug", "telemetry", "usage.jsonl");
   const lines = readFileSync(log, "utf8").trim().split("\n").map((line) => JSON.parse(line));
   check("a row's keys are in the book's order",
-    lines.every((line) => Object.keys(line).join(",") === "v,mtype,id,at,ms,event,session,agent,workstream,arc,part,skill,stage,work,retryOf,model,tokens"), JSON.stringify(lines[0]));
+    lines.every((line) => Object.keys(line).join(",") === "v,mtype,id,at,ms,event,session,agent,workstream,arcType,arc,part,skill,stage,work,retryOf,model,tokens"), JSON.stringify(lines[0]));
   check("`model` is the reply's own", lines.map((line) => line.model).join() === "claude-sonnet-5-5,claude-sonnet-5-5", JSON.stringify(lines));
   check("`ms` runs from the line before the reply to the reply's first line", lines.map((line) => line.ms).join() === "3500,2250", JSON.stringify(lines));
-  check("[MKT.SCRIPTS.326] a helper launched for docs-spn-support-ts-2 reading N014's folder: its rows carry arc N012, that part, work DOCS and event SubagentStop",
-    lines.every((line) => line.arc === "N012" && line.part === "docs-spn-support-ts-2" && line.work === "DOCS" && line.workstream === ws && line.event === "SubagentStop"), JSON.stringify(lines));
+  check("[MKT.SCRIPTS.326] a helper launched for docs-spn-support-ts-2 reading N014's folder: its rows carry arc N012, that part, work DOCS and event SUBAGENT_STOP",
+    lines.every((line) => line.arc === 12 && line.part === "docs-spn-support-ts-2" && line.work === "DOCS" && line.workstream === Number(ws.slice(0, 3)) && line.event === "SUBAGENT_STOP"), JSON.stringify(lines));
   check("[MKT.SCRIPTS.326] a row holds no `row`, `order` or `turn` field", lines.every((line) => !("row" in line) && !("order" in line) && !("turn" in line)));
 }
 
@@ -109,19 +109,19 @@ console.log("\n=== a review panel's stop writes one PANEL row (RULE.DEVEX.WORKSP
     return { root, rows, out };
   };
   const a = setup("panel-meta", { prompt: "Convene the architect lens on 031-probe/N001 for the release part release-spn-foundation-1.", reply: "Pass with advice\n\nRename the helper." });
-  check("[MKT.HOOKS.439] a panel known by the agentType in the meta file beside its transcript writes one PANEL row, the helper's own, v 1 and event SubagentStop",
-    a.rows.length === 1 && a.rows[0].v === 1 && a.rows[0].event === "SubagentStop" && a.rows[0].agent === "ad63" && a.rows[0].session === "sp", JSON.stringify(a.rows));
+  check("[MKT.HOOKS.439] a panel known by the agentType in the meta file beside its transcript writes one PANEL row, the helper's own, v 1 and event SUBAGENT_STOP",
+    a.rows.length === 1 && a.rows[0].v === 1 && a.rows[0].event === "SUBAGENT_STOP" && a.rows[0].agent === "ad63" && a.rows[0].session === "sp", JSON.stringify(a.rows));
   check("[MKT.HOOKS.439] it holds the head, then the lens and the verdict",
-    Object.keys(a.rows[0] ?? {}).join(",") === "v,mtype,id,at,ms,event,session,agent,workstream,arc,part,skill,stage,work,retryOf,lens,verdict", JSON.stringify(a.rows[0]));
+    Object.keys(a.rows[0] ?? {}).join(",") === "v,mtype,id,at,ms,event,session,agent,workstream,arcType,arc,part,skill,stage,work,retryOf,lens,verdict", JSON.stringify(a.rows[0]));
   check("[MKT.HOOKS.439] the lens is the first one the prompt names, the verdict the first line of the last reply, and PASS_WITH_ADVICE is not PASS",
     a.rows[0]?.lens === "ARCHITECT" && a.rows[0]?.verdict === "PASS_WITH_ADVICE", JSON.stringify(a.rows[0]));
-  check("[MKT.HOOKS.439] the workstream, arc and part are the ones the prompt names, and work is read from the part", a.rows[0]?.workstream === "031-probe" && a.rows[0]?.arc === "N001"
+  check("[MKT.HOOKS.439] the workstream, arc and part are the ones the prompt names, and work is read from the part", a.rows[0]?.workstream === 31 && a.rows[0]?.arc === 1
     && a.rows[0]?.part === "release-spn-foundation-1" && a.rows[0]?.work === "RELEASE", JSON.stringify(a.rows[0]));
   check("[MKT.HOOKS.439] the hook says nothing to the child", a.out === "");
 
   const b = setup("panel-payload", { via: "payload", type: "other:spn-panel", prompt: "Read 031/N001 as the INFRA lens.", reply: "**BLOCKED** — the file moves." });
   check("[MKT.HOOKS.439] the payload's agent_type is read first, and a type that ends in spn-panel is the panel; a bare 031/N001 names the workstream folder",
-    b.rows.length === 1 && b.rows[0].lens === "INFRA" && b.rows[0].verdict === "BLOCKED" && b.rows[0].workstream === "031-probe" && b.rows[0].arc === "N001" && b.rows[0].part === null, JSON.stringify(b.rows));
+    b.rows.length === 1 && b.rows[0].lens === "INFRA" && b.rows[0].verdict === "BLOCKED" && b.rows[0].workstream === 31 && b.rows[0].arc === 1 && b.rows[0].part === null, JSON.stringify(b.rows));
 
   const c = setup("panel-nocarry", { prompt: "Judge the proposal as the product lens.", reply: "Pass." });
   check("[MKT.HOOKS.439] a prompt that names no work leaves the workstream, arc and part null where the main window carries none", c.rows.length === 1 && c.rows[0].workstream === null && c.rows[0].verdict === "PASS" && c.rows[0].lens === "PRODUCT", JSON.stringify(c.rows));
@@ -135,7 +135,7 @@ console.log("\n=== a review panel's stop writes one PANEL row (RULE.DEVEX.WORKSP
   stop(d, { cwd: d, session_id: "sp", agent_id: "ad63", agent_transcript_path: child });
   const carriedRows = readFileSync(join(d, ".spndevex", ".debug", "telemetry", "hooks.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line)).filter((row) => row.mtype === "PANEL");
   check("[MKT.HOOKS.439] a prompt that names no work takes the main window's carried tags, never the helper's own lane",
-    carriedRows.length === 1 && carriedRows[0].workstream === "031-probe" && carriedRows[0].arc === "N002" && carriedRows[0].lens === "LEAD", JSON.stringify(carriedRows));
+    carriedRows.length === 1 && carriedRows[0].workstream === 31 && carriedRows[0].arc === 2 && carriedRows[0].lens === "LEAD", JSON.stringify(carriedRows));
   check("[MKT.HOOKS.439] and the main window's carried tags are left as they were",
     JSON.parse(readFileSync(join(d, ".spndevex", ".debug", "sessions", "sp", "tags.json"), "utf8")).main.arc === "N002");
 
@@ -157,7 +157,7 @@ console.log("\n=== a review panel's stop writes one PANEL row (RULE.DEVEX.WORKSP
   check("[MKT.HOOKS.440] a panel whose replies open with no verdict writes no row", noneTwice.rows.length === 0, JSON.stringify(noneTwice.rows));
   const ideate = setup("panel-ideate", { prompt: "Convene the lens architect on 031-probe/ideate.", reply: "Pass" });
   check("[MKT.HOOKS.439] a prompt naming `<ws>/ideate` records the arc ideate, and `<ws>/follow-ups` records follow-ups",
-    ideate.rows[0]?.arc === "ideate" && setup("panel-followups", { prompt: "Convene the lens architect on 031-probe/follow-ups.", reply: "Pass" }).rows[0]?.arc === "follow-ups", JSON.stringify(ideate.rows));
+    ideate.rows[0]?.arcType === "IDEATE" && setup("panel-followups", { prompt: "Convene the lens architect on 031-probe/follow-ups.", reply: "Pass" }).rows[0]?.arcType === "FOLLOW_UPS", JSON.stringify(ideate.rows));
   const lens = setup("panel-nolens", { prompt: "Review 031/N001, no view named.", reply: "Pass" });
   check("[MKT.HOOKS.440] a prompt that names no lens writes no row, since a row holds a lens of the contract", lens.rows.length === 0, JSON.stringify(lens.rows));
   const handback = (name, message) => {
@@ -217,9 +217,9 @@ console.log("\n=== a panel whose stop fired before its last reply was saved gets
   const later = replayPanels(root, window, facts, early);
   const rows = rowsOf();
   check("[MKT.HOOKS.439] once the reply is there it writes one PANEL row, the helper's own, with the lens and the verdict (event SubagentStop, as support's contract types a PANEL row)",
-    rows.length === 1 && rows[0].agent === "pr1" && rows[0].event === "SubagentStop" && rows[0].session === "sr" && rows[0].lens === "ARCHITECT" && rows[0].verdict === "PASS_WITH_ADVICE", JSON.stringify(rows));
+    rows.length === 1 && rows[0].agent === "pr1" && rows[0].event === "SUBAGENT_STOP" && rows[0].session === "sr" && rows[0].lens === "ARCHITECT" && rows[0].verdict === "PASS_WITH_ADVICE", JSON.stringify(rows));
   check("[MKT.HOOKS.439] the row carries the workstream, arc and part the prompt names, and work read from the part",
-    rows[0]?.workstream === "031-probe" && rows[0]?.arc === "N001" && rows[0]?.part === "release-spn-foundation-1" && rows[0]?.work === "RELEASE", JSON.stringify(rows[0]));
+    rows[0]?.workstream === 31 && rows[0]?.arc === 1 && rows[0]?.part === "release-spn-foundation-1" && rows[0]?.work === "RELEASE", JSON.stringify(rows[0]));
   check("[MKT.HOOKS.439] the agent id is settled, so a later turn end does not read it again", later.includes("pr1"), JSON.stringify(later));
   replayPanels(root, window, facts, []);
   replayPanels(root, window, facts, later);

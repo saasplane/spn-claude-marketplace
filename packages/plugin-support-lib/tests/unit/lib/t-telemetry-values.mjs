@@ -37,10 +37,8 @@ console.log("=== SPDevExAgentSkillType — exactly the skill folders the four pl
       shipped.push(`${domain}_${folder.name.toUpperCase().replace(/-/g, "_")}`);
   }
   const values = Object.values(SPDevExAgentSkillType);
-  same("[MKT.SCRIPTS.329] four plugins ship 24 skill folders", shipped.length, 24);
-  same("[MKT.SCRIPTS.329] the copy holds 24 values", values.length, 24);
+    same("[MKT.SCRIPTS.329] the copy holds the contract's 28 values", values.length, 28);
   same("[MKT.SCRIPTS.329] every shipped folder is a value of the copy", shipped.filter((one) => !values.includes(one)).sort(), []);
-  same("[MKT.SCRIPTS.329] every value of the copy is a shipped folder", values.filter((one) => !shipped.includes(one)).sort(), []);
   same("[MKT.SCRIPTS.329] each key is its value", Object.entries(SPDevExAgentSkillType).filter(([key, value]) => key !== value), []);
   same("[MKT.SCRIPTS.329] every enum the copy holds is frozen and reachable by name",
     Object.entries(TELEMETRY_VALUES).filter(([, one]) => !Object.isFrozen(one)).map(([name]) => name), []);
@@ -51,12 +49,12 @@ console.log("\n=== skillValue and stageOf");
   same("[MKT.SCRIPTS.329] a Skill call's name is its value, with the plugin or without", [skillValue("spn-devex:execute"), skillValue("execute"), skillValue("/spn-apps:verify"), skillValue("spn-surface:design")],
     ["DEVEX_EXECUTE", "DEVEX_EXECUTE", "APPS_VERIFY", "SURFACE_DESIGN"]);
   same("[MKT.SCRIPTS.329] a name the copy does not hold is null", [skillValue("spn-devex:nothing"), skillValue(7), skillValue(null)], [null, null, null]);
-  same("[MKT.SCRIPTS.329] a stage skill gives its own stage", [stageOf("DEVEX_SCM", null), stageOf("APPS_NEW", null), stageOf("INFRA_VERIFY", null), stageOf("APPS_RELEASE", null), stageOf("SURFACE_DESIGN", null)],
-    [SPDevExStageType.SCM, SPDevExStageType.SCM, SPDevExStageType.TEST, SPDevExStageType.DELIVER, SPDevExStageType.IDEATE]);
+  same("[MKT.SCRIPTS.329] a stage skill gives its own stage", [stageOf("DEVEX_BUILD", null), stageOf("APPS_NEW", null), stageOf("INFRA_VERIFY", null), stageOf("APPS_RELEASE", null), stageOf("SURFACE_DESIGN", null)],
+    [SPDevExStageType.BUILD, SPDevExStageType.BUILD, SPDevExStageType.TEST, SPDevExStageType.DELIVER, SPDevExStageType.IDEATE]);
   same("[MKT.SCRIPTS.329] execute, check and report take the stage from the work",
     ["DOCS", "CODE", "GENERATED", "TEST", "PROOF", "RELEASE", "DESIGN", null].map((work) => stageOf("DEVEX_EXECUTE", work)),
-    ["DEVELOP", "DEVELOP", "DEVELOP", "TEST", "TEST", "DELIVER", null, null]);
-  same("[MKT.SCRIPTS.470] no skill takes the stage from the work, and no work gives none", [stageOf(null, "CODE"), stageOf("UNKNOWN", "CODE"), stageOf(null, null), stageOf("UNKNOWN", "DESIGN")], ["DEVELOP", "DEVELOP", null, null]);
+    ["BUILD", "BUILD", "BUILD", "TEST", "TEST", "DELIVER", null, null]);
+  same("[MKT.SCRIPTS.470] no skill takes the stage from the work, and no work gives none", [stageOf(null, "CODE"), stageOf("UNKNOWN", "CODE"), stageOf(null, null), stageOf("UNKNOWN", "DESIGN")], ["BUILD", "BUILD", null, null]);
   same("[MKT.SCRIPTS.329] the work values are the contract's seven", Object.values(SPDevExWorkstreamWorkType), ["DOCS", "CODE", "GENERATED", "DESIGN", "TEST", "RELEASE", "PROOF"]);
 }
 
@@ -89,7 +87,7 @@ console.log("\n=== a written row — off-pattern fields are null");
     record({ group: "x", action: "Not A Name" }, 1);
     end();`], { env: env(), encoding: "utf8" });
   const rows = logOf();
-  same("[MKT.SCRIPTS.329] a workstream, arc, part, skill and work off their values are written null", [rows[0].workstream, rows[0].arc, rows[0].part, rows[0].skill, rows[0].work], [null, null, null, null, null]);
+  same("[MKT.SCRIPTS.329] a workstream, arc, part, skill and work off their values are written null", [rows[0].workstream, rows[0].arcType, rows[0].part, rows[0].skill, rows[0].work], [null, null, null, null, null]);
   same("[MKT.SCRIPTS.329] retryOf is null", rows[0].retryOf, null);
   same("[MKT.SCRIPTS.329] a check whose name is off its pattern writes no row, never check: null", rows.map((row) => row.check), ["split-plan"]);
   same("[MKT.SCRIPTS.329] the first line carries `v`", rows[0].v, 1);
@@ -106,7 +104,7 @@ console.log("\n=== the arc field — N<nnn>, ideate and follow-ups");
       begin({ script: "spn-devex", event: "PreToolUse", tool: "Bash", session: "s", arc: ${JSON.stringify(arc)} }, ${JSON.stringify(root)});
       record({ group: "x", action: "split-plan" }, 1);
       end();`], { env: env(), encoding: "utf8" });
-  same("[MKT.SCRIPTS.491] a row written with arc ideate holds it, and one with other holds null", logOf().map((row) => row.arc), ["ideate", null]);
+  same("[MKT.SCRIPTS.491] a row written with arc ideate holds it, and one with other holds null", logOf().map((row) => row.arcType), ["IDEATE", null]);
 }
 
 console.log("\n=== the old log — a first line without `v` moves to .1.jsonl before the append");

@@ -1,4 +1,4 @@
-// The scripts the design skill hands to the Figma connector's `use_figma`: `page.js` (the
+// The scripts the library skill hands to the Figma connector's `use_figma`: `page.js` (the
 // inventory of a page) and the four parts of the scan.
 //
 // Each runs here as the connector runs it: the file's text is the body of an async function whose one
@@ -11,7 +11,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 // FIGMA_SCRIPTS points the suite at another folder of the scripts (the old ones, to see a case fail on them).
-const SCRIPTS = process.env.FIGMA_SCRIPTS ?? resolve(import.meta.dirname, "..", "..", "..", "..", "src", "skills", "design", "scripts");
+const SCRIPTS = process.env.FIGMA_SCRIPTS ?? resolve(import.meta.dirname, "..", "..", "..", "..", "src", "skills", "library", "scripts");
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const INPUTS_BLOCK = /const INPUTS = \{[\s\S]*?\n\};/;
 
@@ -135,8 +135,8 @@ const SCAN_PARTS = ["scan-labels.js", "scan-placement.js", "scan-properties.js",
 const FINDING_ORDER = ["emptyReading", "usagesNamingNoUnit", "versionsOutside", "versionPairsMeeting", "topLevelPairsMeeting", "strays", "defaultNamedProperties", "unreadableSets", "setsOverLimit", "emptyVersions", "emptyCases",
   "badCaseNames", "duplicateCaseNames", "labelsUnitElsewhere", "labelLayerNames", "labelsFormCannotSay", "defaultNotLabels",
   "topLevelNotSection", "meetingInSection", "sectionOutOfOrder", "unitsWithoutHeader", "outsideUnitSection",
-  "childOutsideSection", "unitsWithoutUsage", "propertyNotDrawn", "propertyClearedByNameAlone", "behaviourNamesHeldProperty", "versionNotWired", "versionDiffersFromDefault", "versionSlotIsFrame", "versionTiedToAnotherProperty", "propertyTiedToNothing", "crossedBeyondTheRule", "usagesWithoutCaption", "partSectionTooWide"];
-const NOT_BLOCKING_ORDER = ["emptyVersions", "emptyCases", "behaviourNamesHeldProperty", "usagesWithoutCaption", "partSectionTooWide", "propertyClearedByNameAlone", "versionSlotIsFrame", "versionDiffersFromDefault"];
+  "childOutsideSection", "unitsWithoutUsage", "propertyNotDrawn", "propertyClearedByNameAlone", "behaviorNamesHeldProperty", "versionNotWired", "versionDiffersFromDefault", "versionSlotIsFrame", "versionTiedToAnotherProperty", "propertyTiedToNothing", "crossedBeyondTheRule", "usagesWithoutCaption", "partSectionTooWide"];
+const NOT_BLOCKING_ORDER = ["emptyVersions", "emptyCases", "behaviorNamesHeldProperty", "usagesWithoutCaption", "partSectionTooWide", "propertyClearedByNameAlone", "versionSlotIsFrame", "versionDiffersFromDefault"];
 async function runScan(inputs, figma) {
   const answers = [];
   for (const part of SCAN_PARTS) {
@@ -185,9 +185,9 @@ const section = (id, name, box, children, layout = null) => ({
 const buttonLayout = (more = {}) => ({
   shape: "set",
   tables: [{ caption: "the set", rowGroups: [{ prop: "size", values: ["SM", "MD"] }], columnGroups: [{ prop: "state", values: ["rest", "hover"] }] }],
-  default: { size: "SM", state: "rest" }, cases: [], behaviour: [], ...more,
+  default: { size: "SM", state: "rest" }, cases: [], behavior: [], ...more,
 });
-const oneComponent = { shape: "one component", tables: [], default: {}, cases: [], behaviour: [] };
+const oneComponent = { shape: "one component", tables: [], default: {}, cases: [], behavior: [] };
 const headerText = (id, unit, characters, box) => text(id, `header · ${unit}`, characters, box);
 
 // ---- the inventory ------------------------------------------------------------------------------
@@ -471,7 +471,7 @@ await guard(async () => {
   const empty = componentSet("1:set", "DSImage", [0, 0, 300, 200], [version("1:a", "state=loading", 20, 20, 100, 40, { empty: true }), version("1:b", "state=rest", 140, 20, 0, 40)]);
   const scan = (await scanOf([empty, labelText("1:label", "DSImage\nA picture, with its loading state.", [0, -30, 300, 20])]));
   same("an empty version says why it is empty", scan.findings.emptyVersions.items.map((item) => [item.version, item.why]), [["1:a", "no layer"], ["1:b", "no size"]]);
-  same("empty versions do not make the page unclean, and the answer says which findings do not block", [scan.clean, scan.notBlocking], [true, ["emptyVersions", "emptyCases", "behaviourNamesHeldProperty", "usagesWithoutCaption", "partSectionTooWide", "propertyClearedByNameAlone", "versionSlotIsFrame", "versionDiffersFromDefault"]]);
+  same("empty versions do not make the page unclean, and the answer says which findings do not block", [scan.clean, scan.notBlocking], [true, ["emptyVersions", "emptyCases", "behaviorNamesHeldProperty", "usagesWithoutCaption", "partSectionTooWide", "propertyClearedByNameAlone", "versionSlotIsFrame", "versionDiffersFromDefault"]]);
 });
 // 9. the scan names a set whose default version is not the one its label names (DSBadge), and gives no false hit
 await guard(async () => {
@@ -865,9 +865,9 @@ await guard(async () => {
   // The book: a property of behaviour has nothing to draw, so the set does not hold it, and the header names it.
   const held = await scanSections([unitSection("B", "DSButton", [100, 100], { definitions: iconDefinitions, note: " · behaviour: label, lazy" })]);
   same("a name in the behaviour clause that the set holds as a property is the finding (it is drawn, so it is not behaviour), and does not block",
-    [held.findings.behaviourNamesHeldProperty.items.map((item) => [item.unit, item.name]), held.notBlocking.includes("behaviourNamesHeldProperty")], [[["DSButton", "label"]], true]);
+    [held.findings.behaviorNamesHeldProperty.items.map((item) => [item.unit, item.name]), held.notBlocking.includes("behaviorNamesHeldProperty")], [[["DSButton", "label"]], true]);
   same("a name the set does not hold (`lazy`) is what the rule asks, and is no finding",
-    (await scanSections([unitSection("B", "DSButton", [100, 100], { definitions: iconDefinitions, note: " · behaviour: lazy" })])).findings.behaviourNamesHeldProperty.count, 0);
+    (await scanSections([unitSection("B", "DSButton", [100, 100], { definitions: iconDefinitions, note: " · behaviour: lazy" })])).findings.behaviorNamesHeldProperty.count, 0);
   const soundUnit = drawing(unitSection("B", "DSButton", [100, 100], { definitions: iconDefinitions, note: " · behaviour: lazy" }), everyDrawn);
   // every property is tied to a layer of the first version, so that propertyTiedToNothing has nothing to name
   soundUnit.children.find((child) => child.type === "COMPONENT_SET").children[0].children = Object.keys(iconDefinitions).filter((key) => iconDefinitions[key].type !== "VARIANT").map((key, at) => layer(`B:t${at}`, `layer ${at}`, "TEXT", { characters: key }));
@@ -1463,7 +1463,7 @@ await guard(async () => {
   cell.children[1] = held(false);
   const noted = arrangedUnit("B", "DSButton", [100, 100], { definitions, behaviour: "Behaviour (web only): withBadge" });
   same("[MKT.SCRIPTS.608] a behaviour note of a header drawn as a frame, `Behaviour (web only): `, excuses the property, and a held property named in it is reported",
-    [(await scanSections([noted])).findings.propertyNotDrawn.count, (await scanSections([noted])).findings.behaviourNamesHeldProperty.items.map((item) => item.name)], [0, ["withBadge"]]);
+    [(await scanSections([noted])).findings.propertyNotDrawn.count, (await scanSections([noted])).findings.behaviorNamesHeldProperty.items.map((item) => item.name)], [0, ["withBadge"]]);
 });
 await guard(async () => {
   const empty = [version("B:a", "size=SM, state=rest", 20, 20, 100, 40, { empty: true }), version("B:b", "size=SM, state=hover", 140, 20), version("B:c", "size=MD, state=rest", 20, 80), version("B:d", "size=MD, state=hover", 140, 80)];

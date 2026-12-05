@@ -1,4 +1,4 @@
-// The run claims the book states are carried by the skills: scm and deliver say the agent reads a pull request's failed checks while the pipeline stays
+// The run claims the book states are carried by the skills: build and deliver say the agent reads a pull request's failed checks while the pipeline stays
 // agent-free, and operate says declaring on-call in the estate is proposed and an alert names its dashboard, runbook and version.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -14,7 +14,7 @@ const ok = (label, condition, detail = "") => {
 const skill = (name) => readFileSync(resolve(PLUGIN, "src", "skills", name, "SKILL.md"), "utf8");
 
 console.log("=== run claims — the pipeline and the agent");
-for (const name of ["scm", "deliver"]) {
+for (const name of ["build", "deliver"]) {
   const text = skill(name);
   ok(`[MKT.SKILLS.31] the ${name} skill says the agent reads a pull request's failed checks and proposes the fix`, /agent reads[^.]*failed checks and proposes the fix/.test(text));
   ok(`[MKT.SKILLS.32] the ${name} skill says the pipeline stays agent-free`, text.includes("the pipeline") && text.includes("agent-free"));

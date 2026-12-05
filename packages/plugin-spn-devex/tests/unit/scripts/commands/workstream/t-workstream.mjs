@@ -8,6 +8,7 @@ import { basename, join, resolve } from "node:path";
 import { PLUGIN } from "../../../../helpers/harness.mjs";
 import { CARD as BARE_CARD, arcData, cli, ownPlugins, writeClosingBlock, dataWorkspace as bareArc, put, shapedApproachPage } from "../../../../helpers/workstream-fixture.mjs";
 // A card's What cites what it read, or `question raise` refuses it (MKT.SCRIPTS.383).
+import { arcFromWire, lineFromWire } from "../../../../../src/scripts/lib/workstream-wire.ts";
 const CARD = { ...BARE_CARD, what: "The file is `a.ts:12`." };
 import { workspace } from "../../../../helpers/fixture.mjs";
 
@@ -27,8 +28,8 @@ const dataArc = (name, opts = {}) => bareArc(name, { placed: true, ...opts });
 const dataWorkspace = (name, opts = {}) => dataArc(name, { ...opts, rows: opts.rows ?? arcData().rows.map((one) => ({ ...one, work: "DOCS" })) });
 /** A fresh arc page still holds the template's slots, which the state check reports as `unfilled`; every other finding must be absent. */
 const onlyUnfilled = (run) => !/state check/.test(run.out) && run.out.split("\n").every((line) => !/^\d+-\S+ /.test(line) || line.includes("[unfilled]"));
-const json = (path) => JSON.parse(readFileSync(path, "utf8"));
-const lines = (path) => (existsSync(path) ? readFileSync(path, "utf8") : "").split("\n").filter(Boolean).map((line) => JSON.parse(line));
+const json = (path) => { const one = JSON.parse(readFileSync(path, "utf8")); return path.endsWith("state.json") ? arcFromWire(one) : one; };
+const lines = (path) => (existsSync(path) ? readFileSync(path, "utf8") : "").split("\n").filter(Boolean).map((line) => lineFromWire(path.split("/").pop(), JSON.parse(line)));
 
 const { root, ws, git } = await dataWorkspace("commands");
 const arcFile = join(ws, "arcs", "N001", "state.json");
@@ -1304,10 +1305,10 @@ console.log("\n=== the role arcs by their addresses: ideate and follow-ups (Q33)
   ok("[MKT.SCRIPTS.484] red: an address that is none of the three forms is refused naming them", other.code !== 0 && other.out.includes("N<nnn>") && other.out.includes("ideate") && other.out.includes("follow-ups"), other.out);
   const follow = openRole("follow-ups", "follow-ups");
   ok("[MKT.SCRIPTS.484] the follow-up arc is opened by its address", follow.code === 0 && existsSync(join(role.ws, "arcs", "follow-ups", "state.json")), follow.out);
-  const kind = JSON.parse(readFileSync(join(role.ws, "arcs", "follow-ups", "state.json"), "utf8"));
-  ok("[MKT.SCRIPTS.487] no kind is stored on a role arc: the address is the kind", kind.kind === undefined && JSON.parse(readFileSync(join(role.ws, "arcs", "ideate", "state.json"), "utf8")).kind === undefined);
+  const kind = arcFromWire(JSON.parse(readFileSync(join(role.ws, "arcs", "follow-ups", "state.json"), "utf8")));
+  ok("[MKT.SCRIPTS.487] no kind is stored on a role arc: the address is the kind", kind.kind === undefined && arcFromWire(JSON.parse(readFileSync(join(role.ws, "arcs", "ideate", "state.json"), "utf8"))).kind === undefined);
   const proposes = run("arc", "edit", "031/ideate", "--proposes", "N002,follow-ups");
-  ok("[MKT.SCRIPTS.484] `--proposes` on the ideate arc takes a mixed list", proposes.code === 0 && JSON.stringify(JSON.parse(readFileSync(join(role.ws, "arcs", "ideate", "state.json"), "utf8")).proposes) === '["N002","follow-ups"]', proposes.out);
+  ok("[MKT.SCRIPTS.484] `--proposes` on the ideate arc takes a mixed list", proposes.code === 0 && JSON.stringify(arcFromWire(JSON.parse(readFileSync(join(role.ws, "arcs", "ideate", "state.json"), "utf8"))).proposes) === '["N002","follow-ups"]', proposes.out);
   const onFollow = run("arc", "edit", "031/follow-ups", "--proposes", "N002");
   ok("[MKT.SCRIPTS.484] red: `--proposes` is refused on any arc but the ideate arc", onFollow.code !== 0 && onFollow.out.includes("only on the ideate arc"), onFollow.out);
   const odd = run("arc", "edit", "031/ideate", "--proposes", "N002,later");

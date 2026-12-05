@@ -626,13 +626,13 @@
       "Read the latest",
       "Subscribe"
      ],
-     "BLOG_CATEGORY": [
+     "BLOG_GROUP": [
       "Everything on live workshops",
       "Eleven notes on running a workshop: dates, seats, waitlists, reminders and what to send after.",
       "Read the newest",
       "Subscribe"
      ],
-     "BLOG_ARTICLE": [
+     "BLOG_TOPIC": [
       "How Mira filled a weekend workshop in two days",
       "A waitlist, a reminder and a price that ended in nine: what worked, in her own words.",
       "Read the story",
@@ -985,12 +985,12 @@
      "as": null
     },
     {
-     "page": "BLOG_CATEGORY",
+     "page": "BLOG_GROUP",
      "record": null,
      "as": null
     },
     {
-     "page": "BLOG_ARTICLE",
+     "page": "BLOG_TOPIC",
      "record": null,
      "as": null
     },
@@ -2186,7 +2186,7 @@
       "Search the help",
       "Contact support"
      ],
-     "HELP_CATEGORY": [
+     "HELP_GROUP": [
       "Refunds and cancellations",
       "When a course or a workshop can be refunded, and how the money comes back.",
       "Ask a question",
@@ -2256,7 +2256,7 @@
      "as": null
     },
     {
-     "page": "DOCS_PAGE",
+     "page": "DOCS_TOPIC",
      "record": null,
      "as": null
     },
@@ -2271,7 +2271,7 @@
      "as": null
     },
     {
-     "page": "GUIDE_PAGE",
+     "page": "GUIDE_TOPIC",
      "record": null,
      "as": null
     },
@@ -2286,7 +2286,7 @@
      "as": null
     },
     {
-     "page": "HELP_CATEGORY",
+     "page": "HELP_GROUP",
      "record": null,
      "as": null
     },
@@ -2306,7 +2306,7 @@
      "as": null
     },
     {
-     "page": "CHANGELOG_ENTRY",
+     "page": "CHANGELOG_TOPIC",
      "record": null,
      "as": null
     },

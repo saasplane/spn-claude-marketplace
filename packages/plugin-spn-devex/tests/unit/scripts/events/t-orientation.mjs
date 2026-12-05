@@ -380,13 +380,13 @@ console.log("\n=== a window says when it loaded wiring older than what is instal
     };
     const of = (session, event) => rows().filter((row) => row.session === session && row.event === event);
     start(join(marketCache, "1.2.3", "scripts", "events", "orientation.ts"), "t-471-installed");
-    const installedRows = of("t-471-installed", "SessionStart");
+    const installedRows = of("t-471-installed", "SESSION_START");
     n += 1;
     const installedOk = installedRows.length > 0 && installedRows.every((row) => row.pluginVersion === "1.2.3");
     if (!installedOk) failed += 1;
     console.log(`  ${installedOk ? "PASS" : "FAIL"}  [MKT.HOOKS.471] the SessionStart row of a copy under .../cache/spn-claude-marketplace/spn-devex/1.2.3/ holds '1.2.3'`);
     start(`${HOOKS}/src/scripts/events/orientation.ts`, "t-471-source");
-    const sourceRows = of("t-471-source", "SessionStart");
+    const sourceRows = of("t-471-source", "SESSION_START");
     n += 1;
     const sourceOk = sourceRows.length > 0 && sourceRows.every((row) => row.pluginVersion === null);
     if (!sourceOk) failed += 1;
@@ -396,7 +396,7 @@ console.log("\n=== a window says when it loaded wiring older than what is instal
         input: JSON.stringify({ cwd: RECORDED, session_id: "t-471-pre", tool_name: "Bash", tool_input: { command: "ls" } }),
         encoding: "utf8", cwd: RECORDED, env, maxBuffer: 16 * 1024 * 1024 });
     } catch { /* a refusal is not the point; the row is */ }
-    const preRows = of("t-471-pre", "PreToolUse");
+    const preRows = of("t-471-pre", "PRE_TOOL_USE");
     n += 1;
     const preOk = preRows.length > 0 && preRows.every((row) => row.pluginVersion === null);
     if (!preOk) failed += 1;

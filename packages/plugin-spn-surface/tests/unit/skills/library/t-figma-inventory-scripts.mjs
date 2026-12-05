@@ -12,7 +12,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const SCRIPTS = process.env.FIGMA_SCRIPTS ?? resolve(import.meta.dirname, "..", "..", "..", "..", "src", "skills", "design", "scripts");
+const SCRIPTS = process.env.FIGMA_SCRIPTS ?? resolve(import.meta.dirname, "..", "..", "..", "..", "src", "skills", "library", "scripts");
 const FIXTURES = resolve(import.meta.dirname, "fixtures");
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const INPUTS_BLOCK = /const INPUTS = \{[\s\S]*?\n\};/;
@@ -206,7 +206,7 @@ await guard(async () => {
 
 await guard(async () => {
   // As the plugin draws it: the set stands in the section named for its unit, which keeps the layout as plugin data.
-  const layout = { shape: "set", tables: [{ caption: "the set", rowGroups: [{ prop: "size", values: ["MD", "SM"] }], columnGroups: [] }], default: { size: "MD" }, cases: [], behaviour: [] };
+  const layout = { shape: "set", tables: [{ caption: "the set", rowGroups: [{ prop: "size", values: ["MD", "SM"] }], columnGroups: [] }], default: { size: "MD" }, cases: [], behavior: [] };
   const sectionOf = (name, children, kept) => {
     const section = { id: `S:${name}`, name, type: "SECTION", x: 0, y: 0, width: 800, height: 600, children };
     for (const child of children) child.parent = section;

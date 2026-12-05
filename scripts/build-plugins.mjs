@@ -74,7 +74,7 @@ if (PINNED !== esbuild.version) {
 }
 const PACKAGES = join(ROOT, "packages");
 const SUPPORT_LIB_DIR = join(PACKAGES, "plugin-support-lib");
-const ALL_PLUGINS = ["plugin-spn-devex", "plugin-spn-surface", "plugin-spn-apps", "plugin-spn-infra"];
+const ALL_PLUGINS = ["plugin-spn-devex", "plugin-spn-product", "plugin-spn-surface", "plugin-spn-apps", "plugin-spn-infra"];
 // Naming plugins on the command line builds only those, so a change to one plugin rebuilds (and
 // cleans) that plugin's `dist/` alone, never a neighbour's that another run may be reading.
 const named = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));

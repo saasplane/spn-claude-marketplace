@@ -144,8 +144,8 @@ export function raisedSuggestions(root: string, ref: string, cwd: string): { arc
   try {
     for (const line of readFileSync(join(folder, "suggestions.jsonl"), "utf8").split("\n")) {
       try {
-        const one = JSON.parse(line) as { state?: string; title?: string; preview?: string | null };
-        if (one.state === "raised" && typeof one.preview === "string" && one.preview.startsWith(`notes/${arc}/`)) titles.push(one.title ?? "");
+        const one = JSON.parse(line) as { state?: string; status?: string; title?: string; preview?: string | null };
+        if ((one.state ?? one.status)?.toLowerCase() === "raised" && typeof one.preview === "string" && one.preview.startsWith(`notes/${arc}/`)) titles.push(one.title ?? "");
       } catch { /* a torn line says nothing */ }
     }
   } catch { /* no suggestions file says nothing */ }

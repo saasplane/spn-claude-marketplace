@@ -21,13 +21,13 @@ export function refusals(page: Page): string[] {
   for (const unit of page.units) {
     const json = JSON.stringify(unit.props);
     const at = json.search(LITERAL);
-    if (at >= 0) found.push(refusal("raw-colour", unit.path, `the colour ${json.slice(at).match(/^[^",}\]]+/)?.[0]} is written in props; a drawing takes a colour from the theme's tokens`));
+    if (at >= 0) found.push(refusal("raw-color", unit.path, `the colour ${json.slice(at).match(/^[^",}\]]+/)?.[0]} is written in props; a drawing takes a colour from the theme's tokens`));
   }
   for (const medium of page.media) {
     const svg = page.read(medium.file);
     if (svg === null) { found.push(refusal("media-missing", `${medium.path} ${medium.file}`, "the media file does not exist")); continue; }
     const hits = literalsOf(svg);
-    if (hits.length) found.push(refusal("raw-colour", `${medium.file}:${svg.slice(0, Math.max(0, svg.indexOf(hits[0]))).split("\n").length}`, `${hits.join(", ")} written in the drawing; use a theme token, as var(--...) or currentColor`));
+    if (hits.length) found.push(refusal("raw-color", `${medium.file}:${svg.slice(0, Math.max(0, svg.indexOf(hits[0]))).split("\n").length}`, `${hits.join(", ")} written in the drawing; use a theme token, as var(--...) or currentColor`));
   }
   return found;
 }

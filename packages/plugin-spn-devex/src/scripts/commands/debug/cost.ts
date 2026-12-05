@@ -35,11 +35,11 @@ import { logFiles, telemetryFolder } from "../../../../../plugin-support-lib/src
 import { workstreamsDir, type WorkstreamState } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { workspaceRoot } from "../../../../../plugin-support-lib/src/lib/timing.ts";
 import {
-  SPDevExAgentHookVerdictType, SPDevExStageType, SPDevExWorkspaceTelemetryEventType, SPDevExWorkspaceTelemetryRowType, SPDevExWorkspaceTelemetryToolType, SPDevExWorkspaceTelemetryVersionType,
+  SPDevExAgentHookVerdictType, SPDevExStageType, SPDevExWorkspaceTelemetryEventType, SPDevExWorkspaceTelemetryRowType, SPDevExWorkspaceTelemetryToolType, SPDevExWorkspaceTelemetryVersionType, eventValue,
 } from "../../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 import { TEST_RUNNERS } from "../../lib/command-reader.ts";
 import {
-  type CostRow, type GoBlock, NO_STAGE, type StageLine, type TimeSplit, type VersionReading, type WindowLine, arcTarget, byArc, loadedVersions,
+  type CostRow, type GoBlock, NO_STAGE, type StageLine, type TimeSplit, type VersionReading, type WindowLine, arcKey, arcTarget, byArc, displayName, foldersByNumber, loadedVersions, workstreamKey,
   readCost, readTime, readVersion,
 } from "../../lib/cost.ts";
 import { MODEL_PRICES } from "../../lib/model-prices.ts";
@@ -152,6 +152,7 @@ type Call = {
  * row whose verdict is `DENY` under `PreToolUse` is a refused call. Any other row is skipped.
  */
 function readCalls(root: string, scope: SplitScope = {}): Call[] {
+  const folders = foldersByNumber(root);
   const calls: Call[] = [];
   const last = new Map<string, { at: number; ms: number }>();
   for (const file of logFiles(join(telemetryFolder(root), "hooks.jsonl"))) {
@@ -179,7 +180,7 @@ function readCalls(root: string, scope: SplitScope = {}): Call[] {
         } else if (one.mtype === SPDevExWorkspaceTelemetryRowType.FILE) {
           label = text(one.file);
           kind = one.tool === SPDevExWorkspaceTelemetryToolType.READ ? "reading" : text(one.file) ? "change" : "managing";
-        } else if (one.mtype === SPDevExWorkspaceTelemetryRowType.CHECK && one.event === SPDevExWorkspaceTelemetryEventType.PRE_TOOL_USE
+        } else if (one.mtype === SPDevExWorkspaceTelemetryRowType.CHECK && eventValue(one.event) === SPDevExWorkspaceTelemetryEventType.PRE_TOOL_USE
           && one.verdict === SPDevExAgentHookVerdictType.DENY) { kind = "managing"; refused = true; label = text(one.check); }
         else continue;
         const ms = typeof one.ms === "number" && Number.isFinite(one.ms) && one.ms > 0 ? one.ms : 0;
@@ -188,7 +189,7 @@ function readCalls(root: string, scope: SplitScope = {}): Call[] {
         const gap = before === undefined ? 0 : Math.max(0, at - before.at - before.ms);
         last.set(stream, { at, ms });
         const testNode = text((one.test && typeof one.test === "object" ? (one.test as Record<string, unknown>).node : null));
-        const tags = { workstream: text(one.workstream), arc: text(one.arc), part: text(one.part), at, lead,
+        const tags = { workstream: workstreamKey(one.workstream, folders), arc: arcKey(one.arcType, one.arc), part: text(one.part), at, lead,
           row: rowOf(text(one.work), text(one.stage)), agent: text(one.agent), node: one.mtype === SPDevExWorkspaceTelemetryRowType.TEST ? testNode : null };
         if (gap > 0) calls.push({ ...tags, kind: gap > WAIT_MS ? "waiting" : "thinking", minutes: gap / 60_000, refused: false, count: 0, label: null });
         calls.push({ ...tags, kind, minutes: ms / 60_000, refused, count: 1, label });
@@ -360,6 +361,10 @@ function show(args: string[]): number {
     console.log(`no usage for \`${target}\` in ${telemetryFolder(root)}${earliest ? `, which reaches back to ${earliest}` : " — it holds none; `debug switch on telemetry` records from the next reply"}`);
     return 0;
   }
+  // THE DISPLAY NAME IS BUILT FROM THE RECORDS: the workstream's number and words, then the arc's address (`042 Restructure first \u00b7 N017`).
+  const arcAt = arcTarget(target);
+  const shownWs = named ?? (arcAt ? workstreamOf(root, arcAt.workstream) : null);
+  if (shownWs) console.log(`${displayName(shownWs, arcAt?.arc ?? null)}\n`);
   print(rows);
   if (split.length) printSplit(split);
   if (work.length) printWork(work, largest);
@@ -444,6 +449,7 @@ function compare(args: string[]): number {
 
 /** The cached tokens each helper read in each arc of a workstream, from the `TURN` rows of the usage log. */
 function cachedTokens(root: string, named: string): Map<string, Map<string, number>> {
+  const folders = foldersByNumber(root);
   const out = new Map<string, Map<string, number>>();
   const seen = new Set<string>();
   for (const file of logFiles(join(telemetryFolder(root), USAGE_LOG))) {
@@ -452,7 +458,7 @@ function cachedTokens(root: string, named: string): Map<string, Map<string, numb
       try {
         const one = JSON.parse(raw) as Record<string, unknown>;
         if (one.v !== SPDevExWorkspaceTelemetryVersionType.V1 || one.mtype !== SPDevExWorkspaceTelemetryRowType.TURN) continue;
-        const ws = text(one.workstream), arc = text(one.arc), id = text(one.id);
+        const ws = workstreamKey(one.workstream, folders), arc = arcKey(one.arcType, one.arc), id = text(one.id);
         if (!arc || !(ws === named || (/^\d{3}$/.test(named) && !!ws && ws.startsWith(`${named}-`)))) continue;
         if (id) { if (seen.has(id)) continue; seen.add(id); }
         const read = Number(((one.tokens ?? {}) as Record<string, unknown>).cacheRead);

@@ -1111,7 +1111,7 @@ export function repoOf(file: string): string | null {
 }
 
 /**
- * The world a repository declares in its `sprepo.json` — FOUNDATION · APPS · INFRA · GENERAL.
+ * The world a repository declares in its `sprepo.json` — FOUNDATION · APPS · INFRA · CLAUDE_MARKETPLACE.
  *
  * Null where nothing declares one, which is what a fixture directory looks like. A caller reading
  * null judges the file as an ordinary repository's, because a missing declaration is another check's
@@ -1751,6 +1751,8 @@ export function walkFiles(dir: string, keep: (p: string) => boolean, out: string
     // `templates/`*). A template's block carries placeholders, it sits in no reading order, and it
     // is never a mirror of anything — so no walk of a seat may pick one up as a document.
     if (e === TEMPLATES) continue;
+    // `content/` and `artifacts/` sit at a repository's root and are no seat: the face generator reads none of what they hold.
+    if (e === "content" || e === "artifacts") continue;
     const p = join(dir, e);
     let st; try { st = statSync(p); } catch { continue; }
     if (st.isDirectory()) walkFiles(p, keep, out);

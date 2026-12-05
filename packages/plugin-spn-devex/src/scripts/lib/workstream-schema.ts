@@ -8,6 +8,7 @@
 // A FIELD IS ADDED AND NEVER REPURPOSED, so a field this schema does not know is left alone.
 
 import { STORED_STATUSES } from "../checks/arc-status.ts";
+import { arcFromWire } from "./workstream-wire.ts";
 import { TELEMETRY_VALUES } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 
 /** The version this plugin reads and writes. Migration 006 brings a version 1 file to 2. */
@@ -271,7 +272,9 @@ export function recordVersionFault(line: unknown, where: string): string | null 
 }
 
 /** Every fault of an arc's `state.json`, read as JSON already. Empty where it holds to the schema. */
-export function arcFaults(data: unknown, where = "state.json"): string[] {
+export function arcFaults(given: unknown, where = "state.json"): string[] {
+  // EITHER FORM IS HELD TO THE SAME SCHEMA: a file written in the contract's form is read back to the shape the scripts work on first.
+  const data = arcFromWire(given);
   if (!isObject(data)) return [`${where} is not a JSON object`];
   const out: string[] = [];
   if (data.schemaVersion !== SCHEMA_VERSION) out.push(versionFault(data.schemaVersion, where));

@@ -146,16 +146,17 @@ function walk(value: Json, visit: (name: string, value: Json) => void): void {
   for (const [name, inner] of Object.entries(value)) { visit(name, inner); walk(inner, visit); }
 }
 
-/** The page kinds a spec picks in a category: `ALL` is every page kind of the catalogue, a list is the codes it names, and `notUsed` leaves some out. */
+/** The page kinds a spec picks in a category: `kinds.isPickAll` is every page kind of the catalogue, else the codes `kinds.pick` names (a part with no `kinds`, which an inherited part is, takes all), with the kinds it adds, and `kinds.notUsed` leaves some out. */
 export function pickedPages(spec: Json, category: string, catalogue: Json): string[] {
   const decision = isObj(spec) && isObj(spec.categories) && isObj(spec.categories[category]) ? (spec.categories[category] as Record<string, Json>).PAGES : undefined;
   if (!isObj(decision)) return [];
+  const kinds: Record<string, Json> = isObj(decision.kinds) ? decision.kinds : { isPickAll: true };
   const base = isObj(catalogue) && isObj(catalogue.categories) && isObj(catalogue.categories[category]) ? ((catalogue.categories[category] as Record<string, Json>).PAGES as Json) : [];
   const all = (Array.isArray(base) ? base : []).filter(isObj).map((kind) => String(kind.code));
-  const pick = decision.pick;
-  const named = Array.isArray(pick) ? pick.map((one) => String(one).split(".")[0]) : isObj(pick) ? Object.keys(pick) : all;
-  const added = (Array.isArray(decision.add) ? decision.add : []).filter(isObj).map((kind) => String(kind.code));
-  const left = new Set((Array.isArray(decision.notUsed) ? decision.notUsed : []).map((one) => String(one).split(".")[0]));
+  const codeOf = (one: Json): string => String(isObj(one) ? one.code : one).split(".")[0];
+  const named = kinds.isPickAll === true ? all : (Array.isArray(kinds.pick) ? kinds.pick : []).map(codeOf);
+  const added = (Array.isArray(kinds.add) ? kinds.add : []).filter(isObj).map((kind) => String(kind.code));
+  const left = new Set((Array.isArray(kinds.notUsed) ? kinds.notUsed : []).map(codeOf));
   return [...new Set([...named, ...added])].filter((code) => !left.has(code));
 }
 

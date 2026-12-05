@@ -35,13 +35,13 @@ export type ScopeSheet = { arc: string; sheet: Sheet; landed?: readonly string[]
 export const BOOK_REPO = "spn-foundation";
 /** One member repository of the workspace, read from its own files: its world, its stack, its nodes and the repositories it consumes. */
 export type WorkspaceRepo = {
-  repo: string; world: "FOUNDATION" | "APPS" | "INFRA" | "GENERAL" | null; stack: string | null;
+  repo: string; world: "FOUNDATION" | "APPS" | "INFRA" | "CLAUDE_MARKETPLACE" | "GENERAL" | null; stack: string | null;
   nodes: Array<{ folder: string; kind: string }>; consumes: Array<{ repo: string; because: string }>; unread: string | null;
 };
 /** The workspace map: the members, the order a repository follows every repository it consumes, and the members that cannot be placed. */
 export type WorkspaceMap = { repos: WorkspaceRepo[]; order: string[]; unplaced: string[] };
 
-const WORLDS = ["FOUNDATION", "APPS", "INFRA", "GENERAL"] as const;
+const WORLDS = ["FOUNDATION", "APPS", "INFRA", "CLAUDE_MARKETPLACE", "GENERAL"] as const;
 const jsonAt = (file: string): Record<string, any> | null => { try { return JSON.parse(readFileSync(file, "utf8")); } catch { return null; } };
 const foldersOf = (dir: string): string[] => { try { return readdirSync(dir, { withFileTypes: true }).filter((one) => one.isDirectory() && !one.name.startsWith(".") && one.name !== "node_modules").map((one) => one.name).sort(); } catch { return []; } };
 
@@ -95,7 +95,7 @@ export function workspaceMapOf(root: string): WorkspaceMap {
       if (existsSync(join(top, "package.json")) && !pkg) out.unread = "package.json unreadable";
       for (const name of Object.keys({ ...(pkg?.dependencies ?? {}), ...(pkg?.devDependencies ?? {}) })) consume(packageOf.get(name) ?? published.get(name), `it depends on ${name}`);
     }
-    if (out.world === "GENERAL") for (const head of restatedPathsOf(top)) { const first = head.split("/")[0]; if (members.includes(first)) consume(first, `it restates ${head}`); }
+    if (out.world === "CLAUDE_MARKETPLACE" || out.world === "GENERAL") for (const head of restatedPathsOf(top)) { const first = head.split("/")[0]; if (members.includes(first)) consume(first, `it restates ${head}`); }
     if (out.unread) { repos.push(out); continue; }
     repos.push(out);
   }
@@ -113,7 +113,7 @@ export function workspaceMapOf(root: string): WorkspaceMap {
   return { repos, order, unplaced };
 }
 
-/** The `spn:restates` header paths a GENERAL repository's plugin text cites, each as its path from the workspace. */
+/** The `spn:restates` header paths a CLAUDE_MARKETPLACE repository's plugin text cites, each as its path from the workspace. */
 function restatedPathsOf(top: string): string[] {
   const out = new Set<string>();
   const walk = (dir: string, depth: number): void => {

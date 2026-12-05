@@ -15,7 +15,7 @@ import { UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib
 import { workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { gateClose } from "../../checks/split-plan.ts";
 import { logFiles, telemetryFolder } from "../../../../../plugin-support-lib/src/lib/debug-store.ts";
-import { stageOf } from "../../../../../plugin-support-lib/src/lib/telemetry-values.ts";
+import { rowArcAddress, rowInWorkstream, stageOf } from "../../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 import { isTestCommand } from "../../checks/test-run.ts";
 import { goFileOf } from "../../lib/go-plan.ts";
 import { USAGE_LOG } from "../../lib/usage.ts";
@@ -108,7 +108,7 @@ function rowsOf(root: string, name: string): Row[] {
         if (!raw.trim()) continue;
         try {
           const one = JSON.parse(raw) as Row;
-          if (one.v !== 1 || one.workstream !== name) continue;
+          if (one.v !== 1 || !rowInWorkstream(one, name)) continue;
           const id = text(one.id);
           if (id) { if (seen.has(id)) continue; seen.add(id); }
           out.push(one);
@@ -183,7 +183,7 @@ function retroOf(ws: string, root: string): Retro {
     } else if (mtype === "PANEL") {
       // A PANEL ROW GATES WHAT IT NAMES: its part, and its arc (RULE.DEVEX.WORKSPACE.485), so a release part counts as gated by a row naming either.
       if (id) panels.parts.add(id);
-      if (text(one.arc)) panels.arcs.add(String(one.arc));
+      if (rowArcAddress(one)) panels.arcs.add(String(rowArcAddress(one)));
     }
   }
   for (const [id, agents] of helpers) part(id).starts = agents.size;
