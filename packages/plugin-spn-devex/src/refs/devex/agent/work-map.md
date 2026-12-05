@@ -36,8 +36,8 @@ One row for each kind of work: which skill covers it, which references to read f
 | figure | — | artifact-diagramming | devex workspace/docs/figures.md | a page of the same kind that already carries one | — |
 | card | — | spn-devex:ideate | devex workspace/docs/decision-cards.md · agent/lenses.md | every workstream's answered cards and the decisions register | a card or a suggestion about code shows each option as a few lines of code, only what differs |
 | doc-page | — | — | devex workspace/docs/doc-sets.md · workspace/docs/blocks.md · workspace/docs/figures.md | the sibling pages of the same set | — |
-| book-change | — | spn-devex:develop | devex workspace/workstream.md | the chapter and the ref that restates it | — |
-| commit-pr | command:git commit · command:gh pr create | spn-devex:scm | devex function/scm.md | git log of the repository for its message form | — |
+| book-change | — | spn-devex:build | devex workspace/workstream.md | the chapter and the ref that restates it | — |
+| commit-pr | command:git commit · command:gh pr create | spn-devex:build | devex function/build.md | git log of the repository for its message form | — |
 | release | skill:spn-apps:release | spn-apps:release | devex function/deliver.md | the repository's last release commit | — |
 | workstream | — | spn-devex:execute | devex workspace/workstream.md · workspace/docs/templates/workstream/order-template.md | the workstream's own closed questions | — |
 | plugin-change | write:**/packages/plugin-*/src/** | — | devex agent/plugins.md · agent/skills.md | the plugin's own tests and the sibling seat | — |

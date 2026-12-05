@@ -128,12 +128,17 @@ The step files are the `server-dev` and `web-dev` lenses worn — they carry the
 | --- | --- | --- |
 | `I<Mod><Entity>Service` interface with methods | `SERVICE`, each method an `OPERATION` | a bare `TYPE` |
 | `<Verb><Entity>Command` · `<Concern>Event` | `COMMAND` · `EVENT` | `STATE`, indistinguishable from a result |
+| `<Mod>EventType` enum, the `mtype` of the module's event base that extends `SPEventRecord` | `ENUM`, the discriminator every lifecycle event of the module carries, read by anyone who listens | a bare `string` where a listener must tell the module's events apart |
 | `<X>Entity` · `<X>Repository` · `<X>Controller` · `<X>Listener` classes | those roles, with join keys and routes | `UTIL` |
 | `<Mod>ErrorCodeType` · `<Mod>PermissionType` enums | `ERROR` · `PERMISSION` | ordinary `ENUM` |
 | `<MOD>_AUTHZ` const holding the gate table | the resolved permission set behind each reference | an unresolvable `authz` reference |
+| `<MOD>_ENV_KEYS` const, a list of `SPEnvKeyGroup` | `ENV`, each group a section of the module's env file and docs | an ordinary `CONFIG` that lists no key, so the env file and the first-run check cannot name what the module reads |
 | `React.FC<I<X>Props>` or a `props: I<X>Props` parameter | `COMPONENT` | `UTIL` |
 | `use<X>` | `HOOK` | `UTIL` |
 | `@SPAuthorize(<MOD>_AUTHZ.<REF>)` · `@SPAPIRouteCommand('POST', '/path', …)` | the gate and the route on the operation | an operation with no cost and no address |
+| `getAnalyticsHandlers(app, module)` · `getRecordHandlers(app, module)` on `<MOD>RuntimeModuleManager` | the sources of figures and the record types the module owns, collected at boot; each returns `[]` where the module has none | a module the analytics and record routes never reach |
+
+**A key the service reads is declared in its group.** A module exports `<MOD>_ENV_KEYS`, a list of `SPEnvKeyGroup`, and reads no key it does not list. Each key is `CONFIG` (read at boot and while the service runs) or `SEED` (written into the database once, by the first-run migration), with its value type, allowed values, default, required and secret flags. A group is `PLAIN` where its keys are read together, and `CASES` where a provider is picked: a type key names the case, and each case adds its own keys. A key the estate publishes is the estate's, and sits in no module's list.
 
 Three more that decide whether a symbol appears at all:
 

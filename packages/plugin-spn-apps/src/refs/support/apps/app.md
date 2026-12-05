@@ -63,7 +63,7 @@ APP_ENV · APP_MODE                              bootstrap — unprefixed
                                                 chosen one's keys nest beneath it
 {CODE}_RESOURCE_{FAMILY}_{WORLD}_*              resource blocks — estate-published; the same
                                                 selection rule, per block
-{CODE}_ORG_* · {CODE}_PLATFORM_*                identity facts — estate-published, seed-read
+{CODE}_ORGANIZATION_* · {CODE}_PLATFORM_*       identity facts — estate-published
 {CODE}_{MODULE}_*                               module namespaces
 ```
 

@@ -446,11 +446,11 @@ recognize it and run the skill. **Telling someone to invoke a skill by name brea
 | --- | --- |
 | *what should this thing even be* · *let's think this through first* · *do we need a new module* | `ideate`, in `shape` mode |
 | *add this feature* · *here is a requirement* · *how would we build this* | `ideate`, in `design` mode |
-| *build it* · *write the code* · *make the change* | `develop`, then the stack's `implement` |
+| *build it* · *write the code* · *make the change* | `build`, then the stack's `implement` |
 | *does this work* · *write tests for it* · *prove the behavior* | `test`, then the stack's `verify` |
 | *is this right* · *review this* · *did I break a rule* | `check`, or the stack's `review` |
-| *set up the repo* · *branch* · *commit this* | `scm` |
-| *stand up an environment* · *what runs where* | `provision` |
+| *set up the repo* · *branch* · *commit this* | `build` |
+| *stand up an environment* · *what runs where* | `bootstrap` for the local stack, `deliver` for a cloud layer |
 | *ship it* · *promote to staging* | `deliver` |
 | *it is broken in production* · *what happened at 3am* | `operate` |
 | *where are we* · *summarize the state* | `report` |
@@ -471,7 +471,7 @@ recognize it and run the skill. **Telling someone to invoke a skill by name brea
 
 **While work runs, the main agent delegates by default, and a Sonnet helper does the work**
 (`RULE.DEVEX.AGENT.076` · MUST · skill:spn-devex/execute). Every part that has a written order runs on a Sonnet helper, three or four side by side. The main agent keeps judgement, review and the developer: it reads the next rows and the saved plan, writes each order, reviews each report, and writes the developer a milestone line between batches, in the shape `refs/devex/workspace/workstream.md` § *The reply while work runs shows
-what needs you, then what moved* states. A batch runs its documents, then its source, then its tests, then the run that checks its acceptance — the order the `develop` skill states.
+what needs you, then what moved* states. A batch runs its documents, then its source, then its tests, then the run that checks its acceptance — the order the `build` skill states.
 
 The reason is cost, and it was measured: the main agent's own replies were the larger share of an arc's cost. A reply from the main agent is the dearest one, so work that a written order can carry is handed down and only reviewed up.
 

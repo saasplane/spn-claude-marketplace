@@ -84,11 +84,11 @@ book.
 
 ## Declared world — The world it declares   `DRAFT`
 
-**This repository declares `GENERAL` in `sprepo.json`, which is a world with no stack in it.** A
-manifest declares which world a repository belongs to — `FOUNDATION`, `APPS`, `INFRA` or `GENERAL` —
-and a public marketplace is the last of those: it ships no application, no package a service depends
-on, and no estate declaration. It holds one docs tree and no nodes at all, so the `apps` and `infra`
-commands refuse it by name.
+**This repository declares `CLAUDE_MARKETPLACE` in `sprepo.json`, which is a world with no stack in it.** A
+manifest declares which world a repository belongs to — `FOUNDATION`, `WORKSPACE`, `DEVEX`, `APPS`, `INFRA` or `CLAUDE_MARKETPLACE` —
+and a plugin marketplace is the last of those: it ships no application, no package a service depends
+on, and no estate declaration, and it loads `spn-devex` and `spn-product` and no stack plugin. It holds one docs tree and no nodes at all, so the `apps` and `infra`
+commands refuse it by name. It keeps its name beside the world: a partner may add `<org>-claude-marketplace` of its own.
 
 So a tool you run here must tolerate the absence of nodes rather than refuse the repository, and if
 one refuses you, that is the tool's defect and not this repository's. **A tool finds a docs tree by

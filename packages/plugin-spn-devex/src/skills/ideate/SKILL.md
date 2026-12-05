@@ -247,6 +247,12 @@ When the arc changes code, the idea is worked in the code itself, one connected 
 6. **A proposal carries its preview.** It shows a code preview for apps code or a journey for a flow, and its row of the work map says what the block holds ([`refs/devex/agent/work-map.md`](../../refs/devex/agent/work-map.md); the agent chapter's section *The agent loads what the work needs*).
 7. **Shape a first proposal by the agent chapter's eight rules,** in its section *A proposal shows its choice as a preview, and the first one follows eight rules*. They are stated there once; this step points at them and does not restate them.
 
+## A discussion keeps one proposal page
+
+**While a shape is discussed, there is one proposal page and no other.** At the first proposal of a discussion the agent writes one proposal page and changes it in place after every answer: a superseded line is rewritten, never followed by a note that it is superseded, and each point reads decided, proposed or open. The page always carries the full detail (each decision, its shape, its commands and its open points), and a reply picks the depth the developer asked for: a summary with one line and a status for each section, one section in full, or the whole page. A reply that shows the whole proposal is the page's own text, never a fresh summary written from memory, and the page is never thinned to match a short reply. When the work starts, the arcs and the workstream are made from the page.
+
+Read `refs/devex/workspace/workstream.md` for where the page lives and how the arcs are made from it.
+
 ## While the shape is discussed, a find stays on the ideate arc
 
 **A find is a section of the ideate arc's preview, with its facts and its cards on the ideate arc, and no build arc opens until the ideate arc proposes it** (`RULE.DEVEX.WORKSPACE.519` · MUST · skill:spn-devex/ideate). `workstream arc edit` refuses a numbered arc the ideate arc has not proposed, unless the developer's own words in `--note` open it; its refusal says the line stays in How until then.

@@ -13,6 +13,11 @@
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/01-data.md",
       "seen": "140811a3"
+    },
+    {
+      "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/05-measures.md",
+      "section": "The standard set",
+      "seen": "1d43321b"
     }
   ]
 }
@@ -28,6 +33,7 @@
 ## Asks it owns
 
 - *How do we help a stuck customer without breaking their trust?* — the support tool, the safe access to a tenant, and what the audit shows.
+- *Which standard measures is this function judged by?* — **tickets per customer**, **time to resolve**, **satisfaction**, each by the one word the book gives it (`02-constructs/02-support/05-analytics/05-measures.md` § The standard set), which a goal and a report use too. A measure whose source is not decided reads *not measured yet* and raises no card; a card for a miss names the measure and which way the change moves it.
 
 ## Mastery
 

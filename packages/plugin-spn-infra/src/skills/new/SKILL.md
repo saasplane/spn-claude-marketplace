@@ -55,7 +55,7 @@ What each type's `config` owes:
 
 | Type | `config` carries |
 | --- | --- |
-| `ORGANIZATION` | `name` · `org` · the `blueprint` pin · `packages` · `emailDomain` · `legal` · `regions` · `providers` · `modules` |
+| `ORGANIZATION` | `name` · `org` · the `blueprint` pin · `packages` · `emailDomain` · `legal` (`SPOrgLegal`) · `regions` · `providers` · `modules` |
 | `PLATFORM` | `org` · `spc` · `name` · `domains` · `owner` · `network` — then the declaration (`resources` · `apps` · `modules`) and the realization (`providers`) |
 | `MODULE` | `mtype` · `name` — **identity only**. Usage stays on the referencing `modules[]` row; nothing about a consumer ever enters the module |
 

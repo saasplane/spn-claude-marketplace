@@ -17,7 +17,7 @@ Read this when the developer asks to review a site that is running, and at an ar
 ## The walk
 
 1. **List the routes** of the site, one a line, from its menu and its sitemap. Leave none out.
-2. **Run the script** `skills/design/scripts/site-walk.mjs`:
+2. **Run the script** `skills/review/scripts/site-walk.mjs`:
    `node site-walk.mjs --base <https://host> --routes-file <routes.txt> --out <folder> --shots`
    It visits every route at a phone (390), a tablet (834), the narrowest side-by-side width (1024) and a desktop (1440), in light and in dark, and reads computed values.
 3. **Read what it reports**, by page:

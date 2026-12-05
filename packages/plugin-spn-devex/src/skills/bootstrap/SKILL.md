@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-description: Open the door of an empty workspace and lay a partner's whole foundation out - three paths (start a new platform, join an existing one, just look around); for a new platform a few questions in chat, then the foundation workstream written whole from the layout data with every round, section and arc Pending, the ground's accounts checked, and each answer recorded once; at its go the acts that bring the organization up, make and release the estate, create the platform repo and its skeletons, name the provider keys and run the stack; for a joiner one question, then the workspace, the clones, the sign-ins, the running stack and an onboarding read. Use when the workspace holds no sprepo.json at all, when someone is starting a new organization or platform from nothing, when a new developer is joining a team's platform from a fresh workspace, or when the session orientation reports day-0 mode. Interactive by design - you ask, they answer, and no act runs on an answer nobody gave. Stack-agnostic.
+description: Open the door of an empty workspace and lay a partner's whole foundation out - three paths (start a new platform, join an existing one, just look around); for a new platform a few questions in chat, then the foundation workstream written whole from the layout data with every round, section and arc Pending, the ground's accounts checked, and each answer recorded once; at its go the acts that bring the organization up, make and release the estate, create the platform repo and its skeletons, name the provider keys and run the stack; for a joiner one question, then the workspace, the clones, the sign-ins, the running stack and an onboarding read. Use when the workspace holds no sprepo.json at all, when someone is starting a new organization or platform from nothing, when a new developer is joining a team's platform from a fresh workspace, or when the session orientation reports day-0 mode. Interactive by design - you ask, they answer, and no act runs on an answer nobody gave. Stack-agnostic. It also brings the local stack up again after a reset (the layers in order, a hosted vendor as a module, the destructive operations, diagnosing) and wires the workspace one level above the repo (workspace commands, the saasplane env, when work earns a workstream).
 ---
 <!-- spn:restates
 {
@@ -23,7 +23,7 @@ description: Open the door of an empty workspace and lay a partner's whole found
 
 Scan the workspace root, find no `sprepo.json` anywhere, and you are on day zero. You have no code to pattern-match against, and that is the condition this walk is written for. What you do have is the standards, the published packages, the shape every platform here already takes, and **the layout data**, `refs/devex/workspace/foundation-layout.json`, which is the whole foundation workstream's shape.
 
-**The person types the install, `spnutils workspace init <name>`, and nothing else.** They installed the toolchain and `spnutils`, signed in to GitHub and the registry, ran `workspace init` in an empty folder and opened VS Code with Claude Code there. From here every skill and every `spnutils` command is yours to run (`RULE.DEVEX.FUNCTION.105` · MUST · skill:spn-devex/bootstrap). Never ask them to type one.
+**The person types the install, `spnutils workspace init <code> --name "<Name>"`, and nothing else.** They installed the toolchain and `spnutils`, signed in to GitHub and the registry, ran `workspace init` in an empty folder and opened VS Code with Claude Code there. From here every skill and every `spnutils` command is yours to run (`RULE.DEVEX.FUNCTION.105` · MUST · skill:spn-devex/bootstrap). Never ask them to type one.
 
 **Nothing in this walk is hand-made except the folders and the git remotes.** Every other file arrives from a command. If you find yourself opening an editor to create a manifest, stop. A command owns that file, and hand-writing it starts a workspace out of standard on day one.
 
@@ -52,9 +52,15 @@ The ground is what must exist before you can create a repository or stand an est
 
 ### The chat questions, before anything is written
 
-Ask the layout data's `questions`, one at a time: the path, the workspace's name (where `.spndevex/` is not already the workspace's), who the platform is for (customers outside the company, or the company itself), and the product in one sentence. **These are the only questions asked before the workstream exists**, because the workstream is where every later answer is kept.
+Ask three facts in chat, one at a time, and nothing else before the workstream exists, because the workstream is where every later answer is kept: the platform's **code** (exactly three letters), its **name**, and the **GitHub organization** its repositories go in (or none, and the repositories stay local). Then run one command, which writes all three to the `workspace` node of `.spndevex/state.json` and also writes the saasplane env's **shape**, deriving no key:
 
-- **The workspace's name** is lower-case letters, digits and hyphens, starting with a letter, at most 40 characters, such as `saasplane` or `acme-platform`. Where `.spndevex/` is not yet the workspace's, run `spnutils workspace init <name>` with it; init writes it to the `workspace` node of `.spndevex/state.json` and also writes the saasplane env's **shape**, deriving no key. Where `.spndevex/` is already the workspace's, init has run, and you never run it again.
+```
+spnutils workspace init <code> --name "<Name>" [--github <org>]
+```
+
+- **A fact the person already gave is read, never asked again.** Where `workspace init` has run with the code and the name, read the `workspace` node of `.spndevex/state.json` and ask only for what it lacks (the organization), then run the one command with all three.
+- **The code and the name are required every run.** Without `--github` the repositories stay local, and a later run with it adds the organization. Where `.spndevex/` is already the workspace's, init has run, and you never run it again.
+- **Who the platform is for and the product in one sentence** are the first questions of the foundation workstream's own rounds, written to its answers as every other decision is, never asked here.
 
 ### Write the workstream from the layout data
 
@@ -337,7 +343,7 @@ Day zero is not a switch. It is the first rung of a ladder, and you work out whi
 | 2 · repos, no concept | An `APPS` repo exists. No `CONCEPT.md` at its root | `ideate` — boundary, domains, surfaces, one agreed block at a time |
 | 3 · concept, few projects | `CONCEPT.md` present. Very few `spkind.json` below it | `new` — the projects the concept implies, each kind from the closed set |
 | 4 · building | Apps and modules present, suites running | The contract-first loop, and the review gate each contract change opens |
-| 5 · never run locally | Code present. No local estate state, nothing pinned | `provision` — the layers in order, and what each one owns |
+| 5 · never run locally | Code present. No local estate state, nothing pinned | the local stack, below — the layers in order, and what each one owns |
 | 6 · running, not deployed | Local green. No cloud environment answers | The cloud walk, phase by phase — which is where a finished foundation leaves them |
 
 Two cheap signals carry most of this. Whether `CONCEPT.md` exists separates rungs 1 and 2, and whether the platform repo pins a version or a path tells you if anything has been released. Both are one file read.
@@ -352,7 +358,93 @@ A session that opens with a status dump greets nobody. Greet them, then show the
 >
 > Are you starting a new platform, joining a team that already has one, or just looking around? If you are starting one, I ask a few questions here, then lay the whole foundation out as one workstream, every decision marked as still to answer, and we go through them together; we finish with your platform running locally. If you are joining, tell me where your team lives and I set the rest up. Looking around creates nothing.
 
-That is the door a partner meets: they ran `spnutils workspace init <name>` before they opened the window, because the floor it writes is what brings the plugins here. In a folder nobody minted, which is a builder's case with the plugins at user scope, the door says the folder is empty and offers to mint the workspace as well.
+That is the door a partner meets: they ran `spnutils workspace init <code> --name "<Name>"` before they opened the window, because the floor it writes is what brings the plugins here. In a folder nobody minted, which is a builder's case with the plugins at user scope, the door says the folder is empty and offers to mint the workspace as well.
+
+## The workspace, one level above the repo
+
+A repo is wired by `repo`; the folder the repos sit in is minted by `workspace`. They are different levels with different writers, and the workspace level is the one people forget exists.
+
+| Command | Does | Touches |
+| --- | --- | --- |
+| `workspace init` | mints the folder — the permission floor, the marketplace, the state directory, the engine check | the workspace root |
+| `workspace agent-sync` | brings the floor back to what the members imply | the workspace root |
+| `workspace status` | the orientation — members, world, wiring, every workstream, and any split-plan row still unlanded | reads only |
+| `workspace worktree add <NNN>` · `remove <NNN>` | opens and removes the workstream's worktree set, `.worktrees/<NNN>-<subject>/`, with the branch `feat/<NNN>-<subject>` cut from `origin/develop` in each repository its rows name (`--from <branch>` cuts a fix's set from `main`, `uat` or `qa`) | the set, never a member |
+
+**The saasplane env sits one level above again: `~/.spnenv`, one file for every SaaS Plane value.** `init` and `sync` provision its **shape** — five marked regions, the producer and managed regions rewritten whole, the devex region's two tokens written once when missing, the keep region laid out. **They derive no key from a declaration.** You add a key when you build what needs it, and the developer supplies the value. The tool writes no shell profile, and you never edit one either. **Never print or expand a value from that file** — test that a key is set, and nothing more. Run `init` inside a scratch folder and it rewrites the real saasplane env, so point `HOME` at a temp directory for a demo. Read `refs/devex/workspace/workspace.md` § The saasplane env for the regions, the layout and the namespacing rule.
+
+**There is no workstream command, and adding one is a defect.** Opening a subject is `mkdir`, listing what is open is what `status` already reports, and the close is a gate rather than a command.
+
+### When work earns a workstream
+
+A workstream is `.spndevex/workstreams/{state}/{NNN}-{subject}/`, and its state is the folder it sits in — `backlog/` parked, `open/` being worked, `closed/` accounted for. **It is never a Claude Code session**: Claude Code owns the window, and `SessionStart` is its hook.
+
+**Three tells, and any one is enough.** Work earns a workstream when it needs an argument before it can be built, when it crosses more than one repo, or when it outlives one sitting. Everything else is just work you do, and a workstream minted for a one-file change is overhead nobody reads.
+
+**A new one takes the next free number across all three states.** The number is assigned once in creation order, and nothing reuses or renumbers it.
+
+**The starting state is a conversation, never a default.** The developer may simply say *backlog* or *open*. When they do not, propose one and say why — never silently, and never as an open question.
+
+| Propose | When | The tell |
+| --- | --- | --- |
+| **`open/`** | it can be started now | nothing blocks it — no unanswered card, no trigger, no workstream it waits on |
+| **`backlog/`** | it cannot be started yet | it waits on a trigger, on another workstream, or on questions nobody answered — **and you can name the blocker** |
+
+**Name the blocker, or the proposal is `open/`.** *Feels like later* is not a blocker, and a backlog nobody can explain is where work goes to be forgotten. The developer confirms or overrides in one word, because scope is theirs.
+
+**Moving `backlog/` to `open/` is how work starts.** It needs no ceremony, it is not a close, and no gate fires on it.
+
+**Then update the agent and reload before you execute anything** (`RULE.DEVEX.AGENT.049` · MUST · short). Your own surfaces improve as the work does, so a workstream that executes first spends its whole scope acting on the surfaces the last one left. Read `refs/devex/workspace/workspace.md` § *Open a workstream with the agent update* for the steps, the producer and partner forms, and the two gates a workstream carries.
+
+## The local stack, once the workspace stands
+
+**Nothing about a local stack is hardcoded by the caller.** Ports, hosts, schemas, and modules are read from the declarations the repo pins. That is what makes the same commands correct in every repo, and it is why a command that assumes a port is a bug even when it happens to work.
+
+### The layers come up in order
+
+| Layer | Scope | Owns, locally |
+| --- | --- | --- |
+| **organization** | once per machine | the machine's trust bootstrap — the local certificate authority, its one trust prompt, the local resolver, the shared ingress |
+| **platform** | once per platform | the platform's container group — the shared data and messaging engines the declaration names, and each installed module's local rendering |
+| **environment** | — | **cloud only.** The machine is one environment, so no local form exists and targeting it locally is refused by name |
+| **app** | per service or web app | schemas, per-schema roles, a local certificate, an ingress vhost — read from the app's `spkind.json` and env against the pinned platform |
+
+The layers are nouns — each has `plan`, `up`, `down`, and `status`; the app has `up` and `down`. Bring them up in order; a lower layer that is missing is the usual reason a higher one will not start — locally `up` converges the prerequisites below it in place. The app layer registers an app against the platform stack — it runs no containers of its own.
+
+### A hosted vendor is a module, not a lifecycle of its own
+
+**There is no vendor command.** A vendor you *run* is a module (`infra-module-{code}`, named by purpose, never by product) whose local rendering is a container in the platform layer's group. It appears because the platform declaration carries its row, comes up with the platform layer, and its footprint leaves when the row does. A vendor reached over the network is application configuration behind a support seam — the estate never sees it.
+
+### Destructive operations
+
+**A `--clean` teardown wipes the state that layer holds, and a local stack is frequently shared with other work on the same machine.** So:
+
+- It runs **only on an explicit instruction**, never as an inferred step toward something else. In alpha a local reset, a bring up and a bring down are the agent's call, with the named target and the known-good code still holding; elsewhere only on an explicit instruction.
+- It runs against a **named target**. If the request did not name one, ask — this app, this platform, or all — rather than choosing.
+- It runs **after** the code is known good. Regenerate and build to green first; resetting onto broken code wastes the whole cycle and produces a failure that says nothing.
+- A cloud change asks the developer each time, in alpha and after: in alpha an apply, a cloud reset or teardown, and a push to spn-infra's main wait for the developer's approval, asked each time.
+
+### Diagnosing
+
+Work down the layers, not across the symptoms:
+
+1. Is the layer below up, and does its own status command report healthy?
+2. Does the declaration actually carry what you expect — the port, the schema, the host?
+3. Is the value it needs set at all — a provider credential or a module fact in the saasplane env, `~/.spnenv`? Test that the key is **set** with `spnutils workspace env show`, and never print or expand it (`refs/devex/workspace/workspace.md` § The saasplane env).
+4. Was the app layer ever registered for this app?
+5. Is something already holding the port — a stale watch process or a previous run?
+6. Only then look at the application's own logs.
+
+Most failures that look like application errors are a layer that is not up or an app that was never registered.
+
+### The lines that hold
+
+- **Read the manifest; never assume a value.** Two repos on the same platform do not share ports, hosts, or schema names.
+- **Certificates and hosts are provisioned, not hand-edited.** A hand-added host entry survives until it silently disagrees with the generated one.
+- **Provisioning starts things; it does not prove them.** Report what is up and on which hosts, then hand to the verify skill for health checks. Do not claim a stack works because it started.
+- **Leave the machine as you found it** unless told otherwise — stop what you started, and never leave a debug-mode service running for someone else to discover.
+
+Wear `refs/devex/agent/lenses/infra.md` throughout — a resource that is not declared in a manifest, or a name typed by hand, is the finding to raise before anything comes up.
 
 ## What this skill never does
 

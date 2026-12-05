@@ -302,7 +302,7 @@ developer as soon as the batch lands.
 
 | What the map reads | From | Gives |
 | --- | --- | --- |
-| Its world | the `type` in its `sprepo.json`: `FOUNDATION` states the standards, `APPS` realizes them in one stack, `INFRA` provisions an estate or its shared material, and `GENERAL` holds plugins and their docs | which passes it has, and which plugin serves it |
+| Its world | the `type` in its `sprepo.json`: `FOUNDATION` states the standards, `APPS` realizes them in one stack, `INFRA` provisions an estate or its shared material, and `CLAUDE_MARKETPLACE` holds plugins and their docs | which passes it has, and which plugin serves it |
 | Its nodes | each `APPS` project's kind in `spkind.json` and each estate node's type in `spinfrapkg.json` with `src/spestate.json` | the passes inside it, and whether it has a surface to design |
 | What it consumes | its package pins, including other services' clients, its estate couplings, and the book text it restates | which repositories are upstream of it, inside or outside the workspace |
 
@@ -327,7 +327,7 @@ The map is workspace state and never a rule. It is rebuilt from these files on e
 | World | Its passes, in order |
 | --- | --- |
 | `FOUNDATION` | the book, then the docs checks once, then the release |
-| `GENERAL` | plugin text restated from the book, then plugin source, then plugin tests, then the commit, the full run, the release and the install |
+| `CLAUDE_MARKETPLACE` | plugin text restated from the book, then plugin source, then plugin tests, then the commit, the full run, the release and the install |
 | `APPS` | baseline, book, pins, then the stack's layers in dependency order, then server tests, web tests, the commit, the full run and the release. Where its book holds design-system units, the library's draw runs beside the code passes and its publish beside the release |
 | `INFRA` | book, pins, then estate nodes in the order they name each other (`SUPPORT`, `MODULE`, `ORGANIZATION`, `PLATFORM`), then their tests, the commit, validate and the test tiers once, and the release. A cloud apply only on the developer's approval |
 
@@ -1318,6 +1318,8 @@ so the coordinator reads a tree that is still moving. Every order says so under 
 **Ideating owes nothing.** Read code, weigh two shapes, form a view, argue it in chat. Writing a file per turn lands a shape the next message overturns, so nothing is owed until the thinking settles.
 
 **A discussion about a shape is ideating, and your views take part in it.** `refs/devex/agent/lenses.md` says which views speak and how many. One thing follows before any edit: a decision that sets a shape, a name, a member, a check or the direction of a dependency is put to the developer before it is built, unless a rule or the construct's purpose settles it (`refs/devex/agent/agent.md`).
+
+**A discussion keeps one proposal page, and a reply shows the depth that was asked.** At the first proposal of a discussion the agent writes one proposal page and changes it in place after every answer: a superseded line is rewritten, never followed by a note that it is superseded, and each point reads decided, proposed or open. The page always carries the full detail (each decision, its shape, its commands and its open points), and a reply picks the depth the developer asked for: a summary with one line and a status for each section, one section in full, or the whole page. A reply that shows the whole proposal is the page's own text, never a fresh summary written from memory, and the page is never thinned to match a short reply. When the work starts, the arcs and the workstream are made from the page.
 
 **From the first edit, a step must already exist.** Any edit. **Size does not excuse it and neither does approval** — a yes in conversation authorises the change, never the record. The disguise is the one-word fix the developer has already agreed to: it does not feel like a change, and it leaves the identical hole. A session later the file differs from `HEAD` and nothing says why.
 
