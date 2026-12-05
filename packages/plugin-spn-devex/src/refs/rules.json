@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "afab938c"
+    "commit": "317d1cea"
   },
   "rules": [
     {
@@ -2456,6 +2456,19 @@
       ]
     },
     {
+      "id": "RULE.DEVEX.AGENT.183",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "02-constructs/01-devex/03-agent/02-skills.md",
+      "heading": "Product plugin skills",
+      "decision": null,
+      "restated": []
+    },
+    {
       "id": "RULE.DEVEX.AGENT.184",
       "level": "MUST",
       "params": {
@@ -3859,6 +3872,17 @@
       ]
     },
     {
+      "id": "RULE.DEVEX.FUNCTION.113",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "Observability stays in Operate, and Measure reads its outcomes as one more source",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Every measure names its source",
+      "decision": null,
+      "restated": []
+    },
+    {
       "id": "RULE.DEVEX.FUNCTION.114",
       "level": "MUST",
       "params": {
@@ -3959,6 +3983,17 @@
       ]
     },
     {
+      "id": "RULE.DEVEX.TEAM.006",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "DevOps owns the observability, and where it stays is [RULE.DEVEX.FUNCTION.113](../01-lifecycle/06-measure.md): in Operate, with Measure reading its outcomes as one more source",
+      "chapter": "02-constructs/01-devex/02-team/01-functions.md",
+      "heading": "The measures a function is judged by",
+      "decision": null,
+      "restated": []
+    },
+    {
       "id": "RULE.DEVEX.TEAM.007",
       "level": "GUIDE",
       "params": {},
@@ -4034,6 +4069,19 @@
       "sentence": "A leader reads outcomes and delivery, and decides only where a card names them",
       "chapter": "02-constructs/01-devex/02-team/02-roles.md",
       "heading": "What leaders read",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.TEAM.012",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/check"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "02-constructs/01-devex/03-agent/03-lenses.md",
+      "heading": "Model",
       "decision": null,
       "restated": []
     },
@@ -27067,6 +27115,28 @@
       ]
     },
     {
+      "id": "RULE.SUPPORT.PRODUCT.022",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A goal is written in the words a leader would use to describe where the product stands.",
+      "chapter": "04-capabilities/02-support/01-product/08-goals/01-goals.md",
+      "heading": "A goal is written in words leaders read",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "A goal and its measure"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
+          "heading": "What the parts must hold"
+        }
+      ]
+    },
+    {
       "id": "RULE.SUPPORT.PRODUCT.023",
       "level": "MUST",
       "params": {
@@ -42712,6 +42782,19 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.666",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "each field holds one shape",
+      "chapter": "02-constructs/02-support/02-surface/03-standards-surface-catalogue.md",
+      "heading": "One shape for each field — What a kind's placement and style hold",
+      "decision": null,
+      "restated": []
     },
     {
       "id": "RULE.SUPPORT.SURFACE.667",

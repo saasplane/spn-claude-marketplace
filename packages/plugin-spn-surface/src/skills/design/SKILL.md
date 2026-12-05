@@ -696,5 +696,6 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **Each stack's check refuses a name the spec does not hold, and reports a name the spec holds that the stack lacks** (`RULE.SUPPORT.SURFACE.660` · MUST · skill:spn-surface/design)
 - **The `ALIAS` tier is web only, and a block of the design system never reads a name of it** (`RULE.SUPPORT.SURFACE.661` · MUST · skill:spn-surface/design)
 - **The surface-colour roles above are the values the re-pointing gives, and a block reads the generic tokens** (`RULE.SUPPORT.SURFACE.663` · MUST · skill:spn-surface/design)
+- **each field holds one shape** (`RULE.SUPPORT.SURFACE.666` · MUST · skill:spn-surface/design)
 - **Every set that has pages in levels names them the same four ways: `{SET}_HOME`, `{SET}_GROUP`, `{SET}_TOPIC` and `{SET}_SEARCH`** (`RULE.SUPPORT.SURFACE.667` · MUST · skill:spn-surface/design)
 - **These families are named once here, and a unit of a family takes the family's first word** (`RULE.SUPPORT.SURFACE.668` · MUST · skill:spn-surface/design)
