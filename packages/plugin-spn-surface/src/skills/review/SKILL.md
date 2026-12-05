@@ -2,6 +2,24 @@
 name: review
 description: Review the pages of a site or an app that exist. Use when the user asks to review the pages of a running site or app, such as the SaaS Plane site or a demo site, once its design language exists, when an arc re-checks a site that is running, or when a page sample is to be read against the standard for its kind. It copies each running page into a surface page, applies the decided sections, media and words in the copy only, writes a note for each section, and walks the live site at a phone, a tablet and a desktop width in light and dark, reading computed values. Not for designing a page that does not exist yet (the `design` skill), not for making a design language (the `language` skill) and not for the Figma library (the `library` skill).
 ---
+<!-- spn:restates
+{
+  "docs": [
+    {
+      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+      "seen": "00d468e8"
+    },
+    {
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "seen": "d4e2fa97"
+    },
+    {
+      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
+      "seen": "7806afdb"
+    }
+  ]
+}
+-->
 
 # review — the pages that exist, read against the standard and the live site
 
