@@ -42794,7 +42794,13 @@
       "chapter": "02-constructs/02-support/02-surface/03-standards-surface-catalogue.md",
       "heading": "One shape for each field — What a kind's placement and style hold",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.667",
