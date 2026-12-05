@@ -172,6 +172,10 @@ Every engine endpoint the configuration plane publishes is a record the estate o
 
 **What the name buys is that replacing an engine — a rebuild, a major-version migration, a hosting change — is a record flip plus a connection drain, never an application change and never a redeploy.** Three disciplines keep the claim true: records carry a low TTL; a swap ends by draining the old side, and pools follow the name only when they reconnect, which the migration forces; transport security verifies the provider's chain rather than the hostname, because a managed engine's certificate names its own endpoint rather than the estate's record.
 
+## The replicas a service may read
+
+**Each replica of a database is one estate record, `{env}-{host}-database-ro-{n}`, and the block lists them in `{PREFIX}_RESOURCE_DB_{WORLD}_READER_ENDPOINTS`** (`RULE.SUPPORT.INFRA.164` · MUST · skill:spn-infra/implement). `n` counts from 0, and `{host}` is the world's host token, so a name says which host it is and never which vendor serves it. The key sits beside `ENDPOINTS` as a comma separated list of `name:port` records, present only where the database has a replica, never on the migration block, and empty under `CLUSTER` hosting, so a laptop changes nothing and every read stays on the primary. Beside it the block publishes `{PREFIX}_RESOURCE_DB_{WORLD}_POSTGRESQL_READER_POOL_MAX`, the pool kept for each replica. Should a database move to an engine with one reader address, the list holds that one address and no service changes. Which of its reads may use a replica is the service's choice (`allowReplica`); the estate only names them.
+
 ## Hosted vendors — the one thing a company authors
 
 Not everything a platform runs is something SaaS Plane wrote, and third parties arrive in two shapes that behave nothing alike.

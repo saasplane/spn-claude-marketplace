@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "317d1cea"
+    "commit": "e0204170"
   },
   "rules": [
     {
@@ -22614,7 +22614,7 @@
       "class": "stated in a skill",
       "sentence": "A contribution for an owner held in another service travels on a route of the framework's own, and is never a contract method",
       "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/03-entry/01-api.md",
-      "heading": "The remote route",
+      "heading": "A call that waits, and a breaker that stops calls",
       "decision": "DEC.SUPPORT.APPS.256",
       "restated": [
         {
@@ -23151,6 +23151,111 @@
           "plugin": "spn-apps",
           "path": "providers/ts/skills/implement/steps/contract.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.282",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A service keeps one pool for each pod, and its size follows the environment's size",
+      "chapter": "04-capabilities/02-support/03-apps/04-resources/01-server/02-database.md",
+      "heading": "The connection pool",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/resources.md",
+          "heading": "Database — the record of truth"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.283",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "The search path is set on the database role, never on the connection",
+      "chapter": "04-capabilities/02-support/03-apps/04-resources/01-server/02-database.md",
+      "heading": "The connection pool",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/resources.md",
+          "heading": "Database — the record of truth"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.284",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A read that may lag asks for it with the transaction option `allowReplica`",
+      "chapter": "04-capabilities/02-support/03-apps/04-resources/01-server/02-database.md",
+      "heading": "Reads",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/service.md",
+          "heading": "Reads that may use a replica"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/resources.md",
+          "heading": "Database — the record of truth"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.285",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A replica may cancel a long read, and the service tries it once more on the primary",
+      "chapter": "04-capabilities/02-support/03-apps/04-resources/01-server/02-database.md",
+      "heading": "Reads",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/resources.md",
+          "heading": "Database — the record of truth"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.286",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A breaker for each remote module opens after five unanswered calls in thirty seconds, and stays open for fifteen",
+      "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/03-entry/01-api.md",
+      "heading": "A call that waits, and a breaker that stops calls",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/module/README.md",
+          "heading": "How the outside reaches it — entry"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/providers/ts/06-service.md",
+          "heading": "The three managers"
         }
       ]
     },
@@ -26494,6 +26599,44 @@
       "heading": "Analytics and search",
       "decision": "DEC.SUPPORT.INFRA.163",
       "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.164",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each replica is one estate record, `{env}-{host}-database-ro-{n}`, in the private zone",
+      "chapter": "04-capabilities/02-support/04-infra/04-resources/01-resources.md",
+      "heading": "The replicas a service may read",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/resources.md",
+          "heading": "The replicas a service may read"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.165",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A size also sets the pool a pod keeps to the database",
+      "chapter": "04-capabilities/02-support/04-infra/03-blueprints/02-parity.md",
+      "heading": "A size is machines; the posture is safety",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/blueprints.md",
+          "heading": "An environment is derived — three things may vary"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.001",
