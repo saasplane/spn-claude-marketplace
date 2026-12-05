@@ -1467,8 +1467,9 @@ function lastCommitOf(places: readonly string[], shas: readonly string[]): { at:
  */
 export function ranOnTree(place: string, one: Run, sha: string): boolean {
   try {
-    const stamp = JSON.parse(readFileSync(join(place, one.from.replace(/\.json$/, ".stamp.json")), "utf8")) as { content?: string; narrowed?: boolean };
-    if (stamp.narrowed !== false || typeof stamp.content !== "string") return false;
+    const stamp = JSON.parse(readFileSync(join(place, one.from.replace(/\.json$/, ".stamp.json")), "utf8")) as { content?: string; isNarrowed?: boolean; narrowed?: boolean };
+    // Support 12 spells the flag `isNarrowed`; an earlier spnutils wrote `narrowed`, so either is read.
+    if ((stamp.isNarrowed ?? stamp.narrowed) !== false || typeof stamp.content !== "string") return false;
     const node = join(place, one.node);
     const git = (args: string[], cwd: string): string => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
     const top = git(["rev-parse", "--show-toplevel"], node).trim();

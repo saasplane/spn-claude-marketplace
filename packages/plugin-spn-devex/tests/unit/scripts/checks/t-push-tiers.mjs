@@ -59,13 +59,13 @@ function indexHash(repo, node) {
 }
 
 /** A run file and its stamp, as `spnutils apps test` and `spnutils infra test` leave them. */
-function leaveRun(repo, node, tier, { content, narrowed = false, status = "SUCCESS", stamped = true, name = "r1" }) {
+function leaveRun(repo, node, tier, { content, narrowed = false, status = "SUCCESS", stamped = true, name = "r1", flag = "narrowed" }) {
   const runs = join(repo, node, "tests", ".output", tier, "runs");
   mkdirSync(runs, { recursive: true });
   writeFileSync(join(runs, `${name}.json`), JSON.stringify({ run: name, tier: tier.toUpperCase(), phase: null, ranAt: "2026-10-23T21:00:00Z", env: "local",
     results: [{ id: "X.Y.01", tier: tier.toUpperCase(), status, title: "a case" }] }), "utf8");
   if (stamped) {
-    writeFileSync(join(runs, `${name}.stamp.json`), JSON.stringify({ run: name, tier: tier.toUpperCase(), content, narrowed, stampedAt: "2026-10-23T21:00:00Z" }), "utf8");
+    writeFileSync(join(runs, `${name}.stamp.json`), JSON.stringify({ run: name, tier: tier.toUpperCase(), content, [flag]: narrowed, stampedAt: "2026-10-23T21:00:00Z" }), "utf8");
   }
 }
 
@@ -141,6 +141,17 @@ console.log("\n=== a touched node without a whole, green run on this content is 
   stageSource(narrowed);
   leaveRun(narrowed, "pkg", "unit", { content: indexHash(narrowed, "pkg"), narrowed: true });
   ok("[MKT.HOOKS.64] a narrowed run is refused", denial(checkPushTiers(push(narrowed))).includes("narrowed"), denial(checkPushTiers(push(narrowed))));
+
+  // Support 12 spells the stamp's flag `isNarrowed`; a stamp in either spelling is read the same way.
+  const spelled = appsRepo("narrowed-is");
+  stageSource(spelled);
+  leaveRun(spelled, "pkg", "unit", { content: indexHash(spelled, "pkg"), flag: "isNarrowed" });
+  leaveRun(spelled, "pkg", "component", { content: indexHash(spelled, "pkg"), flag: "isNarrowed" });
+  ok("[MKT.HOOKS.64] a whole run stamped with isNarrowed false counts as green", checkPushTiers(push(spelled)) === null, denial(checkPushTiers(push(spelled))));
+  const spelledNarrow = appsRepo("narrowed-is-true");
+  stageSource(spelledNarrow);
+  leaveRun(spelledNarrow, "pkg", "unit", { content: indexHash(spelledNarrow, "pkg"), narrowed: true, flag: "isNarrowed" });
+  ok("[MKT.HOOKS.64] a run stamped with isNarrowed true is refused", denial(checkPushTiers(push(spelledNarrow))).includes("narrowed"), denial(checkPushTiers(push(spelledNarrow))));
 
   const stale = appsRepo("stale");
   stageSource(stale);

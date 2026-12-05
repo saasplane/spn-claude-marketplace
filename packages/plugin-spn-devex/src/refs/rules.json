@@ -209,7 +209,13 @@
       "chapter": "02-constructs/01-devex/03-agent/04-plugins.md",
       "heading": "Plugin set — The derived plugin set",
       "decision": "DEC.DEVEX.AGENT.039",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.049",
@@ -384,6 +390,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
           "heading": "The loop belongs to the devex agent, and both modes run it"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -403,6 +414,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/plugins.md",
           "heading": "The spn:restates stamp"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -568,6 +584,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/utils/spnutils.md",
           "heading": "workspace — the folder your day runs in"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -1210,6 +1231,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/skills.md",
           "heading": "A skill is matched, never routed"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -1289,6 +1315,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/plugins.md",
           "heading": "How a plugin's command is typed"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -1588,7 +1619,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md",
       "heading": "The set a repository gets is derived from its own claim",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.135",
@@ -1923,7 +1960,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "Three classes of rule",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.157",
@@ -2423,7 +2466,13 @@
       "chapter": "02-constructs/01-devex/03-agent/01-agent.md",
       "heading": "Missing function — When the team lacks a function",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.185",
@@ -2436,7 +2485,13 @@
       "chapter": "02-constructs/01-devex/03-agent/01-agent.md",
       "heading": "Discussion — How the agent talks in a discussion",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.186",
@@ -2449,7 +2504,13 @@
       "chapter": "02-constructs/01-devex/03-agent/01-agent.md",
       "heading": "Discussion — How the agent talks in a discussion",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.187",
@@ -2462,7 +2523,13 @@
       "chapter": "02-constructs/01-devex/03-agent/01-agent.md",
       "heading": "Discussion — How the agent talks in a discussion",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.188",
@@ -2486,7 +2553,13 @@
       "chapter": "02-constructs/01-devex/03-agent/04-plugins.md",
       "heading": "Plugins by domain",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.007",
@@ -2793,7 +2866,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/03-build.md",
       "heading": "A workstream's branch, and its promotion",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.067",
@@ -2806,7 +2885,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "Release only from main",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.068",
@@ -2842,6 +2927,11 @@
           "plugin": "spn-devex",
           "path": "skills/deliver/SKILL.md",
           "heading": "Branches, promotion and releases"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -2856,7 +2946,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "The delivery path",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.071",
@@ -2898,7 +2994,13 @@
       "chapter": "02-constructs/01-devex/01-lifecycle/03-build.md",
       "heading": "Direction rules — rules that keep direction",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.073",
@@ -2930,7 +3032,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "The delivery path",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.075",
@@ -2943,7 +3051,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "The delivery path",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.076",
@@ -2956,7 +3070,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "The delivery path",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.077",
@@ -3034,6 +3154,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/function/bootstrap.md",
           "heading": "The rules"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -3048,7 +3173,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/03-build.md",
       "heading": "Where each gate runs",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.082",
@@ -3522,7 +3653,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "Where each check runs",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.105",
@@ -3675,7 +3812,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "Every measure names its source",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.111",
@@ -3688,7 +3831,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "The read-back after a change ships",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.112",
@@ -3701,7 +3850,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "What Measure never owns",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.114",
@@ -3727,7 +3882,13 @@
       "chapter": "02-constructs/01-devex/02-team/01-functions.md",
       "heading": "Functions are not stages",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.002",
@@ -3751,7 +3912,13 @@
       "chapter": "02-constructs/01-devex/02-team/01-functions.md",
       "heading": "Who SaaS Plane serves",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.004",
@@ -3764,7 +3931,13 @@
       "chapter": "02-constructs/01-devex/02-team/01-functions.md",
       "heading": "The measures a function is judged by",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.005",
@@ -3777,7 +3950,13 @@
       "chapter": "02-constructs/01-devex/02-team/01-functions.md",
       "heading": "Where a measure lives",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.007",
@@ -3801,7 +3980,13 @@
       "chapter": "02-constructs/01-devex/02-team/02-roles.md",
       "heading": "Who decides each area",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.009",
@@ -3814,7 +3999,13 @@
       "chapter": "02-constructs/01-devex/02-team/02-roles.md",
       "heading": "No role flag",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.010",
@@ -3827,7 +4018,13 @@
       "chapter": "02-constructs/01-devex/02-team/02-roles.md",
       "heading": "GitHub access decides who changes what",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.011",
@@ -3851,7 +4048,13 @@
       "chapter": "04-capabilities/01-devex/02-team/01-functions.md",
       "heading": "A review says which measure a change moves",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.015",
@@ -3864,7 +4067,13 @@
       "chapter": "04-capabilities/01-devex/02-team/01-functions.md",
       "heading": "A covered function says so",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.016",
@@ -3877,7 +4086,13 @@
       "chapter": "04-capabilities/01-devex/02-team/02-roles.md",
       "heading": "The deciders are data in the workspace",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.017",
@@ -3890,7 +4105,13 @@
       "chapter": "04-capabilities/01-devex/02-team/02-roles.md",
       "heading": "A card is routed by its area",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.018",
@@ -3903,7 +4124,13 @@
       "chapter": "04-capabilities/01-devex/02-team/02-roles.md",
       "heading": "No role is stored",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/check/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.019",
@@ -3916,7 +4143,13 @@
       "chapter": "04-capabilities/01-devex/02-team/02-roles.md",
       "heading": "Access is GitHub's",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.020",
@@ -3998,7 +4231,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "The machine's own layout",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.041",
@@ -4011,7 +4250,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "repo — the repository and its remote",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.042",
@@ -4024,7 +4269,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "login — the cloud session",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.044",
@@ -4075,7 +4326,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "help — how a utility describes itself",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.056",
@@ -4160,6 +4417,11 @@
           "heading": "Act 12 — bring the platform up"
         },
         {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
           "plugin": "spn-infra",
           "path": "refs/support/infra/shape/README.md",
           "heading": "Layer nouns × commands"
@@ -4188,6 +4450,11 @@
       "heading": "infra — the estate",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        },
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/shape/README.md",
@@ -4230,6 +4497,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/utils/spnutils.md",
           "heading": "The two machine paths under ~/.saasplane"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -4268,7 +4540,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "repo — the repository and its remote",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.078",
@@ -4281,7 +4559,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "repo — the repository and its remote",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.079",
@@ -4294,7 +4578,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "repo — the repository and its remote",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.080",
@@ -4307,7 +4597,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "repo — the repository and its remote",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.081",
@@ -4320,7 +4616,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
       "heading": "Wiring — two levels, never the person",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.082",
@@ -4344,7 +4646,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
       "heading": "The set a repo gets is derived from its own claim",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.084",
@@ -4357,7 +4665,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
       "heading": "The three permission tiers",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.085",
@@ -4446,7 +4760,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "workspace — the folder your day runs in",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.538",
@@ -4459,7 +4779,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "workspace — the folder your day runs in",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "skills/run/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.539",
@@ -4472,7 +4798,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "workspace — the folder your day runs in",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/verify/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.540",
@@ -4566,7 +4898,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "heading": "Minted, then discovered",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.037",
@@ -4603,7 +4941,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
       "heading": "The three permission tiers",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.045",
@@ -4635,7 +4979,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
       "heading": "The three permission tiers",
       "decision": "DEC.DEVEX.WORKSPACE.046",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.054",
@@ -4804,7 +5154,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
       "heading": "The book pattern",
       "decision": "DEC.DEVEX.WORKSPACE.075",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.076",
@@ -4954,7 +5310,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
       "heading": "Naming rules",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.085",
@@ -5192,6 +5554,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
           "heading": "A consumer repo needs no peer checkout"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -5620,7 +5987,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
       "heading": "Restatement discipline",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.119",
@@ -6428,7 +6801,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/09-registers.md",
       "heading": "The identifier",
       "decision": "DEC.DEVEX.WORKSPACE.178",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.179",
@@ -6593,6 +6972,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
           "heading": "The workspace's working state — .spndevex/"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -6751,6 +7135,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
           "heading": "When work earns a workstream"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -8616,6 +9005,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -8645,6 +9039,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -8664,6 +9063,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -8683,6 +9087,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -8903,6 +9312,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "The state a row carries"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -8984,6 +9398,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9003,6 +9422,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9022,6 +9446,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9041,6 +9470,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9060,6 +9494,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9079,6 +9518,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9098,6 +9542,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9117,6 +9566,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9136,6 +9590,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9189,6 +9648,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9247,6 +9711,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9266,6 +9735,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9285,6 +9759,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9309,6 +9788,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9328,6 +9812,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9352,6 +9841,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9376,6 +9870,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9395,6 +9894,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9414,6 +9918,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/figures.md",
           "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9633,6 +10142,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
           "heading": "The workspace's working state — .spndevex/"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9734,7 +10248,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The commands",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.322",
@@ -9758,7 +10278,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "The cost of a window is read from telemetry, never from a transcript",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.324",
@@ -9781,6 +10307,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
           "heading": "The workspace's working state — .spndevex/"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -9969,7 +10500,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/09-registers.md",
       "heading": "The identifier",
       "decision": "DEC.DEVEX.WORKSPACE.334",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.335",
@@ -10015,7 +10552,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "heading": "Two dot-homes",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.339",
@@ -10050,7 +10593,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "heading": "The state file has a node for each owner",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.342",
@@ -10095,7 +10644,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "heading": ".spndevex/ keeps its own history, and it never takes a remote",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.345",
@@ -10108,7 +10663,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "heading": ".spndevex/ keeps its own history, and it never takes a remote",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.346",
@@ -10121,7 +10682,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "heading": "The worktree set",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.347",
@@ -10134,7 +10701,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "heading": "The worktree set",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.348",
@@ -10160,7 +10733,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "heading": "The worktree set",
       "decision": "DEC.DEVEX.WORKSPACE.349",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.350",
@@ -10173,7 +10752,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The workstream is a scope of work, not a window",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.351",
@@ -10242,7 +10827,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The number is assigned once",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.356",
@@ -10255,7 +10846,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The number is assigned once",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.357",
@@ -10300,7 +10897,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "An arc keeps a change sheet, and only its commands write it",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.360",
@@ -10586,7 +11189,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The approach page keeps up with its arcs",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.378",
@@ -10657,7 +11266,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Every workstream document is current before you execute",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.383",
@@ -10734,7 +11349,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A check at the end of a turn speaks once, and only about this window's work",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.388",
@@ -10747,7 +11368,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A check at the end of a turn speaks once, and only about this window's work",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.389",
@@ -10887,7 +11514,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
       "heading": "Each manifest has exactly one reader",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.399",
@@ -10900,7 +11533,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
       "heading": "A claim exists only where there is something to claim about",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.400",
@@ -10913,7 +11552,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
       "heading": "One grammar for every package reference",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.401",
@@ -11587,7 +12232,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Questions are records, and every card is one rendered",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.446",
@@ -11937,7 +12588,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
       "heading": "The world is a value, never an absence",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.465",
@@ -11950,7 +12607,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
       "heading": "The root's shape follows the world, and so does its documentation",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.466",
@@ -12111,7 +12774,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The commands",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.475",
@@ -12124,7 +12793,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The commands",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.476",
@@ -12137,7 +12812,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "In an arc that keeps a sheet, a row lands on a run of its tests",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.477",
@@ -12150,7 +12831,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Each arc reports what it cost and how much of it was rework",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.478",
@@ -12268,6 +12955,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "The workstream is kept as data, and every file has one owner"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -12799,6 +13491,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
           "heading": "The workspace's working state — .spndevex/"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -12961,11 +13658,6 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -12982,7 +13674,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
       "heading": "Services across repositories",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.514",
@@ -14342,6 +15040,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
           "heading": "What each seat holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -14361,6 +15064,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
           "heading": "What each seat holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -14375,7 +15083,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
       "heading": "There are six worlds, and no catch-all",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.585",
@@ -14388,7 +15102,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "heading": "Day 0 is one init",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.586",
@@ -14401,7 +15121,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "heading": "Day 0 is one init",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.587",
@@ -14414,7 +15140,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "heading": "Day 0 is one init",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.588",
@@ -14427,7 +15159,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Where a workstream lives, and how it is stored",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.589",
@@ -14440,7 +15178,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Where a workstream lives, and how it is stored",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.590",
@@ -16544,6 +17288,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
           "plugin": "spn-product",
           "path": "refs/support/analytics/shape.md",
           "heading": "The rules"
@@ -16562,6 +17311,11 @@
       "heading": "A query is a search over one source",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
         {
           "plugin": "spn-product",
           "path": "refs/support/analytics/shape.md",
@@ -16582,6 +17336,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
           "plugin": "spn-product",
           "path": "refs/support/analytics/shape.md",
           "heading": "The rules"
@@ -16600,6 +17359,11 @@
       "heading": "A chart holds no data and a dashboard is data",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
         {
           "plugin": "spn-product",
           "path": "refs/support/analytics/shape.md",
@@ -16620,6 +17384,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
           "plugin": "spn-product",
           "path": "refs/support/analytics/shape.md",
           "heading": "The rules"
@@ -16638,6 +17407,11 @@
       "heading": "A catalogue is the reader's view",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
         {
           "plugin": "spn-product",
           "path": "refs/support/analytics/shape.md",
@@ -16658,6 +17432,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
           "plugin": "spn-product",
           "path": "refs/support/analytics/events.md",
           "heading": "The rules"
@@ -16676,6 +17455,11 @@
       "heading": "The framework sends the lifecycle and the module the moments",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
         {
           "plugin": "spn-product",
           "path": "refs/support/analytics/events.md",
@@ -16696,6 +17480,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
           "plugin": "spn-product",
           "path": "refs/support/analytics/events.md",
           "heading": "The rules"
@@ -16714,6 +17503,11 @@
       "heading": "An event is a signal, not a log",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        },
         {
           "plugin": "spn-product",
           "path": "refs/support/analytics/events.md",
@@ -16734,6 +17528,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "skills/verify/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
           "plugin": "spn-product",
           "path": "refs/support/analytics/events.md",
           "heading": "The rules"
@@ -16752,6 +17551,11 @@
       "heading": "Analytics never holds an identifying field",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        },
         {
           "plugin": "spn-product",
           "path": "refs/support/analytics/consent.md",
@@ -16772,6 +17576,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
           "plugin": "spn-product",
           "path": "refs/support/analytics/consent.md",
           "heading": "Settled"
@@ -16789,7 +17598,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/04-sources/01-sources.md",
       "heading": "A module offers figures and records through two hooks",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/new/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.015",
@@ -16802,7 +17617,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/04-sources/01-sources.md",
       "heading": "The framework collects both at boot",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/verify/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.016",
@@ -16815,7 +17636,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/04-sources/01-sources.md",
       "heading": "A record handler writes every method",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.017",
@@ -16828,7 +17655,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/04-sources/01-sources.md",
       "heading": "An option's data is filled on read",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.018",
@@ -16841,7 +17674,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/04-sources/01-sources.md",
       "heading": "Counts of now are the owner's, and facts never read a live table",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.019",
@@ -16854,7 +17693,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/04-sources/01-sources.md",
       "heading": "The caller comes from the context",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.020",
@@ -16868,6 +17713,11 @@
       "heading": "One word each",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        },
         {
           "plugin": "spn-product",
           "path": "refs/support/analytics/measures.md",
@@ -16888,6 +17738,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
           "plugin": "spn-product",
           "path": "refs/support/analytics/measures.md",
           "heading": "The rules"
@@ -16906,6 +17761,11 @@
       "heading": "A measure with no source reads not measured yet",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        },
         {
           "plugin": "spn-product",
           "path": "refs/support/analytics/measures.md",
@@ -16926,6 +17786,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
           "plugin": "spn-product",
           "path": "refs/support/analytics/measures.md",
           "heading": "The rules"
@@ -16943,7 +17808,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/06-ships/01-ships.md",
       "heading": "A dashboard ships as data",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.025",
@@ -16956,7 +17827,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/06-ships/01-ships.md",
       "heading": "The toolchain refuses a dashboard its source cannot answer",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/verify/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.026",
@@ -16969,7 +17846,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/06-ships/01-ships.md",
       "heading": "The scaffold and the web boot do the wiring",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/new/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.027",
@@ -16982,7 +17865,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/07-providers/01-providers.md",
       "heading": "One seam, read by one module",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.028",
@@ -16995,7 +17884,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/07-providers/01-providers.md",
       "heading": "Organization first, writes idempotent",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/verify/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.029",
@@ -17008,7 +17903,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/07-providers/01-providers.md",
       "heading": "An engine is admitted by tests",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/verify/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.030",
@@ -17021,7 +17922,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/07-providers/01-providers.md",
       "heading": "Above an organization, aggregates only",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.ANALYTICS.031",
@@ -19081,11 +19988,6 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -19103,11 +20005,6 @@
       "heading": "The library draws what the book names",
       "decision": null,
       "restated": [
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
         {
           "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
@@ -19131,11 +20028,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/lenses/ui.md",
           "heading": "Produces to"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-surface",
@@ -19442,11 +20334,6 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -19584,11 +20471,6 @@
       "heading": "How a block is drawn",
       "decision": null,
       "restated": [
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
         {
           "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
@@ -22044,7 +22926,13 @@
       "chapter": "02-constructs/02-support/03-apps/05-app.md",
       "heading": "The naming grammar",
       "decision": "DEC.SUPPORT.APPS.271",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.272",
@@ -22057,7 +22945,13 @@
       "chapter": "02-constructs/02-support/03-apps/05-app.md",
       "heading": "The naming grammar",
       "decision": "DEC.SUPPORT.APPS.272",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.273",
@@ -22083,7 +22977,13 @@
       "chapter": "02-constructs/02-support/03-apps/05-app.md",
       "heading": "Env keys are declared by the module that reads them",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.275",
@@ -22096,7 +22996,13 @@
       "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
       "heading": "Where the shapes sit",
       "decision": "DEC.SUPPORT.APPS.275",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/contract.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.276",
@@ -22109,7 +23015,13 @@
       "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
       "heading": "How a state is named",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/contract.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.277",
@@ -22122,7 +23034,13 @@
       "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
       "heading": "How a state is named",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/contract.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.278",
@@ -22135,7 +23053,13 @@
       "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
       "heading": "One search template",
       "decision": "DEC.SUPPORT.APPS.278",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/contract.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.279",
@@ -22174,7 +23098,13 @@
       "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
       "heading": "How a state is named",
       "decision": "DEC.SUPPORT.APPS.281",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/contract.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.INFRA.001",
@@ -25477,7 +26407,13 @@
       "chapter": "02-constructs/02-support/04-infra/04-resources.md",
       "heading": "Resource spaces",
       "decision": "DEC.SUPPORT.INFRA.161",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.INFRA.162",
@@ -25490,7 +26426,13 @@
       "chapter": "02-constructs/02-support/04-infra/02-packages.md",
       "heading": "Company declares — What a company declares",
       "decision": "DEC.SUPPORT.INFRA.162",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.INFRA.163",
@@ -25526,6 +26468,11 @@
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "shape — write a product down before any code"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25550,6 +26497,11 @@
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "shape — write a product down before any code"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25579,6 +26531,11 @@
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "shape — write a product down before any code"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25603,6 +26560,11 @@
           "plugin": "spn-product",
           "path": "skills/brief/SKILL.md",
           "heading": "What the parts must hold"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25627,6 +26589,11 @@
           "plugin": "spn-product",
           "path": "skills/brief/SKILL.md",
           "heading": "What the parts must hold"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25651,6 +26618,11 @@
           "plugin": "spn-product",
           "path": "skills/brief/SKILL.md",
           "heading": "What the parts must hold"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-product",
@@ -25680,6 +26652,11 @@
           "plugin": "spn-product",
           "path": "skills/brief/SKILL.md",
           "heading": "What the parts must hold"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25704,6 +26681,11 @@
           "plugin": "spn-product",
           "path": "skills/brief/SKILL.md",
           "heading": "What the parts must hold"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25728,6 +26710,11 @@
           "plugin": "spn-product",
           "path": "skills/review/SKILL.md",
           "heading": "review — the last part of Ideate, before Build"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25752,6 +26739,11 @@
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The order, one page at a time"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25776,6 +26768,11 @@
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The order, one page at a time"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25800,6 +26797,11 @@
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The order, one page at a time"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25824,6 +26826,11 @@
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The order, one page at a time"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25848,6 +26855,11 @@
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The order, one page at a time"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25872,6 +26884,11 @@
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The order, one page at a time"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25896,6 +26913,11 @@
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The order, one page at a time"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25915,6 +26937,11 @@
           "plugin": "spn-product",
           "path": "refs/support/product/design.md",
           "heading": "Given or drawn, designed first, approved"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25934,6 +26961,11 @@
           "plugin": "spn-product",
           "path": "refs/support/product/design.md",
           "heading": "Given or drawn, designed first, approved"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25958,6 +26990,11 @@
           "plugin": "spn-product",
           "path": "skills/review/SKILL.md",
           "heading": "review — the last part of Ideate, before Build"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -25982,6 +27019,11 @@
           "plugin": "spn-product",
           "path": "skills/brief/SKILL.md",
           "heading": "What the parts must hold"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-product",
@@ -26014,6 +27056,11 @@
         },
         {
           "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "Never"
         }
@@ -26040,6 +27087,11 @@
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "Where it is written"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26064,6 +27116,11 @@
           "plugin": "spn-product",
           "path": "skills/review/SKILL.md",
           "heading": "review — the last part of Ideate, before Build"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26088,6 +27145,11 @@
           "plugin": "spn-product",
           "path": "skills/review/SKILL.md",
           "heading": "review — the last part of Ideate, before Build"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26107,6 +27169,11 @@
           "plugin": "spn-product",
           "path": "refs/support/product/providers.md",
           "heading": "Trackers"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26126,6 +27193,11 @@
           "plugin": "spn-product",
           "path": "refs/support/product/providers.md",
           "heading": "Trackers"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26150,6 +27222,11 @@
           "plugin": "spn-product",
           "path": "skills/brief/SKILL.md",
           "heading": "What you do"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26561,11 +27638,6 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -26585,11 +27657,6 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -26607,11 +27674,6 @@
       "heading": "What stays in words",
       "decision": null,
       "restated": [
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
         {
           "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
@@ -26727,11 +27789,6 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
           "heading": "The rules this step holds"
         },
@@ -26754,11 +27811,6 @@
       "heading": "A file's pages are the showcase's groups",
       "decision": null,
       "restated": [
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
         {
           "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
@@ -26942,11 +27994,6 @@
       "heading": "A prop that takes a vocabulary is stated with its values",
       "decision": null,
       "restated": [
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
         {
           "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
@@ -28722,11 +29769,6 @@
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "7. Draw it in Figma — only where the window holds the connector"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-surface",
@@ -37082,11 +38124,6 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -37208,11 +38245,6 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -37293,11 +38325,6 @@
       "heading": "SaaS Plane's library, file by file",
       "decision": null,
       "restated": [
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
         {
           "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
@@ -37631,11 +38658,6 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -37732,11 +38754,6 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -37821,11 +38838,6 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/delivery-library.md",
           "heading": "A unit is one section"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/steps/mock.md",
-          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-surface",
@@ -38042,11 +39054,6 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "The categories"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/steps/mock.md",
-          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-surface",
@@ -38398,11 +39405,6 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/site-patterns.md",
           "heading": "What holds across — 🔮"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-surface",
@@ -40202,13 +41204,13 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/language/steps/design-language.md",
-          "heading": "The rules this step holds"
+          "path": "skills/review/SKILL.md",
+          "heading": "review — the pages that exist, read against the standard and the live site"
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/review/SKILL.md",
-          "heading": "review — the pages that exist, read against the standard and the live site"
+          "path": "skills/review/steps/site-review.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -40255,7 +41257,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/language/steps/design-language.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -41440,7 +42442,13 @@
       "chapter": "02-constructs/02-support/02-surface/05-standards-names.md",
       "heading": "Surface names",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.651",
@@ -41453,7 +42461,13 @@
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/02-data-driven.md",
       "heading": "What data carries, and how the design system takes it",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.652",
@@ -41477,7 +42491,13 @@
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/02-data-driven.md",
       "heading": "What data carries, and how the design system takes it",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.654",
@@ -41490,7 +42510,13 @@
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/02-data-driven.md",
       "heading": "What data carries, and how the design system takes it",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.655",
@@ -41503,7 +42529,13 @@
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/02-data-driven.md",
       "heading": "What data carries, and how the design system takes it",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.656",
@@ -41516,7 +42548,13 @@
       "chapter": "04-capabilities/02-support/02-surface/08-architecture-widgets/01-common/01-widgets.md",
       "heading": "A widget in a dashboard, or alone",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.657",
@@ -41540,7 +42578,13 @@
       "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/02-token-spec.md",
       "heading": "The spec file",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.659",
@@ -41553,7 +42597,13 @@
       "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/02-token-spec.md",
       "heading": "One name, and each stack's spelling",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.660",
@@ -41566,7 +42616,13 @@
       "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/02-token-spec.md",
       "heading": "The check",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.661",
@@ -41579,7 +42635,13 @@
       "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/01-tokens.md",
       "heading": "The families and their names",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.662",
@@ -41605,7 +42667,13 @@
       "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/01-tokens.md",
       "heading": "Surface colours",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.664",
@@ -41618,7 +42686,13 @@
       "chapter": "04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
       "heading": "The parts",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/language/steps/design-language.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.665",
@@ -41631,7 +42705,13 @@
       "chapter": "04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
       "heading": "The parts",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/language/steps/design-language.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.667",
@@ -41644,7 +42724,13 @@
       "chapter": "04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
       "heading": "The kinds of page, by level",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.668",
@@ -41657,7 +42743,13 @@
       "chapter": "02-constructs/02-support/02-surface/05-standards-names.md",
       "heading": "Families — The names of the data and content units",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     }
   ]
 }
