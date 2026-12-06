@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/08-architecture-widgets.md",
-      "seen": "0ce66507"
+      "seen": "fd417a0d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/08-architecture-widgets/",
-      "seen": "e4f213bc"
+      "seen": "8b803539"
     }
   ]
 }
@@ -93,6 +93,8 @@ A card widget is chosen the way a card is, by what it holds: a head, and a body 
 | `opacity` | `OPAQUE` | every widget not over a picture or a band. It is the unit's own default |
 | `opacity` | `TRANSLUCENT` | a widget over a picture or a band (`RULE.SUPPORT.SURFACE.192` · MUST · skill:spn-surface/design) |
 | `size` | `XS` to `XL` | the place's |
+
+- **A widget runs alone or in a page of blocks, and it is the same widget in both** (`RULE.SUPPORT.SURFACE.656` · MUST · skill:spn-surface/design). The analytics widget, `DSAnalyticsWidget`, is built on `DSCardWidget`: a card with a head, its actions and its own filters, over the blocks it holds. Its own filters apply to the blocks inside it alone, a widget holds no widget, and a way out to a report is one of its head's actions, never the whole card. In a page of the contract it is the WIDGET block, drawn by `DSAnalyticsBlockWidget`.
 
 ## Boundary
 
