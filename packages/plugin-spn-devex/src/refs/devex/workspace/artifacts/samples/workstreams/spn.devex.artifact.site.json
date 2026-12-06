@@ -1,0 +1,96 @@
+{
+  "mtype": "WORKSTREAMS",
+  "product": {
+    "brand": {
+      "name": "Brightpath workstreams",
+      "websiteUrl": "https://workstreams.brightpath.example",
+      "logo": {
+        "mtype": "IMAGE",
+        "name": "Brightpath",
+        "url": "assets/brand/logo.svg",
+        "id": null,
+        "mimeType": "image/svg+xml",
+        "size": null,
+        "width": 32,
+        "height": 32,
+        "alt": "Brightpath Hiring",
+        "isAnimated": false
+      }
+    },
+    "contact": {
+      "channels": [],
+      "apps": [],
+      "socials": []
+    }
+  },
+  "org": {
+    "org": {
+      "name": "Brightpath"
+    },
+    "legal": {
+      "legalName": "Brightpath Labs, Inc.",
+      "countryCode": "US",
+      "address": {
+        "mtype": "REGION",
+        "city": "Denver",
+        "countryCode": "US"
+      }
+    },
+    "contact": {
+      "channels": [],
+      "apps": [],
+      "socials": []
+    }
+  },
+  "app": {
+    "themes": {
+      "main": "RESOURCES",
+      "categories": {}
+    },
+    "context": {
+      "localePreferences": {
+        "languageCode": "en-US",
+        "countryCode": "US",
+        "timezone": "UTC",
+        "currencyCode": "USD",
+        "firstDayOfWeek": "MONDAY"
+      }
+    },
+    "layout": {
+      "type": "RAIL",
+      "toolActions": [
+        "SEARCH",
+        "THEME"
+      ],
+      "nav": [
+        {
+          "mtype": "ITEM",
+          "data": null,
+          "label": "Workstreams",
+          "href": "/",
+          "startIcon": "HOME",
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null
+        },
+        {
+          "mtype": "ITEM",
+          "data": null,
+          "label": "Structured scorecards",
+          "href": "/001-structured-scorecards/",
+          "startIcon": "LAYOUT_GRID",
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null
+        }
+      ]
+    }
+  },
+  "seo": {
+    "baseUrl": "https://workstreams.brightpath.example",
+    "titleSuffix": "Brightpath workstreams",
+    "isIndexable": true
+  }
+}

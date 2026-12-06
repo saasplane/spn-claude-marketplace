@@ -1,0 +1,63 @@
+{
+  "code": "001-structured-scorecards",
+  "path": "/001-structured-scorecards/",
+  "title": "Structured scorecards",
+  "parentCode": null,
+  "nav": [
+    {
+      "mtype": "ITEM",
+      "data": null,
+      "label": "All workstreams",
+      "href": "/",
+      "startIcon": "HOME",
+      "endIcon": null,
+      "color": null,
+      "count": null,
+      "countLook": null
+    },
+    {
+      "mtype": "ITEM",
+      "data": null,
+      "label": "Overview",
+      "href": "/001-structured-scorecards/",
+      "startIcon": "HOME",
+      "endIcon": null,
+      "color": null,
+      "count": null,
+      "countLook": null
+    },
+    {
+      "mtype": "ITEM",
+      "data": null,
+      "label": "Ideate",
+      "href": "/001-structured-scorecards/arcs/ideate",
+      "startIcon": null,
+      "endIcon": null,
+      "color": null,
+      "count": null,
+      "countLook": null
+    },
+    {
+      "mtype": "ITEM",
+      "data": null,
+      "label": "N001 · Scorecard weights",
+      "href": "/001-structured-scorecards/arcs/n001",
+      "startIcon": null,
+      "endIcon": null,
+      "color": null,
+      "count": null,
+      "countLook": null
+    },
+    {
+      "mtype": "ITEM",
+      "data": null,
+      "label": "Samples",
+      "href": "/001-structured-scorecards/dl-brightpath/",
+      "startIcon": "FILE",
+      "endIcon": null,
+      "color": null,
+      "count": null,
+      "countLook": null
+    }
+  ]
+}

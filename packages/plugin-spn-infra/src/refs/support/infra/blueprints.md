@@ -148,6 +148,8 @@ Seven sizes, one ladder for both workloads — seven rather than three, because 
 
 **A burstable size is refused in production, by name** (`RULE.SUPPORT.INFRA.149` · MUST · skill:spn-infra/implement). `XS` and `SM` are burstable machines, so production refuses them.
 
+**A size also sets the pool a pod keeps to the database** (`RULE.SUPPORT.INFRA.165` · MUST · skill:spn-infra/implement). The config publishes `_POSTGRESQL_POOL_MIN` and `_POOL_MAX` from the environment's size, never as one fixed number, with the maximum for each replica beside them: `XS` 1/5/2, `SM` 2/8/4, `MD` 2/10/5, `LG` 4/15/8, `XL` 4/20/10, `2XL` 6/25/12, `3XL` 8/30/15 (minimum, maximum, reader maximum). A size not in the table takes the `MD` row, and the migration block keeps 1 and 3. Pods multiplied by the maximum stay under the database's connection limit.
+
 **An environment's size is the default for everything it holds, and the floor for its nodes** (`RULE.SUPPORT.INFRA.151` · MUST · skill:spn-infra/implement). A server deployment or a data service may choose its own size, and a deployment also chooses how many copies run and what brings more. The environment's nodes are raised to hold the biggest pod chosen.
 
 **Hosting is where an engine runs, and it is a separate question from size.** A managed service charges for existing rather than for being used, so a non-production environment may declare `CLUSTER` instead and run the same engines as workloads in its own namespace. Size is untouched by the choice: it still resolves to instance classes under `MANAGED`, and to requests, limits and volume sizes under `CLUSTER`.

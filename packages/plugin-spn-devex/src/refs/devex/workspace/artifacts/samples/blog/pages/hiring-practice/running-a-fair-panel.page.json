@@ -1,0 +1,169 @@
+{
+  "code": "RUNNING_A_FAIR_PANEL",
+  "slug": "running-a-fair-panel",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-11-10T10:00:00.000Z",
+  "updatedAt": "2026-11-10T10:00:00.000Z",
+  "name": "Running a fair interview",
+  "mtype": "POST",
+  "categoryCode": "HIRING_PRACTICE",
+  "language": "en-US",
+  "title": "Running a fair interview panel",
+  "description": "Four habits that keep a panel from agreeing too early.",
+  "image": {
+    "mtype": "IMAGE",
+    "name": "Cover",
+    "url": "assets/covers/cover-b.png",
+    "id": null,
+    "mimeType": "image/png",
+    "size": null,
+    "width": 1200,
+    "height": 630,
+    "alt": "A green cover",
+    "isAnimated": false
+  },
+  "tagCodes": [
+    "INTERVIEWS",
+    "SCORECARDS"
+  ],
+  "authorCodes": [
+    "MAYA_ORTIZ"
+  ],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "padding": null,
+        "look": null,
+        "text": "A panel agrees too early when the first speaker sets the tone. Ask everyone to submit a scorecard before anyone speaks.",
+        "textParts": null
+      },
+      {
+        "mtype": "AUDIO",
+        "padding": null,
+        "look": null,
+        "audio": {
+          "mtype": "AUDIO",
+          "name": "A hiring manager on silent scoring",
+          "url": "assets/media/interview-note.wav",
+          "id": null,
+          "mimeType": "audio/wav",
+          "size": null,
+          "seconds": 3,
+          "transcript": "Submit your scorecard first, then talk."
+        },
+        "caption": "Three seconds of the recording we played at the meetup."
+      },
+      {
+        "mtype": "GALLERY",
+        "padding": null,
+        "look": null,
+        "type": "GRID",
+        "arrange": {
+          "mtype": "GRID",
+          "gap": null,
+          "border": null,
+          "columns": {
+            "desktop": 3,
+            "tablet": 2,
+            "phone": 1
+          }
+        },
+        "items": [
+          {
+            "media": {
+              "mtype": "IMAGE",
+              "name": "Panel one",
+              "url": "assets/covers/cover-a.png",
+              "id": null,
+              "mimeType": "image/png",
+              "size": null,
+              "width": 1200,
+              "height": 630,
+              "alt": "Slide one",
+              "isAnimated": false
+            },
+            "caption": "Before: talk first.",
+            "credit": null
+          },
+          {
+            "media": {
+              "mtype": "IMAGE",
+              "name": "Panel two",
+              "url": "assets/covers/cover-b.png",
+              "id": null,
+              "mimeType": "image/png",
+              "size": null,
+              "width": 1200,
+              "height": 630,
+              "alt": "Slide two",
+              "isAnimated": false
+            },
+            "caption": "After: score first.",
+            "credit": null
+          },
+          {
+            "media": {
+              "mtype": "IMAGE",
+              "name": "Panel three",
+              "url": "assets/covers/cover-c.png",
+              "id": null,
+              "mimeType": "image/png",
+              "size": null,
+              "width": 1200,
+              "height": 630,
+              "alt": "Slide three",
+              "isAnimated": false
+            },
+            "caption": "Then compare.",
+            "credit": null
+          }
+        ],
+        "caption": "Slides from the meetup."
+      },
+      {
+        "mtype": "LIST",
+        "padding": null,
+        "look": null,
+        "marker": "NUMBER",
+        "start": null,
+        "items": [
+          {
+            "title": null,
+            "marker": null,
+            "text": "Share the role's rating weights before interviews.",
+            "textParts": null,
+            "blocks": []
+          },
+          {
+            "title": null,
+            "marker": null,
+            "text": "Submit scorecards silently.",
+            "textParts": null,
+            "blocks": []
+          },
+          {
+            "title": null,
+            "marker": null,
+            "text": "Compare scores, then talk.",
+            "textParts": null,
+            "blocks": []
+          },
+          {
+            "title": null,
+            "marker": null,
+            "text": "Write the decision down.",
+            "textParts": null,
+            "blocks": []
+          }
+        ]
+      }
+    ]
+  }
+}

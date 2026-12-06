@@ -1,0 +1,26 @@
+{
+  "title": "Candidate card, compact",
+  "category": "DASHBOARD",
+  "notes": [
+    "Compact drops the move button."
+  ],
+  "sections": [
+    {
+      "unit": "DSText",
+      "props": {
+        "typography": "CONTENT_MD"
+      },
+      "children": [
+        {
+          "unit": "TEXT",
+          "props": {
+            "text": "Amara Okafor · Screening"
+          },
+          "children": [],
+          "note": "One line per candidate."
+        }
+      ],
+      "note": null
+    }
+  ]
+}

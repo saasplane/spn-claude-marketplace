@@ -1,0 +1,137 @@
+{
+  "code": "IMPORT_YOUR_CANDIDATES",
+  "slug": "import-your-candidates",
+  "status": "PUBLISHED",
+  "publishedAt": null,
+  "updatedAt": null,
+  "name": "Import your candidates",
+  "mtype": "GUIDE",
+  "categoryCode": "START",
+  "language": "en-US",
+  "title": "Import your candidates",
+  "description": "Bring a spreadsheet of candidates into a pipeline, with a sample to start from.",
+  "image": null,
+  "tagCodes": [],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "readers": [
+    "Recruiting coordinator"
+  ],
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "padding": null,
+        "look": null,
+        "text": "Import reads a CSV with one candidate per row. Download the sample and replace its rows with yours.",
+        "textParts": null
+      },
+      {
+        "mtype": "FILE",
+        "padding": null,
+        "look": null,
+        "file": {
+          "mtype": "FILE",
+          "name": "sample-candidates.csv",
+          "url": "assets/files/sample-candidates.csv",
+          "id": null,
+          "mimeType": "text/csv",
+          "size": null
+        }
+      },
+      {
+        "mtype": "LIST",
+        "padding": null,
+        "look": null,
+        "marker": "NUMBER",
+        "start": null,
+        "items": [
+          {
+            "title": "Open the pipeline",
+            "marker": null,
+            "text": "Choose the role, then open its pipeline.",
+            "textParts": null,
+            "blocks": []
+          },
+          {
+            "title": "Choose Import",
+            "marker": null,
+            "text": "Pick the CSV file you prepared.",
+            "textParts": null,
+            "blocks": []
+          },
+          {
+            "title": "Match the columns",
+            "marker": null,
+            "text": null,
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "Brightpath matches ",
+                "style": null
+              },
+              {
+                "mtype": "CODE",
+                "text": "name"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ", ",
+                "style": null
+              },
+              {
+                "mtype": "CODE",
+                "text": "email"
+              },
+              {
+                "mtype": "TEXT",
+                "text": " and ",
+                "style": null
+              },
+              {
+                "mtype": "CODE",
+                "text": "role"
+              },
+              {
+                "mtype": "TEXT",
+                "text": " by their headings.",
+                "style": null
+              }
+            ],
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "COMMAND",
+        "padding": null,
+        "look": null,
+        "title": "Or ask the agent",
+        "path": null,
+        "place": "AGENT",
+        "commands": [
+          {
+            "command": "Import candidates.csv into the Senior designer pipeline and tell me which rows were skipped.",
+            "result": "Imported 41 of 43 rows. Skipped rows 9 and 27: no email."
+          }
+        ]
+      },
+      {
+        "mtype": "CODE",
+        "padding": null,
+        "look": null,
+        "title": "The first two lines of the sample",
+        "path": "candidates.csv",
+        "language": "csv",
+        "code": "name,email,role,source\nAmara Okafor,amara@example.com,Senior designer,Referral",
+        "startLine": null,
+        "marks": []
+      }
+    ]
+  }
+}

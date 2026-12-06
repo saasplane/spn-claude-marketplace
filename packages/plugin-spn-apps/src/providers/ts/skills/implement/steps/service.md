@@ -39,6 +39,7 @@
 - **A repository narrows by data scope only through `SPRepository`'s `applyDataScope` and `filterByDataScope`, on the column it opts in, and never with a predicate of its own** (`RULE.SUPPORT.APPS.249` · MUST · skill:spn-apps/implement)
 - **A migration that writes what a cached reader serves clears that reader's family once its writes commit** (`RULE.SUPPORT.APPS.266` · MUST · skill:spn-apps/implement)
 - **A date a service writes for a business record is the request's trusted simulated time, or the real time when there is none** (`RULE.SUPPORT.APPS.267` · MUST · skill:spn-apps/implement)
+- **The caller's timezone is the contract's `SPTimezoneType`, never a string** (`RULE.SUPPORT.APPS.284` · MUST · skill:spn-apps/implement)
 
 Use one template for every module service — **this template is the standard**. The method families it fills in are the foundation book's, closed and stack-agnostic (`01-services.md` · `02-repositories.md`, the method-families sections). The TypeScript rendering and the fuller skeleton are the service-patterns and database-patterns chapters of the provider set. Layer rule: `app/services`, `app/repositories`, `app/entities` hold classes only — helpers go to `app/utils/` or `app/support/` (see `02-structure.md`).
 
@@ -50,6 +51,10 @@ Use one template for every module service — **this template is the standard**.
 - Contract read facades are one-liner adapters over the readers, gated: `search<X>s` (State rows) and `get<X>Details` → `*_VIEW`; every by-id/by-code/Meta/Info read and `search<X>Infos` → `AUTHENTICATED`. Put **no** `@SPAuthorize` at all on a pre-auth method (an empty gate still 401s).
 - Code-keyed entities: master data (code IS the key) mirrors the reader tier by code; surrogate-id catalogs resolve `code → id` then hit the cached `getById` — never a second code-keyed cache.
 - Bounded catalogs may serve whole from one `AL`-suffixed cache entry; everything org-authored goes through search.
+
+## Reads that may use a replica
+
+A read takes `allowReplica` only when it may be a moment behind the primary, and every other read stays as it is (`RULE.SUPPORT.APPS.284` · MUST · skill:spn-apps/implement). Mark a read that feeds a list, a report or a search. **Never mark a read a decision is made on** (the payment check before a charge, a permission, a balance a write depends on) **and never a page shown right after a save**, because a replica can be behind and the person expects to see what they wrote. The option implies read-only, so the method writes nothing, and it must open its own transaction: a read that joins an open one runs where that transaction runs. Nothing else changes in the method. The platform marks none of a module's reads: each module marks its own, in its own change.
 
 ## Search
 

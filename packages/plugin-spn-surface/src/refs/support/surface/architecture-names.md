@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/05-standards-names.md",
-      "seen": "4df7827a"
+      "seen": "cffa5627"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/05-standards-names/",
-      "seen": "ca230e58"
+      "seen": "ae78e069"
     }
   ]
 }
@@ -259,6 +259,21 @@ A suffix names where a unit is placed: `App`, `Layout`, `Page`, `Container` and 
 
 `DSAnchorContainer` is a component of Utility, and its name ends in `Container` today. The developer has not ruled on that name, so it stays as it is.
 
+## The units that draw data and content are named by family — ✅
+
+A unit of a family takes the family's first word, and each draws contract data through its own prepare function.
+
+| Family | Its units | What it draws |
+| --- | --- | --- |
+| `DSData*` | `DSDataForm` · `DSDataTable` · `DSDataUnit` · `DSDataUnitGroup` · `DSDataField…` | a record's fields, as a form, a table, a labelled value |
+| `DSDataFilters` | one unit | the filters of a page or of a widget; it is the one filter unit, and `DSFilterBar` and `DSFilterFacets` are removed |
+| `DSChart*` | `DSChart` · `DSChartSparkline` · `DSChartTooltip` | a plot, a donut, a funnel, a breakdown, a list or a pivot, and a custom chart by a registered renderer; a small line of a series; the box over a point |
+| `DSAnalytics*` | `DSAnalyticsStat` · `DSAnalyticsWidget` · `DSAnalyticsBlocks` · `DSAnalyticsBlock` · `DSAnalyticsBlock<Kind>` · `DSAnalyticsPage` | the contract's analytics: one figure with its change and target, a card for blocks, the seam below which blocks ask for their answers, one block by its kind, the drawer of each of the ten kinds, and a whole page |
+| `DSContent*` | `DSContentBlock` · `DSContentBlocks` · `DSContentBlock<Kind>` · `DSContentRail` · `DSContentPage` · `DSContentDoor` | the contract's content: its blocks, the drawer of each of the 34 kinds, the registry of an app's own drawers, its rail of sections, its page and the door between pages; a drawer is named by its kind in capitals but for `JSON` and `HTML`; its code blocks are drawn by `DSCodeView`, `DSDiffView`, `DSCommandView` and `DSTreeView`, and its recording by `DSAudio` |
+| `DSSurfaceTree` | one unit | a surface tree: the five built-in units itself and a unit not built yet as a planned box |
+| `DSLogoBadge` | one unit | another owner's mark, such as a store, a payment network or a certification |
+| `DSFormat*` | `DSFormatNumber` · `DSFormatCurrency` · `DSFormatDate` · `DSFormatTime` · `DSFormatDateTime` · `DSFormatBytes` · `DSFormatDuration` · `DSFormatQuantity` · `DSFormatNumberUnit` | a value by its formatter |
+
 ## The names of Surface — ✅
 
 The surface domain sets ten names of its own, and each is built under the same rule as every other: the book states it once, and the design library and every stack build under it. Eight are vocabularies, one is the catalogue, and one is the spec of a design language.
@@ -297,6 +312,7 @@ This ref states which three props mean one thing everywhere, which of the two si
 | `RULE.SUPPORT.APPS.140` | the book names every block, prop and token of the design system, and every stack uses that name |
 | `RULE.SUPPORT.APPS.143` | `variant` names the surface treatment, `color` the hue and `size` the density step, on every block and every platform |
 | `RULE.SUPPORT.SURFACE.229` | a suffix names where a unit is placed (`App`, `Layout`, `Page`, `Container`, `Widget`); a component, a composite included, takes none, and no block carries a letter for its layer before its name |
+| `RULE.SUPPORT.SURFACE.668` | the data and content units are named by family: `DSData*`, `DSChart*`, `DSAnalytics*`, `DSContent*`, `DSSurfaceTree`, `DSLogoBadge` and `DSFormat*` |
 | `RULE.SUPPORT.SURFACE.100` | `size` says how dense a control is and `scaleSize` how large a thing that is shown is drawn; the icon, the mark, the avatar and the avatar group take `scaleSize` |
 | `RULE.SUPPORT.SURFACE.267` | the word before `Container` names the box a unit draws and is written in place of, so a `…PanelContainer` stands where a panel may and a `…SectionContainer` where a section may |
 | `RULE.SUPPORT.SURFACE.113` | the item line and the tabs take `pageLevel`, with the one vocabulary `DSPageLevelType`, and the item line has no size |

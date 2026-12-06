@@ -1,0 +1,126 @@
+{
+  "code": "WHY_SCORECARDS_HAVE_WEIGHTS",
+  "slug": "why-scorecards-have-weights",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-11-24T10:00:00.000Z",
+  "updatedAt": "2026-11-24T10:00:00.000Z",
+  "name": "Why scorecards have weights",
+  "mtype": "POST",
+  "categoryCode": "ENGINEERING",
+  "language": "en-US",
+  "title": "Why scorecards have weights",
+  "description": "A scorecard that treats every rating alike hides the thing a team cares about most.",
+  "image": {
+    "mtype": "IMAGE",
+    "name": "Cover",
+    "url": "assets/covers/cover-a.png",
+    "id": null,
+    "mimeType": "image/png",
+    "size": null,
+    "width": 1200,
+    "height": 630,
+    "alt": "A blue cover",
+    "isAnimated": false
+  },
+  "tagCodes": [
+    "SCORECARDS",
+    "PRODUCT"
+  ],
+  "authorCodes": [
+    "DANIEL_REYES"
+  ],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": "How we taught scorecards what matters.",
+  "fields": {},
+  "restates": [],
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "padding": null,
+        "look": null,
+        "text": "When we first built scorecards, every rating counted the same. A candidate who was brilliant at craft and shaky at collaboration scored the same as the reverse.",
+        "textParts": null
+      },
+      {
+        "mtype": "QUOTE",
+        "padding": null,
+        "look": null,
+        "text": "We were measuring how many boxes a candidate ticked, not how well they fit the role.",
+        "textParts": null,
+        "cite": "Maya Ortiz, Head of product",
+        "citeUrl": null
+      },
+      {
+        "mtype": "IMAGE",
+        "padding": null,
+        "look": null,
+        "image": {
+          "mtype": "IMAGE",
+          "name": "Board",
+          "url": "assets/images/board.svg",
+          "id": null,
+          "mimeType": "image/svg+xml",
+          "size": null,
+          "width": 800,
+          "height": 420,
+          "alt": "The pipeline board",
+          "isAnimated": false
+        },
+        "darkImage": null,
+        "shape": null,
+        "caption": "The board where scores are read.",
+        "credit": {
+          "name": "Brightpath design team",
+          "url": null
+        }
+      },
+      {
+        "mtype": "VIDEO",
+        "padding": null,
+        "look": null,
+        "video": {
+          "mtype": "VIDEO",
+          "name": "A tour of weighted scores",
+          "url": "assets/media/board-tour.mp4",
+          "id": null,
+          "mimeType": "video/mp4",
+          "size": null,
+          "seconds": 2,
+          "poster": {
+            "mtype": "IMAGE",
+            "name": "Poster",
+            "url": "assets/media/board-tour-poster.png",
+            "id": null,
+            "mimeType": "image/png",
+            "size": null,
+            "width": 640,
+            "height": 360,
+            "alt": "The board",
+            "isAnimated": false
+          },
+          "captions": []
+        },
+        "caption": "Weights in two seconds.",
+        "credit": null
+      },
+      {
+        "mtype": "CALLOUT",
+        "padding": null,
+        "look": null,
+        "callout": "INFO",
+        "title": "Try it",
+        "text": null,
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Weights are on by default for every pipeline made after 2.3.0.",
+            "style": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "code": "HOME",
+  "slug": "home",
+  "status": "PUBLISHED",
+  "publishedAt": null,
+  "updatedAt": null,
+  "name": "Workstreams",
+  "mtype": "HOME",
+  "categoryCode": "ROOT",
+  "language": "en-US",
+  "title": "Brightpath workstreams",
+  "description": "Every workstream of the Brightpath team, by status.",
+  "image": null,
+  "tagCodes": [],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "padding": null,
+        "look": null,
+        "text": "The team's work, one workstream at a time. Each workstream has one goal and one owner.",
+        "textParts": null
+      },
+      {
+        "mtype": "EXTENSION",
+        "padding": null,
+        "look": null,
+        "kind": "DEVEX.WORKSTREAM_INDEX",
+        "data": {
+          "mtype": "WORKSTREAM_INDEX"
+        },
+        "fallback": {
+          "text": "Every workstream, by status.",
+          "textParts": null
+        }
+      }
+    ]
+  }
+}

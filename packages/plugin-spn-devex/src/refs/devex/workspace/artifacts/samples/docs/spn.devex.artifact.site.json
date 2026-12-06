@@ -1,0 +1,253 @@
+{
+  "mtype": "DOCS",
+  "product": {
+    "brand": {
+      "name": "Brightpath Hiring docs",
+      "websiteUrl": "https://docs.brightpath.example",
+      "logo": {
+        "mtype": "IMAGE",
+        "name": "Brightpath",
+        "url": "assets/brand/logo.svg",
+        "id": null,
+        "mimeType": "image/svg+xml",
+        "size": null,
+        "width": 32,
+        "height": 32,
+        "alt": "Brightpath Hiring",
+        "isAnimated": false
+      }
+    },
+    "contact": {
+      "channels": [],
+      "apps": [],
+      "socials": []
+    }
+  },
+  "org": {
+    "org": {
+      "name": "Brightpath"
+    },
+    "legal": {
+      "legalName": "Brightpath Labs, Inc.",
+      "countryCode": "US",
+      "address": {
+        "mtype": "REGION",
+        "city": "Denver",
+        "countryCode": "US"
+      }
+    },
+    "contact": {
+      "channels": [],
+      "apps": [],
+      "socials": []
+    }
+  },
+  "app": {
+    "themes": {
+      "main": "RESOURCES",
+      "categories": {}
+    },
+    "context": {
+      "localePreferences": {
+        "languageCode": "en-US",
+        "countryCode": "US",
+        "timezone": "UTC",
+        "currencyCode": "USD",
+        "firstDayOfWeek": "MONDAY"
+      }
+    },
+    "layout": {
+      "type": "RAIL",
+      "toolActions": [
+        "SEARCH",
+        "THEME",
+        "COPY_LINK"
+      ],
+      "nav": [
+        {
+          "mtype": "ITEM",
+          "data": null,
+          "label": "Home",
+          "href": "/",
+          "startIcon": "HOME",
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null
+        },
+        {
+          "mtype": "ITEM",
+          "data": null,
+          "label": "Hub",
+          "href": "/hub",
+          "startIcon": "FILE",
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null
+        },
+        {
+          "mtype": "GROUP",
+          "data": null,
+          "label": "Concept",
+          "isOpen": true,
+          "link": null,
+          "entries": [
+            {
+              "mtype": "ITEM",
+              "data": null,
+              "label": "How hiring works",
+              "href": "/concept/",
+              "startIcon": null,
+              "endIcon": null,
+              "color": null,
+              "count": null,
+              "countLook": null
+            }
+          ],
+          "startIcon": null,
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null
+        },
+        {
+          "mtype": "SECTION",
+          "data": null,
+          "label": "Domains",
+          "entries": [
+            {
+              "mtype": "GROUP",
+              "data": null,
+              "label": "Pipeline",
+              "isOpen": true,
+              "link": null,
+              "entries": [
+                {
+                  "mtype": "ITEM",
+                  "data": null,
+                  "label": "Reading path",
+                  "href": "/pipeline/",
+                  "startIcon": null,
+                  "endIcon": null,
+                  "color": null,
+                  "count": null,
+                  "countLook": null
+                },
+                {
+                  "mtype": "ITEM",
+                  "data": null,
+                  "label": "Pipeline stage",
+                  "href": "/pipeline/pipeline-stage",
+                  "startIcon": null,
+                  "endIcon": null,
+                  "color": null,
+                  "count": null,
+                  "countLook": null
+                },
+                {
+                  "mtype": "ITEM",
+                  "data": null,
+                  "label": "Candidate card",
+                  "href": "/pipeline/candidate-card",
+                  "startIcon": null,
+                  "endIcon": null,
+                  "color": null,
+                  "count": null,
+                  "countLook": null
+                }
+              ],
+              "startIcon": "LAYOUT_GRID",
+              "endIcon": null,
+              "color": null,
+              "count": null,
+              "countLook": null
+            },
+            {
+              "mtype": "GROUP",
+              "data": null,
+              "label": "Scoring",
+              "isOpen": false,
+              "link": null,
+              "entries": [
+                {
+                  "mtype": "ITEM",
+                  "data": null,
+                  "label": "Scorecard",
+                  "href": "/scoring/scorecard",
+                  "startIcon": null,
+                  "endIcon": null,
+                  "color": null,
+                  "count": null,
+                  "countLook": null
+                },
+                {
+                  "mtype": "ITEM",
+                  "data": null,
+                  "label": "Calibrate scores",
+                  "href": "/scoring/scoring-capabilities/calibrate-scores",
+                  "startIcon": null,
+                  "endIcon": null,
+                  "color": null,
+                  "count": null,
+                  "countLook": null
+                }
+              ],
+              "startIcon": "LAYOUT_GRID",
+              "endIcon": null,
+              "color": null,
+              "count": null,
+              "countLook": null
+            }
+          ],
+          "startIcon": null,
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null
+        },
+        {
+          "mtype": "GROUP",
+          "data": null,
+          "label": "Reports",
+          "isOpen": false,
+          "link": null,
+          "entries": [
+            {
+              "mtype": "ITEM",
+              "data": null,
+              "label": "Tests, December 1",
+              "href": "/reports/tests-2026-12-01",
+              "startIcon": null,
+              "endIcon": null,
+              "color": null,
+              "count": null,
+              "countLook": null
+            },
+            {
+              "mtype": "ITEM",
+              "data": null,
+              "label": "Docs, December 1",
+              "href": "/reports/docs-2026-12-01",
+              "startIcon": null,
+              "endIcon": null,
+              "color": null,
+              "count": null,
+              "countLook": null
+            }
+          ],
+          "startIcon": null,
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null
+        }
+      ]
+    }
+  },
+  "seo": {
+    "baseUrl": "https://docs.brightpath.example",
+    "titleSuffix": "Brightpath Hiring docs",
+    "isIndexable": true
+  }
+}

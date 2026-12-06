@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/07-architecture-components.md",
-      "seen": "9f53d3f1"
+      "seen": "b6ee0985"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/07-architecture-components/",
-      "seen": "94c8215f"
+      "seen": "f9fa5973"
     }
   ]
 }
@@ -44,12 +44,12 @@ A **block** is any unit a surface is built from — a layout, a container, a wid
 
 ## The groups — 🔮
 
-Thirteen groups, each answering one need of a surface. The list holds the core units: the library draws one page per group, each provider keeps one folder per group, the showcase opens each group of units with an Overview page, and a new core unit joins this list before it is drawn or built anywhere. A stack may provide further units of its own beside them, and this list names none of those.
+Sixteen groups, each answering one need of a surface. The list holds the core units: the library draws one page per group, each provider keeps one folder per group, the showcase opens each group of units with an Overview page, and a new core unit joins this list before it is drawn or built anywhere. A stack may provide further units of its own beside them, and this list names none of those.
 
 | Group | Answers | Blocks |
 | --- | --- | --- |
 | Actions | the ways a person asks for something | `DSButton` · `DSButtonGroup` · `DSToolbar` |
-| Data display | how records and values are shown | `DSAccordion` · `DSAccordionGroup` · `DSActorView` · `DSAddressView` · `DSAvatar` · `DSAvatarGroup` · `DSBadge` · `DSCard` · `DSCarousel` · `DSChatMessage` · `DSCodeBlockView` · `DSColorView` · `DSChatMessage` · `DSDataFieldView` · `DSDataUnit` · `DSDataUnitGroup` · `DSItem` · `DSItemCard` · `DSItemFacts` · `DSJSONView` · `DSList` · `DSRatingView` · `DSStatusActiveView` · `DSTable` |
+| Data display | how records and values are shown | `DSAccordion` · `DSAccordionGroup` · `DSActorView` · `DSAddressView` · `DSAvatar` · `DSAvatarGroup` · `DSBadge` · `DSCard` · `DSCarousel` · `DSChatMessage` · `DSCodeBlockView` · `DSColorView` · `DSChatMessage` · `DSDataFieldView` · `DSDataUnit` · `DSDataUnitGroup` · `DSItem` · `DSItemCard` · `DSItemFacts` · `DSJSONView` · `DSList` · `DSMarkdownView` · `DSRatingView` · `DSStatusActiveView` · `DSSurfaceTree` · `DSTable` |
 | Data entry · Fields | every input a form is built from | `DSInput` · `DSInputNumber` · `DSInputNumberGroup` · `DSInputOTP` · `DSInputPhone` · `DSTextarea` · `DSLabel` · `DSCheckbox` · `DSCheckboxGroup` · `DSRadio` · `DSRadioGroup` · `DSSwitch` · `DSToggle` · `DSToggleGroup` · `DSToggleGroupMulti` · `DSSlider` · `DSSliderRange` · `DSTagGroup` |
 | Data entry · Pickers | choosing from a set, a date or a time | `DSSelect` · `DSSelectMulti` · `DSAutocomplete` · `DSAutocompleteMulti` · `DSCommand` · `DSCommandPalette` · `DSDatePicker` · `DSDateRangePicker` · `DSTimePicker` · `DSDateTimePicker` · `DSCalendar` · `DSColorPicker` |
 | Data entry · Compound fields | the form frame, and inputs built from other inputs | `DSForm` · `DSAddressForm` · `DSAttachment` · `DSAttachmentMulti` · `DSJSONControl` · `DSDataFieldForm` · `DSDataFieldBuilder` · `DSImagePicker` · `DSThemeForm` |
@@ -57,6 +57,9 @@ Thirteen groups, each answering one need of a surface. The list holds the core u
 | Feedback | what a surface says while it works, and when it fails | `DSAlert` · `DSSpinner` · `DSToast` · `DSProgress` · `DSProgressCircle` · `DSSkeleton` · `DSEmpty` |
 | Structure | the small blocks that divide, scroll or fold a part of a page, or stand it on a fill | `DSCollapsible` · `DSHScroll` · `DSScrollArea` · `DSSeparator` · `DSSurface` · `DSPageLevel` |
 | Page | the units that work across a page's content: the head of a page that stands in no box, a page setting, and the page frames, which place a page's parts in slots | `DSPageHead` · `DSPageCategory` · `DSPageFrameListDetail` · `DSPageFrameGroups` · `DSPageFrameAside` |
+| Charts | the units that draw chart data from any producer: a chart, the small trend line of one column and the box over a point, each from the contract's chart shapes (`RULE.SUPPORT.SURFACE.684` · MUST) | `DSChart` · `DSChartSparkline` · `DSChartTooltip` |
+| Analytics | the units that draw a source's answer: a stat, a widget, one block of each kind with its drawers, the seam below which blocks ask for their answers, and a whole page, each from the contract's analytics shapes (`RULE.SUPPORT.SURFACE.678` · MUST) | `DSAnalyticsStat` · `DSAnalyticsWidget` · `DSAnalyticsBlocks` · `DSAnalyticsBlock` · `DSAnalyticsBlock<Kind>` · `DSAnalyticsPage` |
+| Content | the units that draw the contract's page body from data: a block and its drawers, the registry of an app's own drawers, the rail beside the text, a page and the doors between pages (`RULE.SUPPORT.SURFACE.685` · MUST) | `DSContentBlock` · `DSContentBlock<Kind>` · `DSContentBlocks` · `DSContentRail` · `DSContentPage` · `DSContentDoor` |
 | Media | images and icons | `DSAspectRatio` · `DSIcon` · `DSMark` · `DSImage` |
 | Navigation | moving between places | `DSBreadcrumb` · `DSMenubar` · `DSNavList` · `DSNavMenu` · `DSNavBarSide` · `DSNavBarTop` · `DSNavEntry` · `DSPagination` · `DSTabs` · `DSStepper` · `DSLink` · `DSAnchor` |
 | Overlays | interruption | `DSDialog` · `DSConfirmDialog` · `DSDrawer` · `DSSheet` · `DSEntryOverlay` · `DSBackdrop` |
@@ -65,6 +68,8 @@ Thirteen groups, each answering one need of a surface. The list holds the core u
 | Utility | blocks with a behaviour and little or no look: they format, gate, place or observe another block, stated by their behaviour and their feedback | `DSFormatCurrency` · `DSFormatDate` · `DSFormatDateTime` · `DSFormatNumber` · `DSFormatTime` · `DSAuthz` · `DSAnchorContainer` · `DSElementObserver` · `DSEmbed` · `DSSticky` |
 
 A designer reads a block in the design library, so each table of the book also says what the library draws of it, in the column *The library draws*. A block outside a table carries the same words in one line under its heading. The column names, in this order, what the block's set crosses; what it draws once; its modes; its texts and its swaps; and last its usage, its primary use with the blocks it stands with. A prop the column does not name is the stack's behaviour, and the library never draws it.
+
+**A block unit shows its kinds on sub pages of its own page, and its drawers have no page of their own** (`RULE.SUPPORT.SURFACE.686` · MUST · skill:spn-surface/design). `DSContentBlock` (Text · Code · Data · Media · Layout · Boxes · Composites · Embed · Extension) and `DSAnalyticsBlock` (Figures · Layout · Boxes) each have an Overview, Main and Playground, then one folder for each family of kinds, with a family Overview that draws its kinds side by side and a page for each kind. A drawer, `DSContentBlock<Kind>` or `DSAnalyticsBlock<Kind>`, is shown on its kind's page.
 
 The library draws a sheet for each block of Utility whose behaviour a person feels: a sheet of states for `DSAuthz` (allowed, denied, fallback), `DSSticky` (in flow, stuck) and `DSAnchorContainer`, and one sheet of formats for the formatters. `DSAnchor` of Navigation has a small sheet of states, and `DSAspectRatio` of Media has one sheet of ratios. `DSElementObserver` has an entry with its description and no states. `DSPortal`, a block of the web alone, is the stack's own: the book does not list it and the library does not draw it. The composites are stated under Composites below. The widget, the container and the layout sit one layer up and each have a construct of their own: `architecture-widgets.md`, `architecture-containers.md`, `architecture-layouts.md`.
 

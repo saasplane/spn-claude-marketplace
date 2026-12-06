@@ -4,12 +4,12 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
       "section": "`SKELETON` — a mock of a layout",
-      "seen": "5dbe783b"
+      "seen": "e7fa707f"
     },
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/07-architecture-components.md",
       "section": "The choice table",
-      "seen": "5c7c26f4"
+      "seen": "eb98892f"
     }
   ]
 }
@@ -35,6 +35,7 @@
 - **Art, a picture or the product running, keeps the level's gap in every form** (`RULE.SUPPORT.SURFACE.434` · MUST · skill:spn-surface/design)
 - **A unit's usage is one primary use, at the width one cell of its row takes, in light and in dark** (`RULE.SUPPORT.SURFACE.436` · MUST · skill:spn-surface/design)
 - **Every prop of a unit is sorted into exactly one category, and the category stands in the library column of its props table** (`RULE.SUPPORT.SURFACE.437` · MUST · skill:spn-surface/design)
+- **A block unit shows its kinds on sub pages of its own page, and its drawers have no page of their own** (`RULE.SUPPORT.SURFACE.686` · MUST · skill:spn-surface/design)
 
 Read this step when the developer asks for a mock of a page or a flow, or asks to see the design where the window holds no Figma connector. **A mock is the tree this skill already wrote, drawn without Figma.** A unit the design system builds is drawn by the render on a surface sample page or a page preview, a `unit` fence, and a render belongs nowhere else: on a docs page a built unit made of parts a reader places (a composite, a widget, a container, a layout, a page) is a skeleton of its parts in their design-system names with a line naming its showcase page, and a single component has no figure (`RULE.DEVEX.WORKSPACE.571` · GUIDE), restated in `refs/devex/workspace/docs/figures.md`. A skeleton of a unit, variant or page shape not built yet carries `"planned": true` at the top of its spec. It is no second design: every decision in it is made in steps 0 to 5, and a change of mind goes into the tree first, and then into the mock. In a designer's words it is a mock; in the book's it is a skeleton, a mock of a layout.
 
@@ -58,7 +59,7 @@ Before the first unit or skeleton, write the facts of step 0 and step 2 at the h
 - **A view for each screen class only where the arrangement changes.** A desktop view, and a phone view where the arrangement differs at a phone, as step 3 of the tree says: a data table that becomes a list, two parts that become one with a way back. A frame that only takes the whole screen on a phone, such as a sheet, gets no phone view. A tablet view only where the tablet differs from both.
 - **Each dialog, sheet or drawer is its own view**, a whole frame of its own over the page it opens from. It is a view a person sees as one task, and it holds its own main action.
 - **A mock of a layout is a `SKELETON` figure drawn by its helper, with a flow file ordering the pages and each page drawn once** (`RULE.DEVEX.WORKSPACE.454` · MUST · skill:spn-surface/design). The helper is `spn-devex docs figure draw`, below.
-- **Draw each page once, with its errors in place, and give its other states in words** (`RULE.DEVEX.WORKSPACE.230` · MUST · skill:spn-surface/design). The view with no `state` shows the page with its data, and the errors a person meets on it stand where they appear: a form's alert over its fields, a field's message under the field. Working, empty and denied are not drawn: they are the tree's task lines, what the person sees and the way back from a failure, written beside the mock. Drawing every state cost many tokens, and its words already carry it. Give a view a `state`, a value of `DSTaskStateType`, only where a page cannot be understood without that state drawn, such as an empty place whose first step is the page's whole point; it shows the same page in that state, as a whole frame, with only what the state changes drawn differently, and it stands after the view with no `state`. A `state` that is no value of `DSTaskStateType` is a finding.
+- **Draw each page once, with its errors in place, and give its other states in words** (`RULE.DEVEX.WORKSPACE.230` · MUST · skill:spn-surface/design). The view with no `state` shows the page with its data, and the errors a person meets on it stand where they appear: a form's alert over its fields, a field's message under the field. Working, empty and denied are not drawn: they are the tree's task lines, what the person sees and the way back from a failure, written beside the mock. Drawing every state cost many tokens, and its words already carry it. Give a view a `state`, a value of `SPSurfaceFeedbackTaskStateType`, only where a page cannot be understood without that state drawn, such as an empty place whose first step is the page's whole point; it shows the same page in that state, as a whole frame, with only what the state changes drawn differently, and it stands after the view with no `state`. A `state` that is no value of `DSTaskStateType` is a finding.
 - **Every move names the page it leads to.** An action that opens another page, a dialog or an end of the flow says where it lands, in the tree and in the flow file.
 
 ## A flow file that orders the pages

@@ -1,0 +1,70 @@
+{
+  "title": "Candidate card",
+  "category": "DASHBOARD",
+  "notes": [
+    "The card shows the name and the stage at a glance."
+  ],
+  "sections": [
+    {
+      "unit": "COLUMN",
+      "props": {
+        "gap": "SM"
+      },
+      "children": [
+        {
+          "unit": "DSText",
+          "props": {
+            "typography": "HEADING_SM",
+            "element": "h3"
+          },
+          "children": [
+            {
+              "unit": "TEXT",
+              "props": {
+                "text": "Amara Okafor"
+              },
+              "children": [],
+              "note": null
+            }
+          ],
+          "note": "The candidate's name."
+        },
+        {
+          "unit": "DSText",
+          "props": {
+            "typography": "CONTENT_MD"
+          },
+          "children": [
+            {
+              "unit": "TEXT",
+              "props": {
+                "text": "Senior designer · Screening"
+              },
+              "children": [],
+              "note": "The role and the stage."
+            }
+          ],
+          "note": null
+        },
+        {
+          "unit": "DSButton",
+          "props": {
+            "variant": "OUTLINE"
+          },
+          "children": [
+            {
+              "unit": "TEXT",
+              "props": {
+                "text": "Move to interview"
+              },
+              "children": [],
+              "note": null
+            }
+          ],
+          "note": "The one move the stage allows."
+        }
+      ],
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "code": "CREATE_A_PIPELINE",
+  "slug": "create-a-pipeline",
+  "status": "PUBLISHED",
+  "publishedAt": null,
+  "updatedAt": null,
+  "name": "Create a pipeline",
+  "mtype": "GUIDE",
+  "categoryCode": "PIPELINES",
+  "language": "en-US",
+  "title": "Create a pipeline",
+  "description": "Name the stages a role moves through, and the exits between them.",
+  "image": null,
+  "tagCodes": [],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "readers": [
+    "Hiring manager"
+  ],
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "padding": null,
+        "look": null,
+        "text": "A pipeline is a list of stages. Create it once for a role and every candidate moves through the same steps.",
+        "textParts": null
+      },
+      {
+        "mtype": "CODE",
+        "padding": null,
+        "look": null,
+        "title": "pipeline.json",
+        "path": "pipeline.json",
+        "language": "json",
+        "code": "{\n  \"role\": \"SENIOR_DESIGNER\",\n  \"stages\": [\"APPLIED\", \"SCREENING\", \"INTERVIEW\", \"OFFER\"]\n}",
+        "startLine": null,
+        "marks": [
+          {
+            "from": 3,
+            "to": 3
+          }
+        ]
+      },
+      {
+        "mtype": "COMMAND",
+        "padding": null,
+        "look": null,
+        "title": null,
+        "path": null,
+        "place": "TERMINAL",
+        "commands": [
+          {
+            "command": "brighthire pipelines create --file pipeline.json",
+            "result": "Created pipeline PL-1042 with 4 stages"
+          }
+        ]
+      },
+      {
+        "mtype": "CALLOUT",
+        "padding": null,
+        "look": null,
+        "callout": "INFO",
+        "title": "Stages can be reordered later",
+        "text": null,
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Moving a stage never moves the candidates in it.",
+            "style": null
+          }
+        ]
+      }
+    ]
+  }
+}

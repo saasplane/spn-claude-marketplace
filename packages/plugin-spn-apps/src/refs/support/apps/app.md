@@ -125,6 +125,7 @@ Plug a module into the application through a manager class. **A module offers tw
 - **A module names itself.** Its one code names its tables, permissions, labels, env keys, API path and CLI namespace, and is the code sent over the network when another service calls it. Boot derives the API path and the CLI namespace from the code, in lower case, so the start file cannot mount one module under two paths.
 - **The line names no service.** A remote module reads its address under its own prefix, and the service's settings write that key as a reference to the address the estate publishes, so moving a module to another service is a change of one settings line and no code.
 - **A service that has more than one address for a remote module refuses to boot**, and names the key.
+- **A breaker stands in front of each remote module**: after five unanswered calls in thirty seconds a call fails at once for fifteen seconds, then one trial call goes through, and a refusal the other service sent never counts. The settings are `{CODE}_REMOTE_BREAKER_FAILURES`, `{CODE}_REMOTE_BREAKER_WINDOW_SECONDS` and `{CODE}_REMOTE_BREAKER_OPEN_SECONDS`.
 - **A service names itself and the callers it accepts.** `{CODE}_DEPLOYMENT_KIND_CODE` is the app row's kind code, which the estate renders and without which boot refuses to start, and `{CODE}_REMOTE_CREDENTIAL_SERVICES` lists the kind codes of the platform's server apps, so a call from any other service is refused.
 
 What every manager answers:

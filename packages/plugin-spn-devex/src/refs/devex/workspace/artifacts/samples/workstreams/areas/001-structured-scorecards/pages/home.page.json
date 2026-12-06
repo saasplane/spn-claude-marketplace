@@ -1,0 +1,117 @@
+{
+  "code": "HOME",
+  "slug": "home",
+  "status": "PUBLISHED",
+  "publishedAt": null,
+  "updatedAt": null,
+  "name": "Overview",
+  "mtype": "WORKSTREAM",
+  "categoryCode": "ROOT",
+  "language": "en-US",
+  "title": "Structured scorecards",
+  "description": "Every interviewer rates a candidate on the same weighted scale.",
+  "image": null,
+  "tagCodes": [],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "padding": null,
+        "look": null,
+        "text": "This workstream gives every interviewer the same weighted scale, so a panel's scores can be compared.",
+        "textParts": null
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "arcs",
+        "level": 2,
+        "text": "Arcs",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "EXTENSION",
+        "padding": null,
+        "look": null,
+        "kind": "DEVEX.WORKSTREAM_ARCS",
+        "data": {
+          "mtype": "WORKSTREAM_ARCS"
+        },
+        "fallback": {
+          "text": "The arcs of this workstream.",
+          "textParts": null
+        }
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "progress",
+        "level": 2,
+        "text": "Progress",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "EXTENSION",
+        "padding": null,
+        "look": null,
+        "kind": "DEVEX.WORKSTREAM_PROGRESS",
+        "data": {
+          "mtype": "WORKSTREAM_PROGRESS",
+          "arcType": null,
+          "arc": null
+        },
+        "fallback": {
+          "text": "Progress of the whole workstream.",
+          "textParts": null
+        }
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "questions",
+        "level": 2,
+        "text": "Open questions",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "EXTENSION",
+        "padding": null,
+        "look": null,
+        "kind": "DEVEX.WORKSTREAM_QUESTIONS",
+        "data": {
+          "mtype": "WORKSTREAM_QUESTIONS",
+          "arcType": null,
+          "arc": null,
+          "ids": null,
+          "status": "OPEN"
+        },
+        "fallback": {
+          "text": "The open questions of this workstream.",
+          "textParts": null
+        }
+      }
+    ]
+  }
+}

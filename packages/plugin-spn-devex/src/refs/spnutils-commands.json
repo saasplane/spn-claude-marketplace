@@ -2,6 +2,10 @@
   "cli": "spnutils",
   "commands": [
     {
+      "command": "apps analytics",
+      "signature": "spnutils apps analytics [options] <action>"
+    },
+    {
       "command": "apps build",
       "signature": "spnutils apps build [options] <package> [flavour]"
     },
@@ -67,7 +71,11 @@
     },
     {
       "command": "apps surface",
-      "signature": "spnutils apps surface [options] <operation> [package]"
+      "signature": "spnutils apps surface [options] [command] <operation> [package]"
+    },
+    {
+      "command": "apps surface tokens",
+      "signature": "spnutils apps surface tokens [options] <action> <package>"
     },
     {
       "command": "apps test",
