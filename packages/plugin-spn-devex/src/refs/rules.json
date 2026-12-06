@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "a4df899e"
+    "commit": "3d370186"
   },
   "rules": [
     {
@@ -17378,7 +17378,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "An answer sends each dimension's members once, names each row's member by index, sends each metric's points once for each row, returns totals from the source through a total index and marks a gap as null, never zero",
+      "sentence": "An answer sends each dimension's members once, names each row's member by index, sends each metric's figures once for each row as a column, returns totals from the source through a total index and lists a row with no figure in the column's gaps, never drawn as zero",
       "chapter": "04-capabilities/02-support/05-analytics/01-shape/01-shape.md",
       "heading": "An answer is columns",
       "decision": null,
@@ -17402,9 +17402,9 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A chart says how an answer is arranged and holds no data, and a widget, a section and a dashboard are data a single view draws, with no code written for any one dashboard",
+      "sentence": "A chart says how chart data is arranged and holds no data, and a block, a widget, a container and a page are data a single unit draws, with no code written for any one page",
       "chapter": "04-capabilities/02-support/05-analytics/01-shape/01-shape.md",
-      "heading": "A chart holds no data and a dashboard is data",
+      "heading": "A chart holds no data and a block is data",
       "decision": null,
       "restated": [
         {
@@ -17426,9 +17426,9 @@
         "skill": "spn-apps/review"
       },
       "class": "stated in a skill",
-      "sentence": "A widget's own filters apply to that widget alone, a filter code is never both listened to and owned, a TABS widget holds widgets that are never TABS themselves, and a widget runs alone or on a dashboard with the same query",
+      "sentence": "A filter code has one owner along the chain of page, container and widget, a container's or a widget's own filters apply to it alone, a figure follows the codes above it by name, a WIDGET holds no box, a CONTAINER holds no container, and a tab holds no TABS",
       "chapter": "04-capabilities/02-support/05-analytics/01-shape/01-shape.md",
-      "heading": "A widget's filters belong to it",
+      "heading": "A filter code has one owner",
       "decision": null,
       "restated": [
         {
@@ -17852,9 +17852,9 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A module ships its dashboards as typed data in its web module, parsed by the contract's validator at build, and draws them with the one dashboard view",
+      "sentence": "A module ships its pages as typed data in its web module, parsed by the contract's validator at build, and draws them with the one page unit",
       "chapter": "04-capabilities/02-support/05-analytics/06-ships/01-ships.md",
-      "heading": "A dashboard ships as data",
+      "heading": "A page ships as data",
       "decision": null,
       "restated": [
         {
@@ -17871,9 +17871,9 @@
         "skill": "spn-apps/verify"
       },
       "class": "stated in a skill",
-      "sentence": "The toolchain refuses a shipped dashboard that names a code its source's catalogue does not hold, that gives a filter both a listener and an owner, that listens to a filter the page does not list, or that nests tabs",
+      "sentence": "The toolchain refuses a shipped page that names a code its source's catalogue does not hold, owns a filter code at two levels of the chain, follows a code no filter above names, puts a box inside a WIDGET, a CONTAINER inside a CONTAINER, or a TABS block inside a tab",
       "chapter": "04-capabilities/02-support/05-analytics/06-ships/01-ships.md",
-      "heading": "The toolchain refuses a dashboard its source cannot answer",
+      "heading": "The toolchain refuses a page its source cannot answer",
       "decision": null,
       "restated": [
         {
@@ -18016,6 +18016,78 @@
           "plugin": "spn-apps",
           "path": "skills/verify/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.034",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "Chart data, which is dimensions, metric columns, the row count and the time zone, and how it is drawn belong to the chart layer, which imports only the common layer, and analytics extends them with the source and the range",
+      "chapter": "04-capabilities/02-support/05-analytics/01-shape/01-shape.md",
+      "heading": "Chart data is its own subject",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/analytics/shape.md",
+          "heading": "The rules"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.035",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "The page types are read by the web alone: a module writes its pages as data in its own web code, and no service route, hook or check stores, lists or serves them",
+      "chapter": "04-capabilities/02-support/05-analytics/01-shape/01-shape.md",
+      "heading": "A page is read by the web alone",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/analytics/shape.md",
+          "heading": "The rules"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.036",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A content page holds an analytics block through its ANALYTICS block, which holds one analytics block, and follows only the filters of the boxes it stands in",
+      "chapter": "04-capabilities/02-support/05-analytics/01-shape/01-shape.md",
+      "heading": "A content page holds an analytics block",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/analytics/shape.md",
+          "heading": "The rules"
         }
       ]
     },
@@ -42822,11 +42894,16 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A widget runs alone or in a dashboard, and it is the same widget in both",
+      "sentence": "A widget runs alone or in a page of blocks, and it is the same widget in both",
       "chapter": "04-capabilities/02-support/02-surface/08-architecture-widgets/01-common/01-widgets.md",
       "heading": "A widget in a dashboard, or alone",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-widgets.md",
+          "heading": "The choice table of DSCardWidget"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -43147,7 +43224,13 @@
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
       "heading": "Analytics",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The groups — 🔮"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.679",
@@ -43156,7 +43239,7 @@
       "class": "guidance",
       "sentence": "A figure is drawn from the answer's total row, and a stat never sums rows itself",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "DSStat",
+      "heading": "DSAnalyticsStat",
       "decision": null,
       "restated": []
     },
@@ -43176,9 +43259,9 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A widget's query is the author's fixed filter, then the page's filters it listens to, then its own filters' values",
+      "sentence": "A block follows the filters its `follows` names, and each code has one owner along the chain",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "DSAnalyticsWidget",
+      "heading": "The drawers of DSAnalyticsBlock",
       "decision": null,
       "restated": []
     },
@@ -43187,9 +43270,9 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A dashboard is drawn by `DSAnalyticsDashboard`, and a page passes the stored dashboard and fetches nothing",
+      "sentence": "A page of analytics is drawn by `DSAnalyticsPage`, and a page passes the stored page and fetches nothing",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "DSAnalyticsDashboard",
+      "heading": "DSAnalyticsPage",
       "decision": null,
       "restated": []
     },
@@ -43203,6 +43286,73 @@
       "heading": "DSFormatUnit",
       "decision": null,
       "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.684",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "Charts",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The groups — 🔮"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.685",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "Content",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The groups — 🔮"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.686",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A block unit shows its kinds on sub pages of its own page, and its drawers have no page of their own",
+      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
+      "heading": "A unit's pages",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/README.md",
+          "heading": "1. Design a page or a flow"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The groups — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/steps/mock.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     }
   ]
 }

@@ -3935,7 +3935,7 @@
             "when": "a tile of a figure with a small trend line beside it",
             "units": [
               {
-                "unit": "DSStat",
+                "unit": "DSAnalyticsStat",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {

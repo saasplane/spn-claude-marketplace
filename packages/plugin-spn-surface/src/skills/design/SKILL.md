@@ -691,7 +691,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **Data first: a field says what a value is, and a view says how it is drawn** (`RULE.SUPPORT.SURFACE.653` · MUST · skill:spn-surface/design)
 - **An option carries `data`, its owner's Meta, filled from the owner's own state when it is read, and never stored** (`RULE.SUPPORT.SURFACE.654` · MUST · skill:spn-surface/design)
 - **`DSDataFilters` is the one unit that draws filters, and `DSFilterBar` and `DSFilterFacets` are removed** (`RULE.SUPPORT.SURFACE.655` · MUST · skill:spn-surface/design)
-- **A widget runs alone or in a dashboard, and it is the same widget in both** (`RULE.SUPPORT.SURFACE.656` · MUST · skill:spn-surface/design)
+- **A widget runs alone or in a page of blocks, and it is the same widget in both** (`RULE.SUPPORT.SURFACE.656` · MUST · skill:spn-surface/design)
 - **The book holds one file that lists every token, `docs/specs/surface/tokens/sptokens.json`, beside the catalogue and the design languages** (`RULE.SUPPORT.SURFACE.658` · MUST · skill:spn-surface/design)
 - **A token has one name, with no prefix, and each stack spells it by one rule of its own language** (`RULE.SUPPORT.SURFACE.659` · MUST · skill:spn-surface/design)
 - **Each stack's check refuses a name the spec does not hold, and reports a name the spec holds that the stack lacks** (`RULE.SUPPORT.SURFACE.660` · MUST · skill:spn-surface/design)
