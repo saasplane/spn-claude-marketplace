@@ -203,7 +203,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **A `DSAccordionGroup` is drawn with its entries and the open one's body, in `IDSAccordionGroupOption`'s own names** (`RULE.DEVEX.WORKSPACE.301` · MUST · skill:spn-devex/build)
 - **A row of tabs that names its `type` is drawn in it wherever it stands, as `DSTabs` draws the type a page names** (`RULE.DEVEX.WORKSPACE.302` · MUST · skill:spn-devex/build)
 - **Words that run past their column wrap at a word inside it, as `DSItem` and `DSItemFacts` wrap them** (`RULE.DEVEX.WORKSPACE.303` · MUST · skill:spn-devex/build)
-- **Code and a row of tabs wider than their column keep their width and scroll inside it, as `DSCodeBlockView` and `DSTabs` let them** (`RULE.DEVEX.WORKSPACE.304` · MUST · skill:spn-devex/build)
+- **Code and a row of tabs wider than their column keep their width and scroll inside it, as `DSCodeView` and `DSTabs` let them** (`RULE.DEVEX.WORKSPACE.304` · MUST · skill:spn-devex/build)
 - **A feature of `type` `BACKDROP` stands its media behind its words and its actions, as `DSFeature` lays a backdrop** (`RULE.DEVEX.WORKSPACE.305` · MUST · skill:spn-devex/build)
 - **The set is the folder `.worktrees/<NNN>-<subject>/` in the workspace root** (`RULE.DEVEX.WORKSPACE.315` · MUST · skill:spn-devex/build)
 - **One command per target, and a positional word is the target and its one value** (`RULE.DEVEX.WORKSPACE.321` · MUST · skill:spn-devex/build)

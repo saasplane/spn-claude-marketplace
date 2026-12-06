@@ -18011,7 +18011,13 @@
       "chapter": "04-capabilities/02-support/05-analytics/07-providers/01-providers.md",
       "heading": "An engine refuses what it does not answer",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/verify/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.001",
@@ -23241,17 +23247,17 @@
         {
           "plugin": "spn-apps",
           "path": "providers/ts/skills/implement/steps/service.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/service.md",
           "heading": "Reads that may use a replica"
         },
         {
           "plugin": "spn-apps",
           "path": "refs/support/apps/resources.md",
           "heading": "Database — the record of truth"
-        },
-        {
-          "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -23300,11 +23306,6 @@
           "plugin": "spn-apps",
           "path": "refs/support/apps/providers/ts/06-service.md",
           "heading": "The three managers"
-        },
-        {
-          "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -34627,6 +34628,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "DSFilterFacets"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },

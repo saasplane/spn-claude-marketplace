@@ -557,7 +557,7 @@
             "when": "the person's usual cuts of the list kept by name, one press away above the records",
             "units": [
               {
-                "unit": "DSFilterBar",
+                "unit": "DSDataFilters",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -3935,22 +3935,17 @@
             "when": "a tile of a figure with a small trend line beside it",
             "units": [
               {
-                "unit": "DSCardWidget",
-                "part": "WIDGET",
-                "role": null,
-                "props": {}
-              },
-              {
-                "unit": "DSFormatNumber",
+                "unit": "DSStat",
                 "part": "COMPONENT",
                 "role": null,
-                "props": {}
+                "props": {
+                  "sparklinePlacement": "BOTTOM, or END where the tile is wide"
+                }
               }
             ],
             "placement": {},
             "style": {},
-            "status": "PLANNED",
-            "missing": "a sparkline in DSCardWidget"
+            "status": "BUILT"
           },
           {
             "code": "AS_STATE_FILTER",
@@ -4543,7 +4538,7 @@
         },
         "units": [
           {
-            "unit": "DSFilterBar",
+            "unit": "DSDataFilters",
             "part": "COMPONENT",
             "role": "unit",
             "props": {}
@@ -4566,7 +4561,7 @@
             "why": "the developer, 2026-11-25: 'also what about quick pills in filter?'; 'not like that we face filter bar widget'",
             "units": [
               {
-                "unit": "DSFilterBar",
+                "unit": "DSDataFilters",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -4574,13 +4569,13 @@
             ],
             "placement": {
               "standsIn": [
-                "DSFilterBar pills: groups side by side in a row of their own above the controls"
+                "DSDataFilters: an OPTION filter drawn as a toggle group (control TOGGLE_GROUP), pinned in the row above the records"
               ],
-              "phone": "the pills stay in view; the other fields fold into the button that counts them",
+              "phone": "a pinned filter stays in view as a chip that opens a sheet of that filter alone; the filter button counts what is chosen",
               "notes": [
                 {
                   "on": "props",
-                  "value": "one group a dimension: options each with its count, allLabel, allCount, valueLink null for All; a bar may hold pills and no fields",
+                  "value": "one OPTION filter a dimension, control TOGGLE_GROUP: options each with its count from a SPDataFacet, one chosen at a time, nothing pressed is All (a pill named All is not drawn by the stack today); a row may hold toggle groups and no other filter",
                   "values": [],
                   "data": null
                 }
@@ -4595,7 +4590,7 @@
             "why": "Q77 A, 2026-11-25 (RULE.SUPPORT.SURFACE.609)",
             "units": [
               {
-                "unit": "DSFilterBar",
+                "unit": "DSDataFilters",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -4639,7 +4634,7 @@
             "when": "a filter over a number range, beside the date range",
             "units": [
               {
-                "unit": "DSFilterBar",
+                "unit": "DSDataFilters",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -4647,8 +4642,7 @@
             ],
             "placement": {},
             "style": {},
-            "status": "PLANNED",
-            "missing": "DSFilterBar mtype has no number range: it holds TEXT, SELECT, SELECT_MULTI, AUTOCOMPLETE, AUTOCOMPLETE_MULTI, BOOLEAN, DATE and DATE_RANGE"
+            "status": "BUILT"
           }
         ]
       },

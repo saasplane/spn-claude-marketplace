@@ -39,6 +39,7 @@
 - **A repository narrows by data scope only through `SPRepository`'s `applyDataScope` and `filterByDataScope`, on the column it opts in, and never with a predicate of its own** (`RULE.SUPPORT.APPS.249` · MUST · skill:spn-apps/implement)
 - **A migration that writes what a cached reader serves clears that reader's family once its writes commit** (`RULE.SUPPORT.APPS.266` · MUST · skill:spn-apps/implement)
 - **A date a service writes for a business record is the request's trusted simulated time, or the real time when there is none** (`RULE.SUPPORT.APPS.267` · MUST · skill:spn-apps/implement)
+- **The caller's timezone is the contract's `SPTimezoneType`, never a string** (`RULE.SUPPORT.APPS.284` · MUST · skill:spn-apps/implement)
 
 Use one template for every module service — **this template is the standard**. The method families it fills in are the foundation book's, closed and stack-agnostic (`01-services.md` · `02-repositories.md`, the method-families sections). The TypeScript rendering and the fuller skeleton are the service-patterns and database-patterns chapters of the provider set. Layer rule: `app/services`, `app/repositories`, `app/entities` hold classes only — helpers go to `app/utils/` or `app/support/` (see `02-structure.md`).
 

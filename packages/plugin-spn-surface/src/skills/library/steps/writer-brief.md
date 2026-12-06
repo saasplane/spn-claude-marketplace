@@ -20,7 +20,7 @@
 
 - **The agent changes the library through the Figma connector, and in no other way** (`RULE.SUPPORT.SURFACE.027` · MUST · skill:spn-surface/library)
 - **SaaS Plane's design library is managed by its builder, and a partner is given the published library, as a copy from the Community page of each Support release, and does not change it** (`RULE.SUPPORT.SURFACE.028` · MUST · skill:spn-surface/library)
-- **A vocabulary whose every value names one set of tokens is a mode, and the page level is one: the collection Level, whose modes are the six values of `DSPageLevelType`** (`RULE.SUPPORT.SURFACE.296` · MUST · skill:spn-surface/library)
+- **A vocabulary whose every value names one set of tokens is a mode, and the page level is one: the collection Level, whose modes are the six values of `SPSurfacePageLevelType`** (`RULE.SUPPORT.SURFACE.296` · MUST · skill:spn-surface/library)
 - **The agent never hands the developer a Figma step to draw, rebind, delete or tick** (`RULE.SUPPORT.SURFACE.400` · MUST · skill:spn-surface/library)
 - **A unit's look is read from the running showcase into records, which name the cells to draw and are what a drawn cell is checked against** (`RULE.SUPPORT.SURFACE.411` · MUST · skill:spn-surface/library)
 - **Surface and Strength take their variables from [the modes of the collections](../../06-architecture-core/01-common/01-tokens.md#the-modes-of-the-collections), as Treatment and Color do: a cell of a surface table sets both modes. `PRIMARY`'s `SOLID` fill holds the result of the brand formula at the default seed. The four theme collections of the panel look hold the default theme's mode first, and a designer sets another on a frame** (`RULE.SUPPORT.SURFACE.413` · MUST · skill:spn-surface/library)

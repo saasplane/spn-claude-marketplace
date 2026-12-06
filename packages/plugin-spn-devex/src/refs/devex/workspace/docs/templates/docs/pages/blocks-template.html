@@ -178,7 +178,7 @@ Figure | Catches a passage that walks through three or more steps with no figure
 Move | going to another place, and knowing where you are
   Blocks: the layout · `DSNavList` · `DSNavMenu` · `DSNavBarSide` · `DSNavBarTop` · `DSTabs` · `DSBreadcrumb` · `DSLink`
 Find | search, filter, sort, and paging through records
-  Blocks: `DSFilterBar` · `DSDataTable` · `DSCommandPalette` · `DSPagination`
+  Blocks: `DSDataFilters` · `DSDataTable` · `DSCommandPalette` · `DSPagination`
 Enter | filling a field, the check on it, and sending a form
   Blocks: `DSForm` and the entry fields
 Interrupt | a task that takes over the page for a moment
@@ -188,7 +188,7 @@ Interrupt | a task that takes over the page for a moment
     <div class="sds-tile"><div class="sds-tile-body"><h4>Move</h4><p>going to another place, and knowing where you are</p>
       <dl class="sds-tile-facts sds-tile-facts-one"><div><dt>Blocks</dt><dd>the layout · <code>DSNavList</code> · <code>DSNavMenu</code> · <code>DSNavBarSide</code> · <code>DSNavBarTop</code> · <code>DSTabs</code> · <code>DSBreadcrumb</code> · <code>DSLink</code></dd></div></dl></div></div>
     <div class="sds-tile"><div class="sds-tile-body"><h4>Find</h4><p>search, filter, sort, and paging through records</p>
-      <dl class="sds-tile-facts sds-tile-facts-one"><div><dt>Blocks</dt><dd><code>DSFilterBar</code> · <code>DSDataTable</code> · <code>DSCommandPalette</code> · <code>DSPagination</code></dd></div></dl></div></div>
+      <dl class="sds-tile-facts sds-tile-facts-one"><div><dt>Blocks</dt><dd><code>DSDataFilters</code> · <code>DSDataTable</code> · <code>DSCommandPalette</code> · <code>DSPagination</code></dd></div></dl></div></div>
     <div class="sds-tile"><div class="sds-tile-body"><h4>Enter</h4><p>filling a field, the check on it, and sending a form</p>
       <dl class="sds-tile-facts sds-tile-facts-one"><div><dt>Blocks</dt><dd><code>DSForm</code> and the entry fields</dd></div></dl></div></div>
     <div class="sds-tile"><div class="sds-tile-body"><h4>Interrupt</h4><p>a task that takes over the page for a moment</p>
@@ -1312,7 +1312,7 @@ deploy:
   <rect class="dl-ctl" x="72" y="120" width="824" height="376" rx="6" data-corner="xs"/>
   <text class="dl-detail" x="80" y="136">DSPanelContainer</text>
   <rect class="dl-frame-line" x="80" y="148" width="808" height="64" rx="3" data-corner="mark"/>
-  <text class="dl-detail" x="88" y="164">DSFilterBar</text>
+  <text class="dl-detail" x="88" y="164">DSDataFilters</text>
   <circle class="dl-bar" cx="102" cy="190" r="14"/>
   <rect class="dl-ctl" x="140" y="176" width="275" height="28" rx="6" data-corner="ctl"/>
   <text class="dl-detail" x="156" y="194">Search</text>
@@ -1743,7 +1743,7 @@ deploy:
   <rect class="dl-ctl" x="72" y="120" width="824" height="420" rx="6" data-corner="xs"/>
   <text class="dl-detail" x="80" y="136">DSPanelContainer</text>
   <rect class="dl-frame-line" x="80" y="148" width="808" height="64" rx="3" data-corner="mark"/>
-  <text class="dl-detail" x="88" y="164">DSFilterBar</text>
+  <text class="dl-detail" x="88" y="164">DSDataFilters</text>
   <circle class="dl-bar" cx="102" cy="190" r="14"/>
   <rect class="dl-ctl" x="140" y="176" width="275" height="28" rx="6" data-corner="ctl"/>
   <text class="dl-detail" x="156" y="194">Search</text>
@@ -1838,7 +1838,7 @@ deploy:
   <rect class="dl-ctl" x="72" y="684" width="496" height="420" rx="6" data-corner="xs"/>
   <text class="dl-detail" x="80" y="700">DSPanelContainer</text>
   <rect class="dl-frame-line" x="80" y="712" width="480" height="64" rx="3" data-corner="mark"/>
-  <text class="dl-detail" x="88" y="728">DSFilterBar</text>
+  <text class="dl-detail" x="88" y="728">DSDataFilters</text>
   <circle class="dl-bar" cx="102" cy="754" r="14"/>
   <rect class="dl-ctl" x="140" y="740" width="245" height="28" rx="6" data-corner="ctl"/>
   <text class="dl-detail" x="156" y="758">Search</text>
@@ -1919,7 +1919,7 @@ deploy:
   <rect class="dl-ctl" x="32" y="1296" width="352" height="448" rx="6" data-corner="xs"/>
   <text class="dl-detail" x="40" y="1312">DSPanelContainer</text>
   <rect class="dl-frame-line" x="40" y="1324" width="336" height="64" rx="3" data-corner="mark"/>
-  <text class="dl-detail" x="48" y="1340">DSFilterBar</text>
+  <text class="dl-detail" x="48" y="1340">DSDataFilters</text>
   <circle class="dl-bar" cx="62" cy="1366" r="14"/>
   <rect class="dl-ctl" x="100" y="1352" width="268" height="28" rx="6" data-corner="ctl"/>
   <text class="dl-detail" x="116" y="1370">1 filter on</text>
@@ -2668,7 +2668,7 @@ deploy:
   <rect class="dl-ctl" x="72" y="120" width="824" height="420" rx="6" data-corner="xs"/>
   <text class="dl-detail" x="80" y="136">DSPanelContainer</text>
   <rect class="dl-frame-line" x="80" y="148" width="808" height="64" rx="3" data-corner="mark"/>
-  <text class="dl-detail" x="88" y="164">DSFilterBar</text>
+  <text class="dl-detail" x="88" y="164">DSDataFilters</text>
   <circle class="dl-bar" cx="102" cy="190" r="14"/>
   <rect class="dl-ctl" x="140" y="176" width="275" height="28" rx="6" data-corner="ctl"/>
   <text class="dl-detail" x="156" y="194">Search</text>
@@ -2747,7 +2747,7 @@ deploy:
   <rect class="dl-ctl" x="72" y="684" width="496" height="420" rx="6" data-corner="xs"/>
   <text class="dl-detail" x="80" y="700">DSPanelContainer</text>
   <rect class="dl-frame-line" x="80" y="712" width="480" height="64" rx="3" data-corner="mark"/>
-  <text class="dl-detail" x="88" y="728">DSFilterBar</text>
+  <text class="dl-detail" x="88" y="728">DSDataFilters</text>
   <circle class="dl-bar" cx="102" cy="754" r="14"/>
   <rect class="dl-ctl" x="140" y="740" width="111" height="28" rx="6" data-corner="ctl"/>
   <text class="dl-detail" x="156" y="758">Search</text>
@@ -2820,7 +2820,7 @@ deploy:
   <rect class="dl-ctl" x="32" y="1296" width="352" height="478" rx="6" data-corner="xs"/>
   <text class="dl-detail" x="40" y="1312">DSPanelContainer</text>
   <rect class="dl-frame-line" x="40" y="1324" width="336" height="64" rx="3" data-corner="mark"/>
-  <text class="dl-detail" x="48" y="1340">DSFilterBar</text>
+  <text class="dl-detail" x="48" y="1340">DSDataFilters</text>
   <circle class="dl-bar" cx="62" cy="1366" r="14"/>
   <rect class="dl-ctl" x="100" y="1352" width="268" height="28" rx="6" data-corner="ctl"/>
   <text class="dl-detail" x="116" y="1370">1 filter on</text>
