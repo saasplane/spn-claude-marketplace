@@ -1,0 +1,114 @@
+{
+  "code": "HOME",
+  "slug": "home",
+  "status": "PUBLISHED",
+  "publishedAt": null,
+  "updatedAt": null,
+  "name": "Home",
+  "mtype": "HOME",
+  "categoryCode": "ROOT",
+  "language": "en-US",
+  "title": "Brightpath Hiring guides",
+  "description": "Task-by-task guides for setting up and running a hiring pipeline.",
+  "image": null,
+  "tagCodes": [],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "FEATURE",
+        "padding": null,
+        "look": null,
+        "title": "Do one thing at a time",
+        "description": "Each guide is one task, named as the task.",
+        "media": null,
+        "eyebrow": null,
+        "titleParts": null,
+        "descriptionParts": null,
+        "facts": [],
+        "factsPlacement": null,
+        "mediaPlacement": null,
+        "mediaAlign": null,
+        "items": [],
+        "actions": [
+          {
+            "label": "Install the command line",
+            "href": "/start/install-the-command-line",
+            "variant": "SOLID",
+            "isIconOnly": null,
+            "key": "install-the-command-line"
+          }
+        ],
+        "isMediaBesideItems": null,
+        "itemsType": null,
+        "actionsPlacement": null
+      },
+      {
+        "mtype": "ITEMS",
+        "padding": null,
+        "look": null,
+        "arrange": {
+          "mtype": "GRID",
+          "gap": null,
+          "border": null,
+          "columns": {
+            "desktop": 3,
+            "tablet": 2,
+            "phone": 1
+          }
+        },
+        "itemLook": {
+          "isBordered": true,
+          "isRounded": true
+        },
+        "items": [
+          {
+            "title": "Import your candidates",
+            "description": "Bring a spreadsheet of candidates into a pipeline.",
+            "media": null,
+            "eyebrow": null,
+            "titleParts": null,
+            "descriptionParts": null,
+            "facts": [],
+            "factsPlacement": null,
+            "mediaPlacement": null,
+            "mediaAlign": null,
+            "href": "/start/import-your-candidates"
+          },
+          {
+            "title": "Create a pipeline",
+            "description": "Name the stages a role moves through.",
+            "media": null,
+            "eyebrow": null,
+            "titleParts": null,
+            "descriptionParts": null,
+            "facts": [],
+            "factsPlacement": null,
+            "mediaPlacement": null,
+            "mediaAlign": null,
+            "href": "/pipelines/create-a-pipeline"
+          },
+          {
+            "title": "Send offer letters",
+            "description": "Connect a signing tool and send an offer.",
+            "media": null,
+            "eyebrow": null,
+            "titleParts": null,
+            "descriptionParts": null,
+            "facts": [],
+            "factsPlacement": null,
+            "mediaPlacement": null,
+            "mediaAlign": null,
+            "href": "/integrations/send-offer-letters"
+          }
+        ]
+      }
+    ]
+  }
+}

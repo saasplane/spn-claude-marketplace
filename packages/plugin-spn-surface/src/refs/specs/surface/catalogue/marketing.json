@@ -3450,7 +3450,7 @@
                 "props": {}
               },
               {
-                "unit": "DSFeature MEDIA_BOTTOM holding a video unit",
+                "unit": "DSFeature MEDIA_BOTTOM holding DSVideo",
                 "part": null,
                 "role": "feature",
                 "props": {}
@@ -3488,8 +3488,7 @@
                 }
               ]
             },
-            "status": "PLANNED",
-            "missing": "DSVideo: the design system has no video unit"
+            "status": "BUILT"
           },
           {
             "code": "SEVERAL_PICTURES",
@@ -5097,7 +5096,7 @@
             "props": {}
           },
           {
-            "unit": "DSFeature head; DSItemCard grid, DSFilterBar, DSPagination",
+            "unit": "DSFeature head; DSItemCard grid, DSDataFilters, DSPagination",
             "part": null,
             "role": "feature",
             "props": {}
@@ -8487,8 +8486,7 @@
             "style": {
               "framing": "FRAMED_RAISED"
             },
-            "status": "PLANNED",
-            "missing": "DSWindowFrame is on the design system's develop branch, not in the release the render draws with"
+            "status": "BUILT"
           }
         ]
       },
@@ -8608,12 +8606,10 @@
             "props": {}
           },
           {
-            "unit": null,
+            "unit": "DSChart",
             "part": null,
             "role": "chart",
-            "props": {
-              "value": "no unit: DSChart is missing"
-            }
+            "props": {}
           }
         ],
         "placement": {
@@ -8624,8 +8620,7 @@
         "style": {
           "framing": "the drawing scale: axis text levels, grid lines"
         },
-        "status": "PLANNED",
-        "missing": "DSChart"
+        "status": "BUILT"
       },
       {
         "code": "MOTION_VIDEO",
@@ -8647,11 +8642,11 @@
         },
         "units": [
           {
-            "unit": null,
+            "unit": "DSVideo",
             "part": null,
             "role": "carrier",
             "props": {
-              "value": "a node on mediaNode or media; no video unit: DSVideo is missing"
+              "value": "a node on mediaNode or media"
             }
           }
         ],
@@ -8670,8 +8665,7 @@
             }
           ]
         },
-        "status": "PLANNED",
-        "missing": "DSVideo"
+        "status": "BUILT"
       },
       {
         "code": "ART_3D",

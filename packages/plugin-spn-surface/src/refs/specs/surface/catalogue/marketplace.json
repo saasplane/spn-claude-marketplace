@@ -280,7 +280,7 @@
           "notes": [
             {
               "on": "facets",
-              "value": "DSPageFrameAside with asidePlacement START and asideWidth NARROW: the facets (DSFilterFacets) in the aside at the start, the records in the main part; four filters or fewer stand in a bar above the records instead and the page needs no frame (Q82 A)",
+              "value": "DSPageFrameAside with asidePlacement START and asideWidth NARROW: the facets (DSDataFilters, orientation VERTICAL) in the aside at the start, the records in the main part; four filters or fewer stand in a bar above the records instead (DSDataFilters, orientation HORIZONTAL) and the page needs no frame (Q82 A)",
               "values": [],
               "data": null
             }
@@ -566,7 +566,7 @@
           "notes": [
             {
               "on": "facets",
-              "value": "DSPageFrameAside with asidePlacement START and asideWidth NARROW: the facets (DSFilterFacets) in the aside at the start, the records in the main part; four filters or fewer stand in a bar above the records instead and the page needs no frame (Q82 A)",
+              "value": "DSPageFrameAside with asidePlacement START and asideWidth NARROW: the facets (DSDataFilters, orientation VERTICAL) in the aside at the start, the records in the main part; four filters or fewer stand in a bar above the records instead (DSDataFilters, orientation HORIZONTAL) and the page needs no frame (Q82 A)",
               "values": [],
               "data": null
             }
@@ -2967,7 +2967,7 @@
             "props": {}
           },
           {
-            "unit": "DSFeature head; DSItemCard grid, DSFilterBar, DSPagination",
+            "unit": "DSFeature head; DSItemCard grid, DSDataFilters, DSPagination",
             "part": null,
             "role": "feature",
             "props": {}
@@ -3019,7 +3019,7 @@
                 "props": {}
               },
               {
-                "unit": "DSFilterBar",
+                "unit": "DSDataFilters",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -3077,7 +3077,7 @@
               "notes": [
                 {
                   "on": "filters",
-                  "value": "four or fewer: a bar above the results (DSFilterBar); more: the case FACETED",
+                  "value": "four or fewer: a bar above the results (DSDataFilters); more: the case FACETED",
                   "values": [],
                   "data": null
                 },

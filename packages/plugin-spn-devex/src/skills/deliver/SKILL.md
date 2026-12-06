@@ -21,6 +21,8 @@ description: How a change reaches a running setup - the delivery path and the br
 
 **Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
 
+**When a release ships and the repository lists a changelog site, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** Its CHANGELOG step holds the release page this release adds.
+
 **A release is a claim that the artifact and its sources agree.** Everything below exists to make that claim true rather than hopeful.
 
 ## The gates, in order

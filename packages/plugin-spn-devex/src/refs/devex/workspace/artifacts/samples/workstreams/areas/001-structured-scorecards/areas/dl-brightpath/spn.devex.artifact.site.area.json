@@ -1,0 +1,30 @@
+{
+  "code": "dl-brightpath",
+  "path": "/001-structured-scorecards/dl-brightpath/",
+  "title": "Brightpath language",
+  "parentCode": "001-structured-scorecards",
+  "nav": [
+    {
+      "mtype": "ITEM",
+      "data": null,
+      "label": "Back to the workstream",
+      "href": "/001-structured-scorecards/",
+      "startIcon": "HOME",
+      "endIcon": null,
+      "color": null,
+      "count": null,
+      "countLook": null
+    },
+    {
+      "mtype": "ITEM",
+      "data": null,
+      "label": "Cards",
+      "href": "/001-structured-scorecards/dl-brightpath/marketing/cards",
+      "startIcon": null,
+      "endIcon": null,
+      "color": null,
+      "count": null,
+      "countLook": null
+    }
+  ]
+}

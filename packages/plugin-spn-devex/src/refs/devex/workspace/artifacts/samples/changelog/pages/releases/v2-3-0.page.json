@@ -1,0 +1,150 @@
+{
+  "code": "V2_3_0",
+  "slug": "v2-3-0",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-11-24T09:00:00.000Z",
+  "updatedAt": "2026-11-24T09:00:00.000Z",
+  "name": "Version 2.3.0",
+  "mtype": "RELEASE",
+  "categoryCode": "RELEASES",
+  "language": "en-US",
+  "title": "Brightpath Hiring 2.3.0",
+  "description": "Scorecards can now be shared with the whole interview panel.",
+  "image": null,
+  "tagCodes": [],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "added",
+        "level": 2,
+        "text": "Added",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "LIST",
+        "padding": null,
+        "look": null,
+        "marker": "BULLET",
+        "start": null,
+        "items": [
+          {
+            "title": null,
+            "marker": null,
+            "text": "Share a scorecard with the whole panel after everyone has submitted.",
+            "textParts": null,
+            "blocks": []
+          },
+          {
+            "title": null,
+            "marker": null,
+            "text": "A weighted score on every scorecard.",
+            "textParts": null,
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "IMAGE",
+        "padding": null,
+        "look": null,
+        "image": {
+          "mtype": "IMAGE",
+          "name": "Scorecard",
+          "url": "assets/images/scorecard-view.svg",
+          "id": null,
+          "mimeType": "image/svg+xml",
+          "size": null,
+          "width": 800,
+          "height": 420,
+          "alt": "A scorecard showing three ratings",
+          "isAnimated": false
+        },
+        "darkImage": null,
+        "shape": null,
+        "caption": "The new scorecard view.",
+        "credit": null
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "changed",
+        "level": 2,
+        "text": "Changed",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "LIST",
+        "padding": null,
+        "look": null,
+        "marker": "BULLET",
+        "start": null,
+        "items": [
+          {
+            "title": null,
+            "marker": null,
+            "text": "Stages now show how long a candidate has been in them.",
+            "textParts": null,
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "for-developers",
+        "level": 2,
+        "text": "For developers",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "DIFF",
+        "padding": null,
+        "look": null,
+        "title": "The scorecard gained weights",
+        "path": "src/contract/scoring/scorecard.ts",
+        "language": "ts",
+        "before": "score: number | null;",
+        "after": "score: number | null;\n  weights: Record<string, number>;"
+      },
+      {
+        "mtype": "CALLOUT",
+        "padding": null,
+        "look": null,
+        "callout": "INFO",
+        "title": "Upgrading",
+        "text": null,
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Existing scorecards keep their equal weights.",
+            "style": null
+          }
+        ]
+      }
+    ]
+  }
+}

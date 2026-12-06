@@ -1,0 +1,209 @@
+{
+  "code": "CANDIDATE_CARD",
+  "slug": "candidate-card",
+  "status": "PUBLISHED",
+  "publishedAt": null,
+  "updatedAt": null,
+  "name": "Candidate card",
+  "mtype": "SEAT",
+  "categoryCode": "PIPELINE",
+  "language": "en-US",
+  "title": "Candidate card",
+  "description": "How one candidate is drawn on the pipeline board, and the cases the card has.",
+  "image": null,
+  "tagCodes": [],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "readers": [
+    "Web developer"
+  ],
+  "lenses": [
+    "WEB_DEV",
+    "UX"
+  ],
+  "variant": "CONSTRUCT",
+  "docStatus": "IMPLEMENTING",
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "padding": null,
+        "look": null,
+        "text": "The candidate card is the unit of the board. It shows a name and a stage, and offers the moves the stage allows.",
+        "textParts": null
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "screens",
+        "level": 2,
+        "text": "The screens",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "SURFACE_PREVIEW",
+        "padding": null,
+        "look": null,
+        "cases": [
+          {
+            "key": "GRID_CELL",
+            "title": "Grid cell",
+            "url": "assets/trees/card-record-grid-cell.tree.json",
+            "tree": null
+          },
+          {
+            "key": "LIST_ROW",
+            "title": "List row",
+            "url": "assets/trees/line-record-list-row.tree.json",
+            "tree": null
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "props",
+        "level": 2,
+        "text": "Props",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "TABLE",
+        "padding": null,
+        "look": null,
+        "caption": null,
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Prop",
+            "align": null,
+            "width": null,
+            "wrap": null
+          },
+          {
+            "code": "c2",
+            "title": "Type",
+            "align": null,
+            "width": null,
+            "wrap": null
+          },
+          {
+            "code": "c3",
+            "title": "Default",
+            "align": null,
+            "width": null,
+            "wrap": null
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "candidate",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Candidate",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "required",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "text": "density",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "COMFORTABLE or COMPACT",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "COMFORTABLE",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": [],
+        "isStriped": null,
+        "size": null,
+        "stickyColumns": null
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "module-block",
+        "level": 2,
+        "text": "A block another module draws",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "EXTENSION",
+        "padding": null,
+        "look": null,
+        "kind": "HIR.JOB_CARD",
+        "data": {
+          "roleCode": "SENIOR_DESIGNER"
+        },
+        "fallback": {
+          "text": "Job card for the Senior designer role.",
+          "textParts": null
+        }
+      },
+      {
+        "mtype": "HTML",
+        "padding": null,
+        "look": null,
+        "url": null,
+        "content": "<div style=\"font-family:sans-serif;padding:12px;border:1px solid #d5dbe8;border-radius:8px\"><strong>Senior designer</strong><br>Denver or remote · 3 open interviews</div>",
+        "title": "Job card, as plain HTML",
+        "caption": "The same card as a sealed HTML frame."
+      }
+    ]
+  }
+}

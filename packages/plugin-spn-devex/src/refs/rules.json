@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "811ffcce"
+    "commit": "3d370186"
   },
   "rules": [
     {
@@ -9933,7 +9933,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "Code and a row of tabs wider than their column keep their width and scroll inside it, as `DSCodeBlockView` and `DSTabs` let them",
+      "sentence": "Code and a row of tabs wider than their column keep their width and scroll inside it, as `DSCodeView` and `DSTabs` let them",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
       "heading": "SKELETON — a mock of a layout",
       "decision": null,
@@ -17378,7 +17378,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "An answer sends each dimension's members once, names each row's member by index, sends each metric's points once for each row, returns totals from the source through a total index and marks a gap as null, never zero",
+      "sentence": "An answer sends each dimension's members once, names each row's member by index, sends each metric's figures once for each row as a column, returns totals from the source through a total index and lists a row with no figure in the column's gaps, never drawn as zero",
       "chapter": "04-capabilities/02-support/05-analytics/01-shape/01-shape.md",
       "heading": "An answer is columns",
       "decision": null,
@@ -17402,9 +17402,9 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A chart says how an answer is arranged and holds no data, and a widget, a section and a dashboard are data a single view draws, with no code written for any one dashboard",
+      "sentence": "A chart says how chart data is arranged and holds no data, and a block, a widget, a container and a page are data a single unit draws, with no code written for any one page",
       "chapter": "04-capabilities/02-support/05-analytics/01-shape/01-shape.md",
-      "heading": "A chart holds no data and a dashboard is data",
+      "heading": "A chart holds no data and a block is data",
       "decision": null,
       "restated": [
         {
@@ -17426,9 +17426,9 @@
         "skill": "spn-apps/review"
       },
       "class": "stated in a skill",
-      "sentence": "A widget's own filters apply to that widget alone, a filter code is never both listened to and owned, a TABS widget holds widgets that are never TABS themselves, and a widget runs alone or on a dashboard with the same query",
+      "sentence": "A filter code has one owner along the chain of page, container and widget, a container's or a widget's own filters apply to it alone, a figure follows the codes above it by name, a WIDGET holds no box, a CONTAINER holds no container, and a tab holds no TABS",
       "chapter": "04-capabilities/02-support/05-analytics/01-shape/01-shape.md",
-      "heading": "A widget's filters belong to it",
+      "heading": "A filter code has one owner",
       "decision": null,
       "restated": [
         {
@@ -17498,7 +17498,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "The framework sends created, updated, activated, deactivated and deleted events for each registered record type, the module sends its own moment events on the same envelope, and each module narrows the event's `mtype` to its own enum",
+      "sentence": "The framework sends created, updated, activated, deactivated and deleted events for each record type that declares EVENTS, the module sends its own moment events on the same envelope, and each module narrows the event's `mtype` to its own enum",
       "chapter": "04-capabilities/02-support/05-analytics/02-events/01-events.md",
       "heading": "The framework sends the lifecycle and the module the moments",
       "decision": null,
@@ -17522,7 +17522,7 @@
         "skill": "spn-apps/review"
       },
       "class": "stated in a skill",
-      "sentence": "A field classed PII, PHI or RESTRICTED never rides an event, the owner decides each field's class, and the acting person never reaches an event's fields",
+      "sentence": "A field classed PII, PHI or RESTRICTED never rides an event, the owner decides each field's class, and the acting person, who sits on the event's `actor`, never reaches its fields",
       "chapter": "04-capabilities/02-support/05-analytics/02-events/01-events.md",
       "heading": "A person's identifying fields never ride",
       "decision": null,
@@ -17642,7 +17642,7 @@
         "skill": "spn-apps/new"
       },
       "class": "stated in a skill",
-      "sentence": "A module manager answers `getAnalyticsHandlers` for its figures and `getRecordHandlers` for everything about each record type it owns, and the scaffold writes both returning an empty list",
+      "sentence": "A module manager answers `getAnalyticsHandlers` for its figures, each handler carrying its own code, and `getRecordHandlers` for everything about each record type it owns, each handler naming its own type, and the scaffold writes both returning an empty list",
       "chapter": "04-capabilities/02-support/05-analytics/04-sources/01-sources.md",
       "heading": "A module offers figures and records through two hooks",
       "decision": null,
@@ -17680,7 +17680,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A record handler writes `getSchemaView`, `searchRecords`, `getEventFields` and `getOptions`, and a method for a capability the type does not offer answers with the not-implemented error naming the entity type",
+      "sentence": "A record handler names its own `entityType` and `capabilities`, writes `getSchemaView`, `searchRecords`, `getEventFields` and `getOptions`, and a method for a capability the type does not declare answers with the not-implemented error naming the entity type",
       "chapter": "04-capabilities/02-support/05-analytics/04-sources/01-sources.md",
       "heading": "A record handler writes every method",
       "decision": null,
@@ -17852,9 +17852,9 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A module ships its dashboards as typed data in its web module, parsed by the contract's validator at build, and draws them with the one dashboard view",
+      "sentence": "A module ships its pages as typed data in its web module, parsed by the contract's validator at build, and draws them with the one page unit",
       "chapter": "04-capabilities/02-support/05-analytics/06-ships/01-ships.md",
-      "heading": "A dashboard ships as data",
+      "heading": "A page ships as data",
       "decision": null,
       "restated": [
         {
@@ -17871,9 +17871,9 @@
         "skill": "spn-apps/verify"
       },
       "class": "stated in a skill",
-      "sentence": "The toolchain refuses a shipped dashboard that names a code its source's catalogue does not hold, that gives a filter both a listener and an owner, or that nests tabs",
+      "sentence": "The toolchain refuses a shipped page that names a code its source's catalogue does not hold, owns a filter code at two levels of the chain, follows a code no filter above names, puts a box inside a WIDGET, a CONTAINER inside a CONTAINER, or a TABS block inside a tab",
       "chapter": "04-capabilities/02-support/05-analytics/06-ships/01-ships.md",
-      "heading": "The toolchain refuses a dashboard its source cannot answer",
+      "heading": "The toolchain refuses a page its source cannot answer",
       "decision": null,
       "restated": [
         {
@@ -17988,6 +17988,108 @@
       "heading": "A product analytics vendor is a provider category",
       "decision": null,
       "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.032",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A live source builds its answer with `prepareSPAnalyticsFacetResult` from the owner's own search, so every live answer has the same columns, totals row and `countedAt`",
+      "chapter": "04-capabilities/02-support/05-analytics/04-sources/01-sources.md",
+      "heading": "A live source builds its answer with the helper",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.033",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/verify"
+      },
+      "class": "stated in a skill",
+      "sentence": "An engine refuses by name a query it does not answer, and never answers it wrongly",
+      "chapter": "04-capabilities/02-support/05-analytics/07-providers/01-providers.md",
+      "heading": "An engine refuses what it does not answer",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/verify/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.034",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "Chart data, which is dimensions, metric columns, the row count and the time zone, and how it is drawn belong to the chart layer, which imports only the common layer, and analytics extends them with the source and the range",
+      "chapter": "04-capabilities/02-support/05-analytics/01-shape/01-shape.md",
+      "heading": "Chart data is its own subject",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/analytics/shape.md",
+          "heading": "The rules"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.035",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "The page types are read by the web alone: a module writes its pages as data in its own web code, and no service route, hook or check stores, lists or serves them",
+      "chapter": "04-capabilities/02-support/05-analytics/01-shape/01-shape.md",
+      "heading": "A page is read by the web alone",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/analytics/shape.md",
+          "heading": "The rules"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.036",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A content page holds an analytics block through its ANALYTICS block, which holds one analytics block, and follows only the filters of the boxes it stands in",
+      "chapter": "04-capabilities/02-support/05-analytics/01-shape/01-shape.md",
+      "heading": "A content page holds an analytics block",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/analytics/shape.md",
+          "heading": "The rules"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.001",
@@ -23161,9 +23263,9 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A service keeps one pool for each pod, and its size follows the environment's size",
-      "chapter": "04-capabilities/02-support/03-apps/04-resources/01-server/02-database.md",
-      "heading": "The connection pool",
+      "sentence": "A data field's value is formatted, checked, parsed and carried in a URL by the core utilities and the design system's formatters built on them, and never by a copy written beside a module's code",
+      "chapter": "04-capabilities/02-support/03-apps/02-support/01-server/01-groups.md",
+      "heading": "Data values",
       "decision": null,
       "restated": [
         {
@@ -23185,9 +23287,9 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "The search path is set on the database role, never on the connection",
-      "chapter": "04-capabilities/02-support/03-apps/04-resources/01-server/02-database.md",
-      "heading": "The connection pool",
+      "sentence": "Boot refuses a key that an earlier release read and a later one does not, by its name and its new name",
+      "chapter": "02-constructs/02-support/03-apps/05-app.md",
+      "heading": "Env keys are declared by the module that reads them",
       "decision": null,
       "restated": [
         {
@@ -23209,11 +23311,16 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A read that may lag asks for it with the transaction option `allowReplica`",
-      "chapter": "04-capabilities/02-support/03-apps/04-resources/01-server/02-database.md",
-      "heading": "Reads",
+      "sentence": "The caller's timezone is the contract's `SPTimezoneType`, never a string",
+      "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/02-app/01-services.md",
+      "heading": "The execution context",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/service.md",
+          "heading": "The rules this step holds"
+        },
         {
           "plugin": "spn-apps",
           "path": "providers/ts/skills/implement/steps/service.md",
@@ -23223,11 +23330,6 @@
           "plugin": "spn-apps",
           "path": "refs/support/apps/resources.md",
           "heading": "Database — the record of truth"
-        },
-        {
-          "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -23262,9 +23364,9 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A breaker for each remote module opens after five unanswered calls in thirty seconds, and stays open for fifteen",
-      "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/03-entry/01-api.md",
-      "heading": "A call that waits, and a breaker that stops calls",
+      "sentence": null,
+      "chapter": "02-constructs/02-support/03-apps/08-agent-surface.md",
+      "heading": "Roles and groups",
       "decision": null,
       "restated": [
         {
@@ -23276,11 +23378,6 @@
           "plugin": "spn-apps",
           "path": "refs/support/apps/providers/ts/06-service.md",
           "heading": "The three managers"
-        },
-        {
-          "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -29143,9 +29240,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A realization draws the bar in this form",
+      "sentence": "A realization draws the row in this form",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "The form of the bar",
+      "heading": "DSDataFilters",
       "decision": null,
       "restated": [
         {
@@ -30447,7 +30544,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A block that draws itself by its place on a page takes `pageLevel` for that place, with the vocabulary `DSPageLevelType`",
+      "sentence": "A block that draws itself by its place on a page takes `pageLevel` for that place, with the vocabulary `SPSurfacePageLevelType`",
       "chapter": "04-capabilities/02-support/02-surface/05-standards-names/01-common/01-names.md",
       "heading": "The props that take another name",
       "decision": null,
@@ -30876,7 +30973,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A mark takes `variant` with the shared vocabulary, `DSVariantType`",
+      "sentence": "A mark takes `variant` with the shared vocabulary, `SPSurfaceLookVariantType`",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
       "heading": "The mark",
       "decision": null,
@@ -30937,7 +31034,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A table takes `striped` and `hoverable` from its own prop where the prop is given, else from the theme's `component.table`",
+      "sentence": "A table takes `isStriped` and `hoverable` from its own prop where the prop is given, else from the design system's fixed default, stripes on and hover off, and the theme holds no table look",
       "chapter": "04-capabilities/02-support/02-surface/11-architecture-app/01-common/02-settings-and-theme.md",
       "heading": "The theme",
       "decision": "DEC.SUPPORT.SURFACE.126",
@@ -31010,7 +31107,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The theme holds the card look for every card. `DSCardWidget` takes what it adds to a card from the theme's `widget.card`, where its own prop says nothing. The theme holds no block for a list",
+      "sentence": "The theme holds the card look for every card. `DSCardWidget` takes the paint of its card and the parts it covers from the theme's `widget.card`, where its own prop says nothing. The theme holds no block for a list",
       "chapter": "04-capabilities/02-support/02-surface/11-architecture-app/01-common/02-settings-and-theme.md",
       "heading": "The theme",
       "decision": "DEC.SUPPORT.SURFACE.128",
@@ -31039,7 +31136,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A unit that takes the level of the page, `pageLevel`, declares levels. Its Levels section, apart from Sizes, holds one tab for each value of `DSPageLevelType`, from `PAGE` to `INLINE`",
+      "sentence": "A unit that takes the level of the page, `pageLevel`, declares levels. Its Levels section, apart from Sizes, holds one tab for each value of `SPSurfacePageLevelType`, from `PAGE` to `INLINE`",
       "chapter": "04-capabilities/02-support/02-surface/15-delivery-showcase/01-common/01-showcase.md",
       "heading": "The sections of a main page",
       "decision": "DEC.SUPPORT.SURFACE.129",
@@ -33707,7 +33804,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "`DSTabs` is lifted only where `raised` asks, and reads no card or container look",
+      "sentence": "`DSTabs` is lifted only where `isRaised` asks, and reads no card or container look",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
       "heading": "Navigation",
       "decision": null,
@@ -34435,7 +34532,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A feature frames nothing unless its `frames` lists a part, and it takes its paint from its `surface`, else from the design system's fixed feature default, `FEATURE_SURFACE_DEFAULT`",
+      "sentence": "A feature frames nothing unless its `lookParts` lists a part, and it takes its paint from its `look`, else from the design system's fixed feature default, `FEATURE_SURFACE_DEFAULT`",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
       "heading": "The phone and the frame",
       "decision": null,
@@ -34584,9 +34681,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": null,
-      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
-      "heading": "DSFilterFacets",
+      "sentence": "The sheet holds a draft until its button applies it",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSDataFilters",
       "decision": null,
       "restated": [
         {
@@ -34603,6 +34700,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "DSFilterFacets"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -34706,7 +34808,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A unit that aligns a part takes `DSHorizontalAlignType` or `DSVerticalAlignType`, and never defines an alignment vocabulary of its own",
+      "sentence": "A unit that aligns a part takes `SPSurfaceAlignHorizontalType` or `SPSurfaceAlignVerticalType`, and never defines an alignment vocabulary of its own",
       "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/01-tokens.md",
       "heading": "Placement, orientation and alignment",
       "decision": null,
@@ -34798,7 +34900,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A feature keeps every level of `DSPageLevelType`, and `CONTENT` and `INLINE` keep a look of their own",
+      "sentence": "A feature keeps every level of `SPSurfacePageLevelType`, and `CONTENT` and `INLINE` keep a look of their own",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
       "heading": "The level and the form",
       "decision": null,
@@ -34919,7 +35021,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A navigation unit takes every size, `DSSizeType` from `XS` to `XL`, as every unit does",
+      "sentence": "A navigation unit takes every size, `SPSurfaceSizeType` from `XS` to `XL`, as every unit does",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
       "heading": "The navigation units",
       "decision": null,
@@ -35114,7 +35216,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The paint of every frame is an `IDSFrameSurface` that went through `prepareFrameSurface`",
+      "sentence": "The paint of every frame is an `IDSBoxLook` that went through `prepareFrameSurface`",
       "chapter": "04-capabilities/02-support/02-surface/09-architecture-containers/01-common/01-container.md",
       "heading": "The frames of a box",
       "decision": null,
@@ -35178,7 +35280,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "Only `DSPanelContainer` takes its `frames` from the theme",
+      "sentence": "Only `DSPanelContainer` takes its `lookParts` from the theme",
       "chapter": "04-capabilities/02-support/02-surface/09-architecture-containers/01-common/01-container.md",
       "heading": "The frames of a box",
       "decision": null,
@@ -35300,7 +35402,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The parts of any box are `DSBoxPartType`",
+      "sentence": "The parts of any box are `SPSurfaceBoxPartType`",
       "chapter": "04-capabilities/02-support/02-surface/09-architecture-containers/01-common/01-container.md",
       "heading": "The look of a panel",
       "decision": null,
@@ -35639,7 +35741,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A framed feature takes each key of its `surface` left out from `FEATURE_SURFACE_DEFAULT`, and the theme holds no feature look and never reaches a feature",
+      "sentence": "A framed feature takes each key of its `look` left out from `FEATURE_SURFACE_DEFAULT`, and the theme holds no feature look and never reaches a feature",
       "chapter": "04-capabilities/02-support/02-surface/11-architecture-app/01-common/02-settings-and-theme.md",
       "heading": "The feature's paint",
       "decision": null,
@@ -36198,7 +36300,7 @@
         "skill": "spn-surface/library"
       },
       "class": "stated in a skill",
-      "sentence": "A vocabulary whose every value names one set of tokens is a mode, and the page level is one: the collection Level, whose modes are the six values of `DSPageLevelType`",
+      "sentence": "A vocabulary whose every value names one set of tokens is a mode, and the page level is one: the collection Level, whose modes are the six values of `SPSurfacePageLevelType`",
       "chapter": "04-capabilities/02-support/02-surface/16-delivery-providers/01-figma/04-drawing.md",
       "heading": "Which property is a variant and which is a case",
       "decision": "DEC.SUPPORT.SURFACE.296",
@@ -37472,7 +37574,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A part of a panel can take the prop `flush`, and the footer can also take `sticky`. A part never takes any other prop",
+      "sentence": "A part of a panel can take the prop `flush`, and the footer can also take `isSticky`. A part never takes any other prop",
       "chapter": "04-capabilities/02-support/02-surface/09-architecture-containers/01-common/01-container.md",
       "heading": "DSPanelContainer",
       "decision": null,
@@ -38826,7 +38928,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The header and the footer each take one shape, `{ node, sticky? }`.",
+      "sentence": "The header and the footer each take one shape, `{ node, isSticky? }`.",
       "chapter": "02-constructs/02-support/02-surface/10-architecture-layouts.md",
       "heading": "The types",
       "decision": "DEC.SUPPORT.SURFACE.417",
@@ -41815,9 +41917,9 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "`DSPageFrameListDetail` is the two-column form, and a chat is that form with `emptyDetail`",
+      "sentence": "`DSPageFrameGroups` with no `groups` is the two-column form, and a chat is that form with `emptyDetail`",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "DSPageFrameListDetail",
+      "heading": "DSPageFrameGroups",
       "decision": null,
       "restated": [
         {
@@ -41964,9 +42066,9 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A quick filter applies the moment it is pressed, and *All* clears its group",
+      "sentence": null,
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "DSFilterBar",
+      "heading": "DSDataFilters",
       "decision": null,
       "restated": [
         {
@@ -42773,7 +42875,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "`DSDataFilters` is the one unit that draws filters, and it replaces `DSFilterBar` and `DSFilterFacets`",
+      "sentence": "`DSDataFilters` is the one unit that draws filters, and `DSFilterBar` and `DSFilterFacets` are removed",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/02-data-driven.md",
       "heading": "What data carries, and how the design system takes it",
       "decision": null,
@@ -42792,11 +42894,16 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A widget runs alone or in a dashboard, and it is the same widget in both",
+      "sentence": "A widget runs alone or in a page of blocks, and it is the same widget in both",
       "chapter": "04-capabilities/02-support/02-surface/08-architecture-widgets/01-common/01-widgets.md",
       "heading": "A widget in a dashboard, or alone",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-widgets.md",
+          "heading": "The choice table of DSCardWidget"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -43014,6 +43121,235 @@
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.670",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "Another owner's mark is a `DSLogoBadge`, and a page never draws a body's logo of its own",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSLogoBadge",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.671",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A film is a `DSVideo`, and it takes a file or another page, never both",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSVideo",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.672",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A screen stored as data is drawn by `DSSurfaceTree`, and a tool that previews a design draws it by this unit and by no walk of its own",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSSurfaceTree",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.673",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A block of a content page is drawn by its kind's unit, in a box of its own",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSContentBlock",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.674",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A link between two pages of a site is a `DSContentDoor`, and a tile of an app that is a link is a `DSItemCard`",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSContentDoor",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.675",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "Markdown is drawn by `DSMarkdownView`, and the view writes no element of its own",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSMarkdownView",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.676",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "The filters of a page are `DSDataFilters`, and the page never draws a control for a filter itself",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSDataFilters",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.677",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A form of fields that are data is a `DSDataForm`, and the page writes no control for a stored field",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSDataForm",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.678",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "Analytics",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The groups — 🔮"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.679",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A figure is drawn from the answer's total row, and a stat never sums rows itself",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSAnalyticsStat",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.680",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "The standard is the chart the contract stores, and a stack's chart engine is its realization",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSChart",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.681",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A block follows the filters its `follows` names, and each code has one owner along the chain",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "The drawers of DSAnalyticsBlock",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.682",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A page of analytics is drawn by `DSAnalyticsPage`, and a page passes the stored page and fetches nothing",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSAnalyticsPage",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.683",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A value that holds a `unitCode` is written through one unit, `DSFormatUnit`, so a data value, an analytics figure and a stat read it the same way",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSFormatUnit",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.684",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "Charts",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The groups — 🔮"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.685",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "Content",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The groups — 🔮"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.686",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A block unit shows its kinds on sub pages of its own page, and its drawers have no page of their own",
+      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
+      "heading": "A unit's pages",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/README.md",
+          "heading": "1. Design a page or a flow"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The groups — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/steps/mock.md",
           "heading": "The rules this step holds"
         }
       ]

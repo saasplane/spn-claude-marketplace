@@ -46,6 +46,8 @@ description: Write one of the five reports on a repository — coverage (how muc
 
 **Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, and how a reply closes.
 
+**When the report is a page of a reports site, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md) first.** Its DOCS step holds the REPORT page kind and the blocks it takes.
+
 **A report measures one repository against one question, at one moment** (`RULE.DEVEX.WORKSPACE.149` · MUST · skill:spn-devex/report). It has two readers. A leader reads it to learn where things stand and presents it for review, so its first screen stands alone. You read it as a work list: you close the gaps a rule lets you close, and you bring the developer only the decisions that need a person.
 
 **A report is written on request and never on initiative.** If nobody asked, do not write one and do not refresh one.

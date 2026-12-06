@@ -1,0 +1,58 @@
+{
+  "code": "CARDS",
+  "slug": "cards",
+  "status": "PUBLISHED",
+  "publishedAt": null,
+  "updatedAt": null,
+  "name": "Cards",
+  "mtype": "SAMPLE",
+  "categoryCode": "MARKETING",
+  "language": "en-US",
+  "title": "Cards",
+  "description": "The card widgets of the Marketing category.",
+  "image": null,
+  "tagCodes": [],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "card-item",
+        "level": 2,
+        "text": "CARD_ITEM",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "SURFACE_PREVIEW",
+        "padding": null,
+        "look": null,
+        "cases": [
+          {
+            "key": "GRID_CELL",
+            "title": "Grid cell",
+            "url": "areas/001-structured-scorecards/areas/dl-brightpath/assets/marketing/cards/card-item-grid-cell.tree.json",
+            "tree": null
+          },
+          {
+            "key": "LIST_ROW",
+            "title": "List row",
+            "url": "areas/001-structured-scorecards/areas/dl-brightpath/assets/marketing/cards/card-item-list-row.tree.json",
+            "tree": null
+          }
+        ]
+      }
+    ]
+  }
+}

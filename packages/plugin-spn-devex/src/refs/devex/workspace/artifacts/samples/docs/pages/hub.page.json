@@ -1,0 +1,369 @@
+{
+  "code": "HUB",
+  "slug": "hub",
+  "status": "PUBLISHED",
+  "publishedAt": null,
+  "updatedAt": null,
+  "name": "Hub",
+  "mtype": "HUB",
+  "categoryCode": "ROOT",
+  "language": "en-US",
+  "title": "The Brightpath Hiring hub",
+  "description": "The page to open first: what the product is, who builds on it and where each part lives.",
+  "image": null,
+  "tagCodes": [],
+  "authorCodes": [],
+  "hasRail": null,
+  "keywords": [],
+  "subtitle": null,
+  "fields": {},
+  "restates": [],
+  "readers": [
+    "Engineer",
+    "Product manager"
+  ],
+  "lenses": [
+    "LEAD",
+    "PRODUCT"
+  ],
+  "body": {
+    "banner": null,
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "padding": null,
+        "look": null,
+        "text": "Brightpath Hiring is a hiring app: a team opens a role, moves candidates through stages and decides with scorecards. These docs describe the model underneath it, for the engineers and product managers who extend it.",
+        "textParts": null
+      },
+      {
+        "mtype": "CALLOUT",
+        "padding": null,
+        "look": null,
+        "callout": "INFO",
+        "title": "Read in this order",
+        "text": null,
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Start with ",
+            "style": null
+          },
+          {
+            "mtype": "LINK",
+            "text": "how hiring works",
+            "href": "/concept/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", then open the domain you build in.",
+            "style": null
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "padding": null,
+        "look": null,
+        "id": "where-things-live",
+        "level": 2,
+        "text": "Where each part lives",
+        "textParts": null,
+        "startIcon": null,
+        "endIcon": null,
+        "count": null,
+        "countLook": null
+      },
+      {
+        "mtype": "ARRANGE",
+        "padding": null,
+        "look": null,
+        "arrange": {
+          "mtype": "GRID",
+          "gap": null,
+          "border": null,
+          "columns": {
+            "desktop": 2,
+            "tablet": 2,
+            "phone": 1
+          }
+        },
+        "cells": [
+          {
+            "span": null,
+            "grow": null,
+            "width": null,
+            "blocks": [
+              {
+                "mtype": "CARD",
+                "padding": null,
+                "look": null,
+                "header": {
+                  "title": "Pipeline",
+                  "description": "Domain",
+                  "media": null,
+                  "eyebrow": null,
+                  "titleParts": null,
+                  "descriptionParts": null,
+                  "facts": [],
+                  "factsPlacement": null,
+                  "mediaPlacement": null,
+                  "mediaAlign": null,
+                  "href": null
+                },
+                "headerActions": [],
+                "footer": [],
+                "lookParts": null,
+                "media": null,
+                "content": [
+                  {
+                    "mtype": "PARAGRAPH",
+                    "padding": null,
+                    "look": null,
+                    "text": "Stages, the candidates in them and the moves between stages.",
+                    "textParts": null
+                  },
+                  {
+                    "mtype": "ACTIONS",
+                    "padding": null,
+                    "look": null,
+                    "actions": [
+                      {
+                        "label": "Open the pipeline domain",
+                        "href": "/pipeline/",
+                        "variant": "LINK",
+                        "isIconOnly": null,
+                        "key": "open-the-pipeline-domain"
+                      }
+                    ]
+                  }
+                ],
+                "href": null
+              }
+            ]
+          },
+          {
+            "span": null,
+            "grow": null,
+            "width": null,
+            "blocks": [
+              {
+                "mtype": "CARD",
+                "padding": null,
+                "look": null,
+                "header": {
+                  "title": "Scoring",
+                  "description": "Domain",
+                  "media": null,
+                  "eyebrow": null,
+                  "titleParts": null,
+                  "descriptionParts": null,
+                  "facts": [],
+                  "factsPlacement": null,
+                  "mediaPlacement": null,
+                  "mediaAlign": null,
+                  "href": null
+                },
+                "headerActions": [],
+                "footer": [],
+                "lookParts": null,
+                "media": null,
+                "content": [
+                  {
+                    "mtype": "PARAGRAPH",
+                    "padding": null,
+                    "look": null,
+                    "text": "Scorecards, ratings, and the weighted score a decision reads.",
+                    "textParts": null
+                  },
+                  {
+                    "mtype": "ACTIONS",
+                    "padding": null,
+                    "look": null,
+                    "actions": [
+                      {
+                        "label": "Open the scoring domain",
+                        "href": "/scoring/scorecard",
+                        "variant": "LINK",
+                        "isIconOnly": null,
+                        "key": "open-the-scoring-domain"
+                      }
+                    ]
+                  }
+                ],
+                "href": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mtype": "CARD_WIDGET",
+        "padding": null,
+        "look": null,
+        "header": {
+          "title": "At a glance",
+          "description": "Three facts and two reports",
+          "media": null,
+          "eyebrow": null,
+          "titleParts": null,
+          "descriptionParts": null,
+          "facts": [],
+          "factsPlacement": null,
+          "mediaPlacement": null,
+          "mediaAlign": null,
+          "href": null
+        },
+        "headerActions": [],
+        "footer": [],
+        "lookParts": null,
+        "media": null,
+        "groups": [
+          {
+            "header": {
+              "title": "The model",
+              "description": null,
+              "media": null,
+              "eyebrow": null,
+              "titleParts": null,
+              "descriptionParts": null,
+              "facts": [],
+              "factsPlacement": null,
+              "mediaPlacement": null,
+              "mediaAlign": null,
+              "href": null
+            },
+            "headerActions": [],
+            "blocks": [
+              {
+                "mtype": "LIST",
+                "padding": null,
+                "look": null,
+                "marker": "BULLET",
+                "start": null,
+                "items": [
+                  {
+                    "title": null,
+                    "marker": null,
+                    "text": "A role has one pipeline.",
+                    "textParts": null,
+                    "blocks": []
+                  },
+                  {
+                    "title": null,
+                    "marker": null,
+                    "text": "A pipeline has ordered stages.",
+                    "textParts": null,
+                    "blocks": []
+                  },
+                  {
+                    "title": null,
+                    "marker": null,
+                    "text": "A candidate sits in one stage at a time.",
+                    "textParts": null,
+                    "blocks": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "header": {
+              "title": "The reports",
+              "description": null,
+              "media": null,
+              "eyebrow": null,
+              "titleParts": null,
+              "descriptionParts": null,
+              "facts": [],
+              "factsPlacement": null,
+              "mediaPlacement": null,
+              "mediaAlign": null,
+              "href": null
+            },
+            "headerActions": [],
+            "blocks": [
+              {
+                "mtype": "ITEMS",
+                "padding": null,
+                "look": null,
+                "arrange": null,
+                "itemLook": null,
+                "items": [
+                  {
+                    "title": "Tests",
+                    "description": "What the tests proved on December 1.",
+                    "media": null,
+                    "eyebrow": null,
+                    "titleParts": null,
+                    "descriptionParts": null,
+                    "facts": [],
+                    "factsPlacement": null,
+                    "mediaPlacement": null,
+                    "mediaAlign": null,
+                    "href": null
+                  },
+                  {
+                    "title": "Docs",
+                    "description": "Where the docs depart from the standard.",
+                    "media": null,
+                    "eyebrow": null,
+                    "titleParts": null,
+                    "descriptionParts": null,
+                    "facts": [],
+                    "factsPlacement": null,
+                    "mediaPlacement": null,
+                    "mediaAlign": null,
+                    "href": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mtype": "PANEL",
+        "padding": null,
+        "look": null,
+        "header": {
+          "title": "Who this is for",
+          "description": "Two readers",
+          "media": null,
+          "eyebrow": null,
+          "titleParts": null,
+          "descriptionParts": null,
+          "facts": [],
+          "factsPlacement": null,
+          "mediaPlacement": null,
+          "mediaAlign": null,
+          "href": null
+        },
+        "headerActions": [],
+        "footer": [],
+        "lookParts": null,
+        "content": [
+          {
+            "mtype": "FACTS",
+            "padding": null,
+            "look": null,
+            "facts": [
+              {
+                "mtype": "TEXT",
+                "label": "Builders",
+                "text": "Engineers who add stages, scorecards or integrations.",
+                "textParts": null
+              },
+              {
+                "mtype": "TEXT",
+                "label": "Deciders",
+                "text": "Product managers who change what a hiring decision reads.",
+                "textParts": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
