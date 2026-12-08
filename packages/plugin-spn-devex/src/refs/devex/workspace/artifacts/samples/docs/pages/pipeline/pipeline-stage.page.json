@@ -296,18 +296,21 @@
           {
             "mtype": "TEXT",
             "label": "Owner",
+            "labelDisplay": "SHOWN",
             "text": "Pipeline domain",
             "textParts": null
           },
           {
             "mtype": "TEXT",
             "label": "Stored in",
+            "labelDisplay": "SHOWN",
             "text": "The stages table",
             "textParts": null
           },
           {
             "mtype": "TEXT",
             "label": "Read by",
+            "labelDisplay": "SHOWN",
             "text": "The board and the move service",
             "textParts": null
           }

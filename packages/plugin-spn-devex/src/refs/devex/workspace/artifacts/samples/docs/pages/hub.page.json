@@ -351,12 +351,14 @@
               {
                 "mtype": "TEXT",
                 "label": "Builders",
+                "labelDisplay": "SHOWN",
                 "text": "Engineers who add stages, scorecards or integrations.",
                 "textParts": null
               },
               {
                 "mtype": "TEXT",
                 "label": "Deciders",
+                "labelDisplay": "SHOWN",
                 "text": "Product managers who change what a hiring decision reads.",
                 "textParts": null
               }

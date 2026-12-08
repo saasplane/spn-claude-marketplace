@@ -33,12 +33,14 @@
           {
             "mtype": "TEXT",
             "label": "Measured",
+            "labelDisplay": "SHOWN",
             "text": "December 1, 2026",
             "textParts": null
           },
           {
             "mtype": "TEXT",
             "label": "Suites",
+            "labelDisplay": "SHOWN",
             "text": "212 passing, 0 failing",
             "textParts": null
           }
