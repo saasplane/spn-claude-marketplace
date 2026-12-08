@@ -160,7 +160,7 @@ All 33 `SPContentBlockType` members, grouped as the contract groups them.
 | HEADING | a section title; `id` is its anchor, `level` 1 to 6 (2 to 4 carry the copy link and the rail entry) |
 | PARAGRAPH | a run of text, with strong and link parts |
 | LIST | bullets, numbered steps, arrows or a checklist |
-| QUOTE | a quotation with its source |
+| QUOTE | a quotation with its speaker (`speaker`, `speakerUrl`) |
 | CALLOUT | a note, a warning or a breaking change the reader must not miss |
 | EQUATION | a formula the page explains |
 | FACTS | labelled facts: a record's head, a few badges under one label |
@@ -190,3 +190,13 @@ All 33 `SPContentBlockType` members, grouped as the contract groups them.
 | HTML | a rare embed no other block covers |
 | MARKDOWN | text kept as a Markdown file, read from its `url` |
 | EXTENSION | a block of an app's own kind; here the four `DEVEX.WORKSTREAM_*` blocks |
+
+### A fence becomes blocks: what the writer derives
+
+A `catalog` or `dg` fence states what a page holds; the page writer derives how its blocks are stored, and never adds a size: every block takes the size of the content page it stands on.
+
+- **A fact's label shows where its value does not say what it is.** `labelDisplay: SHOWN` for a bare number, a version, a code or an enum word, or yes and no; null (a tooltip on a line) for a date, a status, a name, a count with its unit or a phrase. A grid shows every label either way.
+- **A GRID's columns follow its count**, so no entry stands alone on a row: two or four entries stand two across, three or six stand three across.
+- **A LIST with `facts=END` stays a TABLE** with a head row naming its columns, until items can hold facts at a row's end.
+- **A `dg` fence's `motion` is kept** on the DIAGRAM block's `diagram`, so a flowchart that draws once still draws once on the site.
+- **An icon is any lucide name**, in any spelling; a name lucide lacks is refused by `repo artifacts check`.
