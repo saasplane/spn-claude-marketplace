@@ -675,7 +675,7 @@ console.log("\n=== the page renderer — the page's name and its title are two t
   const catalog = (value) => produced("```catalog layout=LIST\nRoom | the room\n  Value: " + value + "\n```\n");
   const obj = catalog('`{"roomAndLayouts": {"kind": "SPLIT", "sizes": [1, 2]}, "tone": "WARM", "tags": ["A", "B"]}`');
   ok("[MKT.SCRIPTS.660] a JSON object of three keys draws a chip with a tree icon and its keys as written, bound to a popover",
-    /<button type="button" class="sds-json-chip" data-json-open="(sds-json-\d+)" popovertarget="\1" aria-haspopup="true" aria-expanded="false"[^>]*><svg class="sds-json-mark"[^>]*aria-hidden="true"[\s\S]*?<\/svg><span class="sds-json-label">\{ roomAndLayouts, tone, tags \}<\/span><\/button><div id="\1" class="sds-json-pop" popover="auto"/.test(obj), obj.slice(-1200));
+    /<button type="button" class="sds-json-chip" data-json-open="(sds-json-\d+)" popovertarget="\1" aria-haspopup="true" aria-expanded="false"[^>]*><svg class="sds-json-mark"[^>]*aria-hidden="true"[\s\S]*?<\/svg><span class="sds-json-label">\{ 3 keys \}<\/span><\/button><div id="\1" class="sds-json-pop" popover="auto"/.test(obj), obj.slice(-1200));
   ok("[MKT.SCRIPTS.660] a value of at most 20 formatted lines opens a popover with no head, the copy button in it and the coloured JSON; no sheet and no In words",
     obj.includes('class="sds-json-pop" popover="auto"') && !obj.includes("<dialog") && !obj.includes("sds-json-head") && !obj.includes("In words") && !obj.includes("sds-json-words")
       && /<button type="button" class="sds-json-copy" aria-label="Copy JSON" data-tip="Copy JSON" data-json="\{\n  &quot;roomAndLayouts&quot;[^>]*><svg class="sds-json-ico-copy"[\s\S]*?<svg class="sds-json-ico-check"/.test(obj)
@@ -683,7 +683,7 @@ console.log("\n=== the page renderer — the page's name and its title are two t
   ok("[MKT.SCRIPTS.660] the popover holds the indented JSON with its keys, strings and numbers marked",
     obj.includes('<span class="sds-jk">"roomAndLayouts"</span>:') && obj.includes('<span class="sds-js">"SPLIT"</span>') && obj.includes('<span class="sds-jn">1</span>') && !/<dd><code>\{/.test(obj));
   const many = catalog('`{"a": 1, "b": 2, "c": 3, "d": 4}`');
-  ok("[MKT.SCRIPTS.660] an object of more than three keys shows the first three and `, …` before the closing brace", many.includes('<span class="sds-json-label">{ a, b, c, … }</span>'), many.slice(-800));
+  ok("[MKT.SCRIPTS.660] an object shows its count of keys and never a key's name", many.includes('<span class="sds-json-label">{ 4 keys }</span>') && !many.includes('{ a, b'), many.slice(-800));
   const arr = catalog('`["ONE", "TWO", "THREE"]`');
   ok("[MKT.SCRIPTS.660] a JSON list draws `[ 3 items ]`", arr.includes('<span class="sds-json-label">[ 3 items ]</span>') && arr.includes('aria-label="[ 3 items ], JSON value, opens a popover"'), arr.slice(-900));
   ok("[MKT.SCRIPTS.660] a list of one is `[ 1 item ]`", catalog('`["ONE"]`').includes('<span class="sds-json-label">[ 1 item ]</span>'));

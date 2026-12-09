@@ -7372,49 +7372,35 @@
   margin-right: .3em;
 }
 .sds-json-chip {
-  --chip-ink: var(--surface-brand-fg, var(--sds-accent));
-  --chip-text: var(--chip-ink);
-  @supports (color: color-mix(in lab, red, red)) {
-    --chip-text: color-mix(in oklch, var(--chip-ink) 75%, var(--sds-ink));
-  }
   display: inline-flex;
   align-items: center;
-  gap: .4em;
+  gap: .35em;
   box-sizing: border-box;
   height: 1.5em;
   margin: 0;
-  padding: 0 .65em 0 .5em;
+  padding: 0 .5em 0 .4em;
   vertical-align: middle;
   font: inherit;
   line-height: 1;
   white-space: nowrap;
-  color: var(--chip-text);
-  background: var(--chip-ink);
+  color: var(--sds-ink);
+  background: var(--sds-ink);
   @supports (color: color-mix(in lab, red, red)) {
-    background: color-mix(in oklch, var(--chip-ink) 12%, transparent);
+    background: color-mix(in oklch, var(--sds-ink) 8%, transparent);
   }
-  border: 1px solid var(--chip-ink);
-  @supports (color: color-mix(in lab, red, red)) {
-    border: 1px solid color-mix(in oklch, var(--chip-ink) 80%, transparent);
-  }
-  border-radius: 999px;
+  border: 0;
+  border-radius: var(--radius-sm, 4px);
   cursor: pointer;
-  transition: background-color var(--motion-hover, 150ms) ease-out, border-color var(--motion-hover, 150ms) ease-out;
+  transition: background-color var(--motion-hover, 150ms) ease-out;
 }
-.sds-json-chip:hover {
-  background: var(--chip-ink);
-  @supports (color: color-mix(in lab, red, red)) {
-    background: color-mix(in oklch, var(--chip-ink) 14%, transparent);
-  }
-  border-color: var(--chip-ink);
+.sds-json-chip .sds-json-mark {
+  color: var(--sds-slate);
 }
-.sds-json-chip[aria-expanded="true"] {
-  background: var(--chip-ink);
+.sds-json-chip:hover, .sds-json-chip[aria-expanded="true"] {
+  background: var(--sds-ink);
   @supports (color: color-mix(in lab, red, red)) {
-    background: color-mix(in oklch, var(--chip-ink) 14%, transparent);
+    background: color-mix(in oklch, var(--sds-ink) 14%, transparent);
   }
-  border-color: var(--chip-ink);
-  box-shadow: 0 0 0 1px var(--chip-ink);
 }
 .sds-json-chip:focus-visible, .sds-json-copy:focus-visible, .sds-json-close:focus-visible {
   outline: 2px solid var(--sds-accent);

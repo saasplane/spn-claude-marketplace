@@ -646,12 +646,12 @@ function jsonColoured(pretty: string): string {
     (m, str, colon, word, num) => str ? (colon ? `<span class="sds-jk">${str}</span>${colon}` : `<span class="sds-js">${str}</span>`) : word ? `<span class="sds-jb">${word}</span>` : `<span class="sds-jn">${num}</span>`);
 }
 
-/** The chip's words in the code face: an object's first three keys as written, `, …` after them when there are more; a list's item count; `{}` or `[]` when empty. */
+/** The chip's words in the code face: an object's count of keys, `{ 3 keys }`, never a key's name; a list's item count; `{}` or `[]` when empty. */
 export function jsonChipWords(json: unknown): string {
   if (Array.isArray(json)) return json.length ? `[ ${json.length} ${json.length === 1 ? "item" : "items"} ]` : "[]";
-  const keys = Object.keys(json as object);
-  if (!keys.length) return "{}";
-  return `{ ${keys.slice(0, 3).join(", ")}${keys.length > 3 ? ", …" : ""} }`;
+  const count = Object.keys(json as object).length;
+  if (!count) return "{}";
+  return `{ ${count} ${count === 1 ? "key" : "keys"} }`;
 }
 
 const jsonBrackets = (v: unknown): [string, string] => (Array.isArray(v) ? ["[", "]"] : ["{", "}"]);
@@ -677,7 +677,7 @@ function jsonTree(v: unknown, key: string | null, depth: number, last: boolean):
 }
 
 /**
- * A fact whose value is a JSON object or list (RULE.DEVEX.WORKSPACE.580): a chip with a tree icon and the value's first keys or its count in the code face.
+ * A fact whose value is a JSON object or list (RULE.DEVEX.WORKSPACE.580): a chip with a tree icon and the value's count of keys or items, on one fill in the code face.
  * A short value (its formatted JSON is at most 20 lines) opens a popover under the chip, holding the coloured JSON with its copy button in the corner.
  * A long one opens a native dialog drawn as a sheet from the right (the whole screen on a phone): its head holds the fact's label, Collapse all, Expand all, copy
  * and close; its body is the value as nested `<details>`, open to two levels.

@@ -1674,32 +1674,31 @@ pre .sds-tk-g { color: var(--sds-tk-c); font-style: normal; }
   letter-spacing: normal;
 }
 .sds-facts .sds-fact-key { margin-right: .3em; }
-/* A FACT WHOSE VALUE IS JSON (rule 580): a chip (a tree icon and the first keys or the item count, in the code face) that opens a popover of the coloured JSON (a short value)
+/* A FACT WHOSE VALUE IS JSON (rule 580): a chip (a tree icon and the count of keys or items, on one fill in the code face) that opens a popover of the coloured JSON (a short value)
    or a sheet of foldable JSON (a long one). Every value is a token the sheet already has, so both modes follow the page. The icon is Lucide's
    list-tree, copy and check (ISC licence, (c) Lucide Contributors; THIRD-PARTY-NOTICES.md), drawn inline by the writer. */
 .sds-json-chip {
-  --chip-ink: var(--surface-brand-fg, var(--sds-accent));
-  --chip-text: color-mix(in oklch, var(--chip-ink) 75%, var(--sds-ink));
   display: inline-flex;
   align-items: center;
-  gap: .4em;
+  gap: .35em;
   box-sizing: border-box;
   height: 1.5em;
   margin: 0;
-  padding: 0 .65em 0 .5em;
+  padding: 0 .5em 0 .4em;
   vertical-align: middle;
   font: inherit;
   line-height: 1;
   white-space: nowrap;
-  color: var(--chip-text);
-  background: color-mix(in oklch, var(--chip-ink) 12%, transparent);
-  border: 1px solid color-mix(in oklch, var(--chip-ink) 80%, transparent);
-  border-radius: 999px;
+  color: var(--sds-ink);
+  background: color-mix(in oklch, var(--sds-ink) 8%, transparent);  /* one fill under the icon and the words, as the design system's code face */
+  border: 0;
+  border-radius: var(--radius-sm, 4px);
   cursor: pointer;
-  transition: background-color var(--motion-hover, 150ms) ease-out, border-color var(--motion-hover, 150ms) ease-out;
+  transition: background-color var(--motion-hover, 150ms) ease-out;
 }
-.sds-json-chip:hover { background: color-mix(in oklch, var(--chip-ink) 14%, transparent); border-color: var(--chip-ink); }
-.sds-json-chip[aria-expanded="true"] { background: color-mix(in oklch, var(--chip-ink) 14%, transparent); border-color: var(--chip-ink); box-shadow: 0 0 0 1px var(--chip-ink); }
+.sds-json-chip .sds-json-mark { color: var(--sds-slate); }
+.sds-json-chip:hover,
+.sds-json-chip[aria-expanded="true"] { background: color-mix(in oklch, var(--sds-ink) 14%, transparent); }
 .sds-json-chip:focus-visible,
 .sds-json-copy:focus-visible,
 .sds-json-close:focus-visible { outline: 2px solid var(--sds-accent); outline-offset: 2px; }
