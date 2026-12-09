@@ -63,7 +63,17 @@ export function checkCatalogue(raw: Json): { catalogue: Catalogue | null; proble
 
 // ---------------------------------------------------------------------------- a language, read as §5 states it
 
-export type Decision = { source?: Source; pick?: "ALL" | string[]; customise?: Array<{ code: string; change?: string; config?: Obj }>; add?: Kind[]; notUsed?: string[]; values?: Obj; why?: string };
+export type Decision = { source?: Source; pick?: "ALL" | string[]; customise?: Array<{ code: string; change?: string; config?: Obj }>; add?: Kind[]; notUsed?: string[]; values?: Obj; why?: string; kinds?: DecisionKinds | null };
+/** What a category's part takes of the kinds, as the contract states a language part (`SPSurfaceLanguageKinds`). */
+export type DecisionKinds = { isPickAll: boolean; pick: string[]; customize: Array<{ code: string; change: string; config: Obj }>; add: Array<{ to: string; case: Json }>; notUsed: string[] };
+const KINDS_KEYS = ["isPickAll", "pick", "customize", "add", "notUsed"];
+
+/** A part's picks read the one way, from the contract's `kinds` where the part holds it, else from the flat keys. */
+function decisionPicks(d: Decision): Pick<Decision, "pick" | "customise" | "notUsed"> & { addCases: number } {
+  const k = d.kinds;
+  if (!k) return { pick: d.pick, customise: d.customise, notUsed: d.notUsed, addCases: 0 };
+  return { pick: k.isPickAll ? "ALL" : k.pick.length ? k.pick : undefined, customise: k.customize, notUsed: k.notUsed, addCases: k.add.length };
+}
 export type Spec = {
   name: string; extends: string | null;
   domain: { product: string; records: string[]; reads: string };
@@ -80,7 +90,7 @@ function gapCases(g: Json): Json[] | null {
 }
 
 const SPEC_TOP = ["name", "extends", "domain", "references", "shared", "categories", "gaps"];
-const DECISION_KEYS = ["source", "pick", "customise", "add", "notUsed", "values", "why"];
+const DECISION_KEYS = ["source", "pick", "customise", "add", "notUsed", "values", "why", "kinds"];
 
 /** A language file against §5's shape and nothing else: what the old shape (site, app, serves, lower-case parts) fails on is named line by line. */
 export function checkSpec(raw: Json, outline: Outline): { spec: Spec | null; problems: string[] } {
@@ -105,6 +115,14 @@ export function checkSpec(raw: Json, outline: Outline): { spec: Spec | null; pro
     if (d.source !== undefined && !["OWN", "INHERITED", "NONE"].includes(d.source as string)) problems.push(`\`${where}.source\` is OWN, INHERITED or NONE`);
     if (d.values !== undefined && !isObj(d.values)) problems.push(`\`${where}.values\` is not an object`);
     if (isObj(d.values) && typeof d.values.mtype !== "string") problems.push(`\`${where}.values.mtype\` names the part`);
+    if (d.kinds !== undefined && d.kinds !== null) {
+      if (!isObj(d.kinds)) problems.push(`\`${where}.kinds\` is null or an object (${KINDS_KEYS.join(", ")})`);
+      else {
+        for (const k of Object.keys(d.kinds)) if (!KINDS_KEYS.includes(k)) problems.push(`\`${where}.kinds.${k}\` is not a key of kinds (${KINDS_KEYS.join(", ")})`);
+        if (typeof d.kinds.isPickAll !== "boolean") problems.push(`\`${where}.kinds.isPickAll\` is true or false`);
+        for (const k of ["pick", "customize", "add", "notUsed"]) if (!Array.isArray(d.kinds[k])) problems.push(`\`${where}.kinds.${k}\` is a list`);
+      }
+    }
   };
   if (isObj(raw.shared)) {
     for (const [k, d] of Object.entries(raw.shared)) {
@@ -215,7 +233,7 @@ export function resolve(catalogue: Catalogue, chain: Spec[]): Resolved {
       const base = catalogue.categories[cat]?.[p.code] ?? [];
       const order: string[] = base.map((k) => k.code);
       chain.forEach((spec, i) => {
-        const d = spec.categories[cat]?.[p.code] as Decision | undefined;
+        let d = spec.categories[cat]?.[p.code] as Decision | undefined;
         const root = i === 0;
         const touch = (code: string, state: State, extra: Partial<Entry> = {}): void => {
           const had = entries.get(code);
@@ -227,6 +245,9 @@ export function resolve(catalogue: Catalogue, chain: Spec[]): Resolved {
         if (!d) return;
         if (d.source === "NONE") { for (const code of entries.keys()) touch(code, "NOT_USED"); return; }
         if (d.source === "INHERITED") return;
+        const picks = decisionPicks(d);
+        if (picks.addCases > 0) problems.push(`${spec.name}: ${cat}.${p.code} adds ${picks.addCases} case(s) to a kind, which the face does not draw yet`);
+        d = { ...d, pick: picks.pick, customise: picks.customise, notUsed: picks.notUsed };
         if (d.pick === "ALL") for (const code of [...entries.keys()]) touch(code, "PICKED");
         else if (Array.isArray(d.pick)) for (const code of [...entries.keys()]) touch(code, d.pick.includes(code) ? "PICKED" : "NOT_USED");
         for (const c of d.customise ?? []) {
