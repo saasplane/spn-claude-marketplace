@@ -7,21 +7,21 @@ description: Write one of the five reports on a repository — coverage (how muc
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "00d468e8"
+      "seen": "9c450f36"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-      "seen": "15a7f017"
+      "seen": "ded6a08a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "b8b710da"
+      "seen": "198cfa05"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "Reports and templates",
-      "seen": "8fe55314"
+      "seen": "d0eb6b40"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",

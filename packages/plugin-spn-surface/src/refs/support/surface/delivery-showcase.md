@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/15-delivery-showcase.md",
-      "seen": "add332ff"
+      "seen": "d360b2af"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/15-delivery-showcase/",
-      "seen": "2b538474"
+      "seen": "d878197c"
     }
   ]
 }
@@ -21,7 +21,7 @@ Read this before you add a unit to a showcase, or before you judge whether one i
 
 ## The rule — 🔮
 
-1. A showcase's sidebar opens on one page, Home, then holds six sections in one order: Core, App, Layout, Container, Widget and Components. Beside the sidebar stands the showcase's site, three pages written as a small website, Overview, Get started and the folder Sample apps. The site's pages and the sample apps are no entry of the sidebar; each opens by its own address and stands full page with no sidebar, and Home and every unit page keep the sidebar. Core is the ground every group stands on, and App, Layout, Container, Widget and Components are the Surface standard's groups, from the whole app inwards, each a section of its own and none nested inside another. A group of units sits in a section, belongs to one layer of the design system, and opens with its Overview.
+1. A showcase's sidebar opens on one page, Home, then holds six sections in one order: Core, App, Layout, Container, Widget and Components, and the Packs after them. Beside the sidebar stands the showcase's site, three pages written as a small website, Overview, Get started and the folder Sample apps. The site's pages and the sample apps are no entry of the sidebar; each opens by its own address and stands full page with no sidebar, and Home and every unit page keep the sidebar. Core is the ground every group stands on, and App, Layout, Container, Widget and Components are the Surface standard's groups, from the whole app inwards, each a section of its own and none nested inside another. A group of units sits in a section, belongs to one layer of the design system, and opens with its Overview.
 2. A unit has its pages in one order, the one the page model states (`RULE.SUPPORT.SURFACE.425` · MUST · skill:spn-surface/design): an Overview, a main page, a Playground, a page for each type, a page for each scenario and its Screens, each when the unit has something for it. Each case a unit's column names can be opened in its Playground by its prop values in the address, in light and in dark, because the design library's look of a unit is read from the running showcase (`RULE.SUPPORT.SURFACE.412` · MUST · skill:spn-surface/design).
 3. A main page opens the same way on every unit, and then holds sections in one order.
 4. A unit declares its tags: its group, its category, its showcase layout and what it has. Its page is derived from them, so no page is laid out by hand.
@@ -54,7 +54,7 @@ Read this before you add a unit to a showcase, or before you judge whether one i
 
 ## The layers, the groups and the units — 🔮
 
-The sidebar opens on Home, then lists six sections, each a root of the sidebar, in this order, none nested inside another. Five of them are the Surface standard's groups, the layers its architecture builds a surface from: App, Layout, Container, Widget and Components, so a reader who knows the standard finds each by its own name. The first layer, the core, is Core, and it comes straight after Home, because every group stands on it; the groups follow from the outside in, the order a screen is built in. The levels of a page that are not groups, Page, Group, Content and Inline, hold no unit, so they are no section: the Core page Page levels tells every level.
+The sidebar opens on Home, then lists six sections, each a root of the sidebar, in this order, none nested inside another, and the Packs stand after them, each pack grouping its own units by the same layers in the same order. Five of them are the Surface standard's groups, the layers its architecture builds a surface from: App, Layout, Container, Widget and Components, so a reader who knows the standard finds each by its own name. The first layer, the core, is Core, and it comes straight after Home, because every group stands on it; the groups follow from the outside in, the order a screen is built in. The levels of a page that are not groups, Page, Group, Content and Inline, hold no unit, so they are no section: the Core page Page levels tells every level.
 
 | Section | What it holds |
 | --- | --- |
@@ -67,6 +67,7 @@ The showcase's site stands beside the sidebar and is no section of it: three pag
 | Container | its Overview, which names the level its units stand at and links Page levels, then the containers |
 | Widget | its Overview, which names the level its units stand at and links Page levels, then the widgets |
 | Components | Typography, Media, Actions, Data entry (Fields, Pickers, Compound fields), Composites, Charts, Analytics, Content, Data display, Navigation, Structure, Feedback, Overlays, Popovers, and Utility last |
+| Packs | one part for each pack, each opening on its Overview and then holding its units in the same layers and the same order as the sections above: `App`, `Page`, `Container`, `Widget` and `Components`. A layer a pack has no unit for is left out. A unit's `Cells` and `Screens` pages stay beside the unit, and the sub-pages of a unit keep their place under it. A pack with more than six units in `Components` names a family of them as a group of its own, `Packs/<Pack>/Components/<Family>` |
 
 The group of a unit is its path in the sidebar, so the title of a unit is its group and its name. A unit does not choose its layer: the layer follows from the group.
 
@@ -78,6 +79,7 @@ The group of a unit is its path in the sidebar, so the title of a unit is its gr
 | Containers | `Container` |
 | Layouts | `Layout` |
 | App | `App` |
+| Packs | `Packs/<Pack>/App` · `Packs/<Pack>/Page` · `Packs/<Pack>/Container` · `Packs/<Pack>/Widget` · `Packs/<Pack>/Components`, each group in the layer its name gives, and `Packs/<Pack>/Components/<Family>` for a family of more than six |
 
 The theme is not a page. A floating theme bar on every page is the one place it is set (`RULE.SUPPORT.SURFACE.212` · MUST · skill:spn-surface/design): the brand colours, the mode (System, Light and Dark, System first) and Theme, which opens the theme's one sheet, and no page draws a Theme button of its own. The theme a person chooses is saved in the browser and followed by every page. The bar stands on the page itself alone, never in a frame, a picture, a thumbnail or a screen opened full screen; it never covers content, keeping room at a page's end, shrinking to a small pill on a reference page while the reader scrolls down and opening on hover or focus, and on a phone showing the colours and a *more* button.
 
@@ -104,7 +106,7 @@ Each unit below is listed with its category, its showcase layout and what it has
 | Components/Actions | `DSButton` Control · Inline · sizes, colours, variants, states, content, opener. Control · Content · sizes, content each: `DSButtonGroup` · `DSToolbar` |
 | Components/Data entry/Fields | Control · Content: `DSInput` · `DSInputNumber` · `DSInputOTP` · `DSTextarea` · `DSRadio` sizes, states, content, value each · `DSInputPhone` · `DSCheckbox` · `DSSwitch` · `DSSlider` · `DSSliderRange` sizes, states, value each · `DSCheckboxGroup` · `DSRadioGroup` sizes, states, content, value, data each · `DSToggle` sizes, colours, states, content, value · `DSToggleGroup` · `DSToggleGroupMulti` sizes, colours, states, content, value, data each · `DSTagGroup` sizes, states. `DSLabel` Control · Inline · sizes, states |
 | Components/Data entry/Pickers | Control · Content: `DSSelect` · `DSSelectMulti` · `DSAutocomplete` · `DSAutocompleteMulti` sizes, states, content, value, data each · `DSDatePicker` · `DSTimePicker` · `DSDateTimePicker` sizes, states, content, value each · `DSDateRangePicker` sizes, states, content, value, data · `DSCalendar` states, value · `DSColorPicker` sizes, states, value. `DSCommand` Composite · Content · sizes, states, content, data. `DSCommandPalette` Overlay · Content · sizes, states, content, opener, data |
-| Components/Data entry/Compound fields | `DSForm` Composite · Full width · sizes · a form; scenario pages All controls and Field behavior. Composite · Content: `DSAddressForm` sizes, states, value · `DSAttachment` sizes, states, content, value, data · `DSAttachmentMulti` · `DSDataFieldForm` sizes, states, value, data each · `DSDataForm` content · `DSJSONControl` sizes, states, value · `DSDataFieldBuilder` states, content, value, data. `DSImagePicker` Composite · Inline · states, content, opener |
+| Components/Data entry/Compound fields | `DSForm` Composite · Full width · sizes · a form; scenario pages All controls and Field behavior. Composite · Content: `DSAddressForm` sizes, states, value · `DSAttachment` sizes, states, content, value, data · `DSAttachmentMulti` · `DSDataFieldForm` sizes, states, value, data each · `DSDataForm` content · `DSJSONControl` sizes, states, value · `DSDataFieldBuilder` states, content, value, data · `DSDataFieldDefinitionBuilder` states, content, value · `DSDataRecordSchemaBuilder` states, content, value · `DSDataFilterBuilder` states, content, value, data. Beside its Overview, Compound fields holds six family pages (see Field families). `DSImagePicker` Composite · Inline · states, content, opener |
 | Components/Composites | `DSDataTable` Composite · Full width · data; scenario pages Table, List, Grid, Record actions, Sticky columns. `DSFilterBar` Composite · Full width · sizes, content, data; scenario page With overflow. `DSQuote` Composite · Content · levels, content |
 | Components/Charts | its Overview, then Display · Full width: `DSChart` sizes, states, content · `DSChartSparkline` sizes, colours, content · `DSChartTooltip` content |
 | Components/Analytics | its Overview, then `DSAnalyticsStat` Display · Full width · sizes, states, content. `DSAnalyticsWidget` Composite · Full width · content |
@@ -119,6 +121,31 @@ Each unit below is listed with its category, its showcase layout and what it has
 | Widget | `DSCardWidget` Composite · Content · sizes, content |
 | Container | `DSPanelContainer` Composite · Full width · sizes; scenario pages Listing, Form, Dashboard |
 | Layout | `DSLayout` Screen · Full screen · content, data · a Playground, and a page for each layout type: Rail, Dock, Top nav, Canvas. `DSSiteLayout` Utility · Content · content · an Overview |
+
+### Field families — every type of a field, on one page of its family
+
+Compound fields opens with its Overview and then six family pages, one for each family of the types of a field. A family page has a tab for each type of its family, named as a person names the type.
+
+| Family page | Its tabs |
+| --- | --- |
+| Text | Text · Email · Phone · Web address · Person name · Rich text · Address |
+| Numbers | Number · Quantity · Money · Duration |
+| Choices | Yes or no · Single choice · Multiple choice · Colour |
+| Dates and times | Date · Time · Date and time |
+| Files and media | File · Files · Image · Images · Video |
+| Built from fields | List · Range · Object |
+
+A tab shows its type through five sections on one value.
+
+| Section | What it shows |
+| --- | --- |
+| Definition | the field's settings, its filter, its sort and its column, through `DSDataFieldDefinitionBuilder` |
+| Entry | the field filled in, through `DSDataFieldForm` |
+| Reading | the same value read, through `DSDataFieldView` |
+| In a table | the field as a column beside a candidate's name in a `DSDataTable` |
+| Filter | the filter the definition asks for, drawn by `DSDataFilters`, or *Not filtered* |
+
+Changing the definition changes every section below it, and what a person enters feeds the reading, the table and the filter. The Data section of `DSDataFieldDefinitionBuilder` shows the same families, one tab for each family with a cell for each type.
 
 ## The pages of a unit — 🔮
 

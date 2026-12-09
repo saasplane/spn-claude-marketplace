@@ -3,15 +3,15 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/04-infra/01-shape.md",
-      "seen": "59177238"
+      "seen": "46e390dc"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "74fef39c"
+      "seen": "21d5f0db"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/03-blueprints/01-layers.md",
-      "seen": "0529d72e"
+      "seen": "f3070251"
     }
   ]
 }
