@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/05-journeys/",
-      "seen": "28a3df5c"
+      "seen": "63edad69"
     }
   ]
 }
@@ -33,6 +33,10 @@ Write or check a journey. A domain knows its own records; it does not know the w
 ## From a step to a behaviour
 
 **Each step of a journey reaches a behaviour row that code and tests carry by id** (`RULE.SUPPORT.PRODUCT.014` · MUST · skill:spn-product/shape). A journey is only as real as its steps' rows.
+
+## A journey sits on the behaviours face
+
+A journey is written on the face of `03-behaviors/` in the workspace repository, and each of its steps links the promise it reaches. A journey crosses domains, so no one domain's folder is its home. The face is where the domains meet, and a step that links its promise can be followed from the story to the row.
 
 ## Where it stops
 

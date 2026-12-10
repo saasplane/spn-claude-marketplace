@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "3c5739fe"
+      "seen": "4dbf92a4"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -21,11 +21,11 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "seen": "201e2daf"
+      "seen": "71b0b9f0"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-      "seen": "4eef18fc"
+      "seen": "7fb13f89"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
@@ -92,6 +92,7 @@ Documentation is not one place. Resolve which surface a change belongs to **befo
 | domain folder | beneath a seat, named for a domain the **concept** names | that domain's share of the seat's answer | `plan` lands rows, `develop` proves them | rows land or change |
 | capability chapter | `04-capabilities/<domain>/<package>/`, carrying the number of the **construct** it realizes | what this package does that the pattern does not | `develop` | the construct or the package moves |
 | `registers/` | pocket, **governing nodes only** | the node's own rules and decision log | on a decision | a rule is decided |
+| `releases/` | pocket, one file for each release, named by its version and never numbered | what a release Added, Changed, Fixed and Removed, in a product reader's words | the repository that releases | each release |
 | **intent comment** | every contract method and exported component | why this exists, in one line, harvested into the symbol index | `develop` (`RULE.SUPPORT.APPS.006` · MUST · skill:spn-apps/implement) | the symbol's intent moves |
 
 **Three rules resolve almost every case.**
@@ -99,6 +100,96 @@ Documentation is not one place. Resolve which surface a change belongs to **befo
 - **Altitude decides, not topic.** The same subject is legitimately stated at several altitudes — a concept states the module's boundary, a seat face states what it does, an area file states how. Repeating one altitude at another is the defect; carrying a subject up and down the altitudes is the design.
 - **A repo has one concept; a node has none.** However many packages a repo grows, ideating one of them lands as sections of the repo's concept. A `CONCEPT.md` beside a package manifest is always wrong.
 - **Structure is fixed, depth is earned.** Seats exist from day one and a seat holding only its face is the compact state. Everything below a seat — a second file, a folder, a child node — exists only when there is content a reader would otherwise wade past.
+
+## One reader
+
+**Every page has one reader: a builder of any lens.** A repository's `docs/`, its docs site and a workstream's pages are read by the same person: an engineer, a product manager, a designer, someone in operations or in security, on SaaS Plane's own team or on a partner's. The person shaping SaaS Plane is a builder like any partner. So the same words hold everywhere: you, plain terms, a house word explained where it first appears, and none of the agent's working in running text. Only the records under `.spndevex/` are written for the agent, and a reader never sees them as they are. Every page names its reader in its `For:` chip, and when a page serves no lens in particular, the reader is a partner.
+
+- **A page speaks to you, never about "the developer".** Say *you*, *your team* or *SaaS Plane's team*. Name the role that acts when a role matters (*the architect signs off*), and say *you* when the actor is the reader.
+- **A reader never meets a rule id in running text.** A rule's tag belongs to the source: it is how a check, a test and a restatement find the rule. A sentence a person reads says the rule in words and leaves the id out. The source keeps its tag, and the build that draws a page strips it, so a drawn page holds no rule id at all.
+- **A house word is explained where a page first uses it, and the list of house words is data.** A house word is one this book gives its own meaning, such as seam, port, estate, lens, construct, register, enablement, seat, arc, tier, node and kind. Each page explains one in a clause the first time it appears, and then uses it. A new house word enters the list in the same change that first uses it.
+
+## Seats by repository kind
+
+**The seats are the same in every repository, and what a kind of repository puts in them differs.** The numbers, the names and the order never change. Behaviours divide by area and domain exactly as constructs do, with the same numbers.
+
+| Repository | `01-purpose/` | `personas.md` | Its docs site |
+| --- | --- | --- | --- |
+| WORKSPACE, an organization's | the organization, each product's purpose and its goals | the product's people: the one list for the organization | the product's site |
+| FOUNDATION, the book | SaaS Plane's purpose, until SaaS Plane has a workspace repository of its own | the people the book serves | the Purpose group and the areas |
+| APPS: platform, launchpad, support | a short account of why this code exists | names only people from the workspace's list | Home opens with that account and links to the product's site |
+| INFRA | the same | the same | the same |
+
+A Who cell is always a person. A built repository's behaviour row names the promise it delivers, in the book or in the workspace.
+
+### Products as areas
+
+**An organization keeps one workspace repository, and each of its products is an area in it.** An area is the first level of every seat, and a product's domains sit under it, as the book's own domains sit under its areas. A product is never a domain: a domain is a part of one product, such as Orders, and a product has several.
+
+```text
+docs/01-purpose/01-org.md · 02-<product>.md · 03-<product>.md      the organization, then a page for each product
+docs/02-constructs/01-<product>/01-<domain>/ …                      a product's domain map
+docs/02-constructs/00-shared/   (only when two products share a domain, such as sign-in)
+docs/03-behaviors/personas.md                                       one people list for the organization
+docs/03-behaviors/01-<product>/04-<domain>/                         promises, beside their domain
+```
+
+The workspace repository's artifacts sit at its root, in `artifacts/`, as in every repository. It has one docs site, with the products as its areas: Product › Domain › construct. Each product page carries a "Realized by" table, and two products that share a platform each say so (`repos.md` holds the table).
+
+**One fact has one home, and nothing is written twice by hand.** The workspace holds the product's decisions and nothing engineering derives. A code repository holds how the product is built and what is proved.
+
+| Fact | Its one home | Written when | The other side |
+| --- | --- | --- | --- |
+| purpose, goals, measures | the workspace's `01-purpose/` | the product changes | a code repository's Home links to it |
+| people | the workspace's `personas.md` | a new audience arrives | a code repository's `personas.md` names them only, and the check refuses a name not in the workspace list |
+| domains: what each owns, refuses and opens to others | the workspace's `02-constructs/<domain>/README.md` | a boundary moves | the code repository's domain face names the workspace domain it realizes, and the workspace domain names the repository and module, one line each |
+| things and their fields | the code repository's `02-constructs/` | the contract changes | never in the workspace |
+| promises: Who · Does · Sees, the asker's words, acceptance | the workspace's `03-behaviors/<domain>/` | a requirement is decided, before the build | the code repository's row names it |
+| where built, tier, status, updated at | the code repository's `03-behaviors/` rows | a run proves it | the workspace site reads it through the Names link at build, and the workspace stores no status |
+| journeys | the workspace's `03-behaviors/` face | a journey changes | each step links a promise |
+| how packages build it, and guides | the code repository's `04-capabilities/` and `05-guides/` | the code changes | never in the workspace |
+| releases | the code repository that releases, in `releases/` | each release | the product site can list them all |
+| decisions | a product's: the workspace's `registers/`; engineering's: the code repository's `registers/` | a decision is made | linked, never copied |
+
+**A drift is a finding, and the check refuses it.** A row whose Names link reaches no promise, and a persona missing from the workspace list, are both refused.
+
+### The pockets
+
+A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat. **`releases/` holds one file for each release, named by its version, and it is never numbered.** A file such as `releases/16.0.0.md` states the version, the date, the areas it touched, and what was Added, Changed, Fixed and Removed, in words a reader of the product uses. When a release breaks something, the file links the guide that moves you across. The repository that releases writes the file at every release, whether or not a changelog site is on, and the site orders the files by version.
+
+## The docs site — drawn from the seats by one map
+
+**A repository's docs site is drawn from its `docs/` by one map, and nobody writes it by hand.** Two repositories with the same seats get the same menu. The site file's menu comes from the map, its `pages/` from `docs/`, its `data/` from `repo artifacts gen`, and its `assets/figures/` from the figure specs.
+
+| Source file | Site page | Menu |
+| --- | --- | --- |
+| `docs/README.md` | Home, with the journeys that cross domains | top |
+| `01-purpose/*.md` | the Purpose pages (the book and a workspace repository only) | Purpose |
+| `03-behaviors/personas.md` | *Who it's for*: each person is an item, and each person has a page listing every promise made to them, by domain | Purpose › Who it's for |
+| `03-behaviors/README.md` | *What people can do*: how a promise reads, the reader's parts only | Purpose |
+| `02-constructs/<area>/README.md` | the area overview | Area |
+| `02-constructs/<area>/<domain>/README.md` | the domain overview, with one counted line for each construct linking to its section | Area › Domain |
+| `02-constructs/…/NN-x.md` | the construct page, with a short *What people can do* that links to its section | Area › Domain › x |
+| `03-behaviors/<area>/<domain>/` | one *What people can do* page for each domain, last in its menu: a section for each construct, and each promise drawn as an item | Area › Domain |
+| `releases/<version>.md` | one changelog page, generated by `repo artifacts gen` | Changelog site |
+| `04-capabilities/`, `05-guides/`, `registers/` | not on a docs site: capabilities and registers are for building, and guides go on a guide site | none |
+
+**A promise is drawn as an item, and the item carries only what a reader needs.** The person is the item's eyebrow, the outcome is its title, and what the person sees is its description. A badge appears only when the promise is proved or refused. The promise's id is an anchor and never shows as text.
+
+**The menu uses two names for what a reader asks.** *Who it's for* holds the people, and *What people can do* holds the promises, the same words as the section on every construct page. A page named *Personas* or *What the Plane Promises* is not in the menu.
+
+### The sites by kind
+
+**Each repository kind builds the sites below and no others.** Nothing in a site's folder is written by hand. The artifacts folder set is `public/` holding `docs/`, `guides/`, `changelog/` and `surface/`, and `private/` holding `reports/` and `workstreams/`, each only where the repository's kind builds that site.
+
+| Repository kind | `artifacts/public/` | `artifacts/private/` |
+| --- | --- | --- |
+| WORKSPACE, one for each organization | `docs/`: the product site, with the products as its areas | `reports/` |
+| FOUNDATION | `docs/`: the book | `reports/` |
+| APPS, many | `docs/` · `guides/` · `changelog/` | `reports/` |
+| INFRA, one for each organization | `docs/` · `guides/` · `changelog/` | `reports/` |
+| CLAUDE_MARKETPLACE | `changelog/` | `reports/` |
+| DEVEX, one for each organization | none | `workstreams/` |
 
 ## Before the shape — `CONCEPT.md`
 

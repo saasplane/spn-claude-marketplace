@@ -14,6 +14,11 @@ description: Decide what a node IS, and design a requirement inside that shape -
       "seen": "d4e2fa97"
     },
     {
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "section": "The challenge round",
+      "seen": "66dd6f81"
+    },
+    {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
       "seen": "b8b710da"
@@ -138,6 +143,8 @@ One section: **preview it, wait, then write it.** Never two at once, never the w
 
 ### 4 · Open
 
+**Before you raise any card, at any number of signs, ask yourself: do the developer's own words in this exchange already answer it?** Where they do, record the answer with their words quoted and raise no card. The check that stops a reply for lacking a whole card accepts that record, and a question answered once is not asked again.
+
 Every unanswered question is a card with **real options and a recommendation**. A card with no options is a status update; a card with no recommendation makes the person do the analysis twice. **The shape is [`refs/devex/workspace/docs/decision-cards.md`](../../refs/devex/workspace/docs/decision-cards.md)** — the same one every open item uses, here and everywhere else.
 
 - **The stage ends when the questions are answered, not when they run out.**
@@ -174,6 +181,14 @@ Every unanswered question is a card with **real options and a recommendation**. 
 - **On a card or a suggestion, keep each view to one or two plain sentences** (`RULE.DEVEX.AGENT.090` · MUST · skill:spn-devex/ideate). The *Views* part comes after Why and What and before the options. So a view says only what Why and What do not already say, and it names no option by its letter. Name the views with nothing to add together in one line, such as *QA and Partner: no objection*. Shorten a view's words yourself, and keep its name and its meaning. Keep what a fresh view wrote in full in the arc's notes, `notes/N<nnn>/work/`. In an ordinary reply that is not a card, a view may say what it objects to at the length the point needs.
 - **Tell each fresh `spn-panel` in its brief that its reply opens with its verdict, in one of three words: Pass, Pass with advice or Blocked** (`RULE.DEVEX.AGENT.181` · MUST · skill:spn-devex/ideate). The workspace records a view on its card from that first line, and a view that opens with anything else is not recorded. Check the first line of each reply before you fold it into a card.
 - **A view does not replace the review.** Once a draft exists, the convened lens still reads it.
+
+### The challenge round
+
+**A proposal with one sign of complexity or more goes to one fresh `spn-panel` before the developer sees it.** Convene it in its challenge mode: hand it the problem and the nearest constructs, and nothing else. It answers first, then you send the draft, and it tries to reject the draft, starting from the cut test: *which layer could go with nothing failing?* Never tell it your goal, because a reviewer who knows the goal reads the draft to confirm it. Run a second round only if the first round changed the shape.
+
+**How much second look a piece of work gets follows its problem and what it affects.** The self-check against the developer's own words and the book's checks on the files you wrote are cheap, so they always run. A fresh challenger runs only where the choice crosses a repository, changes what a partner builds on, or sets a pattern. Show one line for each round in the reply.
+
+**A docs finding in a file you wrote this turn is fixed before the reply.** A finding in a file you did not touch stays a warning. Code, the estate and the Surface need no send-back of their own, because their hooks check a file as it is written and their validate commands run at commit.
 
 ## Structure first, and what other platforms do
 

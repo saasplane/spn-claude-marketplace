@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "fafd8700"
+      "seen": "4f9897e4"
     }
   ]
 }
@@ -206,6 +206,14 @@ Each section carries its status beside its heading, and the person reviewing it 
 A page with no options, no recommendation and no accepted cost is an overview whichever folder holds it. Either way the section names the file and the file names the section back. **An expansion is offered and never started unasked**, and one is never written to make a concept look finished — a concept whose sections have none is the ordinary case.
 
 An argument closes by being consumed: the half that outlives it is a register row, and the construct the decision changed is rewritten fresh. The page itself stays in the workstream and closes with it. A question deliberately left unanswered is deferred with a trigger — what would bring it back; a deferred item with no trigger is a backlog entry, and the next reader relitigates it.
+
+## The challenge round
+
+**A proposal with one sign of complexity or more goes to one fresh panel before you see it.** The panel is given the problem and the nearest constructs and answers first. It then reads the draft and tries to reject it with the cut test in the brief: *which layer could go with nothing failing?* The challenger is never told the agent's goal. A second round runs only if the first changed the shape.
+
+**Before any card is raised, at any number of signs, the agent asks whether what you have already said in the exchange answers it.** Where it does, the agent records the answer with your words quoted and raises no card, and the stop check that asks for a whole card accepts that record. The structure of the idea is the agent's to propose, so ideation also states which chapter's shape it followed (the agent chapter, § *The agent loads what the work needs*).
+
+**A docs finding in a file the turn wrote is sent back and fixed before the reply.** A finding in a file the turn did not touch stays a warning. Code, the estate and the Surface need no send-back of their own, because their hooks check a file as it is written and their validate commands run at commit.
 
 ## Who is in the room, and who can still block
 

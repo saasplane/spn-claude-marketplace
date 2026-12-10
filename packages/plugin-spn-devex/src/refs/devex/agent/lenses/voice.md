@@ -13,15 +13,15 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-      "seen": "283001e7"
+      "seen": "925b3593"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-      "seen": "4eef18fc"
+      "seen": "7fb13f89"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-      "seen": "d1290bf8"
+      "seen": "33f3ba2c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -36,17 +36,17 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
       "section": "Voice discipline",
-      "seen": "2fc78ce3"
+      "seen": "870b8978"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "section": "Structure rules",
-      "seen": "04c11e8f"
+      "seen": "704b97e0"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
       "section": "The readability bar",
-      "seen": "58222581"
+      "seen": "3bb79d79"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
@@ -149,6 +149,10 @@
   - **Precision outranks warmth on a file that instructs** (DEC.DEVEX.AGENT.032), and the ranking runs both ways.
   - **Nothing measures length, and nothing counts *you*.** What is checked is the missing why, the undefined term, the idiom, the carried phrase and the dropped reasoning.
   - **A node `README.md` uses no house word** (`RULE.DEVEX.WORKSPACE.125` · GUIDE): *seam*, *mirror*, *realize*, *face*, *construct*; a construct or a mirror defines each where first met.
+  - **Every page has one reader: a builder of any lens**, on SaaS Plane's team or a partner's. A repository's `docs/`, its docs site and a workstream's pages say *you*, use plain terms, and show none of the agent's working in running text. Only the records under `.spndevex/` are written for the agent. Every page names its reader in its `For:` chip, and a page that serves no lens in particular is read by a partner.
+  - **A page speaks to you, never about "the developer".** Say *you*, *your team* or *SaaS Plane's team*, and name the role that acts when a role matters (*the architect signs off*).
+  - **A reader never meets a rule id in running text.** A rule's tag stays in the source, where a check, a test and a restatement find it, and a sentence a person reads says the rule in words. A drawn page holds no rule id at all.
+  - **A house word is explained where a page first uses it, and the list of house words is data.** *Seam*, *port*, *estate*, *lens*, *construct*, *register*, *enablement*, *seat*, *arc*, *tier*, *node* and *kind* each get a clause at first use. A new house word enters the list in the change that first uses it.
   - **A term names its area, and a generic word is not a name** (`RULE.DEVEX.WORKSPACE.146` · MUST · short). A second word only where the first collides head-on.
   - **A construct is prose, read to Parts**: Overview, Terms, Model, Parts, Boundary, Binds; the masthead alone above the first heading; a construct types no proof.
   - **The masthead is three levels, all plain language** (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check): Title, one-sentence Subtitle, one-paragraph Description; a number, slogan, figure of speech or unexplained book word is a finding. The foundation hub's Title and Subtitle are fixed (DEC.DEVEX.WORKSPACE.143), and a new Title or Subtitle the developer has not approved is a finding.

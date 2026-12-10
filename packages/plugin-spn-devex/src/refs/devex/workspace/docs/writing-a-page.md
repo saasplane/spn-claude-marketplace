@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "3c5739fe"
+      "seen": "4dbf92a4"
     }
   ]
 }
@@ -37,6 +37,10 @@
 5. **Look.** `spn-devex docs look <file>`, in light and in dark, at the Mac widths of the Docs look. A page you have not looked at is a page you have not seen.
 
 6. **Hand on.** Link the page where it belongs: an arc's page from the approach page's Plan row, its samples from the arc's page, and a samples folder holds HTML pages only. Hand the developer the page's whole `file:///` address.
+
+## A docs site is drawn, never written
+
+A repository's docs site is drawn from its `docs/` by one map, so you write the seat file and never the site page. `doc-sets.md` § *The docs site* holds the map from each seat file to its page and its menu, and § *The sites by kind* says which sites each kind of repository builds. A page you write by hand goes in the folder set that kind allows: `public/` holds `docs/`, `guides/`, `changelog/` and `surface/`, and `private/` holds `reports/` and `workstreams/`, each only where the repository's kind builds that site. An overview is written for somebody new, and it explains each house word where the page first uses it.
 
 ## While the tools change
 

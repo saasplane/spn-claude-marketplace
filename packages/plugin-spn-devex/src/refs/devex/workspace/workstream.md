@@ -17,7 +17,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "seen": "5e54a3e8"
+      "seen": "8d83a2f6"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -61,7 +61,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "3c5739fe"
+      "seen": "4dbf92a4"
     }
   ]
 }
@@ -1070,13 +1070,19 @@ reader.
 
 | File | Its reader | It holds |
 | --- | --- | --- |
-| the approach page, a preview | the developer, deciding | enough to decide from, and no more. Every decision that sets a shape has its part there before code |
+| the approach page, a preview | a builder of any lens, deciding | enough to decide from, and no more. Every decision that sets a shape has its part there before code |
 | the plan, a sample, an order | the agent, executing | what removes the agent's second question |
 
 **The developer never sees a decision that reaches code before it reaches the page.** The view asks,
 for each decision that sets a shape, where the developer will read it. When the answer is *in the
 code*, the page or the preview gains that part first. **A plan that leaves the agent asking is too
 thin, and a page that holds the plan is too thick.**
+
+### A workstream page's reader
+
+**A workstream's page, its approach and its arc pages, has the same reader as a repository's `docs/`, and it follows the same four rules whole.** That reader is a builder of any lens, so the page says *you*, never *the developer* (`docs/doc-sets.md`, § *One reader*). It shows no rule id in running text. It explains each house word where it first appears. And it names its reader, with a partner as the default.
+
+**Card and arc numbers stay out of running text.** A number such as a card's or an arc's belongs in a decisions table or in a link, where a reader can follow it. A sentence says what was decided in words. The records under `.spndevex/`, such as orders, notes and scripts, are written for the agent and are never shown as they are.
 
 ### The order of execution is set before the rows are written
 

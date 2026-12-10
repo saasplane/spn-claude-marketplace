@@ -15,7 +15,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/01-shape/",
-      "seen": "be84c8ae"
+      "seen": "475cacf4"
     }
   ]
 }
@@ -60,6 +60,10 @@ Write, read back or check any page of a product. This is the entry to the Produc
 Each shapes something Build, Test and Measure read without asking again. The Ideate stage is the work that writes them; the Product domain is the model it fills in.
 
 not decided yet: where a product's plans (what each plan unlocks, what is billed) and its category tree and apps are written. The sources name them as parts of Ideate, and no chapter holds them yet.
+
+## A product's pages sit in the workspace seats
+
+Each kind of product page has one seat in the workspace repository, and a product is an area in every seat. Purpose and goals sit in `01-purpose/`, the people in `personas.md`, and the domain map in `02-constructs/`. Requirements sit as planned behaviour rows in `03-behaviors/<domain>/`, journeys on the `03-behaviors/` face, and decisions in `registers/decisions.md`. A reader who knows the seats of any repository knows where to look in this one.
 
 ## Where it stops
 
