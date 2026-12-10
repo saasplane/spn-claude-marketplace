@@ -508,6 +508,7 @@ Every page somebody writes by hand is copied from a template, and the templates 
 | `templates/docs/capabilities/` | `capability-template.md` · `design-language-capability-template.md` · `data-model-template.md` · `schema-template.sql` · `surface-map-template.md` | a file of `04-capabilities/`: a chapter, the data model and its authoritative schema, and the surface map |
 | `templates/docs/guides/` | `guide-template.md` · `test-and-verify-template.md` | a file of `05-guides/`: a guide, and the *Test and verify* guide a repository that can run owes |
 | `templates/docs/registers/` | `register-template.md` | a register in `registers/` |
+| `templates/docs/specs/` | `design-language-spec-template.json` · `design-language-spec-sample.json` | a spec in `specs/`: a design language's `spdl.json`, blank and filled in |
 | `templates/workstream/` | `approach-template.html` · `arc-template.html` · `arc-record-template.md` · `order-template.md` · `handover-template.md` | the workstream's own files. **The approach document is here because an argument is a workstream's**, never a repository's |
 | `templates/plugin/` | `skill-template.md` · `agent-template.md` · `lens-template.md` · `ref-template.md` · `hook-template.ts` | the agent's own files — hand-written too, and a kind with no template gets written from the last one its author happened to see |
 
