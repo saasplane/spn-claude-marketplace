@@ -1,0 +1,177 @@
+{
+ "type": "Release",
+ "records": [
+  {
+   "version": "4.1.0",
+   "date": "2026-01-20",
+   "title": "Course pages you can preview",
+   "line": "Learners can now watch two lessons of any course before buying.",
+   "changes": [
+    {
+     "kind": "NEW",
+     "text": "Preview lessons on every course page."
+    },
+    {
+     "kind": "IMPROVED",
+     "text": "Course pages load faster on a phone."
+    },
+    {
+     "kind": "FIXED",
+     "text": "A price with a list price no longer shows a negative saving."
+    }
+   ]
+  },
+  {
+   "version": "4.2.0",
+   "date": "2026-03-10",
+   "title": "Workshop waitlists",
+   "line": "A full workshop keeps a list, and a free seat goes to the next person.",
+   "changes": [
+    {
+     "kind": "NEW",
+     "text": "Waitlists for workshops, with a two-hour window to pay."
+    },
+    {
+     "kind": "NEW",
+     "text": "Teachers see the waitlist beside the booking list."
+    },
+    {
+     "kind": "FIXED",
+     "text": "Seat counts now update the moment a booking is refunded."
+    }
+   ]
+  },
+  {
+   "version": "4.3.0",
+   "date": "2026-04-28",
+   "title": "Coupons and bundles",
+   "line": "Teachers can discount a course and sell several together.",
+   "changes": [
+    {
+     "kind": "NEW",
+     "text": "Coupons with an end date and a limit."
+    },
+    {
+     "kind": "NEW",
+     "text": "Bundles of two to five courses at one price."
+    },
+    {
+     "kind": "IMPROVED",
+     "text": "Checkout shows the saving before payment."
+    }
+   ]
+  },
+  {
+   "version": "4.4.0",
+   "date": "2026-06-16",
+   "title": "Academies",
+   "line": "One page, one logo and one payout for a studio of teachers.",
+   "changes": [
+    {
+     "kind": "NEW",
+     "text": "Academy pages with up to twenty teachers."
+    },
+    {
+     "kind": "NEW",
+     "text": "Payouts shared between teachers by percentage."
+    },
+    {
+     "kind": "IMPROVED",
+     "text": "Invitations show how many days are left."
+    },
+    {
+     "kind": "FIXED",
+     "text": "Teachers invited twice no longer appear twice."
+    }
+   ]
+  },
+  {
+   "version": "4.5.0",
+   "date": "2026-08-04",
+   "title": "Certificates",
+   "line": "Finish a course and download a certificate with your name on it.",
+   "changes": [
+    {
+     "kind": "NEW",
+     "text": "Certificates of completion as a PDF."
+    },
+    {
+     "kind": "IMPROVED",
+     "text": "Progress counts a lesson done when you reach its last minute."
+    },
+    {
+     "kind": "FIXED",
+     "text": "Resuming a course on a phone opens the right lesson."
+    }
+   ]
+  },
+  {
+   "version": "4.6.0",
+   "date": "2026-09-22",
+   "title": "Teams",
+   "line": "Companies buy seats and read their team's progress.",
+   "changes": [
+    {
+     "kind": "NEW",
+     "text": "Seats you assign, move and free."
+    },
+    {
+     "kind": "NEW",
+     "text": "A progress report for each team."
+    },
+    {
+     "kind": "IMPROVED",
+     "text": "Invoices carry a company name and a GST number."
+    },
+    {
+     "kind": "FIXED",
+     "text": "A seat freed in the middle of a month is no longer charged twice."
+    }
+   ]
+  },
+  {
+   "version": "4.7.0",
+   "date": "2026-11-03",
+   "title": "Notifications and a quieter inbox",
+   "line": "Choose what reaches your bell and your email.",
+   "changes": [
+    {
+     "kind": "NEW",
+     "text": "A bell with enrolments, reviews, payouts and messages."
+    },
+    {
+     "kind": "IMPROVED",
+     "text": "Review replies reach the learner by email."
+    },
+    {
+     "kind": "FIXED",
+     "text": "Two-step sign-in codes work after a phone changes time zone."
+    }
+   ]
+  },
+  {
+   "version": "4.8.0",
+   "date": "2026-12-02",
+   "title": "The Atelier API for academies",
+   "line": "Academies can enrol learners and hear about payments from their own systems.",
+   "changes": [
+    {
+     "kind": "NEW",
+     "text": "API keys for each academy."
+    },
+    {
+     "kind": "NEW",
+     "text": "Webhooks for enrolments, refunds and payouts."
+    },
+    {
+     "kind": "IMPROVED",
+     "text": "Errors name the field that was wrong."
+    },
+    {
+     "kind": "FIXED",
+     "text": "A refunded enrolment no longer counts in a teacher's learners."
+    }
+   ]
+  }
+ ]
+}

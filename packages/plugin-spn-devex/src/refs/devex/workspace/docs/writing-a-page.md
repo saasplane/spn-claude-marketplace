@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "302036a5"
+      "seen": "c96d7c52"
     }
   ]
 }
@@ -11,7 +11,7 @@
 
 # Writing a page — the runbook
 
-**Source of truth:** the artifacts chapter (`04-capabilities/01-devex/04-workspace/04-docs/05-pages.md`), RULE.DEVEX.WORKSPACE.560. This file restates it as one runbook and adds no rule. **The book governs.** Read it when you are about to write a page, any page the developer will open: it says which template, which command, and what makes the page done.
+**Source of truth:** the artifacts chapter (`04-capabilities/01-devex/05-workspace/04-docs/05-pages.md`), RULE.DEVEX.WORKSPACE.560. This file restates it as one runbook and adds no rule. **The book governs.** Read it when you are about to write a page, any page the developer will open: it says which template, which command, and what makes the page done.
 
 **A page that reaches the developer holds no placeholder and no empty section.** A `{{…}}` left from a template, a heading with nothing under it and a section whose only content is a placeholder are each a finding, and a reply that links such a page is refused.
 
@@ -25,7 +25,8 @@
    | an arc's page | `arc-template.html` | `docs page new arc`, or the arc's own write | `notes/<arc>/preview.html` |
    | the index of artifacts, or of an arc's samples | `index-template.html` | `docs index write` | the pocket's `index.html`, or `samples/index.html` |
    | a surface page | `surface-page-template.html` | `docs page new surface-page` | `notes/<arc>/samples/` or the pocket's `surface/` |
-   | a construct, overview, guide, hub or report page | its own template | `docs page write <seat>` from a seat | the pocket's `docs/` or `reports/` folder |
+   | a construct, overview, guide or hub page | its own template | `docs page write <seat>` from a seat | the pocket's `docs/` folder |
+   | a report page | the Markdown report template (`templates/artifacts/docs/report-template.md`), read before the page file is written; a report has no HTML template | the agent writes the page file | `artifacts/private/reports/pages/reports/<type>.page.json` |
    | anything else | `page-template.html` | `docs page new page` | where its subject is |
 
 2. **Start.** `spn-devex docs page write <seat>` for a page that comes from a seat. `spn-devex docs page new <kind> <path> [--name <name>] [--workstream <NNN-subject>] [--arc <arc>]` for a hand page: it copies the kind's template, fills the workspace's name, the numbered names, the breadcrumb's links, the stylesheet and script links at the newest cut with their hashes, today's date and the arc's and workstream's links, refuses a path that exists, and prints each placeholder still left with the line of the template's comment that explains it. The kinds are the templates': `approach · arc · index · surface-page · construct · overview · guide · hub · report · blocks · page`.

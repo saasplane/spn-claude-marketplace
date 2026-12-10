@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "7406555d"
+    "commit": "5c2ffbde"
   },
   "rules": [
     {
@@ -15454,7 +15454,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A promise is drawn as an item, and the item carries only what a reader needs",
+      "sentence": "A domain's Behaviors page groups its promises by topic and then by person, and each person's promises are one table",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The docs site — drawn from the seats by one map",
       "decision": null,
@@ -31124,6 +31124,21 @@
         },
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The choice table of DSSheet"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The choice table of DSDialog"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The choice table of DSDrawer"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-containers.md",
           "heading": "The card"
         },
@@ -33440,7 +33455,7 @@
       "class": "guidance",
       "sentence": "`DSAccordionGroup` can be controlled, through `expandedKeys`",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "Data entry · Compound fields",
+      "heading": "Entry · Compound fields",
       "decision": null,
       "restated": [
         {
@@ -36352,7 +36367,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A showcase's sidebar opens on one page, Home, then holds six sections in this order: Core, App, Layout, Container, Widget and Components.",
+      "sentence": "A showcase's sidebar opens on one page, Home, then holds seven sections in this order: Core, App, Layout, Container, Widget, Components and Packs.",
       "chapter": "04-capabilities/02-support/02-surface/15-delivery-showcase/01-common/01-showcase.md",
       "heading": "The layers, the groups and the units",
       "decision": null,
@@ -36687,11 +36702,6 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "What a list's rows carry — 🔮"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "refs/support/surface/architecture-components.md",
-          "heading": "What a list's rows carry — 🔮"
         }
       ]
     },
@@ -36893,7 +36903,7 @@
       "class": "stated in a skill",
       "sentence": "A control's value is the type of the attribute it edits",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "Data entry · The value of a control",
+      "heading": "Entry · The value of a control",
       "decision": null,
       "restated": [
         {
@@ -36904,7 +36914,7 @@
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
-          "heading": "Data entry · The value of a control"
+          "heading": "Entry · The value of a control"
         },
         {
           "plugin": "spn-surface",
@@ -37100,7 +37110,7 @@
       "class": "guidance",
       "sentence": "A record is chosen by an autocomplete and not by a select",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "Data entry · The value of a control",
+      "heading": "Entry · The value of a control",
       "decision": null,
       "restated": [
         {
@@ -37121,7 +37131,7 @@
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
-          "heading": "Data entry · The value of a control"
+          "heading": "Entry · The value of a control"
         },
         {
           "plugin": "spn-surface",
@@ -38585,6 +38595,11 @@
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
+          "heading": "The choice table of DSBox"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
           "heading": "The choice table of DSIcon"
         },
         {
@@ -39088,7 +39103,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "Playground follows the main page, as the page model orders a unit's pages, and every new unit joins the `storySort` order",
+      "sentence": "The main page stands first among a unit's pages in the sidebar, and every new unit joins the `storySort` order",
       "chapter": "04-capabilities/02-support/02-surface/15-delivery-showcase/01-common/01-showcase.md",
       "heading": "The pages of a unit",
       "decision": null,
@@ -40662,11 +40677,6 @@
       "heading": "DSSkeleton",
       "decision": null,
       "restated": [
-        {
-          "plugin": "spn-surface",
-          "path": "refs/support/surface/architecture-components.md",
-          "heading": "The choice table of DSSkeleton"
-        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -42474,6 +42484,11 @@
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
+          "heading": "The groups — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
           "heading": "Page — 🔮"
         },
         {
@@ -43993,6 +44008,11 @@
       "heading": "DSItem",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The item line"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",

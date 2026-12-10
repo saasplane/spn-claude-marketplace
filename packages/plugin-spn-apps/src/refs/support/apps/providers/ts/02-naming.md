@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/02-naming.md",
-      "seen": "4e05def3"
+      "seen": "531efd5e"
     }
   ]
 }
@@ -79,7 +79,7 @@
 | a class interface — service or provider | `I` + PascalCase | `ISPAuthProvider` |
 | React component props | `I` + component + `Props` | `IDSButtonProps` |
 | a group of a component's props | `I` + component + group + `Props`, built from the owner's props with `Omit` or `Pick` | `IDSFeatureGridSectionContainerHeadingProps` |
-| a props shape many units share, which no component owns | `I` + what it is, with no `Props` and no `Config`: neither a component nor a unit's `config` prop owns it | `IDSFrameSurface`, `IDSGridColumns`, `IDSGrid` |
+| a props shape many units share, which no component owns | `I` + what it is, with no `Props` and no `Config`: neither a component nor a unit's `config` prop owns it | `IDSBoxLook`, `IDSGridColumns`, `IDSGrid` |
 | an entity or contract shape | PascalCase, no `I` | `User` |
 | a constructor config | `{Class}Config`, no `I` | `SPHttpClientAxiosConfig` |
 | an input command | `{Action}{Entity}Command` | `CreateUserCommand` |
@@ -196,11 +196,11 @@ The field that tells the two kinds apart is `moduleType`, of `SPAppModuleType` (
 
 ### A module names itself
 
-A module's one code names its whole surface: its tables (`iam_`), its permissions (`IAM_*`), its labels, its env keys (`{APP}_IAM_*`), its API path (`/iam`), its CLI namespace (`iam`) and, over the network, the module a call is for. The service decides only whether a module is mounted here or held remotely. **A new module never takes one of the nine codes SaaS Plane holds** (`IAM`, `ORG`, `MDM`, `NTF`, `CMP`, `DOC`, `LNG`, `JOB` and `ENT`) (`RULE.SUPPORT.APPS.250` · MUST · skill:spn-apps/implement). The code's grammar, 3 to 8 of A–Z and 0–9, starting with a letter, with no underscore, is stated once, in RULE.SUPPORT.APPS.253 of the lifecycle chapter. The underscore is excluded because it separates the code from the rest of a permission or a table name.
+A module's one code names its whole surface: its tables (`iam_`), its permissions (`IAM_*`), its labels, its env keys (`{SPC}_IAM_*` for a platform module), its API path (`/iam`), its CLI namespace (`iam`) and, over the network, the module a call is for. The service decides only whether a module is mounted here or held remotely. **A new module never takes one of the nine codes SaaS Plane holds** (`IAM`, `ORG`, `MDM`, `NTF`, `CMP`, `DOC`, `LNG`, `JOB` and `ENT`) (`RULE.SUPPORT.APPS.250` · MUST · skill:spn-apps/implement). The code's grammar, exactly three capitals for a SaaS Plane module and four for a partner's, starting with a letter, with no underscore, is stated once, in RULE.SUPPORT.APPS.253 and RULE.SUPPORT.APPS.272 of the lifecycle chapter. The underscore is excluded because it separates the code from the rest of a permission or a table name.
 
 - **The module declares its code and config in its own contract.** `<MOD>_MODULE_CODE` and `<MOD>_MODULE_CONFIG` sit in `src/contract/constants.ts`, as `DOC_MODULE_CODE = 'DOC'` and `DOC_MODULE_CONFIG` do. The config is `{ code, name, description }`.
 - **The manager answers with it.** Every manager, runtime or remote, declares `moduleConfig`, and `initModule(app)` takes no config. The start file's line names the manager only.
-- **The paths come from the code.** The API path and the CLI namespace are the code in lower case (`/doc`, `doc`). Boot refuses a code off the grammar and two managers that answer one code, and the refusal quotes `SP_MODULE_CODE_RULE`. The grammar is `SP_MODULE_CODE_PATTERN`, and `isModuleCode(value)` tests it; both live in `support-ts` under `src/app/`, in `constants.ts` and `utils.ts`.
+- **The paths come from the code.** The API path and the CLI namespace are the code in lower case (`/doc`, `doc`). Boot refuses a code off the grammar and two managers that answer one code, and the refusal quotes `SP_MODULE_CODE_RULE`. The grammar is `SP_MODULE_CODE_PATTERN` (an app's is `SP_APP_CODE_RULE`), and `isModuleCode(value)` tests it; both live in `support-ts` under `src/app/`, in `constants.ts` and `utils.ts`.
 - **`apps validate` reads the source.** It checks the grammar, that no two modules in a repository share a code, that a module's server and web halves agree, and that its class names start with its code, as `DOCFileService` does.
 
 **Two spellings of one acronym make a symbol unsearchable.** That is the reason behind all of the above.
@@ -328,14 +328,14 @@ A field's name says whether it holds a person's data, as `_id` and `_at` say wha
 | Props interface | `I` + component + `Props` | `IDSButtonProps` |
 | Form state | `I` + what it edits + `FormState` | `IRoleFormState` |
 | Props group | `I` + component + group + `Props`, from the owner's props by `Omit` or `Pick` | `IDSFeatureGridSectionContainerHeadingProps` |
-| Shared props shape | `I` + what it is, no `Props`, no `Config` | `IDSFrameSurface`, `IDSGridColumns` |
+| Shared props shape | `I` + what it is, no `Props`, no `Config` | `IDSBoxLook`, `IDSGridColumns` |
 | Web module unit | ends in what it is: `Page`, `Container`, `Widget`, `Dialog`, `Form`, or a pattern's word | `RoleListContainer` |
 | Web module plain component | no suffix needed | `RoleBadge` |
 | Contract entity | PascalCase, no `I` | `User` |
 | State levels | Meta inside Info inside the state, by `extends` | `IdentityMeta` |
 | Detail aggregate | `{Entity}Details`, composed | `RoleDetails` |
 | Input command | `{Action}{Entity}Command` | `CreateUserCommand` |
-| Enum | PascalCase + `Type` | `DSButtonType` |
+| Enum | PascalCase + `Type` | `SPSurfaceButtonType` |
 | Discriminator | `<noun>Type` and `<noun>_type` | `credentialType` |
 | Variance carrier | `{Host}{Role}` and `{Host}{Role}{Variant}` | `OrgAppAuthProviderConfigSAML` |
 | Helper | `prepare*` | `prepareServiceAppConfigFromEnv` |

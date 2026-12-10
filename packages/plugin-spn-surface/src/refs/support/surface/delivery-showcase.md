@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/15-delivery-showcase.md",
-      "seen": "d360b2af"
+      "seen": "8d931ebd"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/15-delivery-showcase/",
-      "seen": "d878197c"
+      "seen": "7561216a"
     }
   ]
 }
@@ -21,8 +21,8 @@ Read this before you add a unit to a showcase, or before you judge whether one i
 
 ## The rule — 🔮
 
-1. A showcase's sidebar opens on one page, Home, then holds six sections in one order: Core, App, Layout, Container, Widget and Components, and the Packs after them. Beside the sidebar stands the showcase's site, three pages written as a small website, Overview, Get started and the folder Sample apps. The site's pages and the sample apps are no entry of the sidebar; each opens by its own address and stands full page with no sidebar, and Home and every unit page keep the sidebar. Core is the ground every group stands on, and App, Layout, Container, Widget and Components are the Surface standard's groups, from the whole app inwards, each a section of its own and none nested inside another. A group of units sits in a section, belongs to one layer of the design system, and opens with its Overview.
-2. A unit has its pages in one order, the one the page model states (`RULE.SUPPORT.SURFACE.425` · MUST · skill:spn-surface/design): an Overview, a main page, a Playground, a page for each type, a page for each scenario and its Screens, each when the unit has something for it. Each case a unit's column names can be opened in its Playground by its prop values in the address, in light and in dark, because the design library's look of a unit is read from the running showcase (`RULE.SUPPORT.SURFACE.412` · MUST · skill:spn-surface/design).
+1. A showcase's sidebar opens on one page, Home, then holds seven sections in this order: Core, App, Layout, Container, Widget, Components and Packs. Packs holds one part for each pack, Artifact, Content, Analytics and Data, each opening on its Overview and then holding its units by the same layers in the same order, `App`, `Page`, `Container`, `Widget` and `Components`, a layer the pack has no unit for left out. Beside the sidebar stands the showcase's site, three pages written as a small website, Overview, Get started and the folder Sample apps. The site's pages and the sample apps are no entry of the sidebar; each opens by its own address and stands full page with no sidebar, and Home and every unit page keep the sidebar. Core is the ground every group stands on, and App, Layout, Container, Widget and Components are the Surface standard's groups, from the whole app inwards, each a section of its own and none nested inside another. A group of units sits in a section, belongs to one layer of the design system, and opens with its Overview.
+2. A unit has its pages in one order, the one the page model states (`RULE.SUPPORT.SURFACE.425` · MUST · skill:spn-surface/design): an Overview, a main page, a page for each type, a page for each scenario and its Screens, each when the unit has something for it. A unit's Playground is no entry of the sidebar, and the button in the footer of its Props section opens it. A unit stands in the sidebar as one entry, its main page, unless it has further pages, and then it is a group whose first page is the main page. Each case a unit's column names can be opened in its Playground by its prop values in the address, in light and in dark, because the design library's look of a unit is read from the running showcase (`RULE.SUPPORT.SURFACE.412` · MUST · skill:spn-surface/design).
 3. A main page opens the same way on every unit, and then holds sections in one order.
 4. A unit declares its tags: its group, its category, its showcase layout and what it has. Its page is derived from them, so no page is laid out by hand.
 5. A section is one container. Its header holds a `DSItem` with the title and one line, and the section's actions as plain siblings. Its content is one card that holds the tabs, the preview and the code as one object. Its footer holds the actions that follow from the section.
@@ -39,7 +39,7 @@ Read this before you add a unit to a showcase, or before you judge whether one i
 | Showcase | a running catalogue that shows how every unit is used |
 | Partner | an organization that builds its own SaaS platform on SaaS Plane. It reads the showcase and opens the design library, and it does not hold the book |
 | Layer | the layer of the design system that a group belongs to: Core, Components, Widgets, Containers, Layouts or App |
-| Group | one part of the showcase's navigation, named by its path in the sidebar, such as `Components/Actions` or `Widget` |
+| Group | one part of the showcase's navigation, named by its path in the sidebar, such as `Components/Actions`, `Widget` or `Packs/Artifact/Container` |
 | Unit | one component, widget, container or layout of the library |
 | Main page | the first page of a unit: the opening, then its sections |
 | Playground | the page of a unit where every prop is a control |
@@ -49,12 +49,12 @@ Read this before you add a unit to a showcase, or before you judge whether one i
 | Tab | one example of a section |
 | Tag | one fact a unit declares about itself, from which its page is derived |
 | Category | the tag that says what a unit is: Control, Display, Overlay, Composite, Utility or Screen |
-| Showcase layout | the tag that says how much of a page a unit needs: Inline, Content, Full width or Full screen |
+| Showcase layout | the tag that says how much of a row a unit takes: Inline, Narrow, Medium, Wide, Full width or Full screen |
 | Config object | an object that a prop takes, such as the config of a data table, explained under the props table |
 
 ## The layers, the groups and the units — 🔮
 
-The sidebar opens on Home, then lists six sections, each a root of the sidebar, in this order, none nested inside another, and the Packs stand after them, each pack grouping its own units by the same layers in the same order. Five of them are the Surface standard's groups, the layers its architecture builds a surface from: App, Layout, Container, Widget and Components, so a reader who knows the standard finds each by its own name. The first layer, the core, is Core, and it comes straight after Home, because every group stands on it; the groups follow from the outside in, the order a screen is built in. The levels of a page that are not groups, Page, Group, Content and Inline, hold no unit, so they are no section: the Core page Page levels tells every level.
+The sidebar opens on Home, then lists seven sections, each a root of the sidebar, in this order, none nested inside another, and the Packs stand after them, each pack grouping its own units by the same layers in the same order. Five of them are the Surface standard's groups, the layers its architecture builds a surface from: App, Layout, Container, Widget and Components, so a reader who knows the standard finds each by its own name. The first layer, the core, is Core, and it comes straight after Home, because every group stands on it; the groups follow from the outside in, the order a screen is built in. The levels of a page that are not groups, Page, Group, Content and Inline, hold no unit, so they are no section: the Core page Page levels tells every level.
 
 | Section | What it holds |
 | --- | --- |
@@ -66,15 +66,15 @@ The showcase's site stands beside the sidebar and is no section of it: three pag
 | Layout | its Overview, then `DSLayout` and its layouts, and `DSSiteLayout` |
 | Container | its Overview, which names the level its units stand at and links Page levels, then the containers |
 | Widget | its Overview, which names the level its units stand at and links Page levels, then the widgets |
-| Components | Typography, Media, Actions, Data entry (Fields, Pickers, Compound fields), Composites, Charts, Analytics, Content, Data display, Navigation, Structure, Feedback, Overlays, Popovers, and Utility last |
+| Components | Typography, Media, Actions, Entry (Fields, Pickers, Compound fields), Composites, Charts, Display, Navigation, Structure, Feedback, Overlays, Popovers, and Utility last |
 | Packs | one part for each pack, each opening on its Overview and then holding its units in the same layers and the same order as the sections above: `App`, `Page`, `Container`, `Widget` and `Components`. A layer a pack has no unit for is left out. A unit's `Cells` and `Screens` pages stay beside the unit, and the sub-pages of a unit keep their place under it. A pack with more than six units in `Components` names a family of them as a group of its own, `Packs/<Pack>/Components/<Family>` |
 
-The group of a unit is its path in the sidebar, so the title of a unit is its group and its name. A unit does not choose its layer: the layer follows from the group.
+The group of a unit is its path in the sidebar, so the title of a unit is its group and its name. A unit does not choose its layer: the layer follows from the group, and for a pack unit from the layer that follows the pack's name, a `Page` unit standing in Layouts.
 
 | Layer | Its groups, in order |
 | --- | --- |
 | Core | Core |
-| Components | `Components/Typography` · `Media` · `Actions` · `Data entry/Fields` · `Data entry/Pickers` · `Data entry/Compound fields` · `Composites` · `Charts` · `Analytics` · `Content` · `Data display` · `Navigation` · `Structure` · `Feedback` · `Overlays` · `Popovers` · `Utility` |
+| Components | `Components/Typography` · `Components/Media` · `Components/Actions` · `Components/Entry/Fields` · `Components/Entry/Pickers` · `Components/Entry/Compound fields` · `Components/Composites` · `Components/Charts` · `Components/Display` · `Components/Navigation` · `Components/Structure` · `Components/Feedback` · `Components/Overlays` · `Components/Popovers` · `Components/Utility` |
 | Widgets | `Widget` |
 | Containers | `Container` |
 | Layouts | `Layout` |
@@ -85,7 +85,7 @@ The theme is not a page. A floating theme bar on every page is the one place it 
 
 The tool's chrome keeps only what a reader of the public site uses (`RULE.SUPPORT.SURFACE.212` · MUST · skill:spn-surface/design): the search, the sidebar, a way back to the site at the toolbar's start, which the site's bar names Showcase (`RULE.SUPPORT.SURFACE.302` · MUST · skill:spn-surface/design), the device as one group of icon toggles (Desktop, Phone, Tablet portrait and Tablet landscape, each named, the chosen one pressed, kept between pages) and the code toggle, one icon toggle in the same look, in the toolbar, a link to the page, and on a component page the controls and the accessibility checks. The sidebar opens with every section and folder expanded down to the units, each unit closed until the reader opens it, and keeps a reader's own choices. A tool or menu that serves the people who build a component goes, by the tool's configuration where it has a setting and by its stylesheet only where it has none. The public site is a static build: every page comes from code at build time, and nothing in a browser creates, changes or saves a story, an argument or a source file. The site's pages (Overview, Get started and Sample apps) show no toolbar, and on a phone no bottom bar with the page's path; Home and a unit's pages keep their toolbar (`RULE.SUPPORT.SURFACE.289` · MUST · skill:spn-surface/design).
 
-Home, the site with its sample apps, and Core hold pages, and every other group holds units. Core holds the pages Colour, Type, Scale, Icons, States, Motion, Primitives, Page levels, Patterns and Inline alignment. App holds three units, `DSApp`, `DSContext` and `DSAppContext`, each with exactly three pages: its Overview, its main page and its Playground. A group of units opens with its Overview, also when it has one unit, and a unit sits in exactly one group. Every layer but App matches a library file: Core to Layouts are DS 1-core to DS 5-Layouts. App has no file of its own: the theme's choices are variables of Core, and the rest of the app's contract stays in words.
+Home, the site with its sample apps, and Core hold pages, and every other group holds units. Core holds the pages Colour, Type, Scale, Icons, States, Motion, Primitives, Page levels, Patterns and Inline alignment. App holds three units, `DSApp`, `DSContext` and `DSAppContext`, each with exactly two pages in the sidebar: its Overview and its main page, whose Props section opens its Playground. A group of units opens with its Overview, also when it has one unit, and a unit sits in exactly one group. Every layer but App matches a library file: Core to Layouts are DS 1-core to DS 5-Layouts. App has no file of its own: the theme's choices are variables of Core, and the rest of the app's contract stays in words.
 
 The table of units below lists the core units, the ones the constructs name, and every stack's showcase holds them all.
 
@@ -101,26 +101,26 @@ Each unit below is listed with its category, its showcase layout and what it has
 
 | Group | Its units |
 | --- | --- |
-| Components/Typography | `DSText` Display · Content · colours, content. `DSKbd` Display · Inline · sizes, content, data |
-| Components/Media | `DSAspectRatio` Display · Content · content. Display · Inline: `DSIcon` sizes, colours, states, content · `DSMark` sizes, colours, variants, content · `DSImage` sizes, states, content |
-| Components/Actions | `DSButton` Control · Inline · sizes, colours, variants, states, content, opener. Control · Content · sizes, content each: `DSButtonGroup` · `DSToolbar` |
-| Components/Data entry/Fields | Control · Content: `DSInput` · `DSInputNumber` · `DSInputOTP` · `DSTextarea` · `DSRadio` sizes, states, content, value each · `DSInputPhone` · `DSCheckbox` · `DSSwitch` · `DSSlider` · `DSSliderRange` sizes, states, value each · `DSCheckboxGroup` · `DSRadioGroup` sizes, states, content, value, data each · `DSToggle` sizes, colours, states, content, value · `DSToggleGroup` · `DSToggleGroupMulti` sizes, colours, states, content, value, data each · `DSTagGroup` sizes, states. `DSLabel` Control · Inline · sizes, states |
-| Components/Data entry/Pickers | Control · Content: `DSSelect` · `DSSelectMulti` · `DSAutocomplete` · `DSAutocompleteMulti` sizes, states, content, value, data each · `DSDatePicker` · `DSTimePicker` · `DSDateTimePicker` sizes, states, content, value each · `DSDateRangePicker` sizes, states, content, value, data · `DSCalendar` states, value · `DSColorPicker` sizes, states, value. `DSCommand` Composite · Content · sizes, states, content, data. `DSCommandPalette` Overlay · Content · sizes, states, content, opener, data |
-| Components/Data entry/Compound fields | `DSForm` Composite · Full width · sizes · a form; scenario pages All controls and Field behavior. Composite · Content: `DSAddressForm` sizes, states, value · `DSAttachment` sizes, states, content, value, data · `DSAttachmentMulti` · `DSDataFieldForm` sizes, states, value, data each · `DSDataForm` content · `DSJSONControl` sizes, states, value · `DSDataFieldBuilder` states, content, value, data · `DSDataFieldDefinitionBuilder` states, content, value · `DSDataRecordSchemaBuilder` states, content, value · `DSDataFilterBuilder` states, content, value, data. Beside its Overview, Compound fields holds six family pages (see Field families). `DSImagePicker` Composite · Inline · states, content, opener |
-| Components/Composites | `DSDataTable` Composite · Full width · data; scenario pages Table, List, Grid, Record actions, Sticky columns. `DSFilterBar` Composite · Full width · sizes, content, data; scenario page With overflow. `DSQuote` Composite · Content · levels, content |
+| Components/Typography | Display · Wide: `DSText` colours, content. Display · Inline: `DSKbd` sizes, content, data |
+| Components/Media | Display · Wide: `DSAspectRatio` content. Display · Inline: `DSIcon` sizes, colours, states, content · `DSMark` sizes, colours, variants, content · `DSImage` sizes, states, content |
+| Components/Actions | Control · Inline: `DSButton` sizes, colours, variants, states, content, opener. Control · Wide: `DSButtonGroup` · `DSToolbar` sizes, content each |
+| Components/Entry/Fields | Control · Medium: `DSInput` · `DSInputNumber` · `DSInputOTP` sizes, states, content, value each · `DSInputPhone` sizes, states, value · `DSTextarea` sizes, states, content, value · `DSCheckbox` sizes, states, value · `DSCheckboxGroup` sizes, states, content, value, data · `DSRadio` sizes, states, content, value · `DSRadioGroup` sizes, states, content, value, data · `DSSwitch` sizes, states, value · `DSToggle` sizes, colours, states, content, value · `DSToggleGroup` · `DSToggleGroupMulti` sizes, colours, states, content, value, data each · `DSSlider` · `DSSliderRange` sizes, states, value each · `DSTagGroup` sizes, states. Control · Inline: `DSLabel` sizes, states |
+| Components/Entry/Pickers | Control · Medium: `DSSelect` · `DSSelectMulti` · `DSAutocomplete` · `DSAutocompleteMulti` sizes, states, content, value, data each · `DSDatePicker` sizes, states, content, value · `DSDateRangePicker` sizes, states, content, value, data · `DSTimePicker` · `DSDateTimePicker` sizes, states, content, value each · `DSCalendar` states, value · `DSColorPicker` sizes, states, value. Composite · Medium: `DSCommand` sizes, states, content, data. Overlay · Medium: `DSCommandPalette` sizes, states, content, opener, data |
+| Components/Entry/Compound fields | Composite · Full width: `DSForm` sizes · a form; scenario pages All controls, Field behavior. Composite · Wide: `DSAddressForm` sizes, states, value · `DSAttachment` sizes, states, content, value, data · `DSAttachmentMulti` sizes, states, value, data · `DSJSONControl` sizes, states, value · `DSDataFieldForm` sizes, states, value, data · `DSDataForm` content · `DSDataFieldBuilder` states, content, value, data · `DSDataFieldDefinitionBuilder` · `DSDataRecordSchemaBuilder` states, content, value each · `DSDataFilterBuilder` states, content, value, data. Composite · Inline: `DSImagePicker` states, content, opener. Beside its Overview, Compound fields holds six family pages (see Field families) |
+| Components/Composites | Composite · Full width: `DSDataTable` data; scenario pages Table, List, Grid, Record actions, Sticky columns · `DSDataFilters` sizes, content, data; scenario pages With overflow. Composite · Wide: `DSQuote` levels, content |
 | Components/Charts | its Overview, then Display · Full width: `DSChart` sizes, states, content · `DSChartSparkline` sizes, colours, content · `DSChartTooltip` content |
-| Components/Analytics | its Overview, then `DSAnalyticsStat` Display · Full width · sizes, states, content. `DSAnalyticsWidget` Composite · Full width · content |
+| Components/Analytics | its Overview, then Display · Full width: `DSAnalyticsStat` sizes, states, content. Composite · Full width: `DSAnalyticsWidget` content |
 | Components/Content | its Overview, which says the group holds the stack's own content units |
-| Components/Data display | Display · Content: `DSAccordion` sizes, states, content · `DSAccordionGroup` sizes, content, data · `DSAddressView` sizes, states, content, data · `DSCard` sizes, content, opener · `DSCarousel` content · `DSCodeBlockView` sizes, content · `DSDataFieldView` sizes, states, content, data · `DSDataUnit` sizes, states, content · `DSItem` sizes, content, opener · `DSItemCard` sizes, states, content, opener · `DSJSONView` data · `DSList` sizes, states, content, opener · `DSTable` sizes, content. Display · Inline: `DSAvatar` sizes, content · `DSAvatarGroup` sizes, content · `DSBadge` sizes, colours, variants, states, content, opener · `DSColorView` states, content · `DSItemFacts` levels, data · `DSRatingView` sizes, content |
-| Components/Navigation | Control · Content: `DSBreadcrumb` states, content, data · `DSMenubar` sizes, states, content, data · `DSNavList` sizes, states, content, data · `DSNavMenu` sizes, states, content, data · `DSNavBarSide` sizes, states, content, data · `DSNavBarTop` sizes, states, content, data · `DSPagination` sizes, states, content, value · `DSTabs` sizes, states, content, data · `DSAnchor` states, content. `DSLink` Control · Inline · sizes, colours, states, content |
-| Components/Structure | Utility · Content: `DSCollapsible` sizes, states, content · `DSHScroll` content · `DSScrollArea` content · `DSSeparator` colours, content |
-| Components/Feedback | Display · Content: `DSAlert` sizes, colours, content · `DSProgress` sizes, colours, states, content · `DSProgressCircle` sizes, colours, states · `DSSkeleton` content · `DSEmpty` sizes, content. `DSSpinner` Display · Inline · sizes, colours, content. `DSToast` Overlay · Content · colours, content |
-| Components/Overlays | Overlay · Content: `DSDialog` sizes, content · `DSConfirmDialog` colours, states, content · `DSDrawer` sizes, content · `DSSheet` sizes, content · `DSBackdrop` content |
-| Components/Popovers | Overlay · Content: `DSContextMenu` sizes, states, content, opener, data · `DSDropdownMenu` sizes, states, content, opener, data · `DSHoverCard` states, content, opener · `DSPopover` states, content, opener · `DSConfirmPopover` states, content, opener · `DSTooltip` sizes, states, content, opener |
-| Components/Utility | Display · Content · a table of types: `DSFormatCurrency` content · `DSFormatDate` none · `DSFormatDateTime` content · `DSFormatNumber` none · `DSFormatTime` none. Utility · Content: `DSAuthz` content · `DSAnchorContainer` states, content, opener · `DSElementObserver` content · `DSSticky` states, content |
-| Widget | `DSCardWidget` Composite · Content · sizes, content |
+| Components/Display | Display · Wide: `DSAccordion` sizes, states, content · `DSAccordionGroup` sizes, content, data · `DSAddressView` sizes, states, content, data · `DSCard` sizes, content, opener · `DSCarousel` content · `DSCodeView` sizes, content · `DSDataFieldView` sizes, states, content, data · `DSDataUnit` sizes, states, content · `DSItem` sizes, content, opener · `DSItemCard` sizes, states, content, opener · `DSJSONView` data · `DSList` sizes, states, content, opener · `DSTable` sizes, content. Display · Inline: `DSAvatar` · `DSAvatarGroup` sizes, content each · `DSBadge` sizes, colours, variants, states, content, opener · `DSColorView` states, content · `DSItemFacts` levels, data · `DSRatingView` sizes, content |
+| Components/Navigation | Control · Wide: `DSBreadcrumb` states, content, data · `DSMenubar` · `DSNavList` · `DSNavMenu` · `DSNavBarSide` · `DSNavBarTop` sizes, states, content, data each · `DSPagination` sizes, states, content, value · `DSTabs` sizes, states, content, data · `DSAnchor` states, content. Control · Inline: `DSLink` sizes, colours, states, content |
+| Components/Structure | Utility · Wide: `DSCollapsible` sizes, states, content · `DSHScroll` · `DSScrollArea` content each · `DSSeparator` colours, content |
+| Components/Feedback | Display · Wide: `DSAlert` sizes, colours, content · `DSProgress` sizes, colours, states, content · `DSProgressCircle` sizes, colours, states · `DSSkeleton` content · `DSEmpty` sizes, content. Display · Inline: `DSSpinner` sizes, colours, content. Overlay · Wide: `DSToast` colours, content |
+| Components/Overlays | Overlay · Wide: `DSDialog` sizes, content · `DSConfirmDialog` colours, states, content · `DSDrawer` · `DSSheet` sizes, content each · `DSBackdrop` content |
+| Components/Popovers | Overlay · Wide: `DSContextMenu` · `DSDropdownMenu` sizes, states, content, opener, data each · `DSHoverCard` · `DSPopover` · `DSConfirmPopover` states, content, opener each · `DSTooltip` sizes, states, content, opener |
+| Components/Utility | Display · Wide · a table of types: `DSFormatCurrency` content · `DSFormatDate` none · `DSFormatDateTime` content · `DSFormatNumber` · `DSFormatTime` none each. Utility · Wide: `DSAuthz` content · `DSAnchorContainer` states, content, opener · `DSElementObserver` content · `DSSticky` states, content |
+| Widget | `DSCardWidget` Composite · Narrow · sizes, content |
 | Container | `DSPanelContainer` Composite · Full width · sizes; scenario pages Listing, Form, Dashboard |
-| Layout | `DSLayout` Screen · Full screen · content, data · a Playground, and a page for each layout type: Rail, Dock, Top nav, Canvas. `DSSiteLayout` Utility · Content · content · an Overview |
+| Layout | `DSLayout` Screen · Full screen · content, data · a page for each layout type: Rail, Dock, Top nav, Canvas. `DSSiteLayout` Utility · Full screen · content · an Overview |
 
 ### Field families — every type of a field, on one page of its family
 
@@ -154,8 +154,8 @@ Changing the definition changes every section below it, and what a person enters
 | A group's Overview | one for each group of units | first under its group |
 | A unit's Overview: what it is, its rules, its parts and the units it pairs with | one for each unit of the App, Layout, Container and Widget layers, and for each composite; a component has only its group's | first under its unit |
 | A unit's main page | one for each unit | after its Overview |
-| The Playground: the props of the main page's sections as controls | one for each unit that has a prop a person can set | after the main page |
-| A page for each type | one for each value of the prop that makes the unit's types, where the unit has one | after the Playground |
+| The Playground: the props of the main page's sections as controls | one for each unit that has a prop a person can set | no entry of the sidebar; the Props section of the main page opens it |
+| A page for each type | one for each value of the prop that makes the unit's types, where the unit has one | after the main page |
 | A scenario page | one for each scenario of a unit, where it has one | after the type pages |
 | Screens | one section for each whole page of an app a cell shows, at the width of its device | last |
 
@@ -163,10 +163,16 @@ Changing the definition changes every section below it, and what a person enters
 
 | Showcase layout | Its pages | A scenario is | Where the code sits | How States are shown |
 | --- | --- | --- | --- | --- |
-| Inline | a main page and a Playground | a section or a tab | in the card, beside the preview | as the cells of one grid, with the name of each state at the top of its cell |
-| Content | a main page and a Playground | a section or a tab | in the card, beside the preview; under the unit and its State panel where the unit writes a value | as tabs, one state in each |
-| Full width | a short main page of Usage and Props, a Playground, and one page for each scenario | a page | in the card, under the preview | on the scenario pages |
-| Full screen | a short main page of Usage and Props, a Playground, and one page for each type of the screen | a page | in the card, under the embedded screen | on the page of each type |
+| Inline | a main page, whose Props section opens its Playground | a section or a tab | in the card, beside the preview | as the cells of one grid, with the name of each state at the top of its cell |
+| Narrow, Medium and Wide | a main page, whose Props section opens its Playground | a section or a tab | in the card, beside the preview; under the unit and its State panel, where the unit writes a value | as tabs, one state in each |
+| Full width | a short main page of Usage and Props, whose Props section opens its Playground, and one page for each scenario | a page | in the card, under the preview | on the scenario pages |
+| Full screen | a short main page of Usage and Props, and one page for each type of the screen | a page | in the card, under the embedded screen | on the page of each type |
+
+A unit's main page is addressed by the unit alone, such as `components-typography-text`, and each further page by the unit, then `--` and the page's name, such as `--playground` or `--help`. A Core page whose address would be the same as its sidebar entry's id keeps `--main`.
+
+A pack unit whose examples are the page types of the sites it serves keeps one Usage example, the richest real use. It shows the rest in one section of its own on the main page, **Page types**, between States and Props. The section has one tab for each site type, Help, Guide, Docs, Changelog, Blog and Common, then any other, and each tab holds that site type's page types one under another. The unit stays one entry in the sidebar. That is for a container, a widget or a component. Common holds the pages every site shares, such as Not found and Policy, and author pages are in Blog.
+
+A page unit, such as `DSArtifactSitePage`, shows its page types on one further page for each site type, Help, Guide, Docs, Changelog, Blog and Common, then any other. Each page holds one tab for each page type, and each tab is a scenario: the running page, its code in the same card, and a line on what to change. Each page links back to the main page, and the main page ends with a link to each. This is the rule of one page for each scenario of a Full width unit, with the site type as the scenario.
 
 - The main page of a Full width or a Full screen unit ends with a link to each of its other pages, each with a few words that say what the page shows.
 - **A size is a tab, and never a page of its own.** The sizes of a unit are tabs of the page or the section that shows the unit, so a developer sees a whole use at each size. No unit has a scenario page for its sizes alone, whatever its showcase layout. The sizes of an Inline or a Content unit are the tabs of its section Sizes. The sizes of a Full width or a Full screen unit are tabs of a scenario page, or of a section of its main page. The sizes of the form are the tabs of *All controls*, and every control of the form follows the open tab.
@@ -206,7 +212,7 @@ FIGMA  {link}  {last sync}  |  SHOWCASE  {layer}  {group}  {category}  {showcase
 | layer | Core, Components, Widgets, Containers, Layouts, App | the first line and the Showcase group of the opening. The layer follows from the group |
 | group | the groups above | where the unit sits in the navigation |
 | category | Control, Display, Overlay, Composite, Utility, Screen | the Showcase group of the opening, and the unit's card on its group's Overview |
-| showcase layout | Inline, Content, Full width, Full screen | where the unit stands in a preview, whether States stand in one grid or in tabs, where the code sits, and whether a scenario is a section or a page |
+| showcase layout | Inline, Narrow, Medium, Wide, Full width, Full screen | where the unit stands in a preview, whether States stand in one grid or in tabs, where the code sits, and whether a scenario is a section or a page |
 | has | sizes, levels, colours, variants, states, content, value, opener, data | which sections the main page holds, and which card a section takes |
 
 A unit also declares its name, its short summary, and its link to the library with the instant of the last sync. A form declares that it is a form.
@@ -220,12 +226,27 @@ A unit also declares its name, its short summary, and its link to the library wi
 | Utility | it draws little of its own |
 | Screen | it is a whole screen |
 
-| Showcase layout | The unit |
-| --- | --- |
-| Inline | is small, and sits in a line with others |
-| Content | is as wide as the place it is put in |
-| Full width | needs the whole width of a page |
-| Full screen | is a screen |
+| Showcase layout | The unit | Narrow preview |
+| --- | --- | --- |
+| Inline | takes its own content width, and as many as fit stand in a row that wraps | wraps |
+| Narrow | takes a third of the row, so up to three stand side by side | two, then one |
+| Medium | takes half the row, so two stand side by side, or the unit stands beside its State panel | one |
+| Wide | takes the whole row, padded, so one stands in a row | one |
+| Full width | takes the whole row, edge to edge | one |
+| Full screen | is an embedded screen | one |
+
+The words follow the layout width words of the surface core: Narrow, Medium, Wide and Full. The layer of a unit sets which showcase layouts it may take, and a layout declared outside its layer's list is a fault drawn on the unit's page.
+
+| Layer | May take | Default |
+| --- | --- | --- |
+| App | Full width, Full screen | Full width |
+| Layout | Full screen | Full screen |
+| Page | Full width | Full width |
+| Container | Full width | Full width |
+| Widget | Narrow, Medium (a widget built for half a dashboard) | Narrow |
+| Components | Inline, Narrow, Medium, Wide, Full width, declared for each unit | none |
+
+The levels of a page line up with these. Page is Full screen with its layout and Full width without. Container is Full width, and a container an app places beside an aside shows that as a case of its page, never as its width. Widget is Narrow or Medium. Group and Content are Wide or Medium. Inline is Inline.
 
 What a unit has is read from its own props.
 
@@ -313,28 +334,30 @@ The content of a section's container is one card. The card holds the tabs, the p
 | Showcase layout | Where the unit stands | How wide it is |
 | --- | --- | --- |
 | Inline | in the centre of the preview | as wide as its own content |
-| Content | at the start of the preview, in the middle of its height | as wide as the preview. Only a field is held to 28 rem, the width the design system gives its large overlay. A field is a unit of the group Components/Data entry/Fields or Components/Data entry/Pickers. A unit of any other group is as wide as its place, also when it writes a value, as a pager does |
+| Narrow | at the start of the row | a third of the row |
+| Medium | at the start of the row | half the row. Fields and pickers declare Medium, which holds them to half the row, and no rule reads a group name to hold a unit. A unit that writes a value stands beside its State panel in that half and the rest |
+| Wide | at the start of the preview, in the middle of its height | the whole row, padded |
 | Full width | at the start of the preview | the whole width of the preview |
 | Full screen | the embedded screen fills the preview | the whole width, from edge to edge |
 
 An example sets no alignment and no width to place its unit. A unit that stands in the wrong place has a wrong showcase layout in its declaration, and the declaration is corrected.
 
-**A unit whose output is only text is a Content unit, so its cases stand one under the other.** The unit is `DSText`, and the formatters: `DSFormatCurrency`, `DSFormatDate`, `DSFormatDateTime`, `DSFormatNumber` and `DSFormatTime`. `DSKbd` is a key cap and `DSLink` is an action drawn as text, so each keeps its own showcase layout.
+**A unit whose output is only text is a Wide unit, so its cases stand one under the other.** The unit is `DSText`, and the formatters: `DSFormatCurrency`, `DSFormatDate`, `DSFormatDateTime`, `DSFormatNumber` and `DSFormatTime`. `DSKbd` is a key cap and `DSLink` is an action drawn as text, so each keeps its own showcase layout.
 
-**Several cases in one preview stand in one grid of cells of equal width in the States section, and in no other section.** The States section may show its cases in a tab or with no tabs, and the rule is the same. In every other section (Usage, Sizes, Levels, Colors, Cases, and a section of the unit's own) there is no grid, and a case shows no name, because the code beside the preview names each case in a comment: the cases of an Inline unit stand in one row that wraps, in the centre of the preview both ways, each as wide as its own content, and the cases of a Content unit stand one under the other, as wide as the preview, in the middle of its height. Each cell holds the title of its case at the top, and under the title the unit, placed by the table above. The title is aligned as its unit is: centred above a unit that stands in the centre, and at the start of the cell above any other unit. The space between cells is a token of the core.
+**Several cases in one preview stand in a grid of cells of equal width, with as many columns as the layout allows, and the States section names each cell.** The States section may show its cases in a tab or with no tabs, and the rule is the same. One case stands at its own width at the start of the row, never stretched. In every other section (Usage, Sizes, Levels, Colors, Cases, and a section of the unit's own) the cases stand in the same grid of columns, and a case shows no name, because the code beside the preview names each case in a comment: the cases of an Inline unit stand in one row that wraps, in the centre of the preview both ways, each as wide as its own content. Each cell holds the title of its case at the top, and under the title the unit, placed by the table above. The title is aligned as its unit is: centred above a unit that stands in the centre, and at the start of the cell above any other unit. The space between cells is a token of the core.
 
-| How many cells stand in a row | A preview of an Inline unit | A preview of a Content unit |
-| --- | --- | --- |
-| Desktop: a preview 32 rem wide or wider | up to four | up to two |
-| Tablet: a preview from 24 rem to under 32 rem | up to two | one |
-| Phone: a preview narrower than 24 rem | one | one |
+| How many cells stand in a row | An Inline unit | A Narrow unit | A Medium unit | A Wide unit |
+| --- | --- | --- | --- | --- |
+| Desktop: a preview 32 rem wide or wider | up to four | up to three | up to two | one |
+| Tablet: a preview from 24 rem to under 32 rem | up to two | up to two | one | one |
+| Phone: a preview narrower than 24 rem | one | one | one | one |
 
-- A grid has no more columns than it has cases. Three cases of an Inline unit stand in three columns where there is room for four, and two cases of a Content unit stand in two. More cases than columns wrap to a next row of the same columns, so every cell has the same width.
+- A grid has no more columns than it has cases. Three cases of an Inline unit stand in three columns where there is room for four, and two cases of a Medium unit stand in two. More cases than columns wrap to a next row of the same columns, so every cell has the same width.
 - The width of the preview decides the columns, and the width of the page does not. A preview that stands beside the code is half as wide as the card, so its grid folds earlier.
 - A grid never makes a page scroll sideways. A unit that is wider than its cell scrolls inside the cell.
 - A preview of one case draws no grid and no title. The comment line of the code already names the case.
 - A case that shows its unit at full width takes the whole width. A case does so when its code gives the unit's `fullWidth`, or when its tab is named *Full width*. In the grid of States such a case takes a whole row. In any other preview it is as wide as the preview. A unit is never drawn shrunk to its content, in the centre, where a case says it fills the width.
-- **A unit that takes the width of its place MUST be shown full: one case flush, and several cases as padded sections** (`RULE.SUPPORT.SURFACE.150` · MUST · skill:spn-surface/design). A Full width unit takes the width, and so does a Content unit that declares it does, such as `DSTable` and `DSList`. A tab of one case shows the unit from edge to edge of the preview. A tab of several cases shows each case as a padded section, with a line between two sections, as the parts of a card are drawn.
+- **A unit that takes the width of its place MUST be shown full: one case flush, and several cases as padded sections** (`RULE.SUPPORT.SURFACE.150` · MUST · skill:spn-surface/design). A Full width unit takes the width, and so does a Wide unit that declares it does, such as `DSTable` and `DSList`. A tab of one case shows the unit from edge to edge of the preview. A tab of several cases shows each case as a padded section, with a line between two sections, as the parts of a card are drawn.
 - Three kinds of case keep the form they have, and are not cells: the cases of a unit whose showcase layout is Full width, the cases of a unit that writes a value, and a case that is an embedded screen. Each stands at the whole width of its preview, one under the other.
 
 **A unit that writes a value, and a form.** In every example of such a unit, the live value stands beside the unit, and the code goes under both. The live unit takes about three fifths of the row, and a field is held to 28 rem. Beside it stands a dark panel titled *State*, which takes all the room the unit leaves, with a copy control at the end of its title bar, a rule under the title, and under it the value the unit writes, live. From 768 px the unit and its State panel together are as wide as the card, and an example gives its unit no box, no least width and no scroll box to make this so. The code stands under both, at the card's full width. On a narrow page the panel stands under the unit, and the code behind the bar with *Show code*. The main page has no section for the value. A form takes the same card.
@@ -349,7 +372,7 @@ A unit whose props take objects explains each object under its props table, in a
 
 The pages of `DSPanelContainer` show every variant that `architecture-containers.md` states, each as a real page of an app, as an embedded screen in the content of a section, never as an empty box. No container stands inside another container. Its main page says what a container is for under the opening. It then shows the parts, the parts a frame holds, each look that the `surface` makes, and a part with its inset and with `flush`, as tabs of sections of the container's own. Those sections stand after the sections that its tags give and before Props. A listing, a form and a dashboard are one scenario page each.
 
-App is three units, and none has a page beyond its Overview, its main page and its Playground; a case such as the theme's defaults or the device is a section or a tab of the main page. The main page of `DSApp` embeds one sample app for each job of a layout under its Usage, one tab each: an admin app in Rail, a profile in Dock, a website in Top nav and a sign-in on Canvas, with the app's theme settings in a sheet, and the sample app takes the theme those settings apply (`RULE.SUPPORT.SURFACE.207` · MUST · skill:spn-surface/design). The pages of `DSLayout` draw the same samples, and the admin app holds one working page for each of the fourteen app page kinds. The Playground of `DSApp` and of `DSContext` chooses the theme the page's `DSApp` is given.
+App is three units, and none has a page beyond its Overview and its main page, whose Props section opens its Playground; a case such as the theme's defaults or the device is a section or a tab of the main page. The main page of `DSApp` embeds one sample app for each job of a layout under its Usage, one tab each: an admin app in Rail, a profile in Dock, a website in Top nav and a sign-in on Canvas, with the app's theme settings in a sheet, and the sample app takes the theme those settings apply (`RULE.SUPPORT.SURFACE.207` · MUST · skill:spn-surface/design). The pages of `DSLayout` draw the same samples, and the admin app holds one working page for each of the fourteen app page kinds. The Playground of `DSApp` and of `DSContext` chooses the theme the page's `DSApp` is given.
 
 - **A sample is designed from its purpose before its units are chosen** (`RULE.SUPPORT.SURFACE.207` · MUST · skill:spn-surface/design). Name what the person came to do and the one main action, group the controls by intent, place each beside what it relates to and draw alternatives as equals, then pick the units that carry that. A sample built from a list of parts is a page of parts.
 - **A sample speaks as the product it stands for.** Its titles, descriptions and values are the product's own, such as *Northwind Traders* and *Every order your customers placed*, and never the name of a pattern, a unit or a level. The pattern a page follows is named in the code and in the tables of the Overview, never on the page.
@@ -424,7 +447,7 @@ This ref states what a showcase shows, in what outline, and how the page of a un
 | `RULE.SUPPORT.SURFACE.019` | a choice a unit has under another prop's name is a tab of Cases |
 | `RULE.SUPPORT.SURFACE.020` | the two labelled groups of the opening stand side by side from the start of the row, with a bar between them |
 | `RULE.SUPPORT.SURFACE.021` | a showcase is read by a developer or a partner, and names no document of the book |
-| `RULE.SUPPORT.SURFACE.022` | a unit stands in its preview by its showcase layout, and several cases stand in one grid of equal cells |
+| `RULE.SUPPORT.SURFACE.022` | a unit stands in its preview by its showcase layout, which names how much of a row it takes, and several cases stand in a grid of equal cells with as many columns as the layout allows |
 | `RULE.SUPPORT.SURFACE.039` | the section of a unit's main page that holds its cases is named Cases |
 | `RULE.SUPPORT.SURFACE.446` | a cell the library plans and a unit's Main page does not draw is a gap of the showcase, fixed on the unit's page before its library page is read |
 | `RULE.SUPPORT.SURFACE.449` | the showcase sets `window.__SPN_SURFACE_UNITS__` to the design system's exports by name, so the reader can tell which unit drew each part of a cell |

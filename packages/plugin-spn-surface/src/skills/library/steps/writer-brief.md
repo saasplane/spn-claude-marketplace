@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/16-delivery-providers/01-figma/04-drawing.md",
-      "seen": "013c57f5"
+      "seen": "322ff8fe"
     }
   ]
 }
@@ -86,11 +86,11 @@ The book states a unit, the library draws it, and a stack builds it. You draw on
 ## What you do not do
 
 - **Send no scan part.** The scan is made once, when every page of the file is done.
-- **Hand the developer no Figma step to draw, rebind, delete or tick** (`RULE.SUPPORT.SURFACE.400` · MUST · skill:spn-surface/design). The developer's part is to publish and to run the plugin; you fix the rest, or report it.
+- **Hand the developer no Figma step to draw, rebind, delete or tick** (`RULE.SUPPORT.SURFACE.400` · MUST · skill:spn-surface/library). The developer's part is to publish and to run the plugin; you fix the rest, or report it.
 - Change nothing that your order does not name. Write a fault you meet in your report, and leave it.
 - Try nothing out in a library file. If you must learn how the API behaves and a read cannot tell you, stop that unit and report the question.
 - Draw nothing of a pattern, and no unit that a stack provides on its own.
-- **Draw no unit's look by hand.** A look is read from the running showcase into records, and the plugin draws each cell from its record (`RULE.SUPPORT.SURFACE.422` · MUST · skill:spn-surface/design). A cell Main does not draw is a gap of the showcase, reported for the lead and never drawn by hand (`RULE.SUPPORT.SURFACE.446` · MUST · skill:spn-surface/design), and a value the stack writes with no variable is a difference for your report, never a variable you bind.
+- **Draw no unit's look by hand.** A look is read from the running showcase into records, and the plugin draws each cell from its record (`RULE.SUPPORT.SURFACE.422` · MUST · skill:spn-surface/library). A cell Main does not draw is a gap of the showcase, reported for the lead and never drawn by hand (`RULE.SUPPORT.SURFACE.446` · MUST · skill:spn-surface/design), and a value the stack writes with no variable is a difference for your report, never a variable you bind.
 - Change no script: fill its inputs and pass the rest as it is.
 
 ## Your proof, and your report
