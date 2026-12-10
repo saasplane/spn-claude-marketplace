@@ -7,6 +7,7 @@
 // true where the command is a test run. Each case writes a
 // start file into a temporary workspace and calls the check's own function. The suites run with
 // recording off, so the check reads `pending/` by path and never asks whether recording is on.
+import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { workspace } from "../../../helpers/fixture.mjs";
@@ -250,6 +251,36 @@ console.log("\n=== a whole suite runs only while a baseline or full run of the g
   const early = checkTestRun(bash(waiting, "node scripts/test-all.mjs"), NOW)?.deny ?? "";
   ok("[MKT.HOOKS.301] before the releases have landed it still names the full run, not the proof",
     !early.includes("proof-spn-x"), early);
+}
+
+console.log("\n=== a whole suite in a lane's worktree is read by its checkout's remote, not by its folder name (RULE.DEVEX.WORKSPACE.207)");
+{
+  const OPEN = ".spndevex/workstreams/open/036-probe";
+  const part = (id, state) => ({ id, repo: "spn-x", work: "TEST", entries: [], tests: [], minutes: null, measuredFrom: null, waitsOn: [], model: "sonnet", signature: "", state });
+  const goOf = (...parts) => ({
+    [`${OPEN}/arcs/N004/state.json`]: `${JSON.stringify({ schemaVersion: 2, arc: "N004", subject: "probe", title: "t", goal: null, status: "DECIDED", reason: null, preview: "preview.html", rows: [] })}\n`,
+    [`${OPEN}/arcs/N004/go.json`]: `${JSON.stringify({ schemaVersion: 1, lead: "N004", scope: ["N004"], writtenAt: "2026-10-31T09:00+05:30", parts })}\n`,
+  });
+  // A worktree of `spn-x` named `spn-x-proof`, a checkout whose origin names `spn-x`.
+  const lane = (name, parts, remote = "git@github.com:saasplane/spn-x.git") => {
+    const root = workspace(name, { "spn-x/README.md": "x\n", "spn-x/sprepo.json": "{}\n", "spn-y/README.md": "y\n", "spn-y/sprepo.json": "{}\n", ".worktrees/036-probe/spn-x-proof/sprepo.json": "{}\n", ...goOf(...parts) });
+    const dir = join(root, ".worktrees", "036-probe", "spn-x-proof");
+    execFileSync("git", ["init", "-q", dir]);
+    execFileSync("git", ["-C", dir, "remote", "add", "origin", remote]);
+    return { root, cwd: dir };
+  };
+  const run = ({ cwd }, command) => ({ tool_name: "Bash", cwd, tool_input: { command } });
+
+  const proving = lane("test-run-lane-proof", [part("proof-spn-x", "running")]);
+  ok("[MKT.HOOKS.123] a whole suite in a worktree passes while the go's proof part for the repository runs",
+    checkTestRun(run(proving, "spnutils infra test r1"), NOW) === null, JSON.stringify(checkTestRun(run(proving, "spnutils infra test r1"), NOW)));
+  const ready = lane("test-run-lane-ready", [part("full-spn-x", "ready"), part("proof-spn-x", "waiting")]);
+  const told = checkTestRun(run(ready, "node scripts/test-all.mjs"), NOW)?.deny ?? "";
+  ok("[MKT.HOOKS.301] the repository is the checkout's remote name, so the refusal offers a part that exists, never the folder's name",
+    told.includes("`workstream go start 036/N004 proof-spn-x`") && !told.includes("spn-x-proof\"") && !told.includes("full-spn-x-proof"), told);
+  const other = lane("test-run-lane-other", [part("proof-spn-x", "running")], "git@github.com:saasplane/spn-y.git");
+  ok("[MKT.HOOKS.301] a checkout whose remote names another repository is judged as that one, and refused",
+    verdictOf(checkTestRun(run(other, "node scripts/test-all.mjs"), NOW)) === "deny");
 }
 
 console.log("\n=== a stamped spnutils run is admitted at every point of a go that holds a suite part (RULE.DEVEX.WORKSPACE.281)");
