@@ -55,7 +55,7 @@ console.log("\n=== the templates are laid out by where the made file lives, and 
   const files = filesUnder(COPY).filter((file) => file !== "README.md");
   const folders = new Set(files.map((file) => file.split(/[\\/]/)[0]));
   ok("[MKT.SCRIPTS.407] the folders are artifacts, docs, plugin, surface and workstream, and the old pages, seat-files and agent folders are gone",
-    [...folders].sort().join() === "artifacts,docs,plugin,surface,workstream" && files.some((file) => file.startsWith(join("artifacts", "docs"))) && files.some((file) => file.startsWith(join("docs", "pages"))) && files.some((file) => file.startsWith(join("docs", "seats"))), [...folders].join());
+    [...folders].sort().join() === "artifacts,docs,plugin,surface,workstream" && files.some((file) => file.startsWith(join("artifacts", "docs"))) && files.some((file) => file.startsWith(join("docs", "pages"))) && files.some((file) => file.startsWith(join("docs", "constructs"))), [...folders].join());
   const pages = files.filter((file) => file.endsWith(".html"));
   const text = (file) => readFileSync(join(COPY, file), "utf8");
   const ownCopy = pages.filter((file) => !/blocks-template/.test(file));
