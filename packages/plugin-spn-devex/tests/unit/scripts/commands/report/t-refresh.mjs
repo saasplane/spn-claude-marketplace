@@ -1,14 +1,15 @@
 // `report refresh` — measures a `coverage` or a `tests` report again. `write` puts the numbers into
-// its page, and `check` prints them beside the ones the page holds. Every case builds a repository
-// and a page in a temporary folder, runs the real command through `cli.ts`, and reads the page back
-// from disk: the numbers it must write, the sentences it must leave, and the pages it must refuse.
+// its page file, and `check` prints them beside the ones the page holds. Every case builds a repository
+// and a REPORT page file of a reports site in a temporary folder, runs the real command through
+// `cli.ts`, and reads the page back from disk: the numbers it must write, the sentences it must leave,
+// and the pages it must refuse. A measure the page draws from the site's answers file is read from
+// that file.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { PLUGIN } from "../../../../helpers/harness.mjs";
-import { POCKET, SEAT } from "../../../../../../plugin-support-lib/src/lib/docs-tree.ts";
-import { OWN_COPY, linesFor } from "../../../../../../plugin-support-lib/src/lib/page-styles.ts";
+import { SEAT } from "../../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 
 const TOOL = resolve(PLUGIN, "src", "scripts", "cli.ts");
 const kept = [];
@@ -32,7 +33,7 @@ const repo = (files) => {
   return root;
 };
 
-// Pinned, so a stamped instant reads the same on any machine: the page writes it in the local zone.
+// Pinned, so a stamped date reads the same on any machine: the page writes it in the local zone.
 const ENV = { ...process.env, TZ: "Asia/Kolkata", SPN_TELEMETRY: "off" };
 /** One run of a command through the entry, with its exit code and what it printed. */
 const command = (...args) => {
@@ -69,104 +70,105 @@ const sample = (stamp = "2026-09-28T02:00:00Z · full-1") => ({
   ...rowsAt("README.md", ["COR.REPO.01", "UNIT", "PENDING", stamp]),
 });
 
-// ---------------------------------------------------------------------------- the page
+// ---------------------------------------------------------------------------- the page file
 
 const OLD_DIGEST = "sha256:0000000000000000";
-const VERDICT = '<p class="sds-verdict">Tests prove 9 of 9 behaviours. Nothing needs your decision.</p>';
-const tile = (label, count, of, bar = "") => of === null
-  ? `    <div class="sds-side"><span class="sds-label">${label}</span><span class="sds-big">${count}</span></div>`
-  : `    <div class="sds-side"><span class="sds-label">${label}</span><div class="sds-side-numbers"><span class="sds-big">${count}<span class="sds-total"> / ${of}</span></span><span class="sds-percent">100%</span></div><div class="sds-bar"><i${bar} style="--share:100%"></i></div></div>`;
-const cells = (values, marks = {}) => values.map((value, at) => `<td class="sds-number-cell${marks[at] ? ` ${marks[at]}` : ""}">${value}</td>`).join("");
-const table = (id, heading, columns, rows) => [
-  `  <h3 id="${id}">${heading}</h3>`,
-  `  <div class="sds-scroll"><table class="sds-grid" style="min-width:34rem"><colgroup><col>${columns.map(() => '<col style="width:5.5rem">').join("")}</colgroup>`,
-  `    <thead><tr><th>Name</th>${columns.map((column) => `<th class="sds-number-cell">${column}</th>`).join("")}</tr></thead>`,
-  "    <tbody>",
-  ...rows.map(([name, second, values, kind = "", marks = {}]) =>
-    `      <tr${kind}><td>${kind ? name : `<strong>${name}</strong>`}${second ? `<span class="sds-sub-line">${second}</span>` : ""}</td>${cells(values, marks)}</tr>`),
-  "    </tbody>",
-  "  </table></div>",
-].join("\n");
-const TOTAL = ' class="sds-total"';
-const STYLES = linesFor("1.0.0");
+const VERDICT = "Tests prove 9 of 9 behaviours. Nothing needs your decision.";
+const SITE = ["artifacts", "private", "reports"];
+const OLD_DESCRIPTION = "What the tests prove. Measured September 1, 2026.";
 
-/** A report page in the template's own markup, which links the shared stylesheet, every number on it stale. */
-const page = (block, { tiles, legend, tables, measured = `<p>The digest was <code>${OLD_DIGEST}</code>. A different digest means this page is out of date.</p>` }) => [
-  "<!doctype html>", '<meta charset="utf-8">', `<!-- spn:doc`, JSON.stringify(block), "-->", "<title>report</title>", STYLES.stylesheet,
-  '<header class="sds-masthead">',
-  `  <div class="sds-eyebrow"><span class="sds-line1">SaaS Plane &nbsp;|&nbsp; Sample &nbsp;|&nbsp; ${block.title}</span><span class="sds-line"><span class="sds-label">Repo:</span> <span class="sds-badge sds-when">spn-sample-ts</span><span class="sds-separator">|</span><span class="sds-label">Commit:</span> <span class="sds-badge sds-when">abc1234</span><span class="sds-separator">|</span><span class="sds-label">Generated:</span> <span class="sds-badge sds-when"><time class="sds-local" datetime="${block.generatedAt}">${block.generatedAt}</time></span></span></div>`,
-  `  <h1>${block.title}</h1>`, "</header>",
-  '<section id="s0" data-block="reasons">', '  <div class="sds-section-head"><h2>Summary</h2></div>', `  ${VERDICT}`,
-  '  <div class="sds-sides">', ...tiles, "  </div>",
-  '  <div class="sds-breakdown">', '    <p class="sds-breakdown-title">The 9 behaviours, by state</p>',
-  `    <div class="sds-breakdown-bar" role="img" aria-label="${legend.map(([, label]) => `${label} 9`).join(", ")}">`,
-  ...legend.map(([key, label]) => `      <span class="sds-breakdown-segment ${key}" style="--grow:9" title="${label}: 9 behaviours"></span>`),
-  "    </div>", '    <ul class="sds-breakdown-legend">',
-  ...legend.map(([key, label]) => `      <li><i class="sds-breakdown-key ${key}"></i>${label} <b>9</b></li>`),
-  "    </ul>", "  </div>",
-  '  <h3 id="top-gaps">Top gaps</h3>', '  <ol class="sds-top-gaps"><li><strong>9 behaviours are PLANNED.</strong></li></ol>', "</section>",
-  '<section id="s1" data-block="must">', '  <div class="sds-section-head"><h2>Findings</h2></div>', ...tables, "</section>",
-  '<section id="s3" data-block="reasons">', '  <div class="sds-section-head"><h2>Measured</h2></div>', '  <h3 id="measure-again">Measure again</h3>', `  ${measured}`, "</section>",
-  `<footer>Written at digest <code>${OLD_DIGEST}</code></footer>`, STYLES.script, "",
-].join("\n");
+const text = (value) => ({ text: value, textParts: null, colSpan: null, description: null, facts: [], blocks: [] });
+const cell = (value, description = null, facts = []) => ({ ...text(value), description: description, facts: facts });
+const heading = (level, title) => ({ mtype: "HEADING", id: title.toLowerCase().replace(/\W+/g, "-"), level: level, text: title, padding: null, look: null });
+const paragraph = (words) => ({ mtype: "PARAGRAPH", text: words, textParts: null, padding: null, look: null });
+const item = (words) => ({ text: words, textParts: null, title: null, marker: null, blocks: [] });
+const list = (...items) => ({ mtype: "LIST", padding: null, look: null, marker: "BULLET", start: null, isMarkerHighlighted: null, size: null, rowRoom: null, items: items.map(item) });
+const facts = (...entries) => ({ mtype: "FACTS", padding: null, look: null, display: "GRID", facts: entries.map(([label, words]) => ({ mtype: "TEXT", label: label, text: words, textParts: null })) });
+const mark = (label) => ({ mtype: "BADGE", labelDisplay: "TOOLTIP", label: label, text: label, startIcon: null, endIcon: null, color: label === "Gap" ? "WARNING" : "ERROR",
+  customColor: null, variant: null, shape: null, count: null, countLook: null });
+/** A table of its columns and its rows; a row is [name, second line, values], and `foot` rows take the same shape. */
+const table = (title, columns, rows, foot = []) => [heading(3, title), {
+  mtype: "TABLE", padding: null, look: null, caption: null, isStriped: null, size: null, rowRoom: null, stickyColumns: null,
+  columns: ["Name", ...columns].map((name, at) => ({ code: `c${at + 1}`, title: name, align: null, width: null, wrap: null })),
+  rows: rows.map(([name, second, values]) => [cell(name, second), ...values.map((value) => cell(String(value)))]),
+  foot: foot.map(([name, second, values]) => [cell(name, second), ...values.map((value) => cell(String(value)))]),
+}];
+
+/** A REPORT page: its head, then the outline's headings with the stale numbers under them. */
+const page = (head, { summary, tables, measure = [`\`command\``, `Digest: ${OLD_DIGEST}`] }) => ({
+  code: head.reportType, slug: head.reportType.toLowerCase(), status: "PUBLISHED", name: `${head.reportType} report`, mtype: "REPORT", categoryCode: "REPORTS",
+  language: "en-US", title: head.reportType, description: OLD_DESCRIPTION, tagCodes: [], keywords: [], fields: {}, restates: [], readers: [], lenses: null,
+  measuredAt: "2026-08-31", ...head,
+  body: { blocks: [
+    heading(2, "Summary"), paragraph(VERDICT), ...summary,
+    heading(2, "Findings"), ...tables.flat(),
+    heading(2, "Measured"), heading(3, "Measure again"), ...(measure === null ? [] : [list(...measure)]),
+  ] },
+});
 
 const TESTS_COLUMNS = ["Written", "Built", "SUCCESS", "FAILED", "PENDING", "PLANNED"];
 const nine = (count) => Array.from({ length: count }, () => 9);
-const testsPage = (overrides = {}, tables = null) => page(
-  { id: "spn-sample-ts-tests-report", variant: "report", repository: "spn-sample-ts", reportType: "TESTS", title: "Tests report", lenses: ["QA"],
-    generatedAt: "2026-09-01T09:00+05:30", measuredAt: "2026-08-31T08:00+05:30", summary: "What the tests prove.", keywords: ["report"], ...overrides },
-  { tiles: [tile("SUCCESS", 9, 9, ' class="sds-success"'), tile("FAILED", 9, 9, ' class="sds-error"'), tile("PENDING", 9, 9, ' class="sds-warning"'), tile("PLANNED", 9, 9, ' class="sds-warning"')],
-    legend: [["sds-result-success", "SUCCESS"], ["sds-result-error", "FAILED"], ["sds-result-warning", "PENDING"], ["sds-result-none", "PLANNED"]],
-    measured: `<p>The rows were stamped at 2026-08-31T08:00+05:30. The digest was <code>${OLD_DIGEST}</code>.</p>`,
-    tables: tables ?? [
-      table("by-tier", "By tier", ["Runs", ...TESTS_COLUMNS], [
-        ["Journey", "a whole journey", nine(7)], ["Unit", "one piece of code", nine(7), "", { 2: "sds-success" }], ["Component", "one screen part", nine(7)],
-        ["All tiers", "", nine(7), TOTAL]]),
-      table("repo", "Repository", TESTS_COLUMNS, [
-        ["Core", "<code>01-core/</code>", nine(6)], ["Behaviours about the whole repository", `<code>docs/${SEAT.behaviors}/README.md</code>`, nine(6)],
-        ["spn-sample-ts", "", nine(6), TOTAL]]),
-      table("apps", "Apps", TESTS_COLUMNS, [["web", "APP_WEB - journey", nine(6)], ["All 1 apps", "", nine(6), TOTAL]]),
-      table("packages", "Packages", TESTS_COLUMNS, [["store", "MODULE_SERVER - unit", nine(6)], ["All 1 packages", "", nine(6), TOTAL]]),
-    ] });
+const testsTables = () => [
+  table("By tier", ["Runs", ...TESTS_COLUMNS], [
+    ["UNIT", "one piece of code", nine(7)], ["JOURNEY", "a whole journey", nine(7)], ["COMPONENT", "one screen part", nine(7)]], [["All tiers", null, nine(7)]]),
+  table("Repository", TESTS_COLUMNS, [
+    ["Core", "`01-core/`", nine(6)], ["Whole repository", `\`docs/${SEAT.behaviors}/README.md\``, nine(6)]], [["spn-sample-ts", null, nine(6)]]),
+  table("Apps", TESTS_COLUMNS, [["web", "APP_WEB - journey", nine(6)]], [["All 1 apps", null, nine(6)]]),
+  table("Packages", TESTS_COLUMNS, [["store", "MODULE_SERVER - unit", nine(6)]], [["All 1 packages", null, nine(6)]]),
+];
+const testsPage = (head = {}, tables = testsTables(), measure) => page({ reportType: "TESTS", ...head }, {
+  summary: [
+    facts(["SUCCESS", "9 / 9 (100%)"], ["FAILED", "9 / 9 (100%)"], ["PENDING", "9 / 9 (100%)"], ["PLANNED", "9 / 9 (100%)"]),
+    paragraph("The 9 behaviours, by what their stamped run found"),
+    facts(["SUCCESS", "9"], ["FAILED", "9"], ["PENDING", "9"], ["PLANNED", "9"]),
+  ],
+  tables: tables, ...(measure === undefined ? {} : { measure: measure }),
+});
 
 const COVERAGE_COLUMNS = ["Written", "Built", "Proved", "Not written", "Not built", "Not proved"];
-const coveragePage = () => page(
-  { id: "spn-sample-ts-coverage-report", variant: "report", repository: "spn-sample-ts", reportType: "COVERAGE", title: "Coverage report", lenses: ["LEAD"],
-    generatedAt: "2026-09-01T09:00+05:30", summary: "What is written, built and proved.", keywords: ["report"] },
-  { tiles: [tile("Written", 9, null), tile("Built", 9, 9, ' class="sds-success"'), tile("Proved", 9, 9, ' class="sds-success"'), tile("Not written", 9, null)],
-    legend: [["sds-result-success", "Proved"], ["sds-result-warning", "Not proved"]],
-    tables: [
-      table("repo", "Repository", COVERAGE_COLUMNS, [
-        ["Core", "<code>01-core/</code>", [9, 9, 9, "&mdash;", 9, 9]],
-        ["Behaviours about the whole repository", `<code>docs/${SEAT.behaviors}/README.md</code>`, [9, 9, 9, "&mdash;", 9, 9]],
-        ["spn-sample-ts", "", [9, 9, 9, 9, 9, 9], TOTAL]]),
-      table("apps", "Apps", COVERAGE_COLUMNS, [["web", "APP_WEB", nine(6)], ["All 1 apps", "", nine(6), TOTAL]]),
-      table("packages", "Packages", COVERAGE_COLUMNS, [["store", "MODULE_SERVER", nine(6)], ["All 1 packages", "", nine(6), TOTAL]]),
-    ] });
+const coveragePage = () => page({ reportType: "COVERAGE" }, {
+  summary: [{ mtype: "ANALYTICS", padding: null, look: null, block: { mtype: "STATS", code: "coverage-rows" } }],
+  tables: [
+    table("Repository", COVERAGE_COLUMNS, [
+      ["Core", "`01-core/`", [9, 9, 9, "—", 9, 9]], ["Whole repository", `\`docs/${SEAT.behaviors}/README.md\``, [9, 9, 9, "—", 9, 9]]], [["spn-sample-ts", null, nine(6)]]),
+    table("Apps", COVERAGE_COLUMNS, [["web", "APP_WEB", nine(6)]]),
+    table("Packages", COVERAGE_COLUMNS, [["store", "MODULE_SERVER", nine(6)]]),
+  ],
+});
+const metric = (code, value) => ({ mtype: "VALUE", code: code, metricCode: code, values: { values: [value], gaps: [] } });
+/** The answers file the coverage page draws its stats from: four stale numbers, one the measurement does not give, and one chart. */
+const ANSWERS = () => ({ sourceCode: "coverage", answers: [
+  { answer: { dimensions: [], metrics: [metric("written", 9), metric("built", 9), metric("proved", 9), metric("notBuilt", 9), metric("builtNotStated", 9)] } },
+  { answer: { dimensions: [], metrics: [metric("constructsWritten", 9)] } },
+  { answer: { dimensions: [{ code: "domain" }], metrics: [{ mtype: "SERIES", code: "written", metricCode: "written", values: { values: [9, 9], gaps: [] } }] } },
+] });
 
-const reportAt = (root, name) => join(root, "docs", POCKET.artifacts, "reports", name);
-const placed = (root, name, text) => {
-  mkdirSync(dirname(reportAt(root, name)), { recursive: true });
-  writeFileSync(reportAt(root, name), text, "utf8");
-  return reportAt(root, name);
+const pageAt = (root, name) => join(root, ...SITE, "pages", "reports", name);
+const answersAt = (root) => join(root, ...SITE, "data", "analytics", "coverage.answers.json");
+const placed = (root, name, body) => {
+  mkdirSync(dirname(pageAt(root, name)), { recursive: true });
+  writeFileSync(pageAt(root, name), `${JSON.stringify(body, null, 2)}\n`, "utf8");
+  return pageAt(root, name);
 };
-const blockOf = (text) => JSON.parse(text.match(/<!--\s*spn:doc\s*([\s\S]*?)-->/)[1]);
-/** The count cells of one table row, found by the row's name. */
-const rowOf = (text, heading, name) => {
-  const from = text.indexOf(`>${heading}</h3>`);
-  const tableText = text.slice(from, text.indexOf("</table>", from));
-  const row = tableText.split("\n").find((line) => line.includes(`>${name}<`)) ?? "";
-  return [...row.matchAll(/<td class="(sds-number-cell[^"]*)">([^<]*)<\/td>/g)].map((cell) => (cell[1] === "sds-number-cell" ? cell[2] : `${cell[2]}:${cell[1].slice("sds-number-cell ".length)}`)).join(" ");
+const read = (path) => JSON.parse(readFileSync(path, "utf8"));
+const blocksOf = (path) => read(path).body.blocks;
+const factsOf = (path) => blocksOf(path).filter((block) => block.mtype === "FACTS").flatMap((block) => block.facts).map((fact) => `${fact.label} ${fact.text}`);
+/** The count cells of one table row, found by the row's name, with each cell's marks: `1:Gap`. */
+const rowOf = (path, title, name, foot = false) => {
+  const blocks = blocksOf(path);
+  const at = blocks.findIndex((block) => block.mtype === "HEADING" && block.text === title);
+  const found = blocks.slice(at + 1).find((block) => block.mtype === "TABLE");
+  const row = (foot ? found.foot : found.rows).find((one) => one[0].text === name) ?? [];
+  return row.slice(1).map((one) => [one.text, ...one.facts.map((fact) => fact.label)].join(":")).join(" ");
 };
-const tileOf = (text, label) => (text.split("\n").find((line) => line.includes(`<span class="sds-label">${label}</span>`)) ?? "")
-  .replace(/<[^>]+>/g, (tag) => (/--share|class="sds-(success|warning|error)"/.test(tag) ? tag : " ")).replace(/\s+/g, " ").trim();
+const digestOf = (path) => blocksOf(path).filter((block) => block.mtype === "LIST").flatMap((block) => block.items.map((one) => one.text)).filter((words) => words.startsWith("Digest: "));
 
 // ---------------------------------------------------------------------------- a tests report
 
 console.log("=== report refresh — a tests report");
 {
   const root = repo(sample());
-  const path = placed(root, "tests-report.html", testsPage());
+  const path = placed(root, "tests.page.json", testsPage());
   const measured = JSON.parse(command("behaviours", "coverage", "show", root, "--json").out);
 
   // `check` first, on the stale page: it prints what a write would put there, and leaves every byte.
@@ -174,69 +176,65 @@ console.log("=== report refresh — a tests report");
   const looked = checked(path);
   ok("[MKT.SCRIPTS.169] `check` exits 0 and says the page would be written, not that it was", looked.code === 0 && /^would write /.test(looked.out) && !/^wrote /m.test(looked.out), looked.out);
   ok("[MKT.SCRIPTS.169] `check` prints each number it would write, with the number the page holds",
-    looked.out.includes("  tile SUCCESS: 1 / 4 — the page holds 9 / 9\n") && looked.out.includes("  breakdown FAILED: 1 — the page holds 9\n")
-      && looked.out.includes("  By tier · Unit · Written: 3 — the page holds 9\n") && looked.out.includes("  Repository · spn-sample-ts · PLANNED: 1 — the page holds 9\n"), looked.out);
-  ok("[MKT.SCRIPTS.169] and the digest and the measured moment it would write, each beside the page's own",
-    looked.out.includes(`  digest: ${measured.digest} — the page holds ${OLD_DIGEST}\n`) && looked.out.includes("  measuredAt: 2026-09-28T07:30+05:30 — the page holds 2026-08-31T08:00+05:30\n"), looked.out);
+    looked.out.includes("  tile SUCCESS: 1 / 4 (25%) — the page holds 9 / 9 (100%)\n") && looked.out.includes("  breakdown FAILED: 1 — the page holds 9\n")
+      && looked.out.includes("  By tier · UNIT · Written: 3 — the page holds 9\n") && looked.out.includes("  Repository · spn-sample-ts · PLANNED: 1 — the page holds 9\n"), looked.out);
+  ok("[MKT.SCRIPTS.169] and the digest and the measured date it would write, each beside the page's own",
+    looked.out.includes(`  digest: ${measured.digest} — the page holds ${OLD_DIGEST}\n`) && looked.out.includes("  measuredAt: 2026-09-28 — the page holds 2026-08-31\n"), looked.out);
   ok("[MKT.SCRIPTS.169] `check` writes nothing: the page keeps every byte", readFileSync(path, "utf8") === stale);
 
   const ran = refresh(path);
-  const text = readFileSync(path, "utf8");
+  const written = read(path);
   ok("[MKT.SCRIPTS.81] the command exits 0 and says what it wrote", ran.code === 0 && /wrote/.test(ran.out) && ran.out.includes(measured.digest), ran.out);
-  ok("[MKT.SCRIPTS.81] each tile carries its measured count, its total, its share and its bar",
-    tileOf(text, "SUCCESS") === "SUCCESS 1 / 4 25% <i style=\"--share:25.0%\">" && tileOf(text, "FAILED") === "FAILED 1 / 4 25% <i class=\"sds-error\" style=\"--share:25.0%\">"
-      && tileOf(text, "PLANNED") === "PLANNED 1 / 4 25% <i class=\"sds-warning\" style=\"--share:25.0%\">", [tileOf(text, "SUCCESS"), tileOf(text, "FAILED"), tileOf(text, "PLANNED")].join(" · "));
-  ok("[MKT.SCRIPTS.81] the legend carries each state's count",
-    ["SUCCESS", "FAILED", "PENDING", "PLANNED"].every((label) => new RegExp(`</i>${label} <b>1</b>`).test(text)), text.match(/<ul class="sds-breakdown-legend">[\s\S]*?<\/ul>/)?.[0]);
-  ok("[MKT.SCRIPTS.81] the bar holds one segment for each state above 0, as wide as its count, and its label says each count",
-    (text.match(/<span class="sds-breakdown-segment /g) ?? []).length === 4 && text.includes('<span class="sds-breakdown-segment sds-result-error" style="--grow:1" title="FAILED: 1 behaviour"></span>')
-      && text.includes('aria-label="SUCCESS 1, FAILED 1, PENDING 1, PLANNED 1"'), text.match(/<div class="sds-breakdown-bar"[\s\S]*?<\/div>/)?.[0]);
+  ok("[MKT.SCRIPTS.81] each tile carries its measured count, its total and its share, and each state its count",
+    JSON.stringify(factsOf(path)) === JSON.stringify([
+      "SUCCESS 1 / 4 (25%)", "FAILED 1 / 4 (25%)", "PENDING 1 / 4 (25%)", "PLANNED 1 / 4 (25%)", "SUCCESS 1", "FAILED 1", "PENDING 1", "PLANNED 1"]), factsOf(path).join(" · "));
   ok("[MKT.SCRIPTS.81] By tier: each tier's row holds its runs and its counts, a gap cell is marked, and a tier nobody names reads 0",
-    rowOf(text, "By tier", "Unit") === "1 3 2 1 0 1:sds-warning 1:sds-warning" && rowOf(text, "By tier", "Journey") === "1 1 1 0 1:sds-error 0 0"
-      && rowOf(text, "By tier", "Component") === "0 0 0 0 0 0 0" && rowOf(text, "By tier", "All tiers") === "1 4 3 1 1:sds-error 1:sds-warning 1:sds-warning",
-    ["Unit", "Journey", "Component", "All tiers"].map((name) => rowOf(text, "By tier", name)).join(" | "));
-  ok("[MKT.SCRIPTS.81] Repository: a domain is found by its folder, and the whole-repository row by its file",
-    rowOf(text, "Repository", "Core") === "3 3 1 1:sds-error 0 1:sds-warning" && rowOf(text, "Repository", "Behaviours about the whole repository") === "1 0 0 0 1:sds-warning 0"
-      && rowOf(text, "Repository", "spn-sample-ts") === "4 3 1 1:sds-error 1:sds-warning 1:sds-warning",
-    ["Core", "Behaviours about the whole repository", "spn-sample-ts"].map((name) => rowOf(text, "Repository", name)).join(" | "));
+    rowOf(path, "By tier", "UNIT") === "1 3 2 1 0 1:Gap 1:Gap" && rowOf(path, "By tier", "JOURNEY") === "1 1 1 0 1:Failure 0 0"
+      && rowOf(path, "By tier", "COMPONENT") === "0 0 0 0 0 0 0" && rowOf(path, "By tier", "All tiers", true) === "1 4 3 1 1:Failure 1:Gap 1:Gap",
+    ["UNIT", "JOURNEY", "COMPONENT"].map((name) => rowOf(path, "By tier", name)).join(" | "));
+  ok("[MKT.SCRIPTS.81] Repository: a domain is found by its folder, the whole-repository row by its file, and the total is the foot",
+    rowOf(path, "Repository", "Core") === "3 3 1 1:Failure 0 1:Gap" && rowOf(path, "Repository", "Whole repository") === "1 0 0 0 1:Gap 0"
+      && rowOf(path, "Repository", "spn-sample-ts", true) === "4 3 1 1:Failure 1:Gap 1:Gap",
+    ["Core", "Whole repository"].map((name) => rowOf(path, "Repository", name)).join(" | "));
   ok("[MKT.SCRIPTS.81] Apps and Packages: a project counts the behaviours of the design topics it has a chapter for",
-    rowOf(text, "Packages", "store") === "3 3 1 1:sds-error 0 1:sds-warning" && rowOf(text, "Packages", "All 1 packages") === "3 3 1 1:sds-error 0 1:sds-warning"
-      && rowOf(text, "Apps", "web") === "0 0 0 0 0 0", [rowOf(text, "Packages", "store"), rowOf(text, "Packages", "All 1 packages"), rowOf(text, "Apps", "web")].join(" | "));
-  ok("[MKT.SCRIPTS.81] the digest is written wherever the page named the old one",
-    !text.includes(OLD_DIGEST) && (text.split(measured.digest).length - 1) === 2, `${text.split(measured.digest).length - 1} occurrence(s)`);
-  const block = blockOf(text);
-  ok("[MKT.SCRIPTS.81] the block's `generatedAt` is stamped, and the header's Generated time carries the same moment",
-    block.generatedAt !== "2026-09-01T09:00+05:30" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\+05:30$/.test(block.generatedAt)
-      && text.includes(`<time class="sds-local" datetime="${block.generatedAt}">${block.generatedAt}</time>`), block.generatedAt);
-  ok("[MKT.SCRIPTS.81] a tests report's `measuredAt` is the newest `Updated at` the rows carry, in the block and in Measured",
-    block.measuredAt === "2026-09-28T07:30+05:30" && text.includes("The rows were stamped at 2026-09-28T07:30+05:30."), block.measuredAt);
-  ok("[MKT.SCRIPTS.81] the command writes numbers and never a sentence: the verdict and Top gaps are as they were",
-    text.includes(VERDICT) && text.includes("<strong>9 behaviours are PLANNED.</strong>") && text.includes('<p class="sds-breakdown-title">The 9 behaviours, by state</p>'));
-  ok("[MKT.SCRIPTS.81] and it names what it left to the agent", /verdict/i.test(ran.out) && /Commit/.test(ran.out), ran.out);
+    rowOf(path, "Packages", "store") === "3 3 1 1:Failure 0 1:Gap" && rowOf(path, "Packages", "All 1 packages", true) === "3 3 1 1:Failure 0 1:Gap"
+      && rowOf(path, "Apps", "web") === "0 0 0 0 0 0", [rowOf(path, "Packages", "store"), rowOf(path, "Packages", "All 1 packages", true), rowOf(path, "Apps", "web")].join(" | "));
+  ok("[MKT.SCRIPTS.81] the digest is the one `Digest:` item under Measure again, and the stale one is gone",
+    JSON.stringify(digestOf(path)) === JSON.stringify([`Digest: ${measured.digest}`]), digestOf(path).join(" | "));
+  ok("[MKT.SCRIPTS.81] a tests report's `measuredAt` is the date of the newest `Updated at` the rows carry, and the description ends with it",
+    written.measuredAt === "2026-09-28" && written.description === "What the tests prove. Measured September 28, 2026.", `${written.measuredAt} | ${written.description}`);
+  ok("[MKT.SCRIPTS.81] the command writes numbers and never a sentence: the verdict and the breakdown's title are as they were",
+    blocksOf(path).some((block) => block.text === VERDICT) && blocksOf(path).some((block) => block.text === "The 9 behaviours, by what their stamped run found"));
+  ok("[MKT.SCRIPTS.81] and it names what it left to the agent", /verdict/i.test(ran.out) && /Recommendations/.test(ran.out), ran.out);
 
   const before = statSync(path).mtimeMs;
   const again = refresh(path);
   ok("[MKT.SCRIPTS.81] a page whose digest already matches is left as it is, and the command says so",
-    again.code === 0 && /current/.test(again.out) && readFileSync(path, "utf8") === text && statSync(path).mtimeMs === before, again.out);
+    again.code === 0 && /current/.test(again.out) && statSync(path).mtimeMs === before, again.out);
   const settled = checked(path);
   ok("[MKT.SCRIPTS.169] after the write a `check` reads the page as current, and prints no number", settled.code === 0 && /^current /.test(settled.out) && !settled.out.includes("the page holds"), settled.out);
+}
+
+console.log("\n=== report refresh — a page with no digest item reads as not current, and the item is added");
+{
+  const root = repo(sample());
+  const path = placed(root, "tests.page.json", testsPage({}, testsTables(), ["`command`"]));
+  const looked = checked(path);
+  ok("[MKT.SCRIPTS.81] `check` says the page holds no digest", looked.code === 0 && /the page holds none/.test(looked.out), looked.out);
+  const ran = refresh(path);
+  ok("[MKT.SCRIPTS.81] a write adds the one `Digest:` item, after the command", ran.code === 0 && digestOf(path).length === 1
+    && read(path).body.blocks.find((block) => block.mtype === "LIST").items[1].text.startsWith("Digest: sha256:"), ran.out);
 }
 
 console.log("\n=== report refresh — a tests report where no run is stamped");
 {
   const root = repo({ ...APPS, ...node("packages/store", "MODULE_SERVER"), ...rowsAt("01-core/01-store.md", ["COR.STORE.01", "UNIT", "PLANNED"]) });
-  const path = placed(root, "tests-report.html", testsPage());
+  const path = placed(root, "tests.page.json", testsPage());
   const ran = refresh(path);
-  const block = blockOf(readFileSync(path, "utf8"));
-  ok("[MKT.SCRIPTS.82] where no row cites a run the block leaves `measuredAt` out, and never writes `null`",
-    ran.code === 0 && !("measuredAt" in block) && block.generatedAt !== "2026-09-01T09:00+05:30", JSON.stringify(block));
-  ok("[MKT.SCRIPTS.82] and the command says that Measured still names a moment no run stamped", /no run is stamped/.test(ran.out), ran.out);
-  const audit = command("docs", "audit", "check", path).out;
-  ok("[MKT.SCRIPTS.82] `docs audit check` reads that page, and draws no `measuredAt` finding on it", /over 1 page|clean — 1 page/.test(audit) && !/measuredAt/.test(audit), audit);
-  // KNOWN-BAD, so the audit is the reason no finding is drawn: the same page with the key written as `null` draws one.
-  const nulled = placed(root, "tests-report-null.html", readFileSync(path, "utf8").replace(/("generatedAt":"[^"]*")/, '$1,"measuredAt":null'));
-  const refusedKey = command("docs", "audit", "check", nulled).out;
-  ok("[MKT.SCRIPTS.82] known-bad: the same page with `measuredAt` written as `null` draws the finding", /measuredAt/.test(refusedKey), refusedKey);
+  const written = read(path);
+  ok("[MKT.SCRIPTS.82] where no row cites a run `measuredAt` is `null`, and the description still says when it was measured",
+    ran.code === 0 && written.measuredAt === null && /Measured [A-Z][a-z]+ \d{1,2}, \d{4}\.$/.test(written.description) && written.description !== OLD_DESCRIPTION, JSON.stringify([written.measuredAt, written.description]));
+  ok("[MKT.SCRIPTS.82] and the command says that no run is stamped", /no run is stamped/.test(ran.out), ran.out);
 }
 
 // ---------------------------------------------------------------------------- a coverage report
@@ -244,28 +242,36 @@ console.log("\n=== report refresh — a tests report where no run is stamped");
 console.log("\n=== report refresh — a coverage report");
 {
   const root = repo(sample());
-  const path = placed(root, "coverage-report.html", coveragePage());
+  const path = placed(root, "coverage.page.json", coveragePage());
+  mkdirSync(dirname(answersAt(root)), { recursive: true });
+  writeFileSync(answersAt(root), `${JSON.stringify(ANSWERS(), null, 2)}\n`, "utf8");
   const measured = JSON.parse(command("coverage", "measure", root, "--json").out);
   const looked = checked(path);
-  ok("[MKT.SCRIPTS.169] `check` of a coverage report prints its numbers and no `measuredAt`, which that report does not carry",
-    looked.code === 0 && looked.out.includes("  tile Written: 4 — the page holds 9\n") && looked.out.includes("  Packages · store · Not proved: 2 — the page holds 9\n")
-      && !looked.out.includes("measuredAt") && readFileSync(path, "utf8").includes(OLD_DIGEST), looked.out);
+  ok("[MKT.SCRIPTS.169] `check` of a coverage report prints the answers it would write and the table numbers",
+    looked.code === 0 && looked.out.includes("  answers written: 4 — the page holds 9\n") && looked.out.includes("  Packages · store · Not proved: 2 — the page holds 9\n")
+      && readFileSync(path, "utf8").includes(OLD_DIGEST), looked.out);
+  const answersBefore = readFileSync(answersAt(root), "utf8");
+  ok("[MKT.SCRIPTS.169] and `check` writes neither the page nor the answers file", readFileSync(answersAt(root), "utf8") === answersBefore);
   const ran = refresh(path);
-  const text = readFileSync(path, "utf8");
-  ok("[MKT.SCRIPTS.81] a coverage report is refreshed from `coverage measure`", ran.code === 0 && text.includes(measured.digest) && !text.includes(OLD_DIGEST), ran.out);
-  ok("[MKT.SCRIPTS.81] a count tile holds its number alone, and a share tile is green only at the whole",
-    tileOf(text, "Written") === "Written 4" && tileOf(text, "Built") === "Built 3 / 4 75% <i style=\"--share:75.0%\">"
-      && tileOf(text, "Proved") === "Proved 1 / 4 25% <i style=\"--share:25.0%\">" && tileOf(text, "Not written") === "Not written 0",
-    ["Written", "Built", "Proved", "Not written"].map((label) => tileOf(text, label)).join(" · "));
-  ok("[MKT.SCRIPTS.81] the breakdown is proved and not proved", text.includes("</i>Proved <b>1</b>") && text.includes("</i>Not proved <b>3</b>")
-    && text.includes('aria-label="Proved 1, Not proved 3"'), text.match(/<ul class="sds-breakdown-legend">[\s\S]*?<\/ul>/)?.[0]);
-  ok("[MKT.SCRIPTS.81] Repository: a cell that holds a dash stays a dash, and the gaps are Written less Built and less Proved",
-    rowOf(text, "Repository", "Core") === "3 3 1 &mdash; 0 2:sds-warning" && rowOf(text, "Repository", "Behaviours about the whole repository") === "1 0 0 &mdash; 1:sds-warning 1:sds-warning"
-      && rowOf(text, "Repository", "spn-sample-ts") === "4 3 1 0 1:sds-warning 3:sds-warning",
-    ["Core", "Behaviours about the whole repository", "spn-sample-ts"].map((name) => rowOf(text, "Repository", name)).join(" | "));
-  ok("[MKT.SCRIPTS.81] Packages and Apps hold each project's counts", rowOf(text, "Packages", "store") === "3 3 1 0 0 2:sds-warning" && rowOf(text, "Apps", "web") === "0 0 0 0 0 0",
-    [rowOf(text, "Packages", "store"), rowOf(text, "Apps", "web")].join(" | "));
-  ok("[MKT.SCRIPTS.81] a coverage report's block carries no `measuredAt`", !("measuredAt" in blockOf(text)), JSON.stringify(blockOf(text)));
+  const written = read(path);
+  const answers = read(answersAt(root));
+  const values = (code) => answers.answers.flatMap((one) => one.answer.metrics).filter((one) => one.code === code).map((one) => one.values.values.join(","));
+  ok("[MKT.SCRIPTS.81] a coverage report is refreshed from `coverage measure`", ran.code === 0 && digestOf(path)[0] === `Digest: ${measured.digest}`, ran.out);
+  ok("[MKT.SCRIPTS.81] a measure the page draws is written in the answers file, never in the block",
+    values("written")[0] === "4" && values("built")[0] === "3" && values("proved")[0] === "1" && values("notBuilt")[0] === "1" && values("builtNotStated")[0] === "0"
+      && JSON.stringify(blocksOf(path).find((block) => block.mtype === "ANALYTICS")) === JSON.stringify(coveragePage().body.blocks.find((block) => block.mtype === "ANALYTICS")),
+    JSON.stringify(values("written")));
+  ok("[MKT.SCRIPTS.81] a metric the measurement does not give, and a chart, are named and left as written",
+    values("constructsWritten")[0] === "9" && /! the answers file holds `constructsWritten`/.test(ran.out) && /draws `written` as a chart/.test(ran.out), ran.out);
+  ok("[MKT.SCRIPTS.81] Repository: a cell that holds a dash stays a dash, the gaps are Written less Built and less Proved, and the total is the foot",
+    rowOf(path, "Repository", "Core") === "3 3 1 — 0 2:Gap", rowOf(path, "Repository", "Core"));
+  ok("[MKT.SCRIPTS.81] the whole-repository row and the foot carry their gaps marked",
+    rowOf(path, "Repository", "Whole repository") === "1 0 0 — 1:Gap 1:Gap" && rowOf(path, "Repository", "spn-sample-ts", true) === "4 3 1 0 1:Gap 3:Gap",
+    [rowOf(path, "Repository", "Whole repository"), rowOf(path, "Repository", "spn-sample-ts", true)].join(" | "));
+  ok("[MKT.SCRIPTS.81] Packages and Apps hold each project's counts, and a table with no foot gets none",
+    rowOf(path, "Packages", "store") === "3 3 1 0 0 2:Gap" && rowOf(path, "Apps", "web") === "0 0 0 0 0 0", [rowOf(path, "Packages", "store"), rowOf(path, "Apps", "web")].join(" | "));
+  ok("[MKT.SCRIPTS.81] a coverage report's `measuredAt` is the day it was measured, and the description ends with it",
+    /^\d{4}-\d{2}-\d{2}$/.test(written.measuredAt) && written.description.startsWith("What the tests prove. Measured ") && written.description !== OLD_DESCRIPTION, JSON.stringify([written.measuredAt, written.description]));
 }
 
 // ---------------------------------------------------------------------------- what it could not place
@@ -274,24 +280,23 @@ console.log("\n=== report refresh — a row it cannot place is printed, never gu
 {
   const root = repo({ ...sample(), ...node("packages/shelf", "MODULE_SERVER") });
   const tables = [
-    table("by-tier", "By tier", ["Runs", ...TESTS_COLUMNS], [["Unit", "one piece of code", nine(7)], ["All tiers", "", nine(7), TOTAL]]),
-    table("repo", "Repository", TESTS_COLUMNS, [["Core", "<code>01-core/</code>", nine(6)], ["spn-sample-ts", "", nine(6), TOTAL]]),
-    table("packages", "Packages", TESTS_COLUMNS, [["store", "MODULE_SERVER - unit", nine(6)], ["retired-ts", "MODULE_SERVER - unit", nine(6)], ["All 2 packages", "", nine(6), TOTAL]]),
+    table("By tier", ["Runs", ...TESTS_COLUMNS], [["UNIT", "one piece of code", nine(7)]], [["All tiers", null, nine(7)]]),
+    table("Repository", TESTS_COLUMNS, [["Core", "`01-core/`", nine(6)]], [["spn-sample-ts", null, nine(6)]]),
+    table("Packages", TESTS_COLUMNS, [["store", "MODULE_SERVER - unit", nine(6)], ["retired-ts", "MODULE_SERVER - unit", nine(6)]], [["All 2 packages", null, nine(6)]]),
   ];
-  const path = placed(root, "tests-report.html", testsPage({}, tables));
+  const path = placed(root, "tests.page.json", testsPage({}, tables));
   const ran = refresh(path);
-  const text = readFileSync(path, "utf8");
   ok("[MKT.SCRIPTS.81] a project the page has no row for is printed with its counts", /! Packages: the page has no row for `shelf`/.test(ran.out), ran.out);
   ok("[MKT.SCRIPTS.81] a row the measurement does not return is printed, and its cells are left as they were",
-    /! Packages: the row `retired-ts` is on the page, and the measurement returns no such row/.test(ran.out) && rowOf(text, "Packages", "retired-ts") === "9 9 9 9 9 9", ran.out);
+    /! Packages: the row `retired-ts` is on the page, and the measurement returns no such row/.test(ran.out) && rowOf(path, "Packages", "retired-ts") === "9 9 9 9 9 9", ran.out);
   ok("[MKT.SCRIPTS.81] a table the page does not carry is printed by its heading", /! the page has no `Apps` table/.test(ran.out), ran.out);
   ok("[MKT.SCRIPTS.81] a tier and the whole-repository row the page leaves out are printed too",
     /! By tier: the page has no row for `Journey`/.test(ran.out) && /! Repository: the page has no row for the behaviours about the whole repository/.test(ran.out), ran.out);
-  ok("[MKT.SCRIPTS.81] the rows it could place are still written", rowOf(text, "Packages", "store") === "3 3 1 1:sds-error 0 1:sds-warning" && ran.code === 0, rowOf(text, "Packages", "store"));
+  ok("[MKT.SCRIPTS.81] the rows it could place are still written", rowOf(path, "Packages", "store") === "3 3 1 1:Failure 0 1:Gap" && ran.code === 0, rowOf(path, "Packages", "store"));
 
   // A repository with no app, and a page that carries no Apps table: nothing is missing.
   const noApps = repo({ ...APPS, ...node("packages/store", "MODULE_SERVER"), ...rowsAt("01-core/01-store.md", ["COR.STORE.01", "UNIT", "PLANNED"]) });
-  const lean = refresh(placed(noApps, "tests-report.html", testsPage({}, tables.filter((one) => !one.includes('id="apps"')))));
+  const lean = refresh(placed(noApps, "tests.page.json", testsPage({}, testsTables().filter((one) => one[0].text !== "Apps"))));
   ok("[MKT.SCRIPTS.81] a table the page leaves out is not printed where the measurement has no row for it",
     lean.code === 0 && !/Apps/.test(lean.out), lean.out);
 }
@@ -302,27 +307,24 @@ console.log("\n=== report refresh — refused by name, and nothing written");
 {
   const root = repo(sample());
   for (const [type, name] of [["AUDIT", "audit"], ["CODE", "code"], ["DOCS", "docs"]]) {
-    const text = testsPage({ reportType: type, id: `spn-sample-ts-${name}-report` });
-    const path = placed(root, `${name}-report.html`, text);
+    const path = placed(root, `${name}.page.json`, testsPage({ reportType: type }));
+    const text = readFileSync(path, "utf8");
     const ran = refresh(path);
     ok(`[MKT.SCRIPTS.81] known-bad: ${name === "audit" ? "an" : "a"} \`${name}\` report is refused by name, and its page is left as it was`,
       ran.code === 1 && ran.out.includes(`\`${name}\` report`) && /several commands and a reading/.test(ran.out) && readFileSync(path, "utf8") === text, ran.out);
   }
-  const other = testsPage({ repository: "spn-another-ts" });
-  const elsewhere = placed(root, "tests-report.html", other);
-  const wrong = refresh(elsewhere);
-  ok("[MKT.SCRIPTS.81] known-bad: a page whose block names another repository is refused",
-    wrong.code === 1 && /spn-another-ts/.test(wrong.out) && readFileSync(elsewhere, "utf8") === other, wrong.out);
-  const noDigest = placed(root, "tests-report.html", testsPage().split(OLD_DIGEST).join("no digest here"));
-  const undated = refresh(noDigest);
-  ok("[MKT.SCRIPTS.81] known-bad: a page whose Measured section names no digest is refused, because the digest has nowhere to go",
-    undated.code === 1 && /digest/.test(undated.out) && readFileSync(noDigest, "utf8").includes("no digest here"), undated.out);
-  const plain = placed(root, "notes.html", "<h1>No block</h1>\n");
+  const noList = placed(root, "tests.page.json", testsPage({}, testsTables(), null));
+  const noListText = readFileSync(noList, "utf8");
+  const undated = refresh(noList);
+  ok("[MKT.SCRIPTS.81] known-bad: a page with no list under Measure again is refused, because the digest has nowhere to go",
+    undated.code === 1 && /digest/.test(undated.out) && readFileSync(noList, "utf8") === noListText, undated.out);
+  const plain = join(root, "notes.json");
+  writeFileSync(plain, '{"title":"not a report"}\n', "utf8");
   ok("[MKT.SCRIPTS.81] known-bad: a file that is not a report page is refused", refresh(plain).code === 1, refresh(plain).out);
   const USAGE = "usage: spn-devex report refresh check <page>\n       spn-devex report refresh write <page>\n";
   ok("[MKT.SCRIPTS.111] with no action the entry prints each usage line, says an action is owed, and exits 2",
     command("report", "refresh").code === 2 && command("report", "refresh").out === USAGE + "`report refresh` needs an action.\n", command("report", "refresh").out);
-  const stalePath = placed(root, "tests-report.html", testsPage());
+  const stalePath = placed(root, "tests.page.json", testsPage());
   const before = readFileSync(stalePath, "utf8");
   const bare = command("report", "refresh", stalePath);
   ok("[MKT.SCRIPTS.111] a page where the action belongs is refused with exit 2, and the page keeps every byte",
@@ -338,18 +340,8 @@ console.log("\n=== report refresh — refused by name, and nothing written");
   ok("and no refused run wrote", readFileSync(stalePath, "utf8") === before);
   const refusedCheck = checked(plain);
   ok("[MKT.SCRIPTS.169] known-bad: `check` refuses a file that is not a report page the way `write` does, with exit 1", refusedCheck.code === 1 && /not a report page/.test(refusedCheck.out), refusedCheck.out);
-  // KNOWN-BAD: a report page that links no shared stylesheet. Its tiles, its bar and its cells use the
-  // class names of its own copy, and the digest it names is stale, so a refresh would have work to do.
-  const ownCopy = testsPage().split(STYLES.stylesheet).join("<style>.side{border:1px solid} .num-cell{text-align:right}</style>")
-    .split(STYLES.script).join("").replace(/class="sds-/g, 'class="').replace(/ sds-/g, " ");
-  const unmoved = placed(root, "tests-report.html", ownCopy);
-  const kept = refresh(unmoved);
-  ok("[MKT.SCRIPTS.108] known-bad: a page that holds its own copy of the styles is refused, and the message says how to move it",
-    kept.code === 1 && kept.out.includes(OWN_COPY) && kept.out.split(OWN_COPY).length - 1 === 1 && !/wrote/.test(kept.out), kept.out);
-  ok("[MKT.SCRIPTS.108] and nothing is written: the page keeps every byte, its stale digest included",
-    readFileSync(unmoved, "utf8") === ownCopy && ownCopy.includes(OLD_DIGEST) && !ownCopy.includes("sds-"));
   const foundation = repo({ "sprepo.json": '{"type":"FOUNDATION","config":{"mtype":"FOUNDATION"}}' });
-  const none = placed(foundation, "tests-report.html", testsPage());
+  const none = placed(foundation, "tests.page.json", testsPage());
   ok("[MKT.SCRIPTS.81] known-bad: a foundation repository owes no report, so there is nothing to refresh", refresh(none).code === 1 && /FOUNDATION/.test(refresh(none).out), refresh(none).out);
 }
 

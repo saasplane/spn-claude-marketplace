@@ -85,7 +85,7 @@
    "words": {
     "org": "Atelier",
     "promise": "Teach what you know, to people who want to learn it.",
-    "legal": "© 2026 Atelier Learning Pvt. Ltd., Pune. All rights reserved.",
+    "legal": "© 2026 Atelier Learning Pvt. Ltd., Mumbai. All rights reserved.",
     "emails": [
      "teach@atelier.example",
      "support@atelier.example",
@@ -500,9 +500,9 @@
     "logosLine": "More than 1,200 teachers and 40 academies teach on Atelier, from home studios to schools of twenty.",
     "places": [
      [
-      "Pune",
-      "Koregaon Park, 2nd floor",
-      "+91 20 5550 0142",
+      "Mumbai",
+      "Lower Parel, 2nd floor",
+      "+91 22 5550 0142",
       "Monday to Friday, 9:00 to 18:00"
      ],
      [
@@ -592,7 +592,7 @@
      ],
      "COMPANY_ABOUT": [
       "We build the studio we wanted as teachers",
-      "Atelier began in Pune in 2022, when two teachers tired of running classes from a spreadsheet. Forty-two of us now build it.",
+      "Atelier began in Mumbai in 2022, when two teachers tired of running classes from a spreadsheet. Forty-two of us now build it.",
       "Meet the team",
       "Read our values"
      ],
@@ -604,7 +604,7 @@
      ],
      "COMPANY_CONTACT": [
       "Talk to a person",
-      "Write to teacher success, support or the press team, or visit us in Pune or Bengaluru. We reply within one working day.",
+      "Write to teacher success, support or the press team, or visit us in Mumbai or Bengaluru. We reply within one working day.",
       "Send a message",
       "See our offices"
      ],
@@ -657,14 +657,14 @@
       "Meet the team"
      ],
      "CAREER_JOBS": [
-      "Three open roles, Pune and Bengaluru",
+      "Three open roles, Mumbai and Bengaluru",
       "An engineer, a designer and a teacher-success lead. Read what each does and apply in ten minutes.",
       "See all roles",
       "Read our culture"
      ],
      "CAREER_JOB": [
       "Senior engineer, payouts",
-      "Own how every sale becomes a teacher’s payout on the 5th. Full time in Pune, ₹38 to ₹52 lakh and equity.",
+      "Own how every sale becomes a teacher’s payout on the 5th. Full time in Mumbai, ₹38 to ₹52 lakh and equity.",
       "Apply now",
       "Save this role"
      ],
@@ -785,7 +785,7 @@
      [
       "Senior engineer, payouts",
       "Engineering",
-      "Pune",
+      "Mumbai",
       "Full time"
      ],
      [
@@ -797,7 +797,7 @@
      [
       "Teacher success lead",
       "Teacher success",
-      "Pune",
+      "Mumbai",
       "Full time"
      ],
      [
@@ -809,7 +809,7 @@
      [
       "Finance analyst",
       "Finance",
-      "Pune",
+      "Mumbai",
       "Full time"
      ],
      [
@@ -823,7 +823,7 @@
      [
       "2022",
       "Two teachers, one spreadsheet",
-      "Ravi Shah and Devika Rao start Atelier in Pune after running their own classes from a sheet of who paid."
+      "Ravi Shah and Devika Rao start Atelier in Mumbai after running their own classes from a sheet of who paid."
      ],
      [
       "2023",
@@ -896,7 +896,7 @@
       "workshop-booking": "drawings/screen-workshop-booking.svg"
      },
      "places": {
-      "Pune": "drawings/office-pune.svg",
+      "Mumbai": "drawings/office-mumbai.svg",
       "Bengaluru": "drawings/office-bengaluru.svg"
      }
     },
@@ -1129,7 +1129,7 @@
    "words": {
     "org": "Atelier",
     "promise": "Courses and live workshops from teachers who do the work.",
-    "legal": "© 2026 Atelier Learning Pvt. Ltd., Pune. Prices include GST.",
+    "legal": "© 2026 Atelier Learning Pvt. Ltd., Mumbai. Prices include GST.",
     "emails": [
      "hello@atelier.example",
      "support@atelier.example",
@@ -1789,7 +1789,7 @@
    "words": {
     "org": "Atelier",
     "promise": "Help for learners and teachers, in plain words.",
-    "legal": "© 2026 Atelier Learning Pvt. Ltd., Pune.",
+    "legal": "© 2026 Atelier Learning Pvt. Ltd., Mumbai.",
     "emails": [
      "support@atelier.example",
      "teach@atelier.example",
@@ -2098,8 +2098,7 @@
     "marks": [],
     "logosLine": "",
     "places": [
-     [
-      "Pune",
+     ["Mumbai",
       "Support, 9:00 to 21:00 IST"
      ],
      [

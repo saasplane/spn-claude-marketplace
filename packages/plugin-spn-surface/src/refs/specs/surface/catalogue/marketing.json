@@ -1613,6 +1613,159 @@
         "level": "LAST"
       },
       {
+        "code": "BLOG_AUTHOR",
+        "title": "Blog author",
+        "description": "Who this author is → the pieces they wrote",
+        "guidance": {
+          "for": {
+            "persons": [
+              "VISITOR"
+            ]
+          },
+          "chooseWhen": "one author of the blog: the profile with the banner, then every piece they wrote",
+          "notWhen": [
+            {
+              "condition": "The reader asks for the blog as a whole, the led piece first",
+              "instead": "BLOG_HOME"
+            },
+            {
+              "condition": "One piece, read whole",
+              "instead": "BLOG_TOPIC"
+            },
+            {
+              "condition": "Every author of the blog",
+              "instead": "BLOG_AUTHOR_INDEX"
+            }
+          ],
+          "rules": [],
+          "why": "the developer, 2026-12-10: the BLOG_ set gains an author page and a page of every author"
+        },
+        "config": {
+          "mtype": "PAGES"
+        },
+        "units": [
+          {
+            "unit": null,
+            "part": null,
+            "role": "layoutKinds",
+            "props": {
+              "value": "the category layouts"
+            }
+          }
+        ],
+        "placement": {
+          "level": "LAST",
+          "head": "the author's head: the profile with the banner, the name, a line and the links the author keeps",
+          "results": "every piece the author wrote in BROWSE_RESULTS, newest first, with the count line, and a message with the way back where nothing is found",
+          "postCard": "a post's card: its cover, its topic, its title, a line, and its reading time"
+        },
+        "style": {
+          "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
+          "fill": {
+            "default": "BASE",
+            "readingChanges": "DEFAULT",
+            "closingCall": "PRIMARY",
+            "hero": "NONE"
+          },
+          "alternateByTurn": false,
+          "sizeStrongest": "LG",
+          "onward": "THE_GROUPS_OWN_LINK_FIRST",
+          "emphasisPerSection": "ONE"
+        },
+        "status": "BUILT",
+        "order": [
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
+          {
+            "kind": "BROWSE_RESULTS",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
+        ],
+        "level": "LAST"
+      },
+      {
+        "code": "BLOG_AUTHOR_INDEX",
+        "title": "Blog authors",
+        "description": "Who writes here → every author of the blog",
+        "guidance": {
+          "for": {
+            "persons": [
+              "VISITOR"
+            ]
+          },
+          "chooseWhen": "every author of the blog: the head, then each author in a grid",
+          "notWhen": [
+            {
+              "condition": "One author and the pieces they wrote",
+              "instead": "BLOG_AUTHOR"
+            },
+            {
+              "condition": "The reader wants the blog as a whole",
+              "instead": "BLOG_HOME"
+            },
+            {
+              "condition": "The reader types words to find a piece",
+              "instead": "BLOG_SEARCH"
+            }
+          ],
+          "rules": [],
+          "why": "the developer, 2026-12-10: the BLOG_ set gains an author page and a page of every author"
+        },
+        "config": {
+          "mtype": "PAGES"
+        },
+        "units": [
+          {
+            "unit": null,
+            "part": null,
+            "role": "layoutKinds",
+            "props": {
+              "value": "the category layouts"
+            }
+          }
+        ],
+        "placement": {
+          "level": "LAST",
+          "head": "the head of the authors page: the title and a line",
+          "grid": "every author of the blog as a grid of READ_AUTHOR, each opening BLOG_AUTHOR"
+        },
+        "style": {
+          "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
+          "fill": {
+            "default": "BASE",
+            "readingChanges": "DEFAULT",
+            "closingCall": "PRIMARY",
+            "hero": "NONE"
+          },
+          "alternateByTurn": false,
+          "sizeStrongest": "LG",
+          "onward": "THE_GROUPS_OWN_LINK_FIRST",
+          "emphasisPerSection": "ONE"
+        },
+        "status": "BUILT",
+        "order": [
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
+          {
+            "kind": "READ_AUTHOR",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
+        ],
+        "level": "LAST"
+      },
+      {
         "code": "BLOG_SEARCH",
         "title": "Blog search",
         "description": "The words searched → how many matches → each match, by kind",

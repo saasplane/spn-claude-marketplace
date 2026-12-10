@@ -2,7 +2,7 @@
 // with a bare repository as its `origin` — never the real one. Every case builds its own pair, so no
 // case reads what another left behind (RULE.DEVEX.AGENT.110).
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -204,6 +204,42 @@ console.log("\n=== prepare refuses a book with a parenthesis that does not read"
     const result = f.release("prepare", "0.76.0");
     ok("[MKT.SCRIPTS.211] the release stops and names the fault", result.status !== 0 && /RULE\.DEVEX\.AGENT\.113 \u2014 names no level/.test(said(result)), said(result));
     ok("[MKT.SCRIPTS.211] the manifests are restored", f.versionOf("spn-devex") === "0.75.0");
+  } finally { f.cleanup(); }
+}
+
+console.log("\n=== prepare reads the book before it writes the version or builds anything");
+{
+  const f = fixture();
+  try {
+    const dir = join(f.work, "packages", "plugin-spn-devex", "src", "dist", "commands", "restates");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "check.mjs"),
+      'export const findBook = () => "/book";\n' +
+      'export const writeRulesIndex = () => ({ commit: "abc", rules: 1, written: [], faults: ["x.md:3: RULE.DEVEX.AGENT.113 \u2014 names no level"] });\n', "utf8");
+    f.git(f.work, "add", "-A");
+    f.git(f.work, "commit", "-q", "-m", "a stub restates bundle");
+    const result = f.release("prepare", "0.76.0");
+    ok("[MKT.SCRIPTS.211] a book that does not read is refused before the version is written", result.status !== 0 && !/wrote 0\.76\.0/.test(said(result)), said(result));
+    ok("[MKT.SCRIPTS.211] the build never ran", !existsSync(join(f.work, "packages", "plugin-spn-devex", "src", "dist", "cli.mjs")));
+    ok("[MKT.SCRIPTS.211] the tree is as it was found", f.git(f.work, "status", "--porcelain") === "");
+  } finally { f.cleanup(); }
+}
+
+console.log("\n=== prepare with no restates bundle reads the book through the source");
+{
+  const f = fixture();
+  try {
+    const dir = join(f.work, "packages", "plugin-spn-devex", "src", "scripts", "commands", "restates");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "check.ts"),
+      'export const findBook = (_argument: string | undefined, _root: string): string | null => "/book";\n' +
+      'export const writeRulesIndex = (_book: string, _root: string): { faults: string[] } => ({ faults: ["y.md:9: RULE.DEVEX.AGENT.114 \u2014 names no level"] });\n', "utf8");
+    f.git(f.work, "add", "-A");
+    f.git(f.work, "commit", "-q", "-m", "a restates source");
+    const result = f.release("prepare", "0.76.0");
+    ok("[MKT.SCRIPTS.211] the fault is named from the source, with no bundle built", result.status !== 0 && /RULE\.DEVEX\.AGENT\.114 \u2014 names no level/.test(said(result)), said(result));
+    ok("[MKT.SCRIPTS.211] the version is not written and nothing is built", f.versionOf("spn-devex") === "0.75.0"
+      && !existsSync(join(f.work, "packages", "plugin-spn-devex", "src", "dist", "cli.mjs")));
   } finally { f.cleanup(); }
 }
 

@@ -3,20 +3,20 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-      "seen": "7c331d56"
+      "seen": "a85800f0"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "f49beed6"
+      "seen": "13f5158a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "74fef39c"
+      "seen": "21d5f0db"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "The agent is updated first, and reloaded before anything runs",
-      "seen": "fe0f7078"
+      "seen": "76fa33f5"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -31,22 +31,22 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "section": "Two dot-homes",
-      "seen": "590d5d7b"
+      "seen": "98c39382"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "section": "The state file has a node for each owner",
-      "seen": "e46a5048"
+      "seen": "e68250f5"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "section": "The worktree set",
-      "seen": "370c0e4c"
+      "seen": "91d6dde8"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
       "section": "When an edit becomes behaviour",
-      "seen": "9daf8456"
+      "seen": "6eb0cc3d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
@@ -56,12 +56,12 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
       "section": "Restatement discipline",
-      "seen": "49201c87"
+      "seen": "20f00be8"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "section": "DevEx Workspace — One Window, Laws by Declaration",
-      "seen": "f1fd8953"
+      "seen": "ce26465b"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",

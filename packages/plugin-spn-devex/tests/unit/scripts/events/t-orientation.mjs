@@ -456,7 +456,7 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
   // THE 🤖 LINE GREETS BY NAME AS THE HEADING DOES, so the body is built for the name a case runs under (DEC.DEVEX.AGENT.105).
   const PARTNER_SENTENCE = "And I speak for every partner who builds on SaaS Plane, so nothing we change breaks them without a version and a way across.";
   const body = (name = null, builder = false) => [
-    "*The AI-native, DevEx-first Foundation for Building and Launching Secure, Scalable, Compliance-ready SaaS Platforms.*",
+    "*The AI-native, DevEx-first Foundation for Building and Launching Secure, Scalable, Compliance-ready SaaS Products.*",
     "\n&nbsp;\n",
     `🤖 **I'm your DevEx agent${name ? `, ${name}` : ""}.** Think of me as the teammate who has read every standard in this workspace, so your time goes to the product.`,
     "\n&nbsp;\n",

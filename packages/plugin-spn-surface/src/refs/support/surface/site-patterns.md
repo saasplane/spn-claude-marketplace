@@ -11,7 +11,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
-      "seen": "4c4b8bcf"
+      "seen": "8f11db23"
     }
   ]
 }
@@ -80,7 +80,7 @@ The order matters. A grid of things that each open a page is `EXPLAIN_CATEGORIES
 - **The search of a site is a `DSSearchBar`, and the head of a page of results is the same bar folded.** The bar stands in `INTRO_HERO` or `BROWSE_SEARCH` with its fields, and tabs by vertical are its `scopes`; folded, it is one line that keeps the words asked, with the count of what answers them: the search head of `BLOG_SEARCH`, `DOCS_SEARCH`, `GUIDE_SEARCH`, `HELP_SEARCH` and `MARKET_SEARCH`. The search of one list is a `DSFilterBar`, not this bar.
 - **A checkout's payment step offers the ways of paying the site chooses to offer, and says where a payment stands.** A payment that failed comes back to the step as the case `FAILED` of `ACTION_CHECKOUT`, with what went wrong and the details kept, and never charges twice; a payment still on its way is the case `PENDING` of `ACTION_CONFIRMATION`, which says nothing is confirmed yet.
 - **A category is the page of its records, at any depth, and a search is the page of its results.** `MARKET_CATEGORY` and `MARKET_SEARCH` each end on the results section, `BROWSE_RESULTS`, so neither takes a separate Listing page.
-- **A results section's facets, where there are more than four filters, stand in a rail at the start of a desktop**: the aside of a `DSPageFrameAside` at `asidePlacement` `START` and `asideWidth` `NARROW`, 256 px, with the records in the main part, so the page writes no row of its own and the rail folds by its place as every frame does. On a tablet and a phone a Filters button opens the same facets in a sheet.
+- **A results section's facets, where there are more than four filters, stand in a rail at the start of a desktop**: the aside of a `DSPageFrameAside` with an `asideColumn` of `placement` `START` and the width `NARROW` of `DS_COLUMN_WIDTH`, 256 px, with the records in the main part, so the page writes no row of its own and the rail folds by its place as every frame does. On a tablet and a phone a Filters button opens the same facets in a sheet, with a button that shows the results, and the sort is a button of its own. `DSDataFilters` draws both: the bar as its row, the facets as its rail (`orientation` `VERTICAL`), with the counts of a `SPDataFacet` beside the choices.
 - **A help centre always draws `DSBreadcrumb` under the bar, one link for each level above the page and the page itself unlinked, and so does any site whose bar does not list its groups or that runs deeper than three levels** (`RULE.SUPPORT.SURFACE.598` · MUST · skill:spn-surface/design). Any other site may draw none.
 
 ## The kinds of page of a marketplace — 🔮

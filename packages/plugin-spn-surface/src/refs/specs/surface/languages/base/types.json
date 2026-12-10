@@ -356,6 +356,185 @@
      "ratio": "16:9"
     }
    ]
+  },
+  {
+   "type": "Article",
+   "file": "articles",
+   "medium": "NONE",
+   "roles": {
+    "title": "title",
+    "line": "line",
+    "owner": "author",
+    "date": "updated",
+    "state": "category"
+   },
+   "required": [
+    "key",
+    "site",
+    "category",
+    "folder",
+    "title"
+   ],
+   "derived": [
+    "the categories and folders of each site",
+    "the articles of a folder",
+    "a page's reading time when its sections are shown"
+   ],
+   "neededBy": [
+    "the Help pages of DSArtifactSitePage",
+    "the Guides pages of DSArtifactSitePage",
+    "the Docs pages of DSArtifactSitePage",
+    "DSCodeView's cases for the Docs code blocks"
+   ]
+  },
+  {
+   "type": "Release",
+   "file": "releases",
+   "medium": "NONE",
+   "roles": {
+    "title": "title",
+    "line": "line",
+    "state": "version",
+    "date": "date"
+   },
+   "required": [
+    "version",
+    "date",
+    "title",
+    "changes"
+   ],
+   "derived": [
+    "the count of each kind of change",
+    "the newest release"
+   ],
+   "neededBy": [
+    "the changelog page of DSArtifactSitePage",
+    "DSArtifactReleaseItem and DSArtifactChangeGroups"
+   ]
+  },
+  {
+   "type": "Enrolment",
+   "file": "enrolments",
+   "medium": "NONE",
+   "roles": {
+    "title": "item",
+    "owner": "person",
+    "price": "paid",
+    "date": "date",
+    "state": "status"
+   },
+   "required": [
+    "key",
+    "person",
+    "item",
+    "date",
+    "paid",
+    "status",
+    "plan"
+   ],
+   "derived": [
+    "enrolments each week",
+    "revenue each week",
+    "a teacher's learners",
+    "refund rate"
+   ],
+   "neededBy": [
+    "DSDataTable's cases",
+    "DSChart's cases",
+    "DASHBOARD records and reports",
+    "PORTAL my learning"
+   ]
+  },
+  {
+   "type": "Invoice",
+   "file": "invoices",
+   "medium": "NONE",
+   "roles": {
+    "title": "number",
+    "owner": "org",
+    "price": "amount",
+    "date": "issued",
+    "state": "status"
+   },
+   "required": [
+    "key",
+    "number",
+    "org",
+    "plan",
+    "period",
+    "issued",
+    "due",
+    "amount",
+    "status"
+   ],
+   "derived": [
+    "what an org owes",
+    "days overdue",
+    "billing totals for a period"
+   ],
+   "neededBy": [
+    "DSDataTable's cases",
+    "DASHBOARD billing",
+    "SETUP_COMPARE of plans"
+   ]
+  },
+  {
+   "type": "Ticket",
+   "file": "tickets",
+   "medium": "NONE",
+   "roles": {
+    "title": "subject",
+    "owner": "person",
+    "date": "opened",
+    "state": "status"
+   },
+   "required": [
+    "key",
+    "number",
+    "person",
+    "subject",
+    "opened",
+    "status",
+    "priority",
+    "assignee",
+    "channel"
+   ],
+   "derived": [
+    "open tickets for each assignee",
+    "tickets for each priority"
+   ],
+   "neededBy": [
+    "DSDataTable's cases",
+    "DSBadge's cases for status and priority",
+    "the support console of DASHBOARD"
+   ]
+  },
+  {
+   "type": "Notification",
+   "file": "notifications",
+   "medium": "NONE",
+   "roles": {
+    "title": "text",
+    "owner": "person",
+    "date": "date",
+    "state": "kind"
+   },
+   "required": [
+    "key",
+    "person",
+    "date",
+    "kind",
+    "text",
+    "link"
+   ],
+   "derived": [
+    "unread count",
+    "a person's notifications grouped by day"
+   ],
+   "neededBy": [
+    "DSList's cases",
+    "the bell of DASHBOARD and PORTAL"
+   ]
   }
  ]
 }

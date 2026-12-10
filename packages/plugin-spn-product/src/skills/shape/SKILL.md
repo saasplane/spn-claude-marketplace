@@ -68,3 +68,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 - **A workspace repository starts from one fixed set of files written by the scaffold command, and the command never overwrites a file already there.** (`RULE.SUPPORT.PRODUCT.023` · MUST · skill:spn-product/shape)
 - **Work is tracked through a provider. GitHub issues and projects come first, and any other tracker is added behind the same seat.** (`RULE.SUPPORT.PRODUCT.026` · MUST · skill:spn-product/shape)
 - **A page names no tracker's own words above the provider line.** (`RULE.SUPPORT.PRODUCT.027` · MUST · skill:spn-product/shape)
+- **Each kind of product page has one seat in the workspace repository, and a product is an area in every seat.** (`RULE.SUPPORT.PRODUCT.029` · MUST · skill:spn-product/shape)
+- **The workspace repository keeps one list of people, in `personas.md`, and a code repository names only people from that list.** (`RULE.SUPPORT.PRODUCT.030` · MUST · skill:spn-product/shape)
+- **A journey is written on the face of `03-behaviors/` in the workspace repository, and each of its steps links the promise it reaches.** (`RULE.SUPPORT.PRODUCT.031` · MUST · skill:spn-product/shape)
+- **A requirement is a story of who can do what and sees what, and it is written as planned behaviour rows in `03-behaviors/<domain>/`, with Sees as its acceptance.** (`RULE.SUPPORT.PRODUCT.032` · MUST · skill:spn-product/shape)

@@ -11,8 +11,8 @@
 //     npm run release:plugins -- tag                  print the five tags the release would cut
 //     npm run release:plugins -- tag --push           cut them, push them, read them back
 //
-// PREPARE refuses a dirty tree, a version that is not `X.Y.Z`, and one not above the newest `vX.Y.Z`
-// tag on `origin`, read by number as Support reads it. It writes the version into every manifest
+// PREPARE refuses a dirty tree, a version that is not `X.Y.Z`, one not above the newest `vX.Y.Z`
+// tag on `origin`, read by number as Support reads it, and a book whose parentheses do not read, checked before anything is written. It writes the version into every manifest
 // the listing names (the field only, every other byte kept), runs `build:plugins` and the whole
 // test run, and commits the manifests and any rebuilt `dist/` by path. It pushes nothing: the commit
 // travels by the usual PRs, to `develop` and then to `main`.
@@ -35,7 +35,8 @@
 // The repository is the one the command runs in — `npm run` runs it at the marketplace root.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { touchesProposalSurface } from "./lib/proposal-cases.mjs";
@@ -77,13 +78,39 @@ function run(root, command, args) {
   execFileSync(command, args, { cwd: root, stdio: "inherit" });
 }
 
-/** The faults of the book beside this checkout, read through the built restates bundle; none where there is no book. */
+/**
+ * The restates module the book is read through: the bundle the checkout holds where it holds one, else the source bundled the
+ * way the build bundles it (`bundle`, `node`, `esm`, `node22`) into a folder of its own, so the check can run before any build.
+ * Null where the checkout holds neither.
+ */
+async function restatesModule(root) {
+  const plugin = join(root, "packages", "plugin-spn-devex", "src");
+  const bundle = join(plugin, "dist", "commands", "restates", "check.mjs");
+  if (existsSync(bundle)) return import(pathToFileURL(bundle).href);
+  const entry = join(plugin, "scripts", "commands", "restates", "check.ts");
+  if (!existsSync(entry)) return null;
+  const esbuild = await import("esbuild");
+  const folder = mkdtempSync(join(tmpdir(), "restates-"));
+  try {
+    const outfile = join(folder, "check.mjs");
+    await esbuild.build({ entryPoints: [entry], outfile, bundle: true, platform: "node", format: "esm", target: "node22", logLevel: "silent" });
+    return await import(pathToFileURL(outfile).href);
+  } finally { rmSync(folder, { recursive: true, force: true }); }
+}
+
+/**
+ * The faults of the book beside this checkout, read through the restates module; none where there is none or no book. Reading the
+ * book writes its rules index, so where the book has a fault the files that write changed are put back, and a refusal leaves
+ * the tree as it found it.
+ */
 async function bookFaults(root) {
-  const bundle = join(root, "packages", "plugin-spn-devex", "src", "dist", "commands", "restates", "check.mjs");
-  if (!existsSync(bundle)) return [];
-  const { findBook, writeRulesIndex } = await import(pathToFileURL(bundle).href);
-  const book = findBook(undefined, root);
-  return book === null ? [] : writeRulesIndex(book, root).faults;
+  const restates = await restatesModule(root);
+  if (restates === null) return [];
+  const book = restates.findBook(undefined, root);
+  if (book === null) return [];
+  const { faults, written = [] } = restates.writeRulesIndex(book, root);
+  if (faults.length > 0 && written.length > 0) git(root, ["checkout", "--", ...written]);
+  return faults;
 }
 
 /** The paths changed since the newest release, or null where that release's tag is not in this checkout (then the cases run). */
@@ -101,6 +128,13 @@ async function prepare(root, version, skipReason = null, allSuites = false) {
     throw new Refusal(`${version} is not above the newest release, v${newest} — choose a number above it`);
   }
 
+  // A book with a parenthesis that does not read is never released: the rules index would leave that rule out. It is read first,
+  // so a refusal comes before the version is written or anything is built.
+  const faults = await bookFaults(root);
+  if (faults.length > 0) {
+    throw new Refusal(`the book holds ${faults.length} parenthes(es) that do not read — nothing is written, built or committed:\n${faults.join("\n")}`);
+  }
+
   const plugins = listedPlugins(root);
   for (const plugin of plugins) {
     const path = join(root, plugin.manifest);
@@ -115,12 +149,6 @@ async function prepare(root, version, skipReason = null, allSuites = false) {
   } catch {
     restore();
     throw new Refusal("the build or the tests failed — the manifests are restored and nothing is committed");
-  }
-  // A book with a parenthesis that does not read is never released: the rules index would leave that rule out.
-  const faults = await bookFaults(root);
-  if (faults.length > 0) {
-    restore();
-    throw new Refusal(`the book holds ${faults.length} parenthes(es) that do not read — the manifests are restored and nothing is committed:\n${faults.join("\n")}`);
   }
   try {
     rmSync(greenFile(root, "summary"), { force: true });

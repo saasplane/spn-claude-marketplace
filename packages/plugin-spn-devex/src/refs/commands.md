@@ -132,9 +132,9 @@ spn-devex presence show [--json] — presence as read now: the state, how it was
 
 spn-devex presence watching [--said "<words>"] — record that the developer is watching this session from elsewhere, with the words that said so
 
-spn-devex report refresh check <page> — measure a coverage or a tests report again and print each number a write would put on its page, beside the one the page holds
+spn-devex report refresh check <page> — measure a coverage or a tests report again and print each number a write would put on its page file, beside the one the page holds
 
-spn-devex report refresh write <page> — measure a coverage or a tests report again and write the numbers into its page
+spn-devex report refresh write <page> — measure a coverage or a tests report again and write the numbers into its page file
 
 spn-devex restates check [<book>] — all four spn:restates kinds at once, plugins against the book — the release gate
 

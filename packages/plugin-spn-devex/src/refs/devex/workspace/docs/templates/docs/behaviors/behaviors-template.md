@@ -1,0 +1,31 @@
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § What — behaviors · 02-document.md § Personas are one table per repository · doc-sets.md § What each seat holds
+     This file carries rules it does not own. The chapter above is the source of truth.
+     A rule change is edited there first, then here, in the same change. Never add a rule here.
+     restate-drift.ts reports this copy when its source moves. -->
+<!-- ONE BEHAVIOURS FILE: the rows of one topic, in `docs/03-behaviors/<domain>/<name>.md`, beside the construct of the same
+     number. An author writes it by hand. In a foundation a row is a promise: `Type` reads `PROMISE` and there is no
+     status. A built repository adds the cells its chapter names, and this template shows the foundation's five.
+     Placeholders: {{Topic}} the construct's name · {{ID_PREFIX}} the domain that would have to change if the behaviour
+     changed · {{TOPIC}} the topic in capitals · {{LENS}} the lenses · {{Persona}} a row of `personas.md`. -->
+<!-- spn:doc
+{
+  "id": "behaviors-{{domain}}-{{name}}",
+  "title": "{{Topic}} — What It Promises",
+  "lenses": ["{{LENS}}"],
+  "status": "PLANNING",
+  "summary": "{{One sentence: the promises this topic makes.}}",
+  "keywords": []
+}
+-->
+
+# {{Topic}} — What It Promises
+
+`For: {{Persona}} · {{Persona}}` · `Status: 🔮 PLANNING`
+
+[{{Construct}}]({{relative path to the construct file}}.md) makes the promises listed below. Each row says what somebody can do and what they see when they do it.
+
+<!-- One table, one row for each promise. Every `Who` resolves to a persona in `03-behaviors/personas.md`. Every noun
+     resolves to the glossary. A file with no rows is honest wherever the product is not built. -->
+| Id | Who | Does | Sees | Type |
+| --- | --- | --- | --- | --- |
+| {{ID_PREFIX}}.{{TOPIC}}.01 | {{Persona}} | {{what they can do}} | {{what they see when they do it}} | PROMISE |

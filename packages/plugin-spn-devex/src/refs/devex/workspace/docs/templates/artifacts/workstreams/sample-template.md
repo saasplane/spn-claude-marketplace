@@ -1,0 +1,40 @@
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The surface preview · § The templates — the pages, and the two seat files behind them
+     This file carries rules it does not own. The chapter above is the source of truth.
+     A rule change is edited there first, then here, in the same change. Never add a rule here.
+     restate-drift.ts reports this copy when its source moves. -->
+<!-- A SAMPLE PAGE: one page of a design language's samples, in the language's own sub-area of a workstream,
+     at areas/<workstream folder>/areas/<language>/pages/<category>/<kind>.page.json, a SAMPLE page. Its
+     trees and assets sit in that sub-area's assets/. The finished example is the plugin's sample,
+     artifacts/samples/workstreams/areas/001-structured-scorecards/areas/dl-brightpath/pages/marketing/cards.page.json.
+     Placeholders: {{KIND}} the kind of unit the page samples, such as "Cards" · {{CATEGORY}} the surface
+     category · {{CASE}} one case of the kind, by its code. -->
+# Sample page
+
+## Head
+
+<!-- Fields of the page file. The site's page unit draws them: the trail, the design language above the
+     title, and the title. Never write them as blocks. -->
+
+| Field | Holds |
+| --- | --- |
+| `title` | {{KIND}} |
+| `description` | which units of the {{CATEGORY}} category the page samples, in one sentence |
+
+## Collect
+
+<!-- Read these before writing. A sample shows the live page's composition; it never invents a case. -->
+
+| Read | Gives |
+| --- | --- |
+| the design language's `spdl.json` and `samples.json` | the kinds it picks, and each kind's cases |
+| the language's `data/` and `assets/` | the words and the media each case shows |
+| the catalogue's kind | the cases a kind has, and their codes |
+
+## Body
+
+<!-- The body's blocks, in order: one part for each case. -->
+
+### Each case
+
+<!-- Heading: {{CASE}}, level 2. Blocks: a SURFACE_PREVIEW of the case's tree, from the sub-area's assets/;
+     a FILE where the reader downloads the case. Reader gets: the case as it will look, with its notes. -->
