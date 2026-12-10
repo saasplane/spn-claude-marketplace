@@ -1,0 +1,41 @@
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/09-registers.md § How a decisions register is laid out · § Writing a row · § What the pocket holds
+     This file carries rules it does not own. The chapter above is the source of truth.
+     A rule change is edited there first, then here, in the same change. Never add a rule here.
+     restate-drift.ts reports this copy when its source moves. -->
+<!-- ONE DECISIONS REGISTER: `docs/registers/decisions.md` on a governing node. It keeps only what a chapter cannot hold: a
+     choice weighed against another, a reversal, and a conflict between the book and the code. A person decides a row; the
+     agent drafts it. Naming and conformance registers are not covered here.
+     Placeholders: {{NODE}} the node the register governs · {{AREA}} and {{DOMAIN}} the place, in capitals and without
+     numbers (in a repository that is not the foundation, `{{DOMAIN}}` and its group) · {{NNN}} the zero-padded number
+     from `spn-devex docs id next` · {{YYYY-MM}} the month it was decided. -->
+<!-- spn:doc
+{
+  "id": "decisions",
+  "title": "Decision Register — {{NODE}}",
+  "lenses": ["ARCHITECT"],
+  "status": "DONE",
+  "summary": "{{One sentence: what this register holds for the node.}}",
+  "keywords": []
+}
+-->
+
+# Decision Register — {{NODE}}
+
+`For: Architect` · `Status: ✅ DONE`
+
+{{One paragraph: which node this register governs and what lands in it.}}
+
+<!-- Open cards come first, each in a section of its own, each headed with the id its row will take, carrying context, the
+     real options and a recommendation. The chapter names no heading for that section, so none is written here. A card
+     compresses to a row the moment it is decided. -->
+
+## {{AREA}}.{{DOMAIN}}
+<!-- One section per place, in the order of the construct tree, rows in number order. A place with no rows has no section.
+     The id is the row's first cell. The decision is the ruling and nothing else, one ruling to a row. Why is the reason it
+     was needed. A row states present truth and names no surface. -->
+| # | Decision | Why | Date |
+| --- | --- | --- | --- |
+| DEC.{{AREA}}.{{DOMAIN}}.{{NNN}} | {{the ruling, in bold: what is now true}} | {{the reason it was needed}} | {{YYYY-MM}} |
+
+<!-- Parked items come last, in a section of their own, each holding a position and the trigger that reopens it. The
+     chapter names no heading for that section, so none is written here. -->

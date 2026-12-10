@@ -26,6 +26,14 @@
     "banner": null,
     "blocks": [
       {
+        "mtype": "HEADING",
+        "id": "summary",
+        "level": 2,
+        "text": "Summary",
+        "padding": null,
+        "look": null
+      },
+      {
         "mtype": "FACTS",
         "padding": null,
         "look": null,
@@ -41,8 +49,45 @@
             "label": "Suites",
             "text": "212 passing, 0 failing",
             "textParts": null
+          },
+          {
+            "mtype": "TEXT",
+            "label": "Behaviours proved",
+            "text": "69 of 71",
+            "textParts": null
           }
         ]
+      },
+      {
+        "mtype": "CALLOUT",
+        "padding": null,
+        "look": null,
+        "callout": "WARNING",
+        "title": "Top gaps",
+        "text": null,
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Calibration has no tests because it is not built. Bulk moves are not yet proved.",
+            "style": null
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "findings",
+        "level": 2,
+        "text": "Findings",
+        "padding": null,
+        "look": null
+      },
+      {
+        "mtype": "HEADING",
+        "id": "repository",
+        "level": 3,
+        "text": "Repository",
+        "padding": null,
+        "look": null
       },
       {
         "mtype": "TABLE",
@@ -52,21 +97,21 @@
         "columns": [
           {
             "code": "c1",
-            "title": "Domain",
+            "title": "Name",
             "align": null,
             "width": null,
             "wrap": null
           },
           {
             "code": "c2",
-            "title": "Proved",
+            "title": "Behaviours",
             "align": null,
             "width": null,
             "wrap": null
           },
           {
             "code": "c3",
-            "title": "Not yet proved",
+            "title": "Proved",
             "align": null,
             "width": null,
             "wrap": null
@@ -83,7 +128,7 @@
               "blocks": []
             },
             {
-              "text": "41 behaviours",
+              "text": "43",
               "textParts": null,
               "colSpan": null,
               "description": null,
@@ -91,7 +136,7 @@
               "blocks": []
             },
             {
-              "text": "Bulk moves",
+              "text": "41",
               "textParts": null,
               "colSpan": null,
               "description": null,
@@ -109,7 +154,7 @@
               "blocks": []
             },
             {
-              "text": "28 behaviours",
+              "text": "28",
               "textParts": null,
               "colSpan": null,
               "description": null,
@@ -117,7 +162,7 @@
               "blocks": []
             },
             {
-              "text": "Calibration",
+              "text": "28",
               "textParts": null,
               "colSpan": null,
               "description": null,
@@ -126,23 +171,438 @@
             }
           ]
         ],
-        "foot": [],
+        "foot": [
+          [
+            {
+              "text": "Total",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "71",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "69",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
         "isStriped": null,
         "size": null,
         "stickyColumns": null
       },
       {
-        "mtype": "CALLOUT",
+        "mtype": "HEADING",
+        "id": "apps",
+        "level": 3,
+        "text": "Apps",
+        "padding": null,
+        "look": null
+      },
+      {
+        "mtype": "TABLE",
         "padding": null,
         "look": null,
-        "callout": "WARNING",
-        "title": "Not yet proved",
-        "text": null,
-        "textParts": [
+        "caption": null,
+        "columns": [
           {
-            "mtype": "TEXT",
-            "text": "Calibration has no tests because it is not built.",
-            "style": null
+            "code": "c1",
+            "title": "Name",
+            "align": null,
+            "width": null,
+            "wrap": null
+          },
+          {
+            "code": "c2",
+            "title": "Behaviours",
+            "align": null,
+            "width": null,
+            "wrap": null
+          },
+          {
+            "code": "c3",
+            "title": "Proved",
+            "align": null,
+            "width": null,
+            "wrap": null
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Pipeline web",
+              "textParts": null,
+              "colSpan": null,
+              "description": "APP_WEB",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "43",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "41",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "text": "Scoring web",
+              "textParts": null,
+              "colSpan": null,
+              "description": "APP_WEB",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "28",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "28",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": [
+          [
+            {
+              "text": "Total",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "71",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "69",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "isStriped": null,
+        "size": null,
+        "stickyColumns": null
+      },
+      {
+        "mtype": "HEADING",
+        "id": "packages",
+        "level": 3,
+        "text": "Packages",
+        "padding": null,
+        "look": null
+      },
+      {
+        "mtype": "TABLE",
+        "padding": null,
+        "look": null,
+        "caption": null,
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Name",
+            "align": null,
+            "width": null,
+            "wrap": null
+          },
+          {
+            "code": "c2",
+            "title": "Behaviours",
+            "align": null,
+            "width": null,
+            "wrap": null
+          },
+          {
+            "code": "c3",
+            "title": "Proved",
+            "align": null,
+            "width": null,
+            "wrap": null
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Scorecard core",
+              "textParts": null,
+              "colSpan": null,
+              "description": "PACKAGE_TS",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "12",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "12",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": [
+          [
+            {
+              "text": "Total",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "12",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "12",
+              "textParts": null,
+              "colSpan": null,
+              "description": null,
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "isStriped": null,
+        "size": null,
+        "stickyColumns": null
+      },
+      {
+        "mtype": "HEADING",
+        "id": "records",
+        "level": 2,
+        "text": "Records",
+        "padding": null,
+        "look": null
+      },
+      {
+        "mtype": "LIST",
+        "padding": null,
+        "look": null,
+        "marker": "BULLET",
+        "start": null,
+        "isMarkerHighlighted": null,
+        "size": null,
+        "rowRoom": null,
+        "items": [
+          {
+            "text": "Bulk moves, in the pipeline domain: no test reaches it yet. Decided by Agent: a rule states the case to write.",
+            "textParts": null,
+            "title": null,
+            "marker": null,
+            "blocks": []
+          },
+          {
+            "text": "Calibration, in the scoring domain: the screen is not built, so no test can reach it. Decided by Developer: building it is a product choice.",
+            "textParts": null,
+            "title": null,
+            "marker": null,
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "measured",
+        "level": 2,
+        "text": "Measured",
+        "padding": null,
+        "look": null
+      },
+      {
+        "mtype": "HEADING",
+        "id": "scope",
+        "level": 3,
+        "text": "Scope",
+        "padding": null,
+        "look": null
+      },
+      {
+        "mtype": "LIST",
+        "padding": null,
+        "look": null,
+        "marker": "BULLET",
+        "start": null,
+        "isMarkerHighlighted": null,
+        "size": null,
+        "rowRoom": null,
+        "items": [
+          {
+            "text": "The pipeline and scoring domains, from the working tree as committed on December 1.",
+            "textParts": null,
+            "title": null,
+            "marker": null,
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "measure-again",
+        "level": 3,
+        "text": "Measure again",
+        "padding": null,
+        "look": null
+      },
+      {
+        "mtype": "LIST",
+        "padding": null,
+        "look": null,
+        "marker": "BULLET",
+        "start": null,
+        "isMarkerHighlighted": null,
+        "size": null,
+        "rowRoom": null,
+        "items": [
+          {
+            "text": "Run the test suites again and read the proved count from the behaviour rows.",
+            "textParts": null,
+            "title": null,
+            "marker": null,
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "not-looked-at",
+        "level": 3,
+        "text": "Not looked at",
+        "padding": null,
+        "look": null
+      },
+      {
+        "mtype": "LIST",
+        "padding": null,
+        "look": null,
+        "marker": "BULLET",
+        "start": null,
+        "isMarkerHighlighted": null,
+        "size": null,
+        "rowRoom": null,
+        "items": [
+          {
+            "text": "Hiring-plan screens, which no behaviour row covers yet.",
+            "textParts": null,
+            "title": null,
+            "marker": null,
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "recommendations",
+        "level": 2,
+        "text": "Recommendations",
+        "padding": null,
+        "look": null
+      },
+      {
+        "mtype": "HEADING",
+        "id": "agent-closes",
+        "level": 3,
+        "text": "Agent closes",
+        "padding": null,
+        "look": null
+      },
+      {
+        "mtype": "LIST",
+        "padding": null,
+        "look": null,
+        "marker": "BULLET",
+        "start": null,
+        "isMarkerHighlighted": null,
+        "size": null,
+        "rowRoom": null,
+        "items": [
+          {
+            "text": "Write the bulk-move cases. Closes 1 behaviour in the pipeline domain.",
+            "textParts": null,
+            "title": null,
+            "marker": null,
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "needs-you",
+        "level": 3,
+        "text": "Needs you",
+        "padding": null,
+        "look": null
+      },
+      {
+        "mtype": "LIST",
+        "padding": null,
+        "look": null,
+        "marker": "BULLET",
+        "start": null,
+        "isMarkerHighlighted": null,
+        "size": null,
+        "rowRoom": null,
+        "items": [
+          {
+            "text": "Decide whether calibration is built next or its row is cut. Closes 1 behaviour in the scoring domain.",
+            "textParts": null,
+            "title": null,
+            "marker": null,
+            "blocks": []
           }
         ]
       }

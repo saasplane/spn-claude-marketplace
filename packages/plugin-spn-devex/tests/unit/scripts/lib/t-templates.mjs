@@ -54,8 +54,8 @@ console.log("\n=== the templates are laid out by where the made file lives, and 
 {
   const files = filesUnder(COPY).filter((file) => file !== "README.md");
   const folders = new Set(files.map((file) => file.split(/[\\/]/)[0]));
-  ok("[MKT.SCRIPTS.407] the folders are docs, plugin, surface and workstream, and the old pages, seat-files and agent folders are gone",
-    [...folders].sort().join() === "docs,plugin,surface,workstream" && files.some((file) => file.startsWith(join("docs", "pages"))) && files.some((file) => file.startsWith(join("docs", "seats"))), [...folders].join());
+  ok("[MKT.SCRIPTS.407] the folders are artifacts, docs, plugin, surface and workstream, and the old pages, seat-files and agent folders are gone",
+    [...folders].sort().join() === "artifacts,docs,plugin,surface,workstream" && files.some((file) => file.startsWith(join("artifacts", "docs"))) && files.some((file) => file.startsWith(join("docs", "pages"))) && files.some((file) => file.startsWith(join("docs", "seats"))), [...folders].join());
   const pages = files.filter((file) => file.endsWith(".html"));
   const text = (file) => readFileSync(join(COPY, file), "utf8");
   const ownCopy = pages.filter((file) => !/blocks-template/.test(file));
@@ -69,7 +69,7 @@ console.log("\n=== the templates are laid out by where the made file lives, and 
   ok("[MKT.SCRIPTS.407] the page template is the bare frame: the two shared lines, a masthead whose first line is the breadcrumb, sections, no rail, variant `page`",
     /<div class="sds-page" data-frame="page"><div class="sds-wrap">/.test(frame) && /<span class="sds-line1">\{\{WORKSPACE\}\} &middot; <a href="\{\{UP-HREF\}\}">\{\{REPOSITORY\}\}<\/a> &middot; \{\{NAME\}\}<\/span>/.test(frame) && !/sds-crumb/.test(frame) && !/\{\{UP\}\}/.test(frame) && !/class="sds-rail"/.test(frame)
       && /"variant": "page"/.test(frame) && /<h1>\{\{TITLE\}\}<\/h1>/.test(frame) && /<title>\{\{NAME\}\}<\/title>/.test(frame) && (frame.match(/<section\b/g) ?? []).length >= 2);
-  const withRail = ["construct", "overview", "guide", "report"].map((name) => text(join("docs", "pages", `${name}-template.html`)));
+  const withRail = ["construct", "overview", "guide"].map((name) => text(join("docs", "pages", `${name}-template.html`)));
   ok("[MKT.SCRIPTS.407] a template with a rail has its back link as the links of the eyebrow's first line, the breadcrumb, never a line above the masthead and never in the rail, and its name and its heading are two placeholders",
     withRail.every((page) => /<span class="sds-line1">[^<]*<a href="\{\{(?:HUB|UP)-HREF\}\}">/.test(page) && !/sds-crumb/.test(page) && !/\{\{UP\}\}/.test(page) && !/sds-home/.test(page) && /<title>\{\{NAME\}\}<\/title>/.test(page) && /<h1>\{\{TITLE\}\}<\/h1>/.test(page) && /class="sds-rail-title">\{\{NAME\}\}</.test(page)));
   const surface = text(join("surface", "surface-page-template.html"));
