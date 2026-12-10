@@ -542,7 +542,7 @@ export function welcome(who: string | null, firstVisit: boolean, builder = false
       ? `# 👋 Welcome to SaaS Plane${name}. Let's build something great.`
       : `# 👋 Good to see you again${name}. Welcome back to SaaS Plane!`,
     "",
-    "*The AI-native, DevEx-first Foundation for Building and Launching Secure, Scalable, Compliance-ready SaaS Platforms.*",
+    "*The AI-native, DevEx-first Foundation for Building and Launching Secure, Scalable, Compliance-ready SaaS Products.*",
     WELCOME_SPACER,
     `🤖 **I'm your DevEx agent${name}.** Think of me as the teammate who has read every standard in this workspace, so your time goes to the product.`,
     WELCOME_SPACER,

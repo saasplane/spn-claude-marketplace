@@ -3,16 +3,16 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
-      "seen": "45172363"
+      "seen": "c8e9c72c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "seen": "f31dfe81"
+      "seen": "fd436ecb"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The agent loads what the work needs",
-      "seen": "8afe8c0e"
+      "seen": "368887a2"
     }
   ]
 }
@@ -67,6 +67,8 @@
 | a release | `LEAD` · `INFRA` · `PARTNER` | convened at the release gate |
 
 **A panel is asked first whether the card's premise is true and what would make the question unnecessary, checked against the code, before it weighs the options.** An option chosen well over a false premise is still wrong, so the premise question comes first and the options second (the agent chapter's section *The agent loads what the work needs*).
+
+**A proposal with one sign of complexity or more goes to one fresh panel before the developer sees it** (`RULE.DEVEX.FUNCTION.115` · MUST · skill:spn-devex/ideate). The panel is given the problem and the nearest constructs, and it answers first. Then it reads the draft and tries to reject it, starting from the cut test: *which layer could go with nothing failing?* It is never told the agent's goal, because a reviewer who knows the goal reads the draft to confirm it. A second round runs only if the first round changed the shape.
 
 **A panel reports; the writing context acts.** It names the consumer and the stage first, speaks as the lens's persona, does not edit, and does not decide what happens next. **A panel never invents a rule.** A finding with no owning chapter behind it is a suggestion, reported as one, and a gap the book does not cover becomes a drafted book change the developer decides.
 
