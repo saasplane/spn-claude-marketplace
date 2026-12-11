@@ -1,7 +1,7 @@
 // The pages of a site category, in the samples home's shape (RULE.SUPPORT.SURFACE.643): its layouts as one page of tabs, its page kinds in a
 // folder for each family (each a run of container recipes in the order the catalogue states, its cases on the Case switch), and its container and
 // widget kinds as a page for each family, every kind and case drawn at once.
-import { feat, plannedSection, slot, sec } from "./kit.ts";
+import { art, feat, plannedSection, slot, sec } from "./kit.ts";
 import { siteLayout } from "./layouts.ts";
 import { noteOf, sentence, words } from "./notes.ts";
 import { setPage, siteContainer } from "./site.ts";
@@ -23,7 +23,7 @@ export function layoutFor(category: string, kind: string, layouts: string[]): st
   return layouts.find((l) => l !== "CANVAS") ?? layouts[0];
 }
 
-const generic = (kind: CatKind): Tree => sec([feat({ title: kind.title, description: sentence(kind.description), type: "MEDIA_BOTTOM", mediaNode: slot(`${kind.title}, as the catalogue describes it`, "16:5") })]);
+const generic = (kind: CatKind): Tree => sec([feat({ title: kind.title, description: sentence(kind.description), type: "MEDIA_BOTTOM", media: art(slot(`${kind.title}, as the catalogue describes it`, "16:5")) })]);
 
 /** One section of a kind in one case: its recipe, or the kind drawn from its description where the language holds none, or the planned mark. */
 export function containerEntry(kind: CatKind, one: CatCase | undefined, b: Brief): Entry {

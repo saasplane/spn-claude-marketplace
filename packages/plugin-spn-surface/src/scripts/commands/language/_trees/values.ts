@@ -1,7 +1,7 @@
 // The values parts of a language's samples: Shared (Brand, Drawing, Motion, Voice) and each category's Media, Motion and Words. A page holds one
 // section for each thing the part sets: a head that says what it is, a sample drawn in the design system's units, and the language's own values
 // for it in a table, read from the spec and the catalogue's kind. A value the design system draws is drawn; a part that holds only words is words.
-import { U, badge, btn, col, eyebrow, feat, grid, item, kbd, muted, plannedSection, row, sec, slot, table, txt } from "./kit.ts";
+import { U, art, badge, btn, col, eyebrow, feat, grid, item, kbd, muted, plannedSection, row, sec, slot, table, txt } from "./kit.ts";
 import { noteOf, sentence, slugOf, words } from "./notes.ts";
 import { partPath } from "./home.ts";
 import type { CatKind, Entry, Page, Tree } from "./types.ts";
@@ -62,8 +62,8 @@ function sample(part: string, kind: CatKind): Tree[] {
       case "ICON_MARK": case "ICON_UI": return [grid([["KEY", "A mark: a thing of its own"], ["USERS", "A bare icon: a line a person reads"], ["SHIELD", "An icon inside a control"]].map(([icon, text], at) => item(text, null, "CONTENT", undefined, { media: at === 0 ? { mtype: "MARK", icon } : { mtype: "ICON", node: icon } })), 3, 1, 1)];
       case "ICON_AVATAR": return [row([item("Dana Lee", "Owner", "CONTENT", undefined, { media: { mtype: "AVATAR", title: "Dana Lee" } }), item("Mei Tan", "Editor", "CONTENT", undefined, { media: { mtype: "AVATAR", title: "Mei Tan" } })], "XL")];
       case "VIEW_CODE": return [U("DSCodeBlockView", { filename: "role-grant.json", language: "JSON", showLineNumbers: true, bordered: true, code: "{\n  \"member\": \"dana.lee@example.com\",\n  \"role\": \"Editor\"\n}" })];
-      case "VIEW_PRODUCT": case "FILE_ATTACHED": return [feat({ type: "MEDIA_BOTTOM", pageLevel: "CONTAINER", title: "The member list", description: "A product view stands framed and raised.", frames: ["MEDIA"], surface: { raised: true, elevation: "MD" }, mediaNode: slot("The member list in the admin console", "16:8") })];
-      case "ART_PHOTO": return [feat({ type: "MEDIA_BOTTOM", pageLevel: "CONTAINER", title: "A team at work", description: "A photograph stands flush and rounded.", mediaNode: slot("The Pune team at a shared desk", "16:8") })];
+      case "VIEW_PRODUCT": case "FILE_ATTACHED": return [feat({ type: "MEDIA_BOTTOM", pageLevel: "CONTAINER", title: "The member list", description: "A product view stands framed and raised.", frames: ["MEDIA"], surface: { raised: true, elevation: "MD" }, media: art(slot("The member list in the admin console", "16:8")) })];
+      case "ART_PHOTO": return [feat({ type: "MEDIA_BOTTOM", pageLevel: "CONTAINER", title: "A team at work", description: "A photograph stands flush and rounded.", media: art(slot("The Pune team at a shared desk", "16:8")) })];
       case "ART_DRAWING": case "ART_ILLUSTRATION": return [slot(`${kind.title}: a drawing of how a role reaches every app`, "16:6")];
       case "PLACE_MAP": case "VIEW_EMBED": return [slot(`${kind.title}: three offices pinned on one map`, "16:6")];
       default: return [];
