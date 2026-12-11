@@ -6352,7 +6352,7 @@
             "props": {
               "pageLevel": "CONTAINER",
               "textAlign": "CENTER",
-              "contentNode": "bordered DSAccordionGroup, first question open"
+              "afterNode": "bordered DSAccordionGroup, first question open"
             }
           }
         ],

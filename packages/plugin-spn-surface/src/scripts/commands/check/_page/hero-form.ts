@@ -8,7 +8,9 @@ const SAID: Record<string, string> = { scene: "a scene", picture: "a picture", w
 export function refusals(page: Page): string[] {
   const found: string[] = [];
   for (const unit of page.units) {
-    const medium = unit.props.mediaNode as { kind?: string } | undefined;
+    // A feature's drawing is its media of the CUSTOM kind, the node the page gives in the media's place.
+    const art = unit.props.media as { mtype?: string; node?: { kind?: string } } | undefined;
+    const medium = art?.mtype === "CUSTOM" ? art.node : undefined;
     if (unit.name !== "DSFeature" || unit.props.pageLevel !== "PAGE" || !medium) continue;
     const kind = medium.kind ?? "picture";
     const want = FORM[kind];

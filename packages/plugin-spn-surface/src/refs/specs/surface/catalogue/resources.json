@@ -2558,7 +2558,7 @@
             "props": {
               "pageLevel": "CONTAINER",
               "textAlign": "START",
-              "contentNode": "a DSList of CARD_COMMENT, each with its replies, then FORM_COMMENT"
+              "afterNode": "a DSList of CARD_COMMENT, each with its replies, then FORM_COMMENT"
             }
           }
         ],
@@ -2623,7 +2623,7 @@
             "props": {
               "pageLevel": "CONTAINER",
               "textAlign": "START",
-              "contentNode": "a DSList of CARD_COMMENT, each with its replies, then FORM_COMMENT"
+              "afterNode": "a DSList of CARD_COMMENT, each with its replies, then FORM_COMMENT"
             }
           }
         ],
@@ -2692,7 +2692,7 @@
             "props": {
               "pageLevel": "CONTAINER",
               "textAlign": "START",
-              "contentNode": "a DSList of CARD_QUESTION, the accepted answer first, then Ask a question with FORM_QUESTION"
+              "afterNode": "a DSList of CARD_QUESTION, the accepted answer first, then Ask a question with FORM_QUESTION"
             }
           }
         ],
@@ -2761,7 +2761,7 @@
             "props": {
               "pageLevel": "CONTAINER",
               "textAlign": "START",
-              "contentNode": "a DSList of CARD_COMMENT, each with its replies, then FORM_COMMENT"
+              "afterNode": "a DSList of CARD_COMMENT, each with its replies, then FORM_COMMENT"
             }
           }
         ],
@@ -3790,7 +3790,7 @@
             "props": {
               "pageLevel": "CONTAINER",
               "textAlign": "CENTER",
-              "contentNode": "bordered DSAccordionGroup, first question open"
+              "afterNode": "bordered DSAccordionGroup, first question open"
             }
           }
         ],

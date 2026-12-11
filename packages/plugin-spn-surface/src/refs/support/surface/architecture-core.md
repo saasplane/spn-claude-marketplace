@@ -180,7 +180,7 @@ Where a part stands inside the box that holds it is an alignment, and the core h
 | `DSHorizontalAlignType` | `START` · `CENTER` · `END` | in the reading direction: `START` is the left, and the right on a right-to-left page |
 | `DSVerticalAlignType` | `TOP` · `CENTER` · `BOTTOM` | on the vertical axis of the box that holds the part |
 
-- **A unit that aligns a part MUST take `DSHorizontalAlignType` or `DSVerticalAlignType`, and MUST NOT define an alignment vocabulary of its own** (`RULE.SUPPORT.SURFACE.249` · MUST · skill:spn-surface/design). The prop keeps the unit's own word, such as `mediaAlign`, `endAlign`, `verticalAlignment` or `textAlign`, and only the vocabulary is shared. The middle of either axis is `CENTER`. Which edge a panel pins to is a placement, not an alignment, so `DSPlacementHorizontalType` stays.
+- **A unit that aligns a part MUST take `DSHorizontalAlignType` or `DSVerticalAlignType`, and MUST NOT define an alignment vocabulary of its own** (`RULE.SUPPORT.SURFACE.249` · MUST · skill:spn-surface/design). The prop keeps the unit's own word, such as `mediaAlign`, `afterAlign`, `verticalAlignment` or `textAlign`, and only the vocabulary is shared. The middle of either axis is `CENTER`. Which edge a panel pins to is a placement, not an alignment, so `DSPlacementHorizontalType` stays.
 
 ## Grid, box and frame
 

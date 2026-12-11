@@ -35,7 +35,11 @@
 - **Art, a picture or the product running, keeps the level's gap in every form** (`RULE.SUPPORT.SURFACE.434` · MUST · skill:spn-surface/design)
 - **A unit's usage is one primary use, at the width one cell of its row takes, in light and in dark** (`RULE.SUPPORT.SURFACE.436` · MUST · skill:spn-surface/design)
 - **Every prop of a unit is sorted into exactly one category, and the category stands in the library column of its props table** (`RULE.SUPPORT.SURFACE.437` · MUST · skill:spn-surface/design)
+- **The level sizes a sign, and the place sizes a picture** (`RULE.SUPPORT.SURFACE.684` · MUST · skill:spn-surface/design)
+- **A record type's units take the record and a variant** (`RULE.SUPPORT.SURFACE.685` · MUST · skill:spn-surface/design)
 - **A block unit shows its kinds on sub pages of its own page, and its drawers have no page of their own** (`RULE.SUPPORT.SURFACE.686` · MUST · skill:spn-surface/design)
+- **The level says who frames a record, and padding comes only from a frame or a row** (`RULE.SUPPORT.SURFACE.691` · MUST · skill:spn-surface/design)
+- **The theme holds no feature look, and its card look reaches records at `WIDGET`** (`RULE.SUPPORT.SURFACE.695` · MUST · skill:spn-surface/design)
 
 Read this step when the developer asks for a mock of a page or a flow, or asks to see the design where the window holds no Figma connector. **A mock is the tree this skill already wrote, drawn without Figma.** A unit the design system builds is drawn by the render on a surface sample page or a page preview, a `unit` fence, and a render belongs nowhere else: on a docs page a built unit made of parts a reader places (a composite, a widget, a container, a layout, a page) is a skeleton of its parts in their design-system names with a line naming its showcase page, and a single component has no figure (`RULE.DEVEX.WORKSPACE.571` · GUIDE), restated in `refs/devex/workspace/docs/figures.md`. A skeleton of a unit, variant or page shape not built yet carries `"planned": true` at the top of its spec. It is no second design: every decision in it is made in steps 0 to 5, and a change of mind goes into the tree first, and then into the mock. In a designer's words it is a mock; in the book's it is a skeleton, a mock of a layout.
 
