@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "5c2ffbde"
+    "commit": "04883f8b"
   },
   "rules": [
     {
@@ -3944,6 +3944,16 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "agents/spn-panel.md",
+          "heading": "When the scope is a proposal in a discussion"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses.md",
+          "heading": "Built right while it is made, convened only at a judgment gate"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -3961,6 +3971,11 @@
       "heading": "The challenge round",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "4 · Open"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
@@ -31728,7 +31743,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "`DSItem` takes the data at its end as `endNode`, a node, and it takes no prop named `actions`",
+      "sentence": "`DSItem` takes the record's own extra as `afterNode`, a node after the words, and it takes no prop named `actions`",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
       "heading": "DSItem",
       "decision": "DEC.SUPPORT.SURFACE.131",
@@ -34441,7 +34456,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A `DSItem` can align its end node, with `endAlign`",
+      "sentence": "A `DSItem` can align its `afterNode` at `END`, with `afterAlign`",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
       "heading": "DSItem",
       "decision": null,
@@ -34540,7 +34555,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "An item line at `INLINE` with a title and facts and no description draws its facts on the title's line, after a dot",
+      "sentence": "An item line at `INLINE` that shows facts beside its title gives them as `titleFacts`",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
       "heading": "DSItem",
       "decision": null,
@@ -36203,7 +36218,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The side of a small picture is one box per level, whatever lines the feature has",
+      "sentence": "The side of a sign is one box per level, whatever lines the feature has",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
       "heading": "The level and the form",
       "decision": null,
@@ -43322,7 +43337,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "Every closed list a Surface chapter names is the contract's `SPSurface…` list, in `common/surface/`, and each stack uses it by that name",
+      "sentence": "Every closed list a Surface chapter names is the contract's, placed by the rule of the states folder, and each stack uses it by that name",
       "chapter": "02-constructs/02-support/02-surface/05-standards-names.md",
       "heading": "Surface names",
       "decision": null,
@@ -43828,9 +43843,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": null,
-      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "Charts",
+      "sentence": "The level sizes a sign, and the place sizes a picture",
+      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
+      "heading": "DSFeature",
       "decision": null,
       "restated": [
         {
@@ -43847,9 +43862,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": null,
-      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "Content",
+      "sentence": "A record type's units take the record and a variant",
+      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
+      "heading": "Record units — a record type's Item and Feature",
       "decision": null,
       "restated": [
         {
@@ -43895,9 +43910,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The size a block reads sets the size of its controls and the room of its rows, and never words that a scale of their own decides",
-      "chapter": "04-capabilities/02-support/02-surface/11-architecture-app/01-common/02-settings-and-theme.md",
-      "heading": "The settings a block takes from above",
+      "sentence": "A feature's title line takes facts of its own, `titleFacts`",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "The items, the actions and the facts",
       "decision": null,
       "restated": [
         {
@@ -43933,9 +43948,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A section of figures runs alone or in a page of blocks too, and it is the same section in both",
-      "chapter": "04-capabilities/02-support/02-surface/08-architecture-widgets/01-common/01-widgets.md",
-      "heading": "A widget in a dashboard, or alone",
+      "sentence": "`lookParts` frames one part, and a frame round the whole feature is `DSFeatureCard`'s",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "The items, the actions and the facts",
       "decision": null,
       "restated": [
         {
@@ -43952,9 +43967,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A card holds tabs on one line with its filters",
-      "chapter": "04-capabilities/02-support/02-surface/08-architecture-widgets/01-common/01-widgets.md",
-      "heading": "A widget in a dashboard, or alone",
+      "sentence": "A card pads nothing, and the unit it holds is the whole of it",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "DSFeatureCard",
       "decision": null,
       "restated": [
         {
@@ -43971,9 +43986,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": null,
-      "chapter": "04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md",
-      "heading": "EXPLAIN_DOORS",
+      "sentence": "The level says who frames a record, and padding comes only from a frame or a row",
+      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
+      "heading": "Record units — a record type's Item and Feature",
       "decision": null,
       "restated": []
     },
@@ -44003,9 +44018,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The head of a group, in a form, a card, a popover or a builder, is a `DSItem` at `GROUP`, its title and the line on what the group holds as its description",
+      "sentence": "An `OVERLAY` stands each cell over its first child, which is the base and sets the size",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "DSItem",
+      "heading": "DSArrange",
       "decision": null,
       "restated": [
         {
@@ -44022,14 +44037,12 @@
     },
     {
       "id": "RULE.SUPPORT.SURFACE.694",
-      "level": "MUST",
-      "params": {
-        "skill": "spn-surface/design"
-      },
-      "class": "stated in a skill",
-      "sentence": "An object or a list in a fact is a `JSON` fact, drawn as a chip that opens its JSON",
-      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
-      "heading": "DSItemFacts",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "The density of the area decides Item or Feature, never the kind of app",
+      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
+      "heading": "Record units — a record type's Item and Feature",
       "decision": null,
       "restated": [
         {
@@ -44038,6 +44051,19 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.695",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "The theme holds no feature look, and its card look reaches records at `WIDGET`",
+      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
+      "heading": "DSFeature",
+      "decision": null,
+      "restated": []
     }
   ]
 }
