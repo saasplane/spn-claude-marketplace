@@ -1,0 +1,1214 @@
+{
+  "editedByHand": true,
+  "code": "SURFACE_GLOSSARY",
+  "slug": "glossary",
+  "status": "PUBLISHED",
+  "name": "spn-surface glossary",
+  "mtype": "SEAT",
+  "categoryCode": "SURFACE",
+  "language": "en-US",
+  "title": "spn-surface glossary",
+  "description": "The words the spn-surface domain uses, one meaning each.",
+  "keywords": [
+    "glossary"
+  ],
+  "readers": [
+    "UX designer",
+    "Web developer"
+  ],
+  "lenses": [
+    "UX",
+    "WEB_DEV"
+  ],
+  "variant": "FACE",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/02-surface/README.md",
+      "seen": "8a16868db8013f94add100d8ae0ff591ba18a4cd"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Term"
+          },
+          {
+            "code": "c2",
+            "title": "Contract term"
+          },
+          {
+            "code": "c3",
+            "title": "Description"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "The Plugin",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the description",
+                  "href": "page:SURFACE_PLUGIN"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "description"
+                }
+              ]
+            },
+            {
+              "text": "the sentences matched against the work at hand, which is how this plugin's material is reached at all"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the manifest",
+                  "href": "page:SURFACE_PLUGIN"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "plugin.json"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the file at "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": ".claude-plugin/plugin.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " claiming a name, a version, a description and an author"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the name",
+                  "href": "page:SURFACE_PLUGIN"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "name"
+                }
+              ]
+            },
+            {
+              "text": "what an install, a marketplace entry and a session all address this folder by"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the version",
+                  "href": "page:SURFACE_PLUGIN"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "version"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the number saying which bytes are published, "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "0.1.0"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " until the first release"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the world",
+                  "href": "page:SURFACE_PLUGIN"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "sprepo.json"
+                }
+              ]
+            },
+            {
+              "text": "what a repository declares about itself, from which its plugin set is derived"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Hooks",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a call about to run",
+                  "href": "page:SURFACE_HOOKS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "PreToolUse"
+                }
+              ]
+            },
+            {
+              "text": "the moment before a tool call is performed, and the only moment that may refuse one"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the connector check",
+                  "href": "page:SURFACE_HOOKS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "figma-connector.ts"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the rule that reads a "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "use_figma"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " script before the connector runs it"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the dispatcher",
+                  "href": "page:SURFACE_HOOKS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "pretooluse.ts"
+                }
+              ]
+            },
+            {
+              "text": "the single process the entry names, which hands the call to the check that reads it and returns the verdict"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the entry",
+                  "href": "page:SURFACE_HOOKS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "one declaration behind which every rule runs, rather than one declaration per rule"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the matcher",
+                  "href": "page:SURFACE_HOOKS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "mcp__figma__use_figma"
+                }
+              ]
+            },
+            {
+              "text": "the one tool name this entry narrows to, so nothing else in a session reaches the chain at all"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the wiring",
+                  "href": "page:SURFACE_HOOKS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "hooks.json"
+                }
+              ]
+            },
+            {
+              "text": "the single file declaring what this plugin claims, at which moment, with which command and which timeout"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Skills",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a skill",
+                  "href": "page:SURFACE_SKILLS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "SKILL.md"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "one folder under this plugin's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "skills/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", named for a command of the group this domain answers to"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a step",
+                  "href": "page:SURFACE_SKILLS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "steps/"
+                }
+              ]
+            },
+            {
+              "text": "one file of a longer walk, read only when the skill's own router names it"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a tree",
+                  "href": "page:SURFACE_SKILLS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "one page as every block by the name the book gives it, with its props, in the order the decisions were taken"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the stage",
+                  "href": "page:SURFACE_SKILLS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "—"
+                }
+              ]
+            },
+            {
+              "text": "the one stage a skill serves, which is what makes the applicable standards derivable from the skill that was invoked"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the value",
+                  "href": "page:SURFACE_SKILLS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "SURFACE_{SKILL}"
+                }
+              ]
+            },
+            {
+              "text": "the name the enum carries for that folder, its domain prefix derived from the plugin's own claim"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Scripts",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a check",
+                  "href": "page:SURFACE_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "figma-connector.ts"
+                }
+              ]
+            },
+            {
+              "text": "one rule, in its own file, that returns a verdict and can also run alone"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "masking",
+                  "href": "page:SURFACE_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "mask"
+                }
+              ]
+            },
+            {
+              "text": "blanking comments and string bodies before searching, so a word inside a quote is never read as code"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the bundle",
+                  "href": "page:SURFACE_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "dist/"
+                }
+              ]
+            },
+            {
+              "text": "the committed build a hook runs, kept current by a staleness test"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the dispatcher",
+                  "href": "page:SURFACE_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "pretooluse.ts"
+                }
+              ]
+            },
+            {
+              "text": "the single process behind the wired entry, which keeps the first refusal and joins the advice"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the entry",
+                  "href": "page:SURFACE_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "cli.ts"
+                }
+              ]
+            },
+            {
+              "text": "the one command line the plugin ships, dispatching by group and action"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the read advice",
+                  "href": "page:SURFACE_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "unit-read.ts"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the note beside a "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "Read"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " of a unit's own file, naming "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "unit show"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " on the file's name"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the resulting text",
+                  "href": "page:SURFACE_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "resultingText"
+                }
+              ]
+            },
+            {
+              "text": "the source as the pending write would leave it, which is what a rule actually reads"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the unit lookup",
+                  "href": "page:SURFACE_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "unit show"
+                }
+              ]
+            },
+            {
+              "text": "one unit's props, values, defaults, usage, cases with their rules and index by value, read from the snapshot beside the refs; a unit beyond the core, its props from the repository's symbol index and the core block its name points to"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the unit search",
+                  "href": "page:SURFACE_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "unit find"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the units whose name or line carries a task's words, best first, from the snapshot and the symbol index "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "unit show"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " reads, each with its package, its repository and the core block its name points to"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Refs",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a domain folder",
+                  "href": "page:SURFACE_REFS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "support/"
+                }
+              ]
+            },
+            {
+              "text": "one folder per book domain, and the only kind of folder this tree holds at its top"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a group",
+                  "href": "page:SURFACE_REFS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "surface/"
+                }
+              ]
+            },
+            {
+              "text": "a folder under a domain; a file under it is named for a construct the book states"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a ref",
+                  "href": "page:SURFACE_REFS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "refs/"
+                }
+              ]
+            },
+            {
+              "text": "a self-contained markdown leaf restating a chapter of the book, written out rather than linked to"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a spec copy",
+                  "href": "page:SURFACE_REFS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "app-patterns/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "site-patterns/"
+                }
+              ]
+            },
+            {
+              "text": "a folder of skeleton specs, byte-identical to the book's, which a page starts from"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "drift",
+                  "href": "page:SURFACE_REFS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "the state where a stamped hash no longer matches the chapter, which is what a run reports"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the snapshot",
+                  "href": "page:SURFACE_REFS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "construct.snapshot.json"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the CONSTRUCT snapshot written from the book of each release, which "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "unit show"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " reads"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the stamp",
+                  "href": "page:SURFACE_REFS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn:restates"
+                }
+              ]
+            },
+            {
+              "text": "the block at the top naming each chapter this file restates and the hash last read from it"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Tests",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a suite",
+                  "href": "page:SURFACE_TESTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "t-<name>.mjs"
+                }
+              ]
+            },
+            {
+              "text": "one file proving one thing, named for what it proves rather than for where it sits"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the harness",
+                  "href": "page:SURFACE_TESTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "harness.mjs"
+                }
+              ]
+            },
+            {
+              "text": "what a suite is written against: the plugin root, found once"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the mirror",
+                  "href": "page:SURFACE_TESTS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "the path under a tier, which is the source file's own path inside the plugin"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the runner",
+                  "href": "page:SURFACE_TESTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "run.mjs"
+                }
+              ]
+            },
+            {
+              "text": "the one command that finds every suite and reports the verdict of each"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the tier",
+                  "href": "page:SURFACE_TESTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "unit/"
+                }
+              ]
+            },
+            {
+              "text": "what kind of proof this is, which is the first thing a folder name answers"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The stack-agnostic plugin for what a person sees and touches.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " It holds the Surface refs (the standards of content and interaction, the patterns, the names, and the design system with its library and its delivery), the specs a page starts from, the "
+          },
+          {
+            "mtype": "CODE",
+            "text": "design"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " skill that states a page as a tree of named blocks, and the one guard that reads a script before the Figma connector runs it. A different act needs different instructions, and drawing a page is not wiring a web module, so it is a plugin of its own beside "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-apps"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Construct"
+          },
+          {
+            "code": "c2",
+            "title": "What it is"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "The Plugin",
+                  "href": "page:SURFACE_PLUGIN"
+                }
+              ]
+            },
+            {
+              "text": "This plugin is the one folder everything in the Surface domain ships from, and the folder an install copies whole."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Hooks",
+                  "href": "page:SURFACE_HOOKS"
+                }
+              ]
+            },
+            {
+              "text": "This plugin wires exactly one moment of a session, the point where the Figma connector is about to run a script, and one tool, because its one rule is about what that script says."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Skills",
+                  "href": "page:SURFACE_SKILLS"
+                }
+              ]
+            },
+            {
+              "text": "A skill belongs to this domain when it describes work on what a person sees and touches before any code is written, which today is one skill: design."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Scripts",
+                  "href": "page:SURFACE_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "text": "Scripts holds everything this plugin executes, divided by what calls each file: the entry the wiring names, the check it asks, the command line a person types, and the libraries the others read from the shared support folder."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:SURFACE_REFS"
+                }
+              ]
+            },
+            {
+              "text": "Refs carries, inside this plugin, the Surface rules a partner needs but has no checkout to read: the standards, the patterns, the architecture of the design system, its library and its delivery, and the specs a page starts from."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Tests",
+                  "href": "page:SURFACE_TESTS"
+                }
+              ]
+            },
+            {
+              "text": "This plugin ships a rule that runs on a person's design file, so it owes proof of its own: one tier, mirrored on its source, behind a runner that walks and judges on an exit code."
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

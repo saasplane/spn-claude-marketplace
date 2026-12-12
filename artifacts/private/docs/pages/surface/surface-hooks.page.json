@@ -1,0 +1,758 @@
+{
+  "code": "SURFACE_HOOKS",
+  "slug": "hooks",
+  "status": "PUBLISHED",
+  "name": "Hooks",
+  "mtype": "SEAT",
+  "categoryCode": "SURFACE",
+  "language": "en-US",
+  "title": "Hooks",
+  "description": "This plugin wires exactly one moment of a session, the point where the Figma connector is about to run a script, and one tool, because its one rule is about what that script says.",
+  "keywords": [
+    "hook",
+    "hooks.json",
+    "PreToolUse",
+    "matcher",
+    "entry",
+    "connector"
+  ],
+  "subtitle": "One moment wired, because the one rule here is about a script about to run.",
+  "readers": [
+    "Architect",
+    "UX designer"
+  ],
+  "lenses": [
+    "ARCHITECT",
+    "UX"
+  ],
+  "variant": "CONSTRUCT",
+  "docStatus": "PLANNING",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/02-surface/02-hooks.md",
+      "seen": "bcf223799eb774ebbf0616b159c59f59faf852a8"
+    },
+    {
+      "path": "docs/03-behaviors/02-surface/02-hooks.md",
+      "seen": "51785e3ab93f0e0267cd803dcaba52b0de64c540"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "This plugin wires exactly one moment of a session, the point where the Figma connector is about to run a script, and one tool, because its one rule is about what that script says. Read this page to see why one moment and one tool are enough here, and what the entry does with a call. It explains the single wired entry and its dispatcher."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A script handed to the connector runs against a person's design file. The connector refuses some of what it is given and throws on the rest, and either answer arrives after the call. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "A rule that reads the script before the call is the only one that can save the call",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", so this plugin claims that moment, narrowed to the connector's script runner, and nothing else. Reading a file, running a command or ending a turn cannot put a bad script into the connector."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This construct realizes the book's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "01-devex/02-agent/04-plugins"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "terms",
+        "level": 2,
+        "text": "Terms"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Term"
+          },
+          {
+            "code": "c2",
+            "title": "Contract term"
+          },
+          {
+            "code": "c3",
+            "title": "What it means"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "the wiring"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "hooks.json"
+                }
+              ]
+            },
+            {
+              "text": "the single file declaring what this plugin claims, at which moment, with which command and which timeout"
+            }
+          ],
+          [
+            {
+              "text": "a call about to run"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "PreToolUse"
+                }
+              ]
+            },
+            {
+              "text": "the moment before a tool call is performed, and the only moment that may refuse one"
+            }
+          ],
+          [
+            {
+              "text": "the matcher"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "mcp__figma__use_figma"
+                }
+              ]
+            },
+            {
+              "text": "the one tool name this entry narrows to, so nothing else in a session reaches the chain at all"
+            }
+          ],
+          [
+            {
+              "text": "the entry"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "one declaration behind which every rule runs, rather than one declaration per rule"
+            }
+          ],
+          [
+            {
+              "text": "the dispatcher"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "pretooluse.ts"
+                }
+              ]
+            },
+            {
+              "text": "the single process the entry names, which hands the call to the check that reads it and returns the verdict"
+            }
+          ],
+          [
+            {
+              "text": "the connector check"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "figma-connector.ts"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the rule that reads a "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "use_figma"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " script before the connector runs it"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "model",
+        "level": 2,
+        "text": "Model"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "One moment, narrowed to one tool name, behind one command. A connector call about to run is matched by the one entry, the entry runs the dispatcher, and the dispatcher hands the call to the connector check and returns a verdict."
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"chain\",\n  \"title\": \"A connector call, from the matcher to a verdict\",\n  \"caption\": \"The matcher is applied by the harness first, so a session that never draws in Figma never starts this plugin's process.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"a connector call about to run\", \"note\": \"mcp__figma__use_figma, and no other tool\" },\n    { \"id\": \"b\", \"label\": \"the one entry\", \"note\": \"hooks.json, one command and one timeout\" },\n    { \"id\": \"c\", \"label\": \"the dispatcher\", \"note\": \"hands the call to the connector check\" },\n    { \"id\": \"d\", \"label\": \"a verdict\", \"note\": \"a refusal, advice, or silence\", \"em\": true }\n  ] }"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "parts",
+        "level": 2,
+        "text": "Parts"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "one-moment-one-moment-and-why-the-others-are-not-claimed",
+        "level": 3,
+        "text": "One moment — one moment, and why the others are not claimed"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The moment a call is about to run is the only one that can still stop it, and a rule about a script's text has nothing to say at any other. A moment claimed for the sake of symmetry is an interpreter start-up on every call in a session, paid for an answer nobody asked for."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "matcher-the-matcher-is-the-first-and-cheapest-filter",
+        "level": 3,
+        "text": "Matcher — the matcher is the first and cheapest filter"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The entry narrows to the connector's script runner. Every other call a session makes never reaches this plugin at all, which is a filter the harness applies before any process of this plugin's starts."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "text-refusal-the-check-refuses-only-what-the-text-shows",
+        "level": 3,
+        "text": "Text refusal — the check refuses only what the text shows"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The connector check blanks comment and string bodies, then refuses a script that calls an API the connector does not support or one that throws there. It notes, and lets the call go, what the text cannot settle: a second page switch, and a call that passes no "
+          },
+          {
+            "mtype": "CODE",
+            "text": "skillNames"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". It reads no file, calls no network and runs no command."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "throwing-checks-a-check-that-throws-is-skipped-never-fatal",
+        "level": 3,
+        "text": "Throwing checks — a check that throws is skipped, never fatal"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A gate that crashes the chain removes every other gate with it, which is worse than any single miss. The dispatcher treats a check that throws as silence."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "plugin-root-the-wiring-names-the-plugin-root-never-a-checkout",
+        "level": 3,
+        "text": "Plugin root — the wiring names the plugin root, never a checkout"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The command is written against the installed folder rather than against a path in this repository, so the entry works wherever the plugin was installed."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "boundary",
+        "level": 2,
+        "text": "Boundary"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This page answers what this plugin wires and why it wires one moment. It does not answer what a hook is — the moments a session offers, the payload a hook is handed, the verdict it returns rather than prints, and the rule that a hook always exits zero are "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Hooks",
+            "href": "page:DEVEX_HOOKS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". It does not answer what the connector accepts either."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Owns"
+          },
+          {
+            "code": "c2",
+            "title": "Refuses"
+          },
+          {
+            "code": "c3",
+            "title": "Who owns that instead"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "which moment this plugin claims, the tool it narrows to, and the single entry behind it"
+            },
+            {
+              "text": "the payload, the verdict, the always-zero exit and the moments themselves"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Hooks",
+                  "href": "page:DEVEX_HOOKS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that a connector script is read before the call"
+            },
+            {
+              "text": "which APIs the connector supports, and how its work is carried out"
+            },
+            {
+              "text": "the foundation's Figma connector chapter"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "binds",
+        "level": 2,
+        "text": "Binds"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Rule"
+          },
+          {
+            "code": "c2",
+            "title": "What it decides"
+          },
+          {
+            "code": "c3",
+            "title": "Weight"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "a rule reaches a write-time hook only where review would be too late"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "02-delivery.md"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " § When an edit becomes behaviour"
+                }
+              ]
+            },
+            {
+              "text": "a hook script is live on its next run, and the wiring file is not"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's plugins construct § The shape of a plugin, and its "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "04-plugins/02-shape.md"
+                }
+              ]
+            },
+            {
+              "text": "a hook is the Event kind of script, run from a committed bundle a staleness test keeps current"
+            },
+            {
+              "text": "MUST"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Try it:"
+      },
+      {
+        "mtype": "CODE",
+        "language": "sh",
+        "code": "node packages/plugin-spn-surface/tests/run.mjs"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 8 planned. Every row with its id, kind and tier is on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-surface behaviours",
+            "href": "/surface/behaviours#hooks"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Who"
+          },
+          {
+            "code": "c2",
+            "title": "Can do"
+          },
+          {
+            "code": "c3",
+            "title": "And sees"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "draw in a window without paying for this plugin on any other call",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The wiring claims the connector's script runner and no other tool, and the harness applies that first",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be told before the call that the connector will not take a script",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A script calling an unsupported API or throwing there is refused with the sentence that says what to do instead",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "trust the entry to survive a check that fails",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A check that throws is skipped and the call goes on, so one broken rule never removes the others",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be told when a design page makes how a prop is used a rule",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A MUST, a \"never\" or a refusal attached to a prop's use in a Surface ref, a design-system page or a check is noted as guidance with cases, and the write goes on",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be told when a design page writes a prop's use as a rule",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "surface-design-wording"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " notes a MUST, a \"never\" value or a refusal attached to a prop's usage in a design-system document, and names guidance with cases as the form; the write goes on"
+                }
+              ],
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be told when Playground is not the last story of a unit",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "surface-story-order"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " notes a unit whose Playground is not last among its stories or is missing from the "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "storySort"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " order, and the write goes on"
+                }
+              ],
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be refused a misspelt company or product name",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "surface-product-name"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "SaasPlane"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "Saas Plane"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "SPN Demo"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " in visible web or docs text and names "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "SaaS Plane"
+                }
+              ],
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be refused a Figma file or theme collection named with a middle dot",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "surface-figma-name"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses a call to the Figma connector that names a library file or a theme collection with a middle dot, and names the "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "DS <n>-<Name>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " form"
+                }
+              ],
+              "facts": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

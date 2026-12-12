@@ -1,0 +1,4187 @@
+{
+  "entries": [
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "SaaS Plane Marketplace",
+      "summary": "The public marketplace that delivers the instruments of the SaaS Plane agent. The foundation states; this repository delivers. Every rule here restates a chapter of the foundation book and adds...",
+      "keywords": []
+    },
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "Boundary   DRAFT",
+      "summary": "SaaS Plane Marketplace",
+      "keywords": [],
+      "anchor": "boundary-draft"
+    },
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "Who it serves   DRAFT",
+      "summary": "SaaS Plane Marketplace",
+      "keywords": [],
+      "anchor": "who-it-serves-draft"
+    },
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "Domains — The domains it holds   DRAFT",
+      "summary": "SaaS Plane Marketplace",
+      "keywords": [],
+      "anchor": "domains-the-domains-it-holds-draft"
+    },
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "devex",
+      "summary": "SaaS Plane Marketplace",
+      "keywords": [],
+      "anchor": "devex"
+    },
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "The five instrument kinds are a shape, not a seat",
+      "summary": "SaaS Plane Marketplace",
+      "keywords": [],
+      "anchor": "the-five-instrument-kinds-are-a-shape-not-a-seat"
+    },
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "surface",
+      "summary": "SaaS Plane Marketplace",
+      "keywords": [],
+      "anchor": "surface"
+    },
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "apps",
+      "summary": "SaaS Plane Marketplace",
+      "keywords": [],
+      "anchor": "apps"
+    },
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "infra",
+      "summary": "SaaS Plane Marketplace",
+      "keywords": [],
+      "anchor": "infra"
+    },
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "Declared world — The world it declares   DRAFT",
+      "summary": "SaaS Plane Marketplace",
+      "keywords": [],
+      "anchor": "declared-world-the-world-it-declares-draft"
+    },
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "packages/ is source   DRAFT",
+      "summary": "SaaS Plane Marketplace",
+      "keywords": [],
+      "anchor": "packages-is-source-draft"
+    },
+    {
+      "pageCode": "APPS_OVERVIEW",
+      "path": "/apps/",
+      "title": "spn-apps",
+      "summary": "The model behind the apps world made concrete for TypeScript — the write-time rules only this stack has, the tools that read its own registers, the skills that build in it, and the planning layer it ships for a skill it does not own.",
+      "keywords": []
+    },
+    {
+      "pageCode": "APPS_OVERVIEW",
+      "path": "/apps/",
+      "title": "What people can do",
+      "summary": "spn-apps",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "APPS_BEHAVIOURS",
+      "path": "/apps/behaviours",
+      "title": "spn-apps behaviours",
+      "summary": "74 behaviours of spn-apps, 0 proven, 74 planned.",
+      "keywords": [
+        "behaviours",
+        "apps"
+      ]
+    },
+    {
+      "pageCode": "APPS_BEHAVIOURS",
+      "path": "/apps/behaviours",
+      "title": "The Plugin",
+      "summary": "spn-apps behaviours",
+      "keywords": [],
+      "anchor": "plugin"
+    },
+    {
+      "pageCode": "APPS_BEHAVIOURS",
+      "path": "/apps/behaviours",
+      "title": "Hooks",
+      "summary": "spn-apps behaviours",
+      "keywords": [],
+      "anchor": "hooks"
+    },
+    {
+      "pageCode": "APPS_BEHAVIOURS",
+      "path": "/apps/behaviours",
+      "title": "Skills",
+      "summary": "spn-apps behaviours",
+      "keywords": [],
+      "anchor": "skills"
+    },
+    {
+      "pageCode": "APPS_BEHAVIOURS",
+      "path": "/apps/behaviours",
+      "title": "Scripts",
+      "summary": "spn-apps behaviours",
+      "keywords": [],
+      "anchor": "scripts"
+    },
+    {
+      "pageCode": "APPS_BEHAVIOURS",
+      "path": "/apps/behaviours",
+      "title": "Refs",
+      "summary": "spn-apps behaviours",
+      "keywords": [],
+      "anchor": "refs"
+    },
+    {
+      "pageCode": "APPS_BEHAVIOURS",
+      "path": "/apps/behaviours",
+      "title": "Providers",
+      "summary": "spn-apps behaviours",
+      "keywords": [],
+      "anchor": "providers"
+    },
+    {
+      "pageCode": "APPS_BEHAVIOURS",
+      "path": "/apps/behaviours",
+      "title": "Tests",
+      "summary": "spn-apps behaviours",
+      "keywords": [],
+      "anchor": "tests"
+    },
+    {
+      "pageCode": "APPS_GLOSSARY",
+      "path": "/apps/glossary",
+      "title": "spn-apps glossary",
+      "summary": "The words the spn-apps domain uses, one meaning each.",
+      "keywords": [
+        "glossary"
+      ]
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "Hooks",
+      "summary": "This plugin wires exactly one moment of a session — the point where a file is about to change — because every rule it holds is about what a file contains.",
+      "keywords": [
+        "hook",
+        "hooks.json",
+        "PreToolUse",
+        "matcher",
+        "entry",
+        "dispatch"
+      ]
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "Overview",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "Terms",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "Model",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "Parts",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "One moment — One moment, and why the others are not claimed",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "one-moment-one-moment-and-why-the-others-are-not-claimed"
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "Matcher — The matcher is the first and cheapest filter",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "matcher-the-matcher-is-the-first-and-cheapest-filter"
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "One entry — One entry, and the saving that comes from it",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "one-entry-one-entry-and-the-saving-that-comes-from-it"
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "Timeout — The timeout is the plugin's promise back to the session",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "timeout-the-timeout-is-the-plugin-s-promise-back-to-the-session"
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "Per-write resolution — What runs is resolved per write, never listed",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "per-write-resolution-what-runs-is-resolved-per-write-never-listed"
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "Plugin root — The wiring names the plugin root, never a checkout",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "plugin-root-the-wiring-names-the-plugin-root-never-a-checkout"
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "Boundary",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "Binds",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "APPS_HOOKS",
+      "path": "/apps/hooks",
+      "title": "What people can do",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "The Plugin",
+      "summary": "This plugin is the one folder everything in the apps domain ships from, and the folder an install copies whole.",
+      "keywords": [
+        "plugin",
+        "manifest",
+        "identity",
+        "description",
+        "version",
+        "lockstep"
+      ]
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "Overview",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "Terms",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "Model",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "Parts",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "Plugin identity — The identity is this plugin's own",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "plugin-identity-the-identity-is-this-plugin-s-own"
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "Who gets it — The world decides who gets it",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "who-gets-it-the-world-decides-who-gets-it"
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "Shared version — The version is shared, and it is not a claim about this folder",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "shared-version-the-version-is-shared-and-it-is-not-a-claim-about-this-folder"
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "Release count — The count moves after a release, never before",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "release-count-the-count-moves-after-a-release-never-before"
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "Plugin contents — What this plugin holds, and what it does not",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "plugin-contents-what-this-plugin-holds-and-what-it-does-not"
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "Boundary",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "Binds",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "APPS_PLUGIN",
+      "path": "/apps/plugin",
+      "title": "What people can do",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Providers",
+      "summary": "Providers is the one folder in this plugin allowed to name a language, holding everything that varies with the language a project is written in, one folder per stack.",
+      "keywords": [
+        "provider",
+        "instance",
+        "stack",
+        "steps",
+        "subject",
+        "private"
+      ]
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Overview",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Terms",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Model",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Parts",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Mirrored names — The folder mirrors the plugin's own names",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "mirrored-names-the-folder-mirrors-the-plugin-s-own-names"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Build steps — The build steps are the skills half",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "build-steps-the-build-steps-are-the-skills-half"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Skill folder — A folder is named for the skill, not for the plugin that ships it",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "skill-folder-a-folder-is-named-for-the-skill-not-for-the-plugin-that-ships-it"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Two subjects — The subjects are two, and they line up with the paths the rules watch",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "two-subjects-the-subjects-are-two-and-they-line-up-with-the-paths-the-rules-watch"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Door parsing — A door parses once, orders the answers, and survives a rule that throws",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "door-parsing-a-door-parses-once-orders-the-answers-and-survives-a-rule-that-throws"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Private rules — A rule is private to the door beside it",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "private-rules-a-rule-is-private-to-the-door-beside-it"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Source refusals — What the source subject refuses",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "source-refusals-what-the-source-subject-refuses"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Twice-written rule — One rule is written twice on purpose, and says where the other copy is",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "twice-written-rule-one-rule-is-written-twice-on-purpose-and-says-where-the-other-copy-is"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Test refusals — What the tests subject refuses, and what it only warns about",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "test-refusals-what-the-tests-subject-refuses-and-what-it-only-warns-about"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Adding a stack",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "adding-a-stack"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Boundary",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "Binds",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "APPS_PROVIDERS",
+      "path": "/apps/providers",
+      "title": "What people can do",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Refs",
+      "summary": "Refs carries, inside this plugin, the foundation-book rules a partner needs but has no checkout to read.",
+      "keywords": [
+        "ref",
+        "restatement",
+        "domain",
+        "stamp",
+        "leaf",
+        "generated"
+      ]
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Overview",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Terms",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Model",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Parts",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Domain folders — The tree holds domain folders and nothing else",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "domain-folders-the-tree-holds-domain-folders-and-nothing-else"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Folder face — A folder's face is that folder's own subject",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "folder-face-a-folder-s-face-is-that-folder-s-own-subject"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Restated domains — What this plugin restates, and in which domains",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "restated-domains-what-this-plugin-restates-and-in-which-domains"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Stack placement — A stack sits inside the domain, not beside it",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "stack-placement-a-stack-sits-inside-the-domain-not-beside-it"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Ref statements — A ref states what is true; it never says what to do",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "ref-statements-a-ref-states-what-is-true-it-never-says-what-to-do"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Self-contained leaf — A leaf is self-contained, because the reader has no book",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "self-contained-leaf-a-leaf-is-self-contained-because-the-reader-has-no-book"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Written file — One file is written by a command, and says so",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "written-file-one-file-is-written-by-a-command-and-says-so"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Module list — The module list is not generated, because the folder is the list",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "module-list-the-module-list-is-not-generated-because-the-folder-is-the-list"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Boundary",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "Binds",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "APPS_REFS",
+      "path": "/apps/refs",
+      "title": "What people can do",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Scripts",
+      "summary": "Scripts holds everything this plugin executes, divided by what calls each file — the wiring, the gate the wiring asks, the tools a person or agent runs by typing their path, and the libraries the others read.",
+      "keywords": [
+        "gate",
+        "subject",
+        "dispatcher",
+        "register",
+        "action",
+        "coverage"
+      ]
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Overview",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Terms",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Model",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Parts",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Stackless gate — The gate names no stack, and that is what it is for",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "stackless-gate-the-gate-names-no-stack-and-that-is-what-it-is-for"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Unprovided repository — A repository the plugin has no provider for is left alone",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "unprovided-repository-a-repository-the-plugin-has-no-provider-for-is-left-alone"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Subject order — The subjects are ordered by what they cost",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "subject-order-the-subjects-are-ordered-by-what-they-cost"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "One process — One process behind the entry",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "one-process-one-process-behind-the-entry"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Payload shape — The payload shape is copied, never imported",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "payload-shape-the-payload-shape-is-copied-never-imported"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Applied writes — A source file is read with the write already applied",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "applied-writes-a-source-file-is-read-with-the-write-already-applied"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Stamp — The stamp is computed here, and must agree with the other copy byte for byte",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "stamp-the-stamp-is-computed-here-and-must-agree-with-the-other-copy-byte-for-byte"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Register header — A register is found by its header, never by a path",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "register-header-a-register-is-found-by-its-header-never-by-a-path"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Run cells — Two cells are the run's and the rest are a person's",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "run-cells-two-cells-are-the-run-s-and-the-rest-are-a-person-s"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Tiers run — A run speaks only for the tiers it ran",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "tiers-run-a-run-speaks-only-for-the-tiers-it-ran"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Run artifact — It reads the run's own artifact, never a specification",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "run-artifact-it-reads-the-run-s-own-artifact-never-a-specification"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Closing a gap — A row's gap is closed by the chain, not by a tool",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "closing-a-gap-a-row-s-gap-is-closed-by-the-chain-not-by-a-tool"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Generators — A generator writes a list nobody could keep by hand",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "generators-a-generator-writes-a-list-nobody-could-keep-by-hand"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Boundary",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "Binds",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "APPS_SCRIPTS",
+      "path": "/apps/scripts",
+      "title": "What people can do",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Skills",
+      "summary": "A skill belongs to this domain when it describes work on a piece of an apps repository — scaffolding a project, building a capability, running the suites, proving a package, or publishing the repository.",
+      "keywords": [
+        "skill",
+        "steps",
+        "mode",
+        "classification",
+        "stage",
+        "absence"
+      ]
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Overview",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Terms",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Model",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Parts",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Steps — One skill divides into steps, and the order is the rule",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "steps-one-skill-divides-into-steps-and-the-order-is-the-rule"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Provider steps — The skill names the step; the provider holds it",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "provider-steps-the-skill-names-the-step-the-provider-holds-it"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Router — The router classifies before it sequences",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "router-the-router-classifies-before-it-sequences"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Modes — A mode is an argument, not a second folder",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "modes-a-mode-is-an-argument-not-a-second-folder"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Stage — Each skill declares the one stage it serves",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "stage-each-skill-declares-the-one-stage-it-serves"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Skill stamp — A skill carries a stamp, so a chapter it fell behind can say so",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "skill-stamp-a-skill-carries-a-stamp-so-a-chapter-it-fell-behind-can-say-so"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Closing gate — The closing gate belongs to the skill",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "closing-gate-the-closing-gate-belongs-to-the-skill"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Absent skills — The absent skills, and where their material lives",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "absent-skills-the-absent-skills-and-where-their-material-lives"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Boundary",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "Binds",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "APPS_SKILLS",
+      "path": "/apps/skills",
+      "title": "What people can do",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Tests",
+      "summary": "This plugin ships rules that other repositories are held to, so it owes proof of its own, carried in a Tests folder built the same way this domain asks every project it governs to build one.",
+      "keywords": [
+        "tests",
+        "tier",
+        "mirror",
+        "runner",
+        "harness",
+        "discovery"
+      ]
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Overview",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Terms",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Model",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Parts",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Tier folder — The tier is the first folder, and the mirror sits under it",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "tier-folder-the-tier-is-the-first-folder-and-the-mirror-sits-under-it"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Empty tiers — A tier with nothing in it has no folder",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "empty-tiers-a-tier-with-nothing-in-it-has-no-folder"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Exact mirror — The mirror is exact, so a rule and its proof move together",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "exact-mirror-the-mirror-is-exact-so-a-rule-and-its-proof-move-together"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Runner — The runner walks, and judges on the exit code",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "runner-the-runner-walks-and-judges-on-the-exit-code"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Error output — A suite's own error output is discarded",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "error-output-a-suite-s-own-error-output-is-discarded"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Depth counting — Nothing counts its own depth",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "depth-counting-nothing-counts-its-own-depth"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Case names — A case names the rule, never its folder",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "case-names-a-case-names-the-rule-never-its-folder"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Real process — A case runs the real process against a throwaway tree",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "real-process-a-case-runs-the-real-process-against-a-throwaway-tree"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Replayed payloads — The payload a case replays sits beside the suites, once per event",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "replayed-payloads-the-payload-a-case-replays-sits-beside-the-suites-once-per-event"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Bundle cases — Two more cases prove the bundle, not one file",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "bundle-cases-two-more-cases-prove-the-bundle-not-one-file"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Boundary",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "Binds",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "APPS_TESTS",
+      "path": "/apps/tests",
+      "title": "What people can do",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "DEVEX_OVERVIEW",
+      "path": "/devex/",
+      "title": "spn-devex",
+      "summary": "The model behind the plugin every SaaS Plane repository loads — the folder that delivers it, the code the runtime calls, the commands run by name, the page production, and the skills, restatements, viewpoints and personas a session reads.",
+      "keywords": []
+    },
+    {
+      "pageCode": "DEVEX_OVERVIEW",
+      "path": "/devex/",
+      "title": "What people can do",
+      "summary": "spn-devex",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Agents",
+      "summary": "An agent here is a named persona a session can call in the middle of a turn, for a second, independent read on a change.",
+      "keywords": [
+        "agent",
+        "brief",
+        "persona",
+        "lens",
+        "panel",
+        "authority"
+      ]
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Overview",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Terms",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Model",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Parts",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "The frontmatter",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "the-frontmatter"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Read-only promise — Where a read-only promise is actually bound",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "read-only-promise-where-a-read-only-promise-is-actually-bound"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "A fixed persona",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "a-fixed-persona"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "A parameterized reviewer",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "a-parameterized-reviewer"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Lens file — What one lens file says",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "lens-file-what-one-lens-file-says"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Wearing and convening — Wearing and convening are different acts",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "wearing-and-convening-wearing-and-convening-are-different-acts"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Audience names — The lens names are also the audience a document declares",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "audience-names-the-lens-names-are-also-the-audience-a-document-declares"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Lens regeneration — A lens is regenerated, never argued with",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "lens-regeneration-a-lens-is-regenerated-never-argued-with"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Reviewer never edits — A reviewer that edits has stopped reviewing",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "reviewer-never-edits-a-reviewer-that-edits-has-stopped-reviewing"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Briefs — A brief points at a rule and never invents one",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "briefs-a-brief-points-at-a-rule-and-never-invents-one"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Boundary",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "Binds",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "DEVEX_AGENTS",
+      "path": "/devex/agents",
+      "title": "What people can do",
+      "summary": "Agents",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "DEVEX_BEHAVIOURS",
+      "path": "/devex/behaviours",
+      "title": "spn-devex behaviours",
+      "summary": "731 behaviours of spn-devex, 0 proven, 731 planned.",
+      "keywords": [
+        "behaviours",
+        "devex"
+      ]
+    },
+    {
+      "pageCode": "DEVEX_BEHAVIOURS",
+      "path": "/devex/behaviours",
+      "title": "The Plugin",
+      "summary": "spn-devex behaviours",
+      "keywords": [],
+      "anchor": "plugin"
+    },
+    {
+      "pageCode": "DEVEX_BEHAVIOURS",
+      "path": "/devex/behaviours",
+      "title": "Hooks",
+      "summary": "spn-devex behaviours",
+      "keywords": [],
+      "anchor": "hooks"
+    },
+    {
+      "pageCode": "DEVEX_BEHAVIOURS",
+      "path": "/devex/behaviours",
+      "title": "Agents",
+      "summary": "spn-devex behaviours",
+      "keywords": [],
+      "anchor": "agents"
+    },
+    {
+      "pageCode": "DEVEX_BEHAVIOURS",
+      "path": "/devex/behaviours",
+      "title": "Skills",
+      "summary": "spn-devex behaviours",
+      "keywords": [],
+      "anchor": "skills"
+    },
+    {
+      "pageCode": "DEVEX_BEHAVIOURS",
+      "path": "/devex/behaviours",
+      "title": "Scripts",
+      "summary": "spn-devex behaviours",
+      "keywords": [],
+      "anchor": "scripts"
+    },
+    {
+      "pageCode": "DEVEX_BEHAVIOURS",
+      "path": "/devex/behaviours",
+      "title": "Refs",
+      "summary": "spn-devex behaviours",
+      "keywords": [],
+      "anchor": "refs"
+    },
+    {
+      "pageCode": "DEVEX_BEHAVIOURS",
+      "path": "/devex/behaviours",
+      "title": "Providers",
+      "summary": "spn-devex behaviours",
+      "keywords": [],
+      "anchor": "providers"
+    },
+    {
+      "pageCode": "DEVEX_BEHAVIOURS",
+      "path": "/devex/behaviours",
+      "title": "Tests",
+      "summary": "spn-devex behaviours",
+      "keywords": [],
+      "anchor": "tests"
+    },
+    {
+      "pageCode": "DEVEX_GLOSSARY",
+      "path": "/devex/glossary",
+      "title": "spn-devex glossary",
+      "summary": "The words the spn-devex domain uses, one meaning each.",
+      "keywords": [
+        "glossary"
+      ]
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Hooks",
+      "summary": "A hook is code a plugin wires to a moment a session offers, so the runtime calls it and the rule is asked again on every single call.",
+      "keywords": [
+        "hook",
+        "hooks.json",
+        "moment",
+        "payload",
+        "verdict",
+        "dispatcher"
+      ]
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Overview",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Terms",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Model",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Parts",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "The wiring file",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "the-wiring-file"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "The window opening",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "the-window-opening"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Before a call — A call about to run",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "before-a-call-a-call-about-to-run"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "After a command — A shell command that finished",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "after-a-command-a-shell-command-that-finished"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Before a stop — A turn about to end",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "before-a-stop-a-turn-about-to-end"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Payload — The payload, and what a hook reads from it",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "payload-the-payload-and-what-a-hook-reads-from-it"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Verdict — The verdict is a return value",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "verdict-the-verdict-is-a-return-value"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "One process — One process, and the order inside it",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "one-process-one-process-and-the-order-inside-it"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Dispatcher refusal — The dispatcher's own refusal",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "dispatcher-refusal-the-dispatcher-s-own-refusal"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Run cost — Measuring what a run cost",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "run-cost-measuring-what-a-run-cost"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Exit zero — Every moment exits zero",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "exit-zero-every-moment-exits-zero"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Boundary",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "Binds",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "DEVEX_HOOKS",
+      "path": "/devex/hooks",
+      "title": "What people can do",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "The Plugin",
+      "summary": "A plugin carries one of this repository's standards into a running session, in one folder: its manifest, its entry in the marketplace list, the installed copy a session actually reads, and the version field that names which bytes those are.",
+      "keywords": [
+        "plugin",
+        "marketplace",
+        "manifest",
+        "version",
+        "install",
+        "plugin root"
+      ]
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "Overview",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "Terms",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "Model",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "Parts",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "The manifest",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "the-manifest"
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "Version — The version names what is published",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "version-the-version-names-what-is-published"
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "The marketplace entry",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "the-marketplace-entry"
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "Installed copy — The installed copy, and what a wired path names",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "installed-copy-the-installed-copy-and-what-a-wired-path-names"
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "Contents — What a plugin may hold, and what it owes",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "contents-what-a-plugin-may-hold-and-what-it-owes"
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "Boundary",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "Binds",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "DEVEX_PLUGIN",
+      "path": "/devex/plugin",
+      "title": "What people can do",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Providers",
+      "summary": "A provider is one folder per instance — one stack, or one cloud — holding everything about that instance that varies, inside a plugin that otherwise stays the same for every one of them.",
+      "keywords": [
+        "provider",
+        "instance",
+        "stack",
+        "cloud",
+        "gate",
+        "plugin",
+        "extension"
+      ]
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Overview",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Terms",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Model",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Parts",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Instance names — A gate never names an instance",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "instance-names-a-gate-never-names-an-instance"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Two halves — The two halves, and what each holds",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "two-halves-the-two-halves-and-what-each-holds"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Private rules — A private rule sits behind an underscore",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "private-rules-a-private-rule-sits-behind-an-underscore"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Skills half — A skills half is earned by changing the authoring stack",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "skills-half-a-skills-half-is-earned-by-changing-the-authoring-stack"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Rule factory — A shared rule body is a factory, not a rule",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "rule-factory-a-shared-rule-body-is-a-factory-not-a-rule"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Adding an instance",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "adding-an-instance"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Boundary",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "Binds",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "DEVEX_PROVIDERS",
+      "path": "/devex/providers",
+      "title": "What people can do",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Refs",
+      "summary": "A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read.",
+      "keywords": [
+        "ref",
+        "spn:restates",
+        "seen",
+        "hash",
+        "drift",
+        "unstamped"
+      ]
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Overview",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Terms",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Model",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Parts",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Folder mirror — The folder mirrors the book, and holds nothing else",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "folder-mirror-the-folder-mirrors-the-book-and-holds-nothing-else"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "The block — The block, and what it holds",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "the-block-the-block-and-what-it-holds"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Stamp precision — A stamp is as precise as the sentence it replaces",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "stamp-precision-a-stamp-is-as-precise-as-the-sentence-it-replaces"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Hash ignores — What the hash ignores, and what it does not",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "hash-ignores-what-the-hash-ignores-and-what-it-does-not"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Shared parser — The parser lives once because two checks read it",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "shared-parser-the-parser-lives-once-because-two-checks-read-it"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Block credit — A block used to get credit for what it left out",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "block-credit-a-block-used-to-get-credit-for-what-it-left-out"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Restatement failures — Three ways a restatement fails, and they are not the same finding",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "restatement-failures-three-ways-a-restatement-fails-and-they-are-not-the-same-finding"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Source comments — A source comment is not a stamp",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "source-comments-a-source-comment-is-not-a-stamp"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Boundary",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "Binds",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "DEVEX_REFS",
+      "path": "/devex/refs",
+      "title": "What people can do",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Scripts",
+      "summary": "Scripts is the one folder that holds everything a plugin can execute — the checks a hook composes, the tools a person reaches by typing their path, and the library code both sides read.",
+      "keywords": [
+        "script",
+        "check",
+        "tool",
+        "applies",
+        "finding",
+        "grade"
+      ]
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Overview",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Terms",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Model",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Parts",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Four folders — The four folders, and what reaches each",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "four-folders-the-four-folders-and-what-reaches-each"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Check header — A check is a file, and its header names its source",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "check-header-a-check-is-a-file-and-its-header-names-its-source"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Route refusal — Refusing a whole route beats listing the safe ones",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "route-refusal-refusing-a-whole-route-beats-listing-the-safe-ones"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Speaking checks — Some checks speak and never refuse",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "speaking-checks-some-checks-speak-and-never-refuse"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Fragments — A fragment cannot answer a question about a tree",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "fragments-a-fragment-cannot-answer-a-question-about-a-tree"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Workspace gates — The workspace gates ask for accounting, not completion",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "workspace-gates-the-workspace-gates-ask-for-accounting-not-completion"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Check bars — The bars a check measures come from a rule, never from the corpus",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "check-bars-the-bars-a-check-measures-come-from-a-rule-never-from-the-corpus"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Tools by name — A tool is reached by name, and grades what it finds",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "tools-by-name-a-tool-is-reached-by-name-and-grades-what-it-finds"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Shared check — One file serves the write-time check and the sweep",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "shared-check-one-file-serves-the-write-time-check-and-the-sweep"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Jobs — A job, not a flag",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "jobs-a-job-not-a-flag"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Lookalike questions — Two questions that look alike and are not",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "lookalike-questions-two-questions-that-look-alike-and-are-not"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Silent absence — Silence where the input is absent",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "silent-absence-silence-where-the-input-is-absent"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Script prover — A tool that proves the other scripts",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "script-prover-a-tool-that-proves-the-other-scripts"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Candidate reporter — A tool that reports candidates rather than verdicts",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "candidate-reporter-a-tool-that-reports-candidates-rather-than-verdicts"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Writing tool — A tool that writes rather than reports",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "writing-tool-a-tool-that-writes-rather-than-reports"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Page producer — A tool produces the pages, and the page's own shape belongs to the book",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "page-producer-a-tool-produces-the-pages-and-the-page-s-own-shape-belongs-to-the-book"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Boundary",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "Binds",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "DEVEX_SCRIPTS",
+      "path": "/devex/scripts",
+      "title": "What people can do",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Skills",
+      "summary": "A skill is a named unit of work a session can be asked for — a folder holding a description that is matched against the work at hand, and the instructions that load only once that description matches.",
+      "keywords": [
+        "skill",
+        "SKILL.md",
+        "description",
+        "match",
+        "steps",
+        "stage"
+      ]
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Overview",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Terms",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Model",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Parts",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Loaded file — The file a session loads",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "loaded-file-the-file-a-session-loads"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Outgrowing one file — A skill that outgrows one file",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "outgrowing-one-file-a-skill-that-outgrows-one-file"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Modes — A mode is an argument, never a second skill",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "modes-a-mode-is-an-argument-never-a-second-skill"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Loaded, not run",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "loaded-not-run"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Steps, not rules — A skill carries steps, and never a rule",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "steps-not-rules-a-skill-carries-steps-and-never-a-rule"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Instance steps — A step that varies by instance lives with the instance",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "instance-steps-a-step-that-varies-by-instance-lives-with-the-instance"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Asking skills — Some skills ask rather than read",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "asking-skills-some-skills-ask-rather-than-read"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Boundary",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "Binds",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "DEVEX_SKILLS",
+      "path": "/devex/skills",
+      "title": "What people can do",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Tests",
+      "summary": "Tests is the folder a plugin proves itself from, arranged so a reader can find the suite that covers a script just by following that script's own path.",
+      "keywords": [
+        "test",
+        "suite",
+        "tier",
+        "mirror",
+        "runner",
+        "harness"
+      ]
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Overview",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Terms",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Model",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Parts",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Folder contents — What the folder holds, and the two tiers that are absent",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "folder-contents-what-the-folder-holds-and-the-two-tiers-that-are-absent"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Mirror path — The mirror repeats the source's own path",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "mirror-path-the-mirror-repeats-the-source-s-own-path"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Folders and framework — The folders are the convention; the framework is not",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "folders-and-framework-the-folders-are-the-convention-the-framework-is-not"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Hop counting — Nothing counts a .. hop",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "hop-counting-nothing-counts-a-hop"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Suite walk — A suite is found by a walk, never by a list",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "suite-walk-a-suite-is-found-by-a-walk-never-by-a-list"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Behaviour ids — A case that carries a behaviour id becomes that row's result",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "behaviour-ids-a-case-that-carries-a-behaviour-id-becomes-that-row-s-result"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Shipping shape — What a suite proves is the shipping shape",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "shipping-shape-what-a-suite-proves-is-the-shipping-shape"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Replayed payloads — The payload a case replays sits beside the suites, once per event",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "replayed-payloads-the-payload-a-case-replays-sits-beside-the-suites-once-per-event"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Bundle cases — Two more cases prove the bundle, not one file",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "bundle-cases-two-more-cases-prove-the-bundle-not-one-file"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Boundary",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "Binds",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "DEVEX_TESTS",
+      "path": "/devex/tests",
+      "title": "What people can do",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "INFRA_OVERVIEW",
+      "path": "/infra/",
+      "title": "spn-infra",
+      "summary": "The model behind the plugin every estate repository loads — the single guard standing between an edit and an estate file, the skills that change what an estate is, and the cards holding the estate's own vocabulary.",
+      "keywords": []
+    },
+    {
+      "pageCode": "INFRA_OVERVIEW",
+      "path": "/infra/",
+      "title": "What people can do",
+      "summary": "spn-infra",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "INFRA_BEHAVIOURS",
+      "path": "/infra/behaviours",
+      "title": "spn-infra behaviours",
+      "summary": "61 behaviours of spn-infra, 0 proven, 61 planned.",
+      "keywords": [
+        "behaviours",
+        "infra"
+      ]
+    },
+    {
+      "pageCode": "INFRA_BEHAVIOURS",
+      "path": "/infra/behaviours",
+      "title": "Plugin",
+      "summary": "spn-infra behaviours",
+      "keywords": [],
+      "anchor": "plugin"
+    },
+    {
+      "pageCode": "INFRA_BEHAVIOURS",
+      "path": "/infra/behaviours",
+      "title": "Hooks",
+      "summary": "spn-infra behaviours",
+      "keywords": [],
+      "anchor": "hooks"
+    },
+    {
+      "pageCode": "INFRA_BEHAVIOURS",
+      "path": "/infra/behaviours",
+      "title": "Skills",
+      "summary": "spn-infra behaviours",
+      "keywords": [],
+      "anchor": "skills"
+    },
+    {
+      "pageCode": "INFRA_BEHAVIOURS",
+      "path": "/infra/behaviours",
+      "title": "Scripts",
+      "summary": "spn-infra behaviours",
+      "keywords": [],
+      "anchor": "scripts"
+    },
+    {
+      "pageCode": "INFRA_BEHAVIOURS",
+      "path": "/infra/behaviours",
+      "title": "Refs",
+      "summary": "spn-infra behaviours",
+      "keywords": [],
+      "anchor": "refs"
+    },
+    {
+      "pageCode": "INFRA_BEHAVIOURS",
+      "path": "/infra/behaviours",
+      "title": "Providers",
+      "summary": "spn-infra behaviours",
+      "keywords": [],
+      "anchor": "providers"
+    },
+    {
+      "pageCode": "INFRA_BEHAVIOURS",
+      "path": "/infra/behaviours",
+      "title": "Tests",
+      "summary": "spn-infra behaviours",
+      "keywords": [],
+      "anchor": "tests"
+    },
+    {
+      "pageCode": "INFRA_GLOSSARY",
+      "path": "/infra/glossary",
+      "title": "spn-infra glossary",
+      "summary": "The words the spn-infra domain uses, one meaning each.",
+      "keywords": [
+        "glossary"
+      ]
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "Hooks",
+      "summary": "This plugin wires exactly one moment of a session — the point just before a write happens — because every rule it holds is about what a file contains.",
+      "keywords": [
+        "hook",
+        "hooks.json",
+        "PreToolUse",
+        "matcher",
+        "timeout",
+        "plugin root"
+      ]
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "Overview",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "Terms",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "Model",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "Parts",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "One moment — one moment, because every law here is about text",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "one-moment-one-moment-because-every-law-here-is-about-text"
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "Matcher — the matcher narrows before the command runs",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "matcher-the-matcher-narrows-before-the-command-runs"
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "Plugin root — the command is written against the plugin root",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "plugin-root-the-command-is-written-against-the-plugin-root"
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "Wiring folder — the folder holds the wiring and nothing else",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "wiring-folder-the-folder-holds-the-wiring-and-nothing-else"
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "Timeout — one timeout, and it is generous on purpose",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "timeout-one-timeout-and-it-is-generous-on-purpose"
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "Boundary",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "Binds",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "INFRA_HOOKS",
+      "path": "/infra/hooks",
+      "title": "What people can do",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "Plugin",
+      "summary": "This plugin carries this repository's estate standard — the rules for the infrastructure a product runs on — into a session that is working on one, in one folder.",
+      "keywords": [
+        "plugin",
+        "manifest",
+        "version",
+        "lockstep",
+        "description",
+        "INFRA"
+      ]
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "Overview",
+      "summary": "Plugin",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "Terms",
+      "summary": "Plugin",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "Model",
+      "summary": "Plugin",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "Parts",
+      "summary": "Plugin",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "Shared number — the four plugins carry one number, and every release moves all four",
+      "summary": "Plugin",
+      "keywords": [],
+      "anchor": "shared-number-the-four-plugins-carry-one-number-and-every-release-moves-all-four"
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "Published number — the number names what is published, not what somebody is working on",
+      "summary": "Plugin",
+      "keywords": [],
+      "anchor": "published-number-the-number-names-what-is-published-not-what-somebody-is-working-on"
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "Description — the description is this plugin's own, and it decides the load",
+      "summary": "Plugin",
+      "keywords": [],
+      "anchor": "description-the-description-is-this-plugin-s-own-and-it-decides-the-load"
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "INFRA loading — it loads where a repository declares INFRA",
+      "summary": "Plugin",
+      "keywords": [],
+      "anchor": "infra-loading-it-loads-where-a-repository-declares-infra"
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "Plugin contents — what this plugin holds, and what it leaves out",
+      "summary": "Plugin",
+      "keywords": [],
+      "anchor": "plugin-contents-what-this-plugin-holds-and-what-it-leaves-out"
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "Boundary",
+      "summary": "Plugin",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "Binds",
+      "summary": "Plugin",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "INFRA_PLUGIN",
+      "path": "/infra/plugin",
+      "title": "What people can do",
+      "summary": "Plugin",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Providers",
+      "summary": "This plugin serves every cloud an estate can run on, and everything that varies between clouds sits in one folder per cloud under Providers.",
+      "keywords": [
+        "provider",
+        "cloud",
+        "aws",
+        "gcp",
+        "scripts half",
+        "discovery"
+      ]
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Overview",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Terms",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Model",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Parts",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Shipped clouds — the clouds this plugin ships a parse for",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "shipped-clouds-the-clouds-this-plugin-ships-a-parse-for"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Missing folder — a cloud with no folder is a cloud with no parse, and it says so",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "missing-folder-a-cloud-with-no-folder-is-a-cloud-with-no-parse-and-it-says-so"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Vocabulary — the vocabulary is a fact, so it lives in refs rather than here",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "vocabulary-the-vocabulary-is-a-fact-so-it-lives-in-refs-rather-than-here"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Cloud discovery — the gate discovers the clouds and runs every one of them",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "cloud-discovery-the-gate-discovers-the-clouds-and-runs-every-one-of-them"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Rule factory — a shared rule body is a factory, not a rule",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "rule-factory-a-shared-rule-body-is-a-factory-not-a-rule"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Adding a cloud",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "adding-a-cloud"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Boundary",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "Binds",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "INFRA_PROVIDERS",
+      "path": "/infra/providers",
+      "title": "What people can do",
+      "summary": "Providers",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Refs",
+      "summary": "Refs is where the estate's own vocabulary — the words for the infrastructure a product runs on — is restated in full, as cards, for a reader who may never open the foundation book.",
+      "keywords": [
+        "card",
+        "manifest",
+        "layer",
+        "naming",
+        "laws",
+        "grammar"
+      ]
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Overview",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Terms",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Model",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Parts",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Laws card — the laws card is written to be read first",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "laws-card-the-laws-card-is-written-to-be-read-first"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Node lookup — a node is found by its manifest, never by its folder name",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "node-lookup-a-node-is-found-by-its-manifest-never-by-its-folder-name"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Layer order — the layers are read in order, and the order explains most failures",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "layer-order-the-layers-are-read-in-order-and-the-order-explains-most-failures"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Composed names — a name that cannot be composed from coordinates is a defect",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "composed-names-a-name-that-cannot-be-composed-from-coordinates-is-a-defect"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Cloud vocabulary — each cloud's vocabulary is a fact, so it is restated rather than executed",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "cloud-vocabulary-each-cloud-s-vocabulary-is-a-fact-so-it-is-restated-rather-than-executed"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Invented platform — every example uses one invented platform",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "invented-platform-every-example-uses-one-invented-platform"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Boundary",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "Binds",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "INFRA_REFS",
+      "path": "/infra/refs",
+      "title": "What people can do",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Scripts",
+      "summary": "Scripts holds the gate that catches what must never appear in an estate declaration — a credential, an identifier a tool should discover for itself, a cloud provider's own string outside the one entry allowed to hold it — before it is written.",
+      "keywords": [
+        "scripts",
+        "dispatcher",
+        "subject",
+        "rule",
+        "secret",
+        "allow"
+      ]
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Overview",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Terms",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Model",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Parts",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Three folders — three folders, and what decides which one a file goes in",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "three-folders-three-folders-and-what-decides-which-one-a-file-goes-in"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Unsure allows — unsure means allow, and every exit is zero",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "unsure-allows-unsure-means-allow-and-every-exit-is-zero"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Added text — it reads the text the call would add, not the file",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "added-text-it-reads-the-text-the-call-would-add-not-the-file"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Cloud discovery — the gate discovers the clouds and deliberately runs every one",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "cloud-discovery-the-gate-discovers-the-clouds-and-deliberately-runs-every-one"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Flat rule bodies — the rule bodies sit flat, because every one of them is cloud-free",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "flat-rule-bodies-the-rule-bodies-sit-flat-because-every-one-of-them-is-cloud-free"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Identifier refusal — an identifier is refused where a key names it",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "identifier-refusal-an-identifier-is-refused-where-a-key-names-it"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Estate manifest — one rule reads only the estate manifest",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "estate-manifest-one-rule-reads-only-the-estate-manifest"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Refusal cards — every refusal names the card that explains it",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "refusal-cards-every-refusal-names-the-card-that-explains-it"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Boundary",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "Binds",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "INFRA_SCRIPTS",
+      "path": "/infra/scripts",
+      "title": "What people can do",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Skills",
+      "summary": "The skills here are how an estate — the infrastructure a product runs on — gets changed: by editing what it declares itself to be, then letting a tool render and apply that declaration.",
+      "keywords": [
+        "skill",
+        "declare",
+        "plan",
+        "module",
+        "release",
+        "door"
+      ]
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Overview",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Terms",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Model",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Parts",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Declaring — declaring is a manifest edit, reviewed line by line",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "declaring-declaring-is-a-manifest-edit-reviewed-line-by-line"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Rendering — a rendering is read before anything is approved",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "rendering-a-rendering-is-read-before-anything-is-approved"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Module authoring — authoring a module names what is not a module",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "module-authoring-authoring-a-module-names-what-is-not-a-module"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Version edit — the version is a reviewed edit, and the tool's command does the rest",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "version-edit-the-version-is-a-reviewed-edit-and-the-tool-s-command-does-the-rest"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Standing up — standing a node up and running a layer are doors, not journeys",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "standing-up-standing-a-node-up-and-running-a-layer-are-doors-not-journeys"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Skill and card — a skill names the card, and the card holds the words",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "skill-and-card-a-skill-names-the-card-and-the-card-holds-the-words"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Boundary",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "Binds",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "INFRA_SKILLS",
+      "path": "/infra/skills",
+      "title": "What people can do",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Tests",
+      "summary": "This plugin proves its own gate — the rules that refuse a file — in a Tests folder arranged so moving a source file moves its test with it.",
+      "keywords": [
+        "test",
+        "tier",
+        "mirror",
+        "runner",
+        "harness",
+        "suite"
+      ]
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Overview",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Terms",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Model",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Parts",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "What is proven — what is proven, and both sides of every rule",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "what-is-proven-what-is-proven-and-both-sides-of-every-rule"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Load-bearing suite — the suite is proven load-bearing, not merely green",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "load-bearing-suite-the-suite-is-proven-load-bearing-not-merely-green"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Runner — the runner walks, and it judges on the exit code",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "runner-the-runner-walks-and-it-judges-on-the-exit-code"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Folder counting — nothing counts folders to find the code",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "folder-counting-nothing-counts-folders-to-find-the-code"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Real verdict — a case runs the real process and reads the real verdict",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "real-verdict-a-case-runs-the-real-process-and-reads-the-real-verdict"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Absences — what is absent, and the absence is the statement",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "absences-what-is-absent-and-the-absence-is-the-statement"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Replayed payloads — the payload a case replays sits beside the suites, once per event",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "replayed-payloads-the-payload-a-case-replays-sits-beside-the-suites-once-per-event"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Bundle cases — two more cases prove the bundle, not one file",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "bundle-cases-two-more-cases-prove-the-bundle-not-one-file"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Boundary",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "Binds",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "INFRA_TESTS",
+      "path": "/infra/tests",
+      "title": "What people can do",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Purpose — spn-claude-marketplace",
+      "summary": "The purpose seat of spn-claude-marketplace — the argument for a marketplace beside the book, what installing it gives you, and the developers and the CLI that consume it.",
+      "keywords": []
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Why This Repository Exists",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "why"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "The problem it ends",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "the-problem-it-ends"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "What a marketplace changes",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "what-a-marketplace-changes"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Why it authors no rule of its own",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "why-it-authors-no-rule-of-its-own"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "What You Get",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "what"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Three plugins, and the set your repository loads",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "three-plugins-and-the-set-your-repository-loads"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Five kinds of instrument",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "five-kinds-of-instrument"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "What it refuses to be",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "what-it-refuses-to-be"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "How a change reaches you",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "how-a-change-reaches-you"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Who It's For",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "who"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "The developer working in a SaaS Plane workspace",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "the-developer-working-in-a-saas-plane-workspace"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Builder or partner — the same plugins, a different checkout",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "builder-or-partner-the-same-plugins-a-different-checkout"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "spnutils, which installs and syncs the set",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "spnutils-which-installs-and-syncs-the-set"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "The builder who works in it",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "the-builder-who-works-in-it"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Who it is not for",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "who-it-is-not-for"
+    },
+    {
+      "pageCode": "SURFACE_OVERVIEW",
+      "path": "/surface/",
+      "title": "spn-surface",
+      "summary": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface refs, and the proof the plugin owes.",
+      "keywords": []
+    },
+    {
+      "pageCode": "SURFACE_OVERVIEW",
+      "path": "/surface/",
+      "title": "What people can do",
+      "summary": "spn-surface",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "SURFACE_BEHAVIOURS",
+      "path": "/surface/behaviours",
+      "title": "spn-surface behaviours",
+      "summary": "81 behaviours of spn-surface, 0 proven, 81 planned.",
+      "keywords": [
+        "behaviours",
+        "surface"
+      ]
+    },
+    {
+      "pageCode": "SURFACE_BEHAVIOURS",
+      "path": "/surface/behaviours",
+      "title": "The Plugin",
+      "summary": "spn-surface behaviours",
+      "keywords": [],
+      "anchor": "plugin"
+    },
+    {
+      "pageCode": "SURFACE_BEHAVIOURS",
+      "path": "/surface/behaviours",
+      "title": "Hooks",
+      "summary": "spn-surface behaviours",
+      "keywords": [],
+      "anchor": "hooks"
+    },
+    {
+      "pageCode": "SURFACE_BEHAVIOURS",
+      "path": "/surface/behaviours",
+      "title": "Skills",
+      "summary": "spn-surface behaviours",
+      "keywords": [],
+      "anchor": "skills"
+    },
+    {
+      "pageCode": "SURFACE_BEHAVIOURS",
+      "path": "/surface/behaviours",
+      "title": "Scripts",
+      "summary": "spn-surface behaviours",
+      "keywords": [],
+      "anchor": "scripts"
+    },
+    {
+      "pageCode": "SURFACE_BEHAVIOURS",
+      "path": "/surface/behaviours",
+      "title": "Refs",
+      "summary": "spn-surface behaviours",
+      "keywords": [],
+      "anchor": "refs"
+    },
+    {
+      "pageCode": "SURFACE_BEHAVIOURS",
+      "path": "/surface/behaviours",
+      "title": "Tests",
+      "summary": "spn-surface behaviours",
+      "keywords": [],
+      "anchor": "tests"
+    },
+    {
+      "pageCode": "SURFACE_GLOSSARY",
+      "path": "/surface/glossary",
+      "title": "spn-surface glossary",
+      "summary": "The words the spn-surface domain uses, one meaning each.",
+      "keywords": [
+        "glossary"
+      ]
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "Hooks",
+      "summary": "This plugin wires exactly one moment of a session, the point where the Figma connector is about to run a script, and one tool, because its one rule is about what that script says.",
+      "keywords": [
+        "hook",
+        "hooks.json",
+        "PreToolUse",
+        "matcher",
+        "entry",
+        "connector"
+      ]
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "Overview",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "Terms",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "Model",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "Parts",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "One moment — one moment, and why the others are not claimed",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "one-moment-one-moment-and-why-the-others-are-not-claimed"
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "Matcher — the matcher is the first and cheapest filter",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "matcher-the-matcher-is-the-first-and-cheapest-filter"
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "Text refusal — the check refuses only what the text shows",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "text-refusal-the-check-refuses-only-what-the-text-shows"
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "Throwing checks — a check that throws is skipped, never fatal",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "throwing-checks-a-check-that-throws-is-skipped-never-fatal"
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "Plugin root — the wiring names the plugin root, never a checkout",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "plugin-root-the-wiring-names-the-plugin-root-never-a-checkout"
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "Boundary",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "Binds",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "SURFACE_HOOKS",
+      "path": "/surface/hooks",
+      "title": "What people can do",
+      "summary": "Hooks",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "SURFACE_PLUGIN",
+      "path": "/surface/plugin",
+      "title": "The Plugin",
+      "summary": "This plugin is the one folder everything in the Surface domain ships from, and the folder an install copies whole.",
+      "keywords": [
+        "plugin",
+        "manifest",
+        "identity",
+        "description",
+        "version",
+        "surface"
+      ]
+    },
+    {
+      "pageCode": "SURFACE_PLUGIN",
+      "path": "/surface/plugin",
+      "title": "Overview",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "SURFACE_PLUGIN",
+      "path": "/surface/plugin",
+      "title": "Terms",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "SURFACE_PLUGIN",
+      "path": "/surface/plugin",
+      "title": "Model",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "SURFACE_PLUGIN",
+      "path": "/surface/plugin",
+      "title": "Parts",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "SURFACE_PLUGIN",
+      "path": "/surface/plugin",
+      "title": "Plugin identity — the identity is this plugin's own",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "plugin-identity-the-identity-is-this-plugin-s-own"
+    },
+    {
+      "pageCode": "SURFACE_PLUGIN",
+      "path": "/surface/plugin",
+      "title": "Who gets it — the world decides who gets it",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "who-gets-it-the-world-decides-who-gets-it"
+    },
+    {
+      "pageCode": "SURFACE_PLUGIN",
+      "path": "/surface/plugin",
+      "title": "Version number — the version is the number of what is published",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "version-number-the-version-is-the-number-of-what-is-published"
+    },
+    {
+      "pageCode": "SURFACE_PLUGIN",
+      "path": "/surface/plugin",
+      "title": "Plugin contents — what this plugin holds, and what it does not",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "plugin-contents-what-this-plugin-holds-and-what-it-does-not"
+    },
+    {
+      "pageCode": "SURFACE_PLUGIN",
+      "path": "/surface/plugin",
+      "title": "Boundary",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "SURFACE_PLUGIN",
+      "path": "/surface/plugin",
+      "title": "Binds",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "SURFACE_PLUGIN",
+      "path": "/surface/plugin",
+      "title": "What people can do",
+      "summary": "The Plugin",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "Refs",
+      "summary": "Refs carries, inside this plugin, the Surface rules a partner needs but has no checkout to read: the standards, the patterns, the architecture of the design system, its library and its delivery, and the specs a page starts from.",
+      "keywords": [
+        "ref",
+        "restatement",
+        "surface",
+        "stamp",
+        "patterns",
+        "specs"
+      ]
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "Overview",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "Terms",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "Model",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "Parts",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "Domain folder — one folder holds the whole domain, one file to a construct",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "domain-folder-one-folder-holds-the-whole-domain-one-file-to-a-construct"
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "Spec copies — the specs are copies, owned by the book",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "spec-copies-the-specs-are-copies-owned-by-the-book"
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "Construct snapshot — the CONSTRUCT snapshot sits beside the refs",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "construct-snapshot-the-construct-snapshot-sits-beside-the-refs"
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "Stack half — the stack-specific half is the apps plugin's",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "stack-half-the-stack-specific-half-is-the-apps-plugin-s"
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "Stale refs — a ref that fell behind says so",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "stale-refs-a-ref-that-fell-behind-says-so"
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "Boundary",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "Binds",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "SURFACE_REFS",
+      "path": "/surface/refs",
+      "title": "What people can do",
+      "summary": "Refs",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Scripts",
+      "summary": "Scripts holds everything this plugin executes, divided by what calls each file: the entry the wiring names, the check it asks, the command line a person types, and the libraries the others read from the shared support folder.",
+      "keywords": [
+        "dispatcher",
+        "check",
+        "cli",
+        "support-lib",
+        "mask",
+        "bundle"
+      ]
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Overview",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Terms",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Model",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Parts",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Dispatcher — the dispatcher runs the chain and never takes it down",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "dispatcher-the-dispatcher-runs-the-chain-and-never-takes-it-down"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Own file — a check keeps its own file and can run alone",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "own-file-a-check-keeps-its-own-file-and-can-run-alone"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Shared timer — the timer is the shared one, bundled in",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "shared-timer-the-timer-is-the-shared-one-bundled-in"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Shared helpers — the shared helpers have one copy",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "shared-helpers-the-shared-helpers-have-one-copy"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Bare name — the command line is typed by its bare name",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "bare-name-the-command-line-is-typed-by-its-bare-name"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Unit lookup — the unit lookup reads the plugin, and the repository's index for a unit beyond the core",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "unit-lookup-the-unit-lookup-reads-the-plugin-and-the-repository-s-index-for-a-unit-beyond-the-core"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Lookup first — a Read of a unit's file is advised to run the lookup first",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "lookup-first-a-read-of-a-unit-s-file-is-advised-to-run-the-lookup-first"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Boundary",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "Binds",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "SURFACE_SCRIPTS",
+      "path": "/surface/scripts",
+      "title": "What people can do",
+      "summary": "Scripts",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "Skills",
+      "summary": "A skill belongs to this domain when it describes work on what a person sees and touches before any code is written, which today is one skill: design.",
+      "keywords": [
+        "skill",
+        "design",
+        "steps",
+        "tree",
+        "figma",
+        "stage"
+      ]
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "Overview",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "Terms",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "Model",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "Parts",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "Page first — the skill states a page before its code is written",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "page-first-the-skill-states-a-page-before-its-code-is-written"
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "Stackless steps — a step that names no stack stays in the skill's own folder",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "stackless-steps-a-step-that-names-no-stack-stays-in-the-skill-s-own-folder"
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "Ideate stage — the skill serves the ideate stage",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "ideate-stage-the-skill-serves-the-ideate-stage"
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "Builder and partner — one skill serves the builder and a partner alike",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "builder-and-partner-one-skill-serves-the-builder-and-a-partner-alike"
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "Skill stamp — a skill carries a stamp, so a chapter it fell behind can say so",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "skill-stamp-a-skill-carries-a-stamp-so-a-chapter-it-fell-behind-can-say-so"
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "Boundary",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "Binds",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "SURFACE_SKILLS",
+      "path": "/surface/skills",
+      "title": "What people can do",
+      "summary": "Skills",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    },
+    {
+      "pageCode": "SURFACE_TESTS",
+      "path": "/surface/tests",
+      "title": "Tests",
+      "summary": "This plugin ships a rule that runs on a person's design file, so it owes proof of its own: one tier, mirrored on its source, behind a runner that walks and judges on an exit code.",
+      "keywords": [
+        "tests",
+        "tier",
+        "mirror",
+        "runner",
+        "harness",
+        "bundle"
+      ]
+    },
+    {
+      "pageCode": "SURFACE_TESTS",
+      "path": "/surface/tests",
+      "title": "Overview",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "SURFACE_TESTS",
+      "path": "/surface/tests",
+      "title": "Terms",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "terms"
+    },
+    {
+      "pageCode": "SURFACE_TESTS",
+      "path": "/surface/tests",
+      "title": "Model",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "model"
+    },
+    {
+      "pageCode": "SURFACE_TESTS",
+      "path": "/surface/tests",
+      "title": "Parts",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "parts"
+    },
+    {
+      "pageCode": "SURFACE_TESTS",
+      "path": "/surface/tests",
+      "title": "Mirror — the mirror puts a test where its source is",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "mirror-the-mirror-puts-a-test-where-its-source-is"
+    },
+    {
+      "pageCode": "SURFACE_TESTS",
+      "path": "/surface/tests",
+      "title": "Bundle proof — a suite is proven against the bundle as well as the source",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "bundle-proof-a-suite-is-proven-against-the-bundle-as-well-as-the-source"
+    },
+    {
+      "pageCode": "SURFACE_TESTS",
+      "path": "/surface/tests",
+      "title": "Launcher and tiers — the launcher and the tiers file are held to the code",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "launcher-and-tiers-the-launcher-and-the-tiers-file-are-held-to-the-code"
+    },
+    {
+      "pageCode": "SURFACE_TESTS",
+      "path": "/surface/tests",
+      "title": "Exit code — the runner judges on an exit code",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "exit-code-the-runner-judges-on-an-exit-code"
+    },
+    {
+      "pageCode": "SURFACE_TESTS",
+      "path": "/surface/tests",
+      "title": "Boundary",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "boundary"
+    },
+    {
+      "pageCode": "SURFACE_TESTS",
+      "path": "/surface/tests",
+      "title": "Binds",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "binds"
+    },
+    {
+      "pageCode": "SURFACE_TESTS",
+      "path": "/surface/tests",
+      "title": "What people can do",
+      "summary": "Tests",
+      "keywords": [],
+      "anchor": "what-people-can-do"
+    }
+  ]
+}

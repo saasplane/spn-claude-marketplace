@@ -1,0 +1,1161 @@
+{
+  "code": "APPS_SCRIPTS",
+  "slug": "scripts",
+  "status": "PUBLISHED",
+  "name": "Scripts",
+  "mtype": "SEAT",
+  "categoryCode": "APPS",
+  "language": "en-US",
+  "title": "Scripts",
+  "description": "Scripts holds everything this plugin executes, divided by what calls each file — the wiring, the gate the wiring asks, the tools a person or agent runs by typing their path, and the libraries the others read.",
+  "keywords": [
+    "gate",
+    "subject",
+    "dispatcher",
+    "register",
+    "action",
+    "coverage"
+  ],
+  "subtitle": "Every file this plugin runs, sorted by what calls it and what stack it serves.",
+  "readers": [
+    "Backend developer",
+    "Web developer"
+  ],
+  "lenses": [
+    "SERVER_DEV",
+    "WEB_DEV"
+  ],
+  "variant": "CONSTRUCT",
+  "docStatus": "PLANNING",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/03-apps/04-scripts.md",
+      "seen": "6767a9f9a285493e4620d2b1c826d6f1ef723776"
+    },
+    {
+      "path": "docs/03-behaviors/03-apps/04-scripts.md",
+      "seen": "ddcfd6c5e5a491d424185bedce6b21ff29be3b48"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Scripts holds everything this plugin executes, divided by what calls each file — the wiring, the gate the wiring asks, the tools a person or agent runs by typing their path, and the libraries the others read. Read this page before you add a script here, or when you want to know which file runs a given command. It explains how the gate resolves a write to the declared stack without naming one, and what the commands over this domain's own registers do."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The decisions below shape the whole folder. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "Nothing here names a stack",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " — the gate reads the declaration and resolves into a provider, so the code that knows a language sits outside this folder entirely. And "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "a tool writes only what a run found",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " — part of a behaviour row is somebody's decision, and a tool writing over that would turn a declaration into a guess."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This construct realizes the book's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "01-devex/02-agent/04-plugins"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "terms",
+        "level": 2,
+        "text": "Terms"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Term"
+          },
+          {
+            "code": "c2",
+            "title": "Contract term"
+          },
+          {
+            "code": "c3",
+            "title": "What it means"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "the gate"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "subjectsFor"
+                }
+              ]
+            },
+            {
+              "text": "the stack-free half: it reads the node's declaration and hands the write to the provider for it"
+            }
+          ],
+          [
+            {
+              "text": "a subject"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "SUBJECT_NAMES"
+                }
+              ]
+            },
+            {
+              "text": "one grouping of rules a write is asked about, cheapest first"
+            }
+          ],
+          [
+            {
+              "text": "the dispatcher"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "pretooluse.ts"
+                }
+              ]
+            },
+            {
+              "text": "the single process behind the wired entry, which keeps the first refusal and joins the advice"
+            }
+          ],
+          [
+            {
+              "text": "the resulting text"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "resultingText"
+                }
+              ]
+            },
+            {
+              "text": "the source as the pending write would leave it, which is what a rule actually reads"
+            }
+          ],
+          [
+            {
+              "text": "masking"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "mask"
+                }
+              ]
+            },
+            {
+              "text": "blanking comments and string bodies before searching, so a word inside a quote is never read as code"
+            }
+          ],
+          [
+            {
+              "text": "a register"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "HEADINGS"
+                }
+              ]
+            },
+            {
+              "text": "any table carrying the behaviour headings in order, wherever in a repository it sits"
+            }
+          ],
+          [
+            {
+              "text": "a row"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "cellsOf"
+                }
+              ]
+            },
+            {
+              "text": "one behaviour: who does what, what they see, its kind, the tier that proves it, its status and when that was found"
+            }
+          ],
+          [
+            {
+              "text": "the tier"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "tier"
+                }
+              ]
+            },
+            {
+              "text": "the rung a row is proven at; a run matches itself against this and leaves the other rungs alone"
+            }
+          ],
+          [
+            {
+              "text": "the results file"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "what a test runner wrote about one run, read by behaviour id and by tier"
+            }
+          ],
+          [
+            {
+              "text": "an action"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "@SPAPIRouteCommand"
+                }
+              ]
+            },
+            {
+              "text": "one published thing a caller can perform, found by its declaration rather than by a folder shape"
+            }
+          ],
+          [
+            {
+              "text": "a hand-checked row"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "MANUAL"
+                }
+              ]
+            },
+            {
+              "text": "a row a person proves, which no run ever writes over"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "model",
+        "level": 2,
+        "text": "Model"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The folder has two halves that never meet. One is reached by the wiring and answers about a single write. The other is reached by its own path and answers about a whole repository. The wired half asks the gate, which reads the declaration and resolves into the provider for it. The commanded half stands apart from both, and each reads the shared half, which holds what the two have in common."
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The wired half answers about one write; the commanded half answers about a repository, and neither reads the other.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the wired half\", \"note\": \"events/ and checks/ — one process per write\" },\n    { \"id\": \"b\", \"label\": \"the gate\", \"note\": \"reads the declaration, resolves into the provider for it\" },\n    { \"id\": \"c\", \"label\": \"the commanded half\", \"note\": \"tools/ — run by its own path, over one repository\" },\n    { \"id\": \"d\", \"label\": \"the shared half\", \"note\": \"lib/ — the payload, the reading, the register, the hash\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"asks\" },\n    { \"from\": \"a\", \"to\": \"d\", \"label\": \"reads\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"reads\" }\n  ] }"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "parts",
+        "level": 2,
+        "text": "Parts"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "stackless-gate-the-gate-names-no-stack-and-that-is-what-it-is-for",
+        "level": 3,
+        "text": "Stackless gate — The gate names no stack, and that is what it is for"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The file that names the subjects reads the stack from the nearest "
+          },
+          {
+            "mtype": "CODE",
+            "text": "sprepo.json"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and imports the provider's own half by a path composed from that declaration. The import is composed rather than written, because a written one would be this file naming a stack — the one thing it may not do. A second stack joins by adding a folder and nothing here changes."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "unprovided-repository-a-repository-the-plugin-has-no-provider-for-is-left-alone",
+        "level": 3,
+        "text": "Unprovided repository — A repository the plugin has no provider for is left alone"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A gate that refused what it cannot classify would refuse far more than it was asked to, and a stub that answered would teach a reader the realization works. So a declaration this plugin ships no folder for resolves to no subject, silently."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "subject-order-the-subjects-are-ordered-by-what-they-cost",
+        "level": 3,
+        "text": "Subject order — The subjects are ordered by what they cost"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A subject that reads one file is asked before a subject that walks a tree, and a refusal above stops the walk below. Which rules apply is decided by the path and the node's kind rather than by the subject's name."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "one-process-one-process-behind-the-entry",
+        "level": 3,
+        "text": "One process — One process behind the entry"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The wiring declares one entry and this file runs everything behind it, keeping the first refusal and joining the advice. Separate entries are separate interpreter start-ups whatever language the scripts are written in, and on one measured edit the start-ups cost more than ten times the checking itself."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "payload-shape-the-payload-shape-is-copied-never-imported",
+        "level": 3,
+        "text": "Payload shape — The payload shape is copied, never imported"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A plugin never depends on another plugin's internals. The two install separately and version separately, and a partner may hold one without the other on disk at all, so an import across them would work in this checkout and break in every install. This plugin keeps its own copy, named exactly as the core plugin names the same job, so learning one teaches you both."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "applied-writes-a-source-file-is-read-with-the-write-already-applied",
+        "level": 3,
+        "text": "Applied writes — A source file is read with the write already applied"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Reading what is on disk reports faults somebody else wrote and misses the one arriving now. So comments and string bodies are masked, the caller's pending text is laid over the file, and every rule reads that. The reading is shared rather than private to one rule, and it happens once per write rather than once per rule."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "stamp-the-stamp-is-computed-here-and-must-agree-with-the-other-copy-byte-for-byte",
+        "level": 3,
+        "text": "Stamp — The stamp is computed here, and must agree with the other copy byte for byte"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The hash behind a restatement's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "seen"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " value is spelled once per plugin, because a plugin is installed alone and cannot read another plugin's files. Two plugins computing it differently would report drift against each other for files that agree, and a finding that is wrong teaches people to stop reading the run. A case in this plugin's own suite hashes a fixture with both copies and fails if they differ."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "register-header-a-register-is-found-by-its-header-never-by-a-path",
+        "level": 3,
+        "text": "Register header — A register is found by its header, never by a path"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A documents tree that moves must break no tool, and reading the header is the only way to be right in the layout a repository has today and in the one that follows it. So any table whose headings are the behaviour headings is a register. The headings and the row test are one exported pair read by every tool that touches a register, because two tools parsing a table differently means one writes rows the other cannot see."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "run-cells-two-cells-are-the-run-s-and-the-rest-are-a-person-s",
+        "level": 3,
+        "text": "Run cells — Two cells are the run's and the rest are a person's"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The kind of behaviour and the tier that proves it are decisions somebody made. The status and the moment it was found are what the last run saw. The two were one cell until they disagreed quietly, and a row whose case had stopped running still read as proven. The writer touches those two and copies every other cell through untouched."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "tiers-run-a-run-speaks-only-for-the-tiers-it-ran",
+        "level": 3,
+        "text": "Tiers run — A run speaks only for the tiers it ran"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A partial run that reset a whole register would make every status swing on every run, and nobody could read a red as new. So a run updates the rows declaring a tier it covered and leaves the rest exactly as it found them. That is why the tier is a person's cell to declare: it is what a run matches itself against, and a hand-checked row is never written over."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "run-artifact-it-reads-the-run-s-own-artifact-never-a-specification",
+        "level": 3,
+        "text": "Run artifact — It reads the run's own artifact, never a specification"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A status derived from a specification reports a case that exists as a case that ran. Crossing a route with a surface, or scanning a source tree for case titles, cannot see a case that was skipped or filtered out. So the writer reads the file the runner produced, and a row whose case never reached the runner says so."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The figure follows one row of a register through the three sections above, from the run's start to what the writer leaves on it. The writer asks its questions in turn. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "Is it hand-checked?",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " If so, the row is left as it was. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "Did the run cover its tier?",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " If not, the row is left as it was. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "Did a case reach the runner with its id?",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " If not, the row says so; if so, the writer writes the two run cells, the status and the moment it was found."
+          }
+        ]
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"flowchart\",\n  \"caption\": \"The writer changes a row only at the last step. At every earlier question the run cannot speak for the row, so the row is left exactly as it was.\",\n  \"boxes\": [\n    { \"id\": \"row\", \"label\": \"A row in a register\", \"shape\": \"terminator\" },\n    { \"id\": \"hand\", \"label\": \"Is it hand-checked?\", \"note\": \"MANUAL\", \"shape\": \"decision\" },\n    { \"id\": \"tier\", \"label\": \"Did the run cover its tier?\", \"shape\": \"decision\" },\n    { \"id\": \"left\", \"label\": \"Left as it was\", \"shape\": \"terminator\" },\n    { \"id\": \"reached\", \"label\": \"Did a case reach the runner with its id?\", \"shape\": \"decision\" },\n    { \"id\": \"says\", \"label\": \"The row says so\", \"note\": \"no case ran for it\", \"shape\": \"terminator\" },\n    { \"id\": \"write\", \"label\": \"Write the two run cells\", \"note\": \"status, and the moment it was found\", \"shape\": \"terminator\" }\n  ],\n  \"links\": [\n    { \"from\": \"row\", \"to\": \"hand\" },\n    { \"from\": \"hand\", \"to\": \"left\", \"label\": \"yes\" },\n    { \"from\": \"hand\", \"to\": \"tier\", \"label\": \"no\" },\n    { \"from\": \"tier\", \"to\": \"left\", \"label\": \"no\" },\n    { \"from\": \"tier\", \"to\": \"reached\", \"label\": \"yes\" },\n    { \"from\": \"reached\", \"to\": \"says\", \"label\": \"no\" },\n    { \"from\": \"reached\", \"to\": \"write\", \"label\": \"yes\" }\n  ] }"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "closing-a-gap-a-row-s-gap-is-closed-by-the-chain-not-by-a-tool",
+        "level": 3,
+        "text": "Closing a gap — A row's gap is closed by the chain, not by a tool"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A behaviour enters the product through its row: the row is written first, a case cites it, and the run's artifact stamps it. So no tool here compares what a service publishes against the rows. Every stack declares its actions its own way, and a comparison per stack is not worth a permanent check; code written outside the chain is answered in review."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "generators-a-generator-writes-a-list-nobody-could-keep-by-hand",
+        "level": 3,
+        "text": "Generators — A generator writes a list nobody could keep by hand"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A published set moves every release, so a hand-written list of it is stale the day after it is written and nothing reports that. One tool reads what the support repository publishes and writes the table, under a citation naming the command that produced it — so re-running the command is how a reader checks it. What it leaves out is the point: a package a partner cannot depend on is not something to list."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "boundary",
+        "level": 2,
+        "text": "Boundary"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This page answers what sits in this plugin's scripts folder and what each part may decide. It does not answer the frame a check runs in — the payload, the verdict, the composition and the always-zero exit are "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Hooks",
+            "href": "page:DEVEX_HOOKS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and "
+          },
+          {
+            "mtype": "LINK",
+            "text": "The Check",
+            "href": "page:DEVEX_SCRIPTS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", and this plugin follows that shape rather than inventing one. It does not answer any rule about a language, because no such rule lives here."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Owns"
+          },
+          {
+            "code": "c2",
+            "title": "Refuses"
+          },
+          {
+            "code": "c3",
+            "title": "Who owns that instead"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "resolving a write to the declared stack, the subject order, and the single process behind the entry"
+            },
+            {
+              "text": "the payload, the verdict, the dispatcher's shape, and the exit code"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Hooks",
+                  "href": "page:DEVEX_HOOKS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "finding a register by its header, the cells a run owns, and checking the rows against the cases and the runs"
+            },
+            {
+              "text": "that a tool is invoked by its own path and grades what it finds"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "The Check",
+                  "href": "page:DEVEX_SCRIPTS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that nothing here names a stack"
+            },
+            {
+              "text": "every rule that reads a language's own syntax, and the parse that feeds it"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Providers",
+                  "href": "page:APPS_PROVIDERS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that a run speaks only for the tiers it covered"
+            },
+            {
+              "text": "what a behaviour row must contain, and the grammar of its id"
+            },
+            {
+              "text": "the foundation's document chapter"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "binds",
+        "level": 2,
+        "text": "Binds"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Rule"
+          },
+          {
+            "code": "c2",
+            "title": "What it decides"
+          },
+          {
+            "code": "c3",
+            "title": "Weight"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "a behaviour row's shape, its id grammar, and that a test title carries the id"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "which rung proves which behaviour, and that status is synced from a run rather than typed"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "a rule reaches a write-time hook only where review would be too late"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "a repository answers to the world it declares, which is what the gate reads the stack from"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "02-delivery.md"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " § When an edit becomes behaviour"
+                }
+              ]
+            },
+            {
+              "text": "a script here is live on its next run, so an edit lands without an install"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's plugins construct § The shape of a plugin, and its "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "04-plugins/02-shape.md"
+                }
+              ]
+            },
+            {
+              "text": "the four kinds of script, one command entry, a shared folder never installed on its own"
+            },
+            {
+              "text": "MUST"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Try it:"
+      },
+      {
+        "mtype": "CODE",
+        "language": "sh",
+        "code": "node packages/plugin-spn-apps/tests/run.mjs"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 13 planned. Every row with its id, kind and tier is on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-apps behaviours",
+            "href": "/apps/behaviours#scripts"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Who"
+          },
+          {
+            "code": "c2",
+            "title": "Can do"
+          },
+          {
+            "code": "c3",
+            "title": "And sees"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "add a stack to this domain without editing a gate",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The gate composes the provider path from the declaration, so a new stack is a new folder",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "work in a repository this plugin ships no provider for and not be refused",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A declaration that resolves to no provider resolves to no subject, silently",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "have a contract file read once for a write rather than once per rule",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The subject builds the resulting text once, and every rule reads what it produced",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "see one refusal for one edit rather than several",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The first refusal is the answer; notes are collected only when nothing refused",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "keep the rest of the chain when one rule throws",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A rule that throws is skipped, and the subject still answers",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "hold this plugin without the core plugin beside it on disk",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The payload, the timing record and the stamp are this plugin's own copies, never imports across plugins",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Editor",
+              "facts": []
+            },
+            {
+              "text": "trust a drift run that reads files stamped by either plugin",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Both copies of the hash agree byte for byte, and a case in the suite fails if they stop agreeing",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "move a documents tree and have every tool still find the registers",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A register is recognised by its own headings, wherever in the repository it sits",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "read which published packages a node may depend on without a checkout",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A command writes the table, under a citation naming the command that produced it",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "find a "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "SUCCESS"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " row no case cites, and a case citing an id no row declares"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The join check reads every register and every case title, and names each finding in both directions",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "discover every command this plugin offers without reading source",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "cli.ts help --json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " lists "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "coverage check"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "library catalogue check"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "library catalogue write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", and an unknown group or action is refused by name — proven in "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "tests/unit/scripts/t-cli.mjs"
+                }
+              ],
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "see whether the library table is behind before it is written",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "library catalogue check <workspace>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " says what a write would change, writes nothing and exits 1 where the table is behind. "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "library catalogue write <workspace>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " writes it, under a marker that names that command"
+                }
+              ],
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "scan chosen folders for a coverage exclude that gives no reason",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "coverage check [<path>…]"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " scans each path it is given, takes the repository the caller is in where it is given none, and refuses an option with exit 2"
+                }
+              ],
+              "facts": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

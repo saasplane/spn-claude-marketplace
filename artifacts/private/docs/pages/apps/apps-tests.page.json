@@ -1,0 +1,822 @@
+{
+  "code": "APPS_TESTS",
+  "slug": "tests",
+  "status": "PUBLISHED",
+  "name": "Tests",
+  "mtype": "SEAT",
+  "categoryCode": "APPS",
+  "language": "en-US",
+  "title": "Tests",
+  "description": "This plugin ships rules that other repositories are held to, so it owes proof of its own, carried in a Tests folder built the same way this domain asks every project it governs to build one.",
+  "keywords": [
+    "tests",
+    "tier",
+    "mirror",
+    "runner",
+    "harness",
+    "discovery"
+  ],
+  "subtitle": "How this plugin proves the rules it holds every other repository to.",
+  "readers": [
+    "Quality engineer",
+    "Backend developer"
+  ],
+  "lenses": [
+    "QA",
+    "SERVER_DEV"
+  ],
+  "variant": "CONSTRUCT",
+  "docStatus": "PLANNING",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/03-apps/07-tests.md",
+      "seen": "d4d363cf5e5fdc01bcb3dfc7075623b0105937b7"
+    },
+    {
+      "path": "docs/03-behaviors/03-apps/07-tests.md",
+      "seen": "b488aeb0df116b8c61b322c7e5f195570af76cfd"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "This plugin ships rules that other repositories are held to, so it owes proof of its own, carried in a Tests folder built the same way this domain asks every project it governs to build one. Read this page before you add a new suite, or when you want to know why one level of proof is missing on purpose. It explains the one deliberate exception to that convention, and the rule that nothing here may count its own depth."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The folders are the convention and the framework is not.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " The stack's own test step puts a project's suites at its root, divided by tier, never beside the source — and that is followed here exactly. What is not followed is the choice of runner. These suites drive real hook processes through standard input and read what those processes write back, so a framework would wrap a subprocess harness inside another harness and buy nothing."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This construct realizes the book's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "01-devex/02-agent/04-plugins"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "terms",
+        "level": 2,
+        "text": "Terms"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Term"
+          },
+          {
+            "code": "c2",
+            "title": "Contract term"
+          },
+          {
+            "code": "c3",
+            "title": "What it means"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "the tier"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "unit/"
+                }
+              ]
+            },
+            {
+              "text": "what kind of proof this is, which is the first thing a folder name answers"
+            }
+          ],
+          [
+            {
+              "text": "the mirror"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "the path under a tier, which is the source file's own path inside the plugin"
+            }
+          ],
+          [
+            {
+              "text": "a suite"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "t-<name>.mjs"
+                }
+              ]
+            },
+            {
+              "text": "one file proving one thing, named for what it proves rather than for where it sits"
+            }
+          ],
+          [
+            {
+              "text": "the runner"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "run.mjs"
+                }
+              ]
+            },
+            {
+              "text": "the one command that finds every suite and reports the verdict of each"
+            }
+          ],
+          [
+            {
+              "text": "the harness"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "harness.mjs"
+                }
+              ]
+            },
+            {
+              "text": "what a suite is written against: a throwaway tree, one case, and the plugin root found once"
+            }
+          ],
+          [
+            {
+              "text": "discovery"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "checkPath"
+                }
+              ]
+            },
+            {
+              "text": "finding the file a case names by searching the provider folders, rather than typing its path"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "model",
+        "level": 2,
+        "text": "Model"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The tier comes first and the mirror second, because the tier answers "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "what kind of proof is this",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and the mirror answers "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "of what",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". The runner walks the folder into each tier, the mirror sits under the tier, and a suite stands at the end of it."
+          }
+        ]
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"map\",\n  \"caption\": \"Tier before mirror: a second kind of proof for the same file lands beside the first without colliding with it.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the runner\", \"note\": \"walks the folder and finds every suite under it\" },\n    { \"id\": \"b\", \"label\": \"the tier\", \"note\": \"the first folder — what kind of proof this is\" },\n    { \"id\": \"c\", \"label\": \"the mirror\", \"note\": \"under it, the source file's own path inside the plugin\" },\n    { \"id\": \"d\", \"label\": \"a suite\", \"note\": \"written against the harness, naming what it proves\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"walks into\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"holds\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"holds\" }\n  ] }"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "parts",
+        "level": 2,
+        "text": "Parts"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "tier-folder-the-tier-is-the-first-folder-and-the-mirror-sits-under-it",
+        "level": 3,
+        "text": "Tier folder — The tier is the first folder, and the mirror sits under it"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Putting the mirror first would leave nowhere to file a second kind of proof for the same file. With the tier first, a wired proof of something a unit suite already covers lands under its own tier at the same path, and neither collides with the other."
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"chain\",\n  \"title\": \"Where a second proof of the same file lands\",\n  \"caption\": \"Look at the middle box: the path stays the same, so only the tier tells the two proofs apart.\",\n  \"boxes\": [{ \"id\": \"a\", \"label\": \"Its own tier\" }, { \"id\": \"b\", \"label\": \"The same path\" },\n            { \"id\": \"c\", \"label\": \"A wired proof\" }] }"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "empty-tiers-a-tier-with-nothing-in-it-has-no-folder",
+        "level": 3,
+        "text": "Empty tiers — A tier with nothing in it has no folder"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "There is no folder for a tier this plugin proves nothing at, and none for a setup the runner does not need. This is the same rule the gate already states about a realization that is absent: an empty folder teaches a reader that the thing works, where a missing one says what is true."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "exact-mirror-the-mirror-is-exact-so-a-rule-and-its-proof-move-together",
+        "level": 3,
+        "text": "Exact mirror — The mirror is exact, so a rule and its proof move together"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A suite sits at the path its subject sits at inside the plugin. A rule under a provider's private folder has its suite under the same provider's private folder, and a script under the shared folder has its suite under the shared folder. A runner that globbed one flat folder made a rule's proof, a structural proof and a tool's proof indistinguishable, and it is why moving a rule used to move its proof nowhere."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "runner-the-runner-walks-and-judges-on-the-exit-code",
+        "level": 3,
+        "text": "Runner — The runner walks, and judges on the exit code"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The suites are found by walking rather than by a list, so a new one is picked up by existing. The verdict is each suite's exit code, and the summary line only says how many cases there were: judging on the printed text alone read a suite that fails while printing a cheerful summary as green, and a suite that passes in different words as red. A runner that can disagree with its own suites proves nothing."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "error-output-a-suite-s-own-error-output-is-discarded",
+        "level": 3,
+        "text": "Error output — A suite's own error output is discarded"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A suite exercising a gate prints that gate's findings, and inheriting them would put a fixture's warnings into this run's summary as though they were real. So the runner captures what a suite decided and drops what it wrote to the error stream."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "depth-counting-nothing-counts-its-own-depth",
+        "level": 3,
+        "text": "Depth counting — Nothing counts its own depth"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The suites sit at many depths because the mirror puts them there, so a relative hop from a suite to the plugin root would be a constant every move has to update — the defect the mirror exists to remove rather than introduce. The plugin root is found once and exported, the runner walks, and the search for a rule walks whatever folders a provider ships. Moving the suites once already broke all of them at the same moment, each having computed its own depth."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "case-names-a-case-names-the-rule-never-its-folder",
+        "level": 3,
+        "text": "Case names — A case names the rule, never its folder"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The harness searches every provider folder for the file a case names, rather than looking in a folder it was told about. A harness that knew which stack to look in would be the one place in this plugin naming an instance. So a rule that moves between subjects or between providers breaks no suite, and a case stays about the rule."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "real-process-a-case-runs-the-real-process-against-a-throwaway-tree",
+        "level": 3,
+        "text": "Real process — A case runs the real process against a throwaway tree"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The harness writes a temporary tree, sends a real payload to the real script on standard input, and reads what came back — so what is proven is what a session would actually get, rather than what a function returns when called directly. The trees are removed when the run ends."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "replayed-payloads-the-payload-a-case-replays-sits-beside-the-suites-once-per-event",
+        "level": 3,
+        "text": "Replayed payloads — The payload a case replays sits beside the suites, once per event"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "CODE",
+            "text": "tests/fixtures/payloads/pretooluse/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " holds one recorded call for the one event this plugin wires, and a suite reads it rather than constructing its own. A payload is an input, never a generated answer, so a stale one is a fixture problem and never a passing case that stopped proving anything."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "bundle-cases-two-more-cases-prove-the-bundle-not-one-file",
+        "level": 3,
+        "text": "Bundle cases — Two more cases prove the bundle, not one file"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "CODE",
+            "text": "unit/t-dist-current.mjs"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and "
+          },
+          {
+            "mtype": "CODE",
+            "text": "unit/t-bundle-parity.mjs"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " sit at the tree's root rather than under any one mirror, because each proves a property of the whole plugin: the first recomputes a bundle's declared sources against the banner esbuild wrote into it, and the second runs a recorded payload through the source and through the committed bundle and asserts the two agree. Both call the one shared harness the foundation's plugins realization states, "
+          },
+          {
+            "mtype": "CODE",
+            "text": "packages/plugin-support-lib/tests/helpers/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", so the build and the check can never quietly disagree."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "boundary",
+        "level": 2,
+        "text": "Boundary"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "This page answers how this plugin proves itself and how the folder is arranged. It does not answer which tier proves which behaviour in a repository this plugin governs — the ladder and the derivation are the foundation's, and this domain's test step restates them. It does not answer what any rule decides either."
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Owns"
+          },
+          {
+            "code": "c2",
+            "title": "Refuses"
+          },
+          {
+            "code": "c3",
+            "title": "Who owns that instead"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "the tier-before-mirror order, the exact mirror, and the rule that nothing counts its own depth"
+            },
+            {
+              "text": "which tier proves which behaviour in a governed repository"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's test standard, restated in "
+                },
+                {
+                  "mtype": "LINK",
+                  "text": "Providers",
+                  "href": "page:APPS_PROVIDERS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that the runner walks and judges on an exit code"
+            },
+            {
+              "text": "what each suite asserts, and the rule it is about"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Providers",
+                  "href": "page:APPS_PROVIDERS"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "LINK",
+                  "text": "Scripts",
+                  "href": "page:APPS_SCRIPTS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that the folders follow the stack's convention while the runner does not"
+            },
+            {
+              "text": "the stack's own test framework, and when a governed node must use it"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:APPS_REFS"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "binds",
+        "level": 2,
+        "text": "Binds"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Rule"
+          },
+          {
+            "code": "c2",
+            "title": "What it decides"
+          },
+          {
+            "code": "c3",
+            "title": "Weight"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "the tier ladder, and that a test title carries the behaviour id it proves"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "a behaviour row's shape and its id grammar, which is what a suite's title joins to"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "02-delivery.md"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " § When an edit becomes behaviour"
+                }
+              ]
+            },
+            {
+              "text": "a suite is run from this checkout, so it proves the source rather than an installed copy"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's test construct § The test tree, and its "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "04-plugins/02-shape.md"
+                }
+              ]
+            },
+            {
+              "text": "the staleness case, the parity case, the payload fixture, and the shared harness every plugin's tests owe once it builds"
+            },
+            {
+              "text": "MUST"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Try it:"
+      },
+      {
+        "mtype": "CODE",
+        "language": "sh",
+        "code": "node packages/plugin-spn-apps/tests/run.mjs"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 9 planned. Every row with its id, kind and tier is on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-apps behaviours",
+            "href": "/apps/behaviours#tests"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Who"
+          },
+          {
+            "code": "c2",
+            "title": "Can do"
+          },
+          {
+            "code": "c3",
+            "title": "And sees"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "add a suite and have it run without registering it anywhere",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The runner walks the folder rather than reading a list",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "trust the runner's verdict over a suite's own summary line",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each suite is judged on its exit code, and the summary only says how many cases there were",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "read a run without a fixture's own findings in it",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "What a suite writes to the error stream is discarded rather than inherited",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "find the proof of a rule from the rule's own path",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A suite sits under its tier at the path its subject sits at inside the plugin",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "add a second kind of proof for a file that already has one",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The tier is the first folder, so the second lands at the same path under its own tier",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "tell a tier this plugin proves nothing at from one that is unfinished",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "No folder exists for a tier with nothing in it, and the absence is the statement",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "move a rule between subjects or providers without breaking its suite",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The harness searches the provider folders for the file a case names rather than typing a path",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "move the suites without every one of them breaking at once",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Nothing counts its own depth: the plugin root is found once, and the runner and the search walk",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "prove what a session would actually get rather than what a function returns",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A case sends a real payload to the real script against a throwaway tree, and reads what came back",
+              "facts": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

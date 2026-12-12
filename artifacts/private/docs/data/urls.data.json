@@ -1,0 +1,260 @@
+{
+  "urls": [
+    {
+      "path": "/",
+      "mtype": "PAGE",
+      "code": "HOME",
+      "file": "pages/home.page.json"
+    },
+    {
+      "path": "/apps/",
+      "mtype": "PAGE",
+      "code": "APPS_OVERVIEW",
+      "file": "pages/apps/apps-overview.page.json"
+    },
+    {
+      "path": "/apps/behaviours",
+      "mtype": "PAGE",
+      "code": "APPS_BEHAVIOURS",
+      "file": "pages/apps/apps-behaviours.page.json"
+    },
+    {
+      "path": "/apps/glossary",
+      "mtype": "PAGE",
+      "code": "APPS_GLOSSARY",
+      "file": "pages/apps/apps-glossary.page.json"
+    },
+    {
+      "path": "/apps/hooks",
+      "mtype": "PAGE",
+      "code": "APPS_HOOKS",
+      "file": "pages/apps/apps-hooks.page.json"
+    },
+    {
+      "path": "/apps/plugin",
+      "mtype": "PAGE",
+      "code": "APPS_PLUGIN",
+      "file": "pages/apps/apps-plugin.page.json"
+    },
+    {
+      "path": "/apps/providers",
+      "mtype": "PAGE",
+      "code": "APPS_PROVIDERS",
+      "file": "pages/apps/apps-providers.page.json"
+    },
+    {
+      "path": "/apps/refs",
+      "mtype": "PAGE",
+      "code": "APPS_REFS",
+      "file": "pages/apps/apps-refs.page.json"
+    },
+    {
+      "path": "/apps/scripts",
+      "mtype": "PAGE",
+      "code": "APPS_SCRIPTS",
+      "file": "pages/apps/apps-scripts.page.json"
+    },
+    {
+      "path": "/apps/skills",
+      "mtype": "PAGE",
+      "code": "APPS_SKILLS",
+      "file": "pages/apps/apps-skills.page.json"
+    },
+    {
+      "path": "/apps/tests",
+      "mtype": "PAGE",
+      "code": "APPS_TESTS",
+      "file": "pages/apps/apps-tests.page.json"
+    },
+    {
+      "path": "/devex/",
+      "mtype": "PAGE",
+      "code": "DEVEX_OVERVIEW",
+      "file": "pages/devex/devex-overview.page.json"
+    },
+    {
+      "path": "/devex/agents",
+      "mtype": "PAGE",
+      "code": "DEVEX_AGENTS",
+      "file": "pages/devex/devex-agents.page.json"
+    },
+    {
+      "path": "/devex/behaviours",
+      "mtype": "PAGE",
+      "code": "DEVEX_BEHAVIOURS",
+      "file": "pages/devex/devex-behaviours.page.json"
+    },
+    {
+      "path": "/devex/glossary",
+      "mtype": "PAGE",
+      "code": "DEVEX_GLOSSARY",
+      "file": "pages/devex/devex-glossary.page.json"
+    },
+    {
+      "path": "/devex/hooks",
+      "mtype": "PAGE",
+      "code": "DEVEX_HOOKS",
+      "file": "pages/devex/devex-hooks.page.json"
+    },
+    {
+      "path": "/devex/plugin",
+      "mtype": "PAGE",
+      "code": "DEVEX_PLUGIN",
+      "file": "pages/devex/devex-plugin.page.json"
+    },
+    {
+      "path": "/devex/providers",
+      "mtype": "PAGE",
+      "code": "DEVEX_PROVIDERS",
+      "file": "pages/devex/devex-providers.page.json"
+    },
+    {
+      "path": "/devex/refs",
+      "mtype": "PAGE",
+      "code": "DEVEX_REFS",
+      "file": "pages/devex/devex-refs.page.json"
+    },
+    {
+      "path": "/devex/scripts",
+      "mtype": "PAGE",
+      "code": "DEVEX_SCRIPTS",
+      "file": "pages/devex/devex-scripts.page.json"
+    },
+    {
+      "path": "/devex/skills",
+      "mtype": "PAGE",
+      "code": "DEVEX_SKILLS",
+      "file": "pages/devex/devex-skills.page.json"
+    },
+    {
+      "path": "/devex/tests",
+      "mtype": "PAGE",
+      "code": "DEVEX_TESTS",
+      "file": "pages/devex/devex-tests.page.json"
+    },
+    {
+      "path": "/infra/",
+      "mtype": "PAGE",
+      "code": "INFRA_OVERVIEW",
+      "file": "pages/infra/infra-overview.page.json"
+    },
+    {
+      "path": "/infra/behaviours",
+      "mtype": "PAGE",
+      "code": "INFRA_BEHAVIOURS",
+      "file": "pages/infra/infra-behaviours.page.json"
+    },
+    {
+      "path": "/infra/glossary",
+      "mtype": "PAGE",
+      "code": "INFRA_GLOSSARY",
+      "file": "pages/infra/infra-glossary.page.json"
+    },
+    {
+      "path": "/infra/hooks",
+      "mtype": "PAGE",
+      "code": "INFRA_HOOKS",
+      "file": "pages/infra/infra-hooks.page.json"
+    },
+    {
+      "path": "/infra/plugin",
+      "mtype": "PAGE",
+      "code": "INFRA_PLUGIN",
+      "file": "pages/infra/infra-plugin.page.json"
+    },
+    {
+      "path": "/infra/providers",
+      "mtype": "PAGE",
+      "code": "INFRA_PROVIDERS",
+      "file": "pages/infra/infra-providers.page.json"
+    },
+    {
+      "path": "/infra/refs",
+      "mtype": "PAGE",
+      "code": "INFRA_REFS",
+      "file": "pages/infra/infra-refs.page.json"
+    },
+    {
+      "path": "/infra/scripts",
+      "mtype": "PAGE",
+      "code": "INFRA_SCRIPTS",
+      "file": "pages/infra/infra-scripts.page.json"
+    },
+    {
+      "path": "/infra/skills",
+      "mtype": "PAGE",
+      "code": "INFRA_SKILLS",
+      "file": "pages/infra/infra-skills.page.json"
+    },
+    {
+      "path": "/infra/tests",
+      "mtype": "PAGE",
+      "code": "INFRA_TESTS",
+      "file": "pages/infra/infra-tests.page.json"
+    },
+    {
+      "path": "/purpose",
+      "mtype": "PAGE",
+      "code": "PURPOSE",
+      "file": "pages/purpose.page.json"
+    },
+    {
+      "path": "/search",
+      "mtype": "SEARCH"
+    },
+    {
+      "path": "/surface/",
+      "mtype": "PAGE",
+      "code": "SURFACE_OVERVIEW",
+      "file": "pages/surface/surface-overview.page.json"
+    },
+    {
+      "path": "/surface/behaviours",
+      "mtype": "PAGE",
+      "code": "SURFACE_BEHAVIOURS",
+      "file": "pages/surface/surface-behaviours.page.json"
+    },
+    {
+      "path": "/surface/glossary",
+      "mtype": "PAGE",
+      "code": "SURFACE_GLOSSARY",
+      "file": "pages/surface/surface-glossary.page.json"
+    },
+    {
+      "path": "/surface/hooks",
+      "mtype": "PAGE",
+      "code": "SURFACE_HOOKS",
+      "file": "pages/surface/surface-hooks.page.json"
+    },
+    {
+      "path": "/surface/plugin",
+      "mtype": "PAGE",
+      "code": "SURFACE_PLUGIN",
+      "file": "pages/surface/surface-plugin.page.json"
+    },
+    {
+      "path": "/surface/refs",
+      "mtype": "PAGE",
+      "code": "SURFACE_REFS",
+      "file": "pages/surface/surface-refs.page.json"
+    },
+    {
+      "path": "/surface/scripts",
+      "mtype": "PAGE",
+      "code": "SURFACE_SCRIPTS",
+      "file": "pages/surface/surface-scripts.page.json"
+    },
+    {
+      "path": "/surface/skills",
+      "mtype": "PAGE",
+      "code": "SURFACE_SKILLS",
+      "file": "pages/surface/surface-skills.page.json"
+    },
+    {
+      "path": "/surface/tests",
+      "mtype": "PAGE",
+      "code": "SURFACE_TESTS",
+      "file": "pages/surface/surface-tests.page.json"
+    }
+  ]
+}

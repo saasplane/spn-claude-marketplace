@@ -1,0 +1,1295 @@
+{
+  "code": "INFRA_GLOSSARY",
+  "slug": "glossary",
+  "status": "PUBLISHED",
+  "name": "spn-infra glossary",
+  "mtype": "SEAT",
+  "categoryCode": "INFRA",
+  "language": "en-US",
+  "title": "spn-infra glossary",
+  "description": "The words the spn-infra domain uses, one meaning each.",
+  "keywords": [
+    "glossary"
+  ],
+  "readers": [
+    "DevOps / SRE",
+    "Architect"
+  ],
+  "lenses": [
+    "INFRA",
+    "ARCHITECT"
+  ],
+  "variant": "FACE",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/04-infra/README.md",
+      "seen": "3839c60c3c140d184ccb2dd1096bf8daaf7a6f29"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Term"
+          },
+          {
+            "code": "c2",
+            "title": "Contract term"
+          },
+          {
+            "code": "c3",
+            "title": "Description"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Plugin",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "an INFRA repository",
+                  "href": "page:INFRA_PLUGIN"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "sprepo.json"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "a repository whose declared world is "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "INFRA"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " — the estate repository, and the blueprint repository beside it"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the description",
+                  "href": "page:INFRA_PLUGIN"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "description"
+                }
+              ]
+            },
+            {
+              "text": "the sentence a session matches the work at hand against; it decides whether this plugin is loaded"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the manifest",
+                  "href": "page:INFRA_PLUGIN"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "plugin.json"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": ".claude-plugin/plugin.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " inside this plugin's own folder, carrying its name, version, description and author"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the name",
+                  "href": "page:INFRA_PLUGIN"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn-infra"
+                }
+              ]
+            },
+            {
+              "text": "what the marketplace entry and every install refer to this folder by"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the plugin root",
+                  "href": "page:INFRA_PLUGIN"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "CLAUDE_PLUGIN_ROOT"
+                }
+              ]
+            },
+            {
+              "text": "the installed copy a session reads, and the base every wired command is written against"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the version",
+                  "href": "page:INFRA_PLUGIN"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "version"
+                }
+              ]
+            },
+            {
+              "text": "which published bytes a session is reading, shared with the other three plugins"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Hooks",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a call about to run",
+                  "href": "page:INFRA_HOOKS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "PreToolUse"
+                }
+              ]
+            },
+            {
+              "text": "the moment before a tool call is performed, and the only moment that may refuse one"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the command",
+                  "href": "page:INFRA_HOOKS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "command"
+                }
+              ]
+            },
+            {
+              "text": "what the harness runs, written against the plugin root rather than against any checkout"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the matcher",
+                  "href": "page:INFRA_HOOKS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "Write|Edit"
+                }
+              ]
+            },
+            {
+              "text": "the calls the moment is narrowed to, so nothing else pays for the hook at all"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the plugin root",
+                  "href": "page:INFRA_HOOKS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "CLAUDE_PLUGIN_ROOT"
+                }
+              ]
+            },
+            {
+              "text": "the installed folder a session reads, which is what makes the wired path portable"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the timeout",
+                  "href": "page:INFRA_HOOKS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "timeout"
+                }
+              ]
+            },
+            {
+              "text": "the seconds the harness allows the command before it gives up on it"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the wiring",
+                  "href": "page:INFRA_HOOKS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "hooks.json"
+                }
+              ]
+            },
+            {
+              "text": "the one file declaring which moments this plugin claims and what it runs at each"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Skills",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a module",
+                  "href": "page:INFRA_SKILLS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spinfrapkg.json"
+                }
+              ]
+            },
+            {
+              "text": "a piece the platform actually runs, attached at a step of the estate's own lifecycle"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a pin flip",
+                  "href": "page:INFRA_SKILLS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "pointing a consumer at a published version, which is the last act of authoring a module"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a rendering",
+                  "href": "page:INFRA_SKILLS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "what a declaration would produce if applied, read while changing it is still cheap"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "an approval",
+                  "href": "page:INFRA_SKILLS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "the moment after which the estate has changed and the question becomes a repair"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "an estate skill",
+                  "href": "page:INFRA_SKILLS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "SKILL.md"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "one folder under this plugin's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "skills/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ". "
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": "The words are the ones the apps domain reads",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " — "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "new"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "implement"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "review"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "run"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "verify"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "release"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " — so a partner working in both domains learns one set of names"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "declaring",
+                  "href": "page:INFRA_SKILLS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "changing what the estate says it is, as an edit to a manifest rather than to a rendering"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Scripts",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a rule",
+                  "href": "page:INFRA_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "scripts/lib/<name>.ts"
+                }
+              ]
+            },
+            {
+              "text": "one thing the gate knows how to recognise, carrying its own name and its own refusal message"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a sanctioned home",
+                  "href": "page:INFRA_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "region"
+                }
+              ]
+            },
+            {
+              "text": "the place a provider's own string is legitimate, which is removed from the text before that rule searches"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a subject",
+                  "href": "page:INFRA_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "rendering"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "manifest"
+                }
+              ]
+            },
+            {
+              "text": "one kind of file with one parse — built output, or a declaration somebody edits"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "allowing",
+                  "href": "page:INFRA_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "the answer to anything the gate cannot read: no decision, and the ordinary permission flow continues"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the dispatcher",
+                  "href": "page:INFRA_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "scripts/events/pretooluse.ts"
+                }
+              ]
+            },
+            {
+              "text": "this plugin's hook entry point: one process, run for every write and every edit"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the estate manifest",
+                  "href": "page:INFRA_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spestate.json"
+                }
+              ]
+            },
+            {
+              "text": "the declaration file where one rule applies and nowhere else"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the gate",
+                  "href": "page:INFRA_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "scripts/checks/subjects.ts"
+                }
+              ]
+            },
+            {
+              "text": "what resolves which subjects judge this call, and the one file that knows a provider folder exists"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the new text",
+                  "href": "page:INFRA_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "content"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "new_string"
+                }
+              ]
+            },
+            {
+              "text": "what this call would add — a write's content, or an edit's replacement — which is what the rules read"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Refs",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a card",
+                  "href": "page:INFRA_REFS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "refs/support/infra/"
+                }
+              ]
+            },
+            {
+              "text": "one markdown file restating one subject of the estate model, in full, under a stamp"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a cloud's vocabulary",
+                  "href": "page:INFRA_REFS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "refs/support/infra/providers/<cloud>/"
+                }
+              ]
+            },
+            {
+              "text": "what that cloud calls the things the model names, restated subject by subject"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a coordinate",
+                  "href": "page:INFRA_REFS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "one part a resource name is composed from, drawn from a closed vocabulary"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a law",
+                  "href": "page:INFRA_REFS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "one thing a declaration must never do, written with the checkable defect it names"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a layer",
+                  "href": "page:INFRA_REFS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "one band of the estate, with the same commands as every other and a fixed place in the order"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the manifests",
+                  "href": "page:INFRA_REFS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spestate.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "spinfrapkg.json"
+                }
+              ]
+            },
+            {
+              "text": "the files that mark an estate node and name what kind it is"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the path locator",
+                  "href": "page:INFRA_REFS"
+                }
+              ]
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "how a node is resolved from wherever you are standing, rather than guessed from a folder name"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Providers",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a cloud",
+                  "href": "page:INFRA_PROVIDERS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "providers/<cloud>/"
+                }
+              ]
+            },
+            {
+              "text": "one realization this plugin serves — the folder is the whole registration"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a skills half",
+                  "href": "page:INFRA_PROVIDERS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "providers/<instance>/skills/"
+                }
+              ]
+            },
+            {
+              "text": "what a skill loads when working in this instance — a procedure, which no cloud here has"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a subject",
+                  "href": "page:INFRA_PROVIDERS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "manifest"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "rendering"
+                }
+              ]
+            },
+            {
+              "text": "one kind of file with one parse, named the same way in every cloud's folder"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "discovery",
+                  "href": "page:INFRA_PROVIDERS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "instances()"
+                }
+              ]
+            },
+            {
+              "text": "the gate reading which folders exist, rather than a list of clouds written anywhere"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the scripts half",
+                  "href": "page:INFRA_PROVIDERS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "providers/<cloud>/scripts/checks/"
+                }
+              ]
+            },
+            {
+              "text": "what the gate runs for this cloud: one validator per subject"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the vocabulary",
+                  "href": "page:INFRA_PROVIDERS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "refs/support/infra/providers/<cloud>/"
+                }
+              ]
+            },
+            {
+              "text": "what this cloud calls things, restated as a fact rather than run as code"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Tests",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": ""
+            },
+            {
+              "text": ""
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a suite",
+                  "href": "page:INFRA_TESTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "t-<subject>.mjs"
+                }
+              ]
+            },
+            {
+              "text": "one file of cases, named for what it proves rather than for where it sits"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "a tier",
+                  "href": "page:INFRA_TESTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "unit/"
+                }
+              ]
+            },
+            {
+              "text": "what kind of proof a suite is, which is the first thing the path says"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the harness",
+                  "href": "page:INFRA_TESTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "tests/helpers/harness.mjs"
+                }
+              ]
+            },
+            {
+              "text": "what drives a real process per case and reads the verdict back"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the mirror",
+                  "href": "page:INFRA_TESTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "unit/<source path>"
+                }
+              ]
+            },
+            {
+              "text": "the rest of the path, repeating the path of the file being proven"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the plugin root",
+                  "href": "page:INFRA_TESTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "PLUGIN"
+                }
+              ]
+            },
+            {
+              "text": "found once by the harness, so no suite counts folders to reach the code"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the runner",
+                  "href": "page:INFRA_TESTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "tests/run.mjs"
+                }
+              ]
+            },
+            {
+              "text": "one command for every suite; it walks the tree rather than reading a list"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "the tree",
+                  "href": "page:INFRA_TESTS"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "tests/"
+                }
+              ]
+            },
+            {
+              "text": "this plugin's proofs, at the plugin root and never beside the source they prove"
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}
