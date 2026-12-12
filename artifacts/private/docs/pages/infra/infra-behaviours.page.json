@@ -1,0 +1,2564 @@
+{
+  "code": "INFRA_BEHAVIOURS",
+  "slug": "behaviours",
+  "status": "PUBLISHED",
+  "name": "spn-infra behaviours",
+  "mtype": "SEAT",
+  "categoryCode": "INFRA",
+  "language": "en-US",
+  "title": "spn-infra behaviours",
+  "description": "61 behaviours of spn-infra, 0 proven, 61 planned.",
+  "keywords": [
+    "behaviours",
+    "infra"
+  ],
+  "readers": [],
+  "lenses": [
+    "INFRA",
+    "ARCHITECT",
+    "TRUST",
+    "QA"
+  ],
+  "variant": "BEHAVIORS",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/03-behaviors/04-infra/01-plugin.md",
+      "seen": "31610d4d853d1c45fc57a9e089471e5b8e8c8bc1"
+    },
+    {
+      "path": "docs/03-behaviors/04-infra/02-hooks.md",
+      "seen": "78c833cc48466952de417e62def57848a4535016"
+    },
+    {
+      "path": "docs/03-behaviors/04-infra/03-skills.md",
+      "seen": "d1705887e93e6d3f327ed98336ca6da39f9586a6"
+    },
+    {
+      "path": "docs/03-behaviors/04-infra/04-scripts.md",
+      "seen": "e5f0da969e0c97b545e675c4ba6da6c7f565179e"
+    },
+    {
+      "path": "docs/03-behaviors/04-infra/05-refs.md",
+      "seen": "60be5f295985b4af8105828af756e9847cc5d365"
+    },
+    {
+      "path": "docs/03-behaviors/04-infra/06-providers.md",
+      "seen": "415a27b5c214666f9681a2b4c5ab1878929db85f"
+    },
+    {
+      "path": "docs/03-behaviors/04-infra/07-tests.md",
+      "seen": "1104cf0a1ba7d8f3dd1c16190539bad1e3f1577a"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Each section is one construct of spn-infra. Every row says who can do something and what they see when they do it, with its id, kind and tier, and whether a test proves it yet. 0 proven, 61 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "plugin",
+        "level": 2,
+        "text": "Plugin"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Plugin",
+            "href": "page:INFRA_PLUGIN"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 7 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.PLUGIN.13",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "read one number and know whether the whole set is current",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The four plugins carry the same version, and a release moves all four whether or not each one changed",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PLUGIN.14",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "tell published bytes apart from bytes somebody is working on",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The version names what is published, and the count moves after a release rather than before",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PLUGIN.15",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "find a stale installed copy instead of running it unknowingly",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A cache directory is keyed by version, so bytes edited without an increment are findable",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PLUGIN.16",
+              "facts": []
+            },
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "have the estate plugin loaded without naming it anywhere",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The repository's own declared world decides the set, and a workspace types no plugin name",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PLUGIN.17",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "work in the blueprint repository under the same estate laws",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "A declared world of "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "INFRA"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " covers the estate repository and the blueprint repository alike"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PLUGIN.18",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "read one description saying in full what the plugin carries",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The manifest description is matched against the work at hand, and it is the current side wherever the marketplace entry disagrees",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PLUGIN.19",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "find no agent brief here and know the absence is deliberate",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "This plugin ships no "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "agents/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " folder, and nothing stands in its place"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "hooks",
+        "level": 2,
+        "text": "Hooks"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Hooks",
+            "href": "page:INFRA_HOOKS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 8 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.HOOKS.21",
+              "facts": []
+            },
+            {
+              "text": "DevSecOps / Security",
+              "facts": []
+            },
+            {
+              "text": "have every write and every edit read before it lands",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "One entry at the moment before a call runs, which is the only moment a call can still be refused",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.22",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "pay nothing for a call that is not a write",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The matcher narrows the moment before the command runs, so no process starts for a read or a search",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.23",
+              "facts": []
+            },
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "run the same wiring wherever the plugin was installed",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The command is written against the plugin root rather than against any checkout",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.24",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "change what a rule refuses without reinstalling the plugin",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The wiring names a script, and an edit to that script is live on its next run",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.25",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "find when a refusal fires in one file and what it says in another",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "hooks/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " holds the wiring alone, and code sits under "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "scripts/"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.26",
+              "facts": []
+            },
+            {
+              "text": "DevSecOps / Security",
+              "facts": []
+            },
+            {
+              "text": "be sure a slow first run is not quietly given up on",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The declared allowance covers a run that imports each cloud's validators before it answers",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.399",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "be refused an organization declaration whose names break the rule",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "organization-names"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses a declaration whose "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "org"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " is not a token or whose name repeats the token, and names the token form"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.400",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "be refused a published estate key that carries the reading module",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "published-keys"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses a published estate key that carries the module of the code that reads it, and names the key without the module"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "skills",
+        "level": 2,
+        "text": "Skills"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Skills",
+            "href": "page:INFRA_SKILLS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 8 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.SKILLS.17",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "change what the estate is and read it as one line per choice",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The manifest is edited and validated, and the difference is shown in that shape",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SKILLS.18",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "send an authoring ask to the authoring skill rather than the declaring one",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each description names its neighbours, so a wrong ask lands in the right folder",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SKILLS.19",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "read what a change would render before anybody approves it",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The review states what a rendering must name and what it must never contain",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SKILLS.20",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "learn that a networked vendor is not a module before building one",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The authoring skill rules the networked case out in the sentence a session matches against",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SKILLS.21",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "author a module from the first scaffold to the pin flip in one walk",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "One file covers scaffolding, rendering, proving, releasing and repointing the consumer",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SKILLS.22",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "keep a package version in one place",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The version is a reviewed edit to the package manifest, and the release command does the rest",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SKILLS.23",
+              "facts": []
+            },
+            {
+              "text": "DevSecOps / Security",
+              "facts": []
+            },
+            {
+              "text": "be sure no skill here changes a cloud on its own",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each skill names the tool's command that does, and restates the caution rather than working around it",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SKILLS.24",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "read one walk whichever cloud the estate runs on",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "No skill here loads a per-cloud procedure, because the cloud does not change what an author writes",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "scripts",
+        "level": 2,
+        "text": "Scripts"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Scripts",
+            "href": "page:INFRA_SCRIPTS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 14 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.SCRIPTS.36",
+              "facts": []
+            },
+            {
+              "text": "DevSecOps / Security",
+              "facts": []
+            },
+            {
+              "text": "have an estate leak caught before the file exists",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The write is refused at the moment it would land, with the law named in the message",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.37",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "keep working when the gate cannot read its input",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "No parser, unreadable input or no file path all end in silence with the call allowed",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.38",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "edit a file that already carries a fault without being refused for it",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The text this call would add is judged, rather than the file on disk",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.39",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "be refused a hand edit under a build output folder",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The path alone decides, before any text is read, and the message names the source folder",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.40",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "write a plain number without it being read as an account",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A key spelled as an account identifier is needed; a loose number is left alone",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.41",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "reference a credential by variable rather than pinning one",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A quoted literal of real length on a credential-named key is refused; a reference is not",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.42",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "spell a provider region in the entry that sanctions it",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The sanctioned homes are removed from the text first, and only the remainder is searched",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.43",
+              "facts": []
+            },
+            {
+              "text": "DevSecOps / Security",
+              "facts": []
+            },
+            {
+              "text": "see the run end cleanly whatever it decided",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A refusal is the printed decision, and every path exits zero",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.44",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "keep the remaining rules when one of them throws",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each rule is asked on its own and a fault is skipped, so a single fault cannot take the chain down",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.45",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "add a cloud without editing the gate",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The gate reads which provider folders exist rather than naming any cloud",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.46",
+              "facts": []
+            },
+            {
+              "text": "DevSecOps / Security",
+              "facts": []
+            },
+            {
+              "text": "be caught spelling one cloud's region while the declaration names another",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Every cloud's validators run rather than only the declared one's",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.47",
+              "facts": []
+            },
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "install this plugin on its own and still have the gate work",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The event and timing helpers are this plugin's own copies, so nothing is resolved out of a sibling",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.61",
+              "facts": []
+            },
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "be refused at write time for filing a test under the wrong tier folder",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "A case-like file outside the tier folder its extension belongs to is denied, naming the tier it should sit under — proven in "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "tests/unit/scripts/lib/t-test-tree-shape.mjs"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.62",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "write the one sanctioned test ARN without being denied",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "An ARN naming the placeholder account "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "000000000000"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " is allowed only inside a "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "*.tftest.hcl"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " file; the same ARN elsewhere, or any other account inside a test file, is denied — proven in "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "tests/unit/scripts/lib/laws/t-estate.mjs"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "refs",
+        "level": 2,
+        "text": "Refs"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Refs",
+            "href": "page:INFRA_REFS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 8 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.REFS.17",
+              "facts": []
+            },
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "read the estate's whole vocabulary with no book checkout",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each card restates its subject in full and cites the book by name",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.REFS.18",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "reach the reasoning one hop from a refusal",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Every refusal message points at the laws card, and each law states its own defect",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.REFS.19",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "resolve a node from where you are standing rather than from a folder name",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The manifests card names which file answers which question, and carries the path locator",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.REFS.20",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "diagnose a layer that will not start from the order alone",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The card lists the layer nouns, gives each the same commands, and states the order",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.REFS.21",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "compose a resource name from coordinates rather than from a label",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The naming card gives the grammar and the closed vocabulary each part is drawn from",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.REFS.22",
+              "facts": []
+            },
+            {
+              "text": "DevSecOps / Security",
+              "facts": []
+            },
+            {
+              "text": "read a public card and find no real coordinate in it",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Every example uses one invented platform, and the sample exists for no other purpose",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.REFS.23",
+              "facts": []
+            },
+            {
+              "text": "Editor",
+              "facts": []
+            },
+            {
+              "text": "be told when a card has fallen behind the book",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each card carries a stamp, and the drift run re-reads the sections it names",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.REFS.24",
+              "facts": []
+            },
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "look up what one cloud calls something without leaving the refs tree",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each cloud's words are restated subject by subject, whether or not any code reads them",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "providers",
+        "level": 2,
+        "text": "Providers"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Providers",
+            "href": "page:INFRA_PROVIDERS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 8 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.PROVIDERS.20",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "admit a cloud by adding a folder",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The folder is the whole registration, and no gate, import list or manifest is edited",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PROVIDERS.21",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "find one cloud's own spellings only inside that cloud's folder",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each validator carries its own region and instance-class patterns and nothing else does",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PROVIDERS.22",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "read a rule once rather than once per cloud",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The judgement is shared and written as a factory each cloud feeds its own patterns to",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PROVIDERS.23",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "learn one walk rather than one per cloud",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "No cloud here carries a skills half, because the cloud does not change the authoring stack",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PROVIDERS.24",
+              "facts": []
+            },
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "tell a cloud with no write-time check from one that has one",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A cloud with no validator has no folder, and nothing stands in its place",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PROVIDERS.25",
+              "facts": []
+            },
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "look up a cloud's words even where no code reads them",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The vocabulary is restated in the refs tree, because a name is a fact rather than a parse",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PROVIDERS.26",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "ship a validator for one subject and not another",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A subject a cloud has no file for simply does not run for that cloud",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PROVIDERS.27",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "find no skill discovered inside a provider folder",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A provider folder holds the material a gate runs and never a skill of its own",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "tests",
+        "level": 2,
+        "text": "Tests"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Tests",
+            "href": "page:INFRA_TESTS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 8 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.TESTS.18",
+              "facts": []
+            },
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "run every suite the tree holds with one command",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The runner walks the whole tree and reports each suite it found, with a count of cases",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.TESTS.19",
+              "facts": []
+            },
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "move a source file and find its proof at the matching path",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A suite sits under the tier and then at its source's own path",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.TESTS.20",
+              "facts": []
+            },
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "trust the run rather than the summary line it printed",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each suite's exit code is the verdict, and the printed line supplies only the count",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.TESTS.21",
+              "facts": []
+            },
+            {
+              "text": "DevOps / SRE",
+              "facts": []
+            },
+            {
+              "text": "read a run without a fixture's own warnings in it",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Standard error is discarded rather than inherited, so a fixture's findings stay out of the summary",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.TESTS.22",
+              "facts": []
+            },
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "move the suites without breaking them",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Nothing counts folders: the harness finds the plugin root once and the runner walks",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.TESTS.23",
+              "facts": []
+            },
+            {
+              "text": "DevSecOps / Security",
+              "facts": []
+            },
+            {
+              "text": "catch a rule that refuses for the wrong reason",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A case states a fragment the refusal must carry, not only that something was refused",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.TESTS.24",
+              "facts": []
+            },
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "know a rule is conservative rather than merely working",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each rule is asserted against what it must refuse and against what it must let through",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.TESTS.25",
+              "facts": []
+            },
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "find no tier standing empty to look complete",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A tier nothing runs at has no folder, and neither does a fixture step nothing needs",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

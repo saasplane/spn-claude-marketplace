@@ -1,0 +1,762 @@
+{
+  "code": "APPS_PLUGIN",
+  "slug": "plugin",
+  "status": "PUBLISHED",
+  "name": "The Plugin",
+  "mtype": "SEAT",
+  "categoryCode": "APPS",
+  "language": "en-US",
+  "title": "The Plugin",
+  "description": "This plugin is the one folder everything in the apps domain ships from, and the folder an install copies whole.",
+  "keywords": [
+    "plugin",
+    "manifest",
+    "identity",
+    "description",
+    "version",
+    "lockstep"
+  ],
+  "subtitle": "The one folder that makes spn-apps its own plugin, separate from every other.",
+  "readers": [
+    "Architect",
+    "Engineering leader"
+  ],
+  "lenses": [
+    "ARCHITECT",
+    "LEAD"
+  ],
+  "variant": "CONSTRUCT",
+  "docStatus": "PLANNING",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/03-apps/01-plugin.md",
+      "seen": "c77ab7765fa20d0bd5d430198a78b10836d4db1a"
+    },
+    {
+      "path": "docs/03-behaviors/03-apps/01-plugin.md",
+      "seen": "377394e3575227965c8aff95789e44330d0b52e2"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "This plugin is the one folder everything in the apps domain ships from, and the folder an install copies whole. Read this page to see what it claims about itself, who is entitled to load it, and what its version number means. It covers the manifest, the world that earns it, and the version rule it shares with the marketplace's other three plugins."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Two things about a plugin are worth separating before anything else. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "Its identity is its own",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " — the name and the description, which say what this plugin carries and therefore whether the work at hand has anything to do with it. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "Its version is not its own",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " — every plugin in this marketplace carries the same number, and a release moves all of them together."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This construct realizes the book's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "01-devex/02-agent/04-plugins"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "terms",
+        "level": 2,
+        "text": "Terms"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Term"
+          },
+          {
+            "code": "c2",
+            "title": "Contract term"
+          },
+          {
+            "code": "c3",
+            "title": "What it means"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "the manifest"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "plugin.json"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the file at "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": ".claude-plugin/plugin.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " claiming a name, a version, a description and an author"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "the name"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "name"
+                }
+              ]
+            },
+            {
+              "text": "what an install, a marketplace entry and a session all address this folder by"
+            }
+          ],
+          [
+            {
+              "text": "the description"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "description"
+                }
+              ]
+            },
+            {
+              "text": "the sentences matched against the work at hand, which is how this plugin's material is reached at all"
+            }
+          ],
+          [
+            {
+              "text": "the world"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "sprepo.json"
+                }
+              ]
+            },
+            {
+              "text": "what a repository declares about itself, from which its plugin set is derived"
+            }
+          ],
+          [
+            {
+              "text": "the version"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "version"
+                }
+              ]
+            },
+            {
+              "text": "the number saying which bytes are published, shared with the other plugins and moved after a release"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "model",
+        "level": 2,
+        "text": "Model"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A repository's claim is the world it declares, and then:"
+      },
+      {
+        "mtype": "LIST",
+        "marker": "NUMBER",
+        "items": [
+          {
+            "text": "the derived set, the plugins it gets, follows from that declaration;",
+            "blocks": []
+          },
+          {
+            "text": "an install copies each one, and the installed copy is found by its name and its version;",
+            "blocks": []
+          },
+          {
+            "text": "a session reads the installed copy rather than this checkout, matching the description against the work at hand.",
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"map\",\n  \"caption\": \"Nobody types a plugin name into a workspace: the declaration is read and the set follows from it.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"a repository's claim\", \"note\": \"sprepo.json — the world it answers to\" },\n    { \"id\": \"b\", \"label\": \"the derived set\", \"note\": \"which plugins this repository is entitled to load\" },\n    { \"id\": \"c\", \"label\": \"the installed copy\", \"note\": \"found by name and by the version the manifest carries\" },\n    { \"id\": \"d\", \"label\": \"a session\", \"note\": \"matches the description against the work at hand\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"derives\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"installed as\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"read by\" }\n  ] }"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "parts",
+        "level": 2,
+        "text": "Parts"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "plugin-identity-the-identity-is-this-plugin-s-own",
+        "level": 3,
+        "text": "Plugin identity — The identity is this plugin's own"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The manifest names this folder "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-apps"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and describes the apps domain before any language is chosen: the contract model a module publishes, the rules a contract state follows, and the worksheet a partner fills in to decide which shipped modules they adopt. The description is long deliberately, because it is matched against the work at hand rather than browsed by a person, and material nothing matches is material nothing reaches."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "who-gets-it-the-world-decides-who-gets-it",
+        "level": 3,
+        "text": "Who gets it — The world decides who gets it"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A workspace never types a plugin name. Each repository declares its world in its own manifest, and the set of plugins it is entitled to load is derived from that declaration — which is why this plugin arrives in a repository that answers to the apps world and nowhere else. The derivation is the foundation's, and this page only says which side of it this plugin sits on."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "shared-version-the-version-is-shared-and-it-is-not-a-claim-about-this-folder",
+        "level": 3,
+        "text": "Shared version — The version is shared, and it is not a claim about this folder"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Every plugin in this marketplace carries the same number, and a release moves all of them — a plugin with no change in it is released anyway, at the new number. The reason is that a reader cannot tell four numbers apart: the plugins are installed as one set by one command, so differing numbers cannot be told from one release that half-landed. One number answers "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "are you current?",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and several only raise the question."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "release-count-the-count-moves-after-a-release-never-before",
+        "level": 3,
+        "text": "Release count — The count moves after a release, never before"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The release happens at the number a manifest already carries, and the first edit after it moves the number. So the field names "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "what is published",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " rather than what somebody is working on. That is also what makes a stale cache findable: a cache directory is keyed by version, so a plugin edited without an increment installs over its own published bytes and nothing tells a reader which of the two is running."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "plugin-contents-what-this-plugin-holds-and-what-it-does-not",
+        "level": 3,
+        "text": "Plugin contents — What this plugin holds, and what it does not"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "This folder ships wiring, skills, scripts, refs, providers and tests. It ships no agents, because a persona and a reviewing viewpoint answer to no stack and live once in the core plugin — and the absence is a statement rather than a gap. Each folder it does ship has its own page, and none of them is described here."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "boundary",
+        "level": 2,
+        "text": "Boundary"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This page answers what this plugin claims about itself and what its version means. It does not answer what a plugin is in general — the manifest's shape, the marketplace entry, the installed copy and the plugin root are "
+          },
+          {
+            "mtype": "LINK",
+            "text": "The Plugin",
+            "href": "page:DEVEX_PLUGIN"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". It does not answer what sits inside any of the folders it ships."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Owns"
+          },
+          {
+            "code": "c2",
+            "title": "Refuses"
+          },
+          {
+            "code": "c3",
+            "title": "Who owns that instead"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "this plugin's name, its description, and which world earns it"
+            },
+            {
+              "text": "the shape of a manifest, the marketplace list, and what an installed copy is"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "The Plugin",
+                  "href": "page:DEVEX_PLUGIN"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that the version is shared across the marketplace and moves after a release"
+            },
+            {
+              "text": "how a release is cut, and what is granted rather than published"
+            },
+            {
+              "text": "the foundation's Agent Plugins construct"
+            }
+          ],
+          [
+            {
+              "text": "that this plugin ships no agents"
+            },
+            {
+              "text": "what an agent brief is, and which plugin ships one"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Agents",
+                  "href": "page:DEVEX_AGENTS"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "binds",
+        "level": 2,
+        "text": "Binds"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Rule"
+          },
+          {
+            "code": "c2",
+            "title": "What it decides"
+          },
+          {
+            "code": "c3",
+            "title": "Weight"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "the plugins are authored and delivered in one public repository, and publishing is pushing it"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "a repository answers to the world it declares, which is what the plugin set is derived from"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the marketplace's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "CLAUDE.md"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " § Versioning"
+                }
+              ]
+            },
+            {
+              "text": "the plugins move together, at one number, stamped in each manifest because that is what a marketplace reads"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "02-delivery.md"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " § The set a repo gets is derived from its own claim"
+                }
+              ]
+            },
+            {
+              "text": "a workspace never types a plugin name"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's plugins construct § The shape of a plugin, and its "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "04-plugins/02-shape.md"
+                }
+              ]
+            },
+            {
+              "text": "source beside a committed build, one command entry, a shared folder never installed on its own"
+            },
+            {
+              "text": "MUST"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Try it:"
+      },
+      {
+        "mtype": "CODE",
+        "language": "sh",
+        "code": "spn-devex plugin partner check"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 6 planned. Every row with its id, kind and tier is on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-apps behaviours",
+            "href": "/apps/behaviours#plugin"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Who"
+          },
+          {
+            "code": "c2",
+            "title": "Can do"
+          },
+          {
+            "code": "c3",
+            "title": "And sees"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "reach this domain's material without knowing the plugin exists",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The manifest's description is matched against the work at hand, and what it names is loaded",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "get this plugin in a repository that answers to the apps world, and not elsewhere",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The plugin set is derived from the repository's own manifest rather than typed into a workspace",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Engineering leader",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "answer "
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": "are you current?",
+                  "style": {
+                    "marks": [
+                      "EMPHASIS"
+                    ]
+                  }
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " from one number"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Every plugin in this marketplace carries the same version, and a release moves all of them",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "tell what is published from what somebody is working on",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The version names the released bytes; the first edit after a release moves the number",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "be spared a plugin installing silently over its own published bytes",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A cache directory is keyed by version, so an increment is what makes the installed copy findable",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "tell a folder this plugin does not ship from one that is unfinished",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "No agents folder exists here, because a persona answers to no stack and lives once in the core plugin",
+              "facts": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

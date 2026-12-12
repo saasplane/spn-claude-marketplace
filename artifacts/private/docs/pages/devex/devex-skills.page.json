@@ -1,0 +1,1035 @@
+{
+  "code": "DEVEX_SKILLS",
+  "slug": "skills",
+  "status": "PUBLISHED",
+  "name": "Skills",
+  "mtype": "SEAT",
+  "categoryCode": "DEVEX",
+  "language": "en-US",
+  "title": "Skills",
+  "description": "A skill is a named unit of work a session can be asked for — a folder holding a description that is matched against the work at hand, and the instructions that load only once that description matches.",
+  "keywords": [
+    "skill",
+    "SKILL.md",
+    "description",
+    "match",
+    "steps",
+    "stage"
+  ],
+  "subtitle": "A skill only loads when the work in front of you actually matches it.",
+  "readers": [
+    "Architect",
+    "Engineering leader"
+  ],
+  "lenses": [
+    "ARCHITECT",
+    "LEAD"
+  ],
+  "variant": "CONSTRUCT",
+  "docStatus": "PLANNING",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/01-devex/04-skills.md",
+      "seen": "fe883fcd6bde93a1e170658362250510ea0e1416"
+    },
+    {
+      "path": "docs/03-behaviors/01-devex/04-skills.md",
+      "seen": "b3ec44c80a3403cbbc16ec3a0758ba9126bfccb4"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A skill is a named unit of work a session can be asked for — a folder holding a description that is matched against the work at hand, and the instructions that load only once that description matches. Read this page before you write a new skill, or when you want to know why one did not fire. It explains what a skill's description must do, and the rule that a skill carries steps and never a rule of its own."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Loading every rule this repository knows into every turn would drown the turn that needed one of them. So a skill narrows that: a name, a sentence saying when it applies, and the instructions for doing that one thing, read only once the work at hand matches the sentence."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The sentence is the part people write wrongly. A description here is matched against what you are doing, never browsed by a person, so it states the class of ask it answers and the words a developer actually types. A description written as a catalogue entry is a skill that never fires."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This construct realizes the book's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "01-devex/02-agent/02-skills"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "terms",
+        "level": 2,
+        "text": "Terms"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Term"
+          },
+          {
+            "code": "c2",
+            "title": "Contract term"
+          },
+          {
+            "code": "c3",
+            "title": "What it means"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "a skill"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "SKILL.md"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "one folder under a plugin's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "skills/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", named for its stage, holding the file a session loads"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "the name"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "name"
+                }
+              ]
+            },
+            {
+              "text": "the value a person types to ask for the skill directly, and the folder's own bare name"
+            }
+          ],
+          [
+            {
+              "text": "the trigger"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "description"
+                }
+              ]
+            },
+            {
+              "text": "the sentence matched against the work at hand, which decides whether the file is loaded at all"
+            }
+          ],
+          [
+            {
+              "text": "the listing"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "every installed skill's name and description, one line each; this is what a session holds in full"
+            }
+          ],
+          [
+            {
+              "text": "a step"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "steps/"
+                }
+              ]
+            },
+            {
+              "text": "one file a skill's own instructions sequence, read only when they name it"
+            }
+          ],
+          [
+            {
+              "text": "a mode"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "an argument a skill's description names, so one folder answers several close asks rather than two folders competing"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "model",
+        "level": 2,
+        "text": "Model"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The listing is cheap to hold because it is one line per skill. Everything expensive is read only after a match: the work at hand is matched against the listing, a match loads "
+          },
+          {
+            "mtype": "CODE",
+            "text": "SKILL.md"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", and that file sequences a step file only when it needs one."
+          }
+        ]
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The listing is the only part held in full; everything after it is read only on a match.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the work at hand\", \"note\": \"what this turn is trying to do, in your own words\" },\n    { \"id\": \"b\", \"label\": \"the listing\", \"note\": \"every installed skill's name and description, one line each\" },\n    { \"id\": \"c\", \"label\": \"SKILL.md\", \"note\": \"loaded only once a description matches the work\" },\n    { \"id\": \"d\", \"label\": \"a step file\", \"note\": \"read only when the skill sequences it\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"matched against\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"loads\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"sequences\" }\n  ] }"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A large skill therefore costs nothing on a turn that never needed it, which is what lets a skill be as long as its work actually is."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "parts",
+        "level": 2,
+        "text": "Parts"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "loaded-file-the-file-a-session-loads",
+        "level": 3,
+        "text": "Loaded file — The file a session loads"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A frontmatter block naming "
+          },
+          {
+            "mtype": "CODE",
+            "text": "name"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and "
+          },
+          {
+            "mtype": "CODE",
+            "text": "description"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", then instructions in markdown. The frontmatter carries those two fields and nothing more for a stack-agnostic skill. Everything a session decides about whether to read the file is decided from those first lines."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The frontmatter is the file's first line, and the stamp comes after it",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". The runtime reads frontmatter only at the start of the file. A skill that opens with anything else, its "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn:restates"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " stamp included, is still a command a person can type, but the session is never offered it, so no ask in plain words reaches it. A suite case reads every "
+          },
+          {
+            "mtype": "CODE",
+            "text": "SKILL.md"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " of the four plugins and fails on one whose first line is not "
+          },
+          {
+            "mtype": "CODE",
+            "text": "---"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". It reads no partner's file."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "outgrowing-one-file-a-skill-that-outgrows-one-file",
+        "level": 3,
+        "text": "Outgrowing one file — A skill that outgrows one file"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A skill whose walk is long enough keeps its own file as the router — it classifies the ask and names which files to read in which order — and puts each part of the walk in its own step file. The router is read on every match; a step is read only once the router names it. No stack-agnostic skill here needs one, and one domain skill does."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "modes-a-mode-is-an-argument-never-a-second-skill",
+        "level": 3,
+        "text": "Modes — A mode is an argument, never a second skill"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Two skills with almost the same description compete for the same match, and the matching gets worse as the pair grows. So a skill that answers several close asks takes a mode as an argument, names its modes in the description, and says which neighbouring skill an adjacent ask belongs to instead. A destructive mode says so in the sentence a session matches against, rather than only in the body loaded afterwards."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "loaded-not-run",
+        "level": 3,
+        "text": "Loaded, not run"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A skill is prose an agent reads and then follows, never a script the runtime executes. It is a document selected the way code is dispatched — by a match at the top rather than by a person opening the right file by hand."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "steps-not-rules-a-skill-carries-steps-and-never-a-rule",
+        "level": 3,
+        "text": "Steps, not rules — A skill carries steps, and never a rule"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The moment a skill states a rule stated nowhere else, it has become a second source nothing audits. A skill names the chapter or the card that holds the rule and sequences the work around it. Where a step file does carry rules, it carries them under the same stamp a ref carries, so a drift run reads a step exactly as it reads a ref."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "instance-steps-a-step-that-varies-by-instance-lives-with-the-instance",
+        "level": 3,
+        "text": "Instance steps — A step that varies by instance lives with the instance"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Where a stack-agnostic skill needs a concrete step, the skill stays in one place and the step files sit under the provider folder for the realization that changes them. Copying the skill into each stack would put one rule in two folders, drifting, with nothing comparing them. The gate reads the realization from the repository's own manifest and resolves into that folder."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "asking-skills-some-skills-ask-rather-than-read",
+        "level": 3,
+        "text": "Asking skills — Some skills ask rather than read"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A few answers cannot be derived from the ground, because they are decisions rather than readings. A skill of that kind works one agreed block at a time and runs no act on an answer nobody gave, and its description says so."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "boundary",
+        "level": 2,
+        "text": "Boundary"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "This page answers what a skill is, how it is selected, and what it may contain. It does not answer which skills exist for a given world — the stack-agnostic set is realized by the core plugin, and each domain's own set by that domain's plugin. It does not answer what a persona or a reviewing viewpoint is either, although both are selected the same way."
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Owns"
+          },
+          {
+            "code": "c2",
+            "title": "Refuses"
+          },
+          {
+            "code": "c3",
+            "title": "Who owns that instead"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "the frontmatter a skill declares, the matching, the step folder, and the mode argument"
+            },
+            {
+              "text": "the list of skills a given world offers, and what each one does"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the skills chapter of "
+                },
+                {
+                  "mtype": "LINK",
+                  "text": "the surface domain",
+                  "href": "page:SURFACE_OVERVIEW"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", "
+                },
+                {
+                  "mtype": "LINK",
+                  "text": "the apps domain",
+                  "href": "page:APPS_OVERVIEW"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " or "
+                },
+                {
+                  "mtype": "LINK",
+                  "text": "the infra domain",
+                  "href": "page:INFRA_OVERVIEW"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that a skill carries steps and never a rule of its own"
+            },
+            {
+              "text": "where the rule a skill carries actually lives"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:DEVEX_REFS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that a skill is loaded and followed rather than executed"
+            },
+            {
+              "text": "a persona convened by name, which is selected the same way and is a different thing"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Agents",
+                  "href": "page:DEVEX_AGENTS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that a concrete step belongs to the realization that changes it"
+            },
+            {
+              "text": "the folder shape a realization contributes, and how a gate resolves into it"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Providers",
+                  "href": "page:DEVEX_PROVIDERS"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "binds",
+        "level": 2,
+        "text": "Binds"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Rule"
+          },
+          {
+            "code": "c2",
+            "title": "What it decides"
+          },
+          {
+            "code": "c3",
+            "title": "Weight"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "the foundation's DevEx Skills construct"
+            },
+            {
+              "text": "a skill is a named unit of work, and its value spells the domain of the plugin that ships it"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "02-delivery.md"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " § When an edit becomes behaviour"
+                }
+              ]
+            },
+            {
+              "text": "a skill edit is loadable only after an install and a fresh window"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "a skill restates a chapter's steps and adds no rule of its own"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "a folder per skill value and a value per folder, so the set a gate dispatches over is closed"
+            },
+            {
+              "text": "MUST"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Try it:"
+      },
+      {
+        "mtype": "CODE",
+        "language": "sh",
+        "code": "spn-devex restates check"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 17 planned. Every row with its id, kind and tier is on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-devex behaviours",
+            "href": "/devex/behaviours#skills"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Who"
+          },
+          {
+            "code": "c2",
+            "title": "Can do"
+          },
+          {
+            "code": "c3",
+            "title": "And sees"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Engineering leader",
+              "facts": []
+            },
+            {
+              "text": "ask for the same thing twice and get the same steps both times",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The ask matches one named walk rather than an improvisation invented fresh each time",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "pay nothing for a large skill on a turn that never needed it",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Only the listing is held in full; the file is read once a description matches",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "reach an instance-concrete step from a skill that is instance-free",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The skill resolves the repository's own claim and reads that realization's step file",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Engineering leader",
+              "facts": []
+            },
+            {
+              "text": "ask a close variant and land in one folder rather than between two",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A mode is an argument the description names, and the description says which neighbour takes an adjacent ask",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "decide what something IS one agreed block at a time",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "An interactive skill asks, and runs no act on an answer nobody gave",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Engineering leader",
+              "facts": []
+            },
+            {
+              "text": "never receive a report nobody asked for",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The reporting skill says in its own description that it is never run unasked",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "find the rule a skill carries stated somewhere a check can read",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A skill names the chapter or card holding the rule and states none of its own",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Engineering leader",
+              "facts": []
+            },
+            {
+              "text": "ask in plain words and reach the skill written for it, without typing its name",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Every skill of the four plugins opens with its frontmatter, so the session is offered it; one that opens with anything else fails the suite",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "follow the ideate skill without a pointer that lands on nothing",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The ideate skill holds no pointer to a section its refs do not have, and no rule line that shows only its id",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Engineering leader",
+              "facts": []
+            },
+            {
+              "text": "have patches start only when I ask for an arc or a preview",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The ideate skill writes no patch while a shape is discussed in chat, and writes the stack in order once an arc or a preview is asked for",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "ask my agent to set up tests and get a setup written from the plugin's steps alone, with one wiring journey that goes green",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "The setup names the version of the steps it came from, sits beside the app's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "playwright.config.ts"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", and carries no case on a module's own rows; the steps name no "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "DMO_"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " setting and no platform host"
+                }
+              ],
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Partner",
+              "facts": []
+            },
+            {
+              "text": "be asked at most three shape questions with their reasons and have the repositories recommended from the answers before any is made",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The bootstrap skill asks how many teams will build, whether any team keeps its own repository, and whether infra material sits beside the estate, one at a time with the reason, and reads the recommendation back before any repository is made",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Developer",
+              "facts": []
+            },
+            {
+              "text": "have my agent show a worktree's app running beside the demo, with both links",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "The run skill names "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "--override KEY=VALUE"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " over the one default env and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "--name <name>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " for a second server, no longer forbids a worktree, never sets "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "APP_ENV"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " or passes a secret, runs a named service only after its three checks, never migrates, and hands over both addresses"
+                }
+              ],
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Developer",
+              "facts": []
+            },
+            {
+              "text": "be told by the scm and deliver skills that the agent reads a pull request's failed checks",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The scm and deliver skills say the agent reads a pull request's failed checks and proposes the fix",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Developer",
+              "facts": []
+            },
+            {
+              "text": "be told by the scm and deliver skills that the pipeline stays agent-free",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The scm and deliver skills say the pipeline stays agent-free",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Developer",
+              "facts": []
+            },
+            {
+              "text": "be told by the operate skill that declaring on-call in the estate is proposed",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The operate skill says declaring on-call in the estate is proposed, not done",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Developer",
+              "facts": []
+            },
+            {
+              "text": "be told by the operate skill what an alert names",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The operate skill says an alert names its dashboard, its runbook and the version it concerns",
+              "facts": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

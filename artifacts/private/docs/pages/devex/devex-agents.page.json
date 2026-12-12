@@ -1,0 +1,983 @@
+{
+  "code": "DEVEX_AGENTS",
+  "slug": "agents",
+  "status": "PUBLISHED",
+  "name": "Agents",
+  "mtype": "SEAT",
+  "categoryCode": "DEVEX",
+  "language": "en-US",
+  "title": "Agents",
+  "description": "An agent here is a named persona a session can call in the middle of a turn, for a second, independent read on a change.",
+  "keywords": [
+    "agent",
+    "brief",
+    "persona",
+    "lens",
+    "panel",
+    "authority"
+  ],
+  "subtitle": "A second reader, convened for just one turn, who holds only what its own file grants it.",
+  "readers": [
+    "Engineering leader",
+    "Architect"
+  ],
+  "lenses": [
+    "LEAD",
+    "ARCHITECT"
+  ],
+  "variant": "CONSTRUCT",
+  "docStatus": "PLANNING",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/01-devex/03-agents.md",
+      "seen": "49bb0949a51845dab8aaf30f06742440e6671242"
+    },
+    {
+      "path": "docs/03-behaviors/01-devex/03-agents.md",
+      "seen": "66fa1677237e02dc223bef4f1868d19b9618edfd"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "An agent here is a named persona a session can call in the middle of a turn, for a second, independent read on a change. Read this page before you write a new persona, or if you need to know what one is allowed to decide. It covers the file that decides when a persona answers, the authority its own file grants it, and the viewpoint — called a lens — it is handed when convened."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The context that wrote a change has already agreed with every reason it gave itself. So a persona is convened with its own name in the middle of a turn, carrying only what its own file grants it — a second read without opening a second window. A backend developer reads a change differently than a security reviewer does, and a lens is that difference written down: one file per engineering function, handed to a reviewing brief at the moment it is convened."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The thing to check first in any brief is its authority — what this persona may decide, and whether it may write anything at all. Some of that authority is bound by the frontmatter and some of it is only stated in the prose, and the two are not the same promise."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A lens is where the rest of the authority comes from. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "A lens is an argument handed to one reviewer, not a reviewer of its own.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " The brief that reviews carries none of the viewpoints; it is given a name at the moment it is convened and reads that file before it says anything, and that file — rather than the brief — states what this convening may refuse and what it may only advise."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This construct realizes the book's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "01-devex/02-agent/01-agent"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "terms",
+        "level": 2,
+        "text": "Terms"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Term"
+          },
+          {
+            "code": "c2",
+            "title": "Contract term"
+          },
+          {
+            "code": "c3",
+            "title": "What it means"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "a brief"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "agents/"
+                }
+              ]
+            },
+            {
+              "text": "a markdown file naming a persona a session can convene by name"
+            }
+          ],
+          [
+            {
+              "text": "the bound model"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "model"
+                }
+              ]
+            },
+            {
+              "text": "an optional field choosing which model runs the persona"
+            }
+          ],
+          [
+            {
+              "text": "the bound tools"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "tools"
+                }
+              ]
+            },
+            {
+              "text": "an optional field narrowing what the persona may call; leaving it out grants everything the session has"
+            }
+          ],
+          [
+            {
+              "text": "a parameterized brief"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "a brief holding a procedure and no subject matter, handed a viewpoint name at the moment it is convened"
+            }
+          ],
+          [
+            {
+              "text": "a lens"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "lenses/"
+                }
+              ]
+            },
+            {
+              "text": "one file naming what a single engineering function checks when it reads work"
+            }
+          ],
+          [
+            {
+              "text": "worn"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "the agent loading a lens for itself while it writes, so the work is right the first time"
+            }
+          ],
+          [
+            {
+              "text": "convened"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "a context that did not write the work reading it through one lens and reporting what it found"
+            }
+          ],
+          [
+            {
+              "text": "the block condition"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "the one thing a lens may refuse on; everything the file finds below that is advice and says so"
+            }
+          ],
+          [
+            {
+              "text": "the lens register"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "LENS_LABEL"
+                }
+              ]
+            },
+            {
+              "text": "the closed set of viewpoint values, and the reader label each one renders as on a document's own header"
+            }
+          ],
+          [
+            {
+              "text": "the audience"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "lenses"
+                }
+              ]
+            },
+            {
+              "text": "the field in a document's metadata block, drawn from that same closed set"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "model",
+        "level": 2,
+        "text": "Model"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A session names a persona. The brief decides what that persona may do, and where the convening carries a viewpoint name, the lens file narrows it further. What is left is the authority: what may be refused, what may only be advised, and what may be written."
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"map\",\n  \"caption\": \"Authority comes from the files rather than from the caller, so a caller cannot ask a reviewing persona to edit.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"a session\", \"note\": \"convenes a persona by name, in the middle of a turn\" },\n    { \"id\": \"b\", \"label\": \"the brief\", \"note\": \"the procedure, and sometimes a model and a tools list\" },\n    { \"id\": \"c\", \"label\": \"the lens file\", \"note\": \"the subject matter, where a viewpoint name is passed\" },\n    { \"id\": \"d\", \"label\": \"the authority\", \"note\": \"what may be refused, what may only be advised, what may be written\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"convenes\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"is handed\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"states\" }\n  ] }"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Most briefs are a fixed persona and read the same way on every convening. One is parameterized, and the lens files are what it is parameterized by. The set of those files is closed by a rule rather than fixed at a number: one lens per engineering function, and the functions are named in the book."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "parts",
+        "level": 2,
+        "text": "Parts"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "the-frontmatter",
+        "level": 3,
+        "text": "The frontmatter"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "CODE",
+            "text": "name"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and "
+          },
+          {
+            "mtype": "CODE",
+            "text": "description"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", read the same way "
+          },
+          {
+            "mtype": "LINK",
+            "text": "a skill's",
+            "href": "page:DEVEX_SKILLS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " are: the description is matched against the moment rather than browsed, and it decides whether this persona takes the reply. Two more fields are optional. "
+          },
+          {
+            "mtype": "CODE",
+            "text": "model"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " chooses which model runs the persona, and "
+          },
+          {
+            "mtype": "CODE",
+            "text": "tools"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " narrows what it may call. Leaving "
+          },
+          {
+            "mtype": "CODE",
+            "text": "tools"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " out grants every tool the session itself has."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "read-only-promise-where-a-read-only-promise-is-actually-bound",
+        "level": 3,
+        "text": "Read-only promise — Where a read-only promise is actually bound"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A brief declaring "
+          },
+          {
+            "mtype": "CODE",
+            "text": "tools"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " is bound by it: the permission is a fact about the convening rather than an instruction the persona is asked to follow. A brief that declares no "
+          },
+          {
+            "mtype": "CODE",
+            "text": "tools"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " inherits everything the session has, and its promise not to write is prose. Both kinds exist here, and telling them apart matters when a reviewer's independence is what the brief is for."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "a-fixed-persona",
+        "level": 3,
+        "text": "A fixed persona"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A brief with no argument is always one voice. The briefs of that kind are:"
+      },
+      {
+        "mtype": "LIST",
+        "marker": "BULLET",
+        "items": [
+          {
+            "text": "an engineering lead;",
+            "blocks": []
+          },
+          {
+            "text": "a prose rewriter;",
+            "blocks": []
+          },
+          {
+            "text": "a prose reviewer.",
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Its whole authority is the words in its own file, read the same way each time it is called."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "a-parameterized-reviewer",
+        "level": 3,
+        "text": "A parameterized reviewer"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "One brief here takes a viewpoint name as part of what it is convened over. It reads that viewpoint's own file before anything else, and the brief's own description lists the names a caller may pass, which is also what makes them discoverable. A brief for each viewpoint would be many copies of one procedure, drifting apart, each needing the same change — so the procedure lives in one file and the subject matter lives beside it."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "lens-file-what-one-lens-file-says",
+        "level": 3,
+        "text": "Lens file — What one lens file says"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A lens file opens by saying when the viewpoint is worn, when it is convened, and the one condition on which it blocks. Then it says what it checks. Everything below the stated threshold is advice, and the file says so plainly, because a reviewer who can block anything stops being a reviewer and the work stops on taste."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "wearing-and-convening-wearing-and-convening-are-different-acts",
+        "level": 3,
+        "text": "Wearing and convening — Wearing and convening are different acts"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Wearing a lens while writing makes the work better and is never a review, because the context that drafted something already agrees with its own reasoning. Convening is the other act: a reader who did not write the work, holding one file, reporting what that viewpoint found. A skill says which gate convenes which viewpoint."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "audience-names-the-lens-names-are-also-the-audience-a-document-declares",
+        "level": 3,
+        "text": "Audience names — The lens names are also the audience a document declares"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The reader a document is written for and the reviewer who judges it are one list. Two lists would let a document declare an audience no reviewer could be convened as. The register that maps each value to its reader label lives in the documents tool, and a document declaring a value outside the set is refused."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "lens-regeneration-a-lens-is-regenerated-never-argued-with",
+        "level": 3,
+        "text": "Lens regeneration — A lens is regenerated, never argued with"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A lens is a ref, so it carries a stamp and adds no rule of its own. Each file names its own sources at the top and states that it restates them. Where a lens and the book disagree, the book wins and the lens is rewritten; a lens that starts deciding rules has become a second standard nobody audits."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "reviewer-never-edits-a-reviewer-that-edits-has-stopped-reviewing",
+        "level": 3,
+        "text": "Reviewer never edits — A reviewer that edits has stopped reviewing"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Where a persona both finds a problem and fixes it, the finding and the fix arrive together and nobody can weigh one without the other. So the reviewing briefs report, the engineering brief advises, and exactly one brief is permitted to write — over the paragraphs it was handed, never over a whole file."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "briefs-a-brief-points-at-a-rule-and-never-invents-one",
+        "level": 3,
+        "text": "Briefs — A brief points at a rule and never invents one"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A persona stating a rule with no chapter behind it has produced a suggestion wearing the clothes of a finding, and the next reader cannot tell which they are holding. Each brief names where its standard lives: the reviewing brief's standard is the viewpoint file, and that file's standard is the book."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "boundary",
+        "level": 2,
+        "text": "Boundary"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This page answers what a brief is, how a persona is convened, what a viewpoint file holds, and how far the authority of either reaches. It does not answer how a restatement is stamped or compared — a lens is a ref, and "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Refs",
+            "href": "page:DEVEX_REFS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " answers that. It does not answer what a skill is either, although a brief and a skill are selected by the same kind of sentence."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Owns"
+          },
+          {
+            "code": "c2",
+            "title": "Refuses"
+          },
+          {
+            "code": "c3",
+            "title": "Who owns that instead"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "the frontmatter a brief declares, and the difference between an authority bound by a field and one stated in prose"
+            },
+            {
+              "text": "the block, the stamp and the drift comparison every lens file carries"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:DEVEX_REFS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "what a viewpoint file states, and the line between blocking and advising"
+            },
+            {
+              "text": "whether the rule being restated is correct"
+            },
+            {
+              "text": "the foundation chapter the stamp names"
+            }
+          ],
+          [
+            {
+              "text": "that a reviewing persona reports and one rewriting persona writes"
+            },
+            {
+              "text": "the matching rule the description is read by, and which gate in a walk convenes which viewpoint"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Skills",
+                  "href": "page:DEVEX_SKILLS"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "binds",
+        "level": 2,
+        "text": "Binds"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Rule"
+          },
+          {
+            "code": "c2",
+            "title": "What it decides"
+          },
+          {
+            "code": "c3",
+            "title": "Weight"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "the foundation's DevEx Agent construct"
+            },
+            {
+              "text": "one agent, equipped by the book, and a reviewer that reads what it did not write"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "the foundation's Actors, Lenses and Panels construct"
+            },
+            {
+              "text": "the viewpoint set is closed by a rule, and a reviewer blocks only where its own file says it may"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "02-delivery.md"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " § When an edit becomes behaviour"
+                }
+              ]
+            },
+            {
+              "text": "a brief edit needs an install and a fresh window before a convening can read it"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "a lens is a restatement, and the book wins wherever the two disagree"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "a read-only promise is bound only where the brief declares "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "tools"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": "; elsewhere it is prose"
+                }
+              ]
+            },
+            {
+              "text": "MUST"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Try it:"
+      },
+      {
+        "mtype": "CODE",
+        "language": "sh",
+        "code": "spn-devex restates check"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 12 planned. Every row with its id, kind and tier is on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-devex behaviours",
+            "href": "/devex/behaviours#agents"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Who"
+          },
+          {
+            "code": "c2",
+            "title": "Can do"
+          },
+          {
+            "code": "c3",
+            "title": "And sees"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Engineering leader",
+              "facts": []
+            },
+            {
+              "text": "get a read from a context that did not write the work",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A persona is convened mid-turn by name, without a second window being opened",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "check a persona's authority before trusting its finding",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The brief states what it may decide, and its frontmatter states what it may call",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "DevSecOps / Security",
+              "facts": []
+            },
+            {
+              "text": "tell a bound permission from a stated intention",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A brief declaring tools is bound by that list; a brief declaring none inherits the session's own",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Engineering leader",
+              "facts": []
+            },
+            {
+              "text": "receive a review that reports rather than one that edits as it reads",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Exactly one brief may write, and only over the paragraphs it was handed",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "review from any viewpoint without a brief per viewpoint",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "One brief takes a viewpoint name, and its own description lists the names a caller may pass",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Engineering leader",
+              "facts": []
+            },
+            {
+              "text": "tell a finding from a suggestion",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each brief names where its standard lives, and states no rule of its own",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Engineering leader",
+              "facts": []
+            },
+            {
+              "text": "convene one engineering function's judgment over a change",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The viewpoint is named at the call, and its file is read before anything is said",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "know in advance what a reviewer can refuse on",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each viewpoint file states its one block condition, and marks everything below it as advice",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Engineering leader",
+              "facts": []
+            },
+            {
+              "text": "have work stopped on a stated threshold rather than on taste",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A finding below the threshold is advice, and the file says so in its own words",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "change the review procedure once rather than once per viewpoint",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The procedure lives in one brief, and the viewpoint files hold only subject matter",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Editor",
+              "facts": []
+            },
+            {
+              "text": "declare a document's audience from the same list reviewers are drawn from",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A value outside the closed set is refused, and each value renders as its reader label",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "be told when a viewpoint file has fallen behind the book",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each file carries a stamp, and the drift run re-reads what it names",
+              "facts": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

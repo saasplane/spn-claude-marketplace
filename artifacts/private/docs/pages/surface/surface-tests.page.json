@@ -1,0 +1,502 @@
+{
+  "code": "SURFACE_TESTS",
+  "slug": "tests",
+  "status": "PUBLISHED",
+  "name": "Tests",
+  "mtype": "SEAT",
+  "categoryCode": "SURFACE",
+  "language": "en-US",
+  "title": "Tests",
+  "description": "This plugin ships a rule that runs on a person's design file, so it owes proof of its own: one tier, mirrored on its source, behind a runner that walks and judges on an exit code.",
+  "keywords": [
+    "tests",
+    "tier",
+    "mirror",
+    "runner",
+    "harness",
+    "bundle"
+  ],
+  "subtitle": "How this plugin proves the check and the scripts it ships.",
+  "readers": [
+    "Quality engineer",
+    "Web developer"
+  ],
+  "lenses": [
+    "QA",
+    "WEB_DEV"
+  ],
+  "variant": "CONSTRUCT",
+  "docStatus": "PLANNING",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/02-surface/06-tests.md",
+      "seen": "c48f1c0ed42bbb61d57ed74bd9ce259e392a4332"
+    },
+    {
+      "path": "docs/03-behaviors/02-surface/06-tests.md",
+      "seen": "3e87081a3fd3aa2a77d45b587121b6669af07a27"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "This plugin ships a rule that runs on a person's design file, so it owes proof of its own. Read this page to see how the proof is arranged: one tier, mirrored on the source, behind a runner that walks the folder and judges each suite on its exit code."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A test sits at the path of the file it proves, under "
+          },
+          {
+            "mtype": "CODE",
+            "text": "tests/unit/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", and a suite is a file named "
+          },
+          {
+            "mtype": "CODE",
+            "text": "t-<name>.mjs"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". The runner finds every suite by walking, so a new suite runs the day it exists. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "The design skill's scripts are proven here too",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", because they ship in this plugin and are read by the Figma connector."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This construct realizes the book's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "01-devex/02-agent/04-plugins"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "terms",
+        "level": 2,
+        "text": "Terms"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Term"
+          },
+          {
+            "code": "c2",
+            "title": "Contract term"
+          },
+          {
+            "code": "c3",
+            "title": "What it means"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "a suite"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "t-<name>.mjs"
+                }
+              ]
+            },
+            {
+              "text": "one file proving one thing, named for what it proves rather than for where it sits"
+            }
+          ],
+          [
+            {
+              "text": "the runner"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "run.mjs"
+                }
+              ]
+            },
+            {
+              "text": "the one command that finds every suite and reports the verdict of each"
+            }
+          ],
+          [
+            {
+              "text": "the harness"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "harness.mjs"
+                }
+              ]
+            },
+            {
+              "text": "what a suite is written against: the plugin root, found once"
+            }
+          ],
+          [
+            {
+              "text": "the mirror"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "the path under a tier, which is the source file's own path inside the plugin"
+            }
+          ],
+          [
+            {
+              "text": "the tier"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "unit/"
+                }
+              ]
+            },
+            {
+              "text": "what kind of proof this is, which is the first thing a folder name answers"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "model",
+        "level": 2,
+        "text": "Model"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The runner walks the tier, runs each suite in its own process, and reads the exit code as the verdict. Each suite is written against the harness, which finds the plugin root once and is never counted as a case."
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"map\",\n  \"title\": \"How the runner reaches a verdict\",\n  \"caption\": \"The exit code is the verdict; the summary line only says how many cases there were.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the runner\", \"note\": \"tests/run.mjs walks the tier\" },\n    { \"id\": \"b\", \"label\": \"a suite\", \"note\": \"t-<name>.mjs at its source file's path\" },\n    { \"id\": \"c\", \"label\": \"the harness\", \"note\": \"the plugin root, found and never counted\" },\n    { \"id\": \"d\", \"label\": \"the verdict\", \"note\": \"the exit code, one line per suite\", \"em\": true }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"runs\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"is written against\" },\n    { \"from\": \"b\", \"to\": \"d\", \"label\": \"ends in\" }\n  ] }"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "parts",
+        "level": 2,
+        "text": "Parts"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "mirror-the-mirror-puts-a-test-where-its-source-is",
+        "level": 3,
+        "text": "Mirror — the mirror puts a test where its source is"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A test for "
+          },
+          {
+            "mtype": "CODE",
+            "text": "scripts/checks/figma-connector.ts"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " sits at "
+          },
+          {
+            "mtype": "CODE",
+            "text": "tests/unit/scripts/checks/t-figma-connector.mjs"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". Moving a source file moves its test with it."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "bundle-proof-a-suite-is-proven-against-the-bundle-as-well-as-the-source",
+        "level": 3,
+        "text": "Bundle proof — a suite is proven against the bundle as well as the source"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The bundle-parity suite runs the committed bundle and the source over the same recorded calls and requires the same answer, and the staleness suite refuses a bundle older than its sources, so a hook never runs a rule nobody wrote."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "launcher-and-tiers-the-launcher-and-the-tiers-file-are-held-to-the-code",
+        "level": 3,
+        "text": "Launcher and tiers — the launcher and the tiers file are held to the code"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The launcher answers as the entry does from any folder, and the tiers file names exactly the groups the plugin ships."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "exit-code-the-runner-judges-on-an-exit-code",
+        "level": 3,
+        "text": "Exit code — the runner judges on an exit code"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A suite that prints a passing line and exits non-zero is red, and one that passes in different words is green. The runner never reads text to decide."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "boundary",
+        "level": 2,
+        "text": "Boundary"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This page answers how this plugin proves itself. It does not answer what a test tier is for a project the plugin governs — that is the foundation's test chapter, and "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Tests",
+            "href": "page:APPS_TESTS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " states the stack's side of it."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Owns"
+          },
+          {
+            "code": "c2",
+            "title": "Refuses"
+          },
+          {
+            "code": "c3",
+            "title": "Who owns that instead"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "the folder this plugin's suites sit in, the mirror and the runner"
+            },
+            {
+              "text": "the tiers a project owes"
+            },
+            {
+              "text": "the foundation's test chapter"
+            }
+          ],
+          [
+            {
+              "text": "the harness and the cases for the bundle"
+            },
+            {
+              "text": "how a stack names its test folders"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Tests",
+                  "href": "page:APPS_TESTS"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "binds",
+        "level": 2,
+        "text": "Binds"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Rule"
+          },
+          {
+            "code": "c2",
+            "title": "What it decides"
+          },
+          {
+            "code": "c3",
+            "title": "Weight"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's plugins construct § The shape of a plugin, and its "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "04-plugins/02-shape.md"
+                }
+              ]
+            },
+            {
+              "text": "a hook is run from a committed bundle a staleness test keeps current"
+            },
+            {
+              "text": "MUST"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Try it:"
+      },
+      {
+        "mtype": "CODE",
+        "language": "sh",
+        "code": "node packages/plugin-spn-surface/tests/run.mjs"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 2 planned. Every row with its id, kind and tier is on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-surface behaviours",
+            "href": "/surface/behaviours#tests"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Who"
+          },
+          {
+            "code": "c2",
+            "title": "Can do"
+          },
+          {
+            "code": "c3",
+            "title": "And sees"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "add a suite and have it run without registering it anywhere",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The runner walks the folder rather than reading a list, and judges each suite on its exit code",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "trust that a hook runs the rule that was last written",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A bundle older than its sources fails by name, and the bundle answers what the source answers over recorded calls",
+              "facts": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

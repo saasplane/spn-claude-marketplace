@@ -1,0 +1,4226 @@
+{
+  "code": "SURFACE_BEHAVIOURS",
+  "slug": "behaviours",
+  "status": "PUBLISHED",
+  "name": "spn-surface behaviours",
+  "mtype": "SEAT",
+  "categoryCode": "SURFACE",
+  "language": "en-US",
+  "title": "spn-surface behaviours",
+  "description": "81 behaviours of spn-surface, 0 proven, 81 planned.",
+  "keywords": [
+    "behaviours",
+    "surface"
+  ],
+  "readers": [],
+  "lenses": [
+    "ARCHITECT",
+    "UX",
+    "WEB_DEV",
+    "QA"
+  ],
+  "variant": "BEHAVIORS",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/03-behaviors/02-surface/01-plugin.md",
+      "seen": "3f23bc6461738c5c1acb05ced356cc559e240e43"
+    },
+    {
+      "path": "docs/03-behaviors/02-surface/02-hooks.md",
+      "seen": "51785e3ab93f0e0267cd803dcaba52b0de64c540"
+    },
+    {
+      "path": "docs/03-behaviors/02-surface/03-skills.md",
+      "seen": "d74055ce21469c9320aa21ce4e38c2c459e91697"
+    },
+    {
+      "path": "docs/03-behaviors/02-surface/04-scripts.md",
+      "seen": "3813729d5a207659b821635737b26c642fa9d05c"
+    },
+    {
+      "path": "docs/03-behaviors/02-surface/05-refs.md",
+      "seen": "fdb39e12bf2df69543d476c410bb55c47ce77b3c"
+    },
+    {
+      "path": "docs/03-behaviors/02-surface/06-tests.md",
+      "seen": "3e87081a3fd3aa2a77d45b587121b6669af07a27"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Each section is one construct of spn-surface. Every row says who can do something and what they see when they do it, with its id, kind and tier, and whether a test proves it yet. 0 proven, 81 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "plugin",
+        "level": 2,
+        "text": "The Plugin"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "The Plugin",
+            "href": "page:SURFACE_PLUGIN"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 2 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.PLUGIN.21",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "reach the Surface rules without knowing the plugin exists",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The manifest's description is matched against the work at hand, and what it names is loaded",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.PLUGIN.22",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "tell what is published from what somebody is working on",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The version names the released bytes, and the manifest reads the number of the first release until one is cut",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "hooks",
+        "level": 2,
+        "text": "Hooks"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Hooks",
+            "href": "page:SURFACE_HOOKS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 8 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.HOOKS.79",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "draw in a window without paying for this plugin on any other call",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The wiring claims the connector's script runner and no other tool, and the harness applies that first",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.80",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be told before the call that the connector will not take a script",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A script calling an unsupported API or throwing there is refused with the sentence that says what to do instead",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.81",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "trust the entry to survive a check that fails",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A check that throws is skipped and the call goes on, so one broken rule never removes the others",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.143",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be told when a design page makes how a prop is used a rule",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A MUST, a \"never\" or a refusal attached to a prop's use in a Surface ref, a design-system page or a check is noted as guidance with cases, and the write goes on",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.395",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be told when a design page writes a prop's use as a rule",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "surface-design-wording"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " notes a MUST, a \"never\" value or a refusal attached to a prop's usage in a design-system document, and names guidance with cases as the form; the write goes on"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.396",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be told when Playground is not the last story of a unit",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "surface-story-order"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " notes a unit whose Playground is not last among its stories or is missing from the "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "storySort"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " order, and the write goes on"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.397",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be refused a misspelt company or product name",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "surface-product-name"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "SaasPlane"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "Saas Plane"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "SPN Demo"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " in visible web or docs text and names "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "SaaS Plane"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.HOOKS.398",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be refused a Figma file or theme collection named with a middle dot",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "surface-figma-name"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses a call to the Figma connector that names a library file or a theme collection with a middle dot, and names the "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "DS <n>-<Name>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " form"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "skills",
+        "level": 2,
+        "text": "Skills"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Skills",
+            "href": "page:SURFACE_SKILLS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 3 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.SKILLS.25",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "design a page before its code is written",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The design skill serves the ideate stage, and states the page as a tree of named blocks with their props",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SKILLS.26",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "get the design of a page in a window that holds no Figma connector",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "The skill reads its steps, "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "draw"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "change-library"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", only where the window holds the connector and the work reaches them"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SKILLS.27",
+              "facts": []
+            },
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "design from the plugin alone",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The skill names the refs and the specs this plugin carries, and asks for no copy of the book",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "scripts",
+        "level": 2,
+        "text": "Scripts"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Scripts",
+            "href": "page:SURFACE_SCRIPTS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 63 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.SCRIPTS.182",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "run the connector check by hand and get the verdict the chain gives",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The check exports one verdict function and runs alone on a payload from stdin",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.183",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "find the masker, the resulting text and the stack read in one place",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "They are one copy each in the shared support folder, and each plugin that reads them bundles them in",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.184",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "type the plugin's name and see the commands it ships",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "The entry prints the grammar under the plugin's own name, lists "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "check scan"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "unit find"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "unit show"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", and refuses an unknown group by name"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.185",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "look a unit up with "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "spn-surface unit show <Unit>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " before writing its props"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Its props with their values, defaults and the library's word, its usage, its cases from the top with the rule each rests on, and its index by value; its second line names the book's release, and for a core unit it reads nothing outside the plugin. A unit beyond the core gives its package, its props with their defaults, values and descriptions, and the core block its name points to, from the symbol index of the repository it runs in, or, from a workspace's root, of each repository in it, which the line names",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.186",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "ask "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "unit show"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " for a unit neither the snapshot nor the symbol index of the repository or the workspace it runs in holds, or for none"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "An unknown name is refused with the three closest units of both, a missing name is a usage fault, a release with no snapshot says so, and a workspace whose repositories hold no index says that rather than that there is none here",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.187",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "find the unit a task needs with "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "spn-surface unit find <words>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", from a repository or a workspace's root"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The units whose name or line carries the words, best first: a module's unit by its name, with its package, the repository it came from and the core block whose cases it leaves to, and a core unit by its line; a word matches by its first five letters",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.188",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "ask "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "unit find"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " with no words, or with words no unit carries"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "No words is a usage fault; words no unit's name or line carries exit 1 and say so",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.189",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "read one repository's unit with "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "--repo <name or path>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " on "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "unit show"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " or "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "unit find"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", or see which other members carry a name from the workspace's root"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "--repo"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " reads only the repository named, by a member's name or a path inside it, and the line says "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "--repo"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " named it; at the root, a name several members carry prints one line naming the others; a value that names no repository is a usage fault that lists the members"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.190",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "open a unit's own "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": ".tsx"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " with a Read"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "A note beside the Read names "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "spn-surface unit show <the file's name>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and says to read the source only for what it leaves out; the Read goes ahead"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.191",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "read a unit's test or story, a file outside a unit's folder, or search the source",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "No note, and nothing is refused",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.672",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "read one slice of the catalogue with "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "spn-surface catalogue show <CATEGORY> [<PART>] [<KIND>]"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "A category gives its parts and a line per kind; a part gives its kinds whole but their cases; a kind gives every fact and every case, "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "--case"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " one case, and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "--json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " the same slice as JSON; a value is matched in any case of letters"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.673",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "ask "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "catalogue show"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " for a category, a part, a kind or a case the catalogue does not hold, or for no category"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each is refused naming the values that exist, and no category is a usage fault",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.674",
+              "facts": []
+            },
+            {
+              "text": "Builder",
+              "facts": []
+            },
+            {
+              "text": "have the plugin carry the release's catalogue",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "build:plugins"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " copies the book's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "docs/specs/surface/catalogue.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " into spn-surface's refs byte for byte, and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "catalogue show"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " reads that copy alone"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.555",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "lay a unit's set out with "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "layout.js"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The set's versions take the cells of the layout in the section's shared plugin data: in each table every row group crosses every column group, the column groups stand side by side, and the stack's default stands at the top left",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.556",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "make a unit's cases with "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "cases.js"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Each case is an instance of the default version with the boolean, text or swap property it names set, tied to its layer; a case no property reaches is named in "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "problems"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and not drawn"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.557",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "change or read a set whose header still carries layout clauses, or whose section holds no layout",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Every script of the design skill reads a set's layout from its section's plugin data and never from a header's text: a header's clauses lay nothing out, and a section with no layout is reported and left as it is",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.599",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "have a page refused for a colour or a class a unit forbids",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "check page"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses a hex colour in a drawing, with its line, and a "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "className"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " on a design-system unit; a drawing in tokens and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "currentColor"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", and the same unit without the class, pass"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.600",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "have a page refused for an icon the app's set does not hold",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "check page"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses an icon name the app's set does not hold and a drawing offered as an icon with other paths; an icon the set holds passes"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.601",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "have a hero scene only where a hero has one",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "check page"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses a scene in a split hero and a hero scene on a feature that is no hero; a scene in a backdrop hero passes"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.602",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "have a section keep one emphasis",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "check page"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses a primary band and a highlight in one section, and passes one emphasis"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.603",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "have a sheet only on a feature's media",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "check page"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses a sheet on a section's media and passes one on the feature's media"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.604",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "have a drawing as wide as the content",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "check page"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses a drawing 480 wide under the words in a 1120 section and passes one as wide as the content"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.605",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "have a module's folders hold assets and entry only",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "check module"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses a folder beside "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "assets/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "entry/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and an "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "assets"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " folder holding folders and files; "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "assets/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "entry/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " with folders by kind passes"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.598",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "find "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "check page"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "check module"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "language write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " in the CLI's list"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "The surface CLI lists "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "check page"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "check module"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "language write"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.606",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "have "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "language write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " say what it did in one line"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "It prints one OK line naming the construct and the data it filled the figures from, and exits 0",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.607",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "have "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "language write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " fill each marked block with its table"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each marked block of the design-language construct holds its table of elements and styles, read from the data",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.608",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "keep the author's words when "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "language write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " fills the blocks"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The words outside the marked blocks are unchanged",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.609",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "have a second "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "language write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " change nothing"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A second run on a filled construct leaves the file as it was",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.610",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be refused by name when the data has no rows for a block",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "language write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " is refused naming the data and the block, exits 1, and the block stays as written"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.611",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "read each case of a unit as a tree",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn-surface unit show <Unit>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " prints each case's tree in the render's form, "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "{ \"unit\", \"props\" }"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", under its sentence, and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "--json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " gives it as "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "tree"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.612",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "check a module with no design-language data file read",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn-surface check module"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " reads no "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "design-language.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", so a file off any schema neither passes nor fails it"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.615",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "fill a design-language construct from its own data",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "language write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " reads the construct's fenced "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " block whose top key is "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "language"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", and refuses a construct with none, naming it and the heading "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "### The language as data"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.618",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "have a placeholder filled by its part id",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "language write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " finds a placeholder by the nearest "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "spn:part"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " marker under its "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "###"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " or "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "####"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " heading, reads its rows from "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "language.<part>.<subsection>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", and falls back to the heading's words where there is no marker"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.619",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be refused for a language block of a template version the command does not read",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "language write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "language check"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuse a block whose "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "template"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " is not one they read, naming the version, and change nothing"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.620",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "have the construct found in any surfaces domain folder",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "With no "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "--construct"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "language write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " finds "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "docs/02-constructs/<NN>-surfaces/<NN>-design-language.md"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " above the app, whatever the numbers"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.621",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "have a construct refused when a filled table differs from its data",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "language check"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses a construct whose filled table differs from the "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "language"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " block it is filled from, naming its key, and passes one that matches"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.700",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "draw a language's samples with "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "spn-surface language samples write <language>"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "It prints one OK line with the pages, sections and planned sections it drew, then one line for each category with its layouts, pages, containers and widgets, and exits 0",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.701",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "find a language's samples home in its one shape",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Under each category: "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "01-overview.html"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "02-layouts.html"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "03-pages/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " with a folder for each page-kind family and a page for each kind (Common one page), "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "04-containers/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "05-widgets/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " with a page for each family, then "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "06-media.html"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "07-motion.html"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "08-words.html"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": "; no Theme page"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.702",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "read a sample page in the surface page template",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The page names the design system's version in its meta, holds one note for each section and no placeholder",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.703",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "see a case the catalogue marks planned drawn as the planned mark",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The case is the planned mark and its note says what it needs",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.704",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "see a section the design system cannot draw drawn as the planned mark",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The render's finding sets the section aside as the planned mark, and its note names the unit",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.705",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "open the home and find every page in the catalogue's own folders",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "samples.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " lists each page with its category, part and kinds, and the home's tree names the folders by the catalogue's words"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.706",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "run "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "language samples write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " twice"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The second run writes the same bytes",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.707",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "have a language draw only what its spec serves and picks",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Only the categories the spec names and the kinds it picks, less those it does not use, are drawn",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.708",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "point the pages at a local assets folder with "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "--assets"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each page links the stylesheet and the script from that folder by a path relative to the page, with no integrity attribute",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.709",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be refused for a language with no spec, or for none named",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "A missing spec is refused naming "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "--spec"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and the book, and no language is a usage fault; nothing is written"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.710",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "find the Shared parts of a language, Brand, Drawing, Motion and Voice, drawn as pages",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Each is a page in "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "01-shared"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", one section for each value the outline lists for it, with the spec's reason as its note"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.711",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "find a category's Media, Motion and Words drawn as pages",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each is page 06 to 08 of the category's folder, with a head section for what the spec sets and one section for each kind of the part; a language holds no Theme part, so there is no Theme page",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.712",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "read the index in the home's own order",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "samples.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and the home list Shared first, then each category's Overview, Layouts, Pages, Containers, Widgets, Media, Motion and Words"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.713",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "keep a language in its own folder, "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "<name>/<name>.spdl.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " with a "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "data/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " beside it"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "language samples write"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " finds the folder's spec, reads the old flat "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "<name>.spdl.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " for one release and says so when it does, and hands the folder's data to the drawers"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.714",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "check a language's dataset with "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "spn-surface language data check <name>"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "It prints one OK line when every record file names a medium and roles and every link resolves",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.715",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be refused a dataset that breaks its rules",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A link that resolves to no record, a record file with no medium or no roles, a stored count, rating average or total, and a page kind the language picks whose records are missing are each refused, naming the file",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.716",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "be refused a change that removes or renames a kind, case or field with "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "spn-surface language diff"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A name the old reading had and the new one lacks is refused and listed; an added name, a changed value and a retired entry kept as DEPRECATED are not",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.717",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "name a parent as "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "surface"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " or as "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "surface@1"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The commands read both forms, the bare name alone being the one written from now on",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.718",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "name the people of each surface and the page each sample shows, in "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "index.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "pages.json"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "language data check"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses a person outside the surface person types, a seen file that is not there, a page record or a section filter that resolves to no record, and a container kind the catalogue lacks"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.719",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "show the tenancy of a platform with "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "organizations.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "members.json"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "An organization's parent, plan and level, and a member's person, org and role, are each refused where they do not resolve",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.720",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "give a record a picture from "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "assets/"
+                }
+              ],
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "An "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "asset"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " path must stand under "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "assets/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", which holds a "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "sources.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": "; one that does not is refused"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.721",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "see every kind and case of a container or widget family at once",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A family page draws each kind in each case one after another, each under a heading that carries no note, and the notes count every top-level section",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.722",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "compare a page kind's cases on one page",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "A page kind with cases is one page whose bar holds the Case switch, the default first, with a template set "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "page-<CASE>-<MODE>-<DEVICE>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " for each other case and its notes keyed by case; a page of one screen has no Case switch"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.723",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "open a category's Overview",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The first page of each category holds the person its samples are drawn for, the families the language picks in each part, and its flows",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.724",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "see a sample draw a picture its language holds",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "A slot the render drew as "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "src=\"asset:<language>/<path>\""
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " is copied from the resolved language's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "assets/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " into the home's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "assets/<language>/<path>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and its src written relative to the page; a file not found stays as drawn and is said"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.725",
+              "facts": []
+            },
+            {
+              "text": "Web developer or the agent",
+              "facts": []
+            },
+            {
+              "text": "resolve a language no repository holds or installs yet",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "language resolve <name>"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " reads the plugin's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "languages.json"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " after the installed step, fetches a listed package once at its version into "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "~/.saasplane/languages/<package>@<version>/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and reads it there, printing the step; the repository's own answers first"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.SCRIPTS.726",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "be refused a language that holds a Theme part",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "language check"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " refuses "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "categories.<CATEGORY>.THEME"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " and says to move its values to the app's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "src/spn.surface.json"
+                }
+              ],
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "refs",
+        "level": 2,
+        "text": "Refs"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Refs",
+            "href": "page:SURFACE_REFS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 3 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.REFS.25",
+              "facts": []
+            },
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "read a Surface rule with no copy of the book beside them",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Every Surface ref is a self-contained leaf, written out rather than linked to",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.REFS.26",
+              "facts": []
+            },
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "start a screen or a section from a spec that is the book's own",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The spec folders are byte-identical to the book's, and an index lists each with the hash of its contents",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.REFS.27",
+              "facts": []
+            },
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "tell a Surface rule from a rule about a stack",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A ref about how a block is built in TypeScript sits in the apps plugin, and a Surface ref names it rather than linking to it",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "tests",
+        "level": 2,
+        "text": "Tests"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these rows is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Tests",
+            "href": "page:SURFACE_TESTS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". 0 proven, 2 planned."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Id"
+          },
+          {
+            "code": "c2",
+            "title": "Who"
+          },
+          {
+            "code": "c3",
+            "title": "Does"
+          },
+          {
+            "code": "c4",
+            "title": "Sees"
+          },
+          {
+            "code": "c5",
+            "title": "Type"
+          },
+          {
+            "code": "c6",
+            "title": "Tier"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "MKT.TESTS.26",
+              "facts": []
+            },
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "add a suite and have it run without registering it anywhere",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The runner walks the folder rather than reading a list, and judges each suite on its exit code",
+              "facts": []
+            },
+            {
+              "text": "positive",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "MKT.TESTS.27",
+              "facts": []
+            },
+            {
+              "text": "Quality engineer",
+              "facts": []
+            },
+            {
+              "text": "trust that a hook runs the rule that was last written",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A bundle older than its sources fails by name, and the bundle answers what the source answers over recorded calls",
+              "facts": []
+            },
+            {
+              "text": "negative",
+              "facts": []
+            },
+            {
+              "text": "unit",
+              "facts": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

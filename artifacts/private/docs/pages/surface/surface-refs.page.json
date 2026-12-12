@@ -1,0 +1,695 @@
+{
+  "code": "SURFACE_REFS",
+  "slug": "refs",
+  "status": "PUBLISHED",
+  "name": "Refs",
+  "mtype": "SEAT",
+  "categoryCode": "SURFACE",
+  "language": "en-US",
+  "title": "Refs",
+  "description": "Refs carries, inside this plugin, the Surface rules a partner needs but has no checkout to read: the standards, the patterns, the architecture of the design system, its library and its delivery, and the specs a page starts from.",
+  "keywords": [
+    "ref",
+    "restatement",
+    "surface",
+    "stamp",
+    "patterns",
+    "specs"
+  ],
+  "subtitle": "The foundation book's Surface rules, carried inside this plugin for a reader with no other copy.",
+  "readers": [
+    "UX designer",
+    "Architect"
+  ],
+  "lenses": [
+    "UX",
+    "ARCHITECT"
+  ],
+  "variant": "CONSTRUCT",
+  "docStatus": "PLANNING",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/02-surface/05-refs.md",
+      "seen": "79bcd602dbe2570cc841823d3d9193641be5e986"
+    },
+    {
+      "path": "docs/03-behaviors/02-surface/05-refs.md",
+      "seen": "fdb39e12bf2df69543d476c410bb55c47ce77b3c"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Refs carries, inside this plugin, the Surface rules a partner needs but has no checkout to read. Read this page to see what the folder holds, how it is arranged, and how a copy that has fallen behind the book is reported. It explains the folder and leaves each rule to the ref that states it."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "These rules keep the folder honest:"
+      },
+      {
+        "mtype": "LIST",
+        "marker": "BULLET",
+        "items": [
+          {
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "A ref states and never executes",
+                "style": {
+                  "marks": [
+                    "STRONG"
+                  ]
+                }
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": it says what is true of a surface, and anything a skill performs lives elsewhere."
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "A ref restates and adds nothing",
+                "style": {
+                  "marks": [
+                    "STRONG"
+                  ]
+                }
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": the book governs, the copy carries, and the copy says which version of the book it was read at, so a copy that has fallen behind can be reported rather than believed."
+              }
+            ],
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This construct realizes the book's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "01-devex/02-agent/04-plugins"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "terms",
+        "level": 2,
+        "text": "Terms"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Term"
+          },
+          {
+            "code": "c2",
+            "title": "Contract term"
+          },
+          {
+            "code": "c3",
+            "title": "What it means"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "a ref"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "refs/"
+                }
+              ]
+            },
+            {
+              "text": "a self-contained markdown leaf restating a chapter of the book, written out rather than linked to"
+            }
+          ],
+          [
+            {
+              "text": "a domain folder"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "support/"
+                }
+              ]
+            },
+            {
+              "text": "one folder per book domain, and the only kind of folder this tree holds at its top"
+            }
+          ],
+          [
+            {
+              "text": "a group"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "surface/"
+                }
+              ]
+            },
+            {
+              "text": "a folder under a domain; a file under it is named for a construct the book states"
+            }
+          ],
+          [
+            {
+              "text": "the stamp"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn:restates"
+                }
+              ]
+            },
+            {
+              "text": "the block at the top naming each chapter this file restates and the hash last read from it"
+            }
+          ],
+          [
+            {
+              "text": "a spec copy"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "app-patterns/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "site-patterns/"
+                }
+              ]
+            },
+            {
+              "text": "a folder of skeleton specs, byte-identical to the book's, which a page starts from"
+            }
+          ],
+          [
+            {
+              "text": "the snapshot"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "construct.snapshot.json"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the CONSTRUCT snapshot written from the book of each release, which "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "unit show"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " reads"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "drift"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "the state where a stamped hash no longer matches the chapter, which is what a run reports"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "model",
+        "level": 2,
+        "text": "Model"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The book is the source. A ref is the copy that travels with the plugin, arranged so its shape tells a reader where to look before they have read anything. Each ref carries the stamp, which names every chapter it restates and the hash last read there, and a drift run reads the stamp and reports a copy that fell behind."
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"chain\",\n  \"title\": \"From the book to a drift run\",\n  \"caption\": \"The reader holds the plugin and not the book, so the copy is complete and says which version it copied.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the book\", \"note\": \"the foundation's own chapters, the source that governs\" },\n    { \"id\": \"b\", \"label\": \"a ref\", \"note\": \"a self-contained leaf, complete without the book beside it\" },\n    { \"id\": \"c\", \"label\": \"the stamp\", \"note\": \"each chapter it restates, and the hash last read there\" },\n    { \"id\": \"d\", \"label\": \"a drift run\", \"note\": \"compares the hash and reports a copy that fell behind\", \"em\": true }\n  ] }"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "parts",
+        "level": 2,
+        "text": "Parts"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "domain-folder-one-folder-holds-the-whole-domain-one-file-to-a-construct",
+        "level": 3,
+        "text": "Domain folder — one folder holds the whole domain, one file to a construct"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "CODE",
+            "text": "refs/support/surface/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " holds:"
+          }
+        ]
+      },
+      {
+        "mtype": "LIST",
+        "marker": "BULLET",
+        "items": [
+          {
+            "text": "the standards of content and interaction;",
+            "blocks": []
+          },
+          {
+            "text": "the patterns;",
+            "blocks": []
+          },
+          {
+            "text": "the architecture of the design system, with its names, layouts and widgets;",
+            "blocks": []
+          },
+          {
+            "text": "the providers a design system needs;",
+            "blocks": []
+          },
+          {
+            "text": "the library and showcase deliveries.",
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The path is the one the book's domain has, so a reader who knows the book finds the ref."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "spec-copies-the-specs-are-copies-owned-by-the-book",
+        "level": 3,
+        "text": "Spec copies — the specs are copies, owned by the book"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The app patterns and the site patterns each have a folder of skeleton specs. They are byte-identical to the book's, an index in each folder lists them with the hash of their contents, and "
+          },
+          {
+            "mtype": "CODE",
+            "text": "restates files"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " writes and checks them. A builder changes a spec in the book, and the export carries it."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "construct-snapshot-the-construct-snapshot-sits-beside-the-refs",
+        "level": 3,
+        "text": "Construct snapshot — the CONSTRUCT snapshot sits beside the refs"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "CODE",
+            "text": "refs/support/surface/construct.snapshot.json"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " is the CONSTRUCT snapshot, written from the book alone with "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spnutils apps surface construct --out"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " for each release of the plugin. It holds every unit's props, its usage, its cases, the index by value of each choice table and the units their place sizes, and its "
+          },
+          {
+            "mtype": "CODE",
+            "text": "source.readFrom"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " names the book's release it was written from. It is the one snapshot a repository holds, because it carries nothing of a machine. "
+          },
+          {
+            "mtype": "CODE",
+            "text": "unit show"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " reads it, with the restated tables beside it, and reads nothing else outside the plugin but the symbol index of the repository it runs in, or, from a workspace's root, of each repository in it, for a unit the snapshot does not hold."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "stack-half-the-stack-specific-half-is-the-apps-plugin-s",
+        "level": 3,
+        "text": "Stack half — the stack-specific half is the apps plugin's"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "How a block is built in TypeScript, and the layout of a web module, belong to the stack, so those refs sit in the apps plugin and a ref here points at them by name rather than by link."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "stale-refs-a-ref-that-fell-behind-says-so",
+        "level": 3,
+        "text": "Stale refs — a ref that fell behind says so"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Every ref carries the chapters it restates and the hash last read from each. A drift run compares them and reports a ref whose chapter has moved."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "boundary",
+        "level": 2,
+        "text": "Boundary"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This page answers what this plugin carries from the book and how it is arranged. It does not answer what a ref is — the stamp, the drift run and the rule that a ref restates and adds nothing are "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Refs",
+            "href": "page:DEVEX_REFS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". It does not answer what any Surface rule says."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Owns"
+          },
+          {
+            "code": "c2",
+            "title": "Refuses"
+          },
+          {
+            "code": "c3",
+            "title": "Who owns that instead"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "which Surface chapters this plugin restates, and the folder they sit in"
+            },
+            {
+              "text": "the stamp's grammar and the drift run"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:DEVEX_REFS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that the spec folders are copies the book owns"
+            },
+            {
+              "text": "how a stack builds a block"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:APPS_REFS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "the CONSTRUCT snapshot the plugin carries, beside the refs"
+            },
+            {
+              "text": "what a snapshot holds, and how it is written"
+            },
+            {
+              "text": "the book's design library chapter"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "binds",
+        "level": 2,
+        "text": "Binds"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Rule"
+          },
+          {
+            "code": "c2",
+            "title": "What it decides"
+          },
+          {
+            "code": "c3",
+            "title": "Weight"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "a ref that carries a rule it does not own is a restatement, and says so under a stamp"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's plugins construct § The shape of a plugin, and its "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "04-plugins/02-shape.md"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "refs/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " holds one folder per book domain"
+                }
+              ]
+            },
+            {
+              "text": "MUST"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Try it:"
+      },
+      {
+        "mtype": "CODE",
+        "language": "sh",
+        "code": "spn-devex restates check"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 3 planned. Every row with its id, kind and tier is on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-surface behaviours",
+            "href": "/surface/behaviours#refs"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Who"
+          },
+          {
+            "code": "c2",
+            "title": "Can do"
+          },
+          {
+            "code": "c3",
+            "title": "And sees"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "read a Surface rule with no copy of the book beside them",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Every Surface ref is a self-contained leaf, written out rather than linked to",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "start a screen or a section from a spec that is the book's own",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The spec folders are byte-identical to the book's, and an index lists each with the hash of its contents",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "tell a Surface rule from a rule about a stack",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A ref about how a block is built in TypeScript sits in the apps plugin, and a Surface ref names it rather than linking to it",
+              "facts": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

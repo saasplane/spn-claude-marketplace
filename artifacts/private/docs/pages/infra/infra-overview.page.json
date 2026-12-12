@@ -1,0 +1,316 @@
+{
+  "code": "INFRA_OVERVIEW",
+  "slug": "overview",
+  "status": "PUBLISHED",
+  "name": "spn-infra",
+  "mtype": "OVERVIEW",
+  "categoryCode": "INFRA",
+  "language": "en-US",
+  "title": "spn-infra",
+  "description": "The model behind the plugin every estate repository loads — the single guard standing between an edit and an estate file, the skills that change what an estate is, and the cards holding the estate's own vocabulary.",
+  "keywords": [],
+  "readers": [
+    "DevOps / SRE",
+    "Architect"
+  ],
+  "lenses": [
+    "INFRA",
+    "ARCHITECT"
+  ],
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/04-infra/README.md",
+      "seen": "3839c60c3c140d184ccb2dd1096bf8daaf7a6f29"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The model for the estate world, whatever cloud sits behind it. One file per construct, in an order where nothing appears before something it depends on."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The estate domain is the smallest of the four domains, and the boundary is what holds it together: nothing here changes a cloud. The guard refuses, the cards explain, and each skill names the tool's command that does the work through the tool's own doors."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The estate plugin",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " holds what changes an estate: one shell script standing between an estate edit and the file it would write, the skills that change what an estate is, and the estate's own vocabulary restated for a reader who may never open the book."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Construct"
+          },
+          {
+            "code": "c2",
+            "title": "What it is"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Plugin",
+                  "href": "page:INFRA_PLUGIN"
+                }
+              ]
+            },
+            {
+              "text": "This plugin carries this repository's estate standard — the rules for the infrastructure a product runs on — into a session that is working on one, in one folder."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Hooks",
+                  "href": "page:INFRA_HOOKS"
+                }
+              ]
+            },
+            {
+              "text": "This plugin wires exactly one moment of a session — the point just before a write happens — because every rule it holds is about what a file contains."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Skills",
+                  "href": "page:INFRA_SKILLS"
+                }
+              ]
+            },
+            {
+              "text": "The skills here are how an estate — the infrastructure a product runs on — gets changed: by editing what it declares itself to be, then letting a tool render and apply that declaration."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Scripts",
+                  "href": "page:INFRA_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "text": "Scripts holds the gate that catches what must never appear in an estate declaration — a credential, an identifier a tool should discover for itself, a cloud provider's own string outside the one entry allowed to hold it — before it is written."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:INFRA_REFS"
+                }
+              ]
+            },
+            {
+              "text": "Refs is where the estate's own vocabulary — the words for the infrastructure a product runs on — is restated in full, as cards, for a reader who may never open the foundation book."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Providers",
+                  "href": "page:INFRA_PROVIDERS"
+                }
+              ]
+            },
+            {
+              "text": "This plugin serves every cloud an estate can run on, and everything that varies between clouds sits in one folder per cloud under Providers."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Tests",
+                  "href": "page:INFRA_TESTS"
+                }
+              ]
+            },
+            {
+              "text": "This plugin proves its own gate — the rules that refuse a file — in a Tests folder arranged so moving a source file moves its test with it."
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "LIST",
+        "marker": "BULLET",
+        "items": [
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Plugin",
+                "href": "/infra/plugin#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 7 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Hooks",
+                "href": "/infra/hooks#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 8 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Skills",
+                "href": "/infra/skills#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 8 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Scripts",
+                "href": "/infra/scripts#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 14 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Refs",
+                "href": "/infra/refs#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 8 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Providers",
+                "href": "/infra/providers#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 8 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Tests",
+                "href": "/infra/tests#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 8 planned"
+              }
+            ],
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 61 planned in all. See every row, with its id, kind and tier, on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-infra behaviours",
+            "href": "page:INFRA_BEHAVIOURS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The words this domain uses, one meaning each, are on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-infra glossary",
+            "href": "page:INFRA_GLOSSARY"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      }
+    ]
+  }
+}
