@@ -1,0 +1,133 @@
+{
+ "type": "Notification",
+ "records": [
+  {
+   "key": "ntf-001",
+   "person": "mira",
+   "date": "2026-12-09T08:42",
+   "kind": "ENROLMENT",
+   "text": "Ananya P. enrolled in Product design, from brief to handoff.",
+   "link": "/teach/learners"
+  },
+  {
+   "key": "ntf-002",
+   "person": "mira",
+   "date": "2026-12-08T19:05",
+   "kind": "REVIEW",
+   "text": "Marcus T. left a five-star review on Product design.",
+   "link": "/courses/product-design"
+  },
+  {
+   "key": "ntf-003",
+   "person": "mira",
+   "date": "2026-12-07T10:00",
+   "kind": "PAYOUT",
+   "text": "Your payout for November, 1,12,000 rupees, is on its way.",
+   "link": "/teach/payouts"
+  },
+  {
+   "key": "ntf-004",
+   "person": "mira",
+   "date": "2026-12-06T16:20",
+   "kind": "MESSAGE",
+   "text": "Neha J. asked a question on Product design.",
+   "link": "/teach/questions"
+  },
+  {
+   "key": "ntf-005",
+   "person": "mira",
+   "date": "2026-12-02T09:00",
+   "kind": "SYSTEM",
+   "text": "Atelier 4.8 adds API keys and webhooks for academies.",
+   "link": "/changelog"
+  },
+  {
+   "key": "ntf-006",
+   "person": "ananya",
+   "date": "2026-12-09T07:30",
+   "kind": "ENROLMENT",
+   "text": "You are in. Wheel-throwing weekend starts Saturday at 10:00.",
+   "link": "/workshops/wheel-weekend"
+  },
+  {
+   "key": "ntf-007",
+   "person": "ananya",
+   "date": "2026-12-08T21:10",
+   "kind": "MESSAGE",
+   "text": "Hana Sato replied to your question about firing.",
+   "link": "/messages"
+  },
+  {
+   "key": "ntf-008",
+   "person": "ananya",
+   "date": "2026-12-05T12:15",
+   "kind": "SYSTEM",
+   "text": "Your receipt for Sourdough at home is ready.",
+   "link": "/account/orders"
+  },
+  {
+   "key": "ntf-009",
+   "person": "hana",
+   "date": "2026-12-09T09:12",
+   "kind": "ENROLMENT",
+   "text": "Two new seats were booked for Wheel-throwing weekend.",
+   "link": "/teach/bookings"
+  },
+  {
+   "key": "ntf-010",
+   "person": "hana",
+   "date": "2026-12-04T18:40",
+   "kind": "REVIEW",
+   "text": "Kabir D. left a five-star review on Wheel-throwing weekend.",
+   "link": "/workshops/wheel-weekend"
+  },
+  {
+   "key": "ntf-011",
+   "person": "kabir",
+   "date": "2026-12-03T08:00",
+   "kind": "PAYOUT",
+   "text": "Your refund for Atelier Plus has been sent to your bank.",
+   "link": "/account/orders"
+  },
+  {
+   "key": "ntf-012",
+   "person": "kabir",
+   "date": "2026-12-01T11:25",
+   "kind": "SYSTEM",
+   "text": "Your Plus plan renewed for another month.",
+   "link": "/account/plan"
+  },
+  {
+   "key": "ntf-013",
+   "person": "rohan",
+   "date": "2026-12-08T14:50",
+   "kind": "MESSAGE",
+   "text": "Farid Khan posted a note in Python for data analysis.",
+   "link": "/courses/python-data"
+  },
+  {
+   "key": "ntf-014",
+   "person": "arjun",
+   "date": "2026-12-07T17:35",
+   "kind": "REVIEW",
+   "text": "Rohan S. left a five-star review on Python for data analysis.",
+   "link": "/courses/python-data"
+  },
+  {
+   "key": "ntf-015",
+   "person": "leo",
+   "date": "2026-12-06T07:55",
+   "kind": "ENROLMENT",
+   "text": "Ravi S. booked a seat on the Night photography walk.",
+   "link": "/teach/bookings"
+  },
+  {
+   "key": "ntf-016",
+   "person": "lena",
+   "date": "2026-12-02T15:05",
+   "kind": "SYSTEM",
+   "text": "Four seats on your Teams plan are not assigned.",
+   "link": "/teams/members"
+  }
+ ]
+}

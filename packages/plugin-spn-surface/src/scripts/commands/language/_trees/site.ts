@@ -1,7 +1,7 @@
 // The container recipes of the site categories (MARKETING, MARKETPLACE, RESOURCES): one recipe for each kind, each case a form of it, drawn with
 // the words of the category's brief. A recipe returns the section's node, or null where the language has no recipe for that kind or case, and
 // the caller then draws the kind from its catalogue description.
-import { DOORS_SURFACE, GRID, U, act, bare, dsAtLeast, dsHas, quote, badge, btn, cells, col, doors, eyebrow, feat, fitem, grid, item, lines, link, muted, row, sec, slot, table, txt, vl } from "./kit.ts";
+import { DOORS_SURFACE, GRID, U, act, art, bare, dsAtLeast, dsHas, quote, badge, btn, cells, col, doors, eyebrow, feat, fitem, grid, item, lines, link, muted, row, sec, slot, table, txt, vl } from "./kit.ts";
 import { bannerOf, coverOf, currencyOf, drawing, faceMedia, faceOf, personNamed, firstItem, logoOf, orgIn, orgNamed, personByKey, recordByKey, sellerOrg, subjects, teacherOf, wideOf } from "./media.ts";
 import type { Brief, Line } from "./words.ts";
 import type { Tree } from "./types.ts";
@@ -39,25 +39,25 @@ function hero(b: Brief, c: string): Tree {
   const words = own ? { ...base, actions: [act("main", own[2], "#doors", true), act("second", own[3], "#docs")] } : { ...base, actions: cta(b), facts: factsOf(b) };
   switch (c) {
     case "ON_SCENE": return b.pictures?.scene && drawing(b.pictures.scene, b.picture.hero, "16:7") ? sec([feat({ ...words, textAlign: "START" }, "PAGE")], "XL", "BASE", { mediaNode: drawing(b.pictures.scene, b.picture.hero, "16:7"), mediaScrim: "START" }) : sec([feat({ ...words, textAlign: "START" }, "PAGE")], "XL", "BASE", { mediaNode: bare("scene", "16:7"), pattern: "DOTS", fadedEdges: true });
-    case "UNDER": return sec([feat({ ...words, type: "MEDIA_BOTTOM", textAlign: "START", frames: ["MEDIA"], surface: SURFACE_RAISED, mediaNode: slot("The whole product, wide", "16:7") }, "PAGE")], "LG");
-    case "BACKDROP": return sec([feat({ ...words, type: "BACKDROP", mediaNode: bare("backdrop-photo", "16:7") }, "PAGE")], "LG");
+    case "UNDER": return sec([feat({ ...words, type: "MEDIA_BOTTOM", textAlign: "START", frames: ["MEDIA"], surface: SURFACE_RAISED, media: art(slot("The whole product, wide", "16:7")) }, "PAGE")], "LG");
+    case "BACKDROP": return sec([feat({ ...words, type: "BACKDROP", media: art(bare("backdrop-photo", "16:7")) }, "PAGE")], "LG");
     case "WORDS_ALONE": return sec([feat({ ...base, actions: cta(b), textAlign: "CENTER" }, "PAGE")], "LG");
     case "ARTICLE_HEAD": return sec([feat({ eyebrow: eyebrow("Guide"), title: b.article.title, description: b.article.lede, facts: [{ mtype: "TEXT", text: b.article.by, startIcon: "USER" }, { mtype: "TEXT", text: b.article.date, startIcon: "CALENDAR" }] }, "PAGE")], "LG");
-    case "FORM_BESIDE": return sec([feat({ type: "SPLIT_END", eyebrow: badge("Live webinar", "PRIMARY", "SOLID"), title: "Ship a new app in a week", description: "Watch a team go from an empty folder to a signed-in, role-aware app, live on 12 December at 16:00 IST. Bring a question.", facts: [{ mtype: "TEXT", text: "12 December 2026", startIcon: "CALENDAR" }, { mtype: "TEXT", text: "60 minutes with Q&A", startIcon: "CLOCK" }], contentNode: form([field("Name", input("Dana Lee")), field("Work email", input("dana@northwind.example"))], "Register", "We send the link and the recording the same day.") }, "PAGE")], "LG");
+    case "FORM_BESIDE": return sec([feat({ type: "SPLIT_END", eyebrow: badge("Live webinar", "PRIMARY", "SOLID"), title: "Ship a new app in a week", description: "Watch a team go from an empty folder to a signed-in, role-aware app, live on 12 December at 16:00 IST. Bring a question.", facts: [{ mtype: "TEXT", text: "12 December 2026", startIcon: "CALENDAR" }, { mtype: "TEXT", text: "60 minutes with Q&A", startIcon: "CLOCK" }], afterNode: form([field("Name", input("Dana Lee")), field("Work email", input("dana@northwind.example"))], "Register", "We send the link and the recording the same day.") }, "PAGE")], "LG");
     case "ITEM_HEAD": {
       const r = b.records[0];
       const item = firstItem();
       const cover = coverOf(typeof item?.key === "string" ? item.key : r[3]);
-      return sec([feat({ type: "SPLIT_START", eyebrow: badge("Bestseller", "PRIMARY", "SOLID"), title: r[0], description: `${r[1]} Sold by a verified seller, who answers questions within two working days.`, facts: [{ mtype: "TEXT", text: "4.8 (2,310 ratings)", startIcon: "CHECK" }, { mtype: "TEXT", text: "Last updated 3 November 2026", startIcon: "CALENDAR" }], mediaNode: cover?.node ?? slot(`${r[0]}, gallery`, "16:9"), actions: [act("buy", `Buy for ${r[2]}`, "#buy", true), act("save", "Save for later", "#save")] }, "PAGE")], "LG");
+      return sec([feat({ type: "SPLIT_START", eyebrow: badge("Bestseller", "PRIMARY", "SOLID"), title: r[0], description: `${r[1]} Sold by a verified seller, who answers questions within two working days.`, facts: [{ mtype: "TEXT", text: "4.8 (2,310 ratings)", startIcon: "CHECK" }, { mtype: "TEXT", text: "Last updated 3 November 2026", startIcon: "CALENDAR" }], media: art(cover?.node ?? slot(`${r[0]}, gallery`, "16:9")), actions: [act("buy", `Buy for ${r[2]}`, "#buy", true), act("save", "Save for later", "#save")] }, "PAGE")], "LG");
     }
     case "BRAND_HEAD": {
       const org = sellerOrg();
       const seller = typeof org?.name === "string" ? org.name : "Kite Studio";
       const about = typeof org?.about === "string" ? org.about : "A two-person studio in Pune that builds audit and reporting add-ons, verified since March 2025.";
-      return sec([feat({ type: "SPLIT_START", eyebrow: eyebrow("Seller", "OUTLINE", "DEFAULT"), title: seller, description: about, facts: [{ mtype: "TEXT", text: "4.9 across 312 reviews", startIcon: "CHECK" }, { mtype: "TEXT", text: "14 listings", startIcon: "LIST" }], mediaNode: bannerOf(org) ?? slot(`${seller}, logo`, "1:1"), actions: [act("follow", "Follow", "#follow", true), act("ask", "Ask a question", "#ask")] }, "PAGE")], "LG");
+      return sec([feat({ type: "SPLIT_START", eyebrow: eyebrow("Seller", "OUTLINE", "DEFAULT"), title: seller, description: about, facts: [{ mtype: "TEXT", text: "4.9 across 312 reviews", startIcon: "CHECK" }, { mtype: "TEXT", text: "14 listings", startIcon: "LIST" }], media: art(bannerOf(org) ?? slot(`${seller}, logo`, "1:1")), actions: [act("follow", "Follow", "#follow", true), act("ask", "Ask a question", "#ask")] }, "PAGE")], "LG");
     }
     case "SLIDES": return sec([feat({ ...words, textAlign: "START" }, "PAGE")], "LG", "BASE", { mediaNode: bare("slides-first", "16:7"), mediaScrim: "START" });
-    default: return sec([feat({ ...words, type: "SPLIT_END", eyebrow: own ? undefined : eyebrow(b.heads?.heroTag ?? b.nav[1][0], "SOLID", "PRIMARY"), frames: ["MEDIA"], surface: SURFACE_RAISED, mediaNode: (pageNow === "MARKET_CATEGORY" ? subjects().find((one) => one.name === own?.[0])?.picture : null) ?? pic(b.pictures?.hero, b.picture.hero, "4:3") }, "PAGE")], "LG");
+    default: return sec([feat({ ...words, type: "SPLIT_END", eyebrow: own ? undefined : eyebrow(b.heads?.heroTag ?? b.nav[1][0], "SOLID", "PRIMARY"), frames: ["MEDIA"], surface: SURFACE_RAISED, media: art((pageNow === "MARKET_CATEGORY" ? subjects().find((one) => one.name === own?.[0])?.picture : null) ?? pic(b.pictures?.hero, b.picture.hero, "4:3")) }, "PAGE")], "LG");
   }
 }
 
@@ -70,7 +70,7 @@ function points(b: Brief, c: string): Tree {
   const nodes = b.points.map(iconLine);
   switch (c) {
     case "HEAD_ACROSS": return sec([feat({ ...words, textAlign: "START" }), grid(nodes.map((n) => feat({ title: n.title, description: n.description, media: n.media }, "WIDGET")), 3, 3, 1)], "MD");
-    case "BESIDE_A_PICTURE": return sec([feat({ ...words, type: "ITEMS_SPLIT_END", verticalAlign: "TOP", items: lines(nodes), mediaNode: slot("The three points at work", "4:3") })], "MD");
+    case "BESIDE_A_PICTURE": return sec([feat({ ...words, type: "ITEMS_SPLIT_END", verticalAlign: "TOP", items: lines(nodes), media: art(slot("The three points at work", "4:3")) })], "MD");
     default: return sec([feat({ ...words, textAlign: "START", items: cells(nodes, 3) })], "MD");
   }
 }
@@ -80,16 +80,16 @@ function steps(b: Brief, c: string): Tree {
   const words = { title: st, description: sd };
   if (c === "A_ROW") return sec([feat({ ...words, textAlign: "START" }), U("DSStepper", { items: b.steps.map((s, i) => ({ key: s[0], label: s[1], taskState: i < 2 ? "DONE" : i === 2 ? "WORKING" : undefined })), activeKey: b.steps[2][0], type: "NUMBER" })], "MD");
   if (c === "HEAD_ACROSS") return sec([feat({ ...words, textAlign: "START" }), grid(b.steps.map((s, i) => feat({ title: `${i + 1}. ${s[1]}`, description: s[2] }, "WIDGET")), 4, 2, 1)], "MD");
-  return sec([feat({ ...words, type: "SPLIT_END", verticalAlign: "TOP", items: lines(b.steps.map(stepLine), true), mediaNode: slot("Member, role, permissions, app screens", "4:3") })], "MD");
+  return sec([feat({ ...words, type: "SPLIT_END", verticalAlign: "TOP", items: lines(b.steps.map(stepLine), true), media: art(slot("Member, role, permissions, app screens", "4:3")) })], "MD");
 }
 
 function showIt(b: Brief, c: string): Tree {
   const [st, sd] = b.heads?.show ?? ["One role, held in every app", "Add a member to the one list for the whole organization, give the member a role, and every app reads it."];
   const words = { eyebrow: eyebrow(b.nav[0][0]), title: st, description: sd, actions: [act("go", `Open ${b.org}`, "#open")] };
   switch (c) {
-    case "UNDER": return sec([feat({ ...words, type: "MEDIA_BOTTOM", frames: ["MEDIA"], surface: { raised: true, elevation: "MD" }, mediaNode: pic(b.pictures?.show, `${b.picture.show}, full width`, "16:8") })], "MD");
-    case "SEVERAL_PICTURES": return sec([feat({ ...words, type: "MEDIA_BOTTOM", frames: ["MEDIA"], surface: { raised: true, elevation: "MD" }, contentNode: U("DSToggleGroup", { options: [{ value: "list", label: "The list" }, { value: "page", label: "The page" }, { value: "log", label: "History" }], valueLink: vl("list") }), mediaNode: slot(`First picture: ${b.picture.show}`, "16:8") })], "MD");
-    default: return sec([feat({ ...words, type: "SPLIT_END", items: lines(b.points.slice(0, 2).map(iconLine)), frames: ["MEDIA"], surface: { raised: true, elevation: "MD" }, mediaNode: pic(b.pictures?.show, b.picture.show, "4:3") })], "MD");
+    case "UNDER": return sec([feat({ ...words, type: "MEDIA_BOTTOM", frames: ["MEDIA"], surface: { raised: true, elevation: "MD" }, media: art(pic(b.pictures?.show, `${b.picture.show}, full width`, "16:8")) })], "MD");
+    case "SEVERAL_PICTURES": return sec([feat({ ...words, type: "MEDIA_BOTTOM", frames: ["MEDIA"], surface: { raised: true, elevation: "MD" }, afterNode: U("DSToggleGroup", { options: [{ value: "list", label: "The list" }, { value: "page", label: "The page" }, { value: "log", label: "History" }], valueLink: vl("list") }), media: art(slot(`First picture: ${b.picture.show}`, "16:8")) })], "MD");
+    default: return sec([feat({ ...words, type: "SPLIT_END", items: lines(b.points.slice(0, 2).map(iconLine)), frames: ["MEDIA"], surface: { raised: true, elevation: "MD" }, media: art(pic(b.pictures?.show, b.picture.show, "4:3")) })], "MD");
   }
 }
 
@@ -97,14 +97,14 @@ function realSample(b: Brief, c: string): Tree {
   const code = U("DSCodeBlockView", { filename: b.code.file, language: b.code.language, showLineNumbers: true, bordered: true, code: b.code.text });
   const [st, sd] = b.heads?.sample ?? ["What a role grant holds", "A grant names the member, the role and the organization, and nothing else. The values here are samples."];
   const words = { eyebrow: eyebrow("A real sample"), title: st, description: sd };
-  if (c === "UNDER") return sec([feat({ ...words, type: "MEDIA_BOTTOM", mediaNode: code })], "MD", "DEFAULT", { inset: true });
-  if (c === "RUNNING_EXAMPLE") return sec([feat({ ...words, title: "Run it and see the result", type: "SPLIT_END", verticalAlign: "TOP", mediaNode: col([code, U("DSAlert", { color: "SUCCESS", text: "The role is in force", description: "Every app reads it on the next page." })], "SM") })], "MD", "DEFAULT", { inset: true });
-  return sec([feat({ ...words, type: "SPLIT_END", verticalAlign: "TOP", mediaNode: code })], "MD", "DEFAULT", { inset: true });
+  if (c === "UNDER") return sec([feat({ ...words, type: "MEDIA_BOTTOM", media: art(code) })], "MD", "DEFAULT", { inset: true });
+  if (c === "RUNNING_EXAMPLE") return sec([feat({ ...words, title: "Run it and see the result", type: "SPLIT_END", verticalAlign: "TOP", media: art(col([code, U("DSAlert", { color: "SUCCESS", text: "The role is in force", description: "Every app reads it on the next page." })], "SM")) })], "MD", "DEFAULT", { inset: true });
+  return sec([feat({ ...words, type: "SPLIT_END", verticalAlign: "TOP", media: art(code) })], "MD", "DEFAULT", { inset: true });
 }
 
 function choose(b: Brief, c: string): Tree {
   const tog = U("DSToggleGroup", { options: b.choose.map(([label], i) => ({ value: `c${i}`, label })), valueLink: vl("c0") });
-  return sec([feat({ title: "Which one is you?", description: "Pick the part you play, and see what it does for you from your first day.", contentNode: tog, type: c === "UNDER" ? "MEDIA_BOTTOM" : "SPLIT_END", mediaNode: slot(`${b.choose[0][1]} (a press swaps the picture)`, c === "UNDER" ? "16:8" : "4:3") })], "MD");
+  return sec([feat({ title: "Which one is you?", description: "Pick the part you play, and see what it does for you from your first day.", afterNode: tog, type: c === "UNDER" ? "MEDIA_BOTTOM" : "SPLIT_END", media: art(slot(`${b.choose[0][1]} (a press swaps the picture)`, c === "UNDER" ? "16:8" : "4:3")) })], "MD");
 }
 
 /** A door that shows a picture, its icon, a title, a line and a link: the card of a section that opens other pages. */
@@ -128,8 +128,8 @@ function doorsKind(b: Brief, c: string): Tree {
   if (cards.length && cards.every((one) => one !== null) && (c === "" || c === "GRID" || c === "DOORS")) return sec([feat(head), grid(cards as Tree[], Math.min(cards.length, 3), 2, 1)], "MD", "BASE", { id: "doors" });
   switch (c) {
     case "DOOR_ROWS": return sec([feat({ ...head, items: lines(nodes) })], "MD", "BASE", { id: "doors" });
-    case "CHILD_SECTION_WITH_PARTS": return sec([feat({ type: "ITEMS_SPLIT_END", verticalAlign: "TOP", title: b.groups[0][1], description: `Each part of ${b.groups[0][1].toLowerCase()} opens on its own page.`, items: lines(b.groups[0][2].map((p, i) => fitem(`c${i}`, p, "A short line about what the page holds.", "ARROW_RIGHT", `#${p.toLowerCase()}`))), mediaNode: slot(`${b.groups[0][1]}, in one picture`, "4:3"), actions: [act("go", `See ${b.groups[0][1].toLowerCase()}`, "#go", true)] })], "MD");
-    case "CHILD_SECTION_WITH_POINTS": return sec([feat({ type: "SPLIT_END", verticalAlign: "TOP", title: b.groups[1][1], description: `What ${b.groups[1][1].toLowerCase()} gives you, in three points.`, items: lines(b.points.map((p) => fitem(p[0], p[1], p[2]))), mediaNode: slot(`${b.groups[1][1]}, in one picture`, "4:3"), actions: [act("go", `See ${b.groups[1][1].toLowerCase()}`, "#go", true)] })], "MD", "DEFAULT", { inset: true });
+    case "CHILD_SECTION_WITH_PARTS": return sec([feat({ type: "ITEMS_SPLIT_END", verticalAlign: "TOP", title: b.groups[0][1], description: `Each part of ${b.groups[0][1].toLowerCase()} opens on its own page.`, items: lines(b.groups[0][2].map((p, i) => fitem(`c${i}`, p, "A short line about what the page holds.", "ARROW_RIGHT", `#${p.toLowerCase()}`))), media: art(slot(`${b.groups[0][1]}, in one picture`, "4:3")), actions: [act("go", `See ${b.groups[0][1].toLowerCase()}`, "#go", true)] })], "MD");
+    case "CHILD_SECTION_WITH_POINTS": return sec([feat({ type: "SPLIT_END", verticalAlign: "TOP", title: b.groups[1][1], description: `What ${b.groups[1][1].toLowerCase()} gives you, in three points.`, items: lines(b.points.map((p) => fitem(p[0], p[1], p[2]))), media: art(slot(`${b.groups[1][1]}, in one picture`, "4:3")), actions: [act("go", `See ${b.groups[1][1].toLowerCase()}`, "#go", true)] })], "MD", "DEFAULT", { inset: true });
     case "NEXT_TOPIC": return sec([feat({ textAlign: "CENTER", title: `You have seen how ${b.points[1][1].toLowerCase()}`, description: "Next, see how a member signs in once for every app, then reads the same role in each one.", actions: [{ ...act("next", "Next: One sign-in", "#next", true), endIcon: "ARROW_RIGHT" }, act("demo", "See the demo", "#demo")] })], "SM");
     case "WAY_BACK": return sec([feat({ textAlign: "CENTER", title: "We could not find that page", description: "The address may have changed. Go back to the start, or tell us what you were looking for.", actions: [act("home", "Back to home", "#home", true), act("touch", "Get in touch", "#contact")] }, "PAGE")], "LG");
     case "PREVIOUS_AND_NEXT": return sec([{ place: "row", gap: "MD", justify: "between", children: [btn("Previous: Invite a member", undefined, "OUTLINE", "ARROW_LEFT"), btn("Next: Assign a role", "PRIMARY", "SOLID")] }], "SM");
@@ -140,7 +140,7 @@ function doorsKind(b: Brief, c: string): Tree {
 
 function featureGridKind(b: Brief, c: string): Tree {
   if (c === "INTEGRATIONS") return featureGrid({ title: "Works with what you use", description: "Each mark opens the page that shows how it works with the product, step by step." }, b.marks.slice(0, 4).map((m) => U("DSItemCard", { card: {}, item: { title: m, description: "Open the guide", media: { mtype: "MARK", text: m.slice(0, 2).toUpperCase() }, pageLevel: "WIDGET" } })), 4, 2, 1);
-  if (c === "CONTENTS") return featureGrid({ title: "What is in the course", description: "Twenty-nine short lessons in six modules, six hours and twenty minutes in all, each ending with a check." }, [feat({ title: "The modules", description: "Take them in order; each ends with a short check.", contentNode: U("DSAccordionGroup", { bordered: true, options: ["Why roles belong to the member", "Designing a role", "Granting and revoking", "Reading roles in an app"].map((t, i) => ({ key: `m${i}`, header: `${t} · ${4 + i} lessons`, content: "Short lessons, each with a check at the end.", expanded: i === 0 })) }) }, "GROUP")], 1, 1, 1);
+  if (c === "CONTENTS") return featureGrid({ title: "What is in the course", description: "Twenty-nine short lessons in six modules, six hours and twenty minutes in all, each ending with a check." }, [feat({ title: "The modules", description: "Take them in order; each ends with a short check.", afterNode: U("DSAccordionGroup", { bordered: true, options: ["Why roles belong to the member", "Designing a role", "Granting and revoking", "Reading roles in an app"].map((t, i) => ({ key: `m${i}`, header: `${t} · ${4 + i} lessons`, content: "Short lessons, each with a check at the end.", expanded: i === 0 })) }) }, "GROUP")], 1, 1, 1);
   if (b.features?.length) {
     const [ft, fd] = b.featuresHead ?? ["What is in the set", "The parts every account starts with."];
     const cardOf = (l: Line): Tree => {
@@ -163,15 +163,15 @@ function numbers(b: Brief, c: string): Tree {
   return sec([feat({ textAlign: "CENTER", title: c === "TRUST" ? "Trusted by buyers and sellers alike" : nt, description: nd, items: { type: "STATS", nodes: b.numbers.map(([n, d], i) => ({ key: `n${i}`, title: n, description: d })) } }), { place: "row", justify: "center", children: [muted(ns, "CONTENT_XS")] }], "MD");
 }
 
-const questions = (b: Brief, c: string): Tree => sec([feat({ textAlign: "CENTER", title: c === "ASKED" ? "Asked by buyers before they pay" : "What people ask before they start", contentNode: U("DSAccordionGroup", { bordered: true, options: b.qa.map(([q, a], i) => ({ key: `q${i}`, header: q, content: a, expanded: i === 0 })) }) })], "MD", "BASE", { width: "NARROW" });
+const questions = (b: Brief, c: string): Tree => sec([feat({ textAlign: "CENTER", title: c === "ASKED" ? "Asked by buyers before they pay" : "What people ask before they start", afterNode: U("DSAccordionGroup", { bordered: true, options: b.qa.map(([q, a], i) => ({ key: `q${i}`, header: q, content: a, expanded: i === 0 })) }) })], "MD", "BASE", { width: "NARROW" });
 
 function closing(b: Brief, c: string): Tree {
   const base = { title: b.closing.title, description: b.closing.description };
   const a = [act("start", b.closing.cta, "#start", true), act("docs", b.closing.second, "#more")];
   const look = ["SM", "PRIMARY", { strength: "SUBTLE", inset: true }] as const;
   const section = (kids: Tree[]) => sec(kids, look[0], look[1], look[2]);
-  if (c === "BESIDE") return section([feat({ ...base, type: "SPLIT_END", actions: a, mediaNode: pic(b.pictures?.closing, "The product on its first day", "4:3") })]);
-  if (c === "WITH_FORM") return section([feat({ textAlign: "CENTER", title: "Get the first look", description: "Leave your email and we write the day the next release opens, with what it does and how to try it.", contentNode: U("DSInput", { name: "email", type: "EMAIL", placeholder: "you@company.com", valueLink: vl("") }), actions: [act("join", "Keep me posted", "#join", true)] })]);
+  if (c === "BESIDE") return section([feat({ ...base, type: "SPLIT_END", actions: a, media: art(pic(b.pictures?.closing, "The product on its first day", "4:3")) })]);
+  if (c === "WITH_FORM") return section([feat({ textAlign: "CENTER", title: "Get the first look", description: "Leave your email and we write the day the next release opens, with what it does and how to try it.", afterNode: U("DSInput", { name: "email", type: "EMAIL", placeholder: "you@company.com", valueLink: vl("") }), actions: [act("join", "Keep me posted", "#join", true)] })]);
   if (c === "WITH_HIGHLIGHT") return section([feat({ ...base, textAlign: "CENTER", actions: a }), feat({ frames: ["TEXT"], surface: { color: "PRIMARY", strength: "SUBTLE", raised: true, elevation: "MD" }, textAlign: "CENTER", title: "See every page of the foundation", description: "One page shows each part, drawn from the real units, so you can check every claim yourself.", actions: [act("show", "View the Showcase", "#showcase", true)] }, "WIDGET")]);
   if (c === "STILL_NEED_HELP") return sec([feat({ textAlign: "CENTER", title: "Still need help?", description: b.closing.description, actions: a })], "SM", "DEFAULT", { inset: true });
   return section([feat({ ...base, textAlign: "CENTER", actions: a })]);
@@ -179,7 +179,7 @@ function closing(b: Brief, c: string): Tree {
 
 function highlight(b: Brief, c: string): Tree {
   if (c === "A_CALL_TO_ONE_PAGE") return sec([feat({ frames: ["TEXT"], surface: { color: "PRIMARY", strength: "SUBTLE", raised: true, elevation: "MD" }, textAlign: "CENTER", title: "See every page of the foundation", description: "One page shows each part, drawn from the real units, so you can check every claim yourself.", actions: [act("show", "View the Showcase", "#showcase", true)] })], "MD");
-  return sec([feat({ frames: ["TEXT", "MEDIA"], surface: { raised: true, elevation: "MD", lit: true }, type: "SPLIT_END", eyebrow: eyebrow("Proof"), title: "One change, nine apps, one minute", description: "This is the result from one organization on the Team plan, read from its own audit view the same day.", mediaNode: pic(b.pictures?.proof, b.picture.proof, "4:3") })], "MD");
+  return sec([feat({ frames: ["TEXT", "MEDIA"], surface: { raised: true, elevation: "MD", lit: true }, type: "SPLIT_END", eyebrow: eyebrow("Proof"), title: "One change, nine apps, one minute", description: "This is the result from one organization on the Team plan, read from its own audit view the same day.", media: art(pic(b.pictures?.proof, b.picture.proof, "4:3")) })], "MD");
 }
 
 function reading(b: Brief, c: string): Tree {
@@ -236,7 +236,7 @@ function records(b: Brief, c: string): Tree {
     case "A_TO_Z": return sec([head, resultsBar(b), U("DSList", { divided: true }, [...b.records].sort((x, y) => x[0].localeCompare(y[0])).map((r) => U("DSList.Item", { content: item(r[0], r[1], "CONTENT") }))), paging()], "MD");
     case "DATED_FEED": return sec([head, U("DSList", { divided: true }, b.records.map((r) => U("DSList.Item", { content: item(r[0], r[1], "CONTENT", muted(r[2])) }))), paging()], "MD");
     case "PAGED_LIST": return sec([head, resultsBar(b), U("DSList", { divided: true }, b.records.map((r) => U("DSList.Item", { content: item(r[0], r[1], "CONTENT", btn(null, undefined, "GHOST", "ARROW_RIGHT", `Open ${r[0]}`)) }))), paging()], "MD");
-    case "LIST_AND_PANE": return sec([head, grid([U("DSList", { divided: true }, b.records.slice(0, 4).map((r) => U("DSList.Item", { content: item(r[0], r[1], "CONTENT") }))), feat({ title: b.records[0][0], description: b.records[0][1], eyebrow: eyebrow(b.records[0][2]), type: "MEDIA_TOP", mediaNode: slot(`${b.records[0][0]}, preview`, "16:9"), actions: [act("open", "Open it", "#open", true)] }, "WIDGET")], 2, 1, 1)], "MD");
+    case "LIST_AND_PANE": return sec([head, grid([U("DSList", { divided: true }, b.records.slice(0, 4).map((r) => U("DSList.Item", { content: item(r[0], r[1], "CONTENT") }))), feat({ title: b.records[0][0], description: b.records[0][1], eyebrow: eyebrow(b.records[0][2]), type: "MEDIA_TOP", media: art(slot(`${b.records[0][0]}, preview`, "16:9")), actions: [act("open", "Open it", "#open", true)] }, "WIDGET")], 2, 1, 1)], "MD");
     default: return sec([head, resultsBar(b), gridOf(b.records), paging()], "MD");
   }
 }
@@ -350,7 +350,7 @@ function enquiry(b: Brief, c: string): Tree {
 }
 
 function locations(b: Brief, c: string): Tree {
-  const office = ([n, a, phone, hours]: [string, string, string?, string?]): Tree => { const view = drawing(b.pictures?.places?.[n], `${n} office`, "1:1", { width: 72, height: 72 }); return { key: `o-${n.toLowerCase()}`, title: n, description: a, media: view ? { mtype: "CUSTOM", node: view } : { mtype: "ICON", node: "GLOBE" }, facts: [hours ?? "Monday to Friday, 9:00 to 18:00", ...(phone ? [phone] : [])], endNode: link("Directions", `#directions-${n.toLowerCase()}`) }; };
+  const office = ([n, a, phone, hours]: [string, string, string?, string?]): Tree => { const view = drawing(b.pictures?.places?.[n], `${n} office`, "1:1", { width: 72, height: 72 }); return { key: `o-${n.toLowerCase()}`, title: n, description: a, media: view ? { mtype: "CUSTOM", node: view } : { mtype: "ICON", node: "GLOBE" }, facts: [hours ?? "Monday to Friday, 9:00 to 18:00", ...(phone ? [phone] : [])], afterNode: link("Directions", `#directions-${n.toLowerCase()}`) }; };
   const list = (offs: Array<[string, string, string?, string?]>): Tree => feat({ items: { type: "LIST", divided: true, nodes: offs.map(office) } }, "GROUP");
   const head = feat({ title: "Come and see us in person", description: "Each office keeps a desk free for visitors, so write to us first and we will have it ready for you." });
   if (c === "MAP") return sec([head, sideBySide(list(b.places), slot(`Map with three pins: ${b.places.map((p) => p[0]).join(", ")}`, "4:5"))], "MD");
@@ -381,10 +381,10 @@ function find(b: Brief, c: string): Tree {
   return sec([head, ...kinds, auto, popular], "MD");
 }
 
-const deals = (b: Brief): Tree => sec([feat({ frames: ["TEXT", "MEDIA"], surface: { raised: true, elevation: "MD", lit: true }, type: "SPLIT_END", eyebrow: badge("Ends Sunday", "PRIMARY", "SOLID"), title: "Two courses for the price of one", description: "Buy Roles in a day and get Audit history your auditors will read free, until Sunday 29 November 2026.", mediaNode: slot("The two courses side by side", "4:3"), actions: [act("buy", "Buy both for $49", "#buy", true)] })], "MD");
+const deals = (b: Brief): Tree => sec([feat({ frames: ["TEXT", "MEDIA"], surface: { raised: true, elevation: "MD", lit: true }, type: "SPLIT_END", eyebrow: badge("Ends Sunday", "PRIMARY", "SOLID"), title: "Two courses for the price of one", description: "Buy Roles in a day and get Audit history your auditors will read free, until Sunday 29 November 2026.", media: art(slot("The two courses side by side", "4:3")), actions: [act("buy", "Buy both for $49", "#buy", true)] })], "MD");
 
 function specifications(b: Brief): Tree {
-  const group = (t: string, rows: string[][]): Tree => feat({ title: t, contentNode: table(["", ""], rows, false) }, "GROUP");
+  const group = (t: string, rows: string[][]): Tree => feat({ title: t, afterNode: table(["", ""], rows, false) }, "GROUP");
   return sec([feat({ title: "The full specifications of this listing", description: "What it is, what it needs and what it works with, so you can check the fit before you pay for it." }), group("What it is", [["Version", "2.4.0"], ["Updated", "3 November 2026"], ["Size", "1.2 MB"]]), group("What it needs", [["Plan", "Team or Company"], ["Apps", "Any"], ["Sign-in", "Single sign-on"]])], "MD");
 }
 
@@ -393,18 +393,18 @@ function options(b: Brief): Tree {
 }
 
 function syllabus(b: Brief): Tree {
-  return sec([feat({ title: "What is in the course", description: "Twenty-nine short lessons in six modules, each ending with a check, so you know what you have learned.", contentNode: U("DSAccordionGroup", { bordered: true, options: ["Why roles belong to the member", "Designing a role", "Granting and revoking", "Reading roles in an app", "Audit and review"].map((t, i) => ({ key: `m${i}`, header: `${t} · ${4 + i} lessons`, content: "Short lessons, each with a check at the end.", expanded: i === 0 })) }) })], "MD");
+  return sec([feat({ title: "What is in the course", description: "Twenty-nine short lessons in six modules, each ending with a check, so you know what you have learned.", afterNode: U("DSAccordionGroup", { bordered: true, options: ["Why roles belong to the member", "Designing a role", "Granting and revoking", "Reading roles in an app", "Audit and review"].map((t, i) => ({ key: `m${i}`, header: `${t} · ${4 + i} lessons`, content: "Short lessons, each with a check at the end.", expanded: i === 0 })) }) })], "MD");
 }
 
 const sellerName = (): string => (typeof sellerOrg()?.name === "string" ? String(sellerOrg()?.name) : "Kite Studio");
 const sellerLine = (): string => (typeof sellerOrg()?.city === "string" ? `${String(sellerOrg()?.city)} · seller since ${String(sellerOrg()?.since ?? "").slice(0, 4)}` : "Pune, India · seller since March 2025");
 
 function owner(b: Brief): Tree {
-  return sec([feat({ title: "Who sells this listing", description: "Every seller is verified before a listing goes live, and each seller's page shows their reviews and their other listings." }), U("DSCardWidget", { parts: [{ mtype: "FREE", key: "o", node: U("DSItem", { pageLevel: "WIDGET", title: sellerName(), description: sellerLine(), media: logoOf(sellerOrg(), 48) ? { mtype: "CUSTOM", node: logoOf(sellerOrg(), 48) } : { mtype: "AVATAR", title: sellerName() }, facts: ["4.9 across 312 reviews", "14 listings"], endNode: btn("See the seller", undefined, "OUTLINE") }) }] })], "MD");
+  return sec([feat({ title: "Who sells this listing", description: "Every seller is verified before a listing goes live, and each seller's page shows their reviews and their other listings." }), U("DSCardWidget", { parts: [{ mtype: "FREE", key: "o", node: U("DSItem", { pageLevel: "WIDGET", title: sellerName(), description: sellerLine(), media: logoOf(sellerOrg(), 48) ? { mtype: "CUSTOM", node: logoOf(sellerOrg(), 48) } : { mtype: "AVATAR", title: sellerName() }, facts: ["4.9 across 312 reviews", "14 listings"], afterNode: btn("See the seller", undefined, "OUTLINE") }) }] })], "MD");
 }
 
 function policies(b: Brief): Tree {
-  return sec([feat({ title: "Refunds, delivery and licences", description: "Short answers about money back, how a purchase reaches you and who holds the licence, before you pay.", contentNode: U("DSAccordionGroup", { bordered: true, options: [["Can I get a refund?", "Yes, within 14 days, if the add-on does not do what its page says."], ["How is it delivered?", "Instantly, to your organization's Lumen account."], ["Who holds the licence?", "Your organization, for as long as it holds the add-on."]].map(([h, c], i) => ({ key: `p${i}`, header: h, content: c, expanded: i === 0 })) }) })], "MD");
+  return sec([feat({ title: "Refunds, delivery and licences", description: "Short answers about money back, how a purchase reaches you and who holds the licence, before you pay.", afterNode: U("DSAccordionGroup", { bordered: true, options: [["Can I get a refund?", "Yes, within 14 days, if the add-on does not do what its page says."], ["How is it delivered?", "Instantly, to your organization's Lumen account."], ["Who holds the licence?", "Your organization, for as long as it holds the add-on."]].map(([h, c], i) => ({ key: `p${i}`, header: h, content: c, expanded: i === 0 })) }) })], "MD");
 }
 
 function order(b: Brief, c: string): Tree {
@@ -458,10 +458,10 @@ const description = (b: Brief): Tree => sec([feat({ title: "About this listing i
 
 const notes = (b: Brief): Tree => sec([feat({ title: "Good to know before you pay", description: "Short notes to read before you pay: which plans it works with, how updates are priced and whether you need a call." }), U("DSList", { divided: true }, ["Works with the Team and Company plans.", "Updates are free for a year.", "No setup call is needed."].map((t) => U("DSList.Item", { content: txt(t) })))], "MD");
 
-const aboutOf = (name: string, line: string): Tree => sec([feat({ type: "SPLIT_END", verticalAlign: "TOP", title: `About ${name}`, description: line, mediaNode: bannerOf(orgNamed(name), "4:3") ?? slot(`${name}, in one picture`, "4:3") })], "MD");
+const aboutOf = (name: string, line: string): Tree => sec([feat({ type: "SPLIT_END", verticalAlign: "TOP", title: `About ${name}`, description: line, media: art(bannerOf(orgNamed(name), "4:3") ?? slot(`${name}, in one picture`, "4:3")) })], "MD");
 
-export const questionCard = (q: string, a: string, n: number): Tree => U("DSItem", { pageLevel: "WIDGET", title: q, description: a, facts: [`${n} found this helpful`], endNode: btn("Helpful", undefined, "OUTLINE") });
-export const commentCard = (name: string, text: string): Tree => U("DSItem", { pageLevel: "WIDGET", title: name, description: text, media: { mtype: "AVATAR", title: name }, facts: ["2 days ago"], endNode: btn("Reply", undefined, "GHOST") });
+export const questionCard = (q: string, a: string, n: number): Tree => U("DSItem", { pageLevel: "WIDGET", title: q, description: a, facts: [`${n} found this helpful`], afterNode: btn("Helpful", undefined, "OUTLINE") });
+export const commentCard = (name: string, text: string): Tree => U("DSItem", { pageLevel: "WIDGET", title: name, description: text, media: { mtype: "AVATAR", title: name }, facts: ["2 days ago"], afterNode: btn("Reply", undefined, "GHOST") });
 
 function thread(b: Brief, kind: "QUESTIONS" | "COMMENTS"): Tree {
   const cards = kind === "QUESTIONS" ? b.qa.slice(0, 3).map(([q, a], i) => questionCard(q, a, 12 - i * 4)) : b.quotes.map((q) => commentCard(q[1], q[0]));

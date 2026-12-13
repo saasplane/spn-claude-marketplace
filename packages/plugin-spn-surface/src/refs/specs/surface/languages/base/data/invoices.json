@@ -1,0 +1,269 @@
+{
+ "type": "Invoice",
+ "records": [
+  {
+   "key": "inv-001",
+   "number": "ATL-2026-0404",
+   "org": "brightpath",
+   "plan": "teams",
+   "period": "2026-10",
+   "issued": "2026-10-01",
+   "due": "2026-10-15",
+   "amount": 15588,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-002",
+   "number": "ATL-2026-0408",
+   "org": "pinecone",
+   "plan": "teams",
+   "period": "2026-10",
+   "issued": "2026-10-01",
+   "due": "2026-10-15",
+   "amount": 10392,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-003",
+   "number": "ATL-2026-0412",
+   "org": "kestrel",
+   "plan": "teams",
+   "period": "2026-10",
+   "issued": "2026-10-01",
+   "due": "2026-10-15",
+   "amount": 25980,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-004",
+   "number": "ATL-2026-0416",
+   "org": "studio-mira",
+   "plan": "pro",
+   "period": "2026-10",
+   "issued": "2026-10-01",
+   "due": "2026-10-15",
+   "amount": 1499,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-005",
+   "number": "ATL-2026-0420",
+   "org": "byte-school",
+   "plan": "academy",
+   "period": "2026-10",
+   "issued": "2026-10-01",
+   "due": "2026-10-15",
+   "amount": 5999,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-006",
+   "number": "ATL-2026-0424",
+   "org": "northlight",
+   "plan": "pro",
+   "period": "2026-10",
+   "issued": "2026-10-01",
+   "due": "2026-10-15",
+   "amount": 1499,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-007",
+   "number": "ATL-2026-0428",
+   "org": "kiln-co",
+   "plan": "pro",
+   "period": "2026-10",
+   "issued": "2026-10-01",
+   "due": "2026-10-15",
+   "amount": 1499,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-008",
+   "number": "ATL-2026-0432",
+   "org": "crumb",
+   "plan": "pro",
+   "period": "2026-10",
+   "issued": "2026-10-01",
+   "due": "2026-10-15",
+   "amount": 1499,
+   "status": "VOID"
+  },
+  {
+   "key": "inv-009",
+   "number": "ATL-2026-0436",
+   "org": "brightpath",
+   "plan": "teams",
+   "period": "2026-11",
+   "issued": "2026-11-01",
+   "due": "2026-11-15",
+   "amount": 15588,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-010",
+   "number": "ATL-2026-0440",
+   "org": "pinecone",
+   "plan": "teams",
+   "period": "2026-11",
+   "issued": "2026-11-01",
+   "due": "2026-11-15",
+   "amount": 10392,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-011",
+   "number": "ATL-2026-0444",
+   "org": "kestrel",
+   "plan": "teams",
+   "period": "2026-11",
+   "issued": "2026-11-01",
+   "due": "2026-11-15",
+   "amount": 25980,
+   "status": "OVERDUE"
+  },
+  {
+   "key": "inv-012",
+   "number": "ATL-2026-0448",
+   "org": "studio-mira",
+   "plan": "pro",
+   "period": "2026-11",
+   "issued": "2026-11-01",
+   "due": "2026-11-15",
+   "amount": 1499,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-013",
+   "number": "ATL-2026-0452",
+   "org": "byte-school",
+   "plan": "academy",
+   "period": "2026-11",
+   "issued": "2026-11-01",
+   "due": "2026-11-15",
+   "amount": 5999,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-014",
+   "number": "ATL-2026-0456",
+   "org": "northlight",
+   "plan": "pro",
+   "period": "2026-11",
+   "issued": "2026-11-01",
+   "due": "2026-11-15",
+   "amount": 1499,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-015",
+   "number": "ATL-2026-0460",
+   "org": "kiln-co",
+   "plan": "pro",
+   "period": "2026-11",
+   "issued": "2026-11-01",
+   "due": "2026-11-15",
+   "amount": 1499,
+   "status": "OVERDUE"
+  },
+  {
+   "key": "inv-016",
+   "number": "ATL-2026-0464",
+   "org": "crumb",
+   "plan": "pro",
+   "period": "2026-11",
+   "issued": "2026-11-01",
+   "due": "2026-11-15",
+   "amount": 1499,
+   "status": "PAID"
+  },
+  {
+   "key": "inv-017",
+   "number": "ATL-2026-0468",
+   "org": "brightpath",
+   "plan": "teams",
+   "period": "2026-12",
+   "issued": "2026-12-01",
+   "due": "2026-12-15",
+   "amount": 15588,
+   "status": "DUE"
+  },
+  {
+   "key": "inv-018",
+   "number": "ATL-2026-0472",
+   "org": "pinecone",
+   "plan": "teams",
+   "period": "2026-12",
+   "issued": "2026-12-01",
+   "due": "2026-12-15",
+   "amount": 10392,
+   "status": "DUE"
+  },
+  {
+   "key": "inv-019",
+   "number": "ATL-2026-0476",
+   "org": "kestrel",
+   "plan": "teams",
+   "period": "2026-12",
+   "issued": "2026-12-01",
+   "due": "2026-12-15",
+   "amount": 25980,
+   "status": "DUE"
+  },
+  {
+   "key": "inv-020",
+   "number": "ATL-2026-0480",
+   "org": "studio-mira",
+   "plan": "pro",
+   "period": "2026-12",
+   "issued": "2026-12-01",
+   "due": "2026-12-15",
+   "amount": 1499,
+   "status": "DUE"
+  },
+  {
+   "key": "inv-021",
+   "number": "ATL-2026-0484",
+   "org": "byte-school",
+   "plan": "academy",
+   "period": "2026-12",
+   "issued": "2026-12-01",
+   "due": "2026-12-15",
+   "amount": 5999,
+   "status": "DUE"
+  },
+  {
+   "key": "inv-022",
+   "number": "ATL-2026-0488",
+   "org": "northlight",
+   "plan": "pro",
+   "period": "2026-12",
+   "issued": "2026-12-01",
+   "due": "2026-12-15",
+   "amount": 1499,
+   "status": "DUE"
+  },
+  {
+   "key": "inv-023",
+   "number": "ATL-2026-0492",
+   "org": "kiln-co",
+   "plan": "pro",
+   "period": "2026-12",
+   "issued": "2026-12-01",
+   "due": "2026-12-15",
+   "amount": 1499,
+   "status": "DUE"
+  },
+  {
+   "key": "inv-024",
+   "number": "ATL-2026-0496",
+   "org": "crumb",
+   "plan": "pro",
+   "period": "2026-12",
+   "issued": "2026-12-01",
+   "due": "2026-12-15",
+   "amount": 1499,
+   "status": "DUE"
+  }
+ ]
+}

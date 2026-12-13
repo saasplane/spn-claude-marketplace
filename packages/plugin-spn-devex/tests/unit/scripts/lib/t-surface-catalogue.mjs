@@ -27,7 +27,9 @@ const outline = {
 };
 const kind = (code, extra = {}) => ({ code, title: code[0] + code.slice(1).toLowerCase(), description: `the ${code}`, config: {}, ...extra });
 const raw = { version: "1.0.0", outline, categories: { MARKETING: { LAYOUTS: [kind("TOPNAV", { floor: true })], CONTAINERS: [kind("HERO"), kind("NUMBERS")], THEME: [] } } };
-const decision = (extra) => ({ source: "OWN", pick: "ALL", customise: [], add: [], notUsed: [], values: { mtype: "X" }, why: "", ...extra });
+const kinds = (extra = {}) => ({ isPickAll: false, pick: [], customize: [], add: [], notUsed: [], ...extra });
+const decision = (extra = {}) => ({ source: "OWN", why: "", values: { mtype: "X" }, kinds: kinds({ isPickAll: true }), ...extra });
+const sharedDecision = (extra = {}) => ({ source: "OWN", why: "", values: { mtype: "X" }, kinds: null, ...extra });
 const spec = (name, extendsRef, extra = {}) => ({ name, extends: extendsRef, domain: { product: "p", records: [], reads: "r" }, references: [], shared: {}, categories: {}, gaps: { notInTheLanguage: [], designSystemGaps: [], whatTheAgentMustAsk: [] }, ...extra });
 
 const { catalogue, problems } = checkCatalogue(raw);
@@ -62,17 +64,25 @@ console.log("=== a language, read as the contract states it");
 const old = { name: "x", version: "1.0.0", extends: null, domain: { product: "p", for: {}, records: [], reads: "r" }, serves: [], references: [], shared: { brand: {} }, site: {}, app: {}, gaps: {} };
 const bad = checkSpec(old, outline).problems.join("\n");
 ok("`serves`, `site`, `app`, `domain.for` and a lower-case part are each named", ["`serves`", "`site`", "`app`", "`domain.for`", "`shared.brand`", "`categories` is missing"].every((n) => bad.includes(n)), bad);
-ok("a language of the contract's shape is read", checkSpec(spec("surface", null, { shared: { BRAND: decision({ values: { mtype: "BRAND", theBrand: { a: 1 } } }) } }), outline).problems.length === 0);
+ok("a language of the contract's shape is read", checkSpec(spec("surface", null, { shared: { BRAND: sharedDecision({ values: { mtype: "BRAND", theBrand: { a: 1 } } }) } }), outline).problems.length === 0);
+
+{
+  const wrong = (mutate) => checkSpec(spec("s", null, { categories: { MARKETING: { CONTAINERS: decision(mutate) } } }), outline).problems.join("\n");
+  ok("a decision's old top-level `pick`, `customise`, `add` and `notUsed` are refused", ["pick", "customise", "add", "notUsed"].every((k) => wrong({ [k]: [] }).includes(`\`categories.MARKETING.CONTAINERS.${k}\` is not a key of a decision`)));
+  ok("a key outside `kinds` is named, and the old `customise` spelling too", wrong({ kinds: { customise: [] } }).includes("`categories.MARKETING.CONTAINERS.kinds.customise` is not a key of kinds"));
+  ok("a Shared part holds `kinds` null and a category's part may hold null too", checkSpec(spec("s", null, { shared: { BRAND: sharedDecision({ kinds: kinds() }) } }), outline).problems.some((p) => p.includes("shared.BRAND.kinds")) && wrong({ kinds: null, source: "INHERITED" }) === "");
+  ok("`pick` is empty where isPickAll is true, and an addition holds `to` and `case`", wrong({ kinds: kinds({ isPickAll: true, pick: ["HERO"] }) }).includes("isPickAll is true") && wrong({ kinds: kinds({ add: [{ code: "X" }] }) }).includes("`to`"));
+}
 
 console.log("=== the resolver");
-const root = spec("surface", null, { shared: { BRAND: decision({ values: { mtype: "BRAND", theBrand: { primary: "x" } }, why: "root" }) }, categories: { MARKETING: { LAYOUTS: decision(), CONTAINERS: decision() } } });
+const root = spec("surface", null, { shared: { BRAND: sharedDecision({ values: { mtype: "BRAND", theBrand: { primary: "x" } }, why: "root" }) }, categories: { MARKETING: { LAYOUTS: decision(), CONTAINERS: decision() } } });
 const child = spec("demo", "surface@1", {
-  shared: { BRAND: decision({ pick: undefined, values: { mtype: "BRAND", theBrand: { primary: "y" } } }) },
+  shared: { BRAND: sharedDecision({ values: { mtype: "BRAND", theBrand: { primary: "y" } } }) },
   categories: {
     MARKETING: {
-      CONTAINERS: decision({ pick: undefined, customise: [{ code: "HERO", change: "bigger", config: { mtype: "CONTAINERS", size: "XL" } }], add: [kind("PLANS")], notUsed: ["NUMBERS"] }),
+      CONTAINERS: decision({ kinds: kinds({ customize: [{ code: "HERO", change: "bigger", config: { mtype: "CONTAINERS", size: "XL" } }], add: [{ to: "PLANS", case: { code: "ONE", when: "one plan" } }], notUsed: ["NUMBERS"] }) }),
     },
-    CONSOLE: { family: "APP", person: "TEAM", from: "the admin", LAYOUTS: decision({ add: [kind("RAIL")] }) },
+    CONSOLE: { family: "APP", person: "TEAM", from: "the admin", LAYOUTS: decision({ kinds: kinds({ add: [{ to: "RAIL", case: { code: "ONE", when: "a rail" } }] }) }) },
   },
 });
 const stateOf = (r, cat, partCode, code) => r.categories.find((c) => c.code === cat).parts.find((p) => p.code === partCode).kinds.find((k) => k.kind.code === code);
@@ -85,10 +95,24 @@ ok("a kind the child leaves out is NOT_USED", stateOf(r, "MARKETING", "CONTAINER
 ok("a kind the child says nothing about is INHERITED from the parent", stateOf(r, "MARKETING", "LAYOUTS", "TOPNAV").state === "INHERITED" && stateOf(r, "MARKETING", "LAYOUTS", "TOPNAV").definedIn === "surface");
 ok("a category the catalogue lacks is NEW, with its own kinds only", r.categories.find((c) => c.code === "CONSOLE").fresh && stateOf(r, "CONSOLE", "LAYOUTS", "RAIL").state === "NEW");
 ok("a value is OWN where the child states it", r.shared[0].values[0].source === "OWN" && r.shared[0].values[0].value.primary === "y");
-const two = resolveLanguage(catalogue, [root, spec("quiet", "surface@1", { shared: { BRAND: decision({ values: { mtype: "BRAND", other: 1 } }) } })]);
+const two = resolveLanguage(catalogue, [root, spec("quiet", "surface@1", { shared: { BRAND: sharedDecision({ values: { mtype: "BRAND", other: 1 } }) } })]);
 ok("a value the child does not state keeps the parent's, INHERITED, and the keys merge", two.shared[0].values.map((v) => `${v.key}:${v.source}`).join() === "theBrand:INHERITED,other:OWN");
 ok("a child that names no category is wholly inherited there", resolveLanguage(catalogue, [root, spec("quiet", "surface@1")]).categories[0].wholly);
-ok("a child that customises a code the parents lack is a problem", resolveLanguage(catalogue, [root, spec("c", "surface@1", { categories: { MARKETING: { CONTAINERS: decision({ pick: undefined, customise: [{ code: "GONE", change: "x" }] }) } } })]).problems.length === 1);
+ok("a child that customises a code the parents lack is a problem", resolveLanguage(catalogue, [root, spec("c", "surface@1", { categories: { MARKETING: { CONTAINERS: decision({ kinds: kinds({ customize: [{ code: "GONE", change: "x" }] }) }) } } })]).problems.length === 1);
+
+{
+  const withCases = checkCatalogue({ ...raw, categories: { MARKETING: { ...raw.categories.MARKETING, CONTAINERS: [kind("HERO", { cases: [{ code: "UNDER" }, { code: "BESIDE" }] }), kind("NUMBERS")] } } }).catalogue;
+  const lang = (k) => resolveLanguage(withCases, [root, spec("c", "surface@1", { categories: { MARKETING: { CONTAINERS: decision({ kinds: kinds(k) }) } } })]);
+  const hero = (r) => stateOf(r, "MARKETING", "CONTAINERS", "HERO");
+  ok("a pick of KIND.CASE keeps the kind and leaves the unnamed kinds NOT_USED", hero(lang({ pick: ["HERO.UNDER"] })).state === "PICKED" && stateOf(lang({ pick: ["HERO.UNDER"] }), "MARKETING", "CONTAINERS", "NUMBERS").state === "NOT_USED");
+  ok("isPickAll takes every kind", stateOf(lang({ isPickAll: true }), "MARKETING", "CONTAINERS", "NUMBERS").state === "PICKED");
+  const out = lang({ notUsed: ["HERO.BESIDE"] });
+  ok("a notUsed KIND.CASE leaves the case out and keeps the kind", hero(out).state === "CUSTOMISED" && hero(out).kind.cases.length === 1 && out.problems.length === 0);
+  ok("a case the kind lacks, or a path of three parts, is a problem", lang({ notUsed: ["HERO.GONE"] }).problems.length === 1 && lang({ customize: [{ code: "HERO.A.B", change: "x" }] }).problems.length === 1);
+  const added = lang({ add: [{ to: "HERO", case: { code: "OVER", when: "over a backdrop" } }] });
+  ok("an added case joins its kind", hero(added).kind.cases.map((c) => c.code).join() === "UNDER,BESIDE,OVER" && added.problems.length === 0);
+  ok("a floor kind is never customised", lang({ customize: [{ code: "HERO", change: "x" }] }).problems.length === 0 && resolveLanguage(catalogue, [root, spec("c", "surface@1", { categories: { MARKETING: { LAYOUTS: decision({ kinds: kinds({ customize: [{ code: "TOPNAV", change: "x" }] }) }) } } })]).problems.length === 1);
+}
 
 console.log("=== a language's frame");
 const page = renderLanguage(catalogue, r, { specPath: "specs/design-languages/demo.spdl.json", parentPage: "13-language-surface.md" });

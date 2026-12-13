@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/07-architecture-components.md",
-      "seen": "b6ee0985"
+      "seen": "0cab1722"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/07-architecture-components/",
-      "seen": "f9fa5973"
+      "seen": "a1b131e8"
     }
   ]
 }
@@ -49,23 +49,23 @@ Sixteen groups, each answering one need of a surface. The list holds the core un
 | Group | Answers | Blocks |
 | --- | --- | --- |
 | Actions | the ways a person asks for something | `DSButton` · `DSButtonGroup` · `DSToolbar` |
-| Data display | how records and values are shown | `DSAccordion` · `DSAccordionGroup` · `DSActorView` · `DSAddressView` · `DSAvatar` · `DSAvatarGroup` · `DSBadge` · `DSCard` · `DSCarousel` · `DSChatMessage` · `DSCodeBlockView` · `DSColorView` · `DSChatMessage` · `DSDataFieldView` · `DSDataUnit` · `DSDataUnitGroup` · `DSItem` · `DSItemCard` · `DSItemFacts` · `DSJSONView` · `DSList` · `DSMarkdownView` · `DSRatingView` · `DSStatusActiveView` · `DSSurfaceTree` · `DSTable` |
-| Data entry · Fields | every input a form is built from | `DSInput` · `DSInputNumber` · `DSInputNumberGroup` · `DSInputOTP` · `DSInputPhone` · `DSTextarea` · `DSLabel` · `DSCheckbox` · `DSCheckboxGroup` · `DSRadio` · `DSRadioGroup` · `DSSwitch` · `DSToggle` · `DSToggleGroup` · `DSToggleGroupMulti` · `DSSlider` · `DSSliderRange` · `DSTagGroup` |
-| Data entry · Pickers | choosing from a set, a date or a time | `DSSelect` · `DSSelectMulti` · `DSAutocomplete` · `DSAutocompleteMulti` · `DSCommand` · `DSCommandPalette` · `DSDatePicker` · `DSDateRangePicker` · `DSTimePicker` · `DSDateTimePicker` · `DSCalendar` · `DSColorPicker` |
-| Data entry · Compound fields | the form frame, and inputs built from other inputs | `DSForm` · `DSAddressForm` · `DSAttachment` · `DSAttachmentMulti` · `DSJSONControl` · `DSDataFieldForm` · `DSDataFieldBuilder` · `DSImagePicker` · `DSThemeForm` |
-| Composites | blocks built from components that carry one task end to end and that no other component is built from | `DSDataTable` · `DSFilterBar` · `DSSearchBar` · `DSFilterFacets` · `DSComparison` · `DSQuote` · `DSFeature` |
+| Display | how records and values are shown | `DSAccordion` · `DSAccordionGroup` · `DSActorView` · `DSAddressView` · `DSAvatar` · `DSAvatarGroup` · `DSBadge` · `DSCard` · `DSCarousel` · `DSChatMessage` · `DSCodeView` · `DSColorView` · `DSCommandView` · `DSDataFieldView` · `DSDataUnit` · `DSDataUnitGroup` · `DSDiffView` · `DSItem` · `DSItemCard` · `DSItemFacts` · `DSJSONView` · `DSList` · `DSMarkdownView` · `DSRatingView` · `DSStatusActiveView` · `DSSurfaceTree` · `DSTable` |
+| Entry · Fields | every input a form is built from | `DSInput` · `DSInputNumber` · `DSInputNumberGroup` · `DSInputOTP` · `DSInputPhone` · `DSTextarea` · `DSLabel` · `DSCheckbox` · `DSCheckboxGroup` · `DSRadio` · `DSRadioGroup` · `DSSwitch` · `DSToggle` · `DSToggleGroup` · `DSToggleGroupMulti` · `DSSlider` · `DSSliderRange` · `DSTagGroup` · `DSControlGroup` |
+| Entry · Pickers | choosing from a set, a date or a time | `DSSelect` · `DSSelectMulti` · `DSAutocomplete` · `DSAutocompleteMulti` · `DSCommand` · `DSCommandPalette` · `DSDatePicker` · `DSDateRangePicker` · `DSTimePicker` · `DSDateTimePicker` · `DSCalendar` · `DSColorPicker` |
+| Entry · Compound fields | the form frame, and inputs built from other inputs | `DSForm` · `DSAddressForm` · `DSAttachment` · `DSAttachmentMulti` · `DSJSONControl` · `DSDataFieldForm` · `DSDataForm` · `DSDataFieldBuilder` · `DSDataFieldDefinitionBuilder` · `DSDataFilterBuilder` · `DSDataRecordSchemaBuilder` · `DSImagePicker` · `DSThemeForm` |
+| Composites | blocks built from components that carry one task end to end and that no other component is built from: a data table, the filters, a comparison, a quote, a feature | `DSDataTable` · `DSFilterBar` · `DSSearchBar` · `DSFilterFacets` · `DSComparison` · `DSQuote` · `DSFeature` |
 | Feedback | what a surface says while it works, and when it fails | `DSAlert` · `DSSpinner` · `DSToast` · `DSProgress` · `DSProgressCircle` · `DSSkeleton` · `DSEmpty` |
-| Structure | the small blocks that divide, scroll or fold a part of a page, or stand it on a fill | `DSCollapsible` · `DSHScroll` · `DSScrollArea` · `DSSeparator` · `DSSurface` · `DSPageLevel` |
-| Page | the units that work across a page's content: the head of a page that stands in no box, a page setting, and the page frames, which place a page's parts in slots | `DSPageHead` · `DSPageCategory` · `DSPageFrameListDetail` · `DSPageFrameGroups` · `DSPageFrameAside` |
-| Charts | the units that draw chart data from any producer: a chart, the small trend line of one column and the box over a point, each from the contract's chart shapes (`RULE.SUPPORT.SURFACE.684` · MUST) | `DSChart` · `DSChartSparkline` · `DSChartTooltip` |
-| Analytics | the units that draw a source's answer: a stat, a widget, one block of each kind with its drawers, the seam below which blocks ask for their answers, and a whole page, each from the contract's analytics shapes (`RULE.SUPPORT.SURFACE.678` · MUST) | `DSAnalyticsStat` · `DSAnalyticsWidget` · `DSAnalyticsBlocks` · `DSAnalyticsBlock` · `DSAnalyticsBlock<Kind>` · `DSAnalyticsPage` |
-| Content | the units that draw the contract's page body from data: a block and its drawers, the registry of an app's own drawers, the rail beside the text, a page and the doors between pages (`RULE.SUPPORT.SURFACE.685` · MUST) | `DSContentBlock` · `DSContentBlock<Kind>` · `DSContentBlocks` · `DSContentRail` · `DSContentPage` · `DSContentDoor` |
-| Media | images and icons | `DSAspectRatio` · `DSIcon` · `DSMark` · `DSImage` |
+| Structure | the small blocks that divide, scroll or fold a part of a page | `DSArrange` · `DSBox` · `DSCollapsible` · `DSHScroll` · `DSScrollArea` · `DSSeparator` · `DSTreeView` |
+| Page | the units that work across a page's content: the head of a page that stands in no box, `DSPageHead`; the page setting `DSPageCategory`; and the page frames `DSPageFrame*`, which place a page's parts in slots (`RULE.SUPPORT.SURFACE.613` · MUST · skill:spn-surface/design); `DSPageLevel`, a setting of a box's parts, stands in Structure. | `DSPageHead` · `DSPageCategory` · `DSPageFrameListDetail` · `DSPageFrameGroups` · `DSPageFrameAside` |
+| Charts | the units that draw chart data from any producer: a chart, the small trend line of one column and the box over a point, each from the contract's chart shapes (`RULE.SUPPORT.SURFACE.684` · MUST · skill:spn-surface/design) | `DSChart` · `DSChartSparkline` · `DSChartTooltip` |
+| Analytics | the units that draw a source's answer: a stat, a widget, a section, one block of each kind with its drawers, the seam below which blocks ask for their answers, and a whole page, each from the contract's analytics shapes (`RULE.SUPPORT.SURFACE.678` · MUST · skill:spn-surface/design). They are the Analytics pack's, kept by their layers and shown under `Packs/Analytics`, not under Components, as [the names](05-standards-names.md) state | `DSAnalyticsStat` · `DSAnalyticsWidget` · `DSAnalyticsContainer` · `DSAnalyticsBlocks` · `DSAnalyticsBlock` · `DSAnalyticsBlockStat` · `DSAnalyticsBlockTabs` · `DSAnalyticsBlockCard` · `DSAnalyticsPage` |
+| Content | the units that draw the contract's page body from data: a block and its drawers, the registry of an app's own drawers, the rail beside the text, a page and the doors between pages (`RULE.SUPPORT.SURFACE.685` · MUST · skill:spn-surface/design). They are the Content pack's, kept by their layers and shown under `Packs/Content`, not under Components, as [the names](05-standards-names.md) state | `DSContentBlock` · `DSContentBlock<Kind>` · `DSContentBlocks` · `DSContentRail` · `DSContentPage` · `DSContentDoor` |
+| Media | images and icons | `DSAspectRatio` · `DSAudio` · `DSEmbed` · `DSGallery` · `DSIcon` · `DSMark` · `DSImage` · `DSLogoBadge` · `DSVideo` · `DSWindowFrame` |
 | Navigation | moving between places | `DSBreadcrumb` · `DSMenubar` · `DSNavList` · `DSNavMenu` · `DSNavBarSide` · `DSNavBarTop` · `DSNavEntry` · `DSPagination` · `DSTabs` · `DSStepper` · `DSLink` · `DSAnchor` |
 | Overlays | interruption | `DSDialog` · `DSConfirmDialog` · `DSDrawer` · `DSSheet` · `DSEntryOverlay` · `DSBackdrop` |
 | Popovers | more, shown beside the block that asked for it | `DSContextMenu` · `DSDropdownMenu` · `DSHoverCard` · `DSPopover` · `DSConfirmPopover` · `DSTooltip` |
 | Typography | text | `DSText` · `DSKbd` |
-| Utility | blocks with a behaviour and little or no look: they format, gate, place or observe another block, stated by their behaviour and their feedback | `DSFormatCurrency` · `DSFormatDate` · `DSFormatDateTime` · `DSFormatNumber` · `DSFormatTime` · `DSAuthz` · `DSAnchorContainer` · `DSElementObserver` · `DSEmbed` · `DSSticky` |
+| Utility | blocks that draw nothing: they format, gate, place or observe another block, and the book states them in words | `DSFormatCurrency` · `DSFormatDate` · `DSFormatDateTime` · `DSFormatDuration` · `DSFormatBytes` · `DSFormatNumber` · `DSFormatQuantity` · `DSFormatTime` · `DSFormatUnit` · `DSAuthz` · `DSAnchorContainer` · `DSElementObserver` · `DSSticky` · `DSSurfaceUnits` |
 
 A designer reads a block in the design library, so each table of the book also says what the library draws of it, in the column *The library draws*. A block outside a table carries the same words in one line under its heading. The column names, in this order, what the block's set crosses; what it draws once; its modes; its texts and its swaps; and last its usage, its primary use with the blocks it stands with. A prop the column does not name is the stack's behaviour, and the library never draws it.
 
@@ -77,10 +77,10 @@ Five units joined the groups with their own rows in the book:
 
 | Unit | Group | What it does |
 | --- | --- | --- |
-| `DSActorView` | Data display | shows who did a thing and when, read-only: the name, and under it the date and time in the muted tone, with a small avatar before them where a picture is given. It is the value of a reading such as Created or Updated, and it draws no link |
-| `DSDataUnitGroup` | Data display | the readings of one record as a grid of `DSDataUnit`, three across at a desktop, two at a tablet and one on a phone unless the page says otherwise. A unit may take more than one column through `span`, 1 to 4, and every unit takes the size of the group |
-| `DSStatusActiveView` | Data display | shows whether a record is active, the same way on every page: a badge in the success colour with the word Active, or in the default colour with the word Inactive. The page may give its own words |
-| `DSThemeForm` | Data entry · Compound fields | the form that edits the theme an app chooses: five layers of choices, each with its own reset, and a reset of every choice. It applies nothing and keeps nothing: the page holds the theme and hands each change back |
+| `DSActorView` | Display | shows who did a thing and when, read-only: the name, and under it the date and time in the muted tone, with a small avatar before them where a picture is given. It is the value of a reading such as Created or Updated, and it draws no link |
+| `DSDataUnitGroup` | Display | the readings of one record as a grid of `DSDataUnit`, three across at a desktop, two at a tablet and one on a phone unless the page says otherwise. A unit may take more than one column through `span`, 1 to 4, and every unit takes the size of the group |
+| `DSStatusActiveView` | Display | shows whether a record is active, the same way on every page: a badge in the success colour with the word Active, or in the default colour with the word Inactive. The page may give its own words |
+| `DSThemeForm` | Entry · Compound fields | the form that edits the theme an app chooses: five layers of choices, each with its own reset, and a reset of every choice. It applies nothing and keeps nothing: the page holds the theme and hands each change back |
 | `DSEntryOverlay` | Overlays | the overlay an entry opens in, over the page it belongs to: a dialog for a small entry and a sheet at the right for a medium one, both 480 px wide. The caller draws the entry with the overlay's parts |
 
 **A prop that takes a vocabulary is marked in the book's rows of props.** Beside the prop, the row names the vocabulary, as `type` (`DSTimePickerType`) of `DSTimePicker` or `format` (`SPDateFormatType`) of `DSDatePicker`. The values, and for the design system's own vocabularies the default, are in the tables of `architecture-names.md`. A shared vocabulary of the platform, one named `SP…Type`, is stated in the second of those tables. `variant`, `color` and `size` name no vocabulary in a row, because they take the three shared names and their vocabularies.
@@ -157,11 +157,11 @@ Every core unit with a closed prop has its table in this ref, under its unit whe
 
 | Group | The units |
 | --- | --- |
-| Data entry · Compound fields | `DSForm` · `DSDataFieldForm` · `DSAddressForm` · `DSAttachment` · `DSAttachmentMulti` |
-| Data display | `DSList` · `DSChatMessage` · `DSDataUnit` · `DSDataUnitGroup` · `DSActorView` · `DSDataFieldView` · `DSTable` |
+| Entry · Compound fields | `DSForm` · `DSDataFieldForm` · `DSAddressForm` · `DSAttachment` · `DSAttachmentMulti` |
+| Display | `DSList` · `DSChatMessage` · `DSDataUnit` · `DSDataUnitGroup` · `DSActorView` · `DSDataFieldView` · `DSTable` |
 | Feedback | `DSEmpty` |
-| Data entry · Fields | `DSInputNumber` · `DSInputNumberGroup` · `DSSwitch` · `DSTextarea` · `DSInputPhone` · `DSCheckbox` · `DSCheckboxGroup` · `DSLabel` · `DSSlider` · `DSSliderRange` · `DSTagGroup` |
-| Data entry · Pickers | `DSSelect` · `DSAutocomplete` · `DSSelectMulti` · `DSAutocompleteMulti` · `DSColorPicker` · `DSCommand` · `DSCommandPalette` |
+| Entry · Fields | `DSInputNumber` · `DSInputNumberGroup` · `DSSwitch` · `DSTextarea` · `DSInputPhone` · `DSCheckbox` · `DSCheckboxGroup` · `DSLabel` · `DSSlider` · `DSSliderRange` · `DSTagGroup` · `DSControlGroup` |
+| Entry · Pickers | `DSSelect` · `DSAutocomplete` · `DSSelectMulti` · `DSAutocompleteMulti` · `DSColorPicker` · `DSIconPicker` · `DSCommand` · `DSCommandPalette` |
 | Navigation | `DSPagination` · `DSNavList` · `DSNavMenu` · `DSNavBarTop` · `DSNavEntry` |
 | Composites | `DSComparison` · `DSFilterBar` |
 | Typography | `DSKbd` |
@@ -193,9 +193,9 @@ Two readers draw one unit, the showcase and the library, and they must draw one 
 | `BEHAVIOUR` | what changes over time or on an action: callbacks, `autoplay`, `speed`, motion | Behaviour, on the web only | one for each behaviour | a live demo |
 | `WIRING` | what the code needs and no one sees: `testData`, `id`, `aria*`, `permissions`, `zIndex`, and a class | the header, one line | none | none |
 
-A prop that fits no category is a finding, and the book gains a category that every unit then follows; a single unit never gets a section of its own. A showcase tab that varies a prop the table does not list means the table is missing that prop, and it is added so Figma draws it too. Only the page of a structure primitive with no room of its own, `DSSurface` and `DSScrollArea`, may write a class in a set, to give the room its page shows.
+A prop that fits no category is a finding, and the book gains a category that every unit then follows; a single unit never gets a section of its own. A showcase tab that varies a prop the table does not list means the table is missing that prop, and it is added so Figma draws it too. Only the page of a structure primitive with no room of its own, `DSBox` and `DSScrollArea`, writes a class in a set, on the unit or on what it holds, to give the room its page shows, as rule 177 allows a page that shows how a primitive is styled.
 
-**The library MUST draw coverage and never combinations** (`RULE.SUPPORT.SURFACE.435` · MUST · skill:spn-surface/design). Each value of each prop is shown once. Case props that change different parts share a cell, named with each value, and props on the same part stay apart. A boolean that adds an element hides nothing, so it joins any cell that draws its part; two values of enums on the same part stay apart.
+**The library MUST draw coverage and never combinations** (`RULE.SUPPORT.SURFACE.435` · MUST · skill:spn-surface/library). Each value of each prop is shown once. Case props that change different parts share a cell, named with each value, and props on the same part stay apart. A boolean that adds an element hides nothing, so it joins any cell that draws its part; two values of enums on the same part stay apart.
 
 **A unit's usage MUST be one primary use, at the width one cell of its row takes, in light and in dark** (`RULE.SUPPORT.SURFACE.436` · MUST · skill:spn-surface/design). It is taken from the scene the showcase's main story opens with. The usage of a unit at the `PAGE` level stands in a screen frame of 1,440 with its content at its level's width.
 
@@ -207,7 +207,7 @@ A prop that fits no category is a finding, and the book gains a category that ev
 | --- | --- | --- | --- |
 | 1 | Overview | when it is a unit of the App, Layout, Container or Widget layer, or a composite; a component has only its group's | the web |
 | 2 | Main | always | the web and Figma |
-| 3 | Playground | when a person can set a prop of the unit | the web |
+| 3 | Playground | when a person can set a prop of the unit. It has no entry in the sidebar, and the button in the footer of the Props section opens it | the web |
 | 4 | A page for each type | when the values of one prop each change the whole unit, as the layout types do; each page holds Main's sections with that value fixed | the web and Figma |
 | 5 | A scenario page, by name | when several units share one state, or a flow runs over time | the web |
 | 6 | Screens | when a cell is a whole page of an app at the width of a device | the web and Figma |
@@ -216,7 +216,7 @@ A choice that one prop makes stays a subsection of Main, and a sizing never gets
 
 ### The sections of the Main page
 
-**The Main page MUST hold these sections in this order, each in one format** (`RULE.SUPPORT.SURFACE.426` · MUST · skill:spn-surface/design). The subsections stand in the order of the props table, and the values of a prop in the order of their type, the default first, except a yes-or-no prop, which shows yes first.
+**The Main page MUST hold these sections in this order, each in one format** (`RULE.SUPPORT.SURFACE.426` · MUST · skill:spn-surface/library). The subsections stand in the order of the props table, and the values of a prop in the order of their type, the default first, except a yes-or-no prop, which shows yes first.
 
 | Section | Subsections | Format |
 | --- | --- | --- |
@@ -368,7 +368,7 @@ The reason is that a hover tells a person the row answers to them. A row that do
 - **`selected` is the row's, and `DSItem` takes none.** A thing is chosen within a set, and the set is the list. So the row of a list, `DSList.Item`, takes `anchor`, `endNode`, `selected`, `showArrow` and `endIconMotion` (`DSIconMotionType`).
 - **A chosen row of a list MUST be drawn as a fill.** A row with `selected` fills its whole width with the subtle tint of primary, and it carries `aria-current="true"`. It takes no hover fill while it is chosen, and it draws no check. The check at the end of a row is the picture of a chosen option of a select or of a menu.
 - **Anything set one under another is a `DSList`** (`RULE.SUPPORT.SURFACE.288` · GUIDE). Links, contacts, rows, facts and the entries of a column are each a `DSList` of `DSList.Item`, not a hand-written vertical flex or a stack of elements spaced by a gap. A `flush` list with no `divided` and no padding is the plain stack. The parts of a section are placed by the unit that draws them, such as `DSFeature`, and are not a list.
-- **`DSList` MAY take a `title`, and it MUST start where the words of the rows start** (`RULE.SUPPORT.SURFACE.283` · MUST · skill:spn-surface/design). The title is an `IDSText` one title step above the list's `size` (`XS` `TITLE_SM`, `SM` `TITLE_MD`, `MD` `TITLE_LG`, `LG` and `XL` `TITLE_XL`) and in semibold (`RULE.SUPPORT.SURFACE.292` · MUST · skill:spn-surface/design), inside the rows' side inset, so title and rows share one left edge; a page puts no title beside a list to name it. `flush` takes away the side inset of a row and nothing else, and every row keeps its height. A row of a `flush` list that reacts, with an `anchor` or in a `hoverable` list, draws no hover fill: its words and icons step from the quiet tone to the body tone under the pointer, on focus and when chosen, and the focus ring stays (`RULE.SUPPORT.SURFACE.292` · MUST · skill:spn-surface/design).
+- **`DSList` can take a `title`, and it starts where the words of the rows start** (`RULE.SUPPORT.SURFACE.283` · MUST · skill:spn-surface/design). The title of a `DSList` is an `IDSText` drawn one title step above its `size` and in semibold, so it reads as the rows' title (`RULE.SUPPORT.SURFACE.292` · MUST · skill:spn-surface/design): `XS` takes `TITLE_SM`, `SM` takes `TITLE_MD`, `MD` takes `TITLE_LG`, and `LG` and `XL` take `TITLE_XL`, at weight 600 whatever the step's own weight. It stands inside the rows' side inset, so the title and the rows' words share one left edge. It is the list's own label, never a heading element: the list is named by it, and a page's headings are its heading units, so a list in any place adds none to the outline. A page puts no title beside a list to name it.
 - **A row that holds an item line at `CONTENT` or `INLINE` takes the padding of a row, and a `flush` list takes it off** (`RULE.SUPPORT.SURFACE.222` · MUST · skill:spn-surface/design). In a `flush` part the row still starts the item line at the inset of its place and keeps that inset after the end node, so a page writes no padding for a row of a `flush` list.
 - **A list of links MUST hold a `DSLink` in each row, and a `DSLink` MUST tell itself from its words by place** (`RULE.SUPPORT.SURFACE.294` · MUST · skill:spn-surface/design). In a line of words it keeps its underline on hover (WCAG 1.4.1). A neutral `DSLink` alone in a `DSList` row is a link by its place, so it brightens to the body tone on hover and focus and draws no underline. A coloured link, and one with an `underline` of its own, keep their look.
 - **A row of a list MUST hold one of three things: plain words, a line of facts, or an item line** (`RULE.SUPPORT.SURFACE.132` · MUST · skill:spn-surface/design). A row that is one line of facts holds the unit `DSItemFacts`, which takes `facts` and `pageLevel` and draws the facts as the item line draws its own. A row with a title and a description or facts under it holds a `DSItem`. A row of a list takes no `facts` of its own.
@@ -403,7 +403,7 @@ Each rule below is of one block or one prop. The props, their values and their d
 | `DSFormatDate` · `DSFormatDateTime` | **A line that says when something happened MAY show how long ago it was, through `type`** (`RULE.SUPPORT.SURFACE.122` · GUIDE). `type` takes `DSFormatDateType`: `DEFAULT`, the date as it is written, and `AGO`, how long ago in words, such as *yesterday* or *2 days ago*, in the app's language and in the largest whole unit. Such a line says roughly when a thing last changed: a version, a record in a list, a comment. `AGO` stays how long ago however old the moment is. On `DSFormatDate` it counts days of the calendar and never shows a unit under a day. **The exact date and time MUST be reachable from it:** it is the tooltip of the words, and it is in their accessible name. **Where a page is a log of what happened, each line shows the date and the time, and not how long ago:** an audit log, a log of the notifications sent, the runs of a scheduled job, a list of sign-ins |
 | `DSFormatTime` · `DSFormatDateTime` · a picker of a time | **A block that shows or takes a time MUST use the format the page gives it, else the app's, and it MUST hold no time format of its own** (`RULE.SUPPORT.SURFACE.123` · MUST · skill:spn-surface/design). The app context always holds a time format. A picker of a time with no clock of its own reads in the clock of that format |
 
-- **A block on a fill is `DSSurface`, and what draws a fill gives its surface** (`RULE.SUPPORT.SURFACE.199` · MUST · skill:spn-surface/design). `DSSurface` takes `color`, `strength` and `painted`, draws the fill and nothing else, and what it holds reads the fill, the main action included. `useDSSurface` reads the surface for a choice, never to paint; a popover, a menu, a hover card, the body of an overlay and a tooltip give the page's surface again.
+- **A block on a look is `DSBox`, and what draws a fill gives its surface** (`RULE.SUPPORT.SURFACE.199` · MUST · skill:spn-surface/design). `DSBox` draws the look it is given from the surface tokens and nothing else, so the padding is the page's, by `className`. What it holds reads the fill: the text, the lines and the main action. Each block that draws a fill gives its surface by context, as the size and the place are given, and `useDSSurface` reads it for a choice and never to paint. A popover, a menu, a hover card, the body of an overlay and a tooltip give the page's surface again, since a portal keeps the context where it was written.
 - **A card or a panel frame that draws its own fill inside a coloured surface is a surface of its own** (`RULE.SUPPORT.SURFACE.199` · MUST · skill:spn-surface/design). It writes `data-surface-color` and `ds-shell` with its colour, or with `BASE` where it has none, so its text and its main action are its own; on the page's own surface a `BASE` block writes nothing.
 - **A row that scrolls sideways is `DSHScroll`, and its arrows stand on the ground the row stands on** (`RULE.SUPPORT.SURFACE.204` · GUIDE). With `arrow`, each edge that hides more of the row shows a round arrow button one scale step below the row's `size`, on a fade 40 to 72 px wide, and a press moves the row by four fifths of its width. `arrowType` is `DEFAULT`, the fade from the fill of the page or of the surface the row is on (a band of the brand included), or `OVERLAY`, the scrim, for a row over a picture, the arrow then glass. An arrow fades out at the end it has reached, and a coarse pointer shows none. `DSTabs` turns `arrow` on and passes its size.
 
@@ -415,12 +415,13 @@ Each rule below is of one block or one prop. The props, their values and their d
 - **A view holds at most one `SOLID` button, its main action** (`RULE.SUPPORT.SURFACE.370` · GUIDE). Every other button is `OUTLINE`, or `GHOST` where it stands at the end of a row or in a toolbar, or is an icon alone. A view is what a person sees as one task: a page, a dialog, a drawer, a sheet or a step, and a dialog over a page is a view of its own that holds its own. A main action that deletes or ends something is `SOLID` `ERROR`, and a view with no main action holds no `SOLID`. On a site's page the closing call says the hero's one act again at the page's end, so its `SOLID` and the hero's are one main action said twice, not on screen together (`site-patterns.md`, *Closing call*). One filled button tells a person where to go next; two make them guess. A feature's buttons are this rule's case for a feature, under `DSFeature` below.
 - **A button with no `variant` MUST draw `OUTLINE` outside a header or a footer** (`RULE.SUPPORT.SURFACE.376` · MUST · skill:spn-surface/design). In a header or a footer the place gives the look, as `architecture-containers.md` states. So the default keeps the rule above by itself: a page writes `SOLID` once, on the view's main action, and leaves every other button bare.
 - **A page's button is `SOLID`, `OUTLINE`, `GHOST` or `LINK`, and the tints `QUIET`, `SUBTLE` and `SUBTLE_OUTLINE` are the place's** (`RULE.SUPPORT.SURFACE.379` · GUIDE). A header draws its main action in the look of its level; a tint a page writes on a button is a case not written yet.
+- **A button's words take the type of the button's own size.** The label is set in the content step of the size, 14px at `MD`, 13px at `SM`, 16px at `LG`, whichever type the place around the button sets, so a button never holds words of another step than its height asks for. A button that links draws as one of an attached `DSButtonGroup` as a button that runs does: the group squares its inner corners and joins its borders. A group that names no `size` leaves each button the size and the look of its place, so the actions in a head step down as a lone button there does.
 - **The link look is words, not a box.** `LINK` takes no control height and no padding above and below its words, and keeps its side padding; an overhang holds its press area at 24 px. So a link button stands on the line of the words around it, and a row that holds it beside boxed controls lines it up by its words.
 - **A button's colour says what its act does: `PRIMARY` the main action, `ERROR` a main action that deletes or ends something, and `DEFAULT` every other** (`RULE.SUPPORT.SURFACE.384` · GUIDE). `INFO`, `SUCCESS` and `WARNING` say a state, and a button is an act, so no case for them is written yet. `CUSTOM` draws `DEFAULT`, because a button takes no `customColor`.
 
 #### The choice table of `DSButton`
 
-A button is chosen by its view, then by whether it is the view's main action, then by where it stands. A view is a page, a dialog, a drawer, a sheet or a step. "The place's" is the look and the size the header or the footer gives, as the container states; "the size above" is the size of the place the button stands in.
+A button is chosen by its view, then by whether it is the view's main action, then by where it stands. A view is a page, a dialog, a drawer, a sheet or a step. "The place's" is the look and the size the header or the footer gives, as [the container](../../09-architecture-containers/01-common/01-container.md#the-level-and-the-part-of-a-box) states; "the size above" is the size of the place the button stands in.
 
 **The cases**, read from the top; the first that matches wins.
 
@@ -430,7 +431,7 @@ A button is chosen by its view, then by whether it is the view's main action, th
 | any view | the main action, which neither deletes nor ends anything | a footer | `SOLID` (the place's) | `PRIMARY` | the place's: the size of the box | the colour | `RULE.SUPPORT.SURFACE.370` |
 | any view | the main action, which neither deletes nor ends anything | a header | the place's: the look of the header's level | `PRIMARY` | the place's: a step from the box's size, by its level | the colour | `RULE.SUPPORT.SURFACE.390` |
 | any view | the main action, which deletes or ends something | anywhere | `SOLID` | `ERROR` | the place's, else the size above | the variant and the colour | `RULE.SUPPORT.SURFACE.370` |
-| any view | an action of a feature | a feature | by the feature's level, from its table: one `SOLID` at `PAGE`, then `OUTLINE`, `GHOST` and `LINK` down the levels | `PRIMARY` on the one `SOLID`, else `DEFAULT` | the level's: `LG` at `PAGE` and `CONTAINER`, `MD` at `WIDGET`, `SM` at `GROUP` | the feature's `actions`, as data | `RULE.SUPPORT.SURFACE.234` |
+| any view | an action of a feature | a feature | by the feature's level, from [its table](#the-items-the-actions-and-the-facts): one `SOLID` at `PAGE`, then `OUTLINE`, `GHOST` and `LINK` down the levels | `PRIMARY` on the one `SOLID`, else `DEFAULT` | the level's: `LG` at `PAGE` and `CONTAINER`, `MD` at `WIDGET`, `SM` at `GROUP` | the feature's `actions`, as data | `RULE.SUPPORT.SURFACE.234` |
 | any view | an icon alone | the head of a page | `OUTLINE` (the place's) | `DEFAULT` | the place's | the icon and `ariaLabel` | this table |
 | any view | an icon alone | any other header, or a footer | `GHOST` (the place's) | `DEFAULT` | the place's | the icon and `ariaLabel` | this table |
 | any view | an icon alone | the end of a row, a toolbar, or the content | `GHOST` | `DEFAULT` | the place's, else the size above | the variant, the icon and `ariaLabel` | `RULE.SUPPORT.SURFACE.370` |
@@ -438,9 +439,9 @@ A button is chosen by its view, then by whether it is the view's main action, th
 | any view | another action | a header or a footer | `OUTLINE` (the place's) | `DEFAULT` | the place's | nothing | `RULE.SUPPORT.SURFACE.376` |
 | any view | another action | the content, or no box | `OUTLINE` (the unit's) | `DEFAULT` | the size above | nothing | `RULE.SUPPORT.SURFACE.376` |
 
-**The limits across a view.** A view holds at most one `SOLID` button, its main action, and a view with no main action holds none (`RULE.SUPPORT.SURFACE.370` · GUIDE). A dialog, a drawer or a sheet over a page is a view of its own and holds its own. On a site page the closing call repeats the hero's one act at the page's end, so its `SOLID` and the hero's are one main action said twice, not on screen together (the site container kinds). A feature leads with at most one `SOLID` `PRIMARY` (`RULE.SUPPORT.SURFACE.234` · MUST · skill:spn-surface/design).
+**The limits across a view.** A view holds at most one `SOLID` button, its main action, and a view with no main action holds none (`RULE.SUPPORT.SURFACE.370` · GUIDE). A dialog, a drawer or a sheet over a page is a view of its own and holds its own. On a site page the closing call repeats the hero's one act at the page's end, so its `SOLID` and the hero's are one main action said twice, not on screen together ([the container kinds](../../03-standards-surface-catalogue/01-common/04-site-container-kinds.md#action_closing)). A feature leads with at most one `SOLID` `PRIMARY` (`RULE.SUPPORT.SURFACE.234` · MUST · skill:spn-surface/design).
 
-**The limits across a header.** A header shows at most one main action, the one given `PRIMARY`, and one or two secondaries (`RULE.SUPPORT.SURFACE.390` · GUIDE). On a record that moves through states, the main action is the move its state expects next, and it changes when the state changes. Every other move open at that state is a secondary, `DEFAULT`, and a record whose state expects no next move has no main action. A move shows only when the state allows it, and is left out and not drawn disabled. The two secondaries that stand are the two a person takes most. A third and every one after it stand behind "⋯", a `DSDropdownMenu` whose trigger is a `DSButton` with the icon `MORE_HORIZONTAL` alone, so the place draws it `GHOST`, or `OUTLINE` in the head of a page. The main action stays out of "⋯". A menu item has no colour, so a move there that deletes or ends something takes `ERROR` on its confirmation. Every move of a record, every track's included, stands in the record's header. Write no `variant` on a header's buttons: give the main action `color={DSColorType.PRIMARY}` and the place draws the rest.
+**The limits across a header.** A header shows at most one main action, the one given `PRIMARY`, and one or two secondaries (`RULE.SUPPORT.SURFACE.390` · GUIDE). On a record that moves through states, the main action is the move its state expects next, and it changes when the state changes. Every other move open at that state is a secondary, `DEFAULT`, and a record whose state expects no next move has no main action. A move shows only when the state allows it, and is left out and not drawn disabled. The two secondaries that stand are the two a person takes most. A third and every one after it stand behind "⋯", a `DSDropdownMenu` whose trigger is a `DSButton` with the icon `MORE_HORIZONTAL` alone, so the place draws it `GHOST`, or `OUTLINE` in the head of a page. The main action stays out of "⋯". A menu item has no colour, so a move there that deletes or ends something takes `ERROR` on its confirmation. Every move of a record, every track's included, stands in the record's header.
 
 **The index by value.**
 
@@ -461,10 +462,8 @@ A button is chosen by its view, then by whether it is the view's main action, th
 | `type` | `SUBMIT` | the action that sends a form, which `DSForm.ButtonSubmit` writes. A page writes neither value |
 | `authzDenied` | `HIDE` | an action a person may not take is left out, as a move a state does not allow is (`RULE.SUPPORT.SURFACE.390` · GUIDE). It is the unit's own default |
 | `authzDenied` | `DISABLE` | an action shown so a person knows it exists and asks for the grant, such as an invite where only some members may send one |
-| `startIconMotion` | `NUDGE_UP` to `LIFT` | by the icon's meaning, as the motion of an icon gives it: `NUDGE_START` on a back arrow, `NUDGE_END` on a next arrow, and `NUDGE_UP_END` set by the unit on a link that leaves the site (`RULE.SUPPORT.SURFACE.285` · MUST · skill:spn-surface/design). A page writes one only for an icon the table names (`RULE.SUPPORT.SURFACE.201` · MUST · skill:spn-surface/design) |
+| `startIconMotion` | `NUDGE_UP` to `LIFT` | by the icon's meaning, as [the motion of an icon](#motion-of-an-icon) gives it: `NUDGE_START` on a back arrow, `NUDGE_END` on a next arrow, and `NUDGE_UP_END` set by the unit on a link that leaves the site (`RULE.SUPPORT.SURFACE.285` · MUST · skill:spn-surface/design). A page writes one only for an icon the table names (`RULE.SUPPORT.SURFACE.201` · MUST · skill:spn-surface/design) |
 | `endIconMotion` | `NUDGE_UP` to `LIFT` | by the icon's meaning, as `startIconMotion` is |
-
-The library draws `DSButton`'s usage as the first case: a view's main action in its content, `SOLID` `PRIMARY`, beside an `OUTLINE`.
 
 ### The overlays, and the two confirmations
 
@@ -488,7 +487,8 @@ A sheet is chosen by what it holds. Each sheet stands at the right of the page i
 
 | The sheet holds | Where it stands | `placement` | `extent` | `size` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- |
-| a medium entry: one column, a few groups, up to about a dozen fields | at the side of the page it belongs to | `RIGHT` (the unit's) | `MD` (the unit's) | the place's | nothing: one panel inside it | `RULE.SUPPORT.SURFACE.075` |
+| an entry of one column, with more fields or a part that grows | at the side of the page it belongs to | `RIGHT` (the unit's) | `MD` (the unit's), 480 px | the place's | nothing: one panel inside it | `RULE.SUPPORT.SURFACE.075` |
+| an entry with fields side by side | at the side of the page it belongs to | `RIGHT` | `LG`, 560 px | the place's | `columns: 2` on the entry overlay | `RULE.SUPPORT.SURFACE.075` |
 | a record's detail, opened from a row of a list | at the side, with the list in view | `RIGHT` (the unit's) | `LG` | the place's | the extent | this table |
 | settings a person works by turns with the page, whose result shows on it | beside the page, which stays usable | `RIGHT` (the unit's) | `MD` (the unit's) | the place's | `modal` `false` | `RULE.SUPPORT.SURFACE.093` |
 | a small entry: up to about five fields in one group | — | not a sheet: a `DSDialog` | — | — | — | `RULE.SUPPORT.SURFACE.075` |
@@ -503,9 +503,10 @@ A sheet is chosen by what it holds. Each sheet stands at the right of the page i
 | `placement` | `RIGHT` | every case. It is the unit's own default |
 | `placement` | `LEFT` · `TOP` · `BOTTOM` | no case written yet: a sheet stands where the page's reading ends, and the navigation keeps the left; on a phone the unit draws it whole |
 | `extent` | `MD` | a medium entry; settings worked by turns. It is the unit's own default |
-| `extent` | `LG` | a record's detail |
+| `extent` | `LG` | a record's detail; an entry with fields side by side, through `columns` 2 |
 | `extent` | `XS` · `SM` · `XL` · `FIT` | no case written yet: `XS` and `SM` leave a column of fields too narrow, `XL` leaves no page in view beside it, and `FIT` is the height of a sheet at the top or the bottom, which no case holds |
 | `size` | `XS` to `XL` | the place's. It sets the padding and never the width (`RULE.SUPPORT.SURFACE.190` · MUST · skill:spn-surface/design) |
+| `density` | `XS` to `XL` | the app's size. A page writes one where the fields it holds must differ from the app's, such as a compact entry of many fields (`RULE.SUPPORT.SURFACE.114` · MUST · skill:spn-surface/design) |
 
 #### The choice table of `DSDialog`
 
@@ -534,10 +535,11 @@ A dialog is chosen by what it holds, and it stands over the page that opened it.
 | `extent` | `XL` | a wide thing a person works in. It is the unit's own default. Not drawn |
 | `extent` | `FIT` | a thing that sets its own width (`RULE.SUPPORT.SURFACE.245` · MUST · skill:spn-surface/design). Not drawn |
 | `extent` | `XS` | no case written yet: `XS` is too narrow for a field and its label |
-| `extent` | `LG` | no case written yet: an entry that needs more room than `MD` fits a sheet (`RULE.SUPPORT.SURFACE.075` · GUIDE), and a wide thing takes `XL` |
+| `extent` | `LG` | no case written yet for a dialog: an entry with fields side by side takes a sheet at `LG`, through `columns` 2 (`RULE.SUPPORT.SURFACE.075` · GUIDE), and a wide thing takes `XL` |
 | `role` | `'dialog'` | every case. It is the unit's own default. Not drawn: a role is read by a screen reader |
 | `role` | `'alertdialog'` | a confirmation, which `DSConfirmDialog` writes. A page writes neither value. Not drawn |
 | `size` | `XS` to `XL` | the place's. It sets the padding and never the width (`RULE.SUPPORT.SURFACE.190` · MUST · skill:spn-surface/design) |
+| `density` | `XS` to `XL` | the app's size. A page writes one where the fields it holds must differ from the app's, such as a compact entry of many fields (`RULE.SUPPORT.SURFACE.114` · MUST · skill:spn-surface/design) |
 
 #### The choice table of `DSDrawer`
 
@@ -564,6 +566,7 @@ A drawer is chosen by what it holds and the device: on a phone it rises from the
 | `extent` | `MD` · `LG` | how a record looks. `MD` is the unit's own default |
 | `extent` | `XS` · `SM` · `XL` | no case written yet: `XS` and `SM` leave a group of settings too narrow, and `XL` leaves no record in view beside it |
 | `size` | `XS` to `XL` | the place's. It sets the padding and never the width (`RULE.SUPPORT.SURFACE.190` · MUST · skill:spn-surface/design) |
+| `density` | `XS` to `XL` | the app's size. A page writes one where the fields it holds must differ from the app's, such as a compact entry of many fields (`RULE.SUPPORT.SURFACE.114` · MUST · skill:spn-surface/design) |
 
 #### The choice table of `DSConfirmDialog`
 
@@ -616,7 +619,7 @@ A confirm popover is chosen by a small act a person confirms where they pressed 
 
 #### The choice table of `DSEntryOverlay`
 
-An entry is opened in an overlay by how much room it asks for, and the room is the same on every page: a dialog for a small entry and a sheet at the right for a medium one. The unit draws as a `DSDialog` at `MD` for `SMALL` and as a `DSSheet` at `RIGHT` for `MEDIUM`, both 480 px wide, and the caller draws the entry with the overlay's parts.
+An entry is opened in an overlay by how much room it asks for, and the room is the same on every page: a dialog for a small entry and a sheet at the right for a medium one.
 
 **The cases**, read from the top; the first that matches wins.
 
@@ -624,6 +627,7 @@ An entry is opened in an overlay by how much room it asks for, and the room is t
 | --- | --- | --- | --- | --- |
 | a small entry: up to about five fields in one group | over the page it belongs to | `SMALL` | the size, the title and the entry | `RULE.SUPPORT.SURFACE.075` |
 | a medium entry: one column, a few groups, up to about a dozen fields | at the side of the page it belongs to | `MEDIUM` | the size, the title and the entry | `RULE.SUPPORT.SURFACE.075` |
+| a medium entry with fields side by side | at the side of the page it belongs to, 560 px | `MEDIUM`, `columns` 2 | the size, the title, `columns` and the entry | `RULE.SUPPORT.SURFACE.075` |
 | a large entry: sections, a part that repeats, or records of its own | — | not this unit: a page of its own | — | `RULE.SUPPORT.SURFACE.078` |
 
 **The limits across a view.** An entry over a page is a view of its own, and holds its own main action (`RULE.SUPPORT.SURFACE.370` · GUIDE).
@@ -633,7 +637,7 @@ An entry is opened in an overlay by how much room it asks for, and the room is t
 | Prop | Value | Its cases |
 | --- | --- | --- |
 | `entrySize` | `SMALL` | a small entry, a dialog at `MD`. Not drawn: the library draws the dialog |
-| `entrySize` | `MEDIUM` | a medium entry, a sheet at the right at `MD`. Not drawn: the library draws the sheet |
+| `entrySize` | `MEDIUM` | a medium entry, a sheet at the right at `MD`, or at `LG` with `columns` 2. Not drawn: the library draws the sheet |
 
 ### The tabs by level
 
@@ -848,11 +852,11 @@ The web builds the navigation units in place of `DSNavigationMenu` and the lists
 
 A composite is a block built from components that carries one task end to end, and a page places it whole: a data table finds and shows records, a filter bar narrows them, a facet group narrows a marketplace's results by many facets, a comparison sets subjects side by side, a quote sets a person's or a company's words beside who said them, a feature pitches a thing and asks the reader to act. A page does not reach inside one to rearrange its parts (`RULE.SUPPORT.SURFACE.230` · MUST · skill:spn-surface/design).
 
-**A composite carries one task end to end, and no other component is built from it.** A component that others are built from stays in its group, however many parts it has: the item line, the list, the table and the card stay in Data display, because the rows of a list, the records of a data table, `DSCardWidget` and the header of a panel are built from them.
+**A composite carries one task end to end, and no other component is built from it.** A component that others are built from stays in its group, however many parts it has: the item line, the list, the table and the card stay in Display, because the rows of a list, the records of a data table, `DSCardWidget` and the header of a panel are built from them.
 
 | Unit | Others built from it | Group |
 | --- | --- | --- |
-| `DSItem`, `DSList`, `DSTable`, `DSCard` | yes: a list's row, `DSItemCard`, `DSItemFacts`, a data table's records, `DSCardWidget`, the header of a panel | Data display |
+| `DSItem`, `DSList`, `DSTable`, `DSCard` | yes: a list's row, `DSItemCard`, `DSItemFacts`, a data table's records, `DSCardWidget`, the header of a panel | Display |
 | `DSDataTable`, `DSFilterBar`, `DSSearchBar`, `DSFilterFacets`, `DSComparison`, `DSQuote` | no: only containers and pages use them | Composites |
 | `DSFeature` | no | Composites |
 
@@ -868,7 +872,7 @@ A composite owns its inner wiring and its size. It takes one size, from its own 
 | `DSQuote` | How does a site show a person's or a company's words and who said them, as a testimonial, a story or a review? |
 | `DSFeature` | How does a page make a claim at any level and ask the reader to act, from data alone? |
 
-**Surface's core composites are the data table, the filter bar, the facet group, the comparison, the quote and the feature** (`RULE.SUPPORT.SURFACE.230` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.181` · MUST · skill:spn-surface/design). Every stack builds each of them, and the design library draws each of them. A stack may provide further composites of its own, as the core units above state. The web stack has one, `DSListDetail`, which places a list beside the detail of its chosen row. It is not a core unit (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design), and the book states no rule for it: `architecture-containers.md` states what a person sees on such a page.
+**Surface's core composites are the data table, the filter bar, the facet group, the comparison, the quote and the feature** (`RULE.SUPPORT.SURFACE.230` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.181` · MUST · skill:spn-surface/design). Every stack builds each of them, and the design library draws each of them. A stack may provide further composites of its own, as the core units above state. The web stack has one, `DSListDetail`, which places a list beside the detail of its chosen row. It is not a core unit (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library), and the book states no rule for it: `architecture-containers.md` states what a person sees on such a page.
 
 ### DSDataTable
 
@@ -985,7 +989,7 @@ A data table is chosen by how a person tells its records apart: by comparing the
 | a table whose rows hold two or three actions a person takes on most of them | any of the above | the case's | the place's | `ICONS` | the actions' layout | this table |
 | a fixed set a person reads and never filters, such as an invoice's lines | — | not this unit: a `DSTable` | — | — | — | this table |
 
-**The limits across a view.** A data table holds one size for the whole composite, as one size for the whole composite states.
+**The limits across a view.** A data table holds one size for the whole composite, as [one size for the whole composite](#one-size-for-the-whole-composite) states.
 
 **The index by value.**
 
@@ -997,6 +1001,14 @@ A data table is chosen by how a person tells its records apart: by comparing the
 | `settings.size` | `XS` to `XL` | the place's |
 | `settings.actions.layout` | `DROPDOWN` | a row's actions behind one "⋯" (`RULE.SUPPORT.SURFACE.390` · GUIDE) |
 | `settings.actions.layout` | `ICONS` | two or three actions a person takes on most rows, each an icon alone |
+
+**Usage:** the members of a workspace, with the three layouts behind one switcher: tick rows, then open the menu of the control at the start of the bar, where Export and Archive act on the checked records; the control at the end of the bar changes the layout (sample `members`).
+
+**States:** Value `selected`, on the row of the record in view; Task `WORKING`, a read that has not answered; `EMPTY`, a read that finds no record; `FAILED`, a read that fails, with its retry; `DENIED`, a read the person may not make, which the table shows refused. The empty by a filter, with its own message, is drawn in Content, in Words. A column left out for one person is not a state: the column is not drawn.
+
+**Pages:** Overview · Main · Table · List · Grid · Record actions · Sticky columns · Screens: `In a container`, `Device listing`, `Grid listing`, `Grid listing framed`. The five pages after Main, before Screens, are scenario pages. The unit has no page for a type, though `config.layouts[].mtype` has three values, which stay a subsection of Data.
+
+**Figures in cells.** Main holds a section of that name, with one tab, *Figures in cells*, and in its Data a subsection of the same name. Its case is a hiring pipeline whose columns are drawn by the display each field definition names: a score as a bar from 0 to 100, a fit as a grade by the share of its range, a rating as marks, the days open as a grade of the figure itself, less being better, and the stage as a badge. A column of bars takes a width of its own, 12rem, so the bar fills its cell, and is not end-aligned.
 
 ### DSFilterBar
 
@@ -1159,9 +1171,9 @@ A row states its kind in `mtype`, which takes `DSComparisonRowType`: `FIELD` giv
 | A title and a description | the claim in one colour, and a sentence under it | `title`, `description` |
 | Facts | one quiet line of short facts | `facts`, `factsPlacement` |
 | Items | item lines drawn inside the feature, at a level the feature gives them by its own, given as one group | `items` |
-| A part of the page's own | a node in the place of the items: a stepper is `DSStepper`, given as the `contentNode` | `contentNode` |
+| After the words | the record's own extra, such as a stepper, tags or an author: under the words and the items, or at the end of the words' line | `afterNode`, `afterPlacement`, `afterAlign` |
 | Actions | what to do next, the main action first, after the items or before them | `actions`, `actionsPlacement` |
-| Media | a small picture in the item line's shape, or a node of art as wide as the feature | `media`, `mediaNode` |
+| Media | the feature's one picture, given as data of one kind; a node of art is its `CUSTOM` kind | `media` |
 | The whole feature as a link | the feature pressed as one tile | `anchor` |
 | A frame | the fill, the edge and the corners around the words, the media, or both | `frames`, `surface` |
 | Its size, its form and its alignment | the level that sizes it, where the media stands against the words, where the text lines up inside its place, and where the two columns of a split stand against each other | `pageLevel`, `type`, `textAlign`, `verticalAlign` |
@@ -1177,12 +1189,12 @@ A row states its kind in `mtype`, which takes `DSComparisonRowType`: `FIELD` giv
 | `borderType` | `DSGridBorderType`: `NONE` · `GRID` · `EDGE`. Unset, `GRID` for `LIST` and `NONE` for `GRID` and `STATS` | the lines between the items, and around them with `EDGE`. Not read where `surface` is set |
 | `surface` | `IDSFeatureSurface`: the frame's `IDSFrameSurface` (`color` · `strength` · `raised` · `elevation` · `bordered` · `rounded`) and the feature's own `lit`. A key left out takes the card's theme | each item in a frame of its own, the level's gap apart; a boxed item's room lies inside its frame (`RULE.SUPPORT.SURFACE.284` · MUST · skill:spn-surface/design) |
 | `surface.lit` | `boolean`. The design language's, else `false` | a thin lit line along the frame's edge, in the frame's own hue at a stronger step. It marks the one highlighted frame of a site's page, and draws only where `frames` name a part |
-| `mediaBackdrop` | `IDSFeatureMediaBackdrop`: `type` (`NONE` · `DOTS` · `GRID` · `GLOW` · `IMAGE`) · `src` · `moving`. The design language's, else `NONE` | what stands behind the media: a line grid, dots, a soft glow, or an image of the site's own at `src`, required for `IMAGE`. It fades into the ground at its edges. With `moving` true a grid drifts or a glow swells and fades, and it stands still for a visitor who asked for reduced motion |
+| `mediaStage` | `IDSFeatureMediaStage`: the fill's `color` · `strength` · `gradient` · `pattern` · `patternGap`, with `imageSrc` and `isMoving`. The design language's, else none | the media's stage, a decoration behind the picture: the fill a section takes, by the same names, with an image of the site's own over it, fading into the ground at its edges. A glow is a radial gradient. With `isMoving` a pattern drifts, and it stands still for a visitor who asked for reduced motion |
 | `gridColumns` | `IDSGridColumns`: `desktop`, `tablet` and `mobile`, each from 1 to 4. Left out, the count of the items decides the desktop number: one for one item, two for two or four, three for any other count; the tablet is that number held to two, and a phone is one | how many columns a `GRID` and `STATS` stand in at each screen class. A `LIST` is one column |
 
 The level the feature gives its items is part of the prop's comment: `WIDGET` under `PAGE` and `CONTAINER`, `GROUP` under `WIDGET`, `CONTENT` under `GROUP` and `CONTENT`, `INLINE` under `INLINE`.
 
-A node a page hands in ends in `Node`, so the node of art is `mediaNode` and `media` is data, as on `DSItem`. `DSFeatureItemsType` takes `type` inside the `items` group, where the group is the owner of the word.
+A node a page hands in ends in `Node`, so what stands after the words is `afterNode`, and art is `media` of the `CUSTOM` kind, as on `DSItem`. `DSFeatureItemsType` takes `type` inside the `items` group, where the group is the owner of the word.
 
 #### The level and the form
 
@@ -1202,9 +1214,9 @@ A node a page hands in ends in `Node`, so the node of art is `mediaNode` and `me
 
 - **A small media MUST stand in a square of the level's box, on step 1 of the surface, with `MEDIA_TOP` at `GROUP` and below.** At `PAGE`, `CONTAINER` and `WIDGET` the media is drawn as given.
 - **The side of a small picture MUST be one box per level, whatever lines the feature has** (`RULE.SUPPORT.SURFACE.274` · MUST · skill:spn-surface/design), which replaces the sizing of (`RULE.SUPPORT.SURFACE.253` · MUST · skill:spn-surface/design). The picture is a mark, an avatar, a group of avatars or a bare icon. It stands above or beside a column of words in every type, never on the words' own line, so the lines under the title do not size it: it is 80, 64, 56, 44, 32 and 28px at `PAGE`, `CONTAINER`, `WIDGET`, `GROUP`, `CONTENT` and `INLINE`. A bare icon is the step nearest half the side, and a tie goes to the larger step: 40, 32, 32, 24, 16 and 14px. No form of the text picks a size; the vertical `DSItem` takes one box per level too (`RULE.SUPPORT.SURFACE.278` · MUST · skill:spn-surface/design). A `mediaNode` is art and is not sized by it.
-- **A small picture MUST stand close to its words, and art MUST keep the level's gap** (`RULE.SUPPORT.SURFACE.434` · MUST · skill:spn-surface/design). `media` with no `mediaNode`, the small picture in the level's box, stands a quarter of its box from the words over or under it, rounded to the 4px scale, and one 4px step more beside them. `mediaNode` keeps the level's gap, "Words to media" in the table below, in every `DSFeatureType`. Where a split folds on a phone, a box that stood beside the words takes the over-or-under gap.
+- **A small picture MUST stand close to its words, and art MUST keep the level's gap** (`RULE.SUPPORT.SURFACE.434` · MUST · skill:spn-surface/design). `media` of a sign's kind, the small picture in the level's box, stands a quarter of its box from the words over or under it, rounded to the 4px scale, and one 4px step more beside them. Art, `media` of the `CUSTOM` kind, keeps the level's gap, "Words to media" in the table below, in every `DSFeatureType`. Where a split folds on a phone, a box that stood beside the words takes the over-or-under gap.
 
-| Level | Box | Over or under the words | Beside the words | Art (`mediaNode`), the level's gap |
+| Level | Box | Over or under the words | Beside the words | Art (`media` `CUSTOM`), the level's gap |
 | --- | --- | --- | --- | --- |
 | `PAGE` | 80px | 20px | 24px | 64px |
 | `CONTAINER` | 64px | 16px | 20px | 48px |
@@ -1241,7 +1253,7 @@ Each of these but the box of a small media is a token of the level (`architectur
 - **A feature MUST draw its items as item lines at a level it gives them by its own, and each level MUST take the heading element of its own level** (`RULE.SUPPORT.SURFACE.235` · MUST · skill:spn-surface/design). A `PAGE` or a `CONTAINER` feature gives `WIDGET`, a `WIDGET` feature gives `GROUP`, a `GROUP` or a `CONTENT` feature gives `CONTENT`, and an `INLINE` feature gives `INLINE`; the table above gives the size of each. The items are inner content, so they stand a step or more below the feature and never larger than `WIDGET`. Only the room between two items follows the feature's level, not the items' own, and it is the frame padding of the level the items are drawn at (`RULE.SUPPORT.SURFACE.275` · MUST · skill:spn-surface/design): 24px at `PAGE` and `CONTAINER`, 16px at `WIDGET`, 12px at `GROUP`, `CONTENT` and `INLINE`. The feature and each item take the heading element of their own level: `h1` at `PAGE`, `h2` at `CONTAINER`, `h3` at `WIDGET`, `h4` at `GROUP`, and none at `CONTENT` and `INLINE`, so an item's element follows the level the feature gives it: `h3` under `PAGE` and `CONTAINER`, `h4` under `WIDGET`, none under the rest. A feature uses items mostly at `PAGE` and `CONTAINER`, one or two at `WIDGET` and seldom at `GROUP`; no rule in code enforces it, and the showcase shows it.
 - **`items.type` MUST decide how the items stand.** `GRID` stands them side by side in the columns `items.gridColumns` asks for, and where the page asks for none, in as many columns as there are items, up to three, with four items in two rows of two. `LIST` stands them one under another with a line between each two. `STATS` stands them side by side, each title a number and each description its label, at the sizes of the level one below the feature's own (the last column of the table above), so a hero's numbers stay large and a number is never a size the page picks.
 - **The feature MUST give the orientation to every item, and an item MUST NOT set its own.** `items.orientation` is `VERTICAL` for `GRID` and `HORIZONTAL` for `LIST` where it is unset. So a grid never mixes an item that stands up with one that lies down.
-- **`items.numbered` MUST draw the numbers 1 to n as text on the title's line,** in the title's size and weight and the muted tone. It applies to `GRID` and `LIST` only, and `STATS` draws none. A stepper with a bar from one number to the next is `DSStepper`, given as the `contentNode`.
+- **`items.numbered` MUST draw the numbers 1 to n as text on the title's line,** in the title's size and weight and the muted tone. It applies to `GRID` and `LIST` only, and `STATS` draws none. A stepper with a bar from one number to the next is `DSStepper`, given as the `afterNode`.
 - **`items.gridColumns` MUST follow the screen class, and never a measured width** (`RULE.SUPPORT.SURFACE.269` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.271` · MUST · skill:spn-surface/design). The live device picks the desktop, tablet or mobile number. A number above 4 is read as 4 and one below 1 as 1. The feature's items, the grid section and every other grid share one map of columns.
 - **A `VERTICAL` item and a statistic MUST line up as the feature's heading does, and a `HORIZONTAL` item MUST stand at the start** (`RULE.SUPPORT.SURFACE.269` · MUST · skill:spn-surface/design). Under `textAlign` `CENTER` each vertical item's picture, title, description and facts stand centred, under `END` at the end, and under `START` at the start. A `HORIZONTAL` item is a row: its icon and words line up at the start at every `textAlign`, and its group still stands where `textAlign` puts it.
 - **The items of a `GRID` and of `STATS` MUST keep a width of at most one column width per column, and stand where `textAlign` puts them** (`RULE.SUPPORT.SURFACE.269` · MUST · skill:spn-surface/design). The column width is 20rem, one value of the design system. The width is an upper bound: a narrower place still steps the columns down by its own width.
@@ -1257,12 +1269,12 @@ Each of these but the box of a small media is a token of the level (`architectur
 
 - **Boxed items MUST be cards, and a card MUST be pressable only where the item has an anchor.** A `GRID` or `LIST` item is a `DSItemCard`: it is pressed, and lit under the pointer, where it has an `anchor`, and marked as chosen where its `selected` is set. `selected` is read only where the items are boxed on a `GRID` or a `LIST`. A statistic is a `DSCard` and is never pressable. A key of `surface` left out takes the card's theme.
 - **Where there are lines, each cell MUST draw its own,** so a short last row keeps its lines at every width and no rule counts the cells (`RULE.SUPPORT.SURFACE.259` · MUST · skill:spn-surface/design).
-- **`contentNode` MUST stand where the items stand, in place of them.** A feature with both draws the node.
+- **`afterNode` stands after the words: at `BOTTOM`, the feature's default, under the words and after the items where there are any; at `END` beside the words.** It stands outside the feature's link, and it never holds the record's controls, which are the host's.
 - **A feature's actions MUST stand after its items, or before them where `actionsPlacement` is `BEFORE_ITEMS`** (`RULE.SUPPORT.SURFACE.251` · MUST · skill:spn-surface/design). `AFTER_ITEMS`, the default, closes the feature on what to do: the words, the facts, the items, then the actions. `BEFORE_ITEMS` puts the actions under the words and the items under them, so a hero leads with its call and its items prove it after. A `contentNode` in the place of the items moves the same way. `textAlign` aligns the row of actions in either place.
 - **A feature's actions MUST be data, and each MUST take its size from the level** (`RULE.SUPPORT.SURFACE.234` · MUST · skill:spn-surface/design). The buttons are `LG` at `PAGE` and `CONTAINER`, `MD` at `WIDGET` and `SM` at `GROUP`. The main action stands first, and a feature leads with at most one `SOLID` `PRIMARY`. An `href` draws a link, and a function draws a button. On a `SOLID` fill the surface gives every button the colours that read on it.
 - **A feature MAY take `facts` and `factsPlacement` of its own** (`RULE.SUPPORT.SURFACE.236` · GUIDE): after the description where `factsPlacement` is `AFTER_DESCRIPTION`, the default, and under the title where it is `AFTER_TITLE`.
 - **A feature MAY take an `anchor`, and then it MUST take no `actions`** (`RULE.SUPPORT.SURFACE.236` · GUIDE). The whole feature is then pressable as a tile, and a link cannot hold another link or a button.
-- **A feature MAY take a small `media` in the item line's shape of `DSItemMediaType`,** drawn in the box of its level, and a `mediaNode` for art that is drawn as given.
+- **A feature MAY take one `media`, given as data of one kind of `SPDataMediaType`,** a sign drawn in the box of its level, and art, its `CUSTOM` kind, drawn as given.
 
 #### The phone and the frame
 
@@ -1298,10 +1310,12 @@ A feature is chosen by the level it stands at and by what proves its claim: a pi
 | a band whose words and media stand side by side, the media first | a band of a site | `CONTAINER` (the place's) | `SPLIT_START` | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the type | this table |
 | a band whose words run across, over its items and its media side by side | a band of a site | `CONTAINER` (the place's) | `ITEMS_SPLIT_END` or `ITEMS_SPLIT_START` | `START` (the unit's) | `TOP` where the items are taller | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the type, and the alignment | this table |
 | a card that sells one thing, with a picture over its words | a cell of a grid | `WIDGET` (the place's) | `MEDIA_TOP` (the level's) | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the words and the media | this table |
-| a feature whose facts say what it is before its sentence, such as a plan's price | any level | the place's | the level's | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_TITLE` | the facts' place | `RULE.SUPPORT.SURFACE.242` |
+| a feature whose facts say what it is before its sentence, such as a plan's price | a card, a part of one, or a row | `WIDGET`, `GROUP` or `INLINE` (the place's) | the level's | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_TITLE` | the facts' place | `RULE.SUPPORT.SURFACE.242` |
 | a record's head on an app's page | — | not a feature: an item line at `PAGE` | — | — | — | — | — | — | `RULE.SUPPORT.SURFACE.209` |
 
-**The limits across a view.** A feature leads with at most one `SOLID` `PRIMARY` (`RULE.SUPPORT.SURFACE.234` · MUST · skill:spn-surface/design), and a site's page holds one hero, which its closing call repeats (the site patterns).
+The levels of the facts row are those of the showcase's rows of the Levels that set `factsPlacement` to `AFTER_TITLE` (`WIDGET_SECTION`, `GROUP_GRID`, `GROUP_ITEMS` and `INLINE` in `DSFeature.examples.tsx`).
+
+**The limits across a view.** A feature leads with at most one `SOLID` `PRIMARY` (`RULE.SUPPORT.SURFACE.234` · MUST · skill:spn-surface/design), and a site's page holds one hero, which its closing call repeats ([the container kinds](../../03-standards-surface-catalogue/01-common/04-site-container-kinds.md#action_closing)).
 
 **The index by value.**
 
@@ -1356,27 +1370,28 @@ Every width takes `DSListDetailListWidthType`: `WIDE`, 320 px and the default bu
 - **`DSPageFrameGroups` folds its three parts by the room it has** (`RULE.SUPPORT.SURFACE.610` · GUIDE): groups, list and detail where the three fit; the groups as a menu above the list, named by `groupsLabel`, where two fit; one part at a time on a phone, the list going back to the groups by `groupsAnchor`, its words `groupsBackLabel`, and the detail to the list by `backAnchor`, its words `backLabel`. A frame in a narrow place takes the next form down, whatever the screen. The groups are navigation, a `DSNavList` with counts.
 - **`DSPageFrameListDetail` is the two-column form, and a chat is that form with `emptyDetail`** (`RULE.SUPPORT.SURFACE.611` · GUIDE), with `fullHeight` and `attached`, so the conversations and the thread each scroll in one surface.
 
-#### The choice table of `DSPageFrameListDetail`
+#### The choice table of `DSPageFrameGroups`
 
-A list beside a detail is chosen by what the rows say and by how much room the detail needs.
+The width of the list is chosen by what its rows say and by how much room the detail needs, and the width of the groups by what a group holds.
 
-**The cases**, read from the top; the first that matches wins.
-
-| The list holds | Where it stands | `listWidth` | The page writes | Rule |
+| The list holds | Where it stands | `listColumn` | The page writes | Rule |
 | --- | --- | --- | --- | --- |
-| rows of a few words, such as a version and its state | a page whose detail needs the room | `COMPACT` | the width | this table |
-| short rows beside a detail that needs the room | a page of a record's parts | `NARROW` | the width | this table |
-| rows with a title and a line under it | a page of a record's parts | `WIDE` (the unit's) | nothing | this table |
+| rows of a few words, such as a version and its state | a page whose detail needs the room | `DS_COLUMN_WIDTH.COMPACT` | the width | this table |
+| short rows beside a detail that needs the room | a page of a record's parts | `DS_COLUMN_WIDTH.NARROW` | the width | this table |
+| rows with a title and a line under it | a page of a record's parts | `DS_COLUMN_WIDTH.WIDE` (the unit's) | nothing | this table |
+
+| The groups hold | `groupsColumn` | The page writes | Rule |
+| --- | --- | --- | --- |
+| names, each with a count: a mailbox, notifications or tickets | `DS_COLUMN_WIDTH.COMPACT` (the unit's) | nothing | this table |
+| no other case written yet: a group is read by its name, so the list and the detail need the room | `DS_COLUMN_WIDTH.NARROW` · `DS_COLUMN_WIDTH.WIDE` | no case | this table |
 
 **The limits across a view.** The unit holds none of its own.
 
-**The index by value.**
+**Usage:** the folders of a mailbox beside the list of its messages and the message chosen, at a desktop, in the window of a screen (sample `mailbox`).
 
-| Prop | Value | Its cases |
-| --- | --- | --- |
-| `listWidth` | `WIDE` | rows with a title and a line under it. It is the unit's own default |
-| `listWidth` | `NARROW` | short rows beside a detail that needs the room |
-| `listWidth` | `COMPACT` | rows of a few words |
+**States:** none. The unit holds no data and no state: the groups, the list and the detail carry their own, and which part shows on a phone follows the addresses the page gives.
+
+**Pages:** Overview · Main · Plain list · List of facts · List of items · Data table · Screens. The four pages beside Main are scenario pages: each draws one form of the list, in three windows, a desktop, a phone with a row chosen and a phone with none. The unit has no page for a type.
 
 ## The item line, the badge and the mark — 🔮
 
@@ -1393,7 +1408,7 @@ The item line, `DSItem`, shows one thing as a line. It takes no `selected`: in a
 | A title | the name of the thing | `title` |
 | A description | a short summary of the thing, under its title, drawn whole | `description` |
 | A line of facts | the short facts of the thing, under its description, or under its title where `factsPlacement` says so, with a dot between each two. A badge stands among them, before the other facts | `facts`, `factsPlacement` |
-| The end | what stands at the end of the line: the actions of the thing, a badge, or both | `endNode` |
+| After the words | the record's own extra: tags, an author, a time or a duration, at the end of the line or under the words | `afterNode`, `afterPlacement`, `afterAlign` |
 | An arrow | a chevron after the actions, on a line that leads somewhere | `showArrow` |
 
 - **A page MUST give the parts of an item line to these props, and the block places them in one order** (`RULE.SUPPORT.SURFACE.064` · GUIDE). A person then reads every line of every list the same way.
@@ -1422,7 +1437,7 @@ The item line, `DSItem`, shows one thing as a line. It takes no `selected`: in a
 
 - **A kind of picture MUST hold no size and no scale size.** The item owns the size of its picture, from its `pageLevel` and the rows of its text. A page that needs a picture the item does not know gives `CUSTOM`, and that picture is the page's to size.
 - **The start of an item line MUST be one place that one prop fills, and `DSItem` MUST take no `startIcon`.** An icon alone is the kind `ICON` of `media`. `media` takes a block in no way but `CUSTOM`. Each stack states the fields of each kind in its own docs.
-- **`DSItem` MUST take what stands at its end as `endNode`, a node, and it takes no prop named `actions`** (`RULE.SUPPORT.SURFACE.131` · MUST · skill:spn-surface/design). The node stands at the end of the line and outside the link of the line, so a control in it runs alone and does not follow the link. The page gives the node as it is, and the item line reads nothing inside it. It holds the actions of the thing, a badge, or both. The row of a list takes `endNode` under the same name.
+- **`DSItem` takes the record's own extra as `afterNode`, a node after the words, and it takes no prop named `actions`** (`RULE.SUPPORT.SURFACE.131` · MUST · skill:spn-surface/design). At `END`, the default on an item, the node stands at the end of the line; at `BOTTOM` it stands under the words, across their width. Either way it stands outside the link of the line, so a tag in it is pressed on its own. It holds the record's own data, such as tags, an author, a time or a duration, and never the record's controls, which the host draws. The row of a list keeps its own `endNode`.
 - **What stands at the end of an item line is data: a badge, a count, a status, and never an action; the row of a list that holds the line carries its actions** (`RULE.SUPPORT.SURFACE.059` · GUIDE) (`RULE.SUPPORT.SURFACE.087` · GUIDE) (`RULE.SUPPORT.SURFACE.178` · MUST · skill:spn-surface/design). A line that leads to a page shows the arrow of `showArrow` where its row holds no action. A row that has an action gives it at the end of the row and shows no arrow. Where the end holds a badge alone, the page may show the arrow too. The arrow is no state: it stands on a line that leads somewhere when it is pressed, and a line that leads nowhere shows none. A row of `DSList` takes `showArrow` the same way, and in a list the arrow is the row's.
 - **The header of a record and a line of a list MUST have the same shape: a picture, a title, a line under it, and what stands at its end.** A person who has read a list can read the page of one record.
 
@@ -1441,14 +1456,15 @@ One item line serves every level of a page, and `pageLevel` says which one it st
 
 - **The `pageLevel` of an item line MUST alone decide the type of its title, its description and its facts, the size of a badge among its facts, and the size of its picture** (`RULE.SUPPORT.SURFACE.094` · MUST · skill:spn-surface/design). A page chooses the level, and writes no type step, no badge size and no scale size. `DSItem` takes no `size`. So the header of a record, the title of a panel, of a widget and of a group, and a row keep one shape on every page. The titles run 22, 18, 16, 14, 13 and 12px from the page down to a small row.
 - **The description of an item line at `GROUP` MUST be `CONTENT_MD`, 14px** (`RULE.SUPPORT.SURFACE.239` · MUST · skill:spn-surface/design). The words of a website are 14px or larger, and an item line at `GROUP` heads a part of a page's own words, so its description keeps that floor. A feature draws its items at `WIDGET` under `PAGE` and `CONTAINER` and at `GROUP` under `WIDGET`, whose descriptions are `CONTENT_MD` too. Under a `GROUP` or a `CONTENT` feature the items are at `CONTENT`, 13px over 13px, and under an `INLINE` feature at `INLINE`, 12px over 12px: the one place the floor is waived, because items are seldom used there. The description at `CONTENT` stays 13px.
+- **The head of a group, in a form, a card, a popover or a builder, is a `DSItem` at `GROUP`, its title and the line on what the group holds as its description** (`RULE.SUPPORT.SURFACE.693` · MUST · skill:spn-surface/design). A unit never draws a group's head with a title and a line of its own text, so every group head takes one type, one tone and one room, and a level read from the box around it reaches it. `DSCardWidget` heads its parts so, `DSDataForm` its groups, `DSThemeForm` its looks, `DSJSONControl` the two columns of its popover, and `DSDataFieldDefinitionBuilder` and `DSDataRecordSchemaBuilder` their parts. A head of a navigation, a menu or a table keeps its own unit.
 - **The title MUST take the body tone, and the title of a group the quiet tone only where no description stands under it. The description MUST take the quiet tone at every level but `INLINE`, where it and the facts take the muted tone** (`RULE.SUPPORT.SURFACE.143` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.166` · MUST · skill:spn-surface/design). So the bold 14px title that heads a part of a card stands a step back from the rows under it, while a group item with a description is an entry and its title takes the body tone, so it stands apart from its quiet description. On a row under the pointer or a chosen row the muted words step to the quiet tone.
 - **A mark among the item line's pictures MUST take its default variant from the level: `QUIET` at `PAGE` and `CONTAINER`, and `SUBTLE` at `WIDGET`, `GROUP`, `CONTENT` and `INLINE`** (`RULE.SUPPORT.SURFACE.194` · MUST · skill:spn-surface/design). The fill carries the hierarchy: the mark of a page or a panel head draws the stronger tint, which its badges share, and the mark from a widget down draws the lighter one. No level rings the mark. A `variant` the page writes on the mark wins. An avatar's ring is an emphasis the page sets, and the level gives none.
 - **A badge among the facts MUST take the size of its level, two levels to a size:** `MD` at `PAGE` and `CONTAINER`, `SM` at `WIDGET` and `GROUP`, and `XS` at `CONTENT` and `INLINE`. Its words are then 14, 13 and 12px. No badge is smaller than `XS`, the smallest of the standard sizes.
-- **The description MUST stand directly under the title, and the line of facts MUST stand 4px under whatever stands above it** (`RULE.SUPPORT.SURFACE.135` · MUST · skill:spn-surface/design). Each row of the text takes the line height of its own type step, 1.2 for a Heading, 1.3 for a Title and 1.5 for Content, and that leading spaces the description from the title. A badge among the facts brings no leading, and its border would meet the line above, so the facts keep 4px on every item, with a badge or without. A line of facts is as tall as its words, or as its badge where the badge is taller.
-- **A `DSItem` MUST set its words alike in either orientation, and only the picture moves** (`RULE.SUPPORT.SURFACE.272` · MUST · skill:spn-surface/design). The eyebrow stands 2px over the title, the description stands directly under it and facts stand 4px under the title or the description. The picture stands beside the title or above the words, by the room of the level. A `HORIZONTAL` item is a row and keeps its own gaps.
+- **The description stands directly under the title, and the line of facts 2px under whatever stands above it, at every level and in either orientation** (`RULE.SUPPORT.SURFACE.135` · MUST · skill:spn-surface/design). Each row of the text takes the line height of its own type step, 1.2 for a Heading, 1.3 for a Title and 1.5 for Content, and that leading spaces the description from the title. A badge among the facts brings no leading, and its border would meet the line above, so the facts keep 2px on every item, with a badge or without, and rows with and without one stand alike. A line of facts is as tall as its words, or as its badge where the badge is taller. A grid of facts is the exception to the 2px: it stands a step under the text, 12px at `MD` and following the size of the line (10px at `SM`, 8px at `XS`). Its columns take the width of their content with a fixed gap that follows the size too, 32px at `MD` (24px at `SM`, 16px at `XS`), and never an equal share of the row. The labels of a list stand in the order of `factColumns`, so every row stands them in the same columns.
+- **A `DSItem` sets its words alike in either orientation, and only the picture moves** (`RULE.SUPPORT.SURFACE.272` · MUST · skill:spn-surface/design). The eyebrow stands 2px over the title, the description stands directly under it and facts stand 2px under the title or the description. The picture stands beside the title or above the words, by the room of the level.
 - **An item line at `INLINE` with a title, a description and facts MUST draw two lines.** The first holds the title, a dot and the description, and the second holds the facts. Where the first line is full, the description wraps under the title within the text column. With a description alone or facts alone, and at every other level, the rows stand one under another.
-- **An item line at `INLINE` with a title and facts and no description MUST draw its facts on the title's line, after a dot** (`RULE.SUPPORT.SURFACE.223` · MUST · skill:spn-surface/design). The line reads "v3 · Draft": the facts stand at the level's badge size, and where the line is full the title is cut before the facts are. A compact list is a `DSList` of `DSList.Item`, each `content` an item line at `INLINE` and its actions in `endNode`.
-- **The picture MUST be read from a fixed table, by the level and the rows of the text** (`RULE.SUPPORT.SURFACE.094` · MUST · skill:spn-surface/design). It is not worked out from the height of the text, so a change to a line height or a gap moves no picture. A mark, an avatar and a group of avatars take the same box, and a mark holds the icon of its box's step. The rows are counted by kind: a description that wraps is still one row, and a line of facts that draws nothing is no row. The table gives the box in pixels. The table is the `HORIZONTAL` item's, where the picture matches the words beside it; a `VERTICAL` item takes the with-a-description column at every form, and the last column gives the gap under its picture, about a third of that box at every level.
+- **An item line at `INLINE` that shows facts beside its title gives them as `titleFacts`** (`RULE.SUPPORT.SURFACE.223` · MUST · skill:spn-surface/design). The line reads "v3 Draft": the facts stand at the level's badge size, and where the line is full the title is cut before the facts are. The item never moves its facts there on its own, so one name says where a fact stands at every level. A compact list is a `DSList` of `DSList.Item`, each `content` an item line at `INLINE` and its actions in `endNode`.
+- **The picture is read from a fixed table, by the level and the rows of the text** (`RULE.SUPPORT.SURFACE.094` · MUST · skill:spn-surface/design). Facts at the foot stand under the picture, so they are no row beside it: the title and the description alone size the picture. It is not worked out from the height of the text, so a change to a line height or a gap moves no picture. A mark, an avatar and a group of avatars take the same box, and a mark holds the icon of its box's step. The rows are counted by kind: a description that wraps is still one row, and a line of facts that draws nothing is no row. The table gives the box in pixels. The table is the `HORIZONTAL` item's, where the picture matches the words beside it; a `VERTICAL` item takes the with-a-description column at every form, and the last column gives the gap under its picture, about a third of that box at every level.
 
   | `pageLevel` | The title alone | With a description | With facts | With a description and facts | `VERTICAL`: the picture to the text |
   | --- | --- | --- | --- | --- | --- |
@@ -1459,15 +1475,15 @@ One item line serves every level of a page, and `pageLevel` says which one it st
   | `CONTENT` | 24 | 32 | 32 | 48 | 8 |
   | `INLINE` | 24 | 28 | 28 | 28 | 4 |
 
-- **A title alone at `PAGE`, `CONTAINER`, `WIDGET` or `GROUP` MUST keep the room of a control, 36px, whether or not it holds actions.** Its title and its picture stand in the middle of that room, level with the middle of an action beside it. So a head does not move when an action appears or leaves. A title with a description or facts under it is taller than a control already. A row at `CONTENT` or `INLINE` keeps no such room, and neither does a vertical item at any level: nothing stands beside its title, as its end node stands on the picture's row, so a title alone stands as close to the picture as a title with a description.
+- **A title that stands bare at `PAGE`, `CONTAINER`, `WIDGET` or `GROUP` keeps the room of a control, 36px, whether or not it holds actions.** Bare means nothing stands over it or under it: no eyebrow, no description and no facts. Its title and its picture stand in the middle of that room, level with the middle of an action beside it. So a head does not move when an action appears or leaves. A title with a description or facts under it is taller than a control already, and a title with an eyebrow over it keeps no room, so the eyebrow stands 2px over the title as it does with a description, and the title stands no lower. A row at `CONTENT` or `INLINE` keeps no such room, and neither does a vertical item at any level: nothing stands beside its title, as its end node stands on the picture's row, so a title alone stands as close to the picture as a title with a description.
 - **A `DSItem` MAY stand vertical, with `orientation` `VERTICAL`** (`RULE.SUPPORT.SURFACE.216` · GUIDE). The picture stands on top, then the title, the description and the facts last, all aligned to the start, with the end node at the top end on the picture's row and the gap of its level between the picture and the text, 12, 12, 8, 8, 8 and 4px, the last column of the table above. The picture takes one box per level, the box of a title with a description in the table above, 56, 44, 40, 36, 32 and 28px at `PAGE`, `CONTAINER`, `WIDGET`, `GROUP`, `CONTENT` and `INLINE`, whatever lines stand under it, because a picture above the words is not beside them (`RULE.SUPPORT.SURFACE.278` · MUST · skill:spn-surface/design). A bare icon keeps the size of the title's line. `mediaAlign` does not apply. Unset or `HORIZONTAL`, the line is as before. `DSItemCard` holds a vertical item as it holds any other.
 - **A `DSItem` MAY take an `eyebrow`, one `IDSItemFact`, and a `TEXT` fact MAY take a `color`** (`RULE.SUPPORT.SURFACE.242` · GUIDE). The eyebrow stands over the title, in the text column, at the facts step of the level and in the muted tone, for a short phrase such as *MRR · 90D*. A `CUSTOM` fact puts a node of the page's own there, and the item has no eyebrow type of its own. The `color` of a `TEXT` fact takes `DSColorType` and says how a thing is going, such as a count that grew. Unset, the words take the muted tone.
 - **A `DSItem` MAY place its facts after the title, with `factsPlacement`** (`RULE.SUPPORT.SURFACE.242` · GUIDE). It takes `DSItemFactsPlacementType`: `AFTER_DESCRIPTION`, the default, and `AFTER_TITLE`, the facts under the title and over the description. With no description the two are the same.
-- **A `DSItem` MAY align its end node, with `endAlign`** (`RULE.SUPPORT.SURFACE.219` · GUIDE). It takes `DSVerticalAlignType`. On a line, `TOP` puts the centre of the end node on the centre of the title's first line, `CENTER` on the middle of the text block, and `BOTTOM` on the last line of the text block. On a vertical item, `TOP` keeps it at the top end beside the picture, `CENTER` centres it on the text below the picture, and `BOTTOM` puts it on that text's last line. The arrow stands with the end node and takes the same alignment. Unset, a line keeps its end node centred and a vertical item keeps it at the top end.
+- **A `DSItem` can align its `afterNode` at `END`, with `afterAlign`** (`RULE.SUPPORT.SURFACE.219` · GUIDE). It takes `SPSurfaceAlignVerticalType`. On a line, `TOP` puts the centre of the node on the centre of the title's first line, `CENTER` on the middle of the text block, and `BOTTOM` on the last line of the text block. On a vertical item, `TOP` keeps it at the top end beside the picture, `CENTER` centres it on the text below the picture, and `BOTTOM` puts it on that text's last line. The arrow stands with the node and takes the same alignment. Unset, a line keeps its node centred and a vertical item keeps it at the top end.
 - **The picture MUST stand at the middle of the text at every level, and `mediaAlign` MAY move it.** `mediaAlign` takes `DSVerticalAlignType`: `TOP`, its top at the top of the title's first line; `CENTER`, the default; and `BOTTOM`, its foot at the foot of the text's last line. A title alone keeps its picture in the middle of its room, whatever `mediaAlign` says.
 - **An icon MUST take `tone` as a text does, and `tone` MUST win over `color`** (`RULE.SUPPORT.SURFACE.303` · MUST · skill:spn-surface/design). The tone colours the glyph in the foreground of that tone, so a page mutes an icon with the prop and not with a class of its own. Where `tone` is set, `color`, `customColor` and the colour of the pointer do not apply.
 - **A bare icon of an item line that the page gives no `color` and no `tone` MUST draw in the muted tone, as a default mark's icon does** (`RULE.SUPPORT.SURFACE.187` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.304` · MUST · skill:spn-surface/design). A page that wants the colour of the title passes `color` `DEFAULT`.
-- **A bare icon MUST be drawn at the size of its level, and it MUST stand in the middle of the title's first line** (`RULE.SUPPORT.SURFACE.310` · MUST · skill:spn-surface/design). `mediaAlign` does not move it.
+- **A bare icon beside the words stands in the box a mark takes there, and over or under them at its own size** (`RULE.SUPPORT.SURFACE.310` · MUST · skill:spn-surface/design). In that box it takes a mark's gap and alignment, `mediaAlign` included, so its words line up with a mark's and an avatar's. Beside a title alone it keeps the size of its level, 32, 24, 18, 14, 14 and 12px from `PAGE` to `INLINE`; with a description or facts beside it, it is a `DSMark` with the `LINK` variant. Over or under the words an icon has no plate to fill a box, so it stands at the size a mark's icon would and starts where the words start. An icon in the default hue is muted either way.
 
   | `pageLevel` | The bare icon | The title beside it |
   | --- | --- | --- |
@@ -1484,7 +1500,7 @@ One item line serves every level of a page, and `pageLevel` says which one it st
 - **A record's box takes at most one accent edge, and the unread notch stands inside it** (`RULE.SUPPORT.SURFACE.621` · GUIDE). The edge is a 3 px line down the start edge in one colour for the record's state or kind, said in words too. The notch stands 6 px in from the start edge, so the two never touch.
 - **A record's item line MUST be its module's `<State>Item`, and a place MUST give it only `IDSItemPlacementProps`** (`RULE.SUPPORT.APPS.218` · MUST · skill:spn-apps/implement). The web module that owns a record makes `DSItem` specific for it once, so the record reads the same in its picker, in its list and on its own page: `RoleItem` draws a role. The Item decides every part once, the title, the description, the picture, the facts and their order, the same at all six levels from `PAGE` to `INLINE`, and the level sets only the sizes. An `INLINE` line has room for little, so there the Item keeps what a person needs to tell its record apart in a line of text, the description, the facts or both, decided once for its record and never by a place: a person's Item may keep the email and drop the facts, a release's may keep its version and state and drop the description. The level comes from where the Item stands, never from the room it has. The record's state shows only when the record is off, first among the facts, and its code shows at every level. The Item fetches nothing and holds no action: an action belongs to the row or the header that holds it. A place says where the line stands and where it leads (`pageLevel`, `orientation`, `anchor`, `showArrow`, `backAnchor`) and gives its own data at the end (`endNode`, `endAlign`), never a badge or a state of the record, which stand in its facts. It may leave out the description with `hideDescription`, or every fact with `hideFacts`, and it never changes a part or adds one. The design system declares `IDSItemPlacementProps` once, so no Item restates it.
 - **A mark in an item line MUST be a rounded square where the page names no shape, and its corner MUST follow its box.** The corner is one of the theme's radius steps: 6px at 24 and 28px, 8px at 32 and 36px, and 10px from 40px up. A page that names a shape still gets it.
-- **An item line that is a title MUST start where what stands under it starts** (`RULE.SUPPORT.SURFACE.109` · MUST · skill:spn-surface/design). A title is an item line at the level `PAGE`, `CONTAINER`, `WIDGET` or `GROUP`. It takes no padding of its own at its two sides. So the title of a group starts where the labels of the fields under it start, in a part that insets, in a card, in a dialog and in a sheet. The head of a page starts where the framed parts under it start. Above and below, a title keeps the padding of its place, which the part that holds it gives.
+- **An item line that is a title starts where what stands under it starts** (`RULE.SUPPORT.SURFACE.109` · MUST · skill:spn-surface/design). A title is an item line at the level `PAGE`, `CONTAINER`, `WIDGET` or `GROUP`. It takes no padding of its own at its two sides. So the title of a group starts where the labels of the fields under it start, in a part that insets, in a card, in a dialog and in a sheet. The head of a page starts where the framed parts under it start. Above and below, a title in a header stands a header's room from the header's edge, which grows little with the box's size, 8px at XS, 12px at SM, 14px at MD, 18px at LG and 20px at XL, while the header keeps the box's inset at its two sides. It is given once: a header that pads gives it, and the title takes it itself in a header that draws no padding, a `flush` header or one outside the frame, so a framed and a flat header of one size line up and a title never sits at twice the room. A panel's header outside the frame is the one header whose title takes no room: nothing stands above it, and the panel's gap parts it from the framed part under it. A card's flat header keeps it, so cards in a row line up their titles. A title in a content part of a panel or a card is given its room once in the same way: at the part's start or end it takes no room at that edge, where the part's padding, or outside a panel's frame the panel's gap, already stands, and it keeps its room only where it parts it from a block beside it.
 - **In a `flush` part, a title MUST take the inset of its place at its two sides.** What stands under it there reaches the edge, and the rows start their text at that inset. So the title starts where the text of the rows starts. The place is the panel or the card the part belongs to, and its size sets the inset, as the card (`architecture-containers.md`) states for a card.
 - **A page writes no prop or padding to place a title.** The level says that the line is a title, and the part says whether it is `flush`.
 - **A row that holds an item line at the level `CONTENT` or `INLINE` MUST give it the padding of a row.** The row takes the padding of the size of its place on every side, and that size is handed to what stands inside the item line. The look of the line does not follow that size. In a `flush` part the row takes the inset of its place at its two sides, so its fill runs from edge to edge. An item line that stands alone, in no row, has no padding of its own: the page puts it in a row of a list, or in a place that gives it room.
@@ -1514,7 +1530,7 @@ An item line is chosen by the box it is the title of, and then by the room its w
 
 **The cases**, read from the top; the first that matches wins.
 
-| The item line is | Where it stands | `pageLevel` | `orientation` | `factsPlacement` | `mediaAlign` | `endAlign` | The page writes | Rule |
+| The item line is | Where it stands | `pageLevel` | `orientation` | `factsPlacement` | `mediaAlign` | `afterAlign` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | the head of a record, or of a listing that is the page | the head of the page | `PAGE` | `HORIZONTAL` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | `CENTER` (the unit's) | `CENTER` (the unit's) | the level | `RULE.SUPPORT.SURFACE.209` |
 | the title of a panel, a dialog, a sheet or a drawer | the box's header | `CONTAINER` (the place's) | `HORIZONTAL` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | `CENTER` (the unit's) | `CENTER` (the unit's) | nothing | `RULE.SUPPORT.SURFACE.107` |
@@ -1540,9 +1556,24 @@ An item line is chosen by the box it is the title of, and then by the room its w
 | `mediaAlign` | `CENTER` | every line of one or two lines. It is the unit's own default |
 | `mediaAlign` | `TOP` | a comment; a row of three lines or more |
 | `mediaAlign` | `BOTTOM` | no case written yet: a picture fits beside the title, which a person reads first |
-| `endAlign` | `CENTER` | every line of one or two lines, as the unit keeps it where it is left out |
-| `endAlign` | `TOP` | a comment; a row of three lines or more; a tile, as the unit keeps it (`RULE.SUPPORT.SURFACE.219` · GUIDE) |
-| `endAlign` | `BOTTOM` | no case written yet: an action at the end fits beside the title it acts on |
+| `afterAlign` | `CENTER` | every line of one or two lines, as the unit keeps it where it is left out |
+| `afterAlign` | `TOP` | a comment; a row of three lines or more; a tile, as the unit keeps it (`RULE.SUPPORT.SURFACE.219` · GUIDE) |
+| `afterAlign` | `BOTTOM` | no case written yet: an action at the end fits beside the title it acts on |
+| `media.mtype` | `ICON` | a thing named by a bare icon on the line of its title, such as a file in a list |
+| `media.mtype` | `MARK` | a thing with an icon on a tint, such as a setting or a provider |
+| `media.mtype` | `AVATAR` | a person, such as a member or the author of a change |
+| `media.mtype` | `AVATAR_GROUP` | several people at once, such as a team |
+| `media.mtype` | `CUSTOM` | a picture the item does not know, such as the letter of a plan; placed and not sized |
+| `eyebrow.mtype` | plain words · `TEXT` | a short phrase that names the kind or the period, such as *MRR · 90D* |
+| `eyebrow.mtype` | `BADGE` | a state such as Alpha, New or Beta |
+| `eyebrow.mtype` | `CUSTOM` | an announcement pill, a node of the page's own |
+| `facts[].mtype` | plain words | a fact that says one short thing, in the muted tone |
+| `facts[].mtype` | `TEXT` | a value that needs a label, a count, a date or a person, or an icon at either side, or a colour that says how it is going |
+| `facts[].mtype` | `BADGE` | a state, in a hue from the hue table, with or without an icon |
+| `facts[].mtype` | `CUSTOM` | a block of the page's own, drawn as given in its place on the line |
+| `facts[].color` | `SUCCESS` | a `TEXT` value that says how a thing is going, such as growth |
+| `facts[].color` | `PRIMARY` | a `TEXT` value that is the one to look at, such as the current plan |
+| `facts[].color` | `DEFAULT` · `INFO` · `WARNING` · `ERROR` · `CUSTOM` | no case written yet on a `TEXT` fact, where the muted tone is the default; on a `BADGE` fact the colour is a state's hue from the hue table |
 
 ### The badge
 
@@ -1592,7 +1623,7 @@ A badge is chosen from what its value is and where it stands. Every case rests o
 | several values of one set | anywhere | each by its own case | each by its own case | one step smaller than the place's | the words, and the size | `RULE.SUPPORT.SURFACE.381` |
 | a label a person coloured, such as a tenant's tag | anywhere | `SUBTLE` | `CUSTOM`, with its colour in `customColor` | the place's | the word and the colour | `RULE.SUPPORT.SURFACE.382` |
 | a kind | over a picture | not a badge: the picture's caption | — | — | — | `RULE.SUPPORT.SURFACE.065` |
-| a group or a kind | a grid cell's eyebrow | not a badge: the eyebrow in words, as the feature grid rules it | — | — | — | this table |
+| a group or a kind | a grid cell's eyebrow | not a badge: the eyebrow in words, as [the feature grid](../../03-standards-surface-catalogue/01-common/04-site-container-kinds.md#explain_categories) rules it | — | — | — | this table |
 | a kind or a type | the facts, the end of a row, a table, anywhere | `OUTLINE` | `DEFAULT` | the place's | the word, the icon its enum gives the value, and the variant | `RULE.SUPPORT.SURFACE.065` |
 | a count | an entry of the navigation, or a button | drawn by the unit, from its `count` | — | — | the count | this table |
 
@@ -1640,7 +1671,7 @@ A mark is a picture or an icon that stands for a thing or a person: a person's p
 
 - **A mark MUST support three shapes: round, rounded and square. It MUST be round by default** (`RULE.SUPPORT.SURFACE.085` · MUST · skill:spn-surface/design). A round mark still tells a person, before they read a word, that the picture names a thing and is no control. A page chooses rounded or square where the thing is better shown so, such as an app or a file.
 - **An icon inside an action MUST keep the square of the control it sits in** (`RULE.SUPPORT.SURFACE.067` · MUST · skill:spn-surface/design). A mark is never pressed, whatever its shape.
-- **A mark MUST take `variant` with the shared vocabulary, `DSVariantType`** (`RULE.SUPPORT.SURFACE.124` · MUST · skill:spn-surface/design). `GHOST` and `LINK` draw the icon alone, in the hue of the mark, with no fill and no ring. The icon stays in the box of the mark, so it keeps the place and the size of a mark beside the marks next to it.
+- **A mark takes `variant` with the shared vocabulary, `SPSurfaceLookVariantType`** (`RULE.SUPPORT.SURFACE.124` · MUST · skill:spn-surface/design). `GHOST` and `LINK` draw the icon alone, in the hue of the mark, with no fill and no ring, and in the default hue the icon is muted, as on a tint. The icon stays in the box of the mark, so it keeps the place and the size of a mark beside the marks next to it.
 - **A mark MUST draw each value of `variant` from the one surface that a button and a badge draw from, with the step that value has under the pointer.** A mark, a badge and a button of one variant and one hue are then the same colours. A mark with no `variant` draws `SUBTLE`. A default mark in `SUBTLE`, `SUBTLE_OUTLINE` or `OUTLINE` draws its icon in the muted tone, and a ringed mark draws its ring in the colour of its icon (`RULE.SUPPORT.SURFACE.187` · MUST · skill:spn-surface/design). The light tint of the default hue is the text colour mixed into transparency, `6` percent at rest and `11` under the pointer, so it stands apart from the page, a card and a dialog in light and in dark (`RULE.SUPPORT.SURFACE.180` · MUST · skill:spn-surface/design), and every other tint, light and medium, is a wash of its hue's step 500 into transparency, the light one at the least share that stands `0.04` from them (`RULE.SUPPORT.SURFACE.183` · MUST · skill:spn-surface/design). The step under the pointer is for the look alone: a mark is a picture and no control, and it takes no press.
 - **The icon of a mark on the light tint of the default hue MUST take the muted tone.** A mark that states no hue then stays quiet beside the title it stands with.
 - **A filled mark is a thing that is set up, and an empty mark is a thing that is not set up yet.** So a row of marks shows where a setup stands with no count beside it.
@@ -1667,10 +1698,10 @@ A mark is chosen by its level, then by the thing it stands for, then by whether 
 | any level | a run of marks | every other one | `GHOST` | `DEFAULT` | the run's | the run's | the icon and the variant | `RULE.SUPPORT.SURFACE.388` |
 | any level | a thing a setup holds, in a row of marks, such as a channel | set up | the level's in an item line, else `SUBTLE` (the unit's) | `DEFAULT`, or the hue of its state | `CIRCLE` (the unit's) | the place's | the icon, and its colour where it says a state | `RULE.SUPPORT.SURFACE.386` |
 | any level | a thing a setup holds, in a row of marks | not set up | `OUTLINE` | `DEFAULT` | `CIRCLE` (the unit's) | the place's | the icon and the variant | `RULE.SUPPORT.SURFACE.386` |
-| any level | a symbol of one to three characters: a step's number, or a file's type | — | `SUBTLE` (the unit's) | `PRIMARY` for a step's number, `DEFAULT` for a file's type | `CIRCLE` for a step, `ROUNDED` for a file | the scale size of the title beside it, as what stands beside what states | the text, the colour and the scale size | `RULE.SUPPORT.SURFACE.385` |
-| any level | a thing, beside a title or a heading of a builder's own unit | — | `SUBTLE` (the unit's) | `DEFAULT`, or the hue of the thing's state | `CIRCLE` (the unit's), or `ROUNDED` or `SQUARE` where the thing is better shown so, such as an app or a file | as what stands beside what states | the icon and the scale size | `RULE.SUPPORT.SURFACE.385` |
+| any level | a symbol of one to three characters: a step's number, or a file's type | — | `SUBTLE` (the unit's) | `PRIMARY` for a step's number, `DEFAULT` for a file's type | `CIRCLE` for a step, `ROUNDED` for a file | the scale size of the title beside it, as [what stands beside what](#what-stands-beside-what) states | the text, the colour and the scale size | `RULE.SUPPORT.SURFACE.385` |
+| any level | a thing, beside a title or a heading of a builder's own unit | — | `SUBTLE` (the unit's) | `DEFAULT`, or the hue of the thing's state | `CIRCLE` (the unit's), or `ROUNDED` or `SQUARE` where the thing is better shown so, such as an app or a file | as [what stands beside what](#what-stands-beside-what) states | the icon and the scale size | `RULE.SUPPORT.SURFACE.385` |
 
-**The mapping** is the badge's hue table: a mark that says a state takes the hue that state takes on a badge.
+**The mapping** is [the badge's hue table](#the-badge): a mark that says a state takes the hue that state takes on a badge.
 
 **The limits across a view.** A run of marks holds one chosen mark, the one `SOLID` among them.
 
@@ -1689,9 +1720,9 @@ A mark is chosen by its level, then by the thing it stands for, then by whether 
 | `color` | `INFO` · `SUCCESS` · `WARNING` · `ERROR` | a mark that says a state, by the hue table (`RULE.SUPPORT.SURFACE.385` · GUIDE) |
 | `color` | `CUSTOM` | draws `DEFAULT`: a mark has no colour of its own to draw from (`RULE.SUPPORT.SURFACE.385` · GUIDE) |
 | `size` | `XS` · `SM` · `MD` · `LG` · `XL` | the place's: the size above, which also sets the corner of `ROUNDED`. A page sizes a mark by `scaleSize`, and writes `size` only beside it, to set that corner |
-| `scaleSize` | `XXS` to `XXL5` | the item's box in an item line; the run's in a run; beside a title or a heading, as what stands beside what states |
+| `scaleSize` | `XXS` to `XXL5` | the item's box in an item line; the run's in a run; beside a title or a heading, as [what stands beside what](#what-stands-beside-what) states |
 | `shape` | `CIRCLE` · `ROUNDED` · `SQUARE` | each by its case. `CIRCLE` is the unit's own default |
-| `iconMotion` | `NUDGE_UP` to `LIFT` | by the icon's meaning, as the motion of an icon gives it: `LIFT` on a mark of a tile that opens. A page writes one only for an icon the table names (`RULE.SUPPORT.SURFACE.201` · MUST · skill:spn-surface/design) |
+| `iconMotion` | `NUDGE_UP` to `LIFT` | by the icon's meaning, as [the motion of an icon](#motion-of-an-icon) gives it: `LIFT` on a mark of a tile that opens. A page writes one only for an icon the table names (`RULE.SUPPORT.SURFACE.201` · MUST · skill:spn-surface/design) |
 
 ### The avatar
 
@@ -1720,7 +1751,7 @@ An avatar is chosen by whose it is: a person is a circle, and an organization or
 
 | It is the picture of | Where it stands | `shape` | `color` | `scaleSize` | `size` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| a person | beside their name in a row, a menu or a head | `CIRCLE` (the unit's) | left out | the step of the name beside it, as what stands beside what states | the place's | the picture or the initials, and the scale size | this table |
+| a person | beside their name in a row, a menu or a head | `CIRCLE` (the unit's) | left out | the step of the name beside it, as [what stands beside what](#what-stands-beside-what) states | the place's | the picture or the initials, and the scale size | this table |
 | an organization or an account | beside its name, or in a switcher | `ROUNDED` | left out | the step of the name beside it | the place's | the shape and the scale size | this table |
 | the person or the organization being edited | over its form, large | the case's | left out | `XXL4` or `XXL5` | the place's | the scale size | this table |
 | a thing that is no person and no organization: an app, a file, a channel | — | not an avatar: a `DSMark` | — | — | — | — | `RULE.SUPPORT.SURFACE.385` |
@@ -1803,7 +1834,7 @@ A field has two blocks, one to enter a value and one to read it.
 - **`DSDataFieldView` draws through `DSDataUnit`, and it needs the config of a data field.** So it fits a custom field, whose config the record already carries. A field with no such config is read through `DSDataUnit` itself.
 - **Neither block places its neighbours.** The foundation defines no block for the grid that readings stand in. The page writes that grid, or uses a unit for it where its stack provides one, as `architecture-containers.md` says of every gap between two blocks.
 
-## Data entry · The value of a control
+## Entry · The value of a control
 
 A form holds what a person enters until it sends a command, and each field of the command already has a type. A control that holds a value of another type makes the form cast between the two, and a cast hides from the compiler every place the two disagree. So a control holds the type of the attribute it edits, and the form holds the command's own types and casts nothing.
 
@@ -1868,7 +1899,7 @@ A group of buttons is chosen by how its buttons stand: in a row, or one under an
 
 | The buttons are | Where they stand | `orientation` | `size` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- |
-| a few acts or views of one thing, side by side | a row of a header, a bar or the content | `HORIZONTAL` (the unit's) | the place's | the buttons, and `attached` `false` where they are separate acts | this table |
+| a few acts or views of one thing, side by side | a row of a header, a bar or the content | `HORIZONTAL` (the unit's) | the place's | the buttons, and `isAttached` `false` where they are separate acts | this table |
 | ways to go on, each a whole line, such as the ways to sign in again | a narrow dialog or a column | `VERTICAL` | the place's | the orientation | this table |
 | one choice among a few views that stays chosen | — | not this unit: a `DSToggleGroup` | — | — | this table |
 
@@ -1904,7 +1935,7 @@ A toolbar is chosen by the controls it holds for one surface, such as an editor,
 | `orientation` | `VERTICAL` | tools beside a canvas |
 | `size` | `XS` to `XL` | the place's; each item takes the toolbar's |
 
-### Data display
+### Display
 
 #### `DSChatMessage`, one message of a conversation
 
@@ -1934,6 +1965,7 @@ A card is chosen by what it holds. Its size is the size of its place, and it is 
 | `opacity` | `OPAQUE` | every card that does not stand over a picture or a band. It is the unit's own default |
 | `opacity` | `TRANSLUCENT` | a card over a picture or a band the app paints (`RULE.SUPPORT.SURFACE.192` · MUST · skill:spn-surface/design) |
 | `size` | `XS` to `XL` | the place's. A page writes one only to keep a size of its own, such as a small card of a sign-in step |
+| `density` | `XS` to `XL` | the place's. A page writes one where what the card holds must stand denser or roomier than the place, such as a roomy card around a compact list |
 
 #### The choice table of `DSItemCard`
 
@@ -1958,7 +1990,7 @@ A tile is chosen by where it stands. With no `card.color` it wears the tint of t
 | `card.color` | `DEFAULT` | a tile as a card of its own in the quiet tint; or a feature's boxed items whose `items.surface` gives it |
 | `card.color` | `PRIMARY` | a tile as a card of its own in the brand's colour; or a feature's boxed items whose `items.surface` gives it. Left out in a `PRIMARY` rail, the tile takes the rail's tint, which is the place's and no colour of its own |
 
-#### The choice table of `DSCodeBlockView`
+#### The choice table of `DSCodeView`
 
 A sample of code is chosen by the language it is written in, which is the sample's own, and it follows the app's mode.
 
@@ -2008,7 +2040,7 @@ An accordion is chosen by a part of a settings form a person opens to change, wi
 | It holds | Where it stands | `indicatorPlacement` | `indicatorExpandedIcon` and `indicatorCollapsedIcon` | `size` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- |
 | the parts of a settings form, whose fields already hold values | a settings page or panel | left out: the end | left out: the unit's chevrons | the place's | the header and the content | `RULE.SUPPORT.SURFACE.191` |
-| a level of a tree, whose title leads | a row of the tree | `LEFT` | left out | the place's | the placement | this table |
+| a level of a tree, whose title leads | a row of the tree | `START` | left out | the place's | the placement | this table |
 | the fields of a task form | — | not this unit: one scroll, or steps | — | — | — | `RULE.SUPPORT.SURFACE.191` |
 
 **The limits across a view.** The unit holds none of its own.
@@ -2017,8 +2049,8 @@ An accordion is chosen by a part of a settings form a person opens to change, wi
 
 | Prop | Value | Its cases |
 | --- | --- | --- |
-| `indicatorPlacement` | `RIGHT` | left out, at the end |
-| `indicatorPlacement` | `LEFT` | a level of a tree |
+| `indicatorPlacement` | `END` | left out, at the end |
+| `indicatorPlacement` | `START` | a level of a tree |
 | `indicatorExpandedIcon` | `ACTIVITY` to `ZAP` | the unit's chevron; a page writes one only where a part opens a thing that is not a section, such as a minus |
 | `indicatorCollapsedIcon` | `ACTIVITY` to `ZAP` | the unit's chevron, as `indicatorExpandedIcon` is, such as a plus |
 | `size` | `XS` to `XL` | the place's |
@@ -2032,7 +2064,7 @@ A group of accordions is chosen as one accordion is, for the parts of one settin
 | It holds | Where it stands | `indicatorPlacement` | `indicatorExpandedIcon` and `indicatorCollapsedIcon` | `size` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- |
 | the parts of a settings form, whose fields already hold values | a settings page or panel | left out: the end | left out: the unit's chevrons | the place's | the header and the content | `RULE.SUPPORT.SURFACE.191` |
-| a level of a tree, whose title leads | a row of the tree | `LEFT` | left out | the place's | the placement | this table |
+| a level of a tree, whose title leads | a row of the tree | `START` | left out | the place's | the placement | this table |
 | the fields of a task form | — | not this unit: one scroll, or steps | — | — | — | `RULE.SUPPORT.SURFACE.191` |
 
 **The limits across a view.** The unit holds none of its own.
@@ -2041,8 +2073,8 @@ A group of accordions is chosen as one accordion is, for the parts of one settin
 
 | Prop | Value | Its cases |
 | --- | --- | --- |
-| `indicatorPlacement` | `RIGHT` | left out, at the end |
-| `indicatorPlacement` | `LEFT` | a level of a tree |
+| `indicatorPlacement` | `END` | left out, at the end |
+| `indicatorPlacement` | `START` | a level of a tree |
 | `indicatorExpandedIcon` | `ACTIVITY` to `ZAP` | the unit's chevron; a page writes one only where a part opens a thing that is not a section, such as a minus |
 | `indicatorCollapsedIcon` | `ACTIVITY` to `ZAP` | the unit's chevron, as `indicatorExpandedIcon` is, such as a plus |
 | `size` | `XS` to `XL` | the place's |
@@ -2091,7 +2123,7 @@ A group of avatars is chosen by the people of one set, sized by the words it sta
 
 #### The choice table of `DSStatusActiveView`
 
-A record's state, active or not, is drawn by this unit alone, so every page says it in the same badge. The unit shows a `DSBadge` at `SUBTLE` in the success colour with the word Active, or in the default colour with the word Inactive. The words are the domain's only where it says something else, such as Enabled and Disabled.
+A record's state, active or not, is drawn by this unit alone, so every page says it in the same badge. The words are the domain's only where it says something else, such as Enabled and Disabled.
 
 **The cases**, read from the top; the first that matches wins.
 
@@ -2131,7 +2163,7 @@ A line of facts is chosen by the row it stands in, and it takes that row's level
 | `pageLevel` | `CONTENT` | a row of a list. It is the unit's own default |
 | `pageLevel` | `PAGE` · `CONTAINER` · `WIDGET` · `GROUP` · `INLINE` | the level of the row or the unit it stands in |
 
-### Data entry · Fields
+### Entry · Fields
 
 #### `DSInputNumberGroup`, a set of number fields held as one record
 
@@ -2187,7 +2219,7 @@ A group of toggles is one choice among a few short values, shown whole. Its colo
 
 | The choice is | Where it stands | `color` | `size` | `validationType` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- |
-| one view among two to four, or one short value of a form | a bar over what it switches, or a field | `DEFAULT` (the unit's) | the place's | the field's | the options, and `attached` `false` where each stands apart | `RULE.SUPPORT.SURFACE.299` |
+| one view among two to four, or one short value of a form | a bar over what it switches, or a field | `DEFAULT` (the unit's) | the place's | the field's | the options, and `isAttached` `false` where each stands apart | `RULE.SUPPORT.SURFACE.299` |
 | a choice of several values | — | not this unit: a `DSToggleGroupMulti` | — | — | — | `RULE.SUPPORT.SURFACE.299` |
 | a choice of more than about five values | — | not this unit: a `DSSelect` | — | — | — | `RULE.SUPPORT.SURFACE.299` |
 
@@ -2313,7 +2345,7 @@ A group of toggles of many is a choice of several short values, shown whole, suc
 | `size` | `XS` to `XL` | the place's |
 | `validationType` | `ERROR` | the field's, from `DSForm.Field` |
 
-### Data entry · Pickers
+### Entry · Pickers
 
 #### The choice table of `DSDatePicker`
 
@@ -2403,7 +2435,7 @@ A date and time picker is chosen by a moment a person sets, such as when a messa
 | `size` | `XS` to `XL` | the place's |
 | `validationType` | `ERROR` | the field's, from `DSForm.Field` |
 
-### Data entry · Compound fields
+### Entry · Compound fields
 
 #### The choice table of `DSImagePicker`
 
@@ -2489,8 +2521,6 @@ A skeleton is chosen by what will stand in its place once the data has come. It 
 | a task a person started, such as a save | — | not a skeleton: the `loading` of the button that started it | — | this table |
 
 **The limits across a view.** A part that is read shows one skeleton in its place, and no spinner beside it.
-
-- **A skeleton draws a form's fields and its heading line from the size's own tokens, and a page never sizes its bones one by one** (`RULE.SUPPORT.SURFACE.533` · MUST · skill:spn-surface/design). `FORM` draws `count` fields, three where it is left out, each a label bar over a control-height bar, and with `title` a heading line and its line above them.
 
 **The index by value.**
 
@@ -2624,7 +2654,7 @@ A collapsible part is chosen by what it hides: more of a form a person rarely ne
 | It hides | Where it stands | `indicatorPlacement` | `indicatorExpandedIcon` and `indicatorCollapsedIcon` | `size` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- |
 | advanced settings a person rarely needs | under the form they belong to | left out: the end | left out: the unit's chevrons | the place's | the header | this table |
-| a level of a tree, whose title leads | a row of the tree | `LEFT` | left out | the place's | the placement | this table |
+| a level of a tree, whose title leads | a row of the tree | `START` | left out | the place's | the placement | this table |
 | the parts of a settings form, one open at a time | — | not this unit: a `DSAccordionGroup` | — | — | — | `RULE.SUPPORT.SURFACE.191` |
 
 **The limits across a view.** The unit holds none of its own.
@@ -2633,8 +2663,8 @@ A collapsible part is chosen by what it hides: more of a form a person rarely ne
 
 | Prop | Value | Its cases |
 | --- | --- | --- |
-| `indicatorPlacement` | `RIGHT` | left out, at the end |
-| `indicatorPlacement` | `LEFT` | a level of a tree |
+| `indicatorPlacement` | `END` | left out, at the end |
+| `indicatorPlacement` | `START` | a level of a tree |
 | `indicatorExpandedIcon` | `ACTIVITY` to `ZAP` | the unit's chevron; a page writes one only where its part opens a thing that is not a section, such as a minus |
 | `indicatorCollapsedIcon` | `ACTIVITY` to `ZAP` | the unit's chevron, as `indicatorExpandedIcon` is, such as a plus |
 | `size` | `XS` to `XL` | the place's |
@@ -2650,7 +2680,7 @@ A row that scrolls across is chosen by a run of items wider than its place, such
 | a run of tabs or chips wider than its place | a bar of a page or a part | `DEFAULT` (the unit's) | the place's | the row, and `arrow` where a pointer needs them | this table |
 | a run of cards, such as a shelf of products, that keeps its full width | a band of a site | `OVERLAY` | the place's | the arrow type | this table |
 
-**The limits across a view.** The unit holds none of its own. Its arrows are a hint rather than a control: two scale steps below the row's `size` (24 px at `SM`), the chevron one step smaller, no shadow, on a fade 40 to 64 px wide.
+**The limits across a view.** The unit holds none of its own.
 
 **The index by value.**
 
@@ -2681,13 +2711,13 @@ A scroll area is chosen by the way what it holds runs past a place of fixed size
 | `direction` | `VERTICAL` | a long list. It is the unit's own default |
 | `direction` | `HORIZONTAL` · `BOTH` | a wide row; a large sheet |
 
-#### The choice table of `DSSurface`
+#### The choice table of `DSBox`
 
-A surface is chosen by how strongly a band of a page stands apart from the page, and in which hue. What stands on it reads its fill.
+A box is chosen by how strongly a band of a page stands apart from the page, and in which hue. What stands on it reads its fill.
 
 **The cases**, read from the top; the first that matches wins.
 
-| The band is | Where it stands | `color` | `strength` | `painted` | The page writes | Rule |
+| The band is | Where it stands | `look.color` | `look.strength` | `painted` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- |
 | a hero band in the brand's soft tint | the top of a site's page | `PRIMARY` | `SUBTLE` (the unit's) | left out | the colour | this table |
 | a band that sets a part apart in the neutral greys | a band of a page | `DEFAULT` (the unit's) | `SUBTLE` (the unit's) | left out | nothing | this table |
@@ -2702,13 +2732,16 @@ A surface is chosen by how strongly a band of a page stands apart from the page,
 
 | Prop | Value | Its cases |
 | --- | --- | --- |
-| `color` | `DEFAULT` | a neutral band. It is the unit's own default |
-| `color` | `PRIMARY` | a hero band; a closing call |
-| `color` | `BASE` | a band on the page's own surface |
-| `strength` | `SUBTLE` | a soft band. It is the unit's own default |
-| `strength` | `QUIET` · `SOLID` | a band a step stronger; a closing call |
+| `look.color` | `DEFAULT` | a neutral band. It is the unit's own default |
+| `look.color` | `PRIMARY` | a hero band; a closing call |
+| `look.color` | `BASE` | a band on the page's own surface |
+| `look.strength` | `SUBTLE` | a soft band. It is the unit's own default |
+| `look.strength` | `QUIET` · `SOLID` | a band a step stronger; a closing call |
 | `painted` | `DARK` | a band that stays dark in either mode |
 | `painted` | `LIGHT` | a band that stays light in either mode, such as a sheet of paper |
+| `look.color` | `CUSTOM` | a band in a colour a person chose, with `look.customColor` (`RULE.SUPPORT.SURFACE.382` · GUIDE) |
+| `look.opacity` | `TRANSLUCENT` | a band that lets the page behind it show through, frosted |
+| `look.pattern` | `DOTS` · `LINES_HORIZONTAL` · `LINES_VERTICAL` · `LINES_DIAGONAL` · `GRID` · `GRID_DIAGONAL` · `TRIANGLES` · `HEXAGONS` · `CROSSES` | a band with a quiet texture behind its words; `NONE` is the unit's own default |
 
 ### Media
 
@@ -2720,7 +2753,7 @@ An icon is chosen by what it says, and it is sized and toned by the words it sta
 
 | The icon | Where it stands | `color` | `tone` | `scaleSize` | `motion` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| names what the words beside it are about | beside a title or a label | left out | the tone of the words beside it | the step of the words beside it, as what stands beside what states | left out | the icon and the scale size | this table |
+| names what the words beside it are about | beside a title or a label | left out | the tone of the words beside it | the step of the words beside it, as [what stands beside what](#what-stands-beside-what) states | left out | the icon and the scale size | this table |
 | says a state: a check passed, a warning | beside the words of that state | the state's hue, as a badge gives it | left out | the step of the words beside it | left out | the icon, the colour and the scale size | `RULE.SUPPORT.SURFACE.369` |
 | marks a thing a person coloured, such as a type of their own | beside its name | `CUSTOM`, with `customColor` | left out | the step of the name beside it | left out | the icon and the colour | `RULE.SUPPORT.SURFACE.382` |
 | moves with what holds it: a back arrow, a chevron that turns | inside its holder | left out | left out | the holder's | by its meaning | the motion | `RULE.SUPPORT.SURFACE.201` |
@@ -2737,9 +2770,9 @@ An icon is chosen by what it says, and it is sized and toned by the words it sta
 | `color` | `CUSTOM` | a thing a person coloured, with `customColor` (`RULE.SUPPORT.SURFACE.382` · GUIDE) |
 | `color` | `PRIMARY` | no case written yet: an icon in the brand is the app's own mark, a `DSMark` (`RULE.SUPPORT.SURFACE.387` · GUIDE) |
 | `tone` | `DEFAULT` · `QUIET` · `MUTED` · `SUBTLE` | the tone of the words beside it; a bare icon of an item line draws muted (`RULE.SUPPORT.SURFACE.304` · MUST · skill:spn-surface/design) |
-| `tone` | `INVERSE` | the place's: an icon on a painted fill takes the fill's text, as `DSSurface` paints it |
+| `tone` | `INVERSE` | the place's: an icon on a painted fill takes the fill's text, as `DSBox` paints it |
 | `scaleSize` | `XXS` to `XXL5` | the step of the words beside it. `MD` is the unit's own default |
-| `motion` | `NUDGE_UP` to `LIFT` | by the icon's meaning, as the motion of an icon gives it (`RULE.SUPPORT.SURFACE.201` · MUST · skill:spn-surface/design) |
+| `motion` | `NUDGE_UP` to `LIFT` | by the icon's meaning, as [the motion of an icon](#motion-of-an-icon) gives it (`RULE.SUPPORT.SURFACE.201` · MUST · skill:spn-surface/design) |
 
 #### The choice table of `DSEmbed`
 
@@ -2763,18 +2796,18 @@ An embedded page is chosen by the page it shows, and it follows the app's mode u
 
 #### The choice table of `DSImage`
 
-A picture is chosen by what it shows: its shape is the picture's own aspect, and its width the step of the place it fills.
+A picture is chosen by what it shows: its ratio is the frame it stands in, its shape the corners of that frame, and its width the step of the place it fills.
 
 **The cases**, read from the top; the first that matches wins.
 
-| The picture is | Where it stands | `shape` | `widthStep` | The page writes | Rule |
-| --- | --- | --- | --- | --- | --- |
-| a product's picture in a card | the top of a card | `SQUARE` | left out: the card's width | the picture and the shape | this table |
-| a photo or a scene in a band or a card | a band or a card | `FILM` | left out | the shape | this table |
-| a band's picture or a still of a video | a band of a site | `WIDE` | the step of the band's column | the shape and the width | this table |
-| a picture shown at its own shape, such as a diagram | a part of a page | `NONE` | the step that fits it | the width | this table |
-| a person's picture standing alone, such as on a profile | a head | `CIRCLE` | the step of the head | the shape | this table |
-| a person beside their name | — | not this unit: a `DSAvatar` | — | — | this table |
+| The picture is | Where it stands | `ratio` | `shape` | `widthStep` | The page writes | Rule |
+| --- | --- | --- | --- | --- | --- | --- |
+| a product's picture in a card | the top of a card | `SQUARE` | left out | left out: the card's width | the picture and the ratio | this table |
+| a photo or a scene in a band or a card | a band or a card | `FILM` | left out | left out | the ratio | this table |
+| a band's picture or a still of a video | a band of a site | `WIDE` | left out | the step of the band's column | the ratio and the width | this table |
+| a picture shown at its own shape, such as a diagram | a part of a page | `ORIGINAL` | left out | the step that fits it | the width | this table |
+| a person's picture standing alone, such as on a profile | a head | `SQUARE` | `CIRCLE` | the step of the head | the ratio and the shape | this table |
+| a person beside their name | — | not this unit: a `DSAvatar` | — | — | — | this table |
 
 **The limits across a view.** The unit holds none of its own.
 
@@ -2782,8 +2815,11 @@ A picture is chosen by what it shows: its shape is the picture's own aspect, and
 
 | Prop | Value | Its cases |
 | --- | --- | --- |
-| `shape` | `NONE` · `FILM` · `WIDE` · `SQUARE` · `CIRCLE` | each by its case |
-| `widthStep` | `NONE` to `WIDTH_1280` | left out, the width of its place; else the step of the column it fills |
+| `ratio` | `ORIGINAL` · `WIDE` · `FILM` · `SQUARE` | each by its case |
+| `ratio` | `CLASSIC` · `PORTRAIT` · `TALL` · `STRIP` · `SHARE` · `CUSTOM` | the case is not written yet |
+| `shape` | `CIRCLE` | a person's picture standing alone |
+| `shape` | `ROUNDED` · `SQUARE` | left out takes the theme's rounded corners on a framed picture; the case of a sharp corner is not written yet |
+| `widthStep` | `NONE` to `LENGTH_1280` | left out, the width of its place; else the step of the column it fills |
 
 ### Navigation
 
@@ -2815,7 +2851,7 @@ A link is chosen by where it stands. Among words it takes the brand's colour and
 | `color` | `CUSTOM` | ignored: a link takes no `customColor` |
 | `tone` | `DEFAULT` · `MUTED` · `QUIET` | left out, the colour's own; `MUTED` the links of a site's footer, `QUIET` the footer's headings |
 | `tone` | `SUBTLE` | no case written yet: the faintest tone is for marks that are not words |
-| `tone` | `INVERSE` | the place's: a link on a painted fill takes the fill's text, as `DSSurface` paints it |
+| `tone` | `INVERSE` | the place's: a link on a painted fill takes the fill's text, as `DSBox` paints it |
 | `underline` | `SOLID` | a link in a paragraph a person reads through |
 | `underline` | `DOTTED` · `DASHED` | no case written yet: a dotted line marks a word a tooltip explains, which a `DSText` draws |
 | `size` | `XS` to `XL` | the place's |
@@ -2828,11 +2864,11 @@ A bar at the side is chosen by whether it is the app's navigation, at the edge o
 
 **The cases**, read from the top; the first that matches wins.
 
-| The bar is | Where it stands | `placement` | `side` | `size` | The page writes | Rule |
+| The bar is | Where it stands | `isFullHeight` | `side` | `size` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- |
-| an app's rail, its account at the end | the edge of the screen | `EDGE` (the unit's) | `LEFT` (the unit's) | the place's | nothing: the layout places it | this table |
-| the sections of a settings page | a column of the page | `INLINE` | `LEFT` (the unit's) | the place's | the placement | this table |
-| a page's own tools, at its end, such as an editor's panels | the end of the page | `INLINE` | `RIGHT` | the place's | the placement and the side | this table |
+| an app's rail, its account at the end | the edge of the screen | `isFullHeight` `true` (the unit's) | `START` (the unit's) | the place's | nothing: the layout places it | this table |
+| the sections of a settings page | a column of the page | `isFullHeight` `false` | `START` (the unit's) | the place's | `isFullHeight` | this table |
+| a page's own tools, at its end, such as an editor's panels | the end of the page | `isFullHeight` `false` | `END` | the place's | `isFullHeight`; `side` is read by a full-height bar only, so a column stands where the page puts it | this table |
 
 **The limits across a view.** The unit holds none of its own.
 
@@ -2840,10 +2876,10 @@ A bar at the side is chosen by whether it is the app's navigation, at the edge o
 
 | Prop | Value | Its cases |
 | --- | --- | --- |
-| `placement` | `EDGE` | an app's rail. It is the unit's own default |
-| `placement` | `INLINE` | a column of a page |
-| `side` | `LEFT` | the navigation. It is the unit's own default |
-| `side` | `RIGHT` | a page's own tools at its end |
+| `isFullHeight` | `true` | an app's rail. It is the unit's own default |
+| `isFullHeight` | `false` | a column of a page |
+| `side` | `START` | the navigation. It is the unit's own default |
+| `side` | `END` | a page's own tools at its end |
 | `size` | `XS` to `XL` | the place's |
 
 #### The choice table of `DSMenubar`
@@ -2854,7 +2890,7 @@ A menubar is chosen by an editor's menus in a row, each opening its own list, su
 
 | The menus are | Where they stand | `authzDenied` | `size` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- |
-| an editor's menus | over what it edits | `HIDE` (the unit's) | the place's | the nodes | this table |
+| an editor's menus | over what it edits | `HIDE` (the unit's) | the place's | the entries | this table |
 | menus a person may not use, shown so they know they exist | over what it edits | `DISABLE` | the place's | the denial | this table |
 | a row's actions | — | not this unit: a `DSDropdownMenu` | — | — | `RULE.SUPPORT.SURFACE.390` |
 
@@ -2878,8 +2914,8 @@ A menu is chosen by the actions it holds behind one trigger, and it opens where 
 
 | The menu holds | Where it stands | `placement` | `authzDenied` | `size` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- |
-| a row's or a header's other actions, behind "⋯" | the end of the row or the header | `BOTTOM_RIGHT` | `HIDE` (the unit's) | the place's | the nodes and the placement | `RULE.SUPPORT.SURFACE.390` |
-| an app's menus at the start of its bar | the start of a bar | `BOTTOM_LEFT` (the unit's) | `HIDE` (the unit's) | the place's | the nodes | this table |
+| a row's or a header's other actions, behind "⋯" | the end of the row or the header | `BOTTOM_RIGHT` | `HIDE` (the unit's) | the place's | the entries and the placement | `RULE.SUPPORT.SURFACE.390` |
+| an app's menus at the start of its bar | the start of a bar | `BOTTOM_LEFT` (the unit's) | `HIDE` (the unit's) | the place's | the entries | this table |
 | the account or the organization of a rail | the foot or the head of a rail | `RIGHT`, or the rail's side | `HIDE` (the unit's) | the place's | the placement | this table |
 | actions a person may not take, shown so they know they exist | any of the above | the case's | `DISABLE` | the place's | the denial | this table |
 
@@ -2925,7 +2961,7 @@ A context menu is chosen by the actions of a thing a person presses with the rig
 
 | It holds | Where it stands | `placement` | `size` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- |
-| a file's or a row's actions | where the person pressed | `LEFT` (the unit's) | the place's | the nodes | this table |
+| a file's or a row's actions | where the person pressed | `START` (the unit's) | the place's | the entries | this table |
 | the same, near the end of the screen | where the person pressed | `RIGHT` | the place's | nothing: the unit turns to the side with room | this table |
 
 **The limits across a view.** The unit holds none of its own.
@@ -2934,7 +2970,7 @@ A context menu is chosen by the actions of a thing a person presses with the rig
 
 | Prop | Value | Its cases |
 | --- | --- | --- |
-| `placement` | `LEFT` · `RIGHT` | the room the trigger leaves: the side named where there is room, else the one opposite; the unit turns to the side with room. `LEFT` is the unit's own default |
+| `placement` | `START` · `END` | the room the trigger leaves: the side named where there is room, else the one opposite; the unit turns to the side with room. `START` is the unit's own default |
 | `size` | `XS` to `XL` | the place's |
 
 #### The choice table of `DSTooltip`
@@ -2983,21 +3019,25 @@ A hover card is chosen by a person or a record shown whole over its name.
 
 Words are chosen by what they are to the person reading. Their step says how large and how heavy they are, and their tone how far they stand back. A title of a box is an item line in its header, and not a `DSText`.
 
+**The text ladder.** Words take one of three ranks, and their tone says which. **Normal**, `DEFAULT` and so left out, names a thing: a title, a heading, a value, the cell that names a row's item. **Description**, `QUIET`, is what a person reads about it: a description under its title, and every word read on a reading page, a content page's paragraph, a table cell's words and a Markdown text. **Further**, `MUTED`, stands beside it: a fact, a fact's key, a label, a column's head. A note that stands back from what it notes, and a mark between facts, take `SUBTLE`. A description under its title is set apart by one step of size as well, and never by a lighter tone. A unit picks its words' rank from this ladder, and a page never picks a grey by eye.
+
 **The cases**, read from the top; the first that matches wins.
 
 | The words are | Where they stand | `typography` | `color` | `tone` | `format` | `underline` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| words a person reads on a reading page: a content page's paragraph, a table cell's words, a Markdown text | a content page's body, a box on it, a cell | the step of the place's reading size | left out | `QUIET` | left out | left out | the step and the tone | this table |
 | a paragraph a person reads | the content of a page or of a part | `CONTENT_MD` | left out | left out: the body's | left out | left out | the step | `RULE.SUPPORT.SURFACE.103` |
 | words a person scans down a list: a line of a row, a cell, a card's body | a row, a cell, a card | `CONTENT_SM` | left out | left out: the body's | left out | left out | the step | `RULE.SUPPORT.SURFACE.103` |
 | a label a person reads to learn what a value is, or a fact | beside its value, among facts | `CONTENT_SM` | left out | `MUTED` | left out | left out | the step and the tone | `RULE.SUPPORT.SURFACE.166` |
 | a description that stands a step back under a title the page draws itself | under the title | the step of its level | left out | `QUIET` | left out | left out | the step and the tone | `RULE.SUPPORT.SURFACE.143` |
 | a note that stands back from what it notes: a line under a list, the time or the person beside an entry, a site's fine print | under or beside what it notes | `CONTENT_SM`, or `CONTENT_XS` for fine print | left out | `SUBTLE` | left out | left out | the step and the tone | this table |
-| a title the page draws itself, where no box gives one: a group of a form, a name in a step | over what it names | `TITLE_SM` to `TITLE_LG`, by its level | left out | left out | left out | left out | the step | `RULE.SUPPORT.SURFACE.103` |
-| a display heading: a site's band, a home's greeting | the head of a band | `HEADING_LG` and up, as the site container kinds give it | left out | left out | left out | left out | the step | `RULE.SUPPORT.SURFACE.103` |
+| a title the page draws itself, where no box and no group head gives one: a name in a step | over what it names | `TITLE_SM` to `TITLE_LG`, by its level | left out | left out | left out | left out | the step | `RULE.SUPPORT.SURFACE.103` |
+| a display heading: a site's band, a home's greeting | the head of a band | `HEADING_LG` and up, as the container kinds give it | left out | left out | left out | left out | the step | `RULE.SUPPORT.SURFACE.103` |
 | a sentence that reports a state: a count gone wrong, a check that passed | in the part it reports on | the place's step | `ERROR` or `SUCCESS`, the hue a badge gives the state | left out | left out | left out | the step and the colour | `RULE.SUPPORT.SURFACE.369` |
 | a short label over a title that the site's look sets in capitals | over the title | `CONTENT_XS` | left out | `MUTED` | `UPPERCASE` | left out | the step, the tone and the format | this table |
 | a word a tooltip explains: a term, an abbreviation | in a line of words | the line's step | left out | left out | left out | `DOTTED` | the underline | this table |
 | a link among words | — | not words: a `DSLink` | — | — | — | — | — | `RULE.SUPPORT.SURFACE.294` |
+| the head of a group: in a form, a card, a popover or a builder | over the group | not words: a `DSItem` at `GROUP` | — | — | — | — | — | `RULE.SUPPORT.SURFACE.693` |
 
 **The limits across a view.** The words hold none of their own.
 
@@ -3005,7 +3045,7 @@ Words are chosen by what they are to the person reading. Their step says how lar
 
 | Prop | Value | Its cases |
 | --- | --- | --- |
-| `typography` | `HEADING_XXL5` to `HEADING_XXS` | a display heading, at the step the site patterns or the level's title give |
+| `typography` | `HEADING_XXL5` to `HEADING_XXS` | a display heading, at the step the container kinds or the level's title give |
 | `typography` | `TITLE_XXL5` to `TITLE_XXS` | a title the page draws itself, at its level's step |
 | `typography` | `CONTENT_XXL5` to `CONTENT_XXS` | words, by their place: `CONTENT_MD` a paragraph, `CONTENT_SM` a line of a row, a label and a note, `CONTENT_XS` fine print |
 | `color` | `DEFAULT` | left out, the body's colour |
@@ -3013,10 +3053,10 @@ Words are chosen by what they are to the person reading. Their step says how lar
 | `color` | `PRIMARY` | no case written yet: words in the brand's colour read as a link, and a link fits a `DSLink` |
 | `color` | `CUSTOM` | no case written yet: a colour a person chose fits a badge (`RULE.SUPPORT.SURFACE.382` · GUIDE) or `DSColorView` |
 | `tone` | `DEFAULT` | left out, the body's tone. It is the unit's own default |
-| `tone` | `QUIET` | a description a step back (`RULE.SUPPORT.SURFACE.143` · MUST · skill:spn-surface/design) |
+| `tone` | `QUIET` | a description a step back (`RULE.SUPPORT.SURFACE.143` · MUST · skill:spn-surface/design); every word read on a reading page |
 | `tone` | `MUTED` | a label, a fact; a short label over a title (`RULE.SUPPORT.SURFACE.166` · MUST · skill:spn-surface/design) |
 | `tone` | `SUBTLE` | a note that stands back from what it notes |
-| `tone` | `INVERSE` | the place's: words on a painted fill take the fill's own text, as `DSSurface` paints it |
+| `tone` | `INVERSE` | the place's: words on a painted fill take the fill's own text, as `DSBox` paints it |
 | `format` | `UPPERCASE` | a short label over a title that the site's look sets in capitals |
 | `format` | `LOWERCASE` · `CAPITALIZE` | no case written yet: words keep the case their translation gives them, and a language's capitals are its own |
 | `underline` | `DOTTED` | a word a tooltip explains |
@@ -3216,10 +3256,10 @@ This ref states which components exist, in which group, and what every one must 
 | `RULE.SUPPORT.SURFACE.125` | a table marks the row in view, with the band and `aria-current` of a chosen row of a list, apart from the rows a person ticks. It is a MAY |
 | `RULE.SUPPORT.SURFACE.126` | the order a table takes its stripes and its hover in: its own prop, else the theme |
 | `RULE.SUPPORT.SURFACE.130` | the picture of an item line is data of one kind, the item owns its size, and the item line takes no `startIcon` |
-| `RULE.SUPPORT.SURFACE.131` | the item line takes what stands at its end as `endNode`, a node outside the link of the line |
+| `RULE.SUPPORT.SURFACE.131` | the item line takes the record's own extra as `afterNode`, a node after the words and outside the link of the line |
 | `RULE.SUPPORT.SURFACE.132` | a row of a list holds plain words, a line of facts through `DSItemFacts`, or an item line, and takes no `facts` of its own |
 | `RULE.SUPPORT.SURFACE.133` | the pager arranges itself by the width of its own place, and where its parts stand |
-| `RULE.SUPPORT.SURFACE.135` | the description stands directly under the title, and the line of facts 4 pixels under whatever is above it |
+| `RULE.SUPPORT.SURFACE.135` | the description stands directly under the title, and the line of facts 2 pixels under whatever is above it |
 | `RULE.SUPPORT.SURFACE.136` | the badge of an avatar is about a third of the avatar and its dot about a quarter, by scale size |
 | `RULE.SUPPORT.SURFACE.143` | the title of a group takes the quiet tone, and so does the description of an item but at `INLINE` |
 | `RULE.SUPPORT.SURFACE.166` | the description of an item is quiet at every level but `INLINE`, and facts are muted |
@@ -3238,7 +3278,7 @@ This ref states which components exist, in which group, and what every one must 
 | `RULE.SUPPORT.SURFACE.195` | a field carries no space around it, whoever places the fields spaces them, and the compound fields of the design system stack theirs 8 px apart |
 | `RULE.SUPPORT.SURFACE.191` | `DSAccordionGroup` may be controlled with `expandedKeys`; that an accordion's head is one line, its title, and that an accordion fits a settings form while a task form uses one scroll or steps, is advice |
 | `RULE.SUPPORT.SURFACE.192` | a partner paints one panel, card or card widget with a class of their own, and the class sets the block's paint tokens `--surface-fill`, `--surface-translucent-fill` and `--surface-blur` and nothing else |
-| `RULE.SUPPORT.SURFACE.199` | the surface a block stands on is one value, a colour and a strength, carried by context and read by tokens; `DSSurface` puts a block on a fill, `painted` stands it on a picture, and a popup sets the page's surface again |
+| `RULE.SUPPORT.SURFACE.199` | the surface a block stands on is one value, colour and strength, carried by context and read by tokens |
 | `RULE.SUPPORT.SURFACE.190` | every overlay takes its width from one scale, `extent`, `XS` 320 px to `XL` 720, and its padding from `size`; a sheet and a drawer default to `MD`, a dialog to `XL` |
 | `RULE.SUPPORT.SURFACE.201` | the surface moves by one set of tokens, a role for each kind of unit, icon motions moved only by their holder, and one reduced-motion rule |
 | `RULE.SUPPORT.SURFACE.204` | a row that scrolls sideways is `DSHScroll`, its arrows sized from its size and standing on the ground the row stands on, or on a scrim over a picture |
@@ -3248,7 +3288,7 @@ This ref states which components exist, in which group, and what every one must 
 | `RULE.SUPPORT.SURFACE.215` | `DSTabs` are lifted only where `raised` asks, with no default, and read no card or panel look |
 | `RULE.SUPPORT.SURFACE.216` | `DSItem` stands vertically when `orientation` is `VERTICAL`, the picture on top and the end node at the top end, and `DSItemCard` holds it as it is |
 | `RULE.SUPPORT.SURFACE.218` | the tabs of `SWITCH` and `PILL` may stand without their bar with `grouped={false}`, `true` when unset and ignored by `LINE`, the open tab's fill alone marking it |
-| `RULE.SUPPORT.SURFACE.219` | a page may align the end node of a `DSItem` with `endAlign` (`TOP`, `CENTER`, `BOTTOM`), unset leaving a line centred and a vertical item at the top end |
+| `RULE.SUPPORT.SURFACE.219` | a page may align the `afterNode` of a `DSItem` at `END` with `afterAlign` (`TOP`, `CENTER`, `BOTTOM`), unset leaving a line centred and a vertical item at the top end |
 | `RULE.SUPPORT.SURFACE.220` | `DSTabs` raised only lifts, with a soft shadow and no colour, and `LINE` ignores it; the bar of `SWITCH` and `PILL` takes the navigation's colour; every tab of a vertical `PILL` is fully rounded |
 | `RULE.SUPPORT.SURFACE.223` | an item line at `INLINE` with a title and facts and no description draws its facts on the title's line after a dot ("v3 · Draft"), the title cut before the facts |
 | `RULE.SUPPORT.SURFACE.228` | superseded: a vertical item line spaces its description and its facts by its level; the words are now set alike in either orientation (`RULE.SUPPORT.SURFACE.272` · MUST · skill:spn-surface/design) |
@@ -3294,7 +3334,7 @@ This ref states which components exist, in which group, and what every one must 
 | `RULE.SUPPORT.SURFACE.435` | the library draws coverage and not combinations: each value once, and case props on different parts sharing a cell |
 | `RULE.SUPPORT.SURFACE.436` | a unit's usage is one primary use at the width one cell of its row takes, in light and in dark, and a `PAGE` unit's stands in a 1,440 screen frame |
 | `RULE.SUPPORT.SURFACE.437` | every prop of a unit is sorted into exactly one category, written in the library column, and the category decides its section, its subsection and its cell |
-| `RULE.SUPPORT.SURFACE.425` | a unit has its pages in one order, Overview, Main, Playground, a page for each type, its scenario pages, then Screens, each only when the unit has something for it, and none a unit has is dropped |
+| `RULE.SUPPORT.SURFACE.425` | a unit has its pages in one order, Overview, Main, a page for each type, its scenario pages, then Screens, each only when the unit has something for it, and none a unit has is dropped, and its Playground has no entry in the sidebar and is opened from the Props section |
 | `RULE.SUPPORT.SURFACE.426` | the Main page holds its sections in one order, each in one format, with the width of a cell read from the unit's place and an empty section never drawn |
 | `RULE.SUPPORT.SURFACE.427` | the States section has its groups in one order, Interaction, Value, Open, Availability and Task, and one name for each state |
 | `RULE.SUPPORT.SURFACE.428` | the Overview, the Playground, a type page, a scenario page and Screens hold fixed sections and subsections |
@@ -3315,7 +3355,7 @@ This ref states which components exist, in which group, and what every one must 
 | `RULE.SUPPORT.SURFACE.398` | a rule about how a page uses a prop is written as guidance with its cases: no `never` value, no `MUST`, and no check refuses it |
 | `RULE.SUPPORT.SURFACE.409` | each step of a flow usually draws every task state its task can reach, and the joins between pages hold what the patterns hold on one page. It is advice |
 | `RULE.SUPPORT.SURFACE.308` | a stepper is `DSStepper`, a block of Navigation drawn from data, whose steps take a task state given by the page or following from the open step |
-| `RULE.SUPPORT.SURFACE.310` | a bare icon of an item line is drawn at the size of its level, 32, 24, 18, 14, 14 and 12px from `PAGE` to `INLINE` |
+| `RULE.SUPPORT.SURFACE.310` | a bare icon of an item line stands in the box a mark takes beside the words, at the size of its level, 32, 24, 18, 14, 14 and 12px from `PAGE` to `INLINE`, beside a title alone and as a mark with no plate beside more, and over or under the words at its own size with no box |
 | `RULE.SUPPORT.SURFACE.311` | a carousel marks every slide that is not in view `inert` and `aria-hidden` |
 | `RULE.SUPPORT.SURFACE.314` | `DSStepper` takes `pageLevel` as the tabs do, at all six levels, `size` replacing only the size of the place, and a step's words following the size as a tab's label does |
 | `RULE.SUPPORT.SURFACE.315` | the tabs and the stepper step one size for each page level, `PAGE` three up, `CONTAINER` two, `WIDGET` one, `GROUP` and `CONTENT` none and `INLINE` one down, held at `XS` and `XL` |
@@ -3367,7 +3407,7 @@ This ref states which components exist, in which group, and what every one must 
 | `RULE.SUPPORT.SURFACE.622` | a page whose head stands in no box opens with `DSPageHead`, and every way back, of a page head, a panel header or a page frame on a phone, is one row above the title line: a link with an arrow and the words of where it leads, Back where none are given |
 | `RULE.SUPPORT.SURFACE.623` | a page frame places its parts and nothing else: it gives no padding and no size to what fills a slot, `fullHeight` makes each part as tall as the frame with a panel scrolling its own content, `attached` joins panels into one surface and is never given where a slot holds cards, and a frame folds by its own width, never by the device alone |
 | `RULE.SUPPORT.SURFACE.624` | `DSItem` is an item line and knows nothing of navigation: the way back is the head's, never the item's |
-| `RULE.SUPPORT.SURFACE.626` | `DSPageLevel` gives a level, a part and `flush` to what it holds and lays out nothing, as `DSSurface` gives a surface; a head is laid out by `DSPageHead` or by its box's own head, and the `HEADER` layout stays one major version, deprecated |
+| `RULE.SUPPORT.SURFACE.626` | `DSPageLevel` gives a level, a part and `flush` to what it holds and lays out nothing, as `DSBox` gives a surface; a head is laid out by `DSPageHead` or by its box's own head, and the `HEADER` layout stays one major version, deprecated |
 | `RULE.SUPPORT.SURFACE.627` | a new unit's props start from its nearest units' props: a field a neighbour has is reused whole, and a proposal lists the neighbours it read and names each new field it could not reuse |
 
 ## Proof

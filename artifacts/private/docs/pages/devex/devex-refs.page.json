@@ -1,0 +1,801 @@
+{
+  "code": "DEVEX_REFS",
+  "slug": "refs",
+  "status": "PUBLISHED",
+  "name": "Refs",
+  "mtype": "SEAT",
+  "categoryCode": "DEVEX",
+  "language": "en-US",
+  "title": "Refs",
+  "description": "A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read.",
+  "keywords": [
+    "ref",
+    "spn:restates",
+    "seen",
+    "hash",
+    "drift",
+    "unstamped"
+  ],
+  "subtitle": "A copy of a rule that says the moment it has fallen behind.",
+  "readers": [
+    "Editor",
+    "Architect"
+  ],
+  "lenses": [
+    "VOICE",
+    "ARCHITECT"
+  ],
+  "variant": "CONSTRUCT",
+  "docStatus": "PLANNING",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/01-devex/06-refs.md",
+      "seen": "3da5f7fda8e349b938d8e1af906d3e551eb011d9"
+    },
+    {
+      "path": "docs/03-behaviors/01-devex/06-refs.md",
+      "seen": "b11e88a9a92035d6d616c92948af2894d075df7a"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read. Read this page before you write a new ref, or when a drift check tells you one has fallen behind. It explains how the hash lets a run report a chapter that moved, and the three ways a restatement can fail to be comparable at all."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A citation nobody checks is a promise nobody keeps. The chapter it names moves on, the words copied from it quietly stop being true, and nobody finds out until it matters. A ref is how this repository keeps that promise: the hash lets a run say "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "this chapter moved since I copied it",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A ref exists because a reader may hold the plugins and never hold the book. It is a copy, made deliberately, under a stamp. It adds no rule; where a ref and its chapter disagree, the chapter wins and the ref is rewritten."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This construct realizes the book's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "01-devex/02-agent/04-plugins"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "terms",
+        "level": 2,
+        "text": "Terms"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Term"
+          },
+          {
+            "code": "c2",
+            "title": "Contract term"
+          },
+          {
+            "code": "c3",
+            "title": "What it means"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "a ref"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "a markdown file under a plugin's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "refs/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", restating part of the foundation book for a reader who cannot open it"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "the block"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn:restates"
+                }
+              ]
+            },
+            {
+              "text": "a comment at the top of that file, holding strict JSON, naming what the file restates"
+            }
+          ],
+          [
+            {
+              "text": "a stamp"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "Citation"
+                }
+              ]
+            },
+            {
+              "text": "one entry of the block — a chapter's path, an optional section, and the hash last read there"
+            }
+          ],
+          [
+            {
+              "text": "the hash"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "seen"
+                }
+              ]
+            },
+            {
+              "text": "eight characters over the cited text, with trailing spaces and surrounding blank lines removed"
+            }
+          ],
+          [
+            {
+              "text": "drift"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "a stamp whose hash no longer matches the chapter's text today"
+            }
+          ],
+          [
+            {
+              "text": "a source line"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "a file's own prose naming what it restates; it is read beside the block, and an omission from the block is a finding"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "model",
+        "level": 2,
+        "text": "Model"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The hash is taken once, when the copy is made: a chapter is copied into the restatement, the restatement carries a stamp, and the drift run reads the stamp. Everything afterwards is a comparison."
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The stamp stands between the copy and the drift run, which is what lets a run name the chapter that moved.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"a chapter\", \"note\": \"the rule's one home, in the foundation book\" },\n    { \"id\": \"b\", \"label\": \"the restatement\", \"note\": \"the copy a reader with no book checkout can read\" },\n    { \"id\": \"c\", \"label\": \"the stamp\", \"note\": \"a path, an optional section, and the hash last seen\" },\n    { \"id\": \"d\", \"label\": \"the drift run\", \"note\": \"re-reads the chapter today and compares the hash\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"copied into\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"carries\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"read by\" }\n  ] }"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The comparison needs both trees, so it runs where the book is checked out beside the plugins, and answers with one clean line anywhere else."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "parts",
+        "level": 2,
+        "text": "Parts"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "folder-mirror-the-folder-mirrors-the-book-and-holds-nothing-else",
+        "level": 3,
+        "text": "Folder mirror — The folder mirrors the book, and holds nothing else"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A ref's path says which part of the book it restates, so "
+          },
+          {
+            "mtype": "CODE",
+            "text": "refs/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " reads as a map of the chapters a plugin's readers need rather than as a pile of documents. Material that restates no chapter — a procedure a skill loads, a list of steps — is not a ref and does not belong there, whatever it happens to be about."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "the-block-the-block-and-what-it-holds",
+        "level": 3,
+        "text": "The block — The block, and what it holds"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A comment carrying strict JSON: a list of chapters, each with a path, an optional section, and its hash; and optionally a list of register rows the file also depends on. It sits at the top of the file, in the position a document's metadata block would take, and a ref carries this rather than that. A skill's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "SKILL.md"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " is the one exception: its frontmatter comes first and the block right after it, because a skill that opens with anything else is never offered to the session ("
+          },
+          {
+            "mtype": "LINK",
+            "text": "Skills",
+            "href": "page:DEVEX_SKILLS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ")."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "stamp-precision-a-stamp-is-as-precise-as-the-sentence-it-replaces",
+        "level": 3,
+        "text": "Stamp precision — A stamp is as precise as the sentence it replaces"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Name a section and the hash covers that heading's own text; name only a path and it covers the whole file. The reason is measurable. One concept file runs to thousands of lines and many restatements cite it, so hashing the whole file re-stamps a viewpoint every time anything else in it moves — and a finding that is usually wrong teaches people to stop reading the run."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "hash-ignores-what-the-hash-ignores-and-what-it-does-not",
+        "level": 3,
+        "text": "Hash ignores — What the hash ignores, and what it does not"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Trailing spaces and the blank lines around the cited text are invisible to a reader, so a change to them is not a change to the rule. Everything else counts, a reordering included, because a list of rules whose order changed is a list a restatement may now state wrongly."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "shared-parser-the-parser-lives-once-because-two-checks-read-it",
+        "level": 3,
+        "text": "Shared parser — The parser lives once because two checks read it"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Comparing the foundation's own restatements inside one repository and comparing this repository's restatements against a book are different questions with the same parser. Writing that parser twice would be the defect this construct exists to stop, inside the instrument meant to catch it. So it is a library file, and neither check owns it."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "block-credit-a-block-used-to-get-credit-for-what-it-left-out",
+        "level": 3,
+        "text": "Block credit — A block used to get credit for what it left out"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A check that walks only the block can validate only what the file declared, so a source named in the file's own prose and omitted from the block was unreachable rather than unstamped, and both runs printed green over it. The check now reads the file's own source line and compares it against the block. The comparison is loose in one direction only: a name in prose counts as declared when some declared path contains it."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "restatement-failures-three-ways-a-restatement-fails-and-they-are-not-the-same-finding",
+        "level": 3,
+        "text": "Restatement failures — Three ways a restatement fails, and they are not the same finding"
+      },
+      {
+        "mtype": "CODE",
+        "language": "catalog",
+        "code": "Undeclared | prose naming a source the block leaves out, which no run can see\nUnstamped | a file saying what it restates and carrying no block at all, so nothing machine-readable exists to compare\nUnread | a name no check can resolve to a file, which is an under-report rather than a hidden fault"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Follow one file through the checks. A file that says what it restates is asked its questions in turn. Does it carry a block? If not, it is Unstamped. Does its prose name a source the block omits? If so, it is Undeclared. Does every name resolve to a file? If not, it is Unread. Only then do the checks compare the stamps. Each finding falls out at its own question, which is why they are separate findings and not one."
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"flowchart\",\n  \"caption\": \"A file reaches the comparison only after it has a block, names nothing the block leaves out, and every name resolves to a file.\",\n  \"boxes\": [\n    { \"id\": \"file\", \"label\": \"A file that says what it restates\", \"shape\": \"terminator\" },\n    { \"id\": \"block\", \"label\": \"Does it carry a block?\", \"shape\": \"decision\" },\n    { \"id\": \"unstamped\", \"label\": \"Unstamped\", \"note\": \"nothing machine-readable to compare\", \"shape\": \"terminator\" },\n    { \"id\": \"prose\", \"label\": \"Does its prose name a source the block omits?\", \"shape\": \"decision\" },\n    { \"id\": \"undeclared\", \"label\": \"Undeclared\", \"note\": \"no run can see it\", \"shape\": \"terminator\" },\n    { \"id\": \"resolve\", \"label\": \"Does every name resolve to a file?\", \"shape\": \"decision\" },\n    { \"id\": \"unread\", \"label\": \"Unread\", \"note\": \"an under-report, not a hidden fault\", \"shape\": \"terminator\" },\n    { \"id\": \"hash\", \"label\": \"Compare the stamps\", \"note\": \"stamped and current, or drifted\" }\n  ],\n  \"links\": [\n    { \"from\": \"file\", \"to\": \"block\" },\n    { \"from\": \"block\", \"to\": \"unstamped\", \"label\": \"no\" },\n    { \"from\": \"block\", \"to\": \"prose\", \"label\": \"yes\" },\n    { \"from\": \"prose\", \"to\": \"undeclared\", \"label\": \"yes\" },\n    { \"from\": \"prose\", \"to\": \"resolve\", \"label\": \"no\" },\n    { \"from\": \"resolve\", \"to\": \"unread\", \"label\": \"no\" },\n    { \"from\": \"resolve\", \"to\": \"hash\", \"label\": \"yes\" }\n  ] }"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "source-comments-a-source-comment-is-not-a-stamp",
+        "level": 3,
+        "text": "Source comments — A source comment is not a stamp"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Every script here opens with a line naming the chapter it restates. That line carries no hash, so nothing compares it. It is deliberate, and it means something narrower: a change is made in the chapter first and in the code second, in the same change."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "boundary",
+        "level": 2,
+        "text": "Boundary"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "This page answers what a restatement is, where one belongs in the folder, and how it stays honest. It does not answer what any chapter says — the chapter answers that, and a ref only ever repeats it under a stamp. It does not answer how a ref is delivered either, or when a reader loads one: a ref is loaded because something names it, and the thing naming it is a skill, a brief or a check."
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Owns"
+          },
+          {
+            "code": "c2",
+            "title": "Refuses"
+          },
+          {
+            "code": "c3",
+            "title": "Who owns that instead"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "the block, the stamp, what the hash covers, and the three ways a restatement stops being comparable"
+            },
+            {
+              "text": "whether the rule being restated is correct"
+            },
+            {
+              "text": "the foundation chapter the stamp names"
+            }
+          ],
+          [
+            {
+              "text": "that a bare source comment in code names a chapter and is not a stamp"
+            },
+            {
+              "text": "when a session reads a ref, and what names it"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Skills",
+                  "href": "page:DEVEX_SKILLS"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "LINK",
+                  "text": "Agents",
+                  "href": "page:DEVEX_AGENTS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that a ref adds no rule of its own"
+            },
+            {
+              "text": "a restatement whose subject is one reviewing viewpoint, and the brief handed it"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Agents",
+                  "href": "page:DEVEX_AGENTS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "that "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "refs/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " mirrors the book and holds nothing else"
+                }
+              ]
+            },
+            {
+              "text": "where material a skill loads for one realization lives instead"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Providers",
+                  "href": "page:DEVEX_PROVIDERS"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "binds",
+        "level": 2,
+        "text": "Binds"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Rule"
+          },
+          {
+            "code": "c2",
+            "title": "What it decides"
+          },
+          {
+            "code": "c3",
+            "title": "Weight"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "—"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "a file carrying a rule it does not own is a restatement, and the verb is "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "restates"
+                }
+              ]
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "04-discipline.md"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " § Restatement discipline"
+                }
+              ]
+            },
+            {
+              "text": "repetition is allowed only as a declared restatement, carrying its source and never a new rule"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "a ref that carries no block is unstamped, and a marker no tool reads is not a declaration"
+            },
+            {
+              "text": "MUST"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Try it:"
+      },
+      {
+        "mtype": "CODE",
+        "language": "sh",
+        "code": "spn-devex restates check"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 9 planned. Every row with its id, kind and tier is on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-devex behaviours",
+            "href": "/devex/behaviours#refs"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Who"
+          },
+          {
+            "code": "c2",
+            "title": "Can do"
+          },
+          {
+            "code": "c3",
+            "title": "And sees"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Partner / integrator",
+              "facts": []
+            },
+            {
+              "text": "read a standard in full with no book checkout",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The restatement carries the chapter's content, and the chapter is cited by name",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Editor",
+              "facts": []
+            },
+            {
+              "text": "be told when a chapter a copy depends on has moved",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The stamp is re-read against the chapter today, and a difference is reported per citation",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Editor",
+              "facts": []
+            },
+            {
+              "text": "cite one section without being re-flagged by the rest of a large file",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A stamp naming a section hashes that section alone",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Editor",
+              "facts": []
+            },
+            {
+              "text": "reformat a file's trailing space without tripping the comparison",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Trailing spaces and surrounding blank lines are removed before the hash is taken",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "reorder a list of rules and have the comparison notice",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "A reordering changes the hash, because a reordered list may now be restated wrongly",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Editor",
+              "facts": []
+            },
+            {
+              "text": "be caught naming a source in prose and leaving it out of the block",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The file's own source line is read and compared against what the block declares",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "tell an unstamped file from one that fell behind",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Undeclared, unstamped and unread are reported as different findings",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "have both comparisons read a block the same way",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "One parser is a library file, and neither check owns it",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "have the work map stay true as plugins move files",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Every row of the work map names a skill, a ref and a path that exist",
+              "facts": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -28,7 +28,7 @@ writeFileSync(join(icons, "zap.mjs"), `const __iconData = {\n  name: "zap",\n  n
 
 const svg = (body) => `<svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">\n${body}\n</svg>\n`;
 const section = (props, ...children) => ({ unit: "DSSectionContainer", props: { size: "LG", color: "BASE", ...props }, children });
-const hero = (props) => ({ unit: "DSFeature", props: { pageLevel: "PAGE", type: "SPLIT_END", title: "One foundation", mediaNode: { media: "plane.svg" }, ...props } });
+const hero = (props) => ({ unit: "DSFeature", props: { pageLevel: "PAGE", type: "SPLIT_END", title: "One foundation", media: { mtype: "CUSTOM", node: { media: "plane.svg" } }, ...props } });
 
 let n = 0;
 /** Runs the command on a spec and its drawings, and gives what it printed and its exit code. */
@@ -62,9 +62,9 @@ refused("[MKT.SCRIPTS.600] a drawing offered as an icon with other paths is refu
   "REFUSED icon-outside-set bolt.svg: its paths are not lucide-react 1.52.0's \"zap\"; the app's set is the only icon source");
 
 console.log("\n=== check page — a hero form its media does not call for");
-refused("[MKT.SCRIPTS.601] a scene in a split hero is refused", check(section({}, hero({ mediaNode: { media: "plane.svg", kind: "scene" } }), ), undefined),
+refused("[MKT.SCRIPTS.601] a scene in a split hero is refused", check(section({}, hero({ media: { mtype: "CUSTOM", node: { media: "plane.svg", kind: "scene" } } }), ), undefined),
   "REFUSED hero-form /sections[0]/children[0] DSFeature: a scene calls for type BACKDROP, the hero says SPLIT_END");
-passes("[MKT.SCRIPTS.601] a scene in a backdrop hero passes", check(section({}, hero({ type: "BACKDROP", mediaNode: { media: "plane.svg", kind: "scene" } }))));
+passes("[MKT.SCRIPTS.601] a scene in a backdrop hero passes", check(section({}, hero({ type: "BACKDROP", media: { mtype: "CUSTOM", node: { media: "plane.svg", kind: "scene" } } }))));
 
 console.log("\n=== check page — two emphases in one section");
 refused("[MKT.SCRIPTS.602] a primary band and a highlight in one section are refused", check(section({ color: "PRIMARY" }, { unit: "DSFeature", props: { pageLevel: "SECTION", highlight: true } })),
@@ -72,14 +72,14 @@ refused("[MKT.SCRIPTS.602] a primary band and a highlight in one section are ref
 passes("[MKT.SCRIPTS.602] one emphasis in the section passes", check(section({ color: "PRIMARY" }, { unit: "DSFeature", props: { pageLevel: "SECTION" } })));
 
 console.log("\n=== check page — media on the wrong level");
-refused("[MKT.SCRIPTS.601] a hero scene on a feature that is no hero is refused", check(section({}, { unit: "DSFeature", props: { pageLevel: "SECTION", mediaNode: { media: "plane.svg", kind: "scene" } } })),
+refused("[MKT.SCRIPTS.601] a hero scene on a feature that is no hero is refused", check(section({}, { unit: "DSFeature", props: { pageLevel: "SECTION", media: { mtype: "CUSTOM", node: { media: "plane.svg", kind: "scene" } } } })),
   "REFUSED media-level /sections[0]/children[0] DSFeature: the scene plane.svg is on a feature's media; a hero scene goes through the section's media, edge to edge");
 refused("[MKT.SCRIPTS.603] a sheet on a section's media is refused", check(section({ mediaNode: { media: "plane.svg", kind: "sheet" } })),
   "REFUSED media-level /sections[0] DSSectionContainer: the sheet plane.svg is on a section's media; a close-up or a sheet goes through the feature's media");
-passes("[MKT.SCRIPTS.603] a sheet on the feature's media passes", check(section({}, { unit: "DSFeature", props: { pageLevel: "SECTION", mediaNode: { media: "plane.svg", kind: "sheet" } } })));
+passes("[MKT.SCRIPTS.603] a sheet on the feature's media passes", check(section({}, { unit: "DSFeature", props: { pageLevel: "SECTION", media: { mtype: "CUSTOM", node: { media: "plane.svg", kind: "sheet" } } } })));
 
 console.log("\n=== check page — a drawing narrower than its section's content");
-const under = (width) => section({}, { unit: "DSFeature", props: { pageLevel: "SECTION", mediaNode: { media: "plane.svg", kind: "sheet", placement: "under", width } } });
+const under = (width) => section({}, { unit: "DSFeature", props: { pageLevel: "SECTION", media: { mtype: "CUSTOM", node: { media: "plane.svg", kind: "sheet", placement: "under", width } } } });
 refused("[MKT.SCRIPTS.604] a drawing 480 wide under the words in a 1120 section is refused", check(under(480), undefined, "--content", "1120"),
   "REFUSED under-placed plane.svg: drawn 480 wide under the words, narrower than the section's content (1120); draw it for the content width, lined up with what is above");
 passes("[MKT.SCRIPTS.604] a drawing as wide as the content passes", check(under(1120), undefined, "--content", "1120"));

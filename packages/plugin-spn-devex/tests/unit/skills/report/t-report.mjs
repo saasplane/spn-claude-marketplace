@@ -25,15 +25,18 @@ console.log("=== 5.1 — the shared frame");
 const order = ["Summary", "Findings", "Records", "Measured", "Recommendations"].map((name) => SKILL.indexOf(`| **${name}** |`));
 check("5.1: the five sections are listed in the book's order", order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])));
 check("5.1: the header's second line is Repo · Commit · Generated", SKILL.includes("Repo: <folder name> | Commit: <short hash> | Generated: <time>"));
-check("5.1: the block carries `repository`", /`repository`/.test(SKILL) && /`reportType`/.test(SKILL));
+check("5.1: the page file carries `reportType` and its repository, and is written where the reports site reads it",
+  /`reportType`/.test(SKILL) && /the repository/.test(SKILL) && SKILL.includes("artifacts/private/reports/pages/reports/<type>.page.json")
+  && SKILL.includes("spnutils repo artifacts gen reports") && SKILL.includes("spnutils repo artifacts check reports"));
+check("5.1: the outline is one set of HEADING blocks", ["## Summary", "## Findings", "## Records", "## Measured", "## Recommendations"].every((heading) => SKILL.includes(`\`${heading}\``)));
 check("5.1: no status and no comparison with an earlier report", /No status, and no comparison with an earlier report\*\* \(`RULE\.DEVEX\.WORKSPACE\.192` · MUST/.test(SKILL));
 check("5.1: Measured shows Scope, Measure again and Not looked at, and folds Method",
   /\*\*Scope\*\*/.test(SKILL) && /\*\*Measure again\*\*/.test(SKILL) && /\*\*Not looked at\*\*/.test(SKILL) && /folded under \*How each number was produced\*/.test(SKILL));
 check("5.1: the old section names are gone", !/What was measured|What this did not look at|What to do/.test(SKILL));
 check("5.1: Recommendations is # · Recommendation · Closes · Done when, with no Effort column",
   SKILL.includes("**# · Recommendation · Closes · Done when**") && /No Decided by column and no Effort column/.test(SKILL));
-check("5.1: Records are list items grouped by cause, with the five data attributes",
-  /list items, never a table — MUST/.test(SKILL) && ["data-id", "data-rule", "data-severity", "data-decider", "data-location"].every((a) => SKILL.includes(a)));
+check("5.1: Records are list items grouped by cause, each with its rule, severity, decider and location",
+  /list items, never a table — MUST/.test(SKILL) && /One group per cause/.test(SKILL) && /its rule, severity, decider \(`agent`, `agent-flagged` or `developer`\) and location/.test(SKILL));
 check("5.1: who decides has the three values and the per-type starting table",
   /\| \*\*Agent\*\* \|/.test(SKILL) && /\| \*\*Agent, flagged\*\* \|/.test(SKILL) && /\| \*\*Developer\*\* \|/.test(SKILL)
   && ["Coverage", "Tests", "Audit", "Code", "Docs"].every((type) => new RegExp(`^\\| ${type} \\|`, "m").test(SKILL)));

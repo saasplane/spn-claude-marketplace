@@ -10,6 +10,7 @@
 //
 //   <repo>/docs/                                     a repository's docs tree
 //     01-purpose/ … 05-guides/                       the five seats, numbered in reading order
+//       01-purpose/                                  six pages: 01-problem · 02-vision · 03-way · 04-approach · 05-people · 06-goals
 //     registers/decisions.md                         the pocket holding the repository's own rules
 //     artifacts/                                     the pocket holding what a node produced
 //       public/index.html · private/index.html       the two index pages, one over each half
@@ -57,6 +58,46 @@ export const SEAT = {
 export type Seat = keyof typeof SEAT;
 /** The seat folders in reading order. */
 export const SEATS: readonly string[] = Object.values(SEAT);
+
+/**
+ * The six pages of the purpose seat, in reading order. The file names are fixed and each page's title is free; each opens on
+ * `## Overview` before its first topic, and the old names (`01-why`, `02-what`, `03-who`, `04-way`) are gone.
+ */
+export const PURPOSE_PAGES = [
+  { file: "01-problem.md", title: "Problem", prompt: "What is wrong today: who has the problem, how it shows, and what it costs." },
+  { file: "02-vision.md", title: "Vision", prompt: "What is true once the problem is solved, and the outcomes a person would notice." },
+  { file: "03-way.md", title: "The Way", prompt: "How we think, how we decide where no rule covers the case, and how we work." },
+  { file: "04-approach.md", title: "Approach", prompt: "How we solve it: the solution idea, the choices that make it different, and what it refuses to be." },
+  { file: "05-people.md", title: "People", prompt: "Who it is for, and who acts in it: every person and actor, by kind and group." },
+  { file: "06-goals.md", title: "Goals", prompt: "How we will know: each outcome and how it is measured." },
+] as const;
+
+/** The columns of the people table, `05-people.md`: the Kind is one of these four, and the Group is the repository's own family. */
+export const PEOPLE_KINDS = ["AUDIENCE", "ROLE", "PERSON", "SYSTEM"] as const;
+
+/** The seed row of each Kind, so a first table shows what each is. */
+const PEOPLE_SEED: Record<(typeof PEOPLE_KINDS)[number], [who: string, group: string]> = {
+  AUDIENCE: ["A kind of person this serves", "Who it is for"],
+  ROLE: ["A role the model defines", "Who acts in it"],
+  PERSON: ["A person with no role yet", "Who acts in it"],
+  SYSTEM: ["A caller, service, job or pipeline", "Systems"],
+};
+
+/**
+ * The six purpose pages a scaffold writes, as `[file name, content]`. Each opens on `## Overview` with a one-line prompt;
+ * `05-people.md` carries the Kind, Who and Group header with one seed row of each Kind; `03-way.md` opens on the line naming
+ * the SaaS Plane Way it inherits. A scaffold never overwrites a page that is there, so callers write only the names missing.
+ */
+export function purposePages(): Array<[file: string, content: string]> {
+  return PURPOSE_PAGES.map((page): [string, string] => {
+    const lines = [`# ${page.title}`, "", "## Overview", "", page.prompt, ""];
+    if (page.file === "03-way.md")
+      lines.push("This repository inherits the SaaS Plane Way and adds to it or narrows it, and never contradicts it.", "");
+    if (page.file === "05-people.md")
+      lines.push("| Kind | Who | Group |", "| --- | --- | --- |", ...PEOPLE_KINDS.map((kind) => `| ${kind} | ${PEOPLE_SEED[kind][0]} | ${PEOPLE_SEED[kind][1]} |`), "");
+    return [page.file, lines.join("\n")];
+  });
+}
 
 /** The two pockets, unnumbered because a pocket is consulted rather than read (03-tree.md § The two pockets). */
 export const POCKET = { registers: "registers", artifacts: "artifacts" } as const;

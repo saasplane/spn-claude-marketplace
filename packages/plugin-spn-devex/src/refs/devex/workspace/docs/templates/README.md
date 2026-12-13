@@ -3,7 +3,7 @@
   "files": [
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates",
-      "seen": "d0f5fb34"
+      "seen": "2900b8fc"
     }
   ]
 }
@@ -16,7 +16,7 @@ disagree the book wins. `restates files write` writes them and `restates check` 
 that has fallen behind, so a builder's edit reaches every partner with the next plugin release
 rather than being discovered by somebody's first session going wrong.
 
-**The stamp above names the folder, not each file** (`RULE.DEVEX.AGENT.072` · MUST · skill:spn-devex/develop). One citation per template
+**The stamp above names the folder, not each file** (`RULE.DEVEX.AGENT.072` · MUST · skill:spn-devex/build). One citation per template
 would report every edit and miss every addition — a template nobody cited has nothing to compare
 against, and *the book grew a shape a partner does not have* is what this copy exists to prevent.
 A folder hash covers added, removed, renamed and edited at once.
@@ -32,7 +32,8 @@ review and fails a gate.
 
 | Group | Templates |
 | --- | --- |
-| `docs/` | [`pages/blocks-template.html`](docs/pages/blocks-template.html) · [`pages/construct-template.html`](docs/pages/construct-template.html) · [`pages/guide-template.html`](docs/pages/guide-template.html) · [`pages/hub-template.html`](docs/pages/hub-template.html) · [`pages/index-template.html`](docs/pages/index-template.html) · [`pages/overview-template.html`](docs/pages/overview-template.html) · [`pages/page-template.html`](docs/pages/page-template.html) · [`pages/report-template.html`](docs/pages/report-template.html) · [`seats/capability-template.md`](docs/seats/capability-template.md) · [`seats/construct-seat-template.md`](docs/seats/construct-seat-template.md) · [`seats/design-language-capability-template.md`](docs/seats/design-language-capability-template.md) · [`seats/design-language-construct-template.md`](docs/seats/design-language-construct-template.md) · [`seats/design-language-reference-template.md`](docs/seats/design-language-reference-template.md) · [`seats/design-language-spec-sample.json`](docs/seats/design-language-spec-sample.json) · [`seats/design-language-spec-template.json`](docs/seats/design-language-spec-template.json) · [`seats/schema-template.sql`](docs/seats/schema-template.sql) · [`seats/test-and-verify-template.md`](docs/seats/test-and-verify-template.md) |
+| `artifacts/` | [`blog/post-template.md`](artifacts/blog/post-template.md) · [`changelog/release-template.md`](artifacts/changelog/release-template.md) · [`docs/hub-template.md`](artifacts/docs/hub-template.md) · [`docs/overview-template.md`](artifacts/docs/overview-template.md) · [`docs/report-template.md`](artifacts/docs/report-template.md) · [`help/article-template.md`](artifacts/help/article-template.md) · [`home-template.md`](artifacts/home-template.md) · [`workstreams/arc-template.md`](artifacts/workstreams/arc-template.md) · [`workstreams/sample-template.md`](artifacts/workstreams/sample-template.md) · [`workstreams/workstream-template.md`](artifacts/workstreams/workstream-template.md) |
+| `docs/` | [`behaviors/behaviors-template.md`](docs/behaviors/behaviors-template.md) · [`capabilities/capability-template.md`](docs/capabilities/capability-template.md) · [`capabilities/data-model-template.md`](docs/capabilities/data-model-template.md) · [`capabilities/design-language-capability-template.md`](docs/capabilities/design-language-capability-template.md) · [`capabilities/schema-template.sql`](docs/capabilities/schema-template.sql) · [`capabilities/surface-map-template.md`](docs/capabilities/surface-map-template.md) · [`constructs/construct-template.md`](docs/constructs/construct-template.md) · [`constructs/design-language-construct-template.md`](docs/constructs/design-language-construct-template.md) · [`constructs/design-language-reference-template.md`](docs/constructs/design-language-reference-template.md) · [`guides/guide-template.md`](docs/guides/guide-template.md) · [`guides/test-and-verify-template.md`](docs/guides/test-and-verify-template.md) · [`pages/blocks-template.html`](docs/pages/blocks-template.html) · [`pages/construct-template.html`](docs/pages/construct-template.html) · [`pages/guide-template.html`](docs/pages/guide-template.html) · [`pages/hub-template.html`](docs/pages/hub-template.html) · [`pages/index-template.html`](docs/pages/index-template.html) · [`pages/overview-template.html`](docs/pages/overview-template.html) · [`pages/page-template.html`](docs/pages/page-template.html) · [`registers/register-template.md`](docs/registers/register-template.md) · [`specs/design-language-spec-sample.json`](docs/specs/design-language-spec-sample.json) · [`specs/design-language-spec-template.json`](docs/specs/design-language-spec-template.json) |
 | `plugin/` | [`agent-template.md`](plugin/agent-template.md) · [`hook-template.ts`](plugin/hook-template.ts) · [`lens-template.md`](plugin/lens-template.md) · [`ref-template.md`](plugin/ref-template.md) · [`skill-template.md`](plugin/skill-template.md) |
 | `surface/` | [`surface-page-template.html`](surface/surface-page-template.html) |
 | `workstream/` | [`approach-template.html`](workstream/approach-template.html) · [`arc-record-template.md`](workstream/arc-record-template.md) · [`arc-template.html`](workstream/arc-template.html) · [`handover-template.md`](workstream/handover-template.md) · [`order-template.md`](workstream/order-template.md) · [`plan-template.md`](workstream/plan-template.md) |

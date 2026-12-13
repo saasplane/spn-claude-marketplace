@@ -15,7 +15,7 @@ export type Source = "OWN" | "INHERITED" | "NONE";
 type Json = unknown;
 type Obj = Record<string, Json>;
 
-export type Kind = { code: string; title: string; description?: string; floor?: boolean; definedIn?: string; config?: Obj; guidance?: Obj };
+export type Kind = { code: string; title: string; description?: string; floor?: boolean; definedIn?: string; config?: Obj; guidance?: Obj; cases?: Json };
 export type PartOutline = { code: string; title: string; description: string; holds: string; values: Record<string, string[]> };
 export type GroupOutline = { code: string; title: string; description: string; parts: PartOutline[] };
 export type CategoryOutline = { family: string; person: string; description: string };
@@ -63,7 +63,10 @@ export function checkCatalogue(raw: Json): { catalogue: Catalogue | null; proble
 
 // ---------------------------------------------------------------------------- a language, read as §5 states it
 
-export type Decision = { source?: Source; pick?: "ALL" | string[]; customise?: Array<{ code: string; change?: string; config?: Obj }>; add?: Kind[]; notUsed?: string[]; values?: Obj; why?: string };
+/** What a category's part takes of the catalogue's kinds: the three verbs and the left-out list (the book's `kinds`). */
+export type Kinds = { isPickAll?: boolean; pick?: string[]; customize?: Array<{ code: string; change?: string; config?: Obj }>; add?: Array<{ to: string; case: Obj }>; notUsed?: string[] };
+/** A part's decision: four keys, and `kinds` is null for a Shared part and for one that is INHERITED or NONE. */
+export type Decision = { source?: Source; why?: string | null; values?: Obj | null; kinds?: Kinds | null };
 export type Spec = {
   name: string; extends: string | null;
   domain: { product: string; records: string[]; reads: string };
@@ -80,7 +83,8 @@ function gapCases(g: Json): Json[] | null {
 }
 
 const SPEC_TOP = ["name", "extends", "domain", "references", "shared", "categories", "gaps"];
-const DECISION_KEYS = ["source", "pick", "customise", "add", "notUsed", "values", "why"];
+const DECISION_KEYS = ["source", "why", "values", "kinds"];
+const KINDS_KEYS = ["isPickAll", "pick", "customize", "add", "notUsed"];
 
 /** A language file against §5's shape and nothing else: what the old shape (site, app, serves, lower-case parts) fails on is named line by line. */
 export function checkSpec(raw: Json, outline: Outline): { spec: Spec | null; problems: string[] } {
@@ -99,17 +103,41 @@ export function checkSpec(raw: Json, outline: Outline): { spec: Spec | null; pro
   } else if ("domain" in raw) problems.push("`domain` is not an object");
   if ("references" in raw && !Array.isArray(raw.references)) problems.push("`references` is not a list");
   const sharedParts = outline.groups.find((g) => g.code === "SHARED")?.parts.map((p) => p.code) ?? [];
-  const decision = (where: string, d: Json): void => {
+  const decision = (where: string, d: Json, kindsAllowed: boolean): void => {
     if (!isObj(d)) { problems.push(`\`${where}\` is not a decision`); return; }
     for (const k of Object.keys(d)) if (!DECISION_KEYS.includes(k)) problems.push(`\`${where}.${k}\` is not a key of a decision (${DECISION_KEYS.join(", ")})`);
     if (d.source !== undefined && !["OWN", "INHERITED", "NONE"].includes(d.source as string)) problems.push(`\`${where}.source\` is OWN, INHERITED or NONE`);
     if (d.values !== undefined && !isObj(d.values)) problems.push(`\`${where}.values\` is not an object`);
     if (isObj(d.values) && typeof d.values.mtype !== "string") problems.push(`\`${where}.values.mtype\` names the part`);
+    if (d.why !== undefined && d.why !== null && typeof d.why !== "string") problems.push(`\`${where}.why\` is a string or null`);
+    if (d.values !== undefined && d.values !== null && !isObj(d.values)) problems.push(`\`${where}.values\` is not an object or null`);
+    const ks = d.kinds;
+    if (ks === undefined || ks === null) return;
+    if (!kindsAllowed) { problems.push(`\`${where}.kinds\` is null in a Shared part, which has no kinds`); return; }
+    if (!isObj(ks)) { problems.push(`\`${where}.kinds\` is null or an object`); return; }
+    for (const k of Object.keys(ks)) if (!KINDS_KEYS.includes(k)) problems.push(`\`${where}.kinds.${k}\` is not a key of kinds (${KINDS_KEYS.join(", ")})`);
+    if (ks.isPickAll !== undefined && typeof ks.isPickAll !== "boolean") problems.push(`\`${where}.kinds.isPickAll\` is true or false`);
+    for (const k of ["pick", "notUsed"]) if (ks[k] !== undefined && !(Array.isArray(ks[k]) && (ks[k] as Json[]).every((c) => typeof c === "string"))) problems.push(`\`${where}.kinds.${k}\` is a list of codes`);
+    if (ks.isPickAll === true && Array.isArray(ks.pick) && ks.pick.length) problems.push(`\`${where}.kinds.pick\` is empty where isPickAll is true`);
+    for (const k of ["pick", "notUsed"]) for (const c of Array.isArray(ks[k]) ? (ks[k] as Json[]) : []) if (typeof c === "string" && c.split(".").length > 2) problems.push(`\`${where}.kinds.${k}\`: ${c} is more than KIND.CASE`);
+    if (ks.customize !== undefined && !Array.isArray(ks.customize)) problems.push(`\`${where}.kinds.customize\` is a list`);
+    for (const c of Array.isArray(ks.customize) ? ks.customize : []) {
+      if (!isObj(c) || typeof c.code !== "string") problems.push(`\`${where}.kinds.customize\` entries hold a code, a change and a config`);
+      else {
+        for (const k of Object.keys(c)) if (!["code", "change", "config"].includes(k)) problems.push(`\`${where}.kinds.customize.${k}\` is not a key of a customisation (code, change, config)`);
+        if (c.code.split(".").length > 2) problems.push(`\`${where}.kinds.customize\`: ${c.code} is more than KIND.CASE`);
+      }
+    }
+    if (ks.add !== undefined && !Array.isArray(ks.add)) problems.push(`\`${where}.kinds.add\` is a list`);
+    for (const a of Array.isArray(ks.add) ? ks.add : []) {
+      if (!isObj(a) || typeof a.to !== "string" || !isObj(a.case)) problems.push(`\`${where}.kinds.add\` entries hold \`to\` (the kind) and \`case\` (the case whole)`);
+      else for (const k of Object.keys(a)) if (!["to", "case"].includes(k)) problems.push(`\`${where}.kinds.add.${k}\` is not a key of an addition (to, case)`);
+    }
   };
   if (isObj(raw.shared)) {
     for (const [k, d] of Object.entries(raw.shared)) {
       if (!sharedParts.includes(k)) problems.push(`\`shared.${k}\` is not a shared part (${sharedParts.join(", ")})`);
-      else decision(`shared.${k}`, d);
+      else decision(`shared.${k}`, d, false);
     }
   } else if ("shared" in raw) problems.push("`shared` is not an object");
   const styled = outline.groups.filter((g) => g.code !== "SHARED").flatMap((g) => g.parts.map((p) => p.code));
@@ -121,7 +149,7 @@ export function checkSpec(raw: Json, outline: Outline): { spec: Spec | null; pro
       for (const [k, d] of Object.entries(byPart)) {
         if (fresh && ["family", "person", "from"].includes(k)) continue;
         if (!styled.includes(k)) problems.push(`\`categories.${cat}.${k}\` is not a part (${styled.join(", ")})`);
-        else decision(`categories.${cat}.${k}`, d);
+        else decision(`categories.${cat}.${k}`, d, true);
       }
     }
   } else if ("categories" in raw) problems.push("`categories` is not an object");
@@ -173,6 +201,8 @@ export type ResolvedValue = { key: string; value: Json; source: "OWN" | "INHERIT
 export type ResolvedPart = { code: string; title: string; source: Source; why?: string; kinds: ResolvedKind[]; values: ResolvedValue[] };
 export type ResolvedCategory = { code: string; description: string; fresh: boolean; wholly: boolean; parts: ResolvedPart[] };
 export type Resolved = { spec: Spec; parent: string | null; shared: ResolvedPart[]; categories: ResolvedCategory[]; problems: string[] };
+
+const casesOf = (k: Kind): string[] => (Array.isArray(k.cases) ? (k.cases as Obj[]).map((c) => String(c.code)) : []);
 
 type Entry = { kind: Kind; state: State; definedIn: string; change?: string };
 
@@ -227,23 +257,54 @@ export function resolve(catalogue: Catalogue, chain: Spec[]): Resolved {
         if (!d) return;
         if (d.source === "NONE") { for (const code of entries.keys()) touch(code, "NOT_USED"); return; }
         if (d.source === "INHERITED") return;
-        if (d.pick === "ALL") for (const code of [...entries.keys()]) touch(code, "PICKED");
-        else if (Array.isArray(d.pick)) for (const code of [...entries.keys()]) touch(code, d.pick.includes(code) ? "PICKED" : "NOT_USED");
-        for (const c of d.customise ?? []) {
-          const had = entries.get(c.code);
-          if (!had) { problems.push(`${spec.name}: ${cat}.${p.code} customises ${c.code}, which the catalogue and its parents lack`); continue; }
+        const ks = d.kinds;
+        if (!ks) return;
+        // A name is a KIND or a KIND.CASE; a kind the part lacks, a case its kind lacks, or a path of more than two parts is a problem.
+        const named = (code: string, verb: string): { kind: string; caseCode?: string } | null => {
+          const bits = code.split(".");
+          if (bits.length > 2) { problems.push(`${spec.name}: ${cat}.${p.code} ${verb} ${code}, which is more than KIND.CASE`); return null; }
+          const kindCode = bits[0];
+          const had = entries.get(kindCode);
+          if (!had) { problems.push(`${spec.name}: ${cat}.${p.code} ${verb} ${code}, which the catalogue and its parents lack`); return null; }
+          if (bits[1] !== undefined && !casesOf(had.kind).includes(bits[1])) { problems.push(`${spec.name}: ${cat}.${p.code} ${verb} ${code}, but ${kindCode} has no case ${bits[1]}`); return null; }
+          return { kind: kindCode, caseCode: bits[1] };
+        };
+        if (ks.isPickAll === true) for (const code of [...entries.keys()]) touch(code, "PICKED");
+        else if (Array.isArray(ks.pick) && ks.pick.length) {
+          const picked = new Set<string>();
+          for (const code of ks.pick) { const n = named(code, "picks"); if (n) picked.add(n.kind); }
+          for (const code of [...entries.keys()]) touch(code, picked.has(code) ? "PICKED" : "NOT_USED");
+        }
+        for (const c of ks.customize ?? []) {
+          const n = named(c.code, "customises");
+          if (!n) continue;
+          const had = entries.get(n.kind) as Entry;
           if (had.kind.floor) problems.push(`${spec.name}: ${cat}.${p.code} customises ${c.code}, a floor kind`);
           const kind: Kind = { ...had.kind, config: { ...(had.kind.config ?? {}), ...(c.config ?? {}) } };
-          entries.set(c.code, { kind, state: "CUSTOMISED", definedIn: spec.name, change: c.change });
+          entries.set(n.kind, { kind, state: "CUSTOMISED", definedIn: spec.name, change: c.change });
         }
-        for (const k of d.add ?? []) {
-          if (entries.has(k.code)) { problems.push(`${spec.name}: ${cat}.${p.code} adds ${k.code}, which already exists`); continue; }
-          entries.set(k.code, { kind: k, state: "NEW", definedIn: spec.name });
-          order.push(k.code);
+        for (const a of ks.add ?? []) {
+          const caseCode = typeof a.case?.code === "string" ? a.case.code : "";
+          const had = entries.get(a.to);
+          if (had) {
+            if (casesOf(had.kind).includes(caseCode)) { problems.push(`${spec.name}: ${cat}.${p.code} adds ${a.to}.${caseCode}, which already exists`); continue; }
+            const kind: Kind = { ...had.kind, cases: [...(Array.isArray(had.kind.cases) ? had.kind.cases : []), a.case] };
+            entries.set(a.to, { kind, state: had.state === "PICKED" || had.state === "INHERITED" ? "CUSTOMISED" : had.state, definedIn: spec.name, change: `adds the case ${caseCode}` });
+          } else {
+            // The book states `to` as the kind an entry joins; a kind the chain lacks is a new kind of that code, holding the case.
+            entries.set(a.to, { kind: { code: a.to, title: cap(a.to.toLowerCase().replace(/_/g, " ")), cases: [a.case] }, state: "NEW", definedIn: spec.name });
+            order.push(a.to);
+          }
         }
-        for (const code of d.notUsed ?? []) {
-          if (!entries.has(code)) { problems.push(`${spec.name}: ${cat}.${p.code} leaves out ${code}, which the catalogue and its parents lack`); continue; }
-          touch(code, "NOT_USED");
+        for (const code of ks.notUsed ?? []) {
+          const n = named(code, "leaves out");
+          if (!n) continue;
+          if (n.caseCode === undefined) touch(n.kind, "NOT_USED");
+          else {
+            const had = entries.get(n.kind) as Entry;
+            const kind: Kind = { ...had.kind, cases: (had.kind.cases as Obj[]).filter((c) => c.code !== n.caseCode) };
+            entries.set(n.kind, { kind, state: had.state === "PICKED" || had.state === "INHERITED" ? "CUSTOMISED" : had.state, definedIn: spec.name, change: `leaves out the case ${n.caseCode}` });
+          }
         }
       });
       const kinds: ResolvedKind[] = order.filter((c) => entries.has(c)).map((code) => {

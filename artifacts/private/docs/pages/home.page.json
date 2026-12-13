@@ -1,0 +1,954 @@
+{
+  "code": "HOME",
+  "slug": "home",
+  "status": "PUBLISHED",
+  "name": "Home",
+  "mtype": "HOME",
+  "categoryCode": "ROOT",
+  "language": "en-US",
+  "title": "SaaS Plane Marketplace",
+  "description": "The public marketplace that delivers the instruments of the SaaS Plane agent. The foundation states; this repository delivers. Every rule here restates a chapter of the foundation book and adds...",
+  "keywords": [],
+  "readers": [],
+  "lenses": [],
+  "fields": {},
+  "restates": [
+    {
+      "path": "CONCEPT.md",
+      "seen": "cee0667cf76876550dd5e8f234f57e29f4a8a8ed"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The public marketplace that delivers the instruments of the SaaS Plane agent. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "The foundation states; this repository delivers.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " Every rule here restates a chapter of the foundation book and adds none of its own — so what is genuinely this repository's is not the rules but the machinery: the code that reads them, the events it runs on, and the shape each instrument takes."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "boundary-draft",
+        "level": 2,
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Boundary   "
+          },
+          {
+            "mtype": "CODE",
+            "text": "DRAFT"
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "What it owns.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " The instruments themselves, as code and as files a runtime loads: the hooks that fire on an event, the tools somebody runs by name, the skills that carry a stage's steps, the refs that restate a chapter, and the agent briefs. It owns how one is shaped, what it may refuse, what it may never do, and how the set reaches a workspace."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "What it refuses.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " Authoring a rule. A rule that is true of every repository belongs in the foundation book, and a copy here is a second source that will drift — which is why every file that carries one declares the chapter it restates, and a checker compares them."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Why it is public while the book is not.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " An instrument is loaded by a runtime on your machine, so you have to be able to reach it without a grant. You cannot reach the book the same way, and that is the whole reason a ref restates a chapter instead of linking to one."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "who-it-serves-draft",
+        "level": 2,
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Who it serves   "
+          },
+          {
+            "mtype": "CODE",
+            "text": "DRAFT"
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "If you are a "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "partner",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", you hold this repository and not the book, so every citation you meet here names a chapter rather than linking to one. If you are a "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "builder",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", you hold both, and the drift checker is yours: it is the only thing in the workspace that reads across the two trees, and you run it here, before you publish — "
+          },
+          {
+            "mtype": "CODE",
+            "text": "node packages/plugin-spn-devex/src/dist/cli.mjs restates check"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " (or "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-devex restates check"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", once installed), which reads the "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-foundation"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " of the workspace it runs in and names it on its first line, or takes a book's path as the one argument."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "domains-the-domains-it-holds-draft",
+        "level": 2,
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Domains — The domains it holds   "
+          },
+          {
+            "mtype": "CODE",
+            "text": "DRAFT"
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This repository is a monorepo of plugins, so it divides by plugin.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " A monorepo divides by the thing it holds many of, and what this one holds many of is Claude plugins for SaaS Plane. Each is a domain, with a subsection here and one folder of the same name in every "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "What",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " seat."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Domain"
+          },
+          {
+            "code": "c2",
+            "title": "Ships"
+          },
+          {
+            "code": "c3",
+            "title": "Instruments it carries"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn-devex"
+                }
+              ]
+            },
+            {
+              "text": "the stack-agnostic plugin, loaded by every repository"
+            },
+            {
+              "text": "all five kinds — plugins, hooks, skills, refs and agents"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn-surface"
+                }
+              ]
+            },
+            {
+              "text": "the surface domain, stack-agnostic"
+            },
+            {
+              "text": "what a person sees and touches: the Surface refs, the design skill and the guard over the Figma connector"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn-apps"
+                }
+              ]
+            },
+            {
+              "text": "the apps domain, stack-agnostic with its stacks inside it"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the model an application is built from, the platform a partner adopts, the rules a change must obey, and a parser per stack under "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "providers/"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn-infra"
+                }
+              ]
+            },
+            {
+              "text": "the estate plugin"
+            },
+            {
+              "text": "one guard, plus the skills and refs that change an estate"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "devex",
+        "level": 3,
+        "text": "devex"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The stack-agnostic plugin, and the one every repository loads.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " It holds what is true of every plugin: what an instrument of each of the five kinds is, the events a hook may run on, the grades it may return, and how the set a workspace loads is derived from that workspace's own claim."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A grammar shared by all four lives here, and the domain plugins restate none of it.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " The same hook grammar governs a check here and one in "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-apps"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", so a question about "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "what a hook is",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " has one answer and one place: "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-devex"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "'s hook set. A domain plugin's chapter says what its own checks decide, never what a check is."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "That is what keeps the division by plugin from splitting one concept across four plugins.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " Dividing by delivery has one risk: a reader with a general question, such as "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "what is a hook?",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", might have to guess which plugin answers it. That risk does not arise here. A general answer is never in a domain plugin; it is in the one every repository loads — for the hook, in "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-devex's hooks construct",
+            "href": "page:DEVEX_HOOKS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "the-five-instrument-kinds-are-a-shape-not-a-seat",
+        "level": 4,
+        "text": "The five instrument kinds are a shape, not a seat"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Plugin · hook · skill · ref · agent are what an instrument can be",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", and every one of them is defined once, in "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-devex"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". They are a vocabulary the four domains are written in rather than a division of the tree — which is why you will find "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "the hook set",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " as a chapter under "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-devex"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and never as a folder of its own."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "surface",
+        "level": 3,
+        "text": "surface"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The stack-agnostic plugin for what a person sees and touches.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " It holds the Surface refs (the standards of content and interaction, the patterns, the names, and the design system with its library and its delivery), the specs a page starts from, the "
+          },
+          {
+            "mtype": "CODE",
+            "text": "design"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " skill that states a page as a tree of named blocks, and the one guard that reads a script before the Figma connector runs it. A different act needs different instructions, and drawing a page is not wiring a web module, so it is a plugin of its own beside "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-apps"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "It names no stack.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " What only a stack can say, how a block is built in TypeScript and where a web module's files sit, stays in "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-apps"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", and a Surface ref points at it by name."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "apps",
+        "level": 3,
+        "text": "apps"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The TypeScript domain plugin.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " It holds what only a stack can say: a check whose rule is true of one stack and nowhere else, a tool over that stack's own register, and the skills that can only be said in its own words. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "A skill that is stack-agnostic stays in ",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-devex"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and reaches a concrete step through a ref here",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", rather than being copied."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "infra",
+        "level": 3,
+        "text": "infra"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The estate plugin",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " holds what changes an estate: one shell script standing between an estate edit and the file it would write, the skills that change what an estate is, and the estate's own vocabulary restated for a reader who may never open the book."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "declared-world-the-world-it-declares-draft",
+        "level": 2,
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Declared world — The world it declares   "
+          },
+          {
+            "mtype": "CODE",
+            "text": "DRAFT"
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This repository declares ",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "CODE",
+            "text": "CLAUDE_MARKETPLACE"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " in ",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "CODE",
+            "text": "sprepo.json"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", which is a world with no stack in it.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " A manifest declares which world a repository belongs to — "
+          },
+          {
+            "mtype": "CODE",
+            "text": "FOUNDATION"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", "
+          },
+          {
+            "mtype": "CODE",
+            "text": "WORKSPACE"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", "
+          },
+          {
+            "mtype": "CODE",
+            "text": "DEVEX"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", "
+          },
+          {
+            "mtype": "CODE",
+            "text": "APPS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", "
+          },
+          {
+            "mtype": "CODE",
+            "text": "INFRA"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " or "
+          },
+          {
+            "mtype": "CODE",
+            "text": "CLAUDE_MARKETPLACE"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " — and a plugin marketplace is the last of those: it ships no application, no package a service depends on, and no estate declaration, and it loads "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-devex"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-product"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and no stack plugin. It holds one docs tree and no nodes at all, so the "
+          },
+          {
+            "mtype": "CODE",
+            "text": "apps"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and "
+          },
+          {
+            "mtype": "CODE",
+            "text": "infra"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " commands refuse it by name. It keeps its name beside the world: a partner may add "
+          },
+          {
+            "mtype": "CODE",
+            "text": "<org>-claude-marketplace"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " of its own."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "So a tool you run here must tolerate the absence of nodes rather than refuse the repository, and if one refuses you, that is the tool's defect and not this repository's. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "A tool finds a docs tree by the ",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "CODE",
+            "text": "docs/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " folder on disk, never by what a manifest declares",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " ("
+          },
+          {
+            "mtype": "CODE",
+            "text": "Q107"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", 2026-09-20)."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "packages-is-source-draft",
+        "level": 2,
+        "textParts": [
+          {
+            "mtype": "CODE",
+            "text": "packages/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " is source   "
+          },
+          {
+            "mtype": "CODE",
+            "text": "DRAFT"
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The capabilities seat is one chapter per construct, inside the one folder named for the plugin that ships it — "
+          },
+          {
+            "mtype": "CODE",
+            "text": "01-devex/plugin-spn-devex/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", "
+          },
+          {
+            "mtype": "CODE",
+            "text": "02-surface/plugin-spn-surface/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", "
+          },
+          {
+            "mtype": "CODE",
+            "text": "03-apps/plugin-spn-apps/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", "
+          },
+          {
+            "mtype": "CODE",
+            "text": "04-infra/plugin-spn-infra/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". Here the package "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "is",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " the plugin, so the domain holds exactly one such folder rather than one document per source folder. When you add a checker and write no chapter for it, you have added a surface nobody documented, and invariant 4 is what tells you so."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "What the book covers and what it does not.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " The book names a checker under "
+          },
+          {
+            "mtype": "CODE",
+            "text": "packages/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " only where one of its rules cites that checker. Four checkers are not named in the book at all: "
+          },
+          {
+            "mtype": "CODE",
+            "text": "contract-cycle"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", "
+          },
+          {
+            "mtype": "CODE",
+            "text": "prose-triage"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", "
+          },
+          {
+            "mtype": "CODE",
+            "text": "restate-drift"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and "
+          },
+          {
+            "mtype": "CODE",
+            "text": "partner-shape"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". Naming is not documenting: the rule belongs to the book and the implementation belongs here."
+          }
+        ]
+      }
+    ]
+  },
+  "editedByHand": true
+}

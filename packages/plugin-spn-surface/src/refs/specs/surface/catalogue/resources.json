@@ -376,7 +376,7 @@
             },
             {
               "condition": "The home of one set or one group, under the hub",
-              "instead": "DOCS_HOME, GUIDE_HOME, HELP_HOME or HELP_GROUP"
+              "instead": "DOCS_HOME, GUIDE_HOME, HELP_HOME or HELP_CATEGORY"
             }
           ],
           "rules": [
@@ -407,12 +407,18 @@
         "placement": {
           "level": "2",
           "languageOrder": {
-            "reading": "INTRO_HERO (one search across every set, a DSSearchBar with a scope for each set), EXPLAIN_DOORS (a card per set, with counts), BROWSE_SHELF (what's new across them), ACTION_CLOSING (still need help), COMMON_FOOTER"
+            "reading": "INTRO_HERO (one search across every set, a DSSearchBar with a scope for each set), EXPLAIN_DOORS (a card per set, with counts), BROWSE_SHELF (what's new across them), COMMON_FOOTER"
           },
           "notes": [
             {
               "on": "inApp",
               "value": "a help centre may stand inside an app: a RESOURCES route group under the app's layout, wrapped in DSPageCategory RESOURCES; its pages keep their kinds and the layout stays the app's; Contact support leads to the site's CONTACT",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "closing",
+              "value": "the hub is no site type's home and carries no closing; a set's own home carries its type's closing (HELP_HOME keeps STILL_NEED_HELP)",
               "values": [],
               "data": null
             }
@@ -446,10 +452,6 @@
             "case": null
           },
           {
-            "kind": "ACTION_CLOSING",
-            "case": null
-          },
-          {
             "kind": "COMMON_FOOTER",
             "case": null
           }
@@ -457,7 +459,7 @@
         "cases": [
           {
             "code": "HUB",
-            "when": "several sets: one search across them (a DSSearchBar, a scope for each set), a door to each set with its count, what is new across them, still need help",
+            "when": "several sets: one search across them (a DSSearchBar, a scope for each set), a door to each set with its count, what is new across them",
             "why": "the developer, 2026-11-25: 'scope is clear' (Q79 A)",
             "units": [
               {
@@ -492,10 +494,6 @@
                 {
                   "kind": "BROWSE_SHELF",
                   "case": "BY_SHELF"
-                },
-                {
-                  "kind": "ACTION_CLOSING",
-                  "case": "STILL_NEED_HELP"
                 }
               ]
             },
@@ -532,14 +530,14 @@
       {
         "code": "DOCS_HOME",
         "title": "Docs home",
-        "description": "What is this place → start here → browse by product → what changed lately",
+        "description": "What this place is → categories → popular → latest",
         "guidance": {
           "for": {
             "persons": [
               "LEARNER"
             ]
           },
-          "chooseWhen": "the home of a set of docs: what this place is, start here, the sections with their counts, the reference's entry points, what changed lately",
+          "chooseWhen": "the home of a set of docs, kept simple: what this place is, its categories as doors, the popular pages, the latest pages",
           "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
           "notWhen": [
             {
@@ -573,7 +571,7 @@
         "placement": {
           "level": "2",
           "languageOrder": {
-            "reading": "INTRO_HERO, EXPLAIN_DOORS (start here: a CARD_LIST per group), EXPLAIN_DOORS (browse by product: a CARD_LIST per group), BROWSE_SHELF (what changed lately), COMMON_FOOTER"
+            "reading": "INTRO_HERO, EXPLAIN_DOORS DOOR_CARDS (categories: up to six category cards, each its mark, name, line and page count; View all categories to /categories), BROWSE_SHELF (popular: the pages the author picks; no View all), BROWSE_SHELF (latest: the newest pages; View all to the set's search page, which lists every page newest first before a query), COMMON_FOOTER"
           },
           "notes": [
             {
@@ -583,8 +581,20 @@
               "data": null
             },
             {
-              "on": "doors",
-              "value": "start here, and browse by product: EXPLAIN_DOORS, a CARD_LIST for each group",
+              "on": "categories",
+              "value": "the categories stand as EXPLAIN_DOORS DOOR_CARDS: up to six cards, each its mark, name, line and page count, and View all categories, which opens the categories page at /categories (DOCS_CATEGORY_INDEX)",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "popular",
+              "value": "BROWSE_SHELF: the pages the author picks; it holds no View all",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "latest",
+              "value": "BROWSE_SHELF: the newest pages, and View all, which opens the set's search page at its before-a-query state: every page of the set, newest first, paged",
               "values": [],
               "data": null
             }
@@ -611,15 +621,15 @@
           },
           {
             "kind": "EXPLAIN_DOORS",
-            "case": null
-          },
-          {
-            "kind": "EXPLAIN_DOORS",
-            "case": null
+            "case": "DOOR_CARDS"
           },
           {
             "kind": "BROWSE_SHELF",
-            "case": null
+            "case": "BY_SHELF"
+          },
+          {
+            "kind": "BROWSE_SHELF",
+            "case": "BY_SHELF"
           },
           {
             "kind": "COMMON_FOOTER",
@@ -628,27 +638,27 @@
         ]
       },
       {
-        "code": "DOCS_TOPIC",
-        "title": "Docs page",
-        "description": "The title and when it was updated → the reading → was this useful → where next",
+        "code": "DOCS_CATEGORY_INDEX",
+        "title": "All categories",
+        "description": "All categories → every category, A to Z",
         "guidance": {
           "for": {
             "persons": [
               "LEARNER"
             ]
           },
-          "chooseWhen": "a piece in a set, read for its own sake, or one endpoint, command, record or option, looked up and stated in full; its body is READ_ARTICLE, whose sections the content decides, and a docs page that wants comments takes DOC_COMMENTS",
-          "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
+          "chooseWhen": "every category of a docs site, at /categories: the head, then each category as the same category card, A to Z; opened by View all categories on DOCS_HOME",
           "notWhen": [
             {
-              "condition": "The reader needs one thing working",
-              "instead": "HELP_TOPIC"
+              "condition": "The home of a docs site",
+              "instead": "DOCS_HOME"
             },
             {
-              "condition": "The reader follows steps end to end",
-              "instead": "GUIDE_TOPIC"
+              "condition": "The start of the whole site",
+              "instead": "RESOURCES_HOME"
             }
-          ]
+          ],
+          "why": "the developer, 2026-12-12: 'view all categories take /categories'; the developer, 2026-12-12: 'BLOG_CATEGORY_INDEX - can we keep like this specific to each types where needed' and 'keep order proper like HOME, GROUP_INDEX, GROUP, AUTHOR_INDEX, AUTHOR, SEARCH' 'and then topic'"
         },
         "config": {
           "mtype": "PAGES"
@@ -672,11 +682,18 @@
           }
         ],
         "placement": {
-          "level": "LAST",
+          "level": "2",
           "languageOrder": {
-            "reading": "DOC_HERO, READ_ARTICLE, FORM_FEEDBACK, EXPLAIN_DOORS (see also, previous and next), DOC_COMMENTS (if picked), COMMON_FOOTER"
+            "reading": "INTRO_HERO WORDS_ALONE (All categories), EXPLAIN_DOORS DOOR_CARDS (every category, the same category card as the home's, A to Z), COMMON_FOOTER"
           },
-          "afterTheBody": "FORM_FEEDBACK, then EXPLAIN_DOORS: see also (related pages within the set and across sets, each door naming its set), previous and next in the rail's order, then DOC_COMMENTS where the site picks it"
+          "notes": [
+            {
+              "on": "address",
+              "value": "/categories, in a docs site; each site type has its own page of every category",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "style": {
           "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
@@ -694,20 +711,12 @@
         "status": "BUILT",
         "order": [
           {
-            "kind": "DOC_HERO",
-            "case": null
-          },
-          {
-            "kind": "READ_ARTICLE",
-            "case": null
+            "kind": "INTRO_HERO",
+            "case": "WORDS_ALONE"
           },
           {
             "kind": "EXPLAIN_DOORS",
-            "case": null
-          },
-          {
-            "kind": "DOC_COMMENTS",
-            "case": null
+            "case": "DOOR_CARDS"
           },
           {
             "kind": "COMMON_FOOTER",
@@ -767,7 +776,7 @@
         "placement": {
           "level": "2",
           "rows": "BROWSE_RESULTS PAGED_LIST, each row a CARD_ITEM LIST_ROW; the search keeps the query at the top and a tab for each kind of result",
-          "states": "a count line, such as 1 result for plan, each row its group and reading time over its title; before a query, Enter a search term to find articles; with none found, what to try and the way to ask",
+          "states": "a count line, such as 1 result for plan, each row its group and reading time over its title; before a query, every page of the set, newest first, paged; with none found, what to try and the way to ask",
           "languageOrder": {
             "reading": "INTRO_HERO (search head, a DSSearchBar folded, a DSSearchBar folded, a DSSearchBar folded, a DSSearchBar folded), BROWSE_RESULTS (tabs by kind), COMMON_FOOTER"
           }
@@ -802,16 +811,108 @@
         ]
       },
       {
-        "code": "GUIDE_HOME",
-        "title": "Guide home",
-        "description": "What guides are here → featured topics → featured and latest guides → all topics, A to Z",
+        "code": "DOCS_TOPIC",
+        "title": "Docs page",
+        "description": "The title and when it was updated → the reading → was this useful → where next",
         "guidance": {
           "for": {
             "persons": [
               "LEARNER"
             ]
           },
-          "chooseWhen": "the home of a set of guides: its featured topics, its featured and latest guides, then all its topics from A to Z; a site with one large guides set puts GUIDE_SEARCH beside it",
+          "chooseWhen": "a piece in a set, read for its own sake, or one endpoint, command, record or option, looked up and stated in full; its body is READ_ARTICLE, whose sections the content decides, and a docs page that wants comments takes DOC_COMMENTS",
+          "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
+          "notWhen": [
+            {
+              "condition": "The reader needs one thing working",
+              "instead": "HELP_TOPIC"
+            },
+            {
+              "condition": "The reader follows steps end to end",
+              "instead": "GUIDE_TOPIC"
+            }
+          ]
+        },
+        "config": {
+          "mtype": "PAGES"
+        },
+        "units": [
+          {
+            "unit": null,
+            "part": null,
+            "role": "layoutKinds",
+            "props": {
+              "value": "the category layouts"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "layout",
+            "props": {
+              "value": "RAIL"
+            }
+          }
+        ],
+        "placement": {
+          "level": "LAST",
+          "languageOrder": {
+            "reading": "DOC_HERO, READ_ARTICLE, FORM_FEEDBACK, EXPLAIN_DOORS (see also: related pages), DOC_COMMENTS (if picked), EXPLAIN_DOORS PREVIOUS_AND_NEXT (the pager, last), COMMON_FOOTER"
+          },
+          "afterTheBody": "FORM_FEEDBACK, then EXPLAIN_DOORS: see also (related pages within the set and across sets, each door naming its set), then DOC_COMMENTS where the site picks it, then the pager, EXPLAIN_DOORS PREVIOUS_AND_NEXT: the previous and next page in the rail's order, the last section before COMMON_FOOTER"
+        },
+        "style": {
+          "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
+          "fill": {
+            "default": "BASE",
+            "readingChanges": "DEFAULT",
+            "closingCall": "PRIMARY",
+            "hero": "NONE"
+          },
+          "alternateByTurn": false,
+          "sizeStrongest": "LG",
+          "onward": "THE_GROUPS_OWN_LINK_FIRST",
+          "emphasisPerSection": "ONE"
+        },
+        "status": "BUILT",
+        "order": [
+          {
+            "kind": "DOC_HERO",
+            "case": null
+          },
+          {
+            "kind": "READ_ARTICLE",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "DOC_COMMENTS",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": "PREVIOUS_AND_NEXT"
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
+        ]
+      },
+      {
+        "code": "GUIDE_HOME",
+        "title": "Guide home",
+        "description": "What guides are here → categories → popular → latest",
+        "guidance": {
+          "for": {
+            "persons": [
+              "LEARNER"
+            ]
+          },
+          "chooseWhen": "the home of a set of guides, kept simple: what guides are here, its categories as doors, the popular guides, the latest guides; a site with one large guides set puts GUIDE_SEARCH beside it",
           "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
           "notWhen": [
             {
@@ -849,8 +950,28 @@
         "placement": {
           "level": "2",
           "languageOrder": {
-            "reading": "INTRO_HERO, BROWSE_FEATURED (featured topics), BROWSE_SHELF (featured guides, latest guides), BROWSE_RESULTS (all topics, A to Z), COMMON_FOOTER"
-          }
+            "reading": "INTRO_HERO, EXPLAIN_DOORS DOOR_CARDS (categories: up to six category cards, each its mark, name, line and page count; View all categories to /categories), BROWSE_SHELF (popular: the pages the author picks; no View all), BROWSE_SHELF (latest: the newest pages; View all to the set's search page, which lists every page newest first before a query), COMMON_FOOTER"
+          },
+          "notes": [
+            {
+              "on": "categories",
+              "value": "the categories stand as EXPLAIN_DOORS DOOR_CARDS: up to six cards, each its mark, name, line and page count, and View all categories, which opens the categories page at /categories (GUIDE_CATEGORY_INDEX)",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "popular",
+              "value": "BROWSE_SHELF: the pages the author picks; it holds no View all",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "latest",
+              "value": "BROWSE_SHELF: the newest pages, and View all, which opens the set's search page at its before-a-query state: every page of the set, newest first, paged",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "style": {
           "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
@@ -872,16 +993,16 @@
             "case": null
           },
           {
-            "kind": "BROWSE_FEATURED",
-            "case": null
+            "kind": "EXPLAIN_DOORS",
+            "case": "DOOR_CARDS"
           },
           {
             "kind": "BROWSE_SHELF",
-            "case": null
+            "case": "BY_SHELF"
           },
           {
-            "kind": "BROWSE_RESULTS",
-            "case": "A_TO_Z"
+            "kind": "BROWSE_SHELF",
+            "case": "BY_SHELF"
           },
           {
             "kind": "COMMON_FOOTER",
@@ -890,31 +1011,31 @@
         ]
       },
       {
-        "code": "GUIDE_TOPIC",
-        "title": "Guide page",
-        "description": "The guide's head → the reading → was this useful → next steps and related pages → comments",
+        "code": "GUIDE_CATEGORY_INDEX",
+        "title": "All categories",
+        "description": "All categories → every category, A to Z",
         "guidance": {
           "for": {
             "persons": [
               "LEARNER"
             ]
           },
-          "chooseWhen": "steps followed end to end, to build or set up one thing; the steps, the checks and the troubleshooting are the author's blocks inside READ_ARTICLE; its overview form is the path's guides in order: GUIDE_HERO, then EXPLAIN_DOORS",
-          "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
+          "chooseWhen": "every category of a guide, at /categories: the head, then each category as the same category card, A to Z; opened by View all categories on GUIDE_HOME",
           "notWhen": [
             {
-              "condition": "The reader needs one thing working",
-              "instead": "HELP_TOPIC"
+              "condition": "The home of a guide",
+              "instead": "GUIDE_HOME"
             },
             {
-              "condition": "The reader looks one fact up",
-              "instead": "DOCS_TOPIC"
+              "condition": "One category and what it holds",
+              "instead": "GUIDE_CATEGORY"
             },
             {
-              "condition": "The reader reads a piece for its own sake",
-              "instead": "DOCS_TOPIC"
+              "condition": "The start of the whole site",
+              "instead": "RESOURCES_HOME"
             }
-          ]
+          ],
+          "why": "the developer, 2026-12-12: 'view all categories take /categories'; the developer, 2026-12-12: 'BLOG_CATEGORY_INDEX - can we keep like this specific to each types where needed' and 'keep order proper like HOME, GROUP_INDEX, GROUP, AUTHOR_INDEX, AUTHOR, SEARCH' 'and then topic'"
         },
         "config": {
           "mtype": "PAGES"
@@ -938,15 +1059,14 @@
           }
         ],
         "placement": {
-          "level": "LAST",
+          "level": "2",
           "languageOrder": {
-            "reading": "GUIDE_HERO, READ_ARTICLE, FORM_FEEDBACK, EXPLAIN_DOORS (next steps, related), GUIDE_COMMENTS, COMMON_FOOTER"
+            "reading": "INTRO_HERO WORDS_ALONE (All categories), EXPLAIN_DOORS DOOR_CARDS (every category, the same category card as the home's, A to Z), COMMON_FOOTER"
           },
-          "afterTheBody": "FORM_FEEDBACK, then EXPLAIN_DOORS: next steps and related pages, then GUIDE_COMMENTS",
           "notes": [
             {
-              "on": "overview",
-              "value": "the path's guides in order: GUIDE_HERO, then EXPLAIN_DOORS",
+              "on": "address",
+              "value": "/categories, in a guide; each site type has its own page of every category",
               "values": [],
               "data": null
             }
@@ -968,11 +1088,114 @@
         "status": "BUILT",
         "order": [
           {
-            "kind": "GUIDE_HERO",
-            "case": null
+            "kind": "INTRO_HERO",
+            "case": "WORDS_ALONE"
           },
           {
-            "kind": "READ_ARTICLE",
+            "kind": "EXPLAIN_DOORS",
+            "case": "DOOR_CARDS"
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
+        ]
+      },
+      {
+        "code": "GUIDE_CATEGORY",
+        "title": "Guide category",
+        "description": "What is this category → its sub-categories, a few guides each → what is in this section",
+        "guidance": {
+          "for": {
+            "persons": [
+              "LEARNER"
+            ]
+          },
+          "chooseWhen": "one category of a set of guides: its head with its line, its sub-categories each a few guides, then what is in this section; a leaf category shows only its guides as the In this section list",
+          "notWhen": [
+            {
+              "condition": "The start of the guides",
+              "instead": "GUIDE_HOME"
+            },
+            {
+              "condition": "The start of the whole site",
+              "instead": "RESOURCES_HOME"
+            },
+            {
+              "condition": "Every category of the set",
+              "instead": "GUIDE_CATEGORY_INDEX"
+            },
+            {
+              "condition": "One guide, read from its first step",
+              "instead": "GUIDE_TOPIC"
+            }
+          ],
+          "why": "the developer, 2026-12-12: 'each category may have sub category then show category pages widgets, if leaf category then show its topics as list'"
+        },
+        "config": {
+          "mtype": "PAGES"
+        },
+        "units": [
+          {
+            "unit": null,
+            "part": null,
+            "role": "layoutKinds",
+            "props": {
+              "value": "the category layouts"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "layout",
+            "props": {
+              "value": "RAIL"
+            }
+          },
+          {
+            "unit": "DSBreadcrumb",
+            "part": "COMPONENT",
+            "role": "breadcrumb",
+            "props": {}
+          }
+        ],
+        "placement": {
+          "level": "2 OR DEEPER",
+          "languageOrder": {
+            "reading": "INTRO_HERO (category head, with its line), EXPLAIN_DOORS (sub-categories, a CARD_LIST each, two columns on a desktop: its name, its first five guides as links and View all N), BROWSE_RESULTS PAGED_LIST (in this section: its own guides), COMMON_FOOTER"
+          },
+          "notes": [
+            {
+              "on": "subCategoryRule",
+              "value": "a category with sub-categories shows EXPLAIN_DOORS with one CARD_LIST per sub-category (its name, its first guides, View all N to that sub-category's page), in two columns on a desktop and one on a phone; then its own guides, if any, as the In this section list; a leaf category, with no sub-categories, shows only its guides as the In this section list, each row its title and when it was updated, paged. The head is the breadcrumb and the title with the category's line, and neither page has an aside",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "underAnother",
+              "value": "a category may sit under another, and the breadcrumb under the bar names each",
+              "values": [],
+              "data": null
+            }
+          ]
+        },
+        "style": {
+          "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
+          "fill": {
+            "default": "BASE",
+            "readingChanges": "DEFAULT",
+            "closingCall": "PRIMARY",
+            "hero": "NONE"
+          },
+          "alternateByTurn": false,
+          "sizeStrongest": "LG",
+          "onward": "THE_GROUPS_OWN_LINK_FIRST",
+          "emphasisPerSection": "ONE"
+        },
+        "status": "BUILT",
+        "order": [
+          {
+            "kind": "INTRO_HERO",
             "case": null
           },
           {
@@ -980,8 +1203,8 @@
             "case": null
           },
           {
-            "kind": "GUIDE_COMMENTS",
-            "case": null
+            "kind": "BROWSE_RESULTS",
+            "case": "PAGED_LIST"
           },
           {
             "kind": "COMMON_FOOTER",
@@ -1041,7 +1264,7 @@
         "placement": {
           "level": "2",
           "rows": "BROWSE_RESULTS PAGED_LIST, each row a CARD_ITEM LIST_ROW; the search keeps the query at the top and a tab for each kind of result",
-          "states": "a count line, such as 1 result for plan, each row its group and reading time over its title; before a query, Enter a search term to find articles; with none found, what to try and the way to ask",
+          "states": "a count line, such as 1 result for plan, each row its group and reading time over its title; before a query, every page of the set, newest first, paged; with none found, what to try and the way to ask",
           "languageOrder": {
             "reading": "INTRO_HERO (search head, a DSSearchBar folded, a DSSearchBar folded, a DSSearchBar folded, a DSSearchBar folded), BROWSE_RESULTS, COMMON_FOOTER"
           }
@@ -1076,16 +1299,120 @@
         ]
       },
       {
-        "code": "HELP_HOME",
-        "title": "Help home",
-        "description": "What do I ask → what most people need → each category with its first topics → still need help",
+        "code": "GUIDE_TOPIC",
+        "title": "Guide page",
+        "description": "The guide's head → the reading → was this useful → next steps and related pages → comments",
         "guidance": {
           "for": {
             "persons": [
               "LEARNER"
             ]
           },
-          "chooseWhen": "the home of a help centre: the search band, one time-bound promotion, what most people need first, each category with its first topics and its count, still need help",
+          "chooseWhen": "steps followed end to end, to build or set up one thing; the steps, the checks and the troubleshooting are the author's blocks inside READ_ARTICLE; its overview form is the path's guides in order: GUIDE_HERO, then EXPLAIN_DOORS",
+          "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
+          "notWhen": [
+            {
+              "condition": "The reader needs one thing working",
+              "instead": "HELP_TOPIC"
+            },
+            {
+              "condition": "The reader looks one fact up",
+              "instead": "DOCS_TOPIC"
+            },
+            {
+              "condition": "The reader reads a piece for its own sake",
+              "instead": "DOCS_TOPIC"
+            }
+          ]
+        },
+        "config": {
+          "mtype": "PAGES"
+        },
+        "units": [
+          {
+            "unit": null,
+            "part": null,
+            "role": "layoutKinds",
+            "props": {
+              "value": "the category layouts"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "layout",
+            "props": {
+              "value": "RAIL"
+            }
+          }
+        ],
+        "placement": {
+          "level": "LAST",
+          "languageOrder": {
+            "reading": "GUIDE_HERO, READ_ARTICLE, FORM_FEEDBACK, EXPLAIN_DOORS (next steps, related), GUIDE_COMMENTS, EXPLAIN_DOORS PREVIOUS_AND_NEXT (the pager, last), COMMON_FOOTER"
+          },
+          "afterTheBody": "FORM_FEEDBACK, then EXPLAIN_DOORS: next steps and related pages, then GUIDE_COMMENTS, then the pager, EXPLAIN_DOORS PREVIOUS_AND_NEXT: the previous and next guide, the last section before COMMON_FOOTER",
+          "notes": [
+            {
+              "on": "overview",
+              "value": "the path's guides in order: GUIDE_HERO, then EXPLAIN_DOORS",
+              "values": [],
+              "data": null
+            }
+          ]
+        },
+        "style": {
+          "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
+          "fill": {
+            "default": "BASE",
+            "readingChanges": "DEFAULT",
+            "closingCall": "PRIMARY",
+            "hero": "NONE"
+          },
+          "alternateByTurn": false,
+          "sizeStrongest": "LG",
+          "onward": "THE_GROUPS_OWN_LINK_FIRST",
+          "emphasisPerSection": "ONE"
+        },
+        "status": "BUILT",
+        "order": [
+          {
+            "kind": "GUIDE_HERO",
+            "case": null
+          },
+          {
+            "kind": "READ_ARTICLE",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": null
+          },
+          {
+            "kind": "GUIDE_COMMENTS",
+            "case": null
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": "PREVIOUS_AND_NEXT"
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
+        ]
+      },
+      {
+        "code": "HELP_HOME",
+        "title": "Help home",
+        "description": "What do I ask → categories → what most people need → still need help",
+        "guidance": {
+          "for": {
+            "persons": [
+              "LEARNER"
+            ]
+          },
+          "chooseWhen": "the home of a help centre, kept simple: the search band, its categories as doors, what most people need first, still need help, quiet on the page's own ground",
           "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
           "notWhen": [
             {
@@ -1094,7 +1421,7 @@
             },
             {
               "condition": "One category inside the help centre",
-              "instead": "HELP_GROUP"
+              "instead": "HELP_CATEGORY"
             }
           ],
           "why": "the developer, 2026-11-25: 'scope is clear' (Q79 A)"
@@ -1123,12 +1450,24 @@
         "placement": {
           "level": "2",
           "languageOrder": {
-            "reading": "INTRO_HERO (the search band, a DSSearchBar, a DSSearchBar, a DSSearchBar, a DSSearchBar, \"Chat with a human\"), BROWSE_PROMO, BROWSE_FEATURED (what most people need), EXPLAIN_DOORS (a CARD_LIST per category), ACTION_CLOSING (still need help), COMMON_FOOTER"
+            "reading": "INTRO_HERO (the search band, a DSSearchBar, \"Chat with a human\"), EXPLAIN_DOORS DOOR_CARDS (categories: up to six category cards, each its mark, name, line and page count; View all categories to /categories), BROWSE_SHELF (popular, what most people need; no View all), ACTION_CLOSING (still need help), COMMON_FOOTER"
           },
           "notes": [
             {
               "on": "categories",
-              "value": "the categories stand as EXPLAIN_DOORS, a CARD_LIST for each: the category name, its first five topics as links and View all N; as DOOR_CARDS (its mark, name, line and count) where a category holds fewer than five",
+              "value": "the categories stand as EXPLAIN_DOORS DOOR_CARDS: up to six cards, each its mark, name, line and page count, and View all categories, which opens the categories page at /categories (HELP_CATEGORY_INDEX)",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "popular",
+              "value": "BROWSE_SHELF: what most people need, the pages the author picks; it holds no View all",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "closingCall",
+              "value": "closingCall is the marketing section's fill, the page's last call; the type's own closing (STILL_NEED_HELP) stands on the page's ground, DEFAULT",
               "values": [],
               "data": null
             }
@@ -1154,16 +1493,12 @@
             "case": null
           },
           {
-            "kind": "BROWSE_PROMO",
-            "case": null
-          },
-          {
-            "kind": "BROWSE_FEATURED",
-            "case": "FEATURED_FIRST"
-          },
-          {
             "kind": "EXPLAIN_DOORS",
-            "case": null
+            "case": "DOOR_CARDS"
+          },
+          {
+            "kind": "BROWSE_SHELF",
+            "case": "BY_SHELF"
           },
           {
             "kind": "ACTION_CLOSING",
@@ -1176,7 +1511,98 @@
         ]
       },
       {
-        "code": "HELP_GROUP",
+        "code": "HELP_CATEGORY_INDEX",
+        "title": "All categories",
+        "description": "All categories → every category, A to Z",
+        "guidance": {
+          "for": {
+            "persons": [
+              "LEARNER"
+            ]
+          },
+          "chooseWhen": "every category of a help centre, at /categories: the head, then each category as the same category card, A to Z; opened by View all categories on HELP_HOME",
+          "notWhen": [
+            {
+              "condition": "The home of a help centre",
+              "instead": "HELP_HOME"
+            },
+            {
+              "condition": "One category and what it holds",
+              "instead": "HELP_CATEGORY"
+            },
+            {
+              "condition": "The start of the whole site",
+              "instead": "RESOURCES_HOME"
+            }
+          ],
+          "why": "the developer, 2026-12-12: 'view all categories take /categories'; the developer, 2026-12-12: 'BLOG_CATEGORY_INDEX - can we keep like this specific to each types where needed' and 'keep order proper like HOME, GROUP_INDEX, GROUP, AUTHOR_INDEX, AUTHOR, SEARCH' 'and then topic'"
+        },
+        "config": {
+          "mtype": "PAGES"
+        },
+        "units": [
+          {
+            "unit": null,
+            "part": null,
+            "role": "layoutKinds",
+            "props": {
+              "value": "the category layouts"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "layout",
+            "props": {
+              "value": "RAIL"
+            }
+          }
+        ],
+        "placement": {
+          "level": "2",
+          "languageOrder": {
+            "reading": "INTRO_HERO WORDS_ALONE (All categories), EXPLAIN_DOORS DOOR_CARDS (every category, the same category card as the home's, A to Z), COMMON_FOOTER"
+          },
+          "notes": [
+            {
+              "on": "address",
+              "value": "/categories, in a help centre; each site type has its own page of every category",
+              "values": [],
+              "data": null
+            }
+          ]
+        },
+        "style": {
+          "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
+          "fill": {
+            "default": "BASE",
+            "readingChanges": "DEFAULT",
+            "closingCall": "PRIMARY",
+            "hero": "NONE"
+          },
+          "alternateByTurn": false,
+          "sizeStrongest": "LG",
+          "onward": "THE_GROUPS_OWN_LINK_FIRST",
+          "emphasisPerSection": "ONE"
+        },
+        "status": "BUILT",
+        "order": [
+          {
+            "kind": "INTRO_HERO",
+            "case": "WORDS_ALONE"
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": "DOOR_CARDS"
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
+        ]
+      },
+      {
+        "code": "HELP_CATEGORY",
         "title": "Help category",
         "description": "What is this category → its sub-categories, a few topics each → what is in this section → what will I ask",
         "guidance": {
@@ -1185,7 +1611,7 @@
               "LEARNER"
             ]
           },
-          "chooseWhen": "one category of a help centre: its head with its line, its sub-categories each a few topics, then what is in this section; a category may sit under another, and the breadcrumb under the bar names each",
+          "chooseWhen": "one category of a help centre: its head with its line, its sub-categories each a few topics, then what is in this section; a category may sit under another, and the breadcrumb under the bar names each; the page of every category is HELP_CATEGORY_INDEX",
           "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
           "notWhen": [
             {
@@ -1195,6 +1621,10 @@
             {
               "condition": "The start of the whole site",
               "instead": "RESOURCES_HOME"
+            },
+            {
+              "condition": "Every category of the help centre",
+              "instead": "HELP_CATEGORY_INDEX"
             }
           ],
           "why": "the developer, 2026-11-25: 'yes go for both 1 and 2' (2: RESOURCES, from the Freshdesk help-centre analysis)"
@@ -1229,7 +1659,7 @@
         "placement": {
           "level": "2 OR DEEPER",
           "languageOrder": {
-            "reading": "INTRO_HERO (category head, with its line), EXPLAIN_DOORS (sub-categories, a CARD_LIST each), EXPLAIN_DOORS (in this section), COMMON_FAQ, COMMON_FOOTER"
+            "reading": "INTRO_HERO (category head, with its line), EXPLAIN_DOORS (sub-categories, a CARD_LIST each, two columns on a desktop: its name, its first five pages as links and View all N), EXPLAIN_DOORS (in this section: its own pages as a list; the only door section of a leaf category), COMMON_FAQ, ACTION_CLOSING (still need help), COMMON_FOOTER"
           },
           "notes": [
             {
@@ -1240,7 +1670,7 @@
             },
             {
               "on": "subCategories",
-              "value": "EXPLAIN_DOORS, a CARD_LIST GRID_CELL for each in DSFeatureGridSectionContainer: two across on a desktop and a tablet, one on a phone; each cell a DSFeature at WIDGET holding a group of links: the sub-category's name as its title, its first five topics as a DSList of DSLink, each with the topic's mark as its startIcon, and View all N, a DSLink, under them; a group of plain links, and never DSNavList, which marks the open page and belongs to the side list",
+              "value": "EXPLAIN_DOORS, a CARD_LIST GRID_CELL for each in DSFeatureGridSectionContainer: two across on a desktop and one on a phone; each cell a DSFeature at WIDGET holding a group of links: the sub-category's name as its title, its first five topics as a DSList of DSLink, each with the topic's mark as its startIcon, and View all N, a DSLink, under them; a group of plain links, and never DSNavList, which marks the open page and belongs to the side list",
               "values": [],
               "data": null
             },
@@ -1258,7 +1688,7 @@
             },
             {
               "on": "inThisSection",
-              "value": "EXPLAIN_DOORS, in this section: the category's own topics, one a row with when each was updated",
+              "value": "EXPLAIN_DOORS, in this section: the category's own topics, one a row with its title and when it was updated, paged",
               "values": [],
               "data": null
             },
@@ -1276,7 +1706,19 @@
             },
             {
               "on": "featured",
-              "value": "a picked topic's row carries a Featured fact; the head carries the category's mark, title, line, count and the way back to all categories",
+              "value": "a picked topic's row carries a Featured fact; the head is the breadcrumb and the category's title with its line, and the page has no aside",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "subCategoryRule",
+              "value": "a category with sub-categories shows EXPLAIN_DOORS with one CARD_LIST per sub-category (its name, its first pages, View all N to that sub-category's page), in two columns on a desktop and one on a phone; then its own pages, if any, as the In this section list; a leaf category, with no sub-categories, shows only its pages as the In this section list, each row its title and when it was updated, paged. The head is the breadcrumb and the title with the category's line, and neither page has an aside",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "closingCall",
+              "value": "closingCall is the marketing section's fill, the page's last call; the type's own closing (STILL_NEED_HELP) stands on the page's ground, DEFAULT",
               "values": [],
               "data": null
             }
@@ -1312,6 +1754,108 @@
           {
             "kind": "COMMON_FAQ",
             "case": null
+          },
+          {
+            "kind": "ACTION_CLOSING",
+            "case": "STILL_NEED_HELP"
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
+        ]
+      },
+      {
+        "code": "HELP_SEARCH",
+        "title": "Help search",
+        "description": "What was asked → what answers it, a paged list with where each lives → who to ask",
+        "guidance": {
+          "for": {
+            "persons": [
+              "LEARNER"
+            ]
+          },
+          "chooseWhen": "the results of a search in a help centre, of any depth: a search head, then a paged list, each result its title, the words that matched, where it lives and when it was updated, with a tab for each kind; with none found, \"did you mean\" and the way to ask a person",
+          "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
+          "notWhen": [
+            {
+              "condition": "The home of a help centre, which starts from a search band",
+              "instead": "HELP_HOME"
+            },
+            {
+              "condition": "The reader searches the docs",
+              "instead": "DOCS_SEARCH"
+            },
+            {
+              "condition": "The reader searches the guides",
+              "instead": "GUIDE_SEARCH"
+            }
+          ],
+          "why": "the developer, 2026-11-25: 'yes go for both 1 and 2' (2: RESOURCES, from the Freshdesk help-centre analysis)"
+        },
+        "config": {
+          "mtype": "PAGES"
+        },
+        "units": [
+          {
+            "unit": null,
+            "part": null,
+            "role": "layoutKinds",
+            "props": {
+              "value": "the category layouts"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "layout",
+            "props": {
+              "value": "TOPNAV"
+            }
+          }
+        ],
+        "placement": {
+          "level": "2",
+          "rows": "BROWSE_RESULTS PAGED_LIST, each row a CARD_ITEM LIST_ROW; the search keeps the query at the top and a tab for each kind of result",
+          "states": "a count line, such as 1 result for plan, each row its group and reading time over its title; before a query, every page of the set, newest first, paged; with none found, what to try and the way to ask",
+          "languageOrder": {
+            "reading": "INTRO_HERO (search head, a DSSearchBar folded, a DSSearchBar folded, a DSSearchBar folded, a DSSearchBar folded), BROWSE_RESULTS (answers, where each lives, \"did you mean\"), ACTION_CLOSING (still need help, shown when nothing is found), COMMON_FOOTER"
+          },
+          "notes": [
+            {
+              "on": "closingCall",
+              "value": "closingCall is the marketing section's fill, the page's last call; the type's own closing (STILL_NEED_HELP) stands on the page's ground, DEFAULT",
+              "values": [],
+              "data": null
+            }
+          ]
+        },
+        "style": {
+          "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
+          "fill": {
+            "default": "BASE",
+            "readingChanges": "DEFAULT",
+            "closingCall": "PRIMARY",
+            "hero": "NONE"
+          },
+          "alternateByTurn": false,
+          "sizeStrongest": "LG",
+          "onward": "THE_GROUPS_OWN_LINK_FIRST",
+          "emphasisPerSection": "ONE"
+        },
+        "status": "BUILT",
+        "order": [
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
+          {
+            "kind": "BROWSE_RESULTS",
+            "case": "PAGED_LIST"
+          },
+          {
+            "kind": "ACTION_CLOSING",
+            "case": "STILL_NEED_HELP"
           },
           {
             "kind": "COMMON_FOOTER",
@@ -1378,13 +1922,13 @@
           "level": "LAST",
           "head": "the breadcrumb under the bar, then TOPIC_HERO: the title, when it was updated and the plans it applies to",
           "languageOrder": {
-            "reading": "TOPIC_HERO, READ_ARTICLE (the category's other answers in a side CARD_LIST), FORM_FEEDBACK, EXPLAIN_DOORS (related, within and across sets), TOPIC_QUESTIONS, TOPIC_COMMENTS, ACTION_CLOSING (still need help), COMMON_FOOTER"
+            "reading": "TOPIC_HERO, READ_ARTICLE, FORM_FEEDBACK, EXPLAIN_DOORS (the category's other answers, then related answers within and across sets), TOPIC_QUESTIONS, TOPIC_COMMENTS, ACTION_CLOSING (still need help), EXPLAIN_DOORS PREVIOUS_AND_NEXT (the pager, last), COMMON_FOOTER"
           },
-          "afterTheBody": "FORM_FEEDBACK, then EXPLAIN_DOORS in its related form (within the set and across sets, each door naming its set), then TOPIC_QUESTIONS and TOPIC_COMMENTS, then ACTION_CLOSING",
+          "afterTheBody": "FORM_FEEDBACK, then EXPLAIN_DOORS: the category's other answers, then related answers (within the set and across sets, each door naming its set), then TOPIC_QUESTIONS and TOPIC_COMMENTS, then ACTION_CLOSING, then the pager, EXPLAIN_DOORS PREVIOUS_AND_NEXT: the previous and next answer of the category, the last section before COMMON_FOOTER",
           "notes": [
             {
               "on": "outline",
-              "value": "CONTENT_OUTLINE at the end side on a desktop, from TOPNAV's case SIDE_LIST; folded under the head on a phone",
+              "value": "CONTENT_OUTLINE at the end side on a desktop, the one thing that stands beside the body, from TOPNAV's case SIDE_LIST; folded under the head on a phone",
               "values": [],
               "data": null
             },
@@ -1395,8 +1939,20 @@
               "data": null
             },
             {
-              "on": "aside",
-              "value": "a DSPageFrameAside at END on a desktop: CONTENT_OUTLINE for a long topic, else CARD_LIST SIDE_LIST, the category's other answers (More in <category>), each its title and reading time, and all categories with their counts; under the topic on a phone",
+              "on": "beside",
+              "value": "only CONTENT_OUTLINE stands beside the body, at the end side on a desktop, for a long topic, and under the head on a phone; the category's other answers and every other widget stand after the body, in EXPLAIN_DOORS at the topic's end, and the page holds no side widget",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "closing",
+              "value": "ACTION_CLOSING STILL_NEED_HELP is a raised card standing off the reading, before the pager",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "closingCall",
+              "value": "closingCall is the marketing section's fill, the page's last call; the type's own closing (STILL_NEED_HELP) stands on the page's ground, DEFAULT",
               "values": [],
               "data": null
             }
@@ -1442,101 +1998,15 @@
             "case": "STILL_NEED_HELP"
           },
           {
+            "kind": "EXPLAIN_DOORS",
+            "case": "PREVIOUS_AND_NEXT"
+          },
+          {
             "kind": "COMMON_FOOTER",
             "case": null
           }
         ],
         "level": "LAST"
-      },
-      {
-        "code": "HELP_SEARCH",
-        "title": "Help search",
-        "description": "What was asked → what answers it, a paged list with where each lives → who to ask",
-        "guidance": {
-          "for": {
-            "persons": [
-              "LEARNER"
-            ]
-          },
-          "chooseWhen": "the results of a search in a help centre, of any depth: a search head, then a paged list, each result its title, the words that matched, where it lives and when it was updated, with a tab for each kind; with none found, \"did you mean\" and the way to ask a person",
-          "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
-          "notWhen": [
-            {
-              "condition": "The home of a help centre, which starts from a search band",
-              "instead": "HELP_HOME"
-            },
-            {
-              "condition": "The reader searches the docs",
-              "instead": "DOCS_SEARCH"
-            },
-            {
-              "condition": "The reader searches the guides",
-              "instead": "GUIDE_SEARCH"
-            }
-          ],
-          "why": "the developer, 2026-11-25: 'yes go for both 1 and 2' (2: RESOURCES, from the Freshdesk help-centre analysis)"
-        },
-        "config": {
-          "mtype": "PAGES"
-        },
-        "units": [
-          {
-            "unit": null,
-            "part": null,
-            "role": "layoutKinds",
-            "props": {
-              "value": "the category layouts"
-            }
-          },
-          {
-            "unit": null,
-            "part": null,
-            "role": "layout",
-            "props": {
-              "value": "TOPNAV"
-            }
-          }
-        ],
-        "placement": {
-          "level": "2",
-          "rows": "BROWSE_RESULTS PAGED_LIST, each row a CARD_ITEM LIST_ROW; the search keeps the query at the top and a tab for each kind of result",
-          "states": "a count line, such as 1 result for plan, each row its group and reading time over its title; before a query, Enter a search term to find articles; with none found, what to try and the way to ask",
-          "languageOrder": {
-            "reading": "INTRO_HERO (search head, a DSSearchBar folded, a DSSearchBar folded, a DSSearchBar folded, a DSSearchBar folded), BROWSE_RESULTS (answers, where each lives, \"did you mean\"), ACTION_CLOSING (ask a person), COMMON_FOOTER"
-          }
-        },
-        "style": {
-          "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
-          "fill": {
-            "default": "BASE",
-            "readingChanges": "DEFAULT",
-            "closingCall": "PRIMARY",
-            "hero": "NONE"
-          },
-          "alternateByTurn": false,
-          "sizeStrongest": "LG",
-          "onward": "THE_GROUPS_OWN_LINK_FIRST",
-          "emphasisPerSection": "ONE"
-        },
-        "status": "BUILT",
-        "order": [
-          {
-            "kind": "INTRO_HERO",
-            "case": null
-          },
-          {
-            "kind": "BROWSE_RESULTS",
-            "case": "PAGED_LIST"
-          },
-          {
-            "kind": "ACTION_CLOSING",
-            "case": null
-          },
-          {
-            "kind": "COMMON_FOOTER",
-            "case": null
-          }
-        ]
       },
       {
         "code": "CHANGELOG_HOME",
@@ -1585,12 +2055,18 @@
         "placement": {
           "level": "2",
           "languageOrder": {
-            "reading": "INTRO_HERO (words alone), BROWSE_RESULTS (tabs by kind; a dated feed of CARD_RELEASE; \"Older updates\"), FEATURE_CTA (subscribe), COMMON_FOOTER"
+            "reading": "INTRO_HERO (words alone), BROWSE_RESULTS (tabs by kind; a dated feed of CARD_RELEASE; \"Older updates\"), ACTION_CLOSING SUBSCRIBE (follow the feed), COMMON_FOOTER"
           },
           "notes": [
             {
               "on": "entries",
-              "value": "BROWSE_RESULTS DATED_FEED, each entry a CARD_RELEASE; FEATURE_CTA (subscribe) after the feed",
+              "value": "BROWSE_RESULTS DATED_FEED, each entry a CARD_RELEASE; ACTION_CLOSING SUBSCRIBE after the feed, the last page section before COMMON_FOOTER",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "closingCall",
+              "value": "closingCall is the marketing section's fill, the page's last call; the type's own closing (SUBSCRIBE) stands on the page's ground, DEFAULT",
               "values": [],
               "data": null
             }
@@ -1620,6 +2096,10 @@
             "case": "DATED_FEED"
           },
           {
+            "kind": "ACTION_CLOSING",
+            "case": "SUBSCRIBE"
+          },
+          {
             "kind": "COMMON_FOOTER",
             "case": null
           }
@@ -1635,7 +2115,7 @@
               "LEARNER"
             ]
           },
-          "chooseWhen": "one release, read whole: its date, version and title, then what changed as the content writes it, then the way back to the changelog and the releases before and after",
+          "chooseWhen": "one release, read whole: its date, version and title, then what changed as the content writes it, then the pager to the releases before and after",
           "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
           "notWhen": [
             {
@@ -1672,7 +2152,7 @@
         "placement": {
           "level": "LAST",
           "languageOrder": {
-            "reading": "RELEASE_HERO, READ_ARTICLE, EXPLAIN_DOORS (back to the changelog, previous and next), COMMON_FOOTER"
+            "reading": "RELEASE_HERO, READ_ARTICLE, EXPLAIN_DOORS PREVIOUS_AND_NEXT (the pager: the releases before and after, last), COMMON_FOOTER"
           },
           "notes": [
             {
@@ -1708,7 +2188,7 @@
           },
           {
             "kind": "EXPLAIN_DOORS",
-            "case": null
+            "case": "PREVIOUS_AND_NEXT"
           },
           {
             "kind": "COMMON_FOOTER",
@@ -2122,7 +2602,10 @@
             "fill": "NONE"
           },
           "question": "What is this, and is it for me?",
-          "words": "the page's own title, description and actions: a hero says what its page is for, so two pages never share a hero's words"
+          "words": "the page's own title, description and actions: a hero says what its page is for, so two pages never share a hero's words",
+          "job": "READ",
+          "form": "HEAD",
+          "jobWhen": "where it holds a record; a fixed page's words hold none"
         },
         "style": {
           "ground": "BASE",
@@ -2338,7 +2821,9 @@
           "position": "FIRST",
           "space": {
             "section": "MD"
-          }
+          },
+          "job": "READ",
+          "form": "HEAD"
         },
         "style": {
           "ground": "BASE",
@@ -2394,7 +2879,9 @@
           "position": "FIRST",
           "space": {
             "section": "MD"
-          }
+          },
+          "job": "READ",
+          "form": "HEAD"
         },
         "style": {
           "ground": "BASE",
@@ -2451,7 +2938,9 @@
           "space": {
             "section": "MD"
           },
-          "breadcrumb": "a help centre always shows its breadcrumb under the bar; the head stands under it"
+          "breadcrumb": "a help centre always shows its breadcrumb under the bar; the head stands under it",
+          "job": "READ",
+          "form": "HEAD"
         },
         "style": {
           "ground": "BASE",
@@ -2503,7 +2992,9 @@
           "position": "FIRST",
           "space": {
             "section": "MD"
-          }
+          },
+          "job": "READ",
+          "form": "HEAD"
         },
         "style": {
           "ground": "BASE",
@@ -2558,7 +3049,7 @@
             "props": {
               "pageLevel": "CONTAINER",
               "textAlign": "START",
-              "contentNode": "a DSList of CARD_COMMENT, each with its replies, then FORM_COMMENT"
+              "afterNode": "a DSList of CARD_COMMENT, each with its replies, then FORM_COMMENT"
             }
           }
         ],
@@ -2623,7 +3114,7 @@
             "props": {
               "pageLevel": "CONTAINER",
               "textAlign": "START",
-              "contentNode": "a DSList of CARD_COMMENT, each with its replies, then FORM_COMMENT"
+              "afterNode": "a DSList of CARD_COMMENT, each with its replies, then FORM_COMMENT"
             }
           }
         ],
@@ -2692,7 +3183,7 @@
             "props": {
               "pageLevel": "CONTAINER",
               "textAlign": "START",
-              "contentNode": "a DSList of CARD_QUESTION, the accepted answer first, then Ask a question with FORM_QUESTION"
+              "afterNode": "a DSList of CARD_QUESTION, the accepted answer first, then Ask a question with FORM_QUESTION"
             }
           }
         ],
@@ -2761,7 +3252,7 @@
             "props": {
               "pageLevel": "CONTAINER",
               "textAlign": "START",
-              "contentNode": "a DSList of CARD_COMMENT, each with its replies, then FORM_COMMENT"
+              "afterNode": "a DSList of CARD_COMMENT, each with its replies, then FORM_COMMENT"
             }
           }
         ],
@@ -2879,6 +3370,26 @@
             "placement": {},
             "style": {},
             "status": "BUILT"
+          },
+          {
+            "code": "BYLINE",
+            "when": "an author named in passing under a title or in a line of facts: the state's Item at CITE_INLINE, a link may follow the name",
+            "units": [
+              {
+                "unit": "the state's Item at CITE_INLINE",
+                "part": null,
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "standsIn": "a head's line of facts, or the line under a title",
+              "job": "CITE",
+              "form": "INLINE"
+            },
+            "style": {},
+            "status": "PLANNED",
+            "missing": "the design system draws no Item at CITE_INLINE as a byline yet"
           }
         ],
         "defaultCase": "COLUMN"
@@ -2959,7 +3470,7 @@
       {
         "code": "BROWSE_PROMO",
         "title": "Browse promo",
-        "description": "one time-bound thing promoted: an offer, a campaign, a new collection, an event",
+        "description": "one time-bound thing promoted: an offer, a campaign, a new collection, an event; no home carries a promotion any more, so it is placed nowhere",
         "guidance": {
           "for": {
             "persons": [
@@ -2979,7 +3490,7 @@
             }
           ],
           "rules": [],
-          "why": "the developer, 2026-11-26, 2026-11-26T17:05:19Z: the help home carries one promotion under its search band"
+          "why": "the developer, 2026-11-26, 2026-11-26T17:05:19Z: the help home carries one promotion under its search band; 2026-12-12, Q99: homes no longer carry a promotion"
         },
         "config": {
           "mtype": "CONTAINERS"
@@ -3000,9 +3511,7 @@
         ],
         "placement": {
           "position": "AFTER_THE_HEAD",
-          "on": [
-            "HELP_HOME"
-          ],
+          "on": [],
           "space": {
             "section": "SM"
           },
@@ -3013,7 +3522,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "SHOW",
+          "form": "CELL"
         },
         "style": {
           "ground": "BASE",
@@ -3086,7 +3597,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "SHOW",
+          "form": "ROW"
         },
         "style": {
           "ground": "BASE",
@@ -3129,6 +3642,36 @@
                 "case": "GRID_CELL",
                 "holds": "WITH_PICTURE"
               }
+            },
+            "style": {},
+            "status": "BUILT"
+          },
+          {
+            "code": "FEATURED_LEAD",
+            "when": "a blog home's lead set: three picked stories, the first large at the start and two stacked beside it, each with its cover behind its words; one column on a phone",
+            "units": [
+              {
+                "unit": "DSArrange (GRID of three columns: the first story spans two, a STACK of two beside it)",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              },
+              {
+                "unit": "the state's Feature at SHOW_CELL_LEAD",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "widget": {
+                "kind": "CARD_ITEM",
+                "case": "GRID_CELL",
+                "holds": "WITH_PICTURE"
+              },
+              "job": "SHOW",
+              "form": "CELL",
+              "use": "LEAD"
             },
             "style": {},
             "status": "BUILT"
@@ -3197,7 +3740,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "SHOW",
+          "form": "CELL"
         },
         "style": {
           "ground": "BASE",
@@ -3434,7 +3979,9 @@
                   "values": [],
                   "data": null
                 }
-              ]
+              ],
+              "job": "READ",
+              "form": "ROW"
             },
             "style": {},
             "status": "BUILT",
@@ -3468,7 +4015,9 @@
                 "kind": "CARD_ITEM",
                 "case": "GRID_CELL",
                 "holds": "WORDS_ONLY"
-              }
+              },
+              "job": "OPEN",
+              "form": "ROW"
             },
             "style": {},
             "status": "BUILT",
@@ -3591,7 +4140,9 @@
               "items": {
                 "type": "LIST",
                 "doors": true
-              }
+              },
+              "job": "OPEN",
+              "form": "ROW"
             },
             "style": {
               "item": {
@@ -3609,7 +4160,9 @@
               "items": {
                 "type": "GRID",
                 "columns": "by count: 3 for three, 4 for four or eight, 2 on a tablet, 1 on a phone"
-              }
+              },
+              "job": "OPEN",
+              "form": "CELL"
             },
             "style": {},
             "status": "BUILT",
@@ -3650,7 +4203,7 @@
       {
         "code": "ACTION_CLOSING",
         "title": "Action closing",
-        "description": "Who do I ask now?",
+        "description": "Who do I ask now? The help type's own ending, and the changelog's follow form",
         "guidance": {
           "for": {
             "persons": [
@@ -3658,8 +4211,16 @@
             ],
             "reason": "a Learner the answer did not help"
           },
-          "chooseWhen": "the end of a help page: one way into the customer's own requests; its forms are still need help, ask a person and chat with a human",
+          "chooseWhen": "the help type's own closing, STILL_NEED_HELP: the end of a help page, one way into the customer's own requests, still need help, ask a person or chat with a human; and the changelog's SUBSCRIBE, a form to follow the feed. A closing is the site type's own ending, known to the type and never written by the site; the one band marketing writes for a site is the marketing catalogue's ACTION_CLOSING",
           "notWhen": [
+            {
+              "condition": "A docs site or a guide site, which have no closing",
+              "instead": "EXPLAIN_DOORS, where to go next"
+            },
+            {
+              "condition": "The brand-coloured band marketing writes for a site",
+              "instead": "ACTION_CLOSING in the marketing catalogue"
+            },
             {
               "condition": "A guide or a docs page",
               "instead": "EXPLAIN_DOORS, where to go next"
@@ -3670,7 +4231,7 @@
             }
           ],
           "rules": [],
-          "why": "the developer, 2026-11-25: 'yes go for both 1 and 2' (2: RESOURCES, from the Freshdesk help-centre analysis)"
+          "why": "the developer, 2026-11-25: 'yes go for both 1 and 2' (2: RESOURCES, from the Freshdesk help-centre analysis); the developer, 2026-12-12, Q99: closing is a site type's own ending"
         },
         "config": {
           "mtype": "CONTAINERS"
@@ -3703,10 +4264,31 @@
             "position": "LAST"
           },
           "on": [
-            "RESOURCES_HOME",
             "HELP_HOME",
+            "HELP_CATEGORY",
+            "HELP_SEARCH",
             "HELP_TOPIC",
-            "HELP_SEARCH"
+            "CHANGELOG_HOME"
+          ],
+          "notes": [
+            {
+              "on": "look",
+              "value": "STILL_NEED_HELP is quiet on every help page kind, the home included: the page's own ground (DEFAULT), never the brand colour, which belongs to the marketing section alone",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "onTopic",
+              "value": "on HELP_TOPIC it is a raised card standing off the reading, before the topic's pager",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "onSearch",
+              "value": "on HELP_SEARCH it shows when nothing is found",
+              "values": [],
+              "data": null
+            }
           ]
         },
         "style": {
@@ -3720,7 +4302,7 @@
         "cases": [
           {
             "code": "STILL_NEED_HELP",
-            "when": "a topic's last section: Still need help?, with one action into the customer's own requests",
+            "when": "the help type's closing: Still need help?, with one action into the customer's own requests, on HELP_HOME, HELP_CATEGORY, HELP_SEARCH (when nothing is found) and HELP_TOPIC",
             "why": "the developer, 2026-11-25: 'yes go for both 1 and 2' (2: RESOURCES, from the Freshdesk help-centre analysis)",
             "units": [
               {
@@ -3744,7 +4326,63 @@
             ],
             "placement": {
               "words": "Still need help?",
-              "action": "one SOLID action that opens the customer's own requests in PORTAL, after sign-in"
+              "action": "one SOLID action that opens the customer's own requests in PORTAL, after sign-in",
+              "notes": [
+                {
+                  "on": "look",
+                  "value": "quiet: the page's own ground (DEFAULT), never the brand colour",
+                  "values": [],
+                  "data": null
+                },
+                {
+                  "on": "onTopic",
+                  "value": "a raised card standing off the reading, before EXPLAIN_DOORS PREVIOUS_AND_NEXT",
+                  "values": [],
+                  "data": null
+                }
+              ]
+            },
+            "style": {},
+            "status": "BUILT"
+          },
+          {
+            "code": "SUBSCRIBE",
+            "when": "the changelog's closing: a form to follow the feed, the last page section of CHANGELOG_HOME before COMMON_FOOTER",
+            "why": "the developer, 2026-12-12, Q99: closing is a site type's own ending",
+            "units": [
+              {
+                "unit": "DSSectionContainer",
+                "part": "CONTAINER",
+                "role": null,
+                "props": {}
+              },
+              {
+                "unit": "DSFeature",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              },
+              {
+                "unit": "FORM_SUBSCRIBE",
+                "part": null,
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "words": "Subscribe",
+              "form": "FORM_SUBSCRIBE: one email field and one button",
+              "on": [
+                "CHANGELOG_HOME"
+              ],
+              "notes": [
+                {
+                  "on": "look",
+                  "value": "the changelog's own closing is quiet: DSSectionContainer color DEFAULT, inset, centred; the brand band belongs to the marketing section alone",
+                  "values": [],
+                  "data": null
+                }
+              ]
             },
             "style": {},
             "status": "BUILT"
@@ -3790,7 +4428,7 @@
             "props": {
               "pageLevel": "CONTAINER",
               "textAlign": "CENTER",
-              "contentNode": "bordered DSAccordionGroup, first question open"
+              "afterNode": "bordered DSAccordionGroup, first question open"
             }
           }
         ],
@@ -4230,7 +4868,7 @@
             ],
             "reason": "a Learner browsing a help centre's groups"
           },
-          "chooseWhen": "a block that is mostly its head, with a body the widget draws from data; a group's name and a few of its topics as links, with a way to see all of them: each line is words, a link, a tick or a label with its value; the box beside a help answer is its side list",
+          "chooseWhen": "a block that is mostly its head, with a body the widget draws from data; a group's name and a few of its topics as links, with a way to see all of them: each line is words, a link, a tick or a label with its value",
           "rules": [
             "RULE.SUPPORT.SURFACE.221"
           ],
@@ -4381,7 +5019,14 @@
               "holds": [
                 "WORDS_ONLY"
               ],
-              "phone": "folded into a menu under the bar"
+              "phone": "folded into a menu under the bar",
+              "pairs": [
+                {
+                  "part": "WORDS_ONLY",
+                  "job": "OPEN",
+                  "form": "SIDE"
+                }
+              ]
             },
             "style": {},
             "status": "PLANNED",
@@ -4757,7 +5402,8 @@
         ],
         "placement": {
           "standsIn": [
-            "the changelog, in FEATURE_CTA"
+            "the changelog, in ACTION_CLOSING SUBSCRIBE",
+            "the blog, in the marketing catalogue's ACTION_CLOSING WITH_FORM"
           ],
           "line": "the field and the button side by side; stacked on a phone"
         },

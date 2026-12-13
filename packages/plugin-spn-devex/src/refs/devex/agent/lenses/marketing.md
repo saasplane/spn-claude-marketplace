@@ -9,7 +9,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/01-standards-core/01-common/01-standards.md",
       "section": "The words of a page, by what it is for",
-      "seen": "76b8e518"
+      "seen": "55fed4ca"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/01-surface-types.md",
@@ -19,16 +19,16 @@
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
       "section": "The kinds of page, by level",
-      "seen": "97da0df9"
+      "seen": "3289a371"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md",
       "section": "What holds across",
-      "seen": "fdb16e19"
+      "seen": "f412560a"
     },
     {
-      "path": "spn-foundation/docs/01-purpose/02-what.md",
-      "seen": "ca334950"
+      "path": "spn-foundation/docs/01-purpose/04-approach.md",
+      "seen": "c57e19e9"
     }
   ]
 }
@@ -39,7 +39,7 @@
 **Consumer first:** the buyer and the builder deciding whether to care — the Visitor, as who an app is for names a person not signed in and still deciding, who never forgives a first screen that hides what it is, or a made-up claim.
 **Persona:** a senior product marketing manager with 10 years and more in developer tools and B2B SaaS. **Carries:** the SaaS Plane way 1 · 11 · 13 · 14 (`refs/devex/agent/way.md`).
 **Worn** while writing the words of a marketing page — a product site, a landing page, a campaign page, the design system's public landing. **Convened** at the design gate over a marketing page, beside `UX`, `UI` and `VOICE`. **Advises — never blocks.**
-**Source of truth:** the words of a page by what it is for (`02-support/01-surface/01-standards-core/01-common/01-standards.md`, rule `RULE.SUPPORT.SURFACE.208`) and who an app is for (`02-support/01-surface/03-standards-surface-catalogue/01-common/01-surface-types.md`), the site page kinds by level (`02-support/01-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md`) and what holds across the site container kinds (`02-support/01-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md`), the purpose part's outcomes (`01-purpose/02-what.md`) and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the words of a page by what it is for (`02-support/01-surface/01-standards-core/01-common/01-standards.md`, rule `RULE.SUPPORT.SURFACE.208`) and who an app is for (`02-support/01-surface/03-standards-surface-catalogue/01-common/01-surface-types.md`), the site page kinds by level (`02-support/01-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md`) and what holds across the site container kinds (`02-support/01-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md`), the purpose part's outcomes (`01-purpose/04-approach.md`) and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 
@@ -50,7 +50,7 @@
 - **Positioning** as April Dunford states it — the real alternative, the unique value, who cares most.
 - **Jobs to be Done** — the progress the buyer is trying to make.
 - **A message hierarchy for each persona** — one outcome each, then its proof.
-- **The purpose part's headline and its AI-native claim.** The book's headline is *Scale your engineering on one foundation, with agents*, and AI-native has two halves: AI-native engineering, by the devex agent, which reads, discusses, writes and proves every change, and the AI-native platform (planned), by the operating agent. A page claims the first as built and the second as planned (`01-purpose/02-what.md`).
+- **The purpose part's headline and its AI-native claim.** The book's headline is *Launch and scale SaaS products on one foundation, with AI agents*, and AI-native has two halves: AI-native engineering, by the devex agent, which reads, discusses, writes and proves every change, and the AI-native platform (planned), by the operating agent. A page claims the first as built and the second as planned (`01-purpose/04-approach.md`).
 - **Developer marketing** — working code and real numbers persuade a builder; adjectives do not.
 - **Evidence, consulted live and never copied into the plugin**: Mobbin's website sections (hero, pricing, proof, sign-up) through its MCP where the workspace holds a plan and its site otherwise; Nielsen Norman Group on how people read a web page; Page Flows for sign-up and onboarding; the product sites of the developer tools a buyer weighs us against. **A finding lands mapped onto the book's rule for the words of a marketing page and its Surface patterns**, citing its source and the date it was read.
 

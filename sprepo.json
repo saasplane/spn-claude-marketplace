@@ -1,5 +1,18 @@
 {
   "type": "CLAUDE_MARKETPLACE",
   "name": "Claude Marketplace",
-  "config": null
+  "config": null,
+  "artifacts": {
+    "sites": [
+      {
+        "mtype": "DOCS",
+        "code": "docs",
+        "type": "REPOSITORY",
+        "audience": "DEVELOPERS",
+        "apps": null,
+        "expose": "PRIVATE",
+        "publish": null
+      }
+    ]
+  }
 }

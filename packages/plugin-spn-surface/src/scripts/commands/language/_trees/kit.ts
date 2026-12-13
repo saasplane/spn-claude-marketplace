@@ -51,11 +51,13 @@ export const cells = (nodes: Tree[], cols = 3): Tree => ({ type: "GRID", gridCol
 export const sec = (children: unknown[], size = "MD", color = "BASE", props: Tree = {}): Tree => U("DSSectionContainer", { size, color, ...props }, children);
 /** A DSFeature. */
 export const feat = (props: Tree = {}, level = "CONTAINER"): Tree => U("DSFeature", { pageLevel: level, ...props });
+/** A feature's or an item's own art, a node of the page's own in the media's place: the CUSTOM media kind. */
+export const art = (node: unknown): Tree => ({ mtype: "CUSTOM", node });
 /** A DSItem line. */
 export function item(title: string, description?: string | null, level = "CONTENT", end?: unknown, extra: Tree = {}): Tree {
   const props: Tree = { pageLevel: level, title };
   if (description) props.description = description;
-  if (end !== undefined) props.endNode = end;
+  if (end !== undefined) props.afterNode = end;
   return U("DSItem", { ...props, ...extra });
 }
 export const link = (label: string, href = "#x", size = "SM", tone?: string): Tree => U("DSLink", { label, anchor: { href }, size, ...(tone ? { tone } : {}) });
@@ -69,10 +71,10 @@ export function table(head: string[], rows: unknown[][], bordered = true): Tree 
 
 /** The planned mark: a section a visitor could meet, with one Planned badge; the unit it needs stands in its note, never on the page. */
 export function plannedSection(title: string, description: string, caption: string, ratio = "16:5"): Tree {
-  return sec([feat({ title, description, eyebrow: eyebrow("Planned", "SOLID", "WARNING"), mediaNode: slot(caption, ratio), type: "MEDIA_BOTTOM" })]);
+  return sec([feat({ title, description, eyebrow: eyebrow("Planned", "SOLID", "WARNING"), media: art(slot(caption, ratio)), type: "MEDIA_BOTTOM" })]);
 }
 export function plannedPanel(title: string, caption: string): Tree {
-  return U("DSFeature", { pageLevel: "CONTAINER", type: "MEDIA_BOTTOM", title, description: "This part is planned and is not drawn yet.", eyebrow: eyebrow("Planned", "SOLID", "WARNING"), mediaNode: slot(caption, "16:4") });
+  return U("DSFeature", { pageLevel: "CONTAINER", type: "MEDIA_BOTTOM", title, description: "This part is planned and is not drawn yet.", eyebrow: eyebrow("Planned", "SOLID", "WARNING"), media: art(slot(caption, "16:4")) });
 }
 
 /** Two rules swept over every tree before it is drawn: an arrow stands only on a door, and an icon above a title is for a grid item only. */

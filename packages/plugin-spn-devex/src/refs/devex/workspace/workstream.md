@@ -4,40 +4,40 @@
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/01-agent.md",
       "section": "Warm line — A warm line always",
-      "seen": "6f264d0f"
+      "seen": "88307311"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The reply while work runs shows what needs you, then what moved",
-      "seen": "303f59ac"
+      "seen": "ab1a7c2e"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "f49beed6"
+      "seen": "13f5158a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "seen": "5e54a3e8"
+      "seen": "2f2583ef"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "A review's findings and the developer's corrections are records",
-      "seen": "577cf383"
+      "seen": "698f4b01"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "A step row says where, what work, and how",
-      "seen": "2997f5d4"
+      "seen": "d78cf1f9"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "Closing a workstream is a check; closing a window is nothing",
-      "seen": "ab60326a"
+      "seen": "c1b490ca"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "An order is one delegated execution, and every order follows the same rules",
-      "seen": "662b9a27"
+      "seen": "c46137ef"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -61,7 +61,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "3c5739fe"
+      "seen": "ee035c46"
     }
   ]
 }
