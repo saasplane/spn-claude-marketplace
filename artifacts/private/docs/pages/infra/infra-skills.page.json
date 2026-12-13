@@ -275,9 +275,51 @@
         "text": "Each skill is a different point on one walk, and the last step is the same for all of them. The ask is to change what the estate is, or to publish what it runs. It is matched to a skill, the skill's manifest edit is reviewed as one line per choice, and it is handed to the tool's command, the only door a cloud is changed through."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"Every skill ends at the tool's command, because a cloud is changed only through the tool's own doors.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the ask\", \"note\": \"change what the estate is, or publish what it runs\" },\n    { \"id\": \"b\", \"label\": \"the skill\", \"note\": \"one folder under `skills/`, chosen by its own description\" },\n    { \"id\": \"c\", \"label\": \"the manifest edit\", \"note\": \"one line per choice, validated and read as a diff\" },\n    { \"id\": \"d\", \"label\": \"the tool's command\", \"note\": \"the only door a cloud is changed through\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"matched to\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"reviewed as\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"handed to\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "Every skill ends at the tool's command, because a cloud is changed only through the tool's own doors.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "the ask",
+              "note": "change what the estate is, or publish what it runs"
+            },
+            {
+              "id": "b",
+              "label": "the skill",
+              "note": "one folder under `skills/`, chosen by its own description"
+            },
+            {
+              "id": "c",
+              "label": "the manifest edit",
+              "note": "one line per choice, validated and read as a diff"
+            },
+            {
+              "id": "d",
+              "label": "the tool's command",
+              "note": "the only door a cloud is changed through"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "matched to"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "reviewed as"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "handed to"
+            }
+          ]
+        },
+        "url": "assets/figures/infra_skills/fig-1.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -348,9 +390,29 @@
         "text": "A version typed into a build script is a second place the number lives. The package manifest is the one place. So the publishing skill edits that field as a reviewed change and then runs the release command, which stages and publishes. The same skill covers repointing a bespoke script at the release command, so the second place stops existing."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"chain\",\n  \"title\": \"Publishing a version\",\n  \"caption\": \"The number is edited once, in the package manifest, and the release command does everything after it.\",\n  \"boxes\": [{ \"id\": \"a\", \"label\": \"Edit the version\", \"note\": \"a reviewed change to the package manifest\" },\n            { \"id\": \"b\", \"label\": \"Run the release command\", \"em\": true },\n            { \"id\": \"c\", \"label\": \"Stage and publish\" }] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "CHAIN",
+          "title": "Publishing a version",
+          "caption": "The number is edited once, in the package manifest, and the release command does everything after it.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "Edit the version",
+              "note": "a reviewed change to the package manifest"
+            },
+            {
+              "id": "b",
+              "label": "Run the release command",
+              "em": true
+            },
+            {
+              "id": "c",
+              "label": "Stage and publish"
+            }
+          ]
+        },
+        "url": "assets/figures/infra_skills/fig-2.svg"
       },
       {
         "mtype": "HEADING",

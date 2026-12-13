@@ -15,7 +15,7 @@
 
 ## Overview
 
-How does this repository think and work? It works the SaaS Plane Way as the foundation states it, in the Purpose part of the foundation book. This page holds that one line.
+How does this repository think and work? It works the SaaS Plane Way as the foundation states it, and does not narrow it: [The SaaS Plane Way](https://foundation.saasplane.ai/purpose/way), whose source is `spn-foundation/docs/01-purpose/03-way.md`.
 
 ---
 

@@ -1,5 +1,7 @@
 # spn-claude-marketplace — Concept
 
+## Overview   `DRAFT`
+
 The public marketplace that delivers the instruments of the SaaS Plane agent. **The foundation states;
 this repository delivers.** Every rule here restates a chapter of the foundation book and adds none
 of its own — so what is genuinely this repository's is not the rules but the machinery: the code

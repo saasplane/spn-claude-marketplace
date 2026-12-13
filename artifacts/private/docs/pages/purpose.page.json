@@ -28,7 +28,7 @@
   "restates": [
     {
       "path": "docs/01-purpose/README.md",
-      "seen": "22ff5ce6f8ac688548ef2cb37a913547ea3fc948"
+      "seen": "3c46d96439237272b4b096f9085cc03014fa912c"
     },
     {
       "path": "docs/01-purpose/01-problem.md",
@@ -36,11 +36,11 @@
     },
     {
       "path": "docs/01-purpose/02-vision.md",
-      "seen": "06fe293d6c4c4fd973aa035dfeec126468ed05cd"
+      "seen": "5e45060d896664189ba1f8f934e3f2b6aa578169"
     },
     {
       "path": "docs/01-purpose/03-way.md",
-      "seen": "1697488d0fa8bab715250fd056e4f794606c5218"
+      "seen": "6309ff9705d6746362a0438f10552e36c77216b2"
     },
     {
       "path": "docs/01-purpose/04-approach.md",
@@ -48,36 +48,28 @@
     },
     {
       "path": "docs/01-purpose/05-people.md",
-      "seen": "cf321a931e30cc2ecb31abe2814d7ab5ccf2ea3b"
+      "seen": "b69a96666ebfc0ee310cd685c2e01a1e21093774"
     },
     {
       "path": "docs/01-purpose/06-goals.md",
-      "seen": "0dfbf48762b68b3f111c62c2500203de8e3d64ca"
+      "seen": "718b3d363d781e471798221edee3382c7cc8afa5"
     }
   ],
   "body": {
     "blocks": [
       {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "Why",
-            "style": {
-              "marks": [
-                "STRONG"
-              ]
-            }
-          },
-          {
-            "mtype": "TEXT",
-            "text": " — this seat answers why this repository exists, one question per page, in six pages: the problem it ends, what is true once it is solved, the way it works, how it solves the problem, who it is for and who acts in it, and how we know it works."
-          }
-        ]
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
       },
       {
         "mtype": "PARAGRAPH",
-        "text": "This seat is written for somebody deciding whether to build on this repository, and it carries no rules: normative language in a purpose seat is a defect."
+        "text": "This part answers why this repository exists, one question per page, in six pages: the problem it ends, what is true once it is solved, the way it works, how it solves the problem, who it is for and who acts in it, and how we know it works."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "It is written for somebody deciding whether to build on this repository, and it states no rules."
       },
       {
         "mtype": "TABLE",
@@ -159,7 +151,20 @@
               ]
             },
             {
-              "text": "who consumes it — the developers who meet these plugins through their agent, and spnutils — and the one table of who acts in it"
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "who consumes it — the developers who meet these plugins through their agent, and "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "spnutils"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " — and the one table of who acts in it"
+                }
+              ]
             }
           ],
           [
@@ -204,7 +209,7 @@
       },
       {
         "mtype": "HEADING",
-        "id": "problem-overview",
+        "id": "overview-2",
         "level": 3,
         "text": "Overview"
       },
@@ -466,17 +471,39 @@
       },
       {
         "mtype": "HEADING",
-        "id": "vision-overview",
+        "id": "overview-3",
         "level": 3,
         "text": "Overview"
       },
       {
         "mtype": "PARAGRAPH",
-        "text": "What is true once this repository's slice is solved? Every agent session in a SaaS Plane workspace already knows the standards when its window opens: a write that breaks a rule is answered before it lands, a skill brings its own steps with the task, and a partner outside the team holds the same instruments a builder does. This page holds that picture."
+        "text": "What is true once this repository's slice is solved? Every agent session in a SaaS Plane workspace already knows the standards when its window opens: a write that breaks a rule is answered before it lands, a skill brings its own steps with the task, and a partner outside the team holds the same instruments a builder does."
       },
       {
         "mtype": "PARAGRAPH",
-        "text": "The repository's vision serves the foundation's, held in the foundation book's Purpose."
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The repository's vision serves the foundation's: "
+          },
+          {
+            "mtype": "LINK",
+            "text": "What SaaS Plane Makes True",
+            "href": "https://foundation.saasplane.ai/purpose/vision"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", whose source is "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-foundation/docs/01-purpose/02-vision.md"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
       },
       {
         "mtype": "HEADING",
@@ -486,13 +513,35 @@
       },
       {
         "mtype": "HEADING",
-        "id": "way-overview",
+        "id": "overview-4",
         "level": 3,
         "text": "Overview"
       },
       {
         "mtype": "PARAGRAPH",
-        "text": "How does this repository think and work? It works the SaaS Plane Way as the foundation states it, in the Purpose part of the foundation book. This page holds that one line."
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "How does this repository think and work? It works the SaaS Plane Way as the foundation states it, and does not narrow it: "
+          },
+          {
+            "mtype": "LINK",
+            "text": "The SaaS Plane Way",
+            "href": "https://foundation.saasplane.ai/purpose/way"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", whose source is "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-foundation/docs/01-purpose/03-way.md"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
       },
       {
         "mtype": "HEADING",
@@ -502,7 +551,7 @@
       },
       {
         "mtype": "HEADING",
-        "id": "approach-overview",
+        "id": "overview-5",
         "level": 3,
         "text": "Overview"
       },
@@ -1062,7 +1111,7 @@
       },
       {
         "mtype": "HEADING",
-        "id": "people-overview",
+        "id": "overview-6",
         "level": 3,
         "text": "Overview"
       },
@@ -1147,16 +1196,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "Every engineering function meets them, because the standards are not a developer's alone. Each behaviour row in "
-          },
-          {
-            "mtype": "LINK",
-            "text": "03-behaviors",
-            "href": "https://github.com/saasplane/spn-claude-marketplace/blob/HEAD/docs/03-behaviors/README.md"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " names the person who does the behaviour. Those people are defined once, in "
+            "text": "Every engineering function meets them, because the standards are not a developer's alone. Each behaviour row in 03-behaviors names the person who does the behaviour. Those people are defined once, in "
           },
           {
             "mtype": "LINK",
@@ -1638,21 +1678,7 @@
           },
           {
             "mtype": "TEXT",
-            "text": " cell in this repository's ",
-            "style": {
-              "marks": [
-                "STRONG"
-              ]
-            }
-          },
-          {
-            "mtype": "LINK",
-            "text": "behaviour rows",
-            "href": "https://github.com/saasplane/spn-claude-marketplace/blob/HEAD/docs/03-behaviors/README.md"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " resolves to the table below",
+            "text": " cell in this repository's behaviour rows resolves to the table below",
             "style": {
               "marks": [
                 "STRONG"
@@ -2073,7 +2099,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "Two of the register's functions name no row here.",
+            "text": "No row here speaks for a business manager or a product manager.",
             "style": {
               "marks": [
                 "STRONG"
@@ -2082,7 +2108,7 @@
           },
           {
             "mtype": "TEXT",
-            "text": " A business manager and a product manager are consumers of a platform built on these standards, not of the plugins themselves, and nothing this repository ships promises either of them an outcome. They keep their place in the lens register, because a document may still declare them as its audience."
+            "text": " They consume what is built on these standards, not the plugins themselves, and nothing this repository ships promises either of them an outcome. They keep their place in the lens register, because a document may still declare them as its audience."
           }
         ]
       },
@@ -2112,17 +2138,39 @@
       },
       {
         "mtype": "HEADING",
-        "id": "goals-overview",
+        "id": "overview-7",
         "level": 3,
         "text": "Overview"
       },
       {
         "mtype": "PARAGRAPH",
-        "text": "How do we know this repository works? Each behaviour row cites the test that proves it, every file that restates a rule names its chapter and passes the drift check against the book, and the installed copy in a workspace matches this checkout file by file. This page holds that bar."
+        "text": "How do we know this repository works? Each behaviour row cites the test that proves it, every file that restates a rule names its chapter and passes the drift check against the book, and the installed copy in a workspace matches this checkout file by file."
       },
       {
         "mtype": "PARAGRAPH",
-        "text": "The goals serve the foundation's, held in the foundation book's Purpose."
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The goals serve the foundation's: "
+          },
+          {
+            "mtype": "LINK",
+            "text": "How We Know It Works",
+            "href": "https://foundation.saasplane.ai/purpose/goals"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", whose source is "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-foundation/docs/01-purpose/06-goals.md"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
       }
     ]
   }

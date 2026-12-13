@@ -125,9 +125,31 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"chain\",\n  \"title\": \"How a suite's path is read\",\n  \"caption\": \"Look at the order: the tier is read first and the mirror second, so a second tier lands beside the first.\",\n  \"boxes\": [{ \"id\": \"a\", \"label\": \"The tier\", \"note\": \"what kind of proof this is\" },\n            { \"id\": \"b\", \"label\": \"The mirror\", \"note\": \"of what, by repeating the source file's own path\", \"em\": true },\n            { \"id\": \"c\", \"label\": \"The suite\", \"note\": \"a second tier lands at the same path\" }] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "CHAIN",
+          "title": "How a suite's path is read",
+          "caption": "Look at the order: the tier is read first and the mirror second, so a second tier lands beside the first.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "The tier",
+              "note": "what kind of proof this is"
+            },
+            {
+              "id": "b",
+              "label": "The mirror",
+              "note": "of what, by repeating the source file's own path",
+              "em": true
+            },
+            {
+              "id": "c",
+              "label": "The suite",
+              "note": "a second tier lands at the same path"
+            }
+          ]
+        },
+        "url": "assets/figures/infra_tests/fig-1.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -331,9 +353,51 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The runner walks, so a suite is discovered by where a source file sits rather than by a list.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"run.mjs\", \"note\": \"walks the whole tree and runs every suite it finds\" },\n    { \"id\": \"b\", \"label\": \"helpers/\", \"note\": \"the harness — one real process per case, and the plugin root\" },\n    { \"id\": \"c\", \"label\": \"unit/\", \"note\": \"the tier, which is the first thing the path says\" },\n    { \"id\": \"d\", \"label\": \"unit/<source path>\", \"note\": \"the mirror — the suite sits at its source's own path\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"loaded by each suite\" },\n    { \"from\": \"a\", \"to\": \"c\", \"label\": \"walks into\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"the rest of the path\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "The runner walks, so a suite is discovered by where a source file sits rather than by a list.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "run.mjs",
+              "note": "walks the whole tree and runs every suite it finds"
+            },
+            {
+              "id": "b",
+              "label": "helpers/",
+              "note": "the harness — one real process per case, and the plugin root"
+            },
+            {
+              "id": "c",
+              "label": "unit/",
+              "note": "the tier, which is the first thing the path says"
+            },
+            {
+              "id": "d",
+              "label": "unit/<source path>",
+              "note": "the mirror — the suite sits at its source's own path"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "loaded by each suite"
+            },
+            {
+              "from": "a",
+              "to": "c",
+              "label": "walks into"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "the rest of the path"
+            }
+          ]
+        },
+        "url": "assets/figures/infra_tests/fig-2.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -566,11 +630,23 @@
         "mtype": "ITEMS",
         "items": [
           {
-            "title": "`unit/t-dist-current.mjs`",
+            "title": "unit/t-dist-current.mjs",
+            "titleParts": [
+              {
+                "mtype": "CODE",
+                "text": "unit/t-dist-current.mjs"
+              }
+            ],
             "description": "recomputes a bundle's declared sources against the banner esbuild wrote into it"
           },
           {
-            "title": "`unit/t-bundle-parity.mjs`",
+            "title": "unit/t-bundle-parity.mjs",
+            "titleParts": [
+              {
+                "mtype": "CODE",
+                "text": "unit/t-bundle-parity.mjs"
+              }
+            ],
             "description": "runs a recorded payload through the source and through the committed bundle and asserts the two agree"
           }
         ]

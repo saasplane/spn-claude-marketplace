@@ -253,9 +253,51 @@
         "text": "The book is the source. A ref is the copy that travels with the plugin, arranged so its shape tells a reader where to look before they have read anything. Each ref carries the stamp, which names every chapter it restates and the hash last read there, and a drift run compares that hash and reports a copy that fell behind."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The reader holds the plugin and not the book, so the copy is complete and says which version it copied.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the book\", \"note\": \"the foundation's own chapters — the source that governs\" },\n    { \"id\": \"b\", \"label\": \"a ref\", \"note\": \"a self-contained leaf, complete without the book beside it\" },\n    { \"id\": \"c\", \"label\": \"the stamp\", \"note\": \"each chapter it restates, and the hash last read there\" },\n    { \"id\": \"d\", \"label\": \"a drift run\", \"note\": \"compares the hash and reports a copy that fell behind\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"restated as\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"carries\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"read by\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "The reader holds the plugin and not the book, so the copy is complete and says which version it copied.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "the book",
+              "note": "the foundation's own chapters — the source that governs"
+            },
+            {
+              "id": "b",
+              "label": "a ref",
+              "note": "a self-contained leaf, complete without the book beside it"
+            },
+            {
+              "id": "c",
+              "label": "the stamp",
+              "note": "each chapter it restates, and the hash last read there"
+            },
+            {
+              "id": "d",
+              "label": "a drift run",
+              "note": "compares the hash and reports a copy that fell behind"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "restated as"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "carries"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "read by"
+            }
+          ]
+        },
+        "url": "assets/figures/apps_refs/fig-1.svg"
       },
       {
         "mtype": "HEADING",

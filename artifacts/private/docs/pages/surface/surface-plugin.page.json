@@ -231,9 +231,36 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"chain\",\n  \"title\": \"From a repository's claim to a session\",\n  \"caption\": \"Nobody types a plugin name into a workspace: the declaration is read and the set follows from it.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"a repository's claim\", \"note\": \"sprepo.json, the world it answers to\" },\n    { \"id\": \"b\", \"label\": \"the derived set\", \"note\": \"which plugins this repository is entitled to load\" },\n    { \"id\": \"c\", \"label\": \"the installed copy\", \"note\": \"found by name and by the version the manifest carries\" },\n    { \"id\": \"d\", \"label\": \"a session\", \"note\": \"matches the description against the work at hand\", \"em\": true }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "CHAIN",
+          "title": "From a repository's claim to a session",
+          "caption": "Nobody types a plugin name into a workspace: the declaration is read and the set follows from it.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "a repository's claim",
+              "note": "sprepo.json, the world it answers to"
+            },
+            {
+              "id": "b",
+              "label": "the derived set",
+              "note": "which plugins this repository is entitled to load"
+            },
+            {
+              "id": "c",
+              "label": "the installed copy",
+              "note": "found by name and by the version the manifest carries"
+            },
+            {
+              "id": "d",
+              "label": "a session",
+              "note": "matches the description against the work at hand",
+              "em": true
+            }
+          ]
+        },
+        "url": "assets/figures/surface_plugin/fig-1.svg"
       },
       {
         "mtype": "HEADING",
