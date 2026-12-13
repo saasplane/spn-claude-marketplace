@@ -21,7 +21,7 @@ One file of rows sits beside each construct, at the same relative path and the s
 
 **A behaviour id is `MKT.<TOPIC>.<NN>` and the numbers continue across domains**: devex defines each topic from `01`, apps continues where it stops, and infra continues after apps, so the range says which domain made the promise (rule RULE.CLAUDE_MARKETPLACE.DEVEX.009).
 
-**The actor each row names is defined once, in [personas](personas.md).** The people who meet these plugins are engineering functions, so every `Who` cell resolves to one of the lens register's own names and no area invents a word of its own.
+**The actor each row names is defined once, in [the people table](../01-purpose/05-people.md#who-acts-in-it).** The people who meet these plugins are engineering functions, so every `Who` cell resolves to one of the lens register's own names and no area invents a word of its own.
 
 **A row here is declared, never claimed.** Each one reads `PLANNED` until a run says otherwise. A row whose tier a run covered and whose case the run never reached reads as pending afterwards, which is the honest answer and the one a reader needs.
 

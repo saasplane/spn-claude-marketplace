@@ -7,7 +7,7 @@
   "categoryCode": "ROOT",
   "language": "en-US",
   "title": "Purpose — spn-claude-marketplace",
-  "description": "The purpose seat of spn-claude-marketplace — the argument for a marketplace beside the book, what installing it gives you, and the developers and the CLI that consume it.",
+  "description": "The purpose seat of spn-claude-marketplace in six pages — the problem a marketplace beside the book ends, what is true once it is solved, the way it works, what installing it gives you, who it is for and who acts in it, and how we know it works.",
   "keywords": [],
   "readers": [
     "Architect"
@@ -28,19 +28,31 @@
   "restates": [
     {
       "path": "docs/01-purpose/README.md",
-      "seen": "c772dfcb10be5dc3acc2903078e5e4ed619c7dc9"
+      "seen": "22ff5ce6f8ac688548ef2cb37a913547ea3fc948"
     },
     {
-      "path": "docs/01-purpose/01-why.md",
-      "seen": "d8979836f5cbd984394ae4a1d82b151dfed094af"
+      "path": "docs/01-purpose/01-problem.md",
+      "seen": "48a3dbe5f9a051915ded8d55e83229abf38ea121"
     },
     {
-      "path": "docs/01-purpose/02-what.md",
-      "seen": "d0e2da9431ce0c947ce40e23dcbcbbe90f48cb6d"
+      "path": "docs/01-purpose/02-vision.md",
+      "seen": "06fe293d6c4c4fd973aa035dfeec126468ed05cd"
     },
     {
-      "path": "docs/01-purpose/03-who.md",
-      "seen": "78b4c578ca634e52271ef01ed03d142303eaf0e3"
+      "path": "docs/01-purpose/03-way.md",
+      "seen": "1697488d0fa8bab715250fd056e4f794606c5218"
+    },
+    {
+      "path": "docs/01-purpose/04-approach.md",
+      "seen": "0ddac78c74bcc58bb72b8409ee414fd59fef7c22"
+    },
+    {
+      "path": "docs/01-purpose/05-people.md",
+      "seen": "cf321a931e30cc2ecb31abe2814d7ab5ccf2ea3b"
+    },
+    {
+      "path": "docs/01-purpose/06-goals.md",
+      "seen": "0dfbf48762b68b3f111c62c2500203de8e3d64ca"
     }
   ],
   "body": {
@@ -59,34 +71,7 @@
           },
           {
             "mtype": "TEXT",
-            "text": " — this seat answers why this repository exists, one question per page: the problem it ends and the payoff of solving that once in "
-          },
-          {
-            "mtype": "LINK",
-            "text": "01-why",
-            "href": "/purpose#why"
-          },
-          {
-            "mtype": "TEXT",
-            "text": ", what you get in "
-          },
-          {
-            "mtype": "LINK",
-            "text": "02-what",
-            "href": "/purpose#what"
-          },
-          {
-            "mtype": "TEXT",
-            "text": ", and who it is for in "
-          },
-          {
-            "mtype": "LINK",
-            "text": "03-who",
-            "href": "/purpose#who"
-          },
-          {
-            "mtype": "TEXT",
-            "text": "."
+            "text": " — this seat answers why this repository exists, one question per page, in six pages: the problem it ends, what is true once it is solved, the way it works, how it solves the problem, who it is for and who acts in it, and how we know it works."
           }
         ]
       },
@@ -112,8 +97,8 @@
               "textParts": [
                 {
                   "mtype": "LINK",
-                  "text": "01-why",
-                  "href": "/purpose#why"
+                  "text": "01 Problem",
+                  "href": "/purpose#problem"
                 }
               ]
             },
@@ -126,8 +111,36 @@
               "textParts": [
                 {
                   "mtype": "LINK",
-                  "text": "02-what",
-                  "href": "/purpose#what"
+                  "text": "02 Vision",
+                  "href": "/purpose#vision"
+                }
+              ]
+            },
+            {
+              "text": "what is true once the standards reach every session"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "03 Way",
+                  "href": "/purpose#way"
+                }
+              ]
+            },
+            {
+              "text": "how this repository works: the SaaS Plane Way, as the foundation states it"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "04 Approach",
+                  "href": "/purpose#approach"
                 }
               ]
             },
@@ -140,26 +153,27 @@
               "textParts": [
                 {
                   "mtype": "LINK",
-                  "text": "03-who",
-                  "href": "/purpose#who"
+                  "text": "05 People",
+                  "href": "/purpose#people"
                 }
               ]
             },
             {
+              "text": "who consumes it — the developers who meet these plugins through their agent, and spnutils — and the one table of who acts in it"
+            }
+          ],
+          [
+            {
               "textParts": [
                 {
-                  "mtype": "TEXT",
-                  "text": "who consumes it — the developers who meet these plugins through their agent, and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "spnutils"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", which installs and syncs them"
+                  "mtype": "LINK",
+                  "text": "06 Goals",
+                  "href": "/purpose#goals"
                 }
               ]
+            },
+            {
+              "text": "how we know it works"
             }
           ]
         ]
@@ -184,9 +198,19 @@
       },
       {
         "mtype": "HEADING",
-        "id": "why",
+        "id": "problem",
         "level": 2,
         "text": "Why This Repository Exists"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "problem-overview",
+        "level": 3,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Why does this repository exist? SaaS Plane's rules are written in a book an agent session never opens, and a partner is granted no book at all, so this repository carries the same rules as instruments a runtime loads, and the standard arrives in the session. This page holds the problem that ends, what a marketplace changes, and why the repository authors no rule of its own."
       },
       {
         "mtype": "PARAGRAPH",
@@ -421,12 +445,12 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "What you actually get when you install it is the next page: "
+            "text": "What is true once that gap is closed is the next page: "
           },
           {
             "mtype": "LINK",
-            "text": "What you get",
-            "href": "/purpose#what"
+            "text": "The vision",
+            "href": "/purpose#vision"
           },
           {
             "mtype": "TEXT",
@@ -435,49 +459,56 @@
         ]
       },
       {
-        "mtype": "DIVIDER"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "📖 ← "
-          },
-          {
-            "mtype": "LINK",
-            "text": "purpose",
-            "href": "page:PURPOSE"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " · ↑ "
-          },
-          {
-            "mtype": "LINK",
-            "text": "purpose",
-            "href": "page:PURPOSE"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " · "
-          },
-          {
-            "mtype": "LINK",
-            "text": "what",
-            "href": "/purpose#what"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " →"
-          }
-        ]
+        "mtype": "HEADING",
+        "id": "vision",
+        "level": 2,
+        "text": "The Vision for spn-claude-marketplace"
       },
       {
         "mtype": "HEADING",
-        "id": "what",
+        "id": "vision-overview",
+        "level": 3,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "What is true once this repository's slice is solved? Every agent session in a SaaS Plane workspace already knows the standards when its window opens: a write that breaks a rule is answered before it lands, a skill brings its own steps with the task, and a partner outside the team holds the same instruments a builder does. This page holds that picture."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The repository's vision serves the foundation's, held in the foundation book's Purpose."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "way",
+        "level": 2,
+        "text": "The Way spn-claude-marketplace Works"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "way-overview",
+        "level": 3,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "How does this repository think and work? It works the SaaS Plane Way as the foundation states it, in the Purpose part of the foundation book. This page holds that one line."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "approach",
         "level": 2,
         "text": "What You Get"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "approach-overview",
+        "level": 3,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "How does this repository solve the problem? It ships the way of working as four plugins a repository loads by what it declares, each made of five kinds of instrument, and it is both the source and the marketplace, so publishing it is pushing it. This page holds the plugins, the instruments, what the repository refuses to be, and how a change reaches you."
       },
       {
         "mtype": "PARAGRAPH",
@@ -1010,12 +1041,12 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "Who all of this is for, and who else consumes it, is the next page: "
+            "text": "Who all of this is for, and who acts in it, is the next page: "
           },
           {
             "mtype": "LINK",
             "text": "Who it's for",
-            "href": "/purpose#who"
+            "href": "/purpose#people"
           },
           {
             "mtype": "TEXT",
@@ -1024,49 +1055,39 @@
         ]
       },
       {
-        "mtype": "DIVIDER"
+        "mtype": "HEADING",
+        "id": "people",
+        "level": 2,
+        "text": "Who It's For"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "people-overview",
+        "level": 3,
+        "text": "Overview"
       },
       {
         "mtype": "PARAGRAPH",
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "📖 ← "
+            "text": "Who is this repository for, and who acts in it? Developers meet these plugins through their agent, "
           },
           {
-            "mtype": "LINK",
-            "text": "why",
-            "href": "/purpose#why"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " · ↑ "
-          },
-          {
-            "mtype": "LINK",
-            "text": "purpose",
-            "href": "page:PURPOSE"
+            "mtype": "CODE",
+            "text": "spnutils"
           },
           {
             "mtype": "TEXT",
-            "text": " · "
-          },
-          {
-            "mtype": "LINK",
-            "text": "who",
-            "href": "/purpose#who"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " →"
+            "text": " reads the marketplace as a machine, and a builder authors it beside the book, and the people its behaviour rows speak for sit in one table, sorted by kind and group. This page holds who it is for, who it is not for, and that table of who acts in it."
           }
         ]
       },
       {
         "mtype": "HEADING",
-        "id": "who",
-        "level": 2,
-        "text": "Who It's For"
+        "id": "who-it-is-for",
+        "level": 3,
+        "text": "Who it is for"
       },
       {
         "mtype": "PARAGRAPH",
@@ -1110,7 +1131,7 @@
       {
         "mtype": "HEADING",
         "id": "the-developer-working-in-a-saas-plane-workspace",
-        "level": 3,
+        "level": 4,
         "text": "The developer working in a SaaS Plane workspace"
       },
       {
@@ -1123,7 +1144,30 @@
       },
       {
         "mtype": "PARAGRAPH",
-        "text": "Every engineering function meets them, because the standards are not a developer's alone. Each behaviour row in 03-behaviors names the person who does the behaviour. Those people are defined once in personas, and they come from the lens register rather than from this repository's imagination."
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Every engineering function meets them, because the standards are not a developer's alone. Each behaviour row in "
+          },
+          {
+            "mtype": "LINK",
+            "text": "03-behaviors",
+            "href": "https://github.com/saasplane/spn-claude-marketplace/blob/HEAD/docs/03-behaviors/README.md"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " names the person who does the behaviour. Those people are defined once, in "
+          },
+          {
+            "mtype": "LINK",
+            "text": "the table of who acts in it",
+            "href": "#who-acts-in-it"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " below, and they come from the lens register rather than from this repository's imagination."
+          }
+        ]
       },
       {
         "mtype": "TABLE",
@@ -1297,7 +1341,7 @@
       {
         "mtype": "HEADING",
         "id": "builder-or-partner-the-same-plugins-a-different-checkout",
-        "level": 4,
+        "level": 5,
         "text": "Builder or partner — the same plugins, a different checkout"
       },
       {
@@ -1361,7 +1405,7 @@
       {
         "mtype": "HEADING",
         "id": "spnutils-which-installs-and-syncs-the-set",
-        "level": 3,
+        "level": 4,
         "textParts": [
           {
             "mtype": "CODE",
@@ -1489,7 +1533,7 @@
       {
         "mtype": "HEADING",
         "id": "the-builder-who-works-in-it",
-        "level": 3,
+        "level": 4,
         "text": "The builder who works in it"
       },
       {
@@ -1499,7 +1543,7 @@
       {
         "mtype": "HEADING",
         "id": "who-it-is-not-for",
-        "level": 3,
+        "level": 4,
         "text": "Who it is not for"
       },
       {
@@ -1567,43 +1611,518 @@
         "text": "If you install it and your next window simply knows more than your last one, you are the reader this was written for."
       },
       {
-        "mtype": "DIVIDER"
+        "mtype": "HEADING",
+        "id": "who-acts-in-it",
+        "level": 3,
+        "text": "Who acts in it"
       },
       {
         "mtype": "PARAGRAPH",
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "📖 ← "
-          },
-          {
-            "mtype": "LINK",
-            "text": "what",
-            "href": "/purpose#what"
+            "text": "A behaviour is only meaningful once you know whose outcome it is. "
           },
           {
             "mtype": "TEXT",
-            "text": " · ↑ "
+            "text": "Every ",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
           },
           {
-            "mtype": "LINK",
-            "text": "purpose",
-            "href": "page:PURPOSE"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " · "
-          },
-          {
-            "mtype": "LINK",
-            "text": "constructs",
-            "href": "https://github.com/saasplane/spn-claude-marketplace/blob/HEAD/docs/02-constructs/README.md"
+            "mtype": "CODE",
+            "text": "Who"
           },
           {
             "mtype": "TEXT",
-            "text": " →"
+            "text": " cell in this repository's ",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "LINK",
+            "text": "behaviour rows",
+            "href": "https://github.com/saasplane/spn-claude-marketplace/blob/HEAD/docs/03-behaviors/README.md"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " resolves to the table below",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", and a person is invented nowhere else. Where each area names its own people, the same person arrives twice under two words and no check can see it, and this one table is what stops that."
           }
         ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Each row has a "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "Kind",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ": a "
+          },
+          {
+            "mtype": "CODE",
+            "text": "ROLE"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " somebody holds in a team that installs the plugins, or a "
+          },
+          {
+            "mtype": "CODE",
+            "text": "SYSTEM"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " that reads this repository as a machine. Each row also has a "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "Group",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", which gathers the rows one kind of reader looks for. Most roles are the lens register's own functions, the closed set "
+          },
+          {
+            "mtype": "LINK",
+            "text": "the lens construct",
+            "href": "page:DEVEX_AGENTS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " defines, so nothing here is a new word."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Kind"
+          },
+          {
+            "code": "c2",
+            "title": "Group"
+          },
+          {
+            "code": "c3",
+            "title": "Who"
+          },
+          {
+            "code": "c4",
+            "title": "Who they are"
+          },
+          {
+            "code": "c5",
+            "title": "What the rows promise them"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "ROLE"
+            },
+            {
+              "text": "Builders in a workspace"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Backend developer",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Builds in a TypeScript repository with the plugins installed, and meets them on every turn — the hooks at write time, the checks on demand, the skills a session loads"
+            },
+            {
+              "text": "That an install leaves every wired path resolving, that a window opens with the ground already read, that a refusal reaches the agent rather than only the developer's pane, that a rule answers the same at write time and in a sweep, and that an ordinary edit pays almost nothing for the gates"
+            }
+          ],
+          [
+            {
+              "text": "ROLE"
+            },
+            {
+              "text": "Builders in a workspace"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Web developer",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Builds web surfaces in a repository with the plugins installed"
+            },
+            {
+              "text": "Five rows today. A host is compared as a parsed host rather than matched inside a longer string. A journey assertion with a trailing comma and no message gets its note. An ask is classified before any step runs, so the classification decides which steps apply. A page is designed as a tree of named blocks, in a window with a Figma connector or with none"
+            }
+          ],
+          [
+            {
+              "text": "ROLE"
+            },
+            {
+              "text": "Builders in a workspace"
+            },
+            {
+              "text": "Developer"
+            },
+            {
+              "text": "Works with the agent in a SaaS Plane workspace and gives it the go — the person a proposal is put to, a handover is written for, and a close is decided with"
+            },
+            {
+              "text": "That every proposal made in chat is recorded, that a handover carries its state, that the retrospective's suggestions are decided before a close, and that the skills say plainly what the agent does and what is still proposed"
+            }
+          ],
+          [
+            {
+              "text": "ROLE"
+            },
+            {
+              "text": "Design and review"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Architect",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Shapes the plugin set and the review procedure — the person who decides what a skill is, which document governs a folder, and how far a reviewer's authority reaches"
+            },
+            {
+              "text": "That the plugin set is readable from one file, that a broken gate does not take the rest of the chain down, that a job takes a folder wherever it would take a file, that a produced page's links land where the seat file meant, and that a viewpoint fallen behind the book is reported rather than trusted"
+            }
+          ],
+          [
+            {
+              "text": "ROLE"
+            },
+            {
+              "text": "Design and review"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Engineering leader",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Owns the release and the standard of review — the person who has to know which bytes a session is running and who read the work"
+            },
+            {
+              "text": "That a review is convened from a context which did not write the work, that it reports rather than edits as it reads, that a finding is told apart from a suggestion, that work stops on a stated threshold rather than on taste, and that no report arrives unasked"
+            }
+          ],
+          [
+            {
+              "text": "ROLE"
+            },
+            {
+              "text": "Design and review"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Quality engineer",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Proves behaviour, and owns what a run is allowed to say about it — the person who reads a results file back onto the rows"
+            },
+            {
+              "text": "That the rows are joined from the register beside the construct without the seat file being touched, that a run writes only the status and the moment it was found, that it writes only rows declaring a tier it covered, and that a row a person checked by hand is never written over"
+            }
+          ],
+          [
+            {
+              "text": "ROLE"
+            },
+            {
+              "text": "Design and review"
+            },
+            {
+              "text": "Designer"
+            },
+            {
+              "text": "Reviews the pages of a running site against the standard for their kind"
+            },
+            {
+              "text": "That a running page copied for review is written into the surface page template"
+            }
+          ],
+          [
+            {
+              "text": "ROLE"
+            },
+            {
+              "text": "Estate and security"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "DevOps / SRE",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Runs the estate and authors what plugs into it — the person who declares an environment, reads a plan, and takes a module from its first scaffold to its pin"
+            },
+            {
+              "text": "That a change to what the estate is reads as one line per choice, that what a change would render is readable before anybody approves it, that a layer which will not start can be diagnosed from the order alone, that a package version lives in one place, and that the guard keeps working when it cannot read its own input"
+            }
+          ],
+          [
+            {
+              "text": "ROLE"
+            },
+            {
+              "text": "Estate and security"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "DevSecOps / Security",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Assures what the plugins may do — the person who has to know that a door cannot be walked around and that a refusal is never a crash"
+            },
+            {
+              "text": "That estate caution is enforced at the moment a write would land, with the law named in the message; that the whole command is read, a quoted path inside a here-document included; that a delegated brief is bound by the tools it declares; and that every path exits zero, so a refusal is a printed decision rather than a failure code"
+            }
+          ],
+          [
+            {
+              "text": "ROLE"
+            },
+            {
+              "text": "Writers"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Editor",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Writes and maintains the corpus — the person who scores a paragraph, produces a page, draws a diagram, and keeps a restatement honest against the chapter it came from"
+            },
+            {
+              "text": "That the readability numbers come from the register row rather than from the tool, that a page is produced from its seat file and never typed, that a diagram is measured from its own text and then checked as drawn, and that a stamp is re-read against the chapter as it stands today, per citation"
+            }
+          ],
+          [
+            {
+              "text": "ROLE"
+            },
+            {
+              "text": "Plugin authors"
+            },
+            {
+              "text": "Builder"
+            },
+            {
+              "text": "Authors the plugins in this repository, beside the foundation book — the one reader able to run the drift checker across both trees"
+            },
+            {
+              "text": "That a card, an arc and a helper's stop each carry what the next reader needs, that the go skips a change already committed, that a release runs only the suites whose inputs changed and never reuses a red run, and that the plugin's templates and catalogue are built from the book"
+            }
+          ],
+          [
+            {
+              "text": "ROLE"
+            },
+            {
+              "text": "Outside the team"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Partner / integrator",
+                  "style": {
+                    "marks": [
+                      "STRONG"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Reads the standards from outside the team, having been granted nothing"
+            },
+            {
+              "text": "That the whole marketplace is public and publishing it is pushing the repository, that a restatement carries its chapter's content and cites the chapter by name, and that the renderer covers the seat file's grammar while pulling in no dependency"
+            }
+          ],
+          [
+            {
+              "text": "SYSTEM"
+            },
+            {
+              "text": "Tools"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spnutils"
+                }
+              ]
+            },
+            {
+              "text": "The CLI that registers the marketplace, derives which plugins a repository loads, installs them and keeps the installed copies matching the source"
+            },
+            {
+              "text": "That the marketplace list, each plugin's name and version, and each plugin folder stay where it reads them"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Two of the register's functions name no row here.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " A business manager and a product manager are consumers of a platform built on these standards, not of the plugins themselves, and nothing this repository ships promises either of them an outcome. They keep their place in the lens register, because a document may still declare them as its audience."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "No row carries a list of the rows that name it.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " The join already knows which rows name which person, and a list of ids typed by hand is the kind of thing that goes wrong without anybody noticing."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "goals",
+        "level": 2,
+        "text": "How We Know spn-claude-marketplace Works"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "goals-overview",
+        "level": 3,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "How do we know this repository works? Each behaviour row cites the test that proves it, every file that restates a rule names its chapter and passes the drift check against the book, and the installed copy in a workspace matches this checkout file by file. This page holds that bar."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The goals serve the foundation's, held in the foundation book's Purpose."
       }
     ]
   }
