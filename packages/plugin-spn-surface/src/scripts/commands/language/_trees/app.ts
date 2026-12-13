@@ -1,9 +1,13 @@
 // The recipes of the app categories (DASHBOARD for a team, PORTAL for an individual): panels, lists, forms and the widgets of an app, with the
 // words of a sample product, Lumen Labs. A page of an app is a layout holding panels; a recipe returns the panels, and the layout is the kind's.
-import { U, badge, btn, codeOf, col, dateFilter, dsAtLeast, dsHas, filters, grid, item, link, muted, numberFilter, optionFilter, row, sec, slot, table as plainTable, textFilter, txt, vl, yesFilter } from "./kit.ts";
+import { U, badge, btn, codeOf, col as column, dateFilter, dsAtLeast, dsHas, filters, grid, item, link, muted, numberFilter, optionFilter, row, sec, slot, table as plainTable, textFilter, txt, vl, yesFilter } from "./kit.ts";
 import { BRIEFS } from "./words.ts";
 import { siteContainer } from "./site.ts";
 import type { Tree } from "./types.ts";
+
+// A page stacks its parts at LG, and each part fills the page's width: a one-column grid stretches what it holds,
+// where the render's column keeps each child at its own width, as a column of controls wants.
+const col = (children: unknown[], gap = "MD"): Tree => (gap === "LG" ? grid(children, 1, 1, 1, "LG") : column(children, gap));
 
 export type W = {
   who: string; title: string; description: string; action: string; search: string; heads: string[]; rows: unknown[][]; count: string; total: number;
