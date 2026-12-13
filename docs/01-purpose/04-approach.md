@@ -1,6 +1,6 @@
 <!-- spn:doc
 {
-  "id": "spn-claude-marketplace-what",
+  "id": "spn-claude-marketplace-approach",
   "title": "What You Get",
   "lenses": ["LEAD", "ARCHITECT", "SERVER_DEV", "WEB_DEV", "QA", "INFRA", "TRUST", "PARTNER"],
   "status": "DONE",
@@ -12,6 +12,11 @@
 # What You Get
 
 `For: Engineering leader · Architect · Backend developer · Web developer · Quality engineer · DevOps / SRE · DevSecOps / Security · Partner / integrator` · `Status: ✅ DONE`
+
+## Overview
+
+How does this repository solve the problem? It ships the way of working as four plugins a repository loads by what it declares, each made of five kinds of instrument, and it is both the source and the marketplace, so publishing it is pushing it. This page holds the plugins, the instruments, what the repository refuses to be, and how a change reaches you.
+
 
 **The way of working, installable.** This repository is both the source and the marketplace, so publishing it is pushing it. There is no build step between the two. What you install is what you can read here, folder for folder.
 
@@ -57,9 +62,9 @@ A change here is four moves: edit, install, sync, fresh window. A hook script is
 
 The tasks you actually perform are written up as guides: [installing the plugins](../05-guides/01-install-the-plugins.md) and [running the suites](../05-guides/02-run-the-hooks-tests.md).
 
-Who all of this is for, and who else consumes it, is the next page: [Who it's for](03-who.md).
+Who all of this is for, and who acts in it, is the next page: [Who it's for](05-people.md).
 
 ---
 
 <!-- book-nav -->
-📖 ← [why](01-why.md) · ↑ [purpose](README.md) · [who](03-who.md) →
+📖 ← [way](03-way.md) · ↑ [purpose](README.md) · [people](05-people.md) →

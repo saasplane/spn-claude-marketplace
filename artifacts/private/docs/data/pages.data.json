@@ -12,6 +12,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 7,
       "path": "/"
     },
     {
@@ -26,6 +28,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 3,
       "path": "/apps/"
     },
     {
@@ -40,6 +44,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 14,
       "path": "/apps/behaviours"
     },
     {
@@ -54,6 +60,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 5,
       "path": "/apps/glossary"
     },
     {
@@ -68,6 +76,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 7,
       "path": "/apps/hooks"
     },
     {
@@ -82,6 +92,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 6,
       "path": "/apps/plugin"
     },
     {
@@ -96,6 +108,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 11,
       "path": "/apps/providers"
     },
     {
@@ -110,6 +124,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 7,
       "path": "/apps/refs"
     },
     {
@@ -124,6 +140,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 12,
       "path": "/apps/scripts"
     },
     {
@@ -138,6 +156,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 8,
       "path": "/apps/skills"
     },
     {
@@ -152,6 +172,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 8,
       "path": "/apps/tests"
     },
     {
@@ -166,6 +188,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 3,
       "path": "/devex/"
     },
     {
@@ -180,6 +204,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 10,
       "path": "/devex/agents"
     },
     {
@@ -194,6 +220,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 159,
       "path": "/devex/behaviours"
     },
     {
@@ -208,6 +236,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 7,
       "path": "/devex/glossary"
     },
     {
@@ -222,6 +252,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 70,
       "path": "/devex/hooks"
     },
     {
@@ -236,6 +268,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 7,
       "path": "/devex/plugin"
     },
     {
@@ -250,6 +284,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 8,
       "path": "/devex/providers"
     },
     {
@@ -264,6 +300,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 8,
       "path": "/devex/refs"
     },
     {
@@ -278,6 +316,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 90,
       "path": "/devex/scripts"
     },
     {
@@ -292,6 +332,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 10,
       "path": "/devex/skills"
     },
     {
@@ -306,6 +348,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 9,
       "path": "/devex/tests"
     },
     {
@@ -320,6 +364,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 3,
       "path": "/infra/"
     },
     {
@@ -334,6 +380,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 11,
       "path": "/infra/behaviours"
     },
     {
@@ -348,6 +396,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 5,
       "path": "/infra/glossary"
     },
     {
@@ -362,6 +412,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 7,
       "path": "/infra/hooks"
     },
     {
@@ -376,6 +428,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 7,
       "path": "/infra/plugin"
     },
     {
@@ -390,6 +444,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 7,
       "path": "/infra/providers"
     },
     {
@@ -404,6 +460,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 7,
       "path": "/infra/refs"
     },
     {
@@ -418,6 +476,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 11,
       "path": "/infra/scripts"
     },
     {
@@ -432,6 +492,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 7,
       "path": "/infra/skills"
     },
     {
@@ -446,6 +508,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 8,
       "path": "/infra/tests"
     },
     {
@@ -456,10 +520,12 @@
       "categoryCode": "ROOT",
       "language": "en-US",
       "title": "Purpose — spn-claude-marketplace",
-      "description": "The purpose seat of spn-claude-marketplace — the argument for a marketplace beside the book, what installing it gives you, and the developers and the CLI that consume it.",
+      "description": "The purpose seat of spn-claude-marketplace in six pages — the problem a marketplace beside the book ends, what is true once it is solved, the way it works, what installing it gives you, who it is for and who acts in it, and how we know it works.",
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 21,
       "path": "/purpose"
     },
     {
@@ -474,6 +540,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 1,
       "path": "/surface/"
     },
     {
@@ -488,6 +556,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 18,
       "path": "/surface/behaviours"
     },
     {
@@ -502,6 +572,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 6,
       "path": "/surface/glossary"
     },
     {
@@ -516,6 +588,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 6,
       "path": "/surface/hooks"
     },
     {
@@ -530,6 +604,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 5,
       "path": "/surface/plugin"
     },
     {
@@ -544,6 +620,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 5,
       "path": "/surface/refs"
     },
     {
@@ -558,6 +636,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 21,
       "path": "/surface/scripts"
     },
     {
@@ -572,6 +652,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 5,
       "path": "/surface/skills"
     },
     {
@@ -586,6 +668,8 @@
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 3,
       "path": "/surface/tests"
     }
   ]

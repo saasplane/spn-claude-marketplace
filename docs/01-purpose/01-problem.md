@@ -1,6 +1,6 @@
 <!-- spn:doc
 {
-  "id": "spn-claude-marketplace-why",
+  "id": "spn-claude-marketplace-problem",
   "title": "Why This Repository Exists",
   "lenses": ["LEAD", "ARCHITECT", "SERVER_DEV", "WEB_DEV", "QA", "INFRA", "TRUST", "PARTNER"],
   "status": "DONE",
@@ -12,6 +12,11 @@
 # Why This Repository Exists
 
 `For: Engineering leader · Architect · Backend developer · Web developer · Quality engineer · DevOps / SRE · DevSecOps / Security · Partner / integrator` · `Status: ✅ DONE`
+
+## Overview
+
+Why does this repository exist? SaaS Plane's rules are written in a book an agent session never opens, and a partner is granted no book at all, so this repository carries the same rules as instruments a runtime loads, and the standard arrives in the session. This page holds the problem that ends, what a marketplace changes, and why the repository authors no rule of its own.
+
 
 SaaS Plane writes its rules down. They live in the foundation book, one chapter per subject, argued at length. And your agent session never opens that book. It reads what a runtime loaded for it when the window started. So a rule that lives only in a chapter reaches nobody at all, however well the chapter is written.
 
@@ -45,9 +50,9 @@ A rule true of every repository belongs to the book, and a second copy of it her
 
 That leaves something real for this repository to own, and it is not the rules. It is the **machinery**: the code that reads a rule, the events it runs on, the shape each instrument takes, and the path by which the set reaches a workspace. The book says what is true. This repository is how that becomes something a session can act on.
 
-What you actually get when you install it is the next page: [What you get](02-what.md).
+What is true once that gap is closed is the next page: [The vision](02-vision.md).
 
 ---
 
 <!-- book-nav -->
-📖 ← [purpose](README.md) · ↑ [purpose](README.md) · [what](02-what.md) →
+📖 ← [purpose](README.md) · ↑ [purpose](README.md) · [vision](02-vision.md) →
