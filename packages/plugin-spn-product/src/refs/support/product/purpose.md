@@ -26,7 +26,7 @@ Write or check a purpose page: the one every other page of a product leans on, w
 | Statement | — | the longer line that says what the product is, kept fixed once chosen |
 | Vision | — | what becomes possible for the people it serves |
 | Outcome | — | a change a person can see, which a goal later measures |
-| Org page | — | the purpose page of the org itself, with who it is and who decides |
+| Org pages | — | the purpose pages of the org itself, with who it is and who it serves |
 
 ## What a purpose holds
 
@@ -38,7 +38,7 @@ Write or check a purpose page: the one every other page of a product leans on, w
 
 ## The org page
 
-The org page is the first purpose page: it says who the org is and who decides each area. It sits at `docs/01-purpose/01-org.md` in the workspace repository (`ships.md`).
+The org's purpose is the six pages of `docs/01-purpose/` in the workspace repository (`ships.md`): the problem, the vision, the way, the approach, the people and the goals. They say who the org is and who it serves; who decides each area is in `sprepo.json`.
 
 ## Where it stops
 

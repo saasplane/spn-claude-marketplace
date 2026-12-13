@@ -24,7 +24,7 @@
 
 | Read | Gives |
 | --- | --- |
-| `spn.devex.artifact.site.json` | the site's type, its menu and who it is for |
+| `spn.devex.artifact.site.json` | the site's type, its menu, who it is for, and which pictures its records carry |
 | `data/categories.data.json` | the doors, in the menu's order |
 | the pages under `pages/` | the first page of each category, and the newest pages |
 

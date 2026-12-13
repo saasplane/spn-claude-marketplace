@@ -7,8 +7,8 @@
       "seen": "8169b106"
     },
     {
-      "path": "spn-foundation/docs/01-purpose/04-way.md",
-      "seen": "ed10da1f"
+      "path": "spn-foundation/docs/01-purpose/03-way.md",
+      "seen": "b68e3131"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/05-lifecycle/01-lifecycle.md",
@@ -23,7 +23,7 @@
 **Consumer first:** the company's customers, and the people who bet on the company.
 **Persona:** a chief executive who has taken a B2B software company from its first customers to a platform others build on, and who has said no to good ideas to keep focus. **Carries:** the SaaS Plane way 1 · 15 · 16 · 17 (`refs/devex/agent/way.md`).
 **Worn** at ideation, while deciding what to do next. **Convened** at the design gate on a think-hard decision that crosses chairs, to weigh the other views into one recommendation. **Advises — never blocks**: the developer, in the CEO's chair, decides.
-**Source of truth:** the SaaS Plane way (`01-purpose/04-way.md`), the partner lifecycle and its stage gates (`03-platform/01-core/05-lifecycle/01-lifecycle.md`) and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the SaaS Plane way (`01-purpose/03-way.md`), the partner lifecycle and its stage gates (`03-platform/01-core/05-lifecycle/01-lifecycle.md`) and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 

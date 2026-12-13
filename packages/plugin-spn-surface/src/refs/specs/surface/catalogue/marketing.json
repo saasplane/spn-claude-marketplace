@@ -1286,14 +1286,14 @@
       {
         "code": "BLOG_HOME",
         "title": "Blog home",
-        "description": "What is written here, and for whom → the newest piece, led → every piece, newest first → where to follow",
+        "description": "What is written here, and for whom → the newest piece, led → categories → authors → popular → latest",
         "guidance": {
           "for": {
             "persons": [
               "VISITOR"
             ]
           },
-          "chooseWhen": "what is written here: the one piece led, then a shelf of the newest of each category, and a way to subscribe",
+          "chooseWhen": "what is written here, kept simple: the one piece led, then the categories as doors, the authors, the popular pieces and the latest, and a way to subscribe",
           "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
           "notWhen": [
             {
@@ -1310,7 +1310,7 @@
             },
             {
               "condition": "Every piece of one category, narrowed by tags",
-              "instead": "BLOG_GROUP"
+              "instead": "BLOG_CATEGORY"
             },
             {
               "condition": "The reader types words to find a piece",
@@ -1339,10 +1339,14 @@
             "order": [
               "INTRO_HERO",
               "BROWSE_FEATURED",
+              "EXPLAIN_DOORS",
+              "READ_AUTHOR",
               "BROWSE_SHELF",
+              "BROWSE_SHELF",
+              "ACTION_CLOSING",
               "COMMON_FOOTER"
             ],
-            "reading": "INTRO_HERO, BROWSE_FEATURED, BROWSE_SHELF, COMMON_FOOTER"
+            "reading": "INTRO_HERO, BROWSE_FEATURED, EXPLAIN_DOORS DOOR_CARDS (categories: View all categories to BLOG_CATEGORY_INDEX at /categories), READ_AUTHOR (authors: up to six author cards; View all authors to BLOG_AUTHOR_INDEX at /authors), BROWSE_SHELF (popular; no View all), BROWSE_SHELF (latest; View all to the blog's search page), ACTION_CLOSING WITH_FORM (subscribe), COMMON_FOOTER"
           },
           "head": "the title and line",
           "notes": [
@@ -1359,14 +1363,44 @@
               "data": null
             },
             {
-              "on": "shelves",
-              "value": "one BROWSE_SHELF for each category, each with its \"See all\"",
+              "on": "subscribe",
+              "value": "ACTION_CLOSING WITH_FORM, the form to follow the feed (FORM_SUBSCRIBE), the last page section before COMMON_FOOTER",
               "values": [],
               "data": null
             },
             {
-              "on": "subscribe",
-              "value": "a FEATURE_CTA holding a FORM_SUBSCRIBE, after the shelves",
+              "on": "categories",
+              "value": "EXPLAIN_DOORS DOOR_CARDS: the blog's categories as cards, and View all categories, which opens BLOG_CATEGORY_INDEX at /categories",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "authors",
+              "value": "READ_AUTHOR: up to six author cards, and View all authors, which opens BLOG_AUTHOR_INDEX at /authors",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "popular",
+              "value": "BROWSE_SHELF: the popular pieces, first of the two shelves; it holds no View all",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "latest",
+              "value": "BROWSE_SHELF: the newest pieces, second of the two shelves, a grid of six, and View all, which opens the blog's search page before a query: every piece, newest first, paged",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "closingCall",
+              "value": "closingCall is the marketing section's fill, the page's last call; the type's own closing (ACTION_CLOSING WITH_FORM) stands on the page's ground, DEFAULT",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "subscribeLook",
+              "value": "ACTION_CLOSING/WITH_FORM, as a blog's own closing, stands on DEFAULT (container color DEFAULT, inset, centred), not the brand band, which belongs to the marketing section",
               "values": [],
               "data": null
             }
@@ -1396,8 +1430,24 @@
             "case": null
           },
           {
+            "kind": "EXPLAIN_DOORS",
+            "case": "DOOR_CARDS"
+          },
+          {
+            "kind": "READ_AUTHOR",
+            "case": null
+          },
+          {
             "kind": "BROWSE_SHELF",
             "case": null
+          },
+          {
+            "kind": "BROWSE_SHELF",
+            "case": null
+          },
+          {
+            "kind": "ACTION_CLOSING",
+            "case": "WITH_FORM"
           },
           {
             "kind": "COMMON_FOOTER",
@@ -1407,7 +1457,83 @@
         "level": "2"
       },
       {
-        "code": "BLOG_GROUP",
+        "code": "BLOG_CATEGORY_INDEX",
+        "title": "Blog categories",
+        "description": "All categories → every category of the blog, A to Z",
+        "guidance": {
+          "for": {
+            "persons": [
+              "VISITOR"
+            ]
+          },
+          "chooseWhen": "every category of the blog, at /categories: the head, then each category as the same category card, A to Z; opened by View all categories on the blog's home",
+          "notWhen": [
+            {
+              "condition": "One category and the pieces in it",
+              "instead": "BLOG_CATEGORY"
+            },
+            {
+              "condition": "The reader wants the blog as a whole",
+              "instead": "BLOG_HOME"
+            },
+            {
+              "condition": "The reader types words to find a piece",
+              "instead": "BLOG_SEARCH"
+            }
+          ],
+          "rules": [],
+          "why": "the developer, 2026-12-12: 'view all categories take /categories'"
+        },
+        "config": {
+          "mtype": "PAGES"
+        },
+        "units": [
+          {
+            "unit": null,
+            "part": null,
+            "role": "layoutKinds",
+            "props": {
+              "value": "the category layouts"
+            }
+          }
+        ],
+        "placement": {
+          "level": "2",
+          "head": "the head of the categories page: All categories and a line",
+          "grid": "every category of the blog as the same category card the blog home shows (EXPLAIN_DOORS DOOR_CARDS), A to Z, each opening BLOG_CATEGORY"
+        },
+        "style": {
+          "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
+          "fill": {
+            "default": "BASE",
+            "readingChanges": "DEFAULT",
+            "closingCall": "PRIMARY",
+            "hero": "NONE"
+          },
+          "alternateByTurn": false,
+          "sizeStrongest": "LG",
+          "onward": "THE_GROUPS_OWN_LINK_FIRST",
+          "emphasisPerSection": "ONE"
+        },
+        "status": "BUILT",
+        "order": [
+          {
+            "kind": "INTRO_HERO",
+            "case": "WORDS_ALONE"
+          },
+          {
+            "kind": "EXPLAIN_DOORS",
+            "case": "DOOR_CARDS"
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
+        ],
+        "level": "LAST"
+      },
+      {
+        "code": "BLOG_CATEGORY",
         "title": "Blog category",
         "description": "The category → its smaller categories → every piece of it, narrowed → where to read next",
         "guidance": {
@@ -1432,7 +1558,7 @@
             }
           ],
           "rules": [],
-          "why": "the developer, 2026-11-26/27: the approved MARKETING final list (chat turn 2026-11-26T15:42:26Z and the decided lines of the log after 2026-11-26T17:46); Q103 A, log 2026-11-26T17:46+05:30; log 2026-11-26T18:32+05:30: a category shows its smaller categories as doors (picture tiles) or as shelves, then the results section; log 2026-11-26T21:04+05:30: BLOG_GROUP's search box opens BLOG_SEARCH"
+          "why": "the developer, 2026-11-26/27: the approved MARKETING final list (chat turn 2026-11-26T15:42:26Z and the decided lines of the log after 2026-11-26T17:46); Q103 A, log 2026-11-26T17:46+05:30; log 2026-11-26T18:32+05:30: a category shows its smaller categories as doors (picture tiles) or as shelves, then the results section; log 2026-11-26T21:04+05:30: BLOG_CATEGORY's search box opens BLOG_SEARCH"
         },
         "config": {
           "mtype": "PAGES"
@@ -1522,23 +1648,32 @@
         "level": "2 OR DEEPER"
       },
       {
-        "code": "BLOG_TOPIC",
-        "title": "Blog article",
-        "description": "The title, who wrote it and when → the reading → where next",
+        "code": "BLOG_AUTHOR_INDEX",
+        "title": "Blog authors",
+        "description": "Who writes here → every author of the blog",
         "guidance": {
           "for": {
             "persons": [
               "VISITOR"
             ]
           },
-          "chooseWhen": "one piece of the blog, read whole for its own sake",
-          "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
+          "chooseWhen": "every author of the blog: the head, then each author in a grid",
           "notWhen": [
             {
-              "condition": "The listing of every piece",
+              "condition": "One author and the pieces they wrote",
+              "instead": "BLOG_AUTHOR"
+            },
+            {
+              "condition": "The reader wants the blog as a whole",
               "instead": "BLOG_HOME"
+            },
+            {
+              "condition": "The reader types words to find a piece",
+              "instead": "BLOG_SEARCH"
             }
-          ]
+          ],
+          "rules": [],
+          "why": "the developer, 2026-12-10: the BLOG_ set gains an author page and a page of every author"
         },
         "config": {
           "mtype": "PAGES"
@@ -1555,24 +1690,8 @@
         ],
         "placement": {
           "level": "LAST",
-          "languageOrder": {
-            "reading": "INTRO_HERO, READ_ARTICLE, EXPLAIN_DOORS"
-          },
-          "head": "the breadcrumb; the cover above the title at the READ_ARTICLE's width, never across the page; the topic as the eyebrow, the title, the lead, and the byline with the avatar, the date and the reading time; no view count",
-          "notes": [
-            {
-              "on": "whereNext",
-              "value": "EXPLAIN_DOORS NEXT_TOPIC first, more from this topic, then the related pieces",
-              "values": [],
-              "data": null
-            },
-            {
-              "on": "end",
-              "value": "after the reading: the author's box, the avatar, Written by, the name, the role and a line; More from <topic>, two or three post cards; then where to follow",
-              "values": [],
-              "data": null
-            }
-          ]
+          "head": "the head of the authors page: the title and a line",
+          "grid": "every author of the blog as a grid of READ_AUTHOR, each opening BLOG_AUTHOR"
         },
         "style": {
           "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
@@ -1591,18 +1710,10 @@
         "order": [
           {
             "kind": "INTRO_HERO",
-            "case": "ARTICLE_HEAD"
-          },
-          {
-            "kind": "READ_ARTICLE",
             "case": null
           },
           {
             "kind": "READ_AUTHOR",
-            "case": null
-          },
-          {
-            "kind": "BROWSE_SHELF",
             "case": null
           },
           {
@@ -1690,82 +1801,6 @@
         "level": "LAST"
       },
       {
-        "code": "BLOG_AUTHOR_INDEX",
-        "title": "Blog authors",
-        "description": "Who writes here → every author of the blog",
-        "guidance": {
-          "for": {
-            "persons": [
-              "VISITOR"
-            ]
-          },
-          "chooseWhen": "every author of the blog: the head, then each author in a grid",
-          "notWhen": [
-            {
-              "condition": "One author and the pieces they wrote",
-              "instead": "BLOG_AUTHOR"
-            },
-            {
-              "condition": "The reader wants the blog as a whole",
-              "instead": "BLOG_HOME"
-            },
-            {
-              "condition": "The reader types words to find a piece",
-              "instead": "BLOG_SEARCH"
-            }
-          ],
-          "rules": [],
-          "why": "the developer, 2026-12-10: the BLOG_ set gains an author page and a page of every author"
-        },
-        "config": {
-          "mtype": "PAGES"
-        },
-        "units": [
-          {
-            "unit": null,
-            "part": null,
-            "role": "layoutKinds",
-            "props": {
-              "value": "the category layouts"
-            }
-          }
-        ],
-        "placement": {
-          "level": "LAST",
-          "head": "the head of the authors page: the title and a line",
-          "grid": "every author of the blog as a grid of READ_AUTHOR, each opening BLOG_AUTHOR"
-        },
-        "style": {
-          "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
-          "fill": {
-            "default": "BASE",
-            "readingChanges": "DEFAULT",
-            "closingCall": "PRIMARY",
-            "hero": "NONE"
-          },
-          "alternateByTurn": false,
-          "sizeStrongest": "LG",
-          "onward": "THE_GROUPS_OWN_LINK_FIRST",
-          "emphasisPerSection": "ONE"
-        },
-        "status": "BUILT",
-        "order": [
-          {
-            "kind": "INTRO_HERO",
-            "case": null
-          },
-          {
-            "kind": "READ_AUTHOR",
-            "case": null
-          },
-          {
-            "kind": "COMMON_FOOTER",
-            "case": null
-          }
-        ],
-        "level": "LAST"
-      },
-      {
         "code": "BLOG_SEARCH",
         "title": "Blog search",
         "description": "The words searched → how many matches → each match, by kind",
@@ -1779,7 +1814,7 @@
           "notWhen": [
             {
               "condition": "The reader browses one category",
-              "instead": "BLOG_GROUP"
+              "instead": "BLOG_CATEGORY"
             },
             {
               "condition": "The reader wants the blog as a whole",
@@ -1812,8 +1847,9 @@
             "field": "the words the reader typed stay in the search field, with the count of matches",
             "tabs": "tabs by kind where the blog has them: posts, authors, tags, each with its count",
             "overlay": "a blog served by a tool that searches in an overlay keeps the overlay; the kind says what the results must give",
-            "opens": "BLOG_GROUP's search box opens this page"
-          }
+            "opens": "BLOG_CATEGORY's search box opens this page"
+          },
+          "states": "before a query, every piece of the blog, newest first, paged"
         },
         "style": {
           "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
@@ -1836,6 +1872,93 @@
           },
           {
             "kind": "BROWSE_RESULTS",
+            "case": null
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
+        ],
+        "level": "LAST"
+      },
+      {
+        "code": "BLOG_TOPIC",
+        "title": "Blog article",
+        "description": "The title, who wrote it and when → the reading → where next",
+        "guidance": {
+          "for": {
+            "persons": [
+              "VISITOR"
+            ]
+          },
+          "chooseWhen": "one piece of the blog, read whole for its own sake",
+          "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
+          "notWhen": [
+            {
+              "condition": "The listing of every piece",
+              "instead": "BLOG_HOME"
+            }
+          ]
+        },
+        "config": {
+          "mtype": "PAGES"
+        },
+        "units": [
+          {
+            "unit": null,
+            "part": null,
+            "role": "layoutKinds",
+            "props": {
+              "value": "the category layouts"
+            }
+          }
+        ],
+        "placement": {
+          "level": "LAST",
+          "languageOrder": {
+            "reading": "INTRO_HERO, READ_ARTICLE, EXPLAIN_DOORS"
+          },
+          "head": "the breadcrumb; the cover above the title at the READ_ARTICLE's width, never across the page; the topic as the eyebrow, the title, the lead, and the byline with the avatar, the date and the reading time; no view count",
+          "notes": [
+            {
+              "on": "whereNext",
+              "value": "EXPLAIN_DOORS NEXT_TOPIC first, more from this topic, then the related pieces",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "end",
+              "value": "after the reading: More from <topic>, two or three post cards; then where to follow; the author is the byline in the head, never a box after the body, and no widget stands beside the body",
+              "values": [],
+              "data": null
+            }
+          ]
+        },
+        "style": {
+          "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
+          "fill": {
+            "default": "BASE",
+            "readingChanges": "DEFAULT",
+            "closingCall": "PRIMARY",
+            "hero": "NONE"
+          },
+          "alternateByTurn": false,
+          "sizeStrongest": "LG",
+          "onward": "THE_GROUPS_OWN_LINK_FIRST",
+          "emphasisPerSection": "ONE"
+        },
+        "status": "BUILT",
+        "order": [
+          {
+            "kind": "INTRO_HERO",
+            "case": "ARTICLE_HEAD"
+          },
+          {
+            "kind": "READ_ARTICLE",
+            "case": null
+          },
+          {
+            "kind": "BROWSE_SHELF",
             "case": null
           },
           {
@@ -2508,7 +2631,10 @@
             "fill": "NONE"
           },
           "question": "What is this, and is it for me?",
-          "words": "the page's own title, description and actions: a hero says what its page is for, so two pages never share a hero's words"
+          "words": "the page's own title, description and actions: a hero says what its page is for, so two pages never share a hero's words",
+          "job": "READ",
+          "form": "HEAD",
+          "jobWhen": "where it holds a record; a fixed page's words hold none"
         },
         "style": {
           "ground": "BASE",
@@ -3067,7 +3193,9 @@
               "items": {
                 "type": "GRID",
                 "columns": "by count: 3 for three, 4 for four or eight, 2 on a tablet, 1 on a phone"
-              }
+              },
+              "job": "OPEN",
+              "form": "CELL"
             },
             "style": {},
             "status": "BUILT",
@@ -3090,7 +3218,9 @@
               "items": {
                 "type": "LIST",
                 "doors": true
-              }
+              },
+              "job": "OPEN",
+              "form": "ROW"
             },
             "style": {
               "item": {
@@ -5045,7 +5175,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "SHOW",
+          "form": "ROW"
         },
         "style": {
           "ground": "BASE",
@@ -5122,7 +5254,9 @@
                 "holds": "a picture and a name"
               }
             }
-          ]
+          ],
+          "job": "SHOW",
+          "form": "CELL"
         },
         "style": {
           "ground": "BASE",
@@ -5144,7 +5278,7 @@
             ],
             "reason": "a Visitor scanning what is newest or open"
           },
-          "chooseWhen": "one kind of item in a row that scrolls sideways, the first few and \"See all\" after: the newest of a category, open roles, the latest news",
+          "chooseWhen": "one kind of item in a row that scrolls sideways, the first few and \"See all\" after: the newest of a category, open roles, the latest news; a shelf slides sideways when it holds more than fit",
           "notWhen": [
             {
               "condition": "Every item, narrowed",
@@ -5195,7 +5329,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "SHOW",
+          "form": "CELL"
         },
         "style": {
           "ground": "BASE",
@@ -5307,7 +5443,20 @@
                 "props": {}
               }
             ],
-            "placement": {},
+            "placement": {
+              "pairs": [
+                {
+                  "part": "lead",
+                  "job": "SHOW",
+                  "form": "ROW"
+                },
+                {
+                  "part": "rest",
+                  "job": "SHOW",
+                  "form": "CELL"
+                }
+              ]
+            },
             "style": {},
             "status": "BUILT"
           },
@@ -5334,7 +5483,10 @@
                 "props": {}
               }
             ],
-            "placement": {},
+            "placement": {
+              "job": "OPEN",
+              "form": "ROW"
+            },
             "style": {},
             "status": "BUILT",
             "seenOn": "lever.co/glossary"
@@ -5362,7 +5514,10 @@
                 "props": {}
               }
             ],
-            "placement": {},
+            "placement": {
+              "job": "READ",
+              "form": "ROW"
+            },
             "style": {},
             "status": "BUILT",
             "seenOn": "lever.co/events"
@@ -5531,7 +5686,29 @@
             "fill": "NONE"
           }
         },
-        "status": "BUILT"
+        "status": "BUILT",
+        "cases": [
+          {
+            "code": "BYLINE",
+            "when": "an author named in passing under a title or in a line of facts: the state's Item at CITE_INLINE, a link may follow the name",
+            "units": [
+              {
+                "unit": "the state's Item at CITE_INLINE",
+                "part": null,
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "standsIn": "a head's line of facts, or the line under a title",
+              "job": "CITE",
+              "form": "INLINE"
+            },
+            "style": {},
+            "status": "PLANNED",
+            "missing": "the design system draws no Item at CITE_INLINE as a byline yet"
+          }
+        ]
       },
       {
         "code": "ABOUT_TEAM",
@@ -6140,7 +6317,7 @@
               "VISITOR"
             ]
           },
-          "chooseWhen": "the page's last words and its one call to act; forms the round names: holding a FEATURE_CTA",
+          "chooseWhen": "the page's last words and its one call to act; forms the round names: holding a FEATURE_CTA; it is also an artifact site's marketing section, the one band marketing writes for a site (the site file's marketingSection): after every page section, before COMMON_FOOTER, on the page kinds the site's marketingSection.on lists, drawn CENTRED with no picture and BESIDE with one",
           "notWhen": [
             {
               "condition": "Several places to go next, none of them the one action",
@@ -6149,6 +6326,10 @@
             {
               "condition": "A form to be reached, with the ways to reach beside it",
               "instead": "ACTION_CONTACT"
+            },
+            {
+              "condition": "A site type's own closing (still need help, subscribe)",
+              "instead": "ACTION_CLOSING in the resources catalogue; a page can show both, each in its place, and the two are never mixed"
             }
           ]
         },
@@ -6189,6 +6370,14 @@
           "question": "What do I do now?",
           "also": [
             "an action that dials a phone number beside the main action"
+          ],
+          "notes": [
+            {
+              "on": "marketingSection",
+              "value": "an artifact site's marketing section: after every page section (after the pager on a topic), right before COMMON_FOOTER, on the page kinds the site's marketingSection.on lists; the brand-colour band belongs to it alone",
+              "values": [],
+              "data": null
+            }
           ]
         },
         "style": {
@@ -6229,7 +6418,7 @@
           },
           {
             "code": "WITH_FORM",
-            "when": "the call is to leave an email: a sign-up, a newsletter, a waiting list; its form is FORM_SUBSCRIBE EMAIL_ONLY",
+            "when": "the call is to leave an email: a sign-up, a newsletter, a waiting list; its form is FORM_SUBSCRIBE EMAIL_ONLY; BLOG_HOME ends on it, the subscribe form",
             "units": [
               {
                 "unit": "DSFeature",
@@ -6790,7 +6979,19 @@
                 "WORDS_ONLY"
               ],
               "count": "five at most, then a link to see all",
-              "phone": "under the main content, as LIST_ROW"
+              "phone": "under the main content, as LIST_ROW",
+              "pairs": [
+                {
+                  "part": "WITH_PICTURE",
+                  "job": "SHOW",
+                  "form": "SIDE"
+                },
+                {
+                  "part": "WORDS_ONLY",
+                  "job": "OPEN",
+                  "form": "SIDE"
+                }
+              ]
             },
             "style": {},
             "status": "BUILT"

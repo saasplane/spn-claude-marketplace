@@ -48,6 +48,15 @@ const OVERVIEW = join(DOMAIN, `domain${tree.OVERVIEW_PAGE_SUFFIX}`);
 
 console.log("=== the tree — seats, pockets and the pages between them");
 same("the seats are five, in reading order", SEATS, [SEAT.purpose, SEAT.constructs, SEAT.behaviors, SEAT.capabilities, SEAT.guides]);
+same("the purpose seat scaffolds six pages, each opening on an Overview",
+  tree.purposePages().map(([file, text]) => [file, text.includes("\n## Overview\n")]),
+  ["01-problem.md", "02-vision.md", "03-way.md", "04-approach.md", "05-people.md", "06-goals.md"].map((f) => [f, true]));
+{
+  const pages = Object.fromEntries(tree.purposePages());
+  same("05-people.md carries the Kind, Who and Group header and one seed row of each Kind",
+    [pages["05-people.md"].includes("| Kind | Who | Group |"), tree.PEOPLE_KINDS.every((k) => pages["05-people.md"].includes(`| ${k} |`))], [true, true]);
+  same("03-way.md names the SaaS Plane Way it inherits", pages["03-way.md"].includes("inherits the SaaS Plane Way"), true);
+}
 same("each seat folder sits directly in the docs tree",
   Object.keys(SEAT).map((seat) => tree.seatDir(DOCS_TREE, seat)), SEATS.map((name) => join(DOCS_TREE, name)));
 same("the decisions register sits in the registers pocket",
