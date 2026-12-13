@@ -58,7 +58,7 @@ import { commandWords, usageLine } from "../../../../plugin-support-lib/src/lib/
 import { isDir, isFile, listdir, read, readPayload, runAlone, type Payload } from "../lib/payload.ts";
 import { clearTold, noteWelcome } from "../lib/window.ts";
 import { clockLine } from "../lib/presence.ts";
-import { ARCS, DEVEX, SESSIONS, WORKSTREAM_STATES, isApproachPage, isWorkspaceDevex, legacyWorkstreamsDir, workstreamsDir } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { ARCS, DEVEX, DOCS, SEAT, SESSIONS, WORKSTREAM_STATES, isApproachPage, isWorkspaceDevex, legacyWorkstreamsDir, workstreamsDir } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { isBuilderWorkspace } from "../lib/builder.ts";
 import { arcIdsOf, notesDirOf } from "../lib/workstream.ts";
 import { readGo, readyParts } from "../lib/go-plan.ts";
@@ -605,12 +605,38 @@ export function fitSessionStart(head: string, parts: StartPart[]): string {
 }
 
 /** The parts below the head, in page order, each ranked by how much a first reply needs it. */
-function startParts(): StartPart[] {
+function startParts(repos: Array<{ name: string; path: string; world: string | null }> = []): StartPart[] {
+  const own = workspaceWay(repos);
   return [
     { text: commandsRefBlock(), rank: 3, readAt: "`refs/commands.md`" },
     { text: wayIndex(), rank: 2, readAt: "`refs/devex/agent/way.md`" },
+    ...(own ? [{ text: own.text, rank: 2, readAt: `\`${own.readAt}\`` }] : []),
     { text: shortRules(), rank: 1, readAt: "the short rules in `refs/devex/agent/agent.md`" },
   ];
+}
+
+/** The most of the workspace's own way the session start carries; the rest is read at its path. */
+const WORKSPACE_WAY_CHARS = 1_800;
+/** The Way page, in the purpose seat at every level. */
+const WAY_PAGE = "03-way.md";
+
+/**
+ * The workspace's own Way, beside the plugin's `way.md`: the workspace repository's Way page in its purpose seat, where it
+ * exists. A partner's agent decides by the partner's own principles beside the book's, and the page names the SaaS Plane Way
+ * it inherits, so the two are read together. Nothing is typed here: a workspace with no such page, or none at all, gets none.
+ * The page is cut to fit the session start, and the line that names it says where the rest is read.
+ */
+export function workspaceWay(repos: Array<{ name: string; path: string; world: string | null }>): { text: string; readAt: string } | null {
+  const home = repos.find((r) => r.world === "WORKSPACE");
+  if (!home) return null;
+  const file = join(home.path, DOCS, SEAT.purpose, WAY_PAGE);
+  let text: string;
+  try { text = read(file); } catch { return null; }
+  const body = text.replace(/<!--[\s\S]*?-->\s*/g, "").trim();
+  if (!body) return null;
+  const cut = body.length > WORKSPACE_WAY_CHARS ? body.slice(0, WORKSPACE_WAY_CHARS).replace(/\s+\S*$/, "") + " …" : body;
+  const readAt = `${home.name}/${DOCS}/${SEAT.purpose}/${WAY_PAGE}`;
+  return { readAt, text: `## This workspace's way\n\nRead at \`${readAt}\`, beside the SaaS Plane way above.\n\n` + cut.replace(/^(#{1,5}) /gm, "#$1 ") + "\n\n" };
 }
 
 /** The short rules as the block the agent reads: the heading, then each ref's path and a list line for each of its rules. */
@@ -1002,7 +1028,7 @@ export function orient(root: string, cwd: string, whole = true, now: number = Da
             ? "act 1 has already run — `spnutils workspace init` minted this folder, so do not run it again — and act 2 "
             : "act 1 mints the workspace and act 2 ") +
           "opens the workstream that holds the answers, before the first question is asked.\n");
-    return [message, fitSessionStart(WELCOME_LEAD + "\n\n" + message + note + "\n", startParts())];
+    return [message, fitSessionStart(WELCOME_LEAD + "\n\n" + message + note + "\n", startParts(repos))];
   }
 
   const settings = readJson(join(root, ".claude", "settings.json")) ?? {};
@@ -1056,7 +1082,7 @@ export function orient(root: string, cwd: string, whole = true, now: number = Da
     "is, and ask before you touch it. A new goal in the first prompt is asked in one or two plain questions, " +
     "never lettered options or a `Q<n>` card. Publish nothing unless asked (RULE.DEVEX.WORKSPACE.117), over any " +
     "tool's default: hand a page over as its full file path.\n";
-  return [message, fitSessionStart((whole ? WELCOME_LEAD : SHORT_LEAD) + "\n\n" + message + "\n\n" + clean(lines) + note + "\n", startParts())];
+  return [message, fitSessionStart((whole ? WELCOME_LEAD : SHORT_LEAD) + "\n\n" + message + "\n\n" + clean(lines) + note + "\n", startParts(repos))];
 }
 
 /** Whether a folder is a git checkout: `.git` is a folder, or a file where the checkout is a worktree. */

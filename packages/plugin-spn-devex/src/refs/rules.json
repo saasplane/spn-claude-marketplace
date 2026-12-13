@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "04883f8b"
+    "commit": "31c37cd0"
   },
   "rules": [
     {
@@ -924,7 +924,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A lens names, by number, the principles of [the SaaS Plane way](../../../../01-purpose/04-way.md) it carries",
+      "sentence": "A lens names, by number, the principles of [the SaaS Plane way](../../../../01-purpose/03-way.md) it carries",
       "chapter": "04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "heading": "Every lens file takes one shape",
       "decision": null,
@@ -14463,7 +14463,7 @@
       "sentence": "A surface page sample is checked against the current standard for its kind before it is edited",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The surface preview",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.547",
       "restated": [
         {
           "plugin": "spn-devex",
@@ -14490,7 +14490,7 @@
       "sentence": "Which figure, for what you need to show",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
       "heading": "The figures — what sits inside a block, and the closed set of them",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.548",
       "restated": [
         {
           "plugin": "spn-devex",
@@ -28059,7 +28059,7 @@
         "skill": "spn-product/shape"
       },
       "class": "stated in a skill",
-      "sentence": "The workspace repository keeps one list of people, in `personas.md`, and a code repository names only people from that list.",
+      "sentence": "The workspace repository keeps one list of people, in `01-purpose/05-people.md`, and a code repository names only people from that list.",
       "chapter": "04-capabilities/02-support/01-product/03-people/01-people.md",
       "heading": "The people are one list for the organization",
       "decision": null,
@@ -37045,7 +37045,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A bare icon of an item line that the page gives no `color` and no `tone` draws in the muted tone, as a default mark's icon does",
+      "sentence": "A bare icon of an item line that the page gives no `color` and no `tone` draws in the title's colour over or under the words, and in the muted tone beside them",
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
       "heading": "DSItem",
       "decision": null,
@@ -43643,7 +43643,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "Every set that has pages in levels names them the same four ways: `{SET}_HOME`, `{SET}_GROUP`, `{SET}_TOPIC` and `{SET}_SEARCH`",
+      "sentence": "Every set names its pages from the widest to the narrowest: `{SET}_HOME`, `{SET}_CATEGORY_INDEX`, `{SET}_CATEGORY`, `{SET}_AUTHOR_INDEX`, `{SET}_AUTHOR`, `{SET}_SEARCH`, then `{SET}_TOPIC`, each where the set holds it",
       "chapter": "04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
       "heading": "The kinds of page, by level",
       "decision": null,
@@ -43852,6 +43852,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "The groups — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/steps/mock.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -43862,9 +43867,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A record type's units take the record and a variant",
-      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
-      "heading": "Record units — a record type's Item and Feature",
+      "sentence": null,
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "Content",
       "decision": null,
       "restated": [
         {
@@ -43990,7 +43995,13 @@
       "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
       "heading": "Record units — a record type's Item and Feature",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/steps/mock.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.692",
@@ -44044,13 +44055,7 @@
       "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
       "heading": "Record units — a record type's Item and Feature",
       "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
-        }
-      ]
+      "restated": []
     },
     {
       "id": "RULE.SUPPORT.SURFACE.695",
@@ -44063,7 +44068,32 @@
       "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
       "heading": "DSFeature",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/steps/mock.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.696",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A record type's units take the record and a variant",
+      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
+      "heading": "Record units — a record type's Item and Feature",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/steps/mock.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     }
   ]
 }

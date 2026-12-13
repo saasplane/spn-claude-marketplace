@@ -27,7 +27,7 @@ The Product domain ships no package. It ships a repository of pages that a team 
 
 ## The repository's shape
 
-**A workspace repository starts from one fixed set of files written by the scaffold command, and the command never overwrites a file already there** (`RULE.SUPPORT.PRODUCT.023` · MUST · skill:spn-product/shape). The files are `README.md`, a `CONCEPT.md` of draft sections, `docs/01-purpose/01-org.md`, the faces of `02-constructs` and `03-behaviors`, `docs/registers/decisions.md` and `docs/artifacts/`. It is declared in `sprepo.json` as a WORKSPACE, with the org's code and the deciders of each area.
+**A workspace repository starts from one fixed set of files written by the scaffold command, and the command never overwrites a file already there** (`RULE.SUPPORT.PRODUCT.023` · MUST · skill:spn-product/shape). The files are `README.md`, a `CONCEPT.md` of draft sections, the six purpose pages (`docs/01-purpose/01-problem.md` to `06-goals.md`, each opening on `## Overview`, with `05-people.md` holding the one people table), the faces of `02-constructs` and `03-behaviors`, `docs/registers/decisions.md` and `docs/artifacts/`. It is declared in `sprepo.json` as a WORKSPACE, with the org's code and the deciders of each area.
 
 ## Review, then build
 

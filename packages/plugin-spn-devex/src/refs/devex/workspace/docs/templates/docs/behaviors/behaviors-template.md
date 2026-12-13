@@ -4,9 +4,10 @@
      restate-drift.ts reports this copy when its source moves. -->
 <!-- ONE BEHAVIOURS FILE: the rows of one topic, in `docs/03-behaviors/<domain>/<name>.md`, beside the construct of the same
      number. An author writes it by hand. In a foundation a row is a promise: `Type` reads `PROMISE` and there is no
-     status. A built repository adds the cells its chapter names, and this template shows the foundation's five.
+     status. Every behaviour table takes the same eight columns; in a foundation `Tier`, `Status` and `Updated at` read `—`, and a built
+     repository's run writes them.
      Placeholders: {{Topic}} the construct's name · {{ID_PREFIX}} the domain that would have to change if the behaviour
-     changed · {{TOPIC}} the topic in capitals · {{LENS}} the lenses · {{Persona}} a row of `personas.md`. -->
+     changed · {{TOPIC}} the topic in capitals · {{LENS}} the lenses · {{Persona}} a ROLE, PERSON or SYSTEM row of `01-purpose/05-people.md`. -->
 <!-- spn:doc
 {
   "id": "behaviors-{{domain}}-{{name}}",
@@ -24,8 +25,8 @@
 
 [{{Construct}}]({{relative path to the construct file}}.md) makes the promises listed below. Each row says what somebody can do and what they see when they do it.
 
-<!-- One table, one row for each promise. Every `Who` resolves to a persona in `03-behaviors/personas.md`. Every noun
+<!-- One table, one row for each promise. Every `Who` resolves to a ROLE, PERSON or SYSTEM row of `01-purpose/05-people.md`, never an AUDIENCE row. Every noun
      resolves to the glossary. A file with no rows is honest wherever the product is not built. -->
-| Id | Who | Does | Sees | Type |
-| --- | --- | --- | --- | --- |
-| {{ID_PREFIX}}.{{TOPIC}}.01 | {{Persona}} | {{what they can do}} | {{what they see when they do it}} | PROMISE |
+| Id | Who | Does | Sees | Type | Tier | Status | Updated at |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| {{ID_PREFIX}}.{{TOPIC}}.01 | {{Persona}} | {{what they can do}} | {{what they see when they do it}} | PROMISE | — | — | — |

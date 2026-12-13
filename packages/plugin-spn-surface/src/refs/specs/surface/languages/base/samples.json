@@ -626,7 +626,7 @@
       "Read the latest",
       "Subscribe"
      ],
-     "BLOG_GROUP": [
+     "BLOG_CATEGORY": [
       "Everything on live workshops",
       "Eleven notes on running a workshop: dates, seats, waitlists, reminders and what to send after.",
       "Read the newest",
@@ -985,7 +985,7 @@
      "as": null
     },
     {
-     "page": "BLOG_GROUP",
+     "page": "BLOG_CATEGORY",
      "record": null,
      "as": null
     },
@@ -2185,7 +2185,7 @@
       "Search the help",
       "Contact support"
      ],
-     "HELP_GROUP": [
+     "HELP_CATEGORY": [
       "Refunds and cancellations",
       "When a course or a workshop can be refunded, and how the money comes back.",
       "Ask a question",
@@ -2285,7 +2285,7 @@
      "as": null
     },
     {
-     "page": "HELP_GROUP",
+     "page": "HELP_CATEGORY",
      "record": null,
      "as": null
     },

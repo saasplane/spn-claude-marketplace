@@ -1672,7 +1672,10 @@
             "fill": "NONE"
           },
           "question": "What is this, and is it for me?",
-          "words": "the page's own title, description and actions: a hero says what its page is for, so two pages never share a hero's words"
+          "words": "the page's own title, description and actions: a hero says what its page is for, so two pages never share a hero's words",
+          "job": "READ",
+          "form": "HEAD",
+          "jobWhen": "where it holds a record; a fixed page's words hold none"
         },
         "style": {
           "ground": "BASE",
@@ -1884,7 +1887,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "READ",
+          "form": "HEAD"
         },
         "style": {
           "ground": "BASE",
@@ -1980,7 +1985,9 @@
           "breadcrumb": "above",
           "mark": "start, beside the words",
           "words": "the name and place, then the rating with its count, the sales and the time on the site as facts",
-          "actions": "Contact and Follow"
+          "actions": "Contact and Follow",
+          "job": "READ",
+          "form": "HEAD"
         },
         "style": {
           "ground": "BASE",
@@ -2074,7 +2081,9 @@
           "question": "What is this, and is it for me?",
           "breadcrumb": "above",
           "mark": "start, beside the words",
-          "words": "the name, the line, then the rating and the count as facts"
+          "words": "the name, the line, then the rating and the count as facts",
+          "job": "READ",
+          "form": "HEAD"
         },
         "style": {
           "ground": "BASE",
@@ -2163,7 +2172,9 @@
                 "phone": "one field across, or an icon in the bar that opens it",
                 "tablet": "one field across",
                 "desktop": "one field, wide, in the hero or the bar (from 1024 up)"
-              }
+              },
+              "job": "PICK",
+              "form": "ROW"
             },
             "style": {},
             "status": "BUILT"
@@ -2286,7 +2297,9 @@
           ],
           "widget": {
             "kind": "CARD_CATEGORY"
-          }
+          },
+          "job": "SHOW",
+          "form": "CELL"
         },
         "style": {
           "ground": "BASE",
@@ -2437,7 +2450,9 @@
                   "values": [],
                   "data": null
                 }
-              ]
+              ],
+              "job": "OPEN",
+              "form": "CELL"
             },
             "style": {},
             "status": "BUILT",
@@ -2460,7 +2475,9 @@
               "items": {
                 "type": "LIST",
                 "doors": true
-              }
+              },
+              "job": "OPEN",
+              "form": "ROW"
             },
             "style": {
               "item": {
@@ -2624,7 +2641,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "SHOW",
+          "form": "CELL"
         },
         "style": {
           "emphasis": {
@@ -2772,7 +2791,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "SHOW",
+          "form": "ROW"
         },
         "style": {
           "ground": "BASE",
@@ -2904,7 +2925,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "SHOW",
+          "form": "CELL"
         },
         "style": {
           "ground": "BASE",
@@ -3109,7 +3132,9 @@
                   "values": [],
                   "data": null
                 }
-              ]
+              ],
+              "job": "SHOW",
+              "form": "CELL"
             },
             "style": {},
             "status": "BUILT"
@@ -3154,7 +3179,9 @@
                 "kind": "CARD_ITEM",
                 "case": "LIST_ROW",
                 "holds": "WITH_PICTURE"
-              }
+              },
+              "job": "OPEN",
+              "form": "ROW"
             },
             "style": {},
             "status": "PLANNED",
@@ -3188,7 +3215,19 @@
                 "kind": "CARD_ITEM",
                 "case": "LIST_ROW",
                 "holds": "WORDS_ONLY"
-              }
+              },
+              "pairs": [
+                {
+                  "part": "LIST",
+                  "job": "OPEN",
+                  "form": "ROW"
+                },
+                {
+                  "part": "PANE",
+                  "job": "READ",
+                  "form": "HEAD"
+                }
+              ]
             },
             "style": {},
             "status": "BUILT"
@@ -3458,7 +3497,9 @@
           "rows": "a row for each offer: the seller, its rating, the price, the condition or the delivery, and the offer's own action at the end",
           "order": [
             "the best offer first; it is also the one ACTION_PANEL shows"
-          ]
+          ],
+          "job": "OPEN",
+          "form": "ROW"
         },
         "style": {
           "ground": "BASE",
@@ -4121,7 +4162,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "SHOW",
+          "form": "ROW"
         },
         "style": {
           "ground": "BASE",
@@ -4648,7 +4691,9 @@
                   "values": [],
                   "data": null
                 }
-              ]
+              ],
+              "job": "SHOW",
+              "form": "CELL"
             },
             "style": {},
             "status": "BUILT"
@@ -7007,7 +7052,9 @@
                 "WITH_PICTURE"
               ],
               "picture": "on top, 4:3",
-              "across": "four on a desktop, two on a tablet and a phone"
+              "across": "four on a desktop, two on a tablet and a phone",
+              "job": "SHOW",
+              "form": "CELL"
             },
             "style": {},
             "status": "BUILT"
@@ -7057,7 +7104,9 @@
                 "WORDS_ONLY"
               ],
               "withPicture": "the picture at the start, the facts in the middle, the price and the action at the end",
-              "wordsOnly": "the title, the owner and the facts, the action at the end, as a job"
+              "wordsOnly": "the title, the owner and the facts, the action at the end, as a job",
+              "job": "OPEN",
+              "form": "ROW"
             },
             "style": {},
             "status": "BUILT"
@@ -7097,7 +7146,19 @@
               "withPicture": "a small square picture at the start, the title and the price",
               "wordsOnly": "the title and one fact",
               "count": "five at most, then a link to see all",
-              "phone": "under the main content, as LIST_ROW"
+              "phone": "under the main content, as LIST_ROW",
+              "pairs": [
+                {
+                  "part": "WITH_PICTURE",
+                  "job": "SHOW",
+                  "form": "SIDE"
+                },
+                {
+                  "part": "WORDS_ONLY",
+                  "job": "OPEN",
+                  "form": "SIDE"
+                }
+              ]
             },
             "style": {},
             "status": "BUILT"
@@ -7140,7 +7201,9 @@
                   "values": [],
                   "data": null
                 }
-              ]
+              ],
+              "job": "SHOW",
+              "form": "CELL"
             },
             "style": {},
             "status": "BUILT"
@@ -7187,7 +7250,9 @@
           "standsIn": [
             "BROWSE_SHELF",
             "BROWSE_FEATURED"
-          ]
+          ],
+          "job": "OPEN",
+          "form": "ROW"
         },
         "style": {
           "ground": "BASE",
@@ -7321,7 +7386,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "SHOW",
+          "form": "CELL"
         },
         "style": {
           "ground": "BASE",
@@ -7378,7 +7445,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "SHOW",
+          "form": "CELL"
         },
         "style": {
           "ground": "BASE",
@@ -7463,7 +7532,9 @@
               "holds": [
                 "WITH_PICTURE"
               ],
-              "picture": "the owner's mark or photo, centred over the name"
+              "picture": "the owner's mark or photo, centred over the name",
+              "job": "SHOW",
+              "form": "CELL"
             },
             "style": {},
             "status": "BUILT"
@@ -7509,7 +7580,9 @@
           "standsIn": [
             "ITEM_REVIEWS",
             "SELLER_REVIEWS"
-          ]
+          ],
+          "job": "CITE",
+          "form": "INLINE"
         },
         "style": {
           "ground": "BASE",
@@ -7558,7 +7631,9 @@
         "placement": {
           "standsIn": [
             "ITEM_QUESTIONS"
-          ]
+          ],
+          "job": "CITE",
+          "form": "INLINE"
         },
         "style": {
           "ground": "BASE",
@@ -7603,7 +7678,9 @@
         "placement": {
           "standsIn": [
             "ITEM_COMMENTS"
-          ]
+          ],
+          "job": "CITE",
+          "form": "INLINE"
         },
         "style": {
           "ground": "BASE",
@@ -7896,7 +7973,9 @@
               "values": [],
               "data": null
             }
-          ]
+          ],
+          "job": "CITE",
+          "form": "INLINE"
         },
         "style": {},
         "status": "BUILT"
