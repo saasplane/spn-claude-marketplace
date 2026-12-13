@@ -28,8 +28,25 @@ const generic = (kind: CatKind): Tree => sec([feat({ title: kind.title, descript
 /** One section of a kind in one case: its recipe, or the kind drawn from its description where the language holds none, or the planned mark. */
 export function containerEntry(kind: CatKind, one: CatCase | undefined, b: Brief): Entry {
   const planned = kind.status !== "BUILT" || (one !== undefined && one.status !== undefined && one.status !== "BUILT");
-  const recipe = planned ? null : siteContainer(kind.code, one?.code ?? "", b);
-  const node = recipe ?? (planned ? plannedSection(kind.title, sentence(one?.when ?? kind.description), `${kind.title}${one ? `, ${words(one.code)}` : ""}`) : generic(kind));
+  const label = `${kind.title}${one ? `, ${words(one.code)}` : ""}`;
+  // A language may hold no words a section reads, such as a site with no quotes or no people yet (MKT.SCRIPTS.743). The
+  // section then stands as planned and says so, it is named on the error stream, and every other page is still written.
+  let wordless = false;
+  let recipe: Tree | null = null;
+  if (!planned) {
+    try {
+      recipe = siteContainer(kind.code, one?.code ?? "", b);
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error;
+      wordless = true;
+      process.stderr.write(`samples: ${label} stands as planned, as the language's samples hold no words it reads\n`);
+    }
+  }
+  if (wordless) {
+    const why = "The language's samples hold no words this section reads yet, so it stands as planned.";
+    return { kind: kind.title, case: one ? words(one.code) : "", note: `${noteOf(kind, one)} ${why}`, node: plannedSection(kind.title, why, label), planned: true };
+  }
+  const node = recipe ?? (planned ? plannedSection(kind.title, sentence(one?.when ?? kind.description), label) : generic(kind));
   return { kind: kind.title, case: one ? words(one.code) : "", note: planned ? noteOf(kind, one) : recipe ? noteOf(kind, one) : `${noteOf(kind, one)} Drawn from the kind's description.`, node, planned };
 }
 

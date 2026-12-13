@@ -210,6 +210,11 @@ console.log("\n=== language samples write — the media a language's data holds"
   ok("[MKT.SCRIPTS.731] a testimonial draws the speaker's face and the org's logo, from the people and the orgs the data holds", quotes.includes('"path":"pictures/people/hana-avatar.svg"') && quotes.includes('"path":"pictures/orgs/kiln-co-logo.svg"') && quotes.includes('"path":"pictures/people/mira-avatar.svg"'), quotes.slice(0, 600));
   const team = json(siteMod.siteContainer("ABOUT_TEAM", "", brief));
   ok("[MKT.SCRIPTS.732] a team card draws the person's face from the data in place of a labelled box", team.includes('"path":"pictures/people/hana-avatar.svg"') && !team.includes("portrait, head and shoulders"), team.slice(0, 400));
+  const { containerEntry } = await import("../../../../../src/scripts/commands/language/_trees/draw-site.ts");
+  const kindOf = (code, title) => ({ code, title, description: `${title} is drawn for a reader who asks for it.`, status: "BUILT" });
+  const wordless = containerEntry(kindOf("READ_AUTHOR", "Author"), undefined, { ...brief, people: [] });
+  const worded = containerEntry(kindOf("READ_AUTHOR", "Author"), undefined, brief);
+  ok("[MKT.SCRIPTS.743] a section whose words the language does not hold stands as planned and says so, where the same section with words is drawn", wordless.planned === true && wordless.note.includes("hold no words this section reads") && worded.planned === false && json(worded.node).includes("Hana Sato"), JSON.stringify([wordless.planned, wordless.note, worded.planned]));
   const posts = json(siteMod.siteContainer("BROWSE_FEATURED", "", brief));
   ok("[MKT.SCRIPTS.733] a record named by its key draws its cover, with its category and read time from the data", posts.includes('"path":"pictures/posts/first-post-cover.svg"') && posts.includes("6 min read"), posts.slice(0, 500));
   const tiles = json(siteMod.siteContainer("BROWSE_TILES", "", { ...brief, pictures: undefined }));
