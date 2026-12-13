@@ -89,21 +89,21 @@ function cardOf(type: string, record: Rec & { __group?: string }, data: Language
       const bits = [say("owner"), say("place"), say("date") ? `Updated ${say("date")}` : "", rating].filter(Boolean);
       const price = record[data.types.Item.roles.price];
       const was = record[data.types.Item.roles.previousPrice];
-      return U("DSCardWidget", { parts: [{ mtype: "MEDIA", key: "cover", node: picture(data.types.Item.roles.picture, say("title"), "16:9") }, { mtype: "FREE", key: "body", node: col([U("DSItem", { pageLevel: "WIDGET", title: say("title"), description: say("line"), facts: bits }), row([...(typeof price === "number" ? [money(price)] : []), ...(typeof was === "number" ? [muted("was"), money(was)] : []), ...(say("state") ? [badge(say("state"), "PRIMARY", "SOLID")] : [])], "SM")], "SM") }] });
+      return U("DSCardWidget", { media: picture(data.types.Item.roles.picture, say("title"), "16:9"), groups: [{ mtype: "FREE", key: "body", node: col([U("DSItem", { pageLevel: "WIDGET", title: say("title"), description: say("line"), facts: bits }), row([...(typeof price === "number" ? [money(price)] : []), ...(typeof was === "number" ? [muted("was"), money(was)] : []), ...(say("state") ? [badge(say("state"), "PRIMARY", "SOLID")] : [])], "SM")], "SM") }] });
     }
-    case "Subject": return U("DSCardWidget", { parts: [{ mtype: "MEDIA", key: "cover", node: picture("picture", say("title"), "4:3") }, { mtype: "FREE", key: "name", node: U("DSItem", { pageLevel: "WIDGET", title: say("title"), description: say("line") }) }] });
+    case "Subject": return U("DSCardWidget", { media: picture("picture", say("title"), "4:3"), groups: [{ mtype: "FREE", key: "name", node: U("DSItem", { pageLevel: "WIDGET", title: say("title"), description: say("line") }) }] });
     case "Org": {
       const mark = isObj(record.mark) && text(record.mark.icon) ? { mtype: "MARK", icon: text(record.mark.icon) } : { mtype: "MARK", text: say("title").slice(0, 2).toUpperCase() };
       const logo = logoOf(record, 40);
       const banner = bannerOf(record, "21:9");
-      return U("DSCardWidget", { parts: [...(banner ? [{ mtype: "MEDIA", key: "banner", node: banner }] : []), { mtype: "FREE", key: "org", node: U("DSItem", { pageLevel: "WIDGET", title: say("title"), description: say("line") || read.field(type, record, "category"), media: logo ? { mtype: "CUSTOM", node: logo } : mark, facts: [say("place"), say("date") ? `Since ${say("date")}` : ""].filter(Boolean) }) }] });
+      return U("DSCardWidget", { ...(banner ? { media: banner } : {}), groups: [{ mtype: "FREE", key: "org", node: U("DSItem", { pageLevel: "WIDGET", title: say("title"), description: say("line") || read.field(type, record, "category"), media: logo ? { mtype: "CUSTOM", node: logo } : mark, facts: [say("place"), say("date") ? `Since ${say("date")}` : ""].filter(Boolean) }) }] });
     }
     case "Person": return personCard(say("title"), say("line"));
     case "Review": return quoteCard(say("line"), say("title"), [`${text(record.rating)} out of 5`, say("owner"), say("date")].filter(Boolean).join(" · "), true);
     case "Plan": {
       const feats = Array.isArray(record.feats) ? (record.feats as Json[]).map(text) : [];
       const recommended = record[data.types.Plan.roles.state] === true;
-      return U("DSCardWidget", { header: { title: say("title"), description: say("line") }, surface: { raised: recommended, elevation: "MD" }, parts: [{ mtype: "FREE", key: "price", node: row([money(record.price), muted("a month")], "SM") }, { mtype: "ITEMS", key: "feats", items: feats.map((one, at) => ({ key: `f${at}`, title: one })) }, ...(recommended ? [{ mtype: "FREE", key: "mark", node: badge("Recommended", "PRIMARY", "SOLID") }] : [])] });
+      return U("DSCardWidget", { header: { title: say("title"), description: say("line") }, look: { isRaised: recommended, elevation: "MD" }, groups: [{ mtype: "FREE", key: "price", node: row([money(record.price), muted("a month")], "SM") }, { mtype: "ITEMS", key: "feats", items: feats.map((one, at) => ({ key: `f${at}`, title: one })) }, ...(recommended ? [{ mtype: "FREE", key: "mark", node: badge("Recommended", "PRIMARY", "SOLID") }] : [])] });
     }
     case "Question": return questionCard(say("title"), say("line"), Number(record.helpful) || 0);
     default: return null;

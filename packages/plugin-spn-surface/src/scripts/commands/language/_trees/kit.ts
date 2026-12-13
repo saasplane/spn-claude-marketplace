@@ -15,6 +15,24 @@ export const grid = (children: unknown[], desktop = 3, tablet = 2, mobile = 1, g
 export const slot = (label: string, ratio = "4:3"): Tree => ({ slot: label.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40), label, ratio });
 export const vl = (value: unknown): Tree => ({ value });
 
+// The contract's filters (SPDataFilter, SPDataFilterValue, SPDataFacet), drawn by DSDataFilters.
+/** A choice's code, from its words: "On its way" is `on-its-way`. */
+export const codeOf = (label: string): string => label.toLowerCase().replace(/\W+/g, "-");
+const filterOf = (mtype: string, code: string, label: string): Tree => ({ mtype, code, label, shortLabel: null, isRequired: false, placement: "PINNED", isExpanded: true });
+const optionOf = (label: string): Tree => ({ code: codeOf(label), label, description: null, look: null, media: null, isActive: true, parentCode: null });
+/** A filter that searches the words, named by its placeholder. */
+export const textFilter = (code: string, label: string, placeholder = label): Tree => ({ ...filterOf("TEXT", code, label), placeholder });
+/** A filter of choices: one (OPTION) or several (OPTIONS), in the control given. */
+export const optionFilter = (code: string, label: string, options: string[], many = false, control = "SELECT"): Tree => ({ ...filterOf(many ? "OPTIONS" : "OPTION", code, label), options: options.map(optionOf), source: null, countLimit: null, control, toggleType: null });
+/** A filter of dates, with the quick ranges a reader picks first. */
+export const dateFilter = (code: string, label: string): Tree => ({ ...filterOf("DATE", code, label), control: "CALENDAR", presets: ["LAST_7_DAYS", "LAST_30_DAYS", "LAST_90_DAYS"], min: null, max: null, precision: "DAY", distributionInterval: null });
+/** A filter of a number between two ends, on a slider with its inputs. */
+export const numberFilter = (code: string, label: string, min: number, max: number, step: number, unitCode: string | null = null): Tree => ({ ...filterOf("NUMBER", code, label), control: "SLIDER_INPUTS", bands: [], step, min, max, unitCode, decimals: null, distributionBars: null });
+/** A yes-or-no filter, on a switch. */
+export const yesFilter = (code: string, label: string, yesLabel: string): Tree => ({ ...filterOf("BOOLEAN", code, label), control: "SWITCH", toggleType: null, yesLabel, noLabel: null });
+/** The filters of a list, with what the reader chose and what the search counted. */
+export const filters = (list: Tree[], values: Tree[] = [], extra: Tree = {}): Tree => U("DSDataFilters", { filters: list, values, ...extra });
+
 /** A button. `label` null draws an icon-only button, which needs `aria`. */
 export function btn(label: string | null, color?: string, variant?: string, icon?: string, aria?: string): Tree {
   const props: Tree = { anchor: { href: "#x" } };
@@ -41,7 +59,7 @@ export function fitem(key: string, title: string, description: string | null, ic
   return { ...node, ...extra };
 }
 export const GRID = (n = 3): Tree => ({ desktop: n, tablet: Math.min(n, 2), mobile: 1 });
-export const DOORS_SURFACE: Tree = { color: "DEFAULT", raised: true, elevation: "MD" };
+export const DOORS_SURFACE: Tree = { color: "DEFAULT", isRaised: true, elevation: "MD" };
 export const doors = (nodes: Tree[], cols = 3): Tree => ({ type: "GRID", gridColumns: GRID(cols), surface: DOORS_SURFACE, nodes });
 /** A list of lines: a bare icon at the start of a line, never a mark above a title (a point is a line a person reads). */
 export const lines = (nodes: Tree[], numbered = false): Tree => ({ type: "LIST", ...(numbered ? { numbered: true } : {}), nodes });
@@ -66,18 +84,18 @@ export const link = (label: string, href = "#x", size = "SM", tone?: string): Tr
 export function table(head: string[], rows: unknown[][], bordered = true): Tree {
   const H = U("DSTable.Head", {}, [U("DSTable.Row", {}, head.map((h) => U("DSTable.HCell", {}, [h])))]);
   const B = U("DSTable.Body", {}, rows.map((r) => U("DSTable.Row", {}, r.map((c) => U("DSTable.DCell", {}, c === "" ? [] : [c])))));
-  return U("DSTable", bordered ? { bordered: true, rounded: true } : {}, [H, B]);
+  return U("DSTable", bordered ? { isBordered: true, isRounded: true } : {}, [H, B]);
 }
 
 /** The planned mark: a section a visitor could meet, with one Planned badge; the unit it needs stands in its note, never on the page. */
 export function plannedSection(title: string, description: string, caption: string, ratio = "16:5"): Tree {
-  return sec([feat({ title, description, eyebrow: eyebrow("Planned", "SOLID", "WARNING"), media: art(slot(caption, ratio)), type: "MEDIA_BOTTOM" })]);
+  return sec([feat({ title, description, eyebrow: eyebrow("Planned", "SOLID", "WARNING"), media: art(slot(caption, ratio)), mediaPlacement: "BOTTOM" })]);
 }
 export function plannedPanel(title: string, caption: string): Tree {
-  return U("DSFeature", { pageLevel: "CONTAINER", type: "MEDIA_BOTTOM", title, description: "This part is planned and is not drawn yet.", eyebrow: eyebrow("Planned", "SOLID", "WARNING"), media: art(slot(caption, "16:4")) });
+  return U("DSFeature", { pageLevel: "CONTAINER", mediaPlacement: "BOTTOM", title, description: "This part is planned and is not drawn yet.", eyebrow: eyebrow("Planned", "SOLID", "WARNING"), media: art(slot(caption, "16:4")) });
 }
 
-/** Two rules swept over every tree before it is drawn: an arrow stands only on a door, and an icon above a title is for a grid item only. */
+/** One rule swept over every tree before it is drawn: an arrow stands only on a door. A LIST's items stand their media beside the words by the unit's own default. */
 export function sweep<T>(node: T): T {
   if (Array.isArray(node)) { node.forEach(sweep); return node; }
   if (node && typeof node === "object") {
@@ -85,8 +103,7 @@ export function sweep<T>(node: T): T {
     const items = record.items as Tree | undefined;
     if (items && Array.isArray(items.nodes)) {
       const nodes = items.nodes as Tree[];
-      if (items.type === "LIST") nodes.forEach((x) => { if (x && x.media && !("orientation" in x)) x.orientation = "HORIZONTAL"; });
-      else if (items.type === "GRID" && !items.surface) nodes.forEach((x) => { if (x) delete x.showArrow; });
+      if (items.type === "GRID" && !items.surface) nodes.forEach((x) => { if (x) delete x.showArrow; });
     }
     Object.values(record).forEach(sweep);
   }
@@ -95,7 +112,7 @@ export function sweep<T>(node: T): T {
 
 /** A quote: a person's words, who said them and the role they hold, framed as a card where `card` is set. */
 export const quote = (words: string, name: string, role: string, card = false, level = "WIDGET"): Tree =>
-  U("DSQuote", { quote: words, speaker: { title: name, description: role, media: faceMedia(name) ?? { mtype: "AVATAR", title: name } }, pageLevel: level, ...(card ? { surface: { raised: true, elevation: "MD" } } : {}) });
+  U("DSQuote", { quote: words, speaker: { title: name, description: role, media: faceMedia(name) ?? { mtype: "AVATAR", title: name } }, pageLevel: level, ...(card ? { look: { isRaised: true, elevation: "MD" } } : {}) });
 
 /** A keyboard key combination. */
 export const kbd = (keys: string[]): Tree => U("DSKbd", { keys });
