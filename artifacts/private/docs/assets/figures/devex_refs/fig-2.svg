@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-spec-hash="52e958051187" class="dl-svg" viewBox="0 0 928 652" role="img" aria-label="A file reaches the comparison only after it has a block, names nothing the block leaves out, and every name resolves to a file.">
+<style data-figure-style="docs">
+.dl-svg { --background: var(--surface); --card: var(--surface-raised); --color-error-800: oklch(from #d93529 l c h); --color-neutral-0: #ffffff; --color-neutral-100: oklch(0.97 calc(var(--neutral-chroma) * 0.35) var(--neutral-hue)); --color-neutral-500: oklch(0.556 calc(var(--neutral-chroma) * 0.85) var(--neutral-hue)); --color-neutral-900: oklch(0.205 var(--neutral-chroma) var(--neutral-hue)); --color-primary-400: oklch(from var(--seed-primary) 0.704 calc(c * 0.9) h); --draw-accent: var(--primary); --draw-edge: color-mix(in oklch, var(--foreground) 14%, var(--background)); --draw-font-mono: var(--font-code); --draw-font-name: var(--font-text); --draw-ground: var(--card); --draw-muted: var(--muted-foreground); --draw-plate-edge: color-mix(in oklab, var(--primary) 24%, var(--background)); --draw-shadow: drop-shadow(0 1px 1px color-mix(in oklch, var(--foreground) 8%, transparent)); --draw-stroke-line: 1; --draw-text-detail: var(--draw-text-detail-m); --draw-text-detail-m: 10px; --draw-text-name: var(--draw-text-name-m); --draw-text-name-m: 12px; --draw-warn: var(--error); --draw-weight-detail: var(--font-weight-regular); --draw-weight-name: var(--font-weight-medium); --draw-wire: color-mix(in oklch, var(--foreground) 30%, var(--background)); --error: var(--color-error-800); --fg: var(--color-neutral-900); --fg-muted: var(--color-neutral-500); --font-code: 'DSThemeCode', 'DSDefaultCode', ui-monospace, monospace; --font-text: 'DSThemeText', 'DSDefaultText', system-ui, sans-serif; --font-weight-medium: 500; --font-weight-regular: 400; --foreground: var(--fg); --muted-foreground: var(--fg-muted); --neutral-chroma: 0; --neutral-hue: none; --primary: var(--seed-primary); --primary-fg: var(--primary); --sds-focus: var(--draw-accent); --sds-font-mono: var(--draw-font-mono); --sds-font-name: var(--draw-font-name); --sds-ground: var(--draw-ground); --sds-hair: var(--draw-plate-edge); --sds-ink: var(--fg); --sds-muted: var(--draw-muted); --sds-shadow: var(--draw-shadow); --sds-stroke-line: var(--draw-stroke-line); --sds-text-detail: var(--draw-text-detail); --sds-text-name: var(--draw-text-name); --sds-tile-edge: var(--draw-edge); --sds-warn: var(--draw-warn); --sds-weight-detail: var(--draw-weight-detail); --sds-weight-name: var(--draw-weight-name); --sds-wire: var(--draw-wire); --seed-primary: #084a75; --surface: var(--color-neutral-0); --surface-raised: var(--color-neutral-0); }
+@media (prefers-color-scheme: dark) { .dl-svg { --draw-accent: var(--primary-fg); --draw-shadow: none; --fg: var(--color-neutral-100); --fg-muted: oklch(0.72 var(--neutral-chroma) var(--neutral-hue)); --muted-foreground: oklch(0.72 var(--neutral-chroma) var(--neutral-hue)); --primary: oklch(from var(--seed-primary) 0.54 c h); --primary-fg: var(--color-primary-400); --surface: oklch(0.22 var(--neutral-chroma) var(--neutral-hue)); --surface-raised: oklch(0.265 var(--neutral-chroma) var(--neutral-hue)); } }
+.dl-svg { display: block; width: 100%; max-width: 928px; height: auto; margin: 0; }
+.dl-tile { fill: var(--sds-ground); stroke: var(--sds-tile-edge); stroke-width: var(--sds-stroke-line); }
+.dl-wire { fill: none; stroke: var(--sds-wire); stroke-width: var(--sds-stroke-line); stroke-linecap: round; stroke-linejoin: round; }
+.dl-name { font-family: var(--sds-font-name); font-weight: var(--sds-weight-name); font-size: var(--sds-text-name); fill: var(--sds-ink); }
+.dl-detail { font-family: var(--sds-font-mono); font-weight: var(--sds-weight-detail); font-size: var(--sds-text-detail); fill: var(--sds-muted); }
+.dl-wlabel { font-family: var(--sds-font-mono); font-weight: var(--sds-weight-detail); font-size: var(--sds-text-detail); fill: var(--sds-muted); paint-order: stroke; stroke: var(--sds-ground); stroke-width: 5px; stroke-linejoin: round; }
+.dl-svg [data-dl-step] { transition: opacity .2s; }
+.dl-tile { filter: var(--sds-shadow); }
+.dl-svg * { --foreground: var(--sds-ink); --s-ink: var(--sds-ink); --card: var(--sds-ground); --primary: var(--sds-focus); --s-accent: var(--sds-focus); --muted-foreground: var(--sds-muted); --color-error-400: var(--sds-warn); --color-info-300: var(--sds-hair); }
+</style>
+  <rect class="dl-tile" x="332" y="16" width="264" height="36" rx="18"/>
+  <text class="dl-name" x="464" y="38" text-anchor="middle">A file that says what it restates</text>
+  <path class="dl-tile" d="M454.4 110.7 L454.4 110.7 Q464 108 473.6 110.7 L588.4 143.3 Q598 146 588.4 148.7 L473.6 181.3 Q464 184 454.4 181.3 L339.6 148.7 Q330 146 339.6 143.3 Z"/>
+  <text class="dl-name" x="464" y="150" text-anchor="middle">Does it carry a block?</text>
+  <rect class="dl-tile" x="60" y="268" width="248" height="48" rx="24"/>
+  <text class="dl-name" x="184" y="289" text-anchor="middle">Unstamped</text>
+  <text class="dl-detail" x="184" y="304" text-anchor="middle">nothing machine-readable to compare</text>
+  <path class="dl-tile" d="M608.1 269.5 L608.1 269.5 Q618 268 627.9 269.5 L862.1 304.5 Q872 306 862.1 307.5 L627.9 342.5 Q618 344 608.1 342.5 L373.9 307.5 Q364 306 373.9 304.5 Z"/>
+  <text class="dl-name" x="618" y="310" text-anchor="middle">Does its prose name a source the block omits?</text>
+  <rect class="dl-tile" x="168" y="428" width="140" height="48" rx="24"/>
+  <text class="dl-name" x="238" y="449" text-anchor="middle">Undeclared</text>
+  <text class="dl-detail" x="238" y="464" text-anchor="middle">no run can see it</text>
+  <path class="dl-tile" d="M552.2 429.9 L552.2 429.9 Q562 428 571.8 429.9 L750.2 464.1 Q760 466 750.2 467.9 L571.8 502.1 Q562 504 552.2 502.1 L373.8 467.9 Q364 466 373.8 464.1 Z"/>
+  <text class="dl-name" x="562" y="470" text-anchor="middle">Does every name resolve to a file?</text>
+  <rect class="dl-tile" x="200" y="588" width="248" height="48" rx="24"/>
+  <text class="dl-name" x="324" y="609" text-anchor="middle">Unread</text>
+  <text class="dl-detail" x="324" y="624" text-anchor="middle">an under-report, not a hidden fault</text>
+  <rect class="dl-tile" x="504" y="588" width="224" height="48" rx="24"/>
+  <text class="dl-name" x="616" y="609" text-anchor="middle">Compare the stamps</text>
+  <text class="dl-detail" x="616" y="624" text-anchor="middle">stamped and current, or drifted</text>
+  <path class="dl-wire" d="M464 52 L464 108"/>
+  <path class="dl-wire" d="M464 184 L464 200 Q464 208 456 208 L192 208 Q184 208 184 216 L184 268"/>
+  <path class="dl-wire" d="M464 184 L464 200 Q464 208 472 208 L610 208 Q618 208 618 216 L618 268"/>
+  <path class="dl-wire" d="M618 344 L618 360 Q618 368 610 368 L246 368 Q238 368 238 376 L238 428"/>
+  <path class="dl-wire" d="M618 344 L618 360 Q618 368 610 368 L570 368 Q562 368 562 376 L562 428"/>
+  <path class="dl-wire" d="M562 504 L562 520 Q562 528 554 528 L332 528 Q324 528 324 536 L324 588"/>
+  <path class="dl-wire" d="M562 504 L562 520 Q562 528 570 528 L608 528 Q616 528 616 536 L616 588"/>
+  <text class="dl-wlabel" x="192" y="244">no</text>
+  <text class="dl-wlabel" x="626" y="244">yes</text>
+  <text class="dl-wlabel" x="246" y="404">yes</text>
+  <text class="dl-wlabel" x="570" y="404">no</text>
+  <text class="dl-wlabel" x="332" y="564">no</text>
+  <text class="dl-wlabel" x="624" y="564">yes</text>
+</svg>

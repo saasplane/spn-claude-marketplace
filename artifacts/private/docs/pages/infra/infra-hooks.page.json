@@ -221,9 +221,51 @@
         "text": "One entry, read from the outside in: a call about to run, the matcher that narrows it to a write or an edit, the command those calls reach, and the verdict the command returns, which is a refusal, or silence so the ordinary flow continues."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"One entry, and the narrowing happens before the command runs rather than inside it.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"a call about to run\", \"note\": \"PreToolUse — the one moment a call can be refused\" },\n    { \"id\": \"b\", \"label\": \"the matcher\", \"note\": \"Write or Edit; every other call passes untouched\" },\n    { \"id\": \"c\", \"label\": \"the command\", \"note\": \"the dispatcher, named against the plugin root\" },\n    { \"id\": \"d\", \"label\": \"a verdict\", \"note\": \"a refusal, or silence and the ordinary flow continues\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"narrowed by\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"runs\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"returns\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "One entry, and the narrowing happens before the command runs rather than inside it.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "a call about to run",
+              "note": "PreToolUse — the one moment a call can be refused"
+            },
+            {
+              "id": "b",
+              "label": "the matcher",
+              "note": "Write or Edit; every other call passes untouched"
+            },
+            {
+              "id": "c",
+              "label": "the command",
+              "note": "the dispatcher, named against the plugin root"
+            },
+            {
+              "id": "d",
+              "label": "a verdict",
+              "note": "a refusal, or silence and the ordinary flow continues"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "narrowed by"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "runs"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "returns"
+            }
+          ]
+        },
+        "url": "assets/figures/infra_hooks/fig-1.svg"
       },
       {
         "mtype": "PARAGRAPH",

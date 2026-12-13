@@ -302,9 +302,51 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"No arrow reaches a session from this checkout; only the installed copy is ever read.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"marketplace.json\", \"note\": \"one entry per plugin — its name, its folder, its description\" },\n    { \"id\": \"b\", \"label\": \"plugin.json\", \"note\": \"the plugin's own claim — name, version, description, author\" },\n    { \"id\": \"c\", \"label\": \"the plugin root\", \"note\": \"the installed copy, found by name and version\" },\n    { \"id\": \"d\", \"label\": \"a session\", \"note\": \"reads the installed copy and never this checkout\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"names the folder\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"an install copies it\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"loaded from\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "No arrow reaches a session from this checkout; only the installed copy is ever read.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "marketplace.json",
+              "note": "one entry per plugin — its name, its folder, its description"
+            },
+            {
+              "id": "b",
+              "label": "plugin.json",
+              "note": "the plugin's own claim — name, version, description, author"
+            },
+            {
+              "id": "c",
+              "label": "the plugin root",
+              "note": "the installed copy, found by name and version"
+            },
+            {
+              "id": "d",
+              "label": "a session",
+              "note": "reads the installed copy and never this checkout"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "names the folder"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "an install copies it"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "loaded from"
+            }
+          ]
+        },
+        "url": "assets/figures/devex_plugin/fig-1.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -547,9 +589,69 @@
         "text": "A plugin folder holds any mix of the constructs this domain names, and owes none of them. Each construct is named by its own page, and none of them is described here. The folders to open are these:"
       },
       {
-        "mtype": "CODE",
-        "language": "catalog",
-        "code": "`spn-devex` | every construct except `providers/`, which is why it is the folder to open to see what a full plugin looks like\n`spn-apps` and `spn-infra` | a `providers/` folder each, and no `agents/`"
+        "mtype": "ITEMS",
+        "items": [
+          {
+            "title": "spn-devex",
+            "titleParts": [
+              {
+                "mtype": "CODE",
+                "text": "spn-devex"
+              }
+            ],
+            "description": "every construct except providers/, which is why it is the folder to open to see what a full plugin looks like",
+            "descriptionParts": [
+              {
+                "mtype": "TEXT",
+                "text": "every construct except "
+              },
+              {
+                "mtype": "CODE",
+                "text": "providers/"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ", which is why it is the folder to open to see what a full plugin looks like"
+              }
+            ]
+          },
+          {
+            "title": "spn-apps and spn-infra",
+            "titleParts": [
+              {
+                "mtype": "CODE",
+                "text": "spn-apps"
+              },
+              {
+                "mtype": "TEXT",
+                "text": " and "
+              },
+              {
+                "mtype": "CODE",
+                "text": "spn-infra"
+              }
+            ],
+            "description": "a providers/ folder each, and no agents/",
+            "descriptionParts": [
+              {
+                "mtype": "TEXT",
+                "text": "a "
+              },
+              {
+                "mtype": "CODE",
+                "text": "providers/"
+              },
+              {
+                "mtype": "TEXT",
+                "text": " folder each, and no "
+              },
+              {
+                "mtype": "CODE",
+                "text": "agents/"
+              }
+            ]
+          }
+        ]
       },
       {
         "mtype": "HEADING",

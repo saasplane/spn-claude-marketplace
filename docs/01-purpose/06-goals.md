@@ -15,9 +15,9 @@
 
 ## Overview
 
-How do we know this repository works? Each behaviour row cites the test that proves it, every file that restates a rule names its chapter and passes the drift check against the book, and the installed copy in a workspace matches this checkout file by file. This page holds that bar.
+How do we know this repository works? Each behaviour row cites the test that proves it, every file that restates a rule names its chapter and passes the drift check against the book, and the installed copy in a workspace matches this checkout file by file.
 
-The goals serve the foundation's, held in the foundation book's Purpose.
+The goals serve the foundation's: [How We Know It Works](https://foundation.saasplane.ai/purpose/goals), whose source is `spn-foundation/docs/01-purpose/06-goals.md`.
 
 ---
 

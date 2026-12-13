@@ -325,9 +325,51 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The rule bodies are cloud-free and the parse is not, which is why the two sit in different folders.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"events/\", \"note\": \"the dispatcher the wiring names — reads the call, keeps the first refusal\" },\n    { \"id\": \"b\", \"label\": \"checks/\", \"note\": \"the gate — resolves which subjects judge this write\" },\n    { \"id\": \"c\", \"label\": \"providers/\", \"note\": \"one cloud's parse of a subject, outside this folder\" },\n    { \"id\": \"d\", \"label\": \"lib/\", \"note\": \"the rule bodies, each named, each with its own refusal\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"asks\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"dispatches into\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"runs\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "The rule bodies are cloud-free and the parse is not, which is why the two sit in different folders.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "events/",
+              "note": "the dispatcher the wiring names — reads the call, keeps the first refusal"
+            },
+            {
+              "id": "b",
+              "label": "checks/",
+              "note": "the gate — resolves which subjects judge this write"
+            },
+            {
+              "id": "c",
+              "label": "providers/",
+              "note": "one cloud's parse of a subject, outside this folder"
+            },
+            {
+              "id": "d",
+              "label": "lib/",
+              "note": "the rule bodies, each named, each with its own refusal"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "asks"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "dispatches into"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "runs"
+            }
+          ]
+        },
+        "url": "assets/figures/infra_scripts/fig-1.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -378,9 +420,107 @@
         "text": "A rule that throws is skipped. When a subject refuses, the dispatcher prints the refusal, exit zero, and the first refusal ends the run; when none refuses, the call is allowed. Every road out of it ends in an exit code of zero."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"flowchart\",\n  \"caption\": \"The only way out with a refusal is a rule that read the path or the new text and objected. Anything the gate cannot read, and any rule that throws, falls back to allowing.\",\n  \"boxes\": [\n    { \"id\": \"call\", \"label\": \"A write or an edit\", \"note\": \"arrives at the dispatcher\", \"shape\": \"terminator\" },\n    { \"id\": \"file\", \"label\": \"The call names a file\", \"shape\": \"decision\" },\n    { \"id\": \"silent\", \"label\": \"Allow, in silence\", \"note\": \"unreadable input lands here too\", \"shape\": \"terminator\" },\n    { \"id\": \"path\", \"label\": \"The path alone refuses it\", \"note\": \"built output, whatever it holds\", \"shape\": \"decision\" },\n    { \"id\": \"text\", \"label\": \"Take the text the call adds\", \"note\": \"content, or the replacement\" },\n    { \"id\": \"subjects\", \"label\": \"Each subject in turn\", \"note\": \"a rule that throws is skipped\" },\n    { \"id\": \"verdict\", \"label\": \"A subject refuses\", \"shape\": \"decision\" },\n    { \"id\": \"refuse\", \"label\": \"Print the refusal, exit zero\", \"note\": \"it names the laws card\", \"shape\": \"io\" },\n    { \"id\": \"allow\", \"label\": \"Allow\", \"shape\": \"terminator\" }\n  ],\n  \"links\": [\n    { \"from\": \"call\", \"to\": \"file\" },\n    { \"from\": \"file\", \"to\": \"silent\", \"label\": \"no\" },\n    { \"from\": \"file\", \"to\": \"path\", \"label\": \"yes\" },\n    { \"from\": \"path\", \"to\": \"refuse\", \"label\": \"yes\" },\n    { \"from\": \"path\", \"to\": \"text\", \"label\": \"no\" },\n    { \"from\": \"text\", \"to\": \"subjects\" },\n    { \"from\": \"subjects\", \"to\": \"verdict\" },\n    { \"from\": \"verdict\", \"to\": \"refuse\", \"label\": \"yes, the first one ends the run\" },\n    { \"from\": \"verdict\", \"to\": \"allow\", \"label\": \"no\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "FLOWCHART",
+          "caption": "The only way out with a refusal is a rule that read the path or the new text and objected. Anything the gate cannot read, and any rule that throws, falls back to allowing.",
+          "boxes": [
+            {
+              "id": "call",
+              "label": "A write or an edit",
+              "note": "arrives at the dispatcher",
+              "shape": "terminator"
+            },
+            {
+              "id": "file",
+              "label": "The call names a file",
+              "shape": "decision"
+            },
+            {
+              "id": "silent",
+              "label": "Allow, in silence",
+              "note": "unreadable input lands here too",
+              "shape": "terminator"
+            },
+            {
+              "id": "path",
+              "label": "The path alone refuses it",
+              "note": "built output, whatever it holds",
+              "shape": "decision"
+            },
+            {
+              "id": "text",
+              "label": "Take the text the call adds",
+              "note": "content, or the replacement"
+            },
+            {
+              "id": "subjects",
+              "label": "Each subject in turn",
+              "note": "a rule that throws is skipped"
+            },
+            {
+              "id": "verdict",
+              "label": "A subject refuses",
+              "shape": "decision"
+            },
+            {
+              "id": "refuse",
+              "label": "Print the refusal, exit zero",
+              "note": "it names the laws card",
+              "shape": "io"
+            },
+            {
+              "id": "allow",
+              "label": "Allow",
+              "shape": "terminator"
+            }
+          ],
+          "links": [
+            {
+              "from": "call",
+              "to": "file"
+            },
+            {
+              "from": "file",
+              "to": "silent",
+              "label": "no"
+            },
+            {
+              "from": "file",
+              "to": "path",
+              "label": "yes"
+            },
+            {
+              "from": "path",
+              "to": "refuse",
+              "label": "yes"
+            },
+            {
+              "from": "path",
+              "to": "text",
+              "label": "no"
+            },
+            {
+              "from": "text",
+              "to": "subjects"
+            },
+            {
+              "from": "subjects",
+              "to": "verdict"
+            },
+            {
+              "from": "verdict",
+              "to": "refuse",
+              "label": "yes, the first one ends the run"
+            },
+            {
+              "from": "verdict",
+              "to": "allow",
+              "label": "no"
+            }
+          ]
+        },
+        "url": "assets/figures/infra_scripts/fig-2.svg"
       },
       {
         "mtype": "HEADING",
@@ -398,15 +538,33 @@
         "mtype": "ITEMS",
         "items": [
           {
-            "title": "`events/`",
+            "title": "events/",
+            "titleParts": [
+              {
+                "mtype": "CODE",
+                "text": "events/"
+              }
+            ],
             "description": "what the wiring calls, and there is one such file because there is one wired moment"
           },
           {
-            "title": "`checks/`",
+            "title": "checks/",
+            "titleParts": [
+              {
+                "mtype": "CODE",
+                "text": "checks/"
+              }
+            ],
             "description": "the gate, which knows which subjects exist and how to reach a provider's parse of each"
           },
           {
-            "title": "`lib/`",
+            "title": "lib/",
+            "titleParts": [
+              {
+                "mtype": "CODE",
+                "text": "lib/"
+              }
+            ],
             "description": "everything more than one of them needs: the rule bodies, the event shape, the timing recorder"
           }
         ]

@@ -223,9 +223,51 @@
         "text": "The hash is taken once, when the copy is made: a chapter is copied into the restatement, the restatement carries a stamp, and the drift run reads the stamp. Everything afterwards is a comparison."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The stamp stands between the copy and the drift run, which is what lets a run name the chapter that moved.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"a chapter\", \"note\": \"the rule's one home, in the foundation book\" },\n    { \"id\": \"b\", \"label\": \"the restatement\", \"note\": \"the copy a reader with no book checkout can read\" },\n    { \"id\": \"c\", \"label\": \"the stamp\", \"note\": \"a path, an optional section, and the hash last seen\" },\n    { \"id\": \"d\", \"label\": \"the drift run\", \"note\": \"re-reads the chapter today and compares the hash\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"copied into\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"carries\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"read by\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "The stamp stands between the copy and the drift run, which is what lets a run name the chapter that moved.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "a chapter",
+              "note": "the rule's one home, in the foundation book"
+            },
+            {
+              "id": "b",
+              "label": "the restatement",
+              "note": "the copy a reader with no book checkout can read"
+            },
+            {
+              "id": "c",
+              "label": "the stamp",
+              "note": "a path, an optional section, and the hash last seen"
+            },
+            {
+              "id": "d",
+              "label": "the drift run",
+              "note": "re-reads the chapter today and compares the hash"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "copied into"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "carries"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "read by"
+            }
+          ]
+        },
+        "url": "assets/figures/devex_refs/fig-1.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -339,18 +381,114 @@
         "text": "Restatement failures — Three ways a restatement fails, and they are not the same finding"
       },
       {
-        "mtype": "CODE",
-        "language": "catalog",
-        "code": "Undeclared | prose naming a source the block leaves out, which no run can see\nUnstamped | a file saying what it restates and carrying no block at all, so nothing machine-readable exists to compare\nUnread | a name no check can resolve to a file, which is an under-report rather than a hidden fault"
+        "mtype": "ITEMS",
+        "items": [
+          {
+            "title": "Undeclared",
+            "description": "prose naming a source the block leaves out, which no run can see"
+          },
+          {
+            "title": "Unstamped",
+            "description": "a file saying what it restates and carrying no block at all, so nothing machine-readable exists to compare"
+          },
+          {
+            "title": "Unread",
+            "description": "a name no check can resolve to a file, which is an under-report rather than a hidden fault"
+          }
+        ]
       },
       {
         "mtype": "PARAGRAPH",
         "text": "Follow one file through the checks. A file that says what it restates is asked its questions in turn. Does it carry a block? If not, it is Unstamped. Does its prose name a source the block omits? If so, it is Undeclared. Does every name resolve to a file? If not, it is Unread. Only then do the checks compare the stamps. Each finding falls out at its own question, which is why they are separate findings and not one."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"flowchart\",\n  \"caption\": \"A file reaches the comparison only after it has a block, names nothing the block leaves out, and every name resolves to a file.\",\n  \"boxes\": [\n    { \"id\": \"file\", \"label\": \"A file that says what it restates\", \"shape\": \"terminator\" },\n    { \"id\": \"block\", \"label\": \"Does it carry a block?\", \"shape\": \"decision\" },\n    { \"id\": \"unstamped\", \"label\": \"Unstamped\", \"note\": \"nothing machine-readable to compare\", \"shape\": \"terminator\" },\n    { \"id\": \"prose\", \"label\": \"Does its prose name a source the block omits?\", \"shape\": \"decision\" },\n    { \"id\": \"undeclared\", \"label\": \"Undeclared\", \"note\": \"no run can see it\", \"shape\": \"terminator\" },\n    { \"id\": \"resolve\", \"label\": \"Does every name resolve to a file?\", \"shape\": \"decision\" },\n    { \"id\": \"unread\", \"label\": \"Unread\", \"note\": \"an under-report, not a hidden fault\", \"shape\": \"terminator\" },\n    { \"id\": \"hash\", \"label\": \"Compare the stamps\", \"note\": \"stamped and current, or drifted\" }\n  ],\n  \"links\": [\n    { \"from\": \"file\", \"to\": \"block\" },\n    { \"from\": \"block\", \"to\": \"unstamped\", \"label\": \"no\" },\n    { \"from\": \"block\", \"to\": \"prose\", \"label\": \"yes\" },\n    { \"from\": \"prose\", \"to\": \"undeclared\", \"label\": \"yes\" },\n    { \"from\": \"prose\", \"to\": \"resolve\", \"label\": \"no\" },\n    { \"from\": \"resolve\", \"to\": \"unread\", \"label\": \"no\" },\n    { \"from\": \"resolve\", \"to\": \"hash\", \"label\": \"yes\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "FLOWCHART",
+          "caption": "A file reaches the comparison only after it has a block, names nothing the block leaves out, and every name resolves to a file.",
+          "boxes": [
+            {
+              "id": "file",
+              "label": "A file that says what it restates",
+              "shape": "terminator"
+            },
+            {
+              "id": "block",
+              "label": "Does it carry a block?",
+              "shape": "decision"
+            },
+            {
+              "id": "unstamped",
+              "label": "Unstamped",
+              "note": "nothing machine-readable to compare",
+              "shape": "terminator"
+            },
+            {
+              "id": "prose",
+              "label": "Does its prose name a source the block omits?",
+              "shape": "decision"
+            },
+            {
+              "id": "undeclared",
+              "label": "Undeclared",
+              "note": "no run can see it",
+              "shape": "terminator"
+            },
+            {
+              "id": "resolve",
+              "label": "Does every name resolve to a file?",
+              "shape": "decision"
+            },
+            {
+              "id": "unread",
+              "label": "Unread",
+              "note": "an under-report, not a hidden fault",
+              "shape": "terminator"
+            },
+            {
+              "id": "hash",
+              "label": "Compare the stamps",
+              "note": "stamped and current, or drifted"
+            }
+          ],
+          "links": [
+            {
+              "from": "file",
+              "to": "block"
+            },
+            {
+              "from": "block",
+              "to": "unstamped",
+              "label": "no"
+            },
+            {
+              "from": "block",
+              "to": "prose",
+              "label": "yes"
+            },
+            {
+              "from": "prose",
+              "to": "undeclared",
+              "label": "yes"
+            },
+            {
+              "from": "prose",
+              "to": "resolve",
+              "label": "no"
+            },
+            {
+              "from": "resolve",
+              "to": "unread",
+              "label": "no"
+            },
+            {
+              "from": "resolve",
+              "to": "hash",
+              "label": "yes"
+            }
+          ]
+        },
+        "url": "assets/figures/devex_refs/fig-2.svg"
       },
       {
         "mtype": "HEADING",

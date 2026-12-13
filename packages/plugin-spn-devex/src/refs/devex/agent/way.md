@@ -16,7 +16,7 @@
 
 # The SaaS Plane way, and the ask router
 
-**Source of truth:** `01-purpose/03-way.md` and the ask router in `02-constructs/01-devex/02-agent/03-lenses.md`.
+**Source of truth:** `01-purpose/03-way.md` and the ask router in `02-constructs/01-devex/03-agent/03-lenses.md`.
 
 This index is in every window; a lens file is read only for the task that calls for it, at `refs/devex/agent/lenses/<lens>.md`.
 
@@ -36,7 +36,7 @@ The way states no rule. Each principle points to chapters that do, and it tells 
 10. **Fix everything, and keep nothing old**: a standard reaches every file; after release a break is a version and a migration.
 11. **Prove it where it ships**: the published artifact and the run that names it, never the tool's word.
 12. **Enterprise-ready by default**: security is structure from the first deploy, and evidence comes from working.
-13. **Built for the partner who never sees the book**: plugins, CLI and packages explain themselves.
+13. **Written for the partner first**: the partner builds with the plugins, the CLI and the packages and reads the book, so nothing a partner needs is left to code; the agent's instructions restate the book and name the section they restate.
 14. **Written for people**: plain words, no idioms, why before what, words that fit what the page is for.
 15. **Know the cost before you spend it**: measure the cycle, read once, decide, write once.
 16. **The developer decides, and the agent recommends**: a shape, a name, a contract key, a workstream or a publish is theirs.

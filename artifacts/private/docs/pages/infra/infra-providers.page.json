@@ -277,9 +277,51 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"Nothing between the gate and a cloud's parse is a list somebody has to keep current.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the gate\", \"note\": \"names no cloud; reads the folder instead\" },\n    { \"id\": \"b\", \"label\": \"providers/<cloud>/\", \"note\": \"the folder is the whole registration\" },\n    { \"id\": \"c\", \"label\": \"scripts/checks/<subject>.ts\", \"note\": \"this cloud's parse and its own spellings\" },\n    { \"id\": \"d\", \"label\": \"the rule bodies\", \"note\": \"shared, cloud-free, and handed this cloud's patterns\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"discovers\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"holds\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"runs\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "Nothing between the gate and a cloud's parse is a list somebody has to keep current.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "the gate",
+              "note": "names no cloud; reads the folder instead"
+            },
+            {
+              "id": "b",
+              "label": "providers/<cloud>/",
+              "note": "the folder is the whole registration"
+            },
+            {
+              "id": "c",
+              "label": "scripts/checks/<subject>.ts",
+              "note": "this cloud's parse and its own spellings"
+            },
+            {
+              "id": "d",
+              "label": "the rule bodies",
+              "note": "shared, cloud-free, and handed this cloud's patterns"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "discovers"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "holds"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "runs"
+            }
+          ]
+        },
+        "url": "assets/figures/infra_providers/fig-1.svg"
       },
       {
         "mtype": "PARAGRAPH",

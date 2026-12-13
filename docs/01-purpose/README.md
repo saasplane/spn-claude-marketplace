@@ -12,9 +12,11 @@
 
 `For: Architect` · `Status: ✅ DONE`
 
-**Why** — this seat answers why this repository exists, one question per page, in six pages: the problem it ends, what is true once it is solved, the way it works, how it solves the problem, who it is for and who acts in it, and how we know it works.
+## Overview
 
-This seat is written for somebody deciding whether to build on this repository, and it carries no rules: normative language in a purpose seat is a defect.
+This part answers why this repository exists, one question per page, in six pages: the problem it ends, what is true once it is solved, the way it works, how it solves the problem, who it is for and who acts in it, and how we know it works.
+
+It is written for somebody deciding whether to build on this repository, and it states no rules.
 
 | Page | Answers |
 | --- | --- |

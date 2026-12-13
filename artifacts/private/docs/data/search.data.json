@@ -10,6 +10,14 @@
     {
       "pageCode": "HOME",
       "path": "/",
+      "title": "Overview   DRAFT",
+      "summary": "SaaS Plane Marketplace",
+      "keywords": [],
+      "anchor": "overview-draft"
+    },
+    {
+      "pageCode": "HOME",
+      "path": "/",
       "title": "Boundary   DRAFT",
       "summary": "SaaS Plane Marketplace",
       "keywords": [],
@@ -3324,6 +3332,14 @@
     {
       "pageCode": "PURPOSE",
       "path": "/purpose",
+      "title": "Overview",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "overview"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
       "title": "Why This Repository Exists",
       "summary": "Purpose — spn-claude-marketplace",
       "keywords": [],
@@ -3335,7 +3351,7 @@
       "title": "Overview",
       "summary": "Purpose — spn-claude-marketplace",
       "keywords": [],
-      "anchor": "problem-overview"
+      "anchor": "overview-2"
     },
     {
       "pageCode": "PURPOSE",
@@ -3375,7 +3391,7 @@
       "title": "Overview",
       "summary": "Purpose — spn-claude-marketplace",
       "keywords": [],
-      "anchor": "vision-overview"
+      "anchor": "overview-3"
     },
     {
       "pageCode": "PURPOSE",
@@ -3391,7 +3407,7 @@
       "title": "Overview",
       "summary": "Purpose — spn-claude-marketplace",
       "keywords": [],
-      "anchor": "way-overview"
+      "anchor": "overview-4"
     },
     {
       "pageCode": "PURPOSE",
@@ -3407,7 +3423,7 @@
       "title": "Overview",
       "summary": "Purpose — spn-claude-marketplace",
       "keywords": [],
-      "anchor": "approach-overview"
+      "anchor": "overview-5"
     },
     {
       "pageCode": "PURPOSE",
@@ -3455,7 +3471,7 @@
       "title": "Overview",
       "summary": "Purpose — spn-claude-marketplace",
       "keywords": [],
-      "anchor": "people-overview"
+      "anchor": "overview-6"
     },
     {
       "pageCode": "PURPOSE",
@@ -3527,7 +3543,7 @@
       "title": "Overview",
       "summary": "Purpose — spn-claude-marketplace",
       "keywords": [],
-      "anchor": "goals-overview"
+      "anchor": "overview-7"
     },
     {
       "pageCode": "SURFACE_OVERVIEW",

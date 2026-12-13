@@ -289,9 +289,51 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The declared world decides the load; the version decides which bytes are loaded.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the marketplace entry\", \"note\": \"names this plugin and the folder holding it\" },\n    { \"id\": \"b\", \"label\": \"plugin.json\", \"note\": \"name, version, description — the plugin's own claim\" },\n    { \"id\": \"c\", \"label\": \"the installed copy\", \"note\": \"found by name and version together\" },\n    { \"id\": \"d\", \"label\": \"an INFRA repository\", \"note\": \"its own sprepo.json decides this plugin is loaded\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"points at\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"an install copies it\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"loaded into\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "The declared world decides the load; the version decides which bytes are loaded.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "the marketplace entry",
+              "note": "names this plugin and the folder holding it"
+            },
+            {
+              "id": "b",
+              "label": "plugin.json",
+              "note": "name, version, description — the plugin's own claim"
+            },
+            {
+              "id": "c",
+              "label": "the installed copy",
+              "note": "found by name and version together"
+            },
+            {
+              "id": "d",
+              "label": "an INFRA repository",
+              "note": "its own sprepo.json decides this plugin is loaded"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "points at"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "an install copies it"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "loaded into"
+            }
+          ]
+        },
+        "url": "assets/figures/infra_plugin/fig-1.svg"
       },
       {
         "mtype": "HEADING",

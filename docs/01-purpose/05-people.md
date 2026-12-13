@@ -97,7 +97,7 @@ Each row has a **Kind**: a `ROLE` somebody holds in a team that installs the plu
 | ROLE | Outside the team | **Partner / integrator** | Reads the standards from outside the team, having been granted nothing | That the whole marketplace is public and publishing it is pushing the repository, that a restatement carries its chapter's content and cites the chapter by name, and that the renderer covers the seat file's grammar while pulling in no dependency |
 | SYSTEM | Tools | `spnutils` | The CLI that registers the marketplace, derives which plugins a repository loads, installs them and keeps the installed copies matching the source | That the marketplace list, each plugin's name and version, and each plugin folder stay where it reads them |
 
-**Two of the register's functions name no row here.** A business manager and a product manager are consumers of a platform built on these standards, not of the plugins themselves, and nothing this repository ships promises either of them an outcome. They keep their place in the lens register, because a document may still declare them as its audience.
+**No row here speaks for a business manager or a product manager.** They consume what is built on these standards, not the plugins themselves, and nothing this repository ships promises either of them an outcome. They keep their place in the lens register, because a document may still declare them as its audience.
 
 **No row carries a list of the rows that name it.** The join already knows which rows name which person, and a list of ids typed by hand is the kind of thing that goes wrong without anybody noticing.
 

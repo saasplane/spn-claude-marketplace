@@ -280,9 +280,51 @@
         "text": "A suite's address is derived, never chosen. Read it outward from the folder every plugin's proof sits in: first the tier, then the mirror, and the mirror ends at the suite."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The tier comes first and the mirror second, so a second tier for one file lands beside its suite rather than on it.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"tests/\", \"note\": \"the root; the runner and the helpers sit here and nowhere else\" },\n    { \"id\": \"b\", \"label\": \"the tier\", \"note\": \"unit — what kind of proof the suites below are\" },\n    { \"id\": \"c\", \"label\": \"the mirror\", \"note\": \"the source file's own path inside the plugin, repeated\" },\n    { \"id\": \"d\", \"label\": \"the suite\", \"note\": \"t-<name>.mjs, reached by a walk and never by a list\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"first\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"then\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"names\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "The tier comes first and the mirror second, so a second tier for one file lands beside its suite rather than on it.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "tests/",
+              "note": "the root; the runner and the helpers sit here and nowhere else"
+            },
+            {
+              "id": "b",
+              "label": "the tier",
+              "note": "unit — what kind of proof the suites below are"
+            },
+            {
+              "id": "c",
+              "label": "the mirror",
+              "note": "the source file's own path inside the plugin, repeated"
+            },
+            {
+              "id": "d",
+              "label": "the suite",
+              "note": "t-<name>.mjs, reached by a walk and never by a list"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "first"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "then"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "names"
+            }
+          ]
+        },
+        "url": "assets/figures/devex_tests/fig-1.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -584,9 +626,35 @@
         "text": "The figure below is that hand-off as one line, from a case's title to the row's cells."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"chain\",\n  \"caption\": \"The case cites the row and the tool only reads the file, so a row a case never reached is left saying so.\",\n  \"boxes\": [\n    { \"id\": \"case\", \"label\": \"A case\", \"note\": \"its title carries a row's id\" },\n    { \"id\": \"file\", \"label\": \"The run's file\", \"note\": \"written under the name the caller gave\" },\n    { \"id\": \"tool\", \"label\": \"The tool\", \"note\": \"told that run's name, reads the file\" },\n    { \"id\": \"row\", \"label\": \"The row\", \"note\": \"the two cells a run owns are filled\", \"em\": true }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "CHAIN",
+          "caption": "The case cites the row and the tool only reads the file, so a row a case never reached is left saying so.",
+          "boxes": [
+            {
+              "id": "case",
+              "label": "A case",
+              "note": "its title carries a row's id"
+            },
+            {
+              "id": "file",
+              "label": "The run's file",
+              "note": "written under the name the caller gave"
+            },
+            {
+              "id": "tool",
+              "label": "The tool",
+              "note": "told that run's name, reads the file"
+            },
+            {
+              "id": "row",
+              "label": "The row",
+              "note": "the two cells a run owns are filled",
+              "em": true
+            }
+          ]
+        },
+        "url": "assets/figures/devex_tests/fig-2.svg"
       },
       {
         "mtype": "HEADING",

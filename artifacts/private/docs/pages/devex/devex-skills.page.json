@@ -223,9 +223,51 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The listing is the only part held in full; everything after it is read only on a match.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the work at hand\", \"note\": \"what this turn is trying to do, in your own words\" },\n    { \"id\": \"b\", \"label\": \"the listing\", \"note\": \"every installed skill's name and description, one line each\" },\n    { \"id\": \"c\", \"label\": \"SKILL.md\", \"note\": \"loaded only once a description matches the work\" },\n    { \"id\": \"d\", \"label\": \"a step file\", \"note\": \"read only when the skill sequences it\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"matched against\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"loads\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"sequences\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "The listing is the only part held in full; everything after it is read only on a match.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "the work at hand",
+              "note": "what this turn is trying to do, in your own words"
+            },
+            {
+              "id": "b",
+              "label": "the listing",
+              "note": "every installed skill's name and description, one line each"
+            },
+            {
+              "id": "c",
+              "label": "SKILL.md",
+              "note": "loaded only once a description matches the work"
+            },
+            {
+              "id": "d",
+              "label": "a step file",
+              "note": "read only when the skill sequences it"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "matched against"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "loads"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "sequences"
+            }
+          ]
+        },
+        "url": "assets/figures/devex_skills/fig-1.svg"
       },
       {
         "mtype": "PARAGRAPH",

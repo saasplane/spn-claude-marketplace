@@ -243,9 +243,51 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"Tier before mirror: a second kind of proof for the same file lands beside the first without colliding with it.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the runner\", \"note\": \"walks the folder and finds every suite under it\" },\n    { \"id\": \"b\", \"label\": \"the tier\", \"note\": \"the first folder — what kind of proof this is\" },\n    { \"id\": \"c\", \"label\": \"the mirror\", \"note\": \"under it, the source file's own path inside the plugin\" },\n    { \"id\": \"d\", \"label\": \"a suite\", \"note\": \"written against the harness, naming what it proves\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"walks into\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"holds\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"holds\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "Tier before mirror: a second kind of proof for the same file lands beside the first without colliding with it.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "the runner",
+              "note": "walks the folder and finds every suite under it"
+            },
+            {
+              "id": "b",
+              "label": "the tier",
+              "note": "the first folder — what kind of proof this is"
+            },
+            {
+              "id": "c",
+              "label": "the mirror",
+              "note": "under it, the source file's own path inside the plugin"
+            },
+            {
+              "id": "d",
+              "label": "a suite",
+              "note": "written against the harness, naming what it proves"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "walks into"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "holds"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "holds"
+            }
+          ]
+        },
+        "url": "assets/figures/apps_tests/fig-1.svg"
       },
       {
         "mtype": "HEADING",
@@ -264,9 +306,27 @@
         "text": "Putting the mirror first would leave nowhere to file a second kind of proof for the same file. With the tier first, a wired proof of something a unit suite already covers lands under its own tier at the same path, and neither collides with the other."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"chain\",\n  \"title\": \"Where a second proof of the same file lands\",\n  \"caption\": \"Look at the middle box: the path stays the same, so only the tier tells the two proofs apart.\",\n  \"boxes\": [{ \"id\": \"a\", \"label\": \"Its own tier\" }, { \"id\": \"b\", \"label\": \"The same path\" },\n            { \"id\": \"c\", \"label\": \"A wired proof\" }] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "CHAIN",
+          "title": "Where a second proof of the same file lands",
+          "caption": "Look at the middle box: the path stays the same, so only the tier tells the two proofs apart.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "Its own tier"
+            },
+            {
+              "id": "b",
+              "label": "The same path"
+            },
+            {
+              "id": "c",
+              "label": "A wired proof"
+            }
+          ]
+        },
+        "url": "assets/figures/apps_tests/fig-2.svg"
       },
       {
         "mtype": "HEADING",
