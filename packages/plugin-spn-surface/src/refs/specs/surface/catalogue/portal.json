@@ -2084,7 +2084,9 @@
         ],
         "placement": {
           "standsIn": "the top of a record page",
-          "actions": "two at most"
+          "actions": "two at most",
+          "job": "READ",
+          "form": "HEAD"
         },
         "style": {},
         "status": "BUILT"
@@ -2161,7 +2163,9 @@
           "standsIn": "HOME_APP",
           "order": [
             "the first part after the greeting"
-          ]
+          ],
+          "job": "OPEN",
+          "form": "ROW"
         },
         "style": {},
         "status": "BUILT"
@@ -2376,7 +2380,9 @@
               }
             ],
             "placement": {
-              "onPhone": "the LIST layout, with the facts as label and value pairs under the lead"
+              "onPhone": "the LIST layout, with the facts as label and value pairs under the lead",
+              "job": "OPEN",
+              "form": "ROW"
             },
             "style": {},
             "status": "BUILT"
@@ -2450,6 +2456,26 @@
             "placement": {},
             "style": {},
             "status": "PLANNED"
+          },
+          {
+            "code": "NAME_COLUMN",
+            "when": "the cell that names the row's record: the state's Item at OPEN_INLINE, the name as the way in",
+            "units": [
+              {
+                "unit": "the state's Item at OPEN_INLINE",
+                "part": null,
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "standsIn": "the name column of a DSDataTable",
+              "job": "OPEN",
+              "form": "INLINE"
+            },
+            "style": {},
+            "status": "PLANNED",
+            "missing": "the design system draws no Item at OPEN_INLINE in a table's name column yet"
           }
         ]
       },
@@ -2517,7 +2543,9 @@
             "LIST": "read by name and one or two facts, opened one at a time; and on a phone, in place of TABLE",
             "LIST_RICH": "a row of up to four lines, for facts read per record and not compared across rows: the title with its badges, one line under it (a key in code type, a commit, a description), a line of facts (chips, a progress), then the people and the time at its end",
             "time": "relative within a day, then Yesterday, then the date"
-          }
+          },
+          "job": "OPEN",
+          "form": "ROW"
         },
         "style": {
           "look": "THEME.PANEL_LOOK",
@@ -2537,7 +2565,9 @@
               }
             ],
             "placement": {
-              "rows": "LINE_RECORD UNREAD"
+              "rows": "LINE_RECORD UNREAD",
+              "job": "OPEN",
+              "form": "ROW"
             },
             "style": {},
             "status": "BUILT"
@@ -2555,7 +2585,9 @@
             ],
             "placement": {
               "rows": "LINE_RECORD SIDE_LIST",
-              "count": "five at most, then a link to see all"
+              "count": "five at most, then a link to see all",
+              "job": "OPEN",
+              "form": "SIDE"
             },
             "style": {},
             "status": "BUILT"
@@ -2648,7 +2680,9 @@
             ],
             "placement": {
               "cell": "CARD_RECORD GRID_CELL",
-              "picture": "FILE_ATTACHED COVER, across the top of the card"
+              "picture": "FILE_ATTACHED COVER, across the top of the card",
+              "job": "SHOW",
+              "form": "CELL"
             },
             "style": {},
             "status": "BUILT"
@@ -2665,7 +2699,9 @@
               }
             ],
             "placement": {
-              "cell": "CARD_RECORD GRID_CELL"
+              "cell": "CARD_RECORD GRID_CELL",
+              "job": "OPEN",
+              "form": "CELL"
             },
             "style": {},
             "status": "BUILT"
@@ -2770,7 +2806,9 @@
               "order": [
                 "the kinds in use",
                 "the kinds with none"
-              ]
+              ],
+              "job": "OPEN",
+              "form": "ROW"
             },
             "style": {},
             "status": "BUILT"
@@ -2816,7 +2854,10 @@
             "props": {}
           }
         ],
-        "placement": {},
+        "placement": {
+          "job": "CITE",
+          "form": "INLINE"
+        },
         "style": {},
         "status": "PLANNED",
         "cases": [
@@ -2955,7 +2996,9 @@
           "actions": "FOOTER_START",
           "sectionsAre": "TITLED_PARTS_NEVER_PANELS",
           "standsIn": "a record's page, in the main part",
-          "holds": "LINE_RECORD rows, NOTICE_EMPTY"
+          "holds": "LINE_RECORD rows, NOTICE_EMPTY",
+          "job": "OPEN",
+          "form": "ROW"
         },
         "style": {
           "look": "THEME.PANEL_LOOK"
@@ -3113,7 +3156,9 @@
           }
         ],
         "placement": {
-          "standsIn": "a record's page"
+          "standsIn": "a record's page",
+          "job": "CITE",
+          "form": "INLINE"
         },
         "style": {},
         "status": "BUILT"
@@ -3381,7 +3426,29 @@
           "actions": "FOOTER_START"
         },
         "style": {},
-        "status": "BUILT"
+        "status": "BUILT",
+        "cases": [
+          {
+            "code": "RECORD_PICKER",
+            "when": "a field that chooses a record: each option a row of the state's Item at PICK_ROW; once chosen it reads as CITE",
+            "units": [
+              {
+                "unit": "the state's Item at PICK_ROW",
+                "part": null,
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "standsIn": "a field of a DSForm",
+              "job": "PICK",
+              "form": "ROW"
+            },
+            "style": {},
+            "status": "PLANNED",
+            "missing": "the design system draws no record picker in a form yet"
+          }
+        ]
       },
       {
         "code": "ENTRY_STEPS",
@@ -3847,7 +3914,9 @@
                 "ONE_LINE",
                 "PROGRESS",
                 "PEOPLE_STATE_AND_DATE_ALONG_THE_FOOT"
-              ]
+              ],
+              "job": "OPEN",
+              "form": "CELL"
             },
             "style": {},
             "status": "BUILT"
@@ -4136,7 +4205,9 @@
                 "WORDS_ONLY"
               ],
               "withPicture": "an avatar, a mark or an icon at the start",
-              "wordsOnly": "the title and a line"
+              "wordsOnly": "the title and a line",
+              "job": "OPEN",
+              "form": "ROW"
             },
             "style": {},
             "status": "BUILT"
@@ -4170,7 +4241,9 @@
                   "values": [],
                   "data": null
                 }
-              ]
+              ],
+              "job": "OPEN",
+              "form": "ROW"
             },
             "style": {},
             "status": "BUILT"
@@ -4203,7 +4276,9 @@
                   "values": [],
                   "data": null
                 }
-              ]
+              ],
+              "job": "OPEN",
+              "form": "ROW"
             },
             "style": {},
             "status": "BUILT"
@@ -4236,6 +4311,18 @@
                   "values": [],
                   "data": null
                 }
+              ],
+              "pairs": [
+                {
+                  "part": "WITH_PICTURE",
+                  "job": "SHOW",
+                  "form": "SIDE"
+                },
+                {
+                  "part": "WORDS_ONLY",
+                  "job": "OPEN",
+                  "form": "SIDE"
+                }
               ]
             },
             "style": {},
@@ -4265,7 +4352,20 @@
                 "props": {}
               }
             ],
-            "placement": {},
+            "placement": {
+              "pairs": [
+                {
+                  "part": "LINE",
+                  "job": "OPEN",
+                  "form": "ROW"
+                },
+                {
+                  "part": "ACTOR",
+                  "job": "CITE",
+                  "form": "INLINE"
+                }
+              ]
+            },
             "style": {},
             "status": "PLANNED"
           }
@@ -4507,7 +4607,31 @@
           ]
         },
         "style": {},
-        "status": "BUILT"
+        "status": "BUILT",
+        "cases": [
+          {
+            "code": "RECORD_PANEL",
+            "when": "a person who acted, named inside a record's panel: the state's Item at CITE_INLINE",
+            "units": [
+              {
+                "unit": "the state's Item at CITE_INLINE",
+                "part": null,
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "standsIn": [
+                "a record's panel"
+              ],
+              "job": "CITE",
+              "form": "INLINE"
+            },
+            "style": {},
+            "status": "PLANNED",
+            "missing": "the design system draws no Item at CITE_INLINE for an actor in a panel yet"
+          }
+        ]
       },
       {
         "code": "BROWSE_FILTERS",

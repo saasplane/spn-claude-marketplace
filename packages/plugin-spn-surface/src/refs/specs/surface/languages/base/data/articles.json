@@ -1,0 +1,1354 @@
+{
+ "type": "Article",
+ "records": [
+  {
+   "key": "help-create-learner-account",
+   "site": "HELP",
+   "category": "Get started",
+   "folder": "Create your account",
+   "title": "Create a learner account",
+   "line": "Make an account with an email or a phone number and start with a preview lesson.",
+   "updated": "2026-10-14",
+   "minutes": 2,
+   "author": "sam",
+   "sections": [
+    {
+     "heading": "Make the account",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Choose Sign up at the top of any page.",
+        "Enter your email address or your phone number.",
+        "Type the six-digit code we send you.",
+        "Add your name. Teachers see it beside your reviews."
+       ]
+      },
+      {
+       "type": "TIP",
+       "text": "Use the address you want receipts sent to. You can add another later in Your account."
+      }
+     ]
+    },
+    {
+     "heading": "What you can do right away",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "You can watch the preview lesson of any course, save courses to your wishlist and join a workshop waitlist. You need a plan or a purchase to watch the rest."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-verify-email",
+    "help-choose-a-plan"
+   ]
+  },
+  {
+   "key": "help-verify-email",
+   "site": "HELP",
+   "category": "Get started",
+   "folder": "Create your account",
+   "title": "Verify your email address"
+  },
+  {
+   "key": "help-sign-in-with-phone",
+   "site": "HELP",
+   "category": "Get started",
+   "folder": "Create your account",
+   "title": "Sign in with your phone number"
+  },
+  {
+   "key": "help-switch-between-learner-and-teacher",
+   "site": "HELP",
+   "category": "Get started",
+   "folder": "Create your account",
+   "title": "Switch between learning and teaching"
+  },
+  {
+   "key": "help-choose-a-plan",
+   "site": "HELP",
+   "category": "Get started",
+   "folder": "Create your account",
+   "title": "Choose between Free, Plus and Teams"
+  },
+  {
+   "key": "help-find-the-right-course",
+   "site": "HELP",
+   "category": "Get started",
+   "folder": "Find your first course",
+   "title": "Find the right course for you",
+   "line": "Filter by subject, level and price until a short list is left.",
+   "updated": "2026-10-20",
+   "minutes": 3,
+   "author": "devika",
+   "sections": [
+    {
+     "heading": "Narrow the list",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Courses and pick a subject, such as Photography or Data and AI.",
+        "Choose your level. Beginner courses assume nothing.",
+        "Sort by rating or by newest.",
+        "Open two or three courses and read the outline of each."
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Read the reviews that match you",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Reviews carry the learner's first name and the date. Look for someone who started where you are starting."
+      },
+      {
+       "type": "NOTE",
+       "text": "A course with fewer than five reviews shows no star rating yet."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-preview-lessons",
+    "help-course-or-workshop"
+   ]
+  },
+  {
+   "key": "help-preview-lessons",
+   "site": "HELP",
+   "category": "Get started",
+   "folder": "Find your first course",
+   "title": "Watch a preview lesson before you buy"
+  },
+  {
+   "key": "help-course-or-workshop",
+   "site": "HELP",
+   "category": "Get started",
+   "folder": "Find your first course",
+   "title": "Know the difference between a course and a workshop"
+  },
+  {
+   "key": "help-save-to-wishlist",
+   "site": "HELP",
+   "category": "Get started",
+   "folder": "Find your first course",
+   "title": "Save a course to your wishlist"
+  },
+  {
+   "key": "help-resume-a-course",
+   "site": "HELP",
+   "category": "Courses and workshops",
+   "folder": "Learning on Atelier",
+   "title": "Pick up a course where you left off",
+   "line": "Atelier remembers the lesson you stopped at.",
+   "updated": "2026-09-30",
+   "minutes": 1,
+   "author": "sam",
+   "sections": [
+    {
+     "heading": "Go back to your lesson",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open My learning.",
+        "Choose the course. The button reads Continue.",
+        "The lesson opens at the second where you stopped."
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "If the button reads Start",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "It means no lesson has been watched on this account. Check you are signed in with the email you bought with."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-watch-on-phone"
+   ]
+  },
+  {
+   "key": "help-download-lesson-notes",
+   "site": "HELP",
+   "category": "Courses and workshops",
+   "folder": "Learning on Atelier",
+   "title": "Download lesson notes and files"
+  },
+  {
+   "key": "help-get-a-certificate",
+   "site": "HELP",
+   "category": "Courses and workshops",
+   "folder": "Learning on Atelier",
+   "title": "Get your certificate of completion"
+  },
+  {
+   "key": "help-watch-on-phone",
+   "site": "HELP",
+   "category": "Courses and workshops",
+   "folder": "Learning on Atelier",
+   "title": "Watch lessons on your phone"
+  },
+  {
+   "key": "help-ask-the-teacher",
+   "site": "HELP",
+   "category": "Courses and workshops",
+   "folder": "Learning on Atelier",
+   "title": "Ask the teacher a question"
+  },
+  {
+   "key": "help-book-a-workshop-seat",
+   "site": "HELP",
+   "category": "Courses and workshops",
+   "folder": "Book a workshop seat",
+   "title": "Book a workshop seat",
+   "line": "Pick a date, hold a seat and pay in one step.",
+   "updated": "2026-11-04",
+   "minutes": 3,
+   "author": "tara",
+   "sections": [
+    {
+     "heading": "Book the seat",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open the workshop and choose a date.",
+        "Choose how many seats. Each seat has its own name.",
+        "Pay by card, UPI or net banking.",
+        "Check your email: the confirmation holds the address, or the link for an online workshop."
+       ]
+      },
+      {
+       "type": "NOTE",
+       "text": "A seat is held for ten minutes while you pay. After that it goes back on sale."
+      }
+     ]
+    },
+    {
+     "heading": "When a workshop is full",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Join the waitlist on the same page. If a seat opens, the first person on the list has two hours to pay."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-reschedule-a-seat",
+    "help-refund-a-workshop-seat"
+   ]
+  },
+  {
+   "key": "help-join-an-online-workshop",
+   "site": "HELP",
+   "category": "Courses and workshops",
+   "folder": "Book a workshop seat",
+   "title": "Join an online workshop",
+   "line": "The link is in your confirmation and in My learning.",
+   "updated": "2026-11-04",
+   "minutes": 2,
+   "author": "tara",
+   "sections": [
+    {
+     "heading": "Join on the day",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open My learning ten minutes before the start.",
+        "Choose the workshop and select Join.",
+        "Allow your camera and microphone when asked."
+       ]
+      },
+      {
+       "type": "TIP",
+       "text": "Join from a laptop if the workshop asks you to share your screen."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-book-a-workshop-seat"
+   ]
+  },
+  {
+   "key": "help-reschedule-a-seat",
+   "site": "HELP",
+   "category": "Courses and workshops",
+   "folder": "Book a workshop seat",
+   "title": "Move your seat to another date"
+  },
+  {
+   "key": "help-join-a-waitlist",
+   "site": "HELP",
+   "category": "Courses and workshops",
+   "folder": "Book a workshop seat",
+   "title": "Join the waitlist for a full workshop"
+  },
+  {
+   "key": "help-what-to-bring",
+   "site": "HELP",
+   "category": "Courses and workshops",
+   "folder": "Book a workshop seat",
+   "title": "What to bring to an in-person workshop"
+  },
+  {
+   "key": "help-payment-methods",
+   "site": "HELP",
+   "category": "Payments and refunds",
+   "folder": "Pay for what you buy",
+   "title": "Payment methods we accept"
+  },
+  {
+   "key": "help-download-an-invoice",
+   "site": "HELP",
+   "category": "Payments and refunds",
+   "folder": "Pay for what you buy",
+   "title": "Download an invoice for your purchase",
+   "line": "Every purchase has an invoice you can download as a PDF.",
+   "updated": "2026-10-02",
+   "minutes": 1,
+   "author": "tara",
+   "sections": [
+    {
+     "heading": "Get the invoice",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Your account, then Orders.",
+        "Choose the order.",
+        "Select Download invoice."
+       ]
+      },
+      {
+       "type": "PARAGRAPH",
+       "text": "To add a company name or a GST number, edit your billing details before you buy. An invoice already issued cannot be changed; ask support for a corrected one."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-company-invoices"
+   ]
+  },
+  {
+   "key": "help-apply-a-coupon",
+   "site": "HELP",
+   "category": "Payments and refunds",
+   "folder": "Pay for what you buy",
+   "title": "Apply a coupon at checkout"
+  },
+  {
+   "key": "help-payment-failed",
+   "site": "HELP",
+   "category": "Payments and refunds",
+   "folder": "Pay for what you buy",
+   "title": "Fix a payment that failed"
+  },
+  {
+   "key": "help-refund-a-workshop-seat",
+   "site": "HELP",
+   "category": "Payments and refunds",
+   "folder": "Refunds",
+   "title": "Refund a workshop seat",
+   "line": "Seats are refunded in full up to seven days before the workshop.",
+   "updated": "2026-11-12",
+   "minutes": 3,
+   "author": "sam",
+   "sections": [
+    {
+     "heading": "Ask for the refund",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Your account, then Orders.",
+        "Choose the workshop order and select Refund a seat.",
+        "Pick the seat and tell the teacher why, in a line or two.",
+        "Select Send request."
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "What you get back",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Up to seven days before the date, the whole price. Between seven days and the day before, half. On the day, none, unless the teacher cancels."
+      },
+      {
+       "type": "NOTE",
+       "text": "If the teacher cancels or moves the workshop, you are refunded in full without asking."
+      }
+     ]
+    },
+    {
+     "heading": "When the money arrives",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Card refunds take five to seven working days. UPI refunds take one to three."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-refund-timing",
+    "help-reschedule-a-seat"
+   ]
+  },
+  {
+   "key": "help-refund-a-course",
+   "site": "HELP",
+   "category": "Payments and refunds",
+   "folder": "Refunds",
+   "title": "Refund a course within 14 days",
+   "line": "A course can be refunded within 14 days if you have watched less than a third of it.",
+   "updated": "2026-11-12",
+   "minutes": 2,
+   "author": "sam",
+   "sections": [
+    {
+     "heading": "Ask for the refund",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Your account, then Orders.",
+        "Choose the course and select Refund.",
+        "Confirm. The course leaves My learning at once."
+       ]
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-refund-timing",
+    "help-refund-declined"
+   ]
+  },
+  {
+   "key": "help-refund-timing",
+   "site": "HELP",
+   "category": "Payments and refunds",
+   "folder": "Refunds",
+   "title": "When your refund reaches your bank"
+  },
+  {
+   "key": "help-cancel-plus",
+   "site": "HELP",
+   "category": "Payments and refunds",
+   "folder": "Refunds",
+   "title": "Cancel Atelier Plus"
+  },
+  {
+   "key": "help-refund-declined",
+   "site": "HELP",
+   "category": "Payments and refunds",
+   "folder": "Refunds",
+   "title": "Why a refund request was declined"
+  },
+  {
+   "key": "help-publish-your-first-course",
+   "site": "HELP",
+   "category": "Teaching on Atelier",
+   "folder": "Publish your first course",
+   "title": "Publish your first course",
+   "line": "From a blank draft to a course in review.",
+   "updated": "2026-10-08",
+   "minutes": 4,
+   "author": "devika",
+   "sections": [
+    {
+     "heading": "Before you start",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "You need an outline, at least five lessons filmed, and a cover picture in a 16 to 9 frame."
+      }
+     ]
+    },
+    {
+     "heading": "Publish",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Teach and select New course.",
+        "Fill in the title, the subject, the level and the language.",
+        "Add sections and upload your lessons. Mark one or two as preview.",
+        "Set the price.",
+        "Select Submit for review."
+       ]
+      },
+      {
+       "type": "NOTE",
+       "text": "Review takes two working days. We write back with what to change, or the course goes live."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-film-your-lessons",
+    "help-set-a-price"
+   ]
+  },
+  {
+   "key": "help-film-your-lessons",
+   "site": "HELP",
+   "category": "Teaching on Atelier",
+   "folder": "Publish your first course",
+   "title": "Film lessons that look and sound good",
+   "line": "Light, sound and a steady phone are enough.",
+   "updated": "2026-10-08",
+   "minutes": 3,
+   "author": "devika",
+   "sections": [
+    {
+     "heading": "The three things that matter",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Face a window, not away from one.",
+        "Clip a small microphone to your collar, or speak close to the phone.",
+        "Prop the phone on something that does not move."
+       ]
+      },
+      {
+       "type": "TIP",
+       "text": "Record ten seconds, play it back with headphones, then record the lesson."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-publish-your-first-course"
+   ]
+  },
+  {
+   "key": "help-set-a-price",
+   "site": "HELP",
+   "category": "Teaching on Atelier",
+   "folder": "Publish your first course",
+   "title": "Set a price and a list price"
+  },
+  {
+   "key": "help-write-a-course-page",
+   "site": "HELP",
+   "category": "Teaching on Atelier",
+   "folder": "Publish your first course",
+   "title": "Write a course page that sells"
+  },
+  {
+   "key": "help-submit-for-review",
+   "site": "HELP",
+   "category": "Teaching on Atelier",
+   "folder": "Publish your first course",
+   "title": "Submit your course for review"
+  },
+  {
+   "key": "help-create-a-workshop",
+   "site": "HELP",
+   "category": "Teaching on Atelier",
+   "folder": "Run workshops and get paid",
+   "title": "Create a workshop with limited seats"
+  },
+  {
+   "key": "help-read-your-payout-statement",
+   "site": "HELP",
+   "category": "Teaching on Atelier",
+   "folder": "Run workshops and get paid",
+   "title": "Read your payout statement",
+   "line": "Each line of a monthly statement, in order.",
+   "updated": "2026-11-18",
+   "minutes": 4,
+   "author": "tara",
+   "sections": [
+    {
+     "heading": "The lines",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Sales are what learners paid. Refunds are taken back. Atelier's share is 10 percent on Pro and 30 percent on Starter. What is left is your payout."
+      },
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Teach, then Payouts.",
+        "Choose the month.",
+        "Select Download statement for the PDF."
+       ]
+      },
+      {
+       "type": "NOTE",
+       "text": "Payouts reach your bank on the 7th of the following month."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-set-up-payouts"
+   ]
+  },
+  {
+   "key": "help-set-up-payouts",
+   "site": "HELP",
+   "category": "Teaching on Atelier",
+   "folder": "Run workshops and get paid",
+   "title": "Set up your bank account for payouts",
+   "line": "Add a bank account once, and payouts run every month.",
+   "updated": "2026-11-18",
+   "minutes": 2,
+   "author": "tara",
+   "sections": [
+    {
+     "heading": "Add the account",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Teach, then Payouts, then Bank account.",
+        "Enter the account holder's name, number and IFSC code.",
+        "Atelier sends one rupee to check it. Enter the amount you see."
+       ]
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-read-your-payout-statement"
+   ]
+  },
+  {
+   "key": "help-reply-to-a-review",
+   "site": "HELP",
+   "category": "Teaching on Atelier",
+   "folder": "Run workshops and get paid",
+   "title": "Reply to a review"
+  },
+  {
+   "key": "help-issue-a-refund-as-a-teacher",
+   "site": "HELP",
+   "category": "Teaching on Atelier",
+   "folder": "Run workshops and get paid",
+   "title": "Issue a refund to one of your learners"
+  },
+  {
+   "key": "help-create-an-academy",
+   "site": "HELP",
+   "category": "Academies and teams",
+   "folder": "Run an academy",
+   "title": "Create an academy page",
+   "line": "One page, one logo, many teachers.",
+   "updated": "2026-09-22",
+   "minutes": 3,
+   "author": "devika",
+   "sections": [
+    {
+     "heading": "Set it up",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Teach, then Academy.",
+        "Add a name, a line about what you are known for and a logo.",
+        "Choose which of your courses belong to the academy.",
+        "Select Publish page."
+       ]
+      },
+      {
+       "type": "PARAGRAPH",
+       "text": "The academy plan allows up to twenty teachers under one name."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-invite-a-teacher",
+    "help-split-a-payout"
+   ]
+  },
+  {
+   "key": "help-invite-a-teacher",
+   "site": "HELP",
+   "category": "Academies and teams",
+   "folder": "Run an academy",
+   "title": "Invite a teacher to your academy",
+   "line": "An invitation lasts seven days.",
+   "updated": "2026-09-22",
+   "minutes": 2,
+   "author": "devika",
+   "sections": [
+    {
+     "heading": "Send it",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Academy, then Teachers.",
+        "Select Invite and enter an email address.",
+        "Choose the role: Teacher or Admin."
+       ]
+      },
+      {
+       "type": "NOTE",
+       "text": "The invitation expires after seven days. Send another if it lapses."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-create-an-academy"
+   ]
+  },
+  {
+   "key": "help-split-a-payout",
+   "site": "HELP",
+   "category": "Academies and teams",
+   "folder": "Run an academy",
+   "title": "Split a payout between teachers"
+  },
+  {
+   "key": "help-academy-branding",
+   "site": "HELP",
+   "category": "Academies and teams",
+   "folder": "Run an academy",
+   "title": "Add your logo and colours to your academy page"
+  },
+  {
+   "key": "help-buy-team-seats",
+   "site": "HELP",
+   "category": "Academies and teams",
+   "folder": "Teams for companies",
+   "title": "Buy seats for your team",
+   "line": "Teams charges per seat each month.",
+   "updated": "2026-10-27",
+   "minutes": 3,
+   "author": "sam",
+   "sections": [
+    {
+     "heading": "Buy the seats",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Teams and choose how many seats you need.",
+        "Add the company name and GST number.",
+        "Pay by card or ask for an invoice to be paid by bank transfer."
+       ]
+      },
+      {
+       "type": "PARAGRAPH",
+       "text": "You can add seats at any time. The extra seats are charged for the rest of the month."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-assign-a-seat",
+    "help-company-invoices"
+   ]
+  },
+  {
+   "key": "help-assign-a-seat",
+   "site": "HELP",
+   "category": "Academies and teams",
+   "folder": "Teams for companies",
+   "title": "Assign a seat to a colleague",
+   "line": "A seat belongs to one person at a time.",
+   "updated": "2026-10-27",
+   "minutes": 2,
+   "author": "sam",
+   "sections": [
+    {
+     "heading": "Assign it",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Teams, then Members.",
+        "Select Assign seat and enter a work email address.",
+        "Your colleague gets an email with a link to join."
+       ]
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-buy-team-seats",
+    "help-remove-a-member"
+   ]
+  },
+  {
+   "key": "help-read-progress-reports",
+   "site": "HELP",
+   "category": "Academies and teams",
+   "folder": "Teams for companies",
+   "title": "Read your team's progress report"
+  },
+  {
+   "key": "help-remove-a-member",
+   "site": "HELP",
+   "category": "Academies and teams",
+   "folder": "Teams for companies",
+   "title": "Remove a member and free their seat"
+  },
+  {
+   "key": "help-company-invoices",
+   "site": "HELP",
+   "category": "Academies and teams",
+   "folder": "Teams for companies",
+   "title": "Get company invoices with a GST number"
+  },
+  {
+   "key": "help-reset-your-password",
+   "site": "HELP",
+   "category": "Your account",
+   "folder": "Sign in and security",
+   "title": "Reset your password",
+   "line": "A reset link reaches you in under a minute.",
+   "updated": "2026-10-05",
+   "minutes": 1,
+   "author": "tara",
+   "sections": [
+    {
+     "heading": "Reset it",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "On the sign-in page, select Forgot password.",
+        "Enter your email address.",
+        "Open the email and choose a new password."
+       ]
+      },
+      {
+       "type": "TIP",
+       "text": "If the email does not come, look in your spam folder, then try again."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-turn-on-two-step"
+   ]
+  },
+  {
+   "key": "help-turn-on-two-step",
+   "site": "HELP",
+   "category": "Your account",
+   "folder": "Sign in and security",
+   "title": "Turn on two-step sign-in",
+   "line": "A code from an app, on top of your password.",
+   "updated": "2026-10-05",
+   "minutes": 2,
+   "author": "tara",
+   "sections": [
+    {
+     "heading": "Turn it on",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Your account, then Security.",
+        "Select Two-step sign-in.",
+        "Scan the picture with an authenticator app.",
+        "Enter the six-digit code the app shows."
+       ]
+      },
+      {
+       "type": "NOTE",
+       "text": "Save the recovery codes. They are the only way back in if you lose your phone."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-reset-your-password"
+   ]
+  },
+  {
+   "key": "help-see-signed-in-devices",
+   "site": "HELP",
+   "category": "Your account",
+   "folder": "Sign in and security",
+   "title": "See where you are signed in"
+  },
+  {
+   "key": "help-change-your-email",
+   "site": "HELP",
+   "category": "Your account",
+   "folder": "Sign in and security",
+   "title": "Change your email address"
+  },
+  {
+   "key": "help-download-your-data",
+   "site": "HELP",
+   "category": "Your account",
+   "folder": "Your data and privacy",
+   "title": "Download a copy of your data",
+   "line": "Your profile, orders and progress in one file.",
+   "updated": "2026-09-18",
+   "minutes": 2,
+   "author": "sam",
+   "sections": [
+    {
+     "heading": "Ask for it",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Your account, then Your data.",
+        "Select Download a copy.",
+        "We email a link when the file is ready, usually within an hour."
+       ]
+      },
+      {
+       "type": "PARAGRAPH",
+       "text": "The link works for seven days."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-delete-your-account"
+   ]
+  },
+  {
+   "key": "help-notification-settings",
+   "site": "HELP",
+   "category": "Your account",
+   "folder": "Your data and privacy",
+   "title": "Choose which notifications you get"
+  },
+  {
+   "key": "help-delete-your-account",
+   "site": "HELP",
+   "category": "Your account",
+   "folder": "Your data and privacy",
+   "title": "Delete your account",
+   "line": "Deleting is permanent, so we ask twice.",
+   "updated": "2026-09-18",
+   "minutes": 3,
+   "author": "sam",
+   "sections": [
+    {
+     "heading": "Before you delete",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Download your data first. Certificates and course access are removed with the account. A teacher account with learners cannot be deleted until its courses are unpublished."
+      }
+     ]
+    },
+    {
+     "heading": "Delete it",
+     "blocks": [
+      {
+       "type": "STEPS",
+       "items": [
+        "Open Your account, then Your data.",
+        "Select Delete account.",
+        "Type your email address to confirm."
+       ]
+      }
+     ]
+    }
+   ],
+   "related": [
+    "help-download-your-data"
+   ]
+  },
+  {
+   "key": "help-who-sees-your-profile",
+   "site": "HELP",
+   "category": "Your account",
+   "folder": "Your data and privacy",
+   "title": "See who can see your profile"
+  },
+  {
+   "key": "help-report-a-problem",
+   "site": "HELP",
+   "category": "Your account",
+   "folder": "Your data and privacy",
+   "title": "Report a problem with a course or a teacher"
+  },
+  {
+   "key": "guide-pick-a-course-topic",
+   "site": "GUIDE",
+   "category": "Teach a course",
+   "folder": "Plan",
+   "title": "Pick a topic people will pay to learn",
+   "line": "Three questions that tell you if a topic will sell.",
+   "updated": "2026-11-06",
+   "minutes": 6,
+   "author": "devika",
+   "sections": [
+    {
+     "heading": "Ask three questions",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Can you teach it in a weekend of lessons? Do people already ask you about it? Do they pay for help with it today? Mira Okafor started Product design, from brief to handoff after answering yes to all three in one afternoon."
+      },
+      {
+       "type": "STEPS",
+       "items": [
+        "Write down ten things people ask you.",
+        "Cross out any that need a degree to answer.",
+        "Search Atelier for each of the rest and read what is already taught."
+       ]
+      },
+      {
+       "type": "TIP",
+       "text": "A small topic taught well beats a big topic taught thinly."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "guide-outline-a-course"
+   ]
+  },
+  {
+   "key": "guide-outline-a-course",
+   "site": "GUIDE",
+   "category": "Teach a course",
+   "folder": "Plan",
+   "title": "Outline a course in one afternoon",
+   "line": "Sections, lessons and the small win each one gives.",
+   "updated": "2026-11-06",
+   "minutes": 7,
+   "author": "devika",
+   "sections": [
+    {
+     "heading": "Work backwards",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Start with what a learner can do at the end, then list the five things they must do first. Each becomes a section."
+      },
+      {
+       "type": "STEPS",
+       "items": [
+        "Name the final result in one line.",
+        "List the steps to get there.",
+        "Group the steps into four to six sections.",
+        "Give each lesson a title that starts with a verb."
+       ]
+      },
+      {
+       "type": "NOTE",
+       "text": "Learners finish courses with lessons under twenty minutes far more often than longer ones."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "guide-pick-a-course-topic",
+    "guide-film-on-a-phone"
+   ]
+  },
+  {
+   "key": "guide-film-on-a-phone",
+   "site": "GUIDE",
+   "category": "Teach a course",
+   "folder": "Plan",
+   "title": "Film your first lessons on a phone"
+  },
+  {
+   "key": "guide-price-a-workshop",
+   "site": "GUIDE",
+   "category": "Run a workshop",
+   "folder": "Fill the room",
+   "title": "Price a workshop so it fills",
+   "line": "A price ending in nine, a list price, and a deadline.",
+   "updated": "2026-11-24",
+   "minutes": 5,
+   "author": "sam",
+   "sections": [
+    {
+     "heading": "Set the price",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Hana Sato's wheel-throwing weekend sells at 6,500 rupees. She started at 5,000, saw it fill in a day, and raised it twice. Start lower than you think, then watch how fast seats go."
+      },
+      {
+       "type": "STEPS",
+       "items": [
+        "Add up your costs for one seat: materials, space and your time.",
+        "Set the price at twice that.",
+        "Add a list price you have really charged before.",
+        "Open booking three weeks ahead."
+       ]
+      },
+      {
+       "type": "TIP",
+       "text": "Keep two seats back for people who ask by message."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "guide-run-a-waitlist"
+   ]
+  },
+  {
+   "key": "guide-run-a-waitlist",
+   "site": "GUIDE",
+   "category": "Run a workshop",
+   "folder": "Fill the room",
+   "title": "Run a waitlist that turns into seats"
+  },
+  {
+   "key": "guide-follow-up-after-a-workshop",
+   "site": "GUIDE",
+   "category": "Run a workshop",
+   "folder": "Fill the room",
+   "title": "Follow up after a workshop"
+  },
+  {
+   "key": "docs-api-overview",
+   "site": "DOCS",
+   "category": "Start",
+   "folder": "Basics",
+   "title": "The Atelier API for academies"
+  },
+  {
+   "key": "docs-authentication",
+   "site": "DOCS",
+   "category": "Start",
+   "folder": "Basics",
+   "title": "Authentication",
+   "line": "Every request carries a bearer key made for one academy.",
+   "updated": "2026-11-30",
+   "minutes": 4,
+   "author": "nisha",
+   "sections": [
+    {
+     "heading": "Make a key",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Open Teach, then Academy, then API keys, and select New key. The key is shown once. Store it as a secret."
+      },
+      {
+       "type": "NOTE",
+       "text": "A key can read and write only the academy it was made for."
+      }
+     ]
+    },
+    {
+     "heading": "Use it",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Send the key in the Authorization header on every request."
+      },
+      {
+       "type": "CODE",
+       "language": "bash",
+       "code": "curl https://api.atelier.in/v1/learners \\\n  -H \"Authorization: Bearer $ATELIER_API_KEY\""
+      }
+     ]
+    },
+    {
+     "heading": "When a key is wrong",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "A missing or revoked key returns 401. A key used on another academy's record returns 404, never 403, so records stay private."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "docs-errors-and-limits",
+    "docs-learners"
+   ]
+  },
+  {
+   "key": "docs-errors-and-limits",
+   "site": "DOCS",
+   "category": "Start",
+   "folder": "Conventions",
+   "title": "Errors and rate limits"
+  },
+  {
+   "key": "docs-pagination",
+   "site": "DOCS",
+   "category": "Start",
+   "folder": "Conventions",
+   "title": "Pagination"
+  },
+  {
+   "key": "docs-learners",
+   "site": "DOCS",
+   "category": "Resources",
+   "folder": "People",
+   "title": "Learners",
+   "line": "Create, read and list the learners of your academy.",
+   "updated": "2026-11-30",
+   "minutes": 5,
+   "author": "nisha",
+   "sections": [
+    {
+     "heading": "Create a learner",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "A learner is a person who can hold enrolments. Send an email address and a name."
+      },
+      {
+       "type": "CODE",
+       "language": "bash",
+       "code": "curl -X POST https://api.atelier.in/v1/learners \\\n  -H \"Authorization: Bearer $ATELIER_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"email\":\"rohan@brightpath.in\",\"name\":\"Rohan Iyer\"}'"
+      }
+     ]
+    },
+    {
+     "heading": "The learner object",
+     "blocks": [
+      {
+       "type": "CODE",
+       "language": "json",
+       "code": "{\n  \"id\": \"lrn_8a2f\",\n  \"email\": \"rohan@brightpath.in\",\n  \"name\": \"Rohan Iyer\",\n  \"created\": \"2026-10-02\"\n}"
+      }
+     ]
+    },
+    {
+     "heading": "List learners",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Read the list with GET /v1/learners. Results are paged; see Pagination."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "docs-enrolments",
+    "docs-pagination"
+   ]
+  },
+  {
+   "key": "docs-enrolments",
+   "site": "DOCS",
+   "category": "Resources",
+   "folder": "People",
+   "title": "Enrolments",
+   "line": "Put a learner into a course or a workshop seat.",
+   "updated": "2026-12-01",
+   "minutes": 5,
+   "author": "nisha",
+   "sections": [
+    {
+     "heading": "Enrol a learner",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Send the learner and the item. For a workshop, send the date as well."
+      },
+      {
+       "type": "CODE",
+       "language": "bash",
+       "code": "curl -X POST https://api.atelier.in/v1/enrolments \\\n  -H \"Authorization: Bearer $ATELIER_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"learner\":\"lrn_8a2f\",\"item\":\"python-data\"}'"
+      }
+     ]
+    },
+    {
+     "heading": "The status",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "An enrolment is PAID, PENDING while a payment settles, or REFUNDED. Read it with GET /v1/enrolments/{id}."
+      },
+      {
+       "type": "CODE",
+       "language": "json",
+       "code": "{\n  \"id\": \"enr_41c0\",\n  \"learner\": \"lrn_8a2f\",\n  \"item\": \"python-data\",\n  \"status\": \"PAID\"\n}"
+      },
+      {
+       "type": "TIP",
+       "text": "Enrolling twice with the same learner and item returns the first enrolment, so a retry is safe."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "docs-learners",
+    "docs-webhooks"
+   ]
+  },
+  {
+   "key": "docs-webhooks",
+   "site": "DOCS",
+   "category": "Events",
+   "folder": "Webhooks",
+   "title": "Webhooks",
+   "line": "Atelier calls your server when something changes.",
+   "updated": "2026-12-01",
+   "minutes": 5,
+   "author": "nisha",
+   "sections": [
+    {
+     "heading": "Register an endpoint",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Open API keys, then Webhooks, and add the address of your server. Atelier sends a POST with a JSON body."
+      },
+      {
+       "type": "CODE",
+       "language": "json",
+       "code": "{\n  \"event\": \"enrolment.paid\",\n  \"created\": \"2026-12-01T09:12:00\",\n  \"data\": { \"enrolment\": \"enr_41c0\" }\n}"
+      }
+     ]
+    },
+    {
+     "heading": "Check the signature",
+     "blocks": [
+      {
+       "type": "PARAGRAPH",
+       "text": "Each call carries an Atelier-Signature header, an HMAC of the body made with your signing secret. Compare it before you trust the call."
+      },
+      {
+       "type": "CODE",
+       "language": "js",
+       "code": "import { createHmac, timingSafeEqual } from 'node:crypto';\n\nexport function isFromAtelier(body, signature, secret) {\n  const expected = createHmac('sha256', secret).update(body).digest('hex');\n  return timingSafeEqual(Buffer.from(expected), Buffer.from(signature));\n}"
+      },
+      {
+       "type": "NOTE",
+       "text": "Reply with any 2xx status within ten seconds. Atelier retries a failed call six times over a day."
+      }
+     ]
+    }
+   ],
+   "related": [
+    "docs-webhook-events",
+    "docs-authentication"
+   ]
+  },
+  {
+   "key": "docs-webhook-events",
+   "site": "DOCS",
+   "category": "Events",
+   "folder": "Webhooks",
+   "title": "Webhook event reference"
+  }
+ ]
+}

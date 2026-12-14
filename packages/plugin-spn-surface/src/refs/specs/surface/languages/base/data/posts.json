@@ -1,122 +1,552 @@
 {
- "type": "Post",
- "records": [
-  {
-   "key": "filled-a-workshop",
-   "title": "How Mira filled a weekend workshop in two days",
-   "line": "A waitlist, a reminder and a price that ended in nine: what worked, in her own words.",
-   "category": "Workshops",
-   "person": "mira",
-   "date": "2026-11-24",
-   "minutes": 6,
-   "cover": {
-    "caption": "A shelf of bowls above a potter's wheel, the studio before a workshop",
-    "ratio": "16:9"
-   }
-  },
-  {
-   "key": "pricing-first-course",
-   "title": "Pricing your first course",
-   "line": "What learners pay for, and what they skip: three prices tried on one course.",
-   "category": "Pricing",
-   "person": "devika",
-   "date": "2026-11-18",
-   "minutes": 5,
-   "cover": {
-    "caption": "A bar chart climbing step by step, one bar for each price tried",
-    "ratio": "16:9"
-   }
-  },
-  {
-   "key": "filming-on-a-phone",
-   "title": "Filming lessons on a phone",
-   "line": "Light, sound and one tripod: everything you need, and nothing you do not.",
-   "category": "Teaching",
-   "person": "leo",
-   "date": "2026-11-10",
-   "minutes": 7,
-   "cover": {
-    "caption": "A phone on a tripod beside a window",
-    "ratio": "16:9"
-   }
-  },
-  {
-   "key": "workshop-online",
-   "title": "Running a workshop online",
-   "line": "What to send before, during and after, with the messages teachers reuse.",
-   "category": "Workshops",
-   "person": "sam",
-   "date": "2026-11-02",
-   "minutes": 4,
-   "cover": {
-    "caption": "A video call of four learners holding up what they made",
-    "ratio": "16:9"
-   }
-  },
-  {
-   "key": "academy-pages",
-   "title": "Academy pages, explained",
-   "line": "One school, many teachers, one payout: how an academy page is put together.",
-   "category": "Academies",
-   "person": "priya",
-   "date": "2026-10-24",
-   "minutes": 6,
-   "cover": {
-    "caption": "A school building beside a dashboard of its teachers' courses",
-    "ratio": "16:9"
-   }
-  },
-  {
-   "key": "month-of-payouts",
-   "title": "A month of payouts",
-   "line": "How a statement reads, line by line, from the first sale to the fifth of the month.",
-   "category": "Payouts",
-   "person": "mei",
-   "date": "2026-10-15",
-   "minutes": 5,
-   "cover": {
-    "caption": "A payout statement with its sales and refunds",
-    "ratio": "16:9"
-   }
-  },
-  {
-   "key": "teaching-in-the-room",
-   "title": "Teaching in the room, selling online",
-   "line": "Teachers who run both say the room sells the course, and the course fills the room.",
-   "category": "Teaching",
-   "person": "hana",
-   "date": "2026-10-06",
-   "minutes": 8,
-   "cover": {
-    "caption": "A whiteboard covered in sticky notes about a class",
-    "ratio": "16:9"
-   }
-  },
-  {
-   "key": "first-lesson-script",
-   "title": "The script of a first lesson",
-   "line": "Four sentences that tell a learner they are in the right place.",
-   "category": "Teaching",
-   "person": "ines",
-   "date": "2026-09-28",
-   "minutes": 3,
-   "cover": {
-    "caption": "Two chat bubbles, a question and its answer",
-    "ratio": "16:9"
-   }
-  },
-  {
-   "key": "refunds-explained",
-   "title": "Refunds, explained",
-   "line": "Why a fair refund policy sells more courses than it costs.",
-   "category": "Payouts",
-   "person": "ananya",
-   "date": "2026-09-19",
-   "minutes": 4,
-   "cover": {
-    "caption": "A cup of tea beside a falling line of refunds",
-    "ratio": "16:9"
-   }
-  }
- ]
+  "type": "Post",
+  "records": [
+    {
+      "key": "filled-a-workshop",
+      "title": "How Mira filled a weekend workshop in two days",
+      "line": "A waitlist, a reminder and a price that ended in nine: what worked, in her own words.",
+      "category": "Workshops",
+      "person": "mira",
+      "date": "2026-11-24",
+      "minutes": 6,
+      "cover": {
+        "caption": "A shelf of bowls above a potter's wheel, the studio before a workshop",
+        "ratio": "16:9"
+      },
+      "sections": [
+        {
+          "heading": "The workshop that almost did not run",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "In October I had a two-day pottery workshop with eleven seats and three bookings. I had told my own students and a few friends, and then I waited. Nobody had said no, but nobody had said yes, either."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "What changed was not a bigger audience. It was three small habits, and I now use them for every workshop I run."
+            }
+          ]
+        },
+        {
+          "heading": "A waitlist makes a seat feel real",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Before the workshop was full, I turned the waitlist on anyway. The page said a seat was open and that others were watching it. Within a day four people had joined the list, and two of them booked a seat instead of waiting."
+            },
+            {
+              "type": "TIP",
+              "text": "Turn the waitlist on before the room is full. A seat people can lose is a seat people book."
+            }
+          ]
+        },
+        {
+          "heading": "One reminder, sent at the right time",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "I sent a single message to everyone who had looked at the workshop page: three days left, six seats open, and what you will take home. It went out on a Thursday evening, when my students are at their desks."
+            },
+            {
+              "type": "STEPS",
+              "items": [
+                "Write the message in two short paragraphs.",
+                "Name the day, the number of seats left and one thing learners will make.",
+                "Send it once. A second message the next day did not add a single booking."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "A price that ended in nine",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "I had priced the weekend at 4,000 rupees. I moved it to 3,999 and added a line on the page saying the price included clay, firing and a glaze for each piece. Bookings that week were the highest the workshop has had."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "I cannot say which of the three changes did the most. Together they filled the room, and I will try them again in the spring."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pricing-first-course",
+      "title": "Pricing your first course",
+      "line": "What learners pay for, and what they skip: three prices tried on one course.",
+      "category": "Pricing",
+      "person": "devika",
+      "date": "2026-11-18",
+      "minutes": 5,
+      "cover": {
+        "caption": "A bar chart climbing step by step, one bar for each price tried",
+        "ratio": "16:9"
+      },
+      "sections": [
+        {
+          "heading": "Why the first price matters less than you think",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "When you publish your first course, the price feels like a statement about your worth. It is not. It is a guess, and the learners you meet in the first month will tell you how good a guess it was."
+            }
+          ]
+        },
+        {
+          "heading": "Three prices, one course",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "I put the same introductory photography course on three prices over three weeks: 499, 999 and 1,499 rupees. Everything else stayed the same, including the page, the preview lesson and the outline."
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "At 499, many learners enrolled but few finished. At 1,499, the page was read and left. At 999, nearly as many people enrolled as at the lowest price, and more of them reached the last lesson."
+            }
+          ]
+        },
+        {
+          "heading": "What learners pay for, and what they skip",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Learners did not pay for the number of videos. They paid for a clear result, a teacher they could picture and a reason to start today. They skipped courses that listed forty lessons and never said what they would be able to do at the end."
+            },
+            {
+              "type": "TIP",
+              "text": "Write the last line of your course page first: By the end you will be able to... Then price the course for that result."
+            }
+          ]
+        },
+        {
+          "heading": "A simple way to choose",
+          "blocks": [
+            {
+              "type": "STEPS",
+              "items": [
+                "Start at the price of a good meal for two.",
+                "Keep it there for two weeks and note how many learners finish.",
+                "Move it up in small steps while enrolments hold, and stop when they dip."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "filming-on-a-phone",
+      "title": "Filming lessons on a phone",
+      "line": "Light, sound and one tripod: everything you need, and nothing you do not.",
+      "category": "Teaching",
+      "person": "leo",
+      "date": "2026-11-10",
+      "minutes": 7,
+      "cover": {
+        "caption": "A phone on a tripod beside a window",
+        "ratio": "16:9"
+      },
+      "sections": [
+        {
+          "heading": "You already own the camera",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "A phone made in the last four years films better video than the cameras courses were shot on a decade ago. What separates a good lesson from a hard one to watch is rarely the camera. It is light, sound and where the phone stands."
+            }
+          ]
+        },
+        {
+          "heading": "Light first",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Sit facing a window, not with your back to it. Soft daylight on your face does more than any lamp you can buy. On a grey day, move the table closer to the glass; on a bright one, hang a thin white curtain between you and the sun."
+            },
+            {
+              "type": "NOTE",
+              "text": "Film at the same time of day for a whole course, so the lessons look like they belong together."
+            }
+          ]
+        },
+        {
+          "heading": "Sound second",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Learners forgive a plain picture and will not forgive a noisy voice. A small clip-on microphone costs about as much as a lunch and removes the echo of an empty room. If you do not have one, record in a room with a sofa and a rug, and speak close to the phone."
+            }
+          ]
+        },
+        {
+          "heading": "One tripod, three checks",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Put the phone on a tripod at eye level, filming sideways. Then, before every take, run through the same short list."
+            },
+            {
+              "type": "STEPS",
+              "items": [
+                "Wipe the lens with a soft cloth.",
+                "Switch on aeroplane mode so nothing rings halfway through.",
+                "Record ten seconds, play it back with headphones, and only then begin."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Keep it simple",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Your first lesson will not be your best, and that is fine. Film it, publish the course with a preview lesson, and improve the next one. Learners come for what you know, and they stay for the way you explain it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "workshop-online",
+      "title": "Running a workshop online",
+      "line": "What to send before, during and after, with the messages teachers reuse.",
+      "category": "Workshops",
+      "person": "sam",
+      "date": "2026-11-02",
+      "minutes": 4,
+      "cover": {
+        "caption": "A video call of four learners holding up what they made",
+        "ratio": "16:9"
+      },
+      "sections": [
+        {
+          "heading": "Before: tell people what to bring",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "The most common message teachers send to a live workshop is a link on the morning of the day. A better one goes out two days before and answers three questions: what to bring, how to join and what will happen."
+            },
+            {
+              "type": "STEPS",
+              "items": [
+                "Name the materials, with a short list of things learners may already own.",
+                "Give the joining link and the time in the learner's own time zone.",
+                "Say what the first ten minutes will look like, so nobody joins nervous."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "During: keep the room small and awake",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Ask everyone to switch their camera on for the first five minutes, so people see who is in the room. Then split into groups of four for the practice part. A learner who speaks in a group of four will speak again in a group of twenty."
+            }
+          ]
+        },
+        {
+          "heading": "After: send what they made",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Within a day, send a short message with the recording, a photo of the best work and one next step, such as a course on the same subject. Teachers who send it report that nearly half of the learners come back."
+            },
+            {
+              "type": "TIP",
+              "text": "Keep these three messages in a note and reuse them. Change only the date and the materials."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "academy-pages",
+      "title": "Academy pages, explained",
+      "line": "One school, many teachers, one payout: how an academy page is put together.",
+      "category": "Academies",
+      "person": "priya",
+      "date": "2026-10-24",
+      "minutes": 6,
+      "cover": {
+        "caption": "A school building beside a dashboard of its teachers' courses",
+        "ratio": "16:9"
+      },
+      "sections": [
+        {
+          "heading": "One school, many teachers",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "An academy page is a single page for a studio, a school or a team of teachers. Learners see one name, one logo and every course the academy runs, and they do not have to know which teacher made which course."
+            }
+          ]
+        },
+        {
+          "heading": "What an academy page holds",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "The top of the page carries the academy's logo, a wide picture and a short line about who it is for. Under it are its teachers, each with a photo and a headline, then its courses and workshops in one list. Learners can filter the list by teacher or by subject."
+            }
+          ]
+        },
+        {
+          "heading": "One payout, shared by percentage",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Money from every sale goes to the academy first. The owner then splits it between teachers by percentage, for example seventy for the teacher who made the course and thirty for the academy that hosts and markets it."
+            },
+            {
+              "type": "NOTE",
+              "text": "You can change a teacher's share at any time. The new share applies to sales made after the change."
+            }
+          ]
+        },
+        {
+          "heading": "Getting started",
+          "blocks": [
+            {
+              "type": "STEPS",
+              "items": [
+                "Open Teaching on Atelier and choose Create an academy.",
+                "Add a logo, a name and a one-line promise.",
+                "Invite your teachers by email. Each invitation shows how many days are left to accept."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "month-of-payouts",
+      "title": "A month of payouts",
+      "line": "How a statement reads, line by line, from the first sale to the fifth of the month.",
+      "category": "Payouts",
+      "person": "mei",
+      "date": "2026-10-15",
+      "minutes": 5,
+      "cover": {
+        "caption": "A payout statement with its sales and refunds",
+        "ratio": "16:9"
+      },
+      "sections": [
+        {
+          "heading": "From the first sale",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "A payout begins with a learner buying a course. The moment they pay, the sale appears in your statement as a single line with the course name, the amount and the day. It is not yours yet; it is waiting until the refund window closes."
+            }
+          ]
+        },
+        {
+          "heading": "How a statement reads",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Each line of your statement has four numbers: the price the learner paid, the tax collected, Atelier's fee and your share. Add the last column and you have your payout for the month."
+            },
+            {
+              "type": "TIP",
+              "text": "Read the statement from the right. The last column is the only one that reaches your bank."
+            }
+          ]
+        },
+        {
+          "heading": "Refunds and the window",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "A sale becomes payable once its refund window has passed. A refund inside the window removes the line from your statement, so the month's total may shift during the first two weeks."
+            }
+          ]
+        },
+        {
+          "heading": "The fifth of the month",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "On the fifth, the total of every payable sale from the month before is sent to your bank account. You get an email with the statement attached, and the same statement is kept under Payouts for as long as your account lasts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "teaching-in-the-room",
+      "title": "Teaching in the room, selling online",
+      "line": "Teachers who run both say the room sells the course, and the course fills the room.",
+      "category": "Teaching",
+      "person": "hana",
+      "date": "2026-10-06",
+      "minutes": 8,
+      "cover": {
+        "caption": "A whiteboard covered in sticky notes about a class",
+        "ratio": "16:9"
+      },
+      "sections": [
+        {
+          "heading": "Two ways to teach, one teacher",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "I have taught a pottery wheel class on Saturday mornings for eleven years, and for the last two I have also sold a recorded course. I expected the two to compete. They did not."
+            }
+          ]
+        },
+        {
+          "heading": "The room sells the course",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Students who sit with me for one morning trust me. Many ask at the end whether there is something they can watch at home, and the answer is a course they can buy that evening. The course is the workshop's second half."
+            }
+          ]
+        },
+        {
+          "heading": "The course fills the room",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "It also works the other way. Learners who watch the course in another city write to ask whether I run anything in person. Two of my last three workshops were filled by people who had first met me on a screen."
+            }
+          ]
+        },
+        {
+          "heading": "What I would tell a teacher starting out",
+          "blocks": [
+            {
+              "type": "STEPS",
+              "items": [
+                "Record your best-loved class as a course, not a new thing.",
+                "Put the course link on the handout learners take home.",
+                "Mention the next workshop at the end of the course's last lesson."
+              ]
+            },
+            {
+              "type": "PARAGRAPH",
+              "text": "Keep the voice of the room in the recording. Learners can tell when a teacher is talking to people, and it makes them want to meet you."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "first-lesson-script",
+      "title": "The script of a first lesson",
+      "line": "Four sentences that tell a learner they are in the right place.",
+      "category": "Teaching",
+      "person": "ines",
+      "date": "2026-09-28",
+      "minutes": 3,
+      "cover": {
+        "caption": "Two chat bubbles, a question and its answer",
+        "ratio": "16:9"
+      },
+      "sections": [
+        {
+          "heading": "Why the first minute matters",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "A learner decides in the first minute whether they are in the right place. Most lessons spend that minute on thanks, hellos and what the teacher did last week. That is a minute they will not get back."
+            }
+          ]
+        },
+        {
+          "heading": "Four sentences",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Here is the script I give every teacher I coach. Say it in your own words, but keep the order."
+            },
+            {
+              "type": "STEPS",
+              "items": [
+                "Say who the course is for, in one sentence.",
+                "Say what they will be able to do at the end.",
+                "Say how long it will take and what they need.",
+                "Say what they will do in the next five minutes."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "A short example",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "This course is for people who have never touched a camera. By the end you will take a photograph you are happy to print. It takes about three hours across ten lessons, and all you need is a phone. In the next five minutes, we will take our first picture together."
+            },
+            {
+              "type": "TIP",
+              "text": "Read it aloud once before you record. If you run out of breath, it is too long."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "refunds-explained",
+      "title": "Refunds, explained",
+      "line": "Why a fair refund policy sells more courses than it costs.",
+      "category": "Payouts",
+      "person": "ananya",
+      "date": "2026-09-19",
+      "minutes": 4,
+      "cover": {
+        "caption": "A cup of tea beside a falling line of refunds",
+        "ratio": "16:9"
+      },
+      "sections": [
+        {
+          "heading": "The fear behind a refund policy",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "Teachers worry that a generous refund policy will empty their bank account. It almost never does. Across Atelier, fewer than one learner in twenty asks for a refund, and a good number of them come back to buy another course."
+            }
+          ]
+        },
+        {
+          "heading": "What a fair policy looks like",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "A fair policy is easy to read and easy to use. Atelier courses carry a thirty-day refund window, and workshops can be refunded until three days before the date. Learners see both on the page before they pay."
+            },
+            {
+              "type": "NOTE",
+              "text": "Courses with a visible refund policy convert better than courses that hide it in small print."
+            }
+          ]
+        },
+        {
+          "heading": "What happens to your payout",
+          "blocks": [
+            {
+              "type": "PARAGRAPH",
+              "text": "A refunded sale disappears from your statement, and the fee on it is returned to you. If the refund comes after a payout, the amount is taken from the next one. You never have to send money back by hand."
+            }
+          ]
+        },
+        {
+          "heading": "Answering a request kindly",
+          "blocks": [
+            {
+              "type": "STEPS",
+              "items": [
+                "Reply the same day, even if the answer is just that you are looking into it.",
+                "Ask, once, whether something in the course was missing.",
+                "Process the refund, and thank them for trying it."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

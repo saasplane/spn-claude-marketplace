@@ -35,7 +35,7 @@ description: Prove SaaS Plane TS work is sound by running gates. Use when the as
 
 **Then decide the scope.** Every mode below is scoped to a project. When the ask does not name one and the workspace holds more than one, **ask: this app, this package, or all?** Never infer it from the last file edited or from what the branch changed — see the core plugin's `refs/commands.md`.
 
-**Then read the repository's Test and verify guide** — `docs/05-guides/*-test-and-verify.md`, linked from `.claude/saasplane/rules.md` under *How this repository is tested* (`RULE.DEVEX.WORKSPACE.181` · MUST · skill:spn-devex/test). It holds this repository's own sequence: the `~/.spnenv` keys a run reads, the steps in order, the clean reset and what to do when something fails. Follow its steps; never read the sequence out of `CLAUDE.md`, which states none. A repository with no guide says so in that section — then use the modes below and name the missing guide in your report.
+**Then read the repository's Test and verify guide** — `content/guides/pages/<category>/*-test-and-verify.md`, linked from `.claude/saasplane/rules.md` under *How this repository is tested* (`RULE.DEVEX.WORKSPACE.181` · MUST · skill:spn-devex/test). It holds this repository's own sequence: the `~/.spnenv` keys a run reads, the steps in order, the clean reset and what to do when something fails. Follow its steps; never read the sequence out of `CLAUDE.md`, which states none. A repository with no guide says so in that section — then use the modes below and name the missing guide in your report.
 
 **Then pick the mode** — `package` | `app` | `reset`. `package` and `app` prove different things and neither substitutes for the other: `package` proves what was *written* conforms, `app` proves what is *running* works. Code green with a broken stack is a passing build of a broken product; a healthy stack with unvalidated code is a change nobody checked. After a change on a running stack, run `package` first, then `app`.
 
@@ -139,7 +139,7 @@ Destructive, and the local stack is frequently **shared**: `infra platform down 
 
 A seed or template migration edit only lands on a clean re-migrate. A warm database keeps the old row, so a seed change tested against a warm stack proves nothing about a fresh one.
 
-**The repo supplies the specifics.** Read ports, app names, vendor stacks, seeded principals, and host names from the repo being reset — its Test and verify guide first (`docs/05-guides/*-test-and-verify.md`, § Clean reset and verify), then the estate manifests and the seed files. An apps repository's guide links to the estate repository's guide for the machine reset. Never `CLAUDE.md`. This skill supplies the shape of the sequence; it never hardcodes one repo's instance of it.
+**The repo supplies the specifics.** Read ports, app names, vendor stacks, seeded principals, and host names from the repo being reset — its Test and verify guide first (`content/guides/pages/<category>/*-test-and-verify.md`, § Clean reset and verify), then the estate manifests and the seed files. An apps repository's guide links to the estate repository's guide for the machine reset. Never `CLAUDE.md`. This skill supplies the shape of the sequence; it never hardcodes one repo's instance of it.
 
 ## The rules this step holds
 

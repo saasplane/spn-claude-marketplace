@@ -4,7 +4,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The surface preview",
-      "seen": "0bf8e905"
+      "seen": "474a01c0"
     }
   ]
 }

@@ -109,10 +109,11 @@ writing a word into either.
 ├── 04-capabilities/       WHAT, as engineering — one mirror per source folder that earns one,
 │                          hung by domain then by package; `data-model.md` and `schema.sql` sit
 │                          in the package owning src/migrations. Derived, not chosen (RULE.DEVEX.WORKSPACE.083)
-├── 05-guides/             HOW — README.md IS the getting-started; further guides numbered
 ├── registers/             pocket — the repository's own rules and decisions
 └── artifacts/             pocket — the overview and construct pages, and deliberate reports
 ```
+
+- **The guides are a guide site, never a seat of this tree** (`RULE.DEVEX.WORKSPACE.074` · MUST · skill:spn-apps/new). Their source is `content/guides/` — a folder for each category, a page for each guide, named as the task — listed as a `guides` site in `sprepo.json` and built by `spnutils repo artifacts gen guides`.
 
 - **What a scaffolded node contributes lands under the domain it belongs to, in the repository's
   own tree** — never in a tree beside the node. A new module's rows go into
