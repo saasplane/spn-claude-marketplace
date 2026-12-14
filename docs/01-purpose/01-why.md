@@ -45,9 +45,9 @@ A rule true of every repository belongs to the book, and a second copy of it her
 
 That leaves something real for this repository to own, and it is not the rules. It is the **machinery**: the code that reads a rule, the events it runs on, the shape each instrument takes, and the path by which the set reaches a workspace. The book says what is true. This repository is how that becomes something a session can act on.
 
-What you actually get when you install it is the next page: [What you get](02-what.md).
+What you actually get when you install it is the next page: [What you get](04-what.md).
 
 ---
 
 <!-- book-nav -->
-📖 ← [purpose](README.md) · ↑ [purpose](README.md) · [what](02-what.md) →
+📖 ← [purpose](README.md) · ↑ [purpose](README.md) · [vision](02-vision.md) →

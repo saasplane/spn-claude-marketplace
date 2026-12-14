@@ -1,0 +1,38 @@
+{
+  "urls": [
+    {
+      "path": "/",
+      "mtype": "PAGE",
+      "code": "HOME",
+      "file": "pages/home.page.json"
+    },
+    {
+      "path": "/prove/",
+      "mtype": "CATEGORY",
+      "code": "PROVE",
+      "file": "pages/prove/run-the-hooks-tests.page.json"
+    },
+    {
+      "path": "/prove/run-the-hooks-tests",
+      "mtype": "PAGE",
+      "code": "RUN_THE_HOOKS_TESTS",
+      "file": "pages/prove/run-the-hooks-tests.page.json"
+    },
+    {
+      "path": "/search",
+      "mtype": "SEARCH"
+    },
+    {
+      "path": "/set-up/",
+      "mtype": "CATEGORY",
+      "code": "SET_UP",
+      "file": "pages/set-up/install-the-plugins.page.json"
+    },
+    {
+      "path": "/set-up/install-the-plugins",
+      "mtype": "PAGE",
+      "code": "INSTALL_THE_PLUGINS",
+      "file": "pages/set-up/install-the-plugins.page.json"
+    }
+  ]
+}

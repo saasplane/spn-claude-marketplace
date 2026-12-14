@@ -22,3 +22,17 @@ This seat is the model: one file per construct, saying what a thing is, what it 
 | [spn-infra](04-infra/README.md) | The estate world: the single guard standing between an edit and an estate file, the skills that change what an estate is, and the cards holding its vocabulary |
 
 **The glossary is on each domain's face, not here.** One row per term — the word a consumer uses, the term the contract uses, and what it means — with the term linked to the construct that declares it, generated from that domain's own `Terms` tables. It sits on the domain because that is where a term is decided, and a reader looking a word up is already in the domain that gives it meaning. A term defined twice in one domain is invariant 2's finding.
+
+## From the concept: Domains — The domains it holds
+
+**This repository is a monorepo of plugins, so it divides by plugin.** A monorepo divides by the
+thing it holds many of, and what this one holds many of is Claude plugins for SaaS Plane. Each is a
+domain, with a subsection here and one folder of the same name in every *What* seat.
+
+| Domain | Ships | Instruments it carries |
+| --- | --- | --- |
+| **`spn-devex`** | the stack-agnostic plugin, loaded by every repository | all five kinds — plugins, hooks, skills, refs and agents |
+| **`spn-surface`** | the surface domain, stack-agnostic | what a person sees and touches: the Surface refs, the design skill and the guard over the Figma connector |
+| **`spn-apps`** | the apps domain, stack-agnostic with its stacks inside it | the model an application is built from, the platform a partner adopts, the rules a change must obey, and a parser per stack under `providers/` |
+| **`spn-infra`** | the estate plugin | one guard, plus the skills and refs that change an estate |
+

@@ -78,3 +78,8 @@ Each construct here is the Surface form of one in the core domain, so read its c
 | [Refs](05-refs.md) | Refs carries, inside this plugin, the Surface rules a partner needs but has no checkout to read: the standards, the patterns, the architecture of the design system, its library and its delivery, and the specs a page starts from. |
 | [Tests](06-tests.md) | This plugin ships a rule that runs on a person's design file, so it owes proof of its own: one tier, mirrored on its source, behind a runner that walks and judges on an exit code. |
 <!-- /spn:generated -->
+
+## surface
+
+**It names no stack.** What only a stack can say, how a block is built in TypeScript and where a web module's files sit, stays in `spn-apps`, and a Surface ref points at it by name.
+
