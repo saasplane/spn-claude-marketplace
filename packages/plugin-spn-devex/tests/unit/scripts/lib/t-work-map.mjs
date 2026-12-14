@@ -81,7 +81,7 @@ console.log("\n=== the shipped map names a skill and references that exist");
   const OUTSIDE = new Set(["artifact-diagramming"]);
   // THE MAP IS COUNTED, NOT ASSUMED: its table's data lines are the kinds of work, so a kind added to the map never breaks a number kept here.
   const mapText = readFileSync(join(marketplace, "packages", "plugin-spn-devex", "src", "refs", "devex", "agent", "work-map.md"), "utf8");
-  const tableRows = mapText.split("\n").filter((line) => line.startsWith("|") && !/^\|\s*:?-{3,}/.test(line)).length - 1;
+  const tableRows = mapText.slice(mapText.indexOf("| Work |")).split("\n").filter((line) => line.startsWith("|") && !/^\|\s*:?-{3,}/.test(line)).length - 1;
   ok("[MKT.REFS.09] the map holds a row for each kind of work its table lists, each kind once", rows.length > 0 && rows.length === tableRows && new Set(rows.map((row) => row.work)).size === rows.length, `${rows.length} rows read, ${tableRows} in the table`);
   const unknownSkill = rows.filter((row) => row.skill && !SKILLS.has(row.skill) && !OUTSIDE.has(row.skill)).map((row) => `${row.work}: ${row.skill}`);
   ok("[MKT.REFS.09] every row's skill is a skill of the plugins, or one the host lists", unknownSkill.length === 0, unknownSkill.join("; "));

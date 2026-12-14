@@ -57,6 +57,46 @@ export type Seat = keyof typeof SEAT;
 /** The seat folders in reading order. */
 export const SEATS: readonly string[] = Object.values(SEAT);
 
+/**
+ * The six pages of the purpose seat, in reading order. The file names are fixed and each page's title is its one word; each opens on
+ * `## Overview` before its first topic.
+ */
+export const PURPOSE_PAGES = [
+  { file: "01-why.md", title: "Why", prompt: "What is wrong today: who has the problem, how it shows, and what it costs." },
+  { file: "02-vision.md", title: "Vision", prompt: "What is true once the problem is solved, and the outcomes a person would notice." },
+  { file: "03-people.md", title: "People", prompt: "Who it is for, and who acts in it: every person and actor, by kind and group." },
+  { file: "04-what.md", title: "What", prompt: "What it is: the solution idea, the choices that make it different, and what it refuses to be." },
+  { file: "05-how.md", title: "How", prompt: "How we think, how we decide where no rule covers the case, and how we work." },
+  { file: "06-goals.md", title: "Goals", prompt: "How we will know: each outcome and how it is measured." },
+] as const;
+
+/** The columns of the people table, `03-people.md`: the Kind is one of these four, and the Group is the repository's own family. */
+export const PEOPLE_KINDS = ["AUDIENCE", "ROLE", "PERSON", "SYSTEM"] as const;
+
+/** The seed row of each Kind, so a first table shows what each is. */
+const PEOPLE_SEED: Record<(typeof PEOPLE_KINDS)[number], [who: string, group: string]> = {
+  AUDIENCE: ["A kind of person this serves", "Who it is for"],
+  ROLE: ["A role the model defines", "Who acts in it"],
+  PERSON: ["A person with no role yet", "Who acts in it"],
+  SYSTEM: ["A caller, service, job or pipeline", "Systems"],
+};
+
+/**
+ * The six purpose pages a scaffold writes, as `[file name, content]`. Each opens on `## Overview` with a one-line prompt;
+ * `03-people.md` carries the Kind, Who and Group header with one seed row of each Kind; `05-how.md` opens on the line naming
+ * the SaaS Plane Way it inherits. A scaffold never overwrites a page that is there, so callers write only the names missing.
+ */
+export function purposePages(): Array<[file: string, content: string]> {
+  return PURPOSE_PAGES.map((page): [string, string] => {
+    const lines = [`# ${page.title}`, "", "## Overview", "", page.prompt, ""];
+    if (page.file === "05-how.md")
+      lines.push("This repository inherits the SaaS Plane Way and adds to it or narrows it, and never contradicts it.", "");
+    if (page.file === "03-people.md")
+      lines.push("| Kind | Who | Group |", "| --- | --- | --- |", ...PEOPLE_KINDS.map((kind) => `| ${kind} | ${PEOPLE_SEED[kind][0]} | ${PEOPLE_SEED[kind][1]} |`), "");
+    return [page.file, lines.join("\n")];
+  });
+}
+
 /** The two pockets, unnumbered because a pocket is consulted rather than read (03-tree.md § The two pockets). */
 export const POCKET = { registers: "registers", artifacts: "artifacts" } as const;
 export type Pocket = keyof typeof POCKET;

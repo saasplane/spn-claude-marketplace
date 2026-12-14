@@ -102,8 +102,8 @@ writing a word into either.
 ```text
 <repository>/docs/
 ├── README.md              the tree's face — the seats, and the map
-├── 01-purpose/            WHY — six pages: 01-problem · 02-vision · 03-way · 04-approach · 05-people · 06-goals,
-│                          each opening on `## Overview`; 05-people.md is the one people table (Kind · Who · Group)
+├── 01-purpose/            WHY — six pages: 01-why · 02-vision · 03-people · 04-what · 05-how · 06-goals,
+│                          each opening on `## Overview`; 03-people.md is the one people table (Kind · Who · Group)
 ├── 02-constructs/         WHAT, the model — one file per construct, under a folder per domain
 ├── 03-behaviors/          WHAT, as product — rows under a folder per domain, in the consumer's
 │                          own words, each carrying an id and a status

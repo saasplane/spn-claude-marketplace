@@ -214,7 +214,7 @@ The full text of all three is in [`refs/devex/workspace/workstream.md`](../../re
 
 ## What you hand over, and what you never do
 
-`FRAME` reads **only `AGREED` sections** and writes the seats: `Why` → `01-purpose` (the six pages: problem, vision, the way, approach, people, goals), `Who` → `01-purpose/05-people.md`, the outcomes → behavior rows with ids. Those sections then flip to `REALIZED`.
+`FRAME` reads **only `AGREED` sections** and writes the seats: `Why` → `01-purpose` (the six pages: why, vision, people, what, how, goals), `Who` → `01-purpose/03-people.md`, the outcomes → behavior rows with ids. Those sections then flip to `REALIZED`.
 
 - **Never write into `docs/`.** One file, at the repository root.
 - **Never design.** Fields, tables, signatures are `plan` and later.

@@ -2770,7 +2770,7 @@ export function behaviourRows(file: string): BehaviourRow[] {
     if (!/^[A-Z]/.test(id.replace(/[`*]/g, ""))) continue;   // a continuation line, not a row
     out.push({
       id: id.replace(/[`*]/g, ""),
-      // `Who` is the actor the row is written for, and `personaCoverage` joins it to the people table, `01-purpose/05-people.md`.
+      // `Who` is the actor the row is written for, and `personaCoverage` joins it to the people table, `01-purpose/03-people.md`.
       who: cells[at("who")] ?? cells[at("actor")] ?? "",
       does: cells[at("does")] ?? cells[at("journey")] ?? "",
       tier: cells[at("tier")] ?? "—",
@@ -3033,7 +3033,7 @@ export function duplicateIds(repo: string): Finding[] {
  * idea, disagreeing about the same estate.
  *
  * **A check that cannot run says so.** An absent scan and an absent finding must never share a
- * verdict, so a seat with no ids and a repository with no `05-people.md` are each reported by name with the
+ * verdict, so a seat with no ids and a repository with no `03-people.md` are each reported by name with the
  * reason, rather than counted clean.
  *
  * **Every one of them ships SOFT.** An agent once read a rule off a buggy check and renamed a page to
@@ -3043,7 +3043,7 @@ export function duplicateIds(repo: string): Finding[] {
 /** A seat file that is neither a face nor the people table — the files the seats mirror. */
 export const isTopicFile = (p: string) => {
   const name = basename(p);
-  return name !== "README.md" && name !== "05-people.md";
+  return name !== "README.md" && name !== "03-people.md";
 };
 
 /** Every topic file under a seat, as paths relative to that seat. */
@@ -3176,7 +3176,7 @@ export function personaKey(value: string): string {
 }
 
 /** The page the people table lives on, inside the purpose seat. */
-export const PEOPLE_PAGE = "05-people.md";
+export const PEOPLE_PAGE = "03-people.md";
 /** The people page as a repository's docs name it, for the messages. */
 const PEOPLE_AT = `docs/${SEAT.purpose}/${PEOPLE_PAGE}`;
 
@@ -3189,7 +3189,7 @@ export interface PeopleRow {
   kind: string;
   /** The Group cell; `""` where there is none. */
   group: string;
-  /** A row whose Who cell links to another repository's `05-people.md`: it counts as a local row, and is never checked in reverse. */
+  /** A row whose Who cell links to another repository's `03-people.md`: it counts as a local row, and is never checked in reverse. */
   cited: boolean;
 }
 
@@ -3225,7 +3225,7 @@ export function peopleRows(file: string): PeopleRow[] {
         shown, key: personaKey(shown),
         kind: (cells[at("kind")] ?? "").replace(/[`*]/g, "").trim().toUpperCase(),
         group: at("group") < 0 ? "" : (cells[at("group")] ?? "").replace(/[`*]/g, "").trim(),
-        cited: !!link && /(?:^|\/)05-people\.md(?:#.*)?$/.test(link[1].trim()),
+        cited: !!link && /(?:^|\/)03-people\.md(?:#.*)?$/.test(link[1].trim()),
       });
     }
   }
@@ -3242,7 +3242,7 @@ export function personasIn(file: string): Map<string, string> {
 /**
  * Every `Who` resolves to the people table, and every role is named by a row.
  *
- * The table is `01-purpose/05-people.md`. The rule is `02-document.md`'s — *every `Who` resolves to one
+ * The table is `01-purpose/03-people.md`. The rule is `02-document.md`'s — *every `Who` resolves to one
  * people table, and a person is invented nowhere else*. It is anchored to the CELL, so a seat whose
  * rows carry no `Who` owes no people table: `spn-infra` and `spn-support-infra` write their rows as
  * `Observably · Where · Because`, with neither an id nor an actor, and there is nothing to compare.
@@ -3250,7 +3250,7 @@ export function personasIn(file: string): Map<string, string> {
  * **A `Who` is somebody who acts**, so it resolves only to a ROLE, PERSON or SYSTEM row, never an AUDIENCE
  * (an audience is a kind of person the product serves, with the job they come for). **A name is one row.**
  * **Every row has a Kind and a Group**, the Group being the repository's own family and never SaaS Plane's.
- * **A cited row**, whose Who cell links to another repository's `05-people.md`, counts as a local row
+ * **A cited row**, whose Who cell links to another repository's `03-people.md`, counts as a local row
  * and is skipped by the reverse check, which belongs to the level that owns the row.
  *
  * Both directions, because each is invisible to the other. A `Who` nobody declared is a person
@@ -3289,7 +3289,7 @@ export function personaCoverage(repo: string): Finding[] {
   const rows = peopleRows(people);
   if (!rows.length) {
     f.push({ check: "personas", grade: "SOFT", file: people,
-      message: "`05-people.md` is here and holds no people table, so nothing was compared — the table's header names `Kind`, `Who` and `Group`" });
+      message: "`03-people.md` is here and holds no people table, so nothing was compared — the table's header names `Kind`, `Who` and `Group`" });
     return f;
   }
 

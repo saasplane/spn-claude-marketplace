@@ -27,7 +27,7 @@ import { captionText, draw, figureOf } from "../../lib/draw.ts";
 import { readFlow } from "../../lib/flow.ts";
 import { FIGURE_ASSET_DIR, assetHash, figureAsset, specHash } from "../../lib/figure-style.ts";
 import { type Action, FLAG, OPTIONAL, REQUIRED, readWords, scopeOf } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { DEVEX_WORKSTREAMS, DOCS, hasSegment, slashes } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { DEVEX_WORKSTREAMS, DOCS, POCKET, SEAT, WORKSTREAMS, hasSegment, slashes } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { OWN_COPY, cutVersions, linesFor, newestVersion } from "../../../../../plugin-support-lib/src/lib/page-styles.ts";
 import { VARIANTS, holdsOwnCopy, inClosedWorkstream, readBlock, resolveWorkspace, stylesFolder, walkFiles } from "./_lib.ts";
 
@@ -328,15 +328,15 @@ function drawSpecs(args: string[]): number {
 
 /** The seats of the book a docs site reads (the same the site generator reads): the concept, the docs map and the three seats it shows. */
 const BOOK_FILES = ["CONCEPT.md", "docs/README.md"];
-const BOOK_FOLDERS = ["docs/01-purpose", "docs/02-constructs", "docs/03-behaviors"];
+const BOOK_FOLDERS = [SEAT.purpose, SEAT.constructs, SEAT.behaviors].map((seat) => `${DOCS}/${seat}`);
 /** Where a workstreams site reads its pages from, at the repository root. */
-const WORKSTREAMS_FOLDER = "workstreams";
+const WORKSTREAMS_FOLDER = WORKSTREAMS;
 
 function markdownIn(dir: string): string[] {
   if (!existsSync(dir)) return [];
   const out: string[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-    if (entry.name.startsWith(".") || entry.name === "templates" || entry.name === "artifacts" || entry.name === "node_modules") continue;
+    if (entry.name.startsWith(".") || entry.name === "templates" || entry.name === POCKET.artifacts || entry.name === "node_modules") continue;
     const full = join(dir, entry.name);
     if (entry.isDirectory()) out.push(...markdownIn(full));
     else if (entry.name.endsWith(".md")) out.push(full);
@@ -363,7 +363,7 @@ function drawBook(args: string[], dry: boolean): number {
         : [];
     if (!files.length) continue;
     sitesDrawn += 1;
-    const folder = join(root, "artifacts", site.expose.toLowerCase(), site.code, ...FIGURE_ASSET_DIR.split("/"));
+    const folder = join(root, POCKET.artifacts, site.expose.toLowerCase(), site.code, ...FIGURE_ASSET_DIR.split("/"));
     const wanted = new Map<string, string>();
     for (const file of files) {
       const texts = [...readFileSync(file, "utf8").matchAll(/```dg\n([\s\S]*?)```/g)].map((m) => m[1]);

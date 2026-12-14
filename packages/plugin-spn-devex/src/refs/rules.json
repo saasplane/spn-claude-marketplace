@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "1acb5722"
+    "commit": "cc69ed16"
   },
   "rules": [
     {
@@ -3931,6 +3931,16 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "agents/spn-panel.md",
+          "heading": "When the scope is a proposal in a discussion"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses.md",
+          "heading": "Built right while it is made, convened only at a judgment gate"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -3948,6 +3958,11 @@
       "heading": "The challenge round",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "4 · Open"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
@@ -7048,11 +7063,6 @@
         {
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
-          "heading": "Copy the template, then fill it"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/report/SKILL.md",
           "heading": "The header"
         }
       ]
@@ -7862,11 +7872,6 @@
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "4 · Open"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/report/SKILL.md",
-          "heading": "Copy the template, then fill it"
         }
       ]
     },
@@ -7886,11 +7891,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "Nothing is published unless the developer asks"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/report/SKILL.md",
-          "heading": "Where it lands, and how it is handed over"
         }
       ]
     },
@@ -7918,11 +7918,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "The approach page stays current, and part of it is produced"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/report/SKILL.md",
-          "heading": "Copy the template, then fill it"
         }
       ]
     },
@@ -7935,13 +7930,7 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
       "heading": "The statuses, the palette, the widths and the build",
       "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "skills/report/SKILL.md",
-          "heading": "Copy the template, then fill it"
-        }
-      ]
+      "restated": []
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.218",
@@ -14082,7 +14071,7 @@
         {
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
-          "heading": "Copy the template, then fill it"
+          "heading": "Write the page file, then draw the site"
         }
       ]
     },
@@ -14128,7 +14117,7 @@
         {
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
-          "heading": "Copy the template, then fill it"
+          "heading": "Write the page file, then draw the site"
         }
       ]
     },
@@ -15768,6 +15757,11 @@
       "heading": "The templates — the pages, and the two seat files behind them",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "Write the page file, then draw the site"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
@@ -31270,6 +31264,21 @@
         },
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The choice table of DSSheet"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The choice table of DSDialog"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The choice table of DSDrawer"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-containers.md",
           "heading": "The card"
         },
@@ -36833,11 +36842,6 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "What a list's rows carry — 🔮"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "refs/support/surface/architecture-components.md",
-          "heading": "What a list's rows carry — 🔮"
         }
       ]
     },
@@ -37050,7 +37054,7 @@
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
-          "heading": "Data entry · The value of a control"
+          "heading": "Entry · The value of a control"
         },
         {
           "plugin": "spn-surface",
@@ -37267,7 +37271,7 @@
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
-          "heading": "Data entry · The value of a control"
+          "heading": "Entry · The value of a control"
         },
         {
           "plugin": "spn-surface",
@@ -38727,6 +38731,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "The choice table of DSBadge"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The choice table of DSBox"
         },
         {
           "plugin": "spn-surface",
@@ -40808,11 +40817,6 @@
       "heading": "DSSkeleton",
       "decision": null,
       "restated": [
-        {
-          "plugin": "spn-surface",
-          "path": "refs/support/surface/architecture-components.md",
-          "heading": "The choice table of DSSkeleton"
-        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -44121,6 +44125,11 @@
       "heading": "DSArrange",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The item line"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
