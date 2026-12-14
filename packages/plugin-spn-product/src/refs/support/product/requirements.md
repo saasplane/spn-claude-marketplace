@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/06-requirements/",
-      "seen": "1aa19a52"
+      "seen": "7438ae39"
     }
   ]
 }
@@ -32,6 +32,10 @@ Write or check a requirement. Someone says what they want and someone else must 
 ## Acceptance is the product's
 
 **What counts as accepted is stated by the product before the build, and engineering decides how it is built** (`RULE.SUPPORT.PRODUCT.016` · MUST · skill:spn-product/shape). The product function says what accepted means; the Test stage proves it.
+
+## A requirement becomes planned promise rows
+
+A requirement is a story of who can do what and sees what, and it is written as planned behaviour rows in `03-behaviors/<domain>/`, with Sees as its acceptance. Each row reads Who · Does · Sees, where Who is always a person. The asker's own words stay beside the rows in the file and are not drawn on the site. A requirement that needs a new thing also adds a planned construct, so the thing has a name before anyone builds it.
 
 ## Where it stops
 

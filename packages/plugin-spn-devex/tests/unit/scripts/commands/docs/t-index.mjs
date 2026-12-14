@@ -105,8 +105,8 @@ const withAreas = () => repo({
   [`${POCKET_DOCS}/${constructOf(APPS, "02-manifest")}`]: construct("manifest", "Manifest"),
   [`${POCKET_DOCS}/${constructOf(APPS, "03-release")}`]: construct("release", "Release"),
   // By its file name the later guide comes first. By the guide it was produced from, it comes second.
-  [`${GUIDES}/a-later-guide.html`]: guide("A Later Guide", `${DOCS}/05-guides/07-a-later.md`),
-  [`${GUIDES}/getting-started-guide.html`]: guide("Getting Started", `${DOCS}/05-guides/01-getting-started.md`),
+  [`${GUIDES}/a-later-guide.html`]: guide("A Later Guide", `content/guides/pages/build/07-a-later.md`),
+  [`${GUIDES}/getting-started-guide.html`]: guide("Getting Started", `content/guides/pages/build/01-getting-started.md`),
   [`${ARTIFACTS}/README.md`]: "# Artifacts\n",
 });
 
@@ -286,10 +286,10 @@ const withAreas = () => repo({
 
   const beside = index(["write", join(root, ARTIFACTS, "README.md")]);
   ok("a file of the pocket that is no page still names the pocket, so `write` writes the index", beside.code === 0 && beside.out.includes("rewrote"), beside.out);
-  mkdirSync(join(root, DOCS, "05-guides"));
+  mkdirSync(join(root, DOCS, "scratch"));
   const written = read(root, INDEX);
   writeFileSync(join(root, POCKET_DOCS, constructOf(AGENT, "05-newer")), construct("newer", "Newer"));
-  const away = index(["write", join(root, DOCS, "05-guides")]);
+  const away = index(["write", join(root, DOCS, "scratch")]);
   ok("a path of the repository that holds no page of the pocket and no index feeds nothing, so `write` says so and writes nothing",
     away.code === 0 && away.out.includes("nothing to write") && read(root, INDEX) === written, away.out);
 }

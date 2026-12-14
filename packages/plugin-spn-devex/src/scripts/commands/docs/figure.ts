@@ -1,5 +1,5 @@
 // RESTATES: `docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md` § The figures, and
-// `docs/05-guides/README.md` § Before step 1 — your machine, which names the browser this needs.
+// the guide site's `content/guides/pages/home.md` § Before step 1 — your machine, which names the browser this needs.
 // The chapters are the source of truth; a rule change is edited there first, then here.
 //
 // Two halves under one subject: the geometry check reads a spec and the SVG it draws to; the browser
@@ -10,21 +10,24 @@
 //   spn-devex docs figure render <svg-or-html…>               render each in a headless browser and report what it painted
 //   spn-devex docs figure draw <spec.json…> [--case]                   print the drawing of each spec — a `.json` file, or a `.md` page's own ```dg``` blocks;
 //                                                             a `.flow.json` is read against the specs it names, and draws nothing
+//   spn-devex docs figure draw --book [<repo>] [--dry]        draw every `dg` block of the repository's book into an SVG asset under the site's
+//                                                             `assets/figures/<spec-hash>.svg`, and say what was written, kept and removed
 //
 // A SUBJECT WITH FOUR ACTIONS. `check`, `colour` and `render` take a `file` path, one or a folder of
 // them, and `--variant` narrows the first two; `draw` takes one or more spec files directly.
 //
 // THE BROWSER IS OPTIONAL AND THIS SAYS SO RATHER THAN FAILING, on a machine carrying no global
-// `playwright` install (the guides seat carries the line to add one).
+// `playwright` install (the guide site carries the line to add one).
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative } from "node:path";
 import { checkFigures, colouredBlocks, handDrawnFigures } from "../../lib/figures.ts";
 import { captionText, draw, figureOf } from "../../lib/draw.ts";
 import { readFlow } from "../../lib/flow.ts";
-import { type Action, FLAG, REQUIRED, readWords, scopeOf } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { DEVEX_WORKSTREAMS, DOCS, hasSegment, slashes } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { FIGURE_ASSET_DIR, assetHash, figureAsset, specHash } from "../../lib/figure-style.ts";
+import { type Action, FLAG, OPTIONAL, REQUIRED, readWords, scopeOf } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { DEVEX_WORKSTREAMS, DOCS, POCKET, SEAT, WORKSTREAMS, hasSegment, slashes } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { OWN_COPY, cutVersions, linesFor, newestVersion } from "../../../../../plugin-support-lib/src/lib/page-styles.ts";
 import { VARIANTS, holdsOwnCopy, inClosedWorkstream, readBlock, resolveWorkspace, stylesFolder, walkFiles } from "./_lib.ts";
 
@@ -245,7 +248,7 @@ async function render(args: string[]): Promise<number> {
   const entry = playwrightPath();
   if (!entry) {
     console.log("No browser on this machine, so nothing was rendered — this is not a failure.");
-    console.log("The guides seat carries the line: npm install -g playwright && npx playwright install chromium");
+    console.log("The guide site carries the line: npm install -g playwright && npx playwright install chromium");
     return 0;
   }
 
@@ -287,7 +290,8 @@ async function render(args: string[]): Promise<number> {
  * nothing: it is read against the specs it names, beside it, and a clean one says so.
  */
 function drawSpecs(args: string[]): number {
-  const words = readWords(args, { case: FLAG });
+  const words = readWords(args, { case: FLAG, book: FLAG, dry: FLAG });
+  if (words.given("book")) return drawBook(words.paths, words.given("dry"));
   const files = scopeOf(words.paths, REQUIRED);
   const workspace = resolveWorkspace();
   let total = 0;
@@ -319,6 +323,86 @@ function drawSpecs(args: string[]): number {
   return total ? 1 : 0;
 }
 
+
+// ---------------------------------------------------------------------------- draw --book
+
+/** The seats of the book a docs site reads (the same the site generator reads): the concept, the docs map and the three seats it shows. */
+const BOOK_FILES = ["CONCEPT.md", "docs/README.md"];
+const BOOK_FOLDERS = [SEAT.purpose, SEAT.constructs, SEAT.behaviors].map((seat) => `${DOCS}/${seat}`);
+/** Where a workstreams site reads its pages from, at the repository root. */
+const WORKSTREAMS_FOLDER = WORKSTREAMS;
+
+function markdownIn(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  const out: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (entry.name.startsWith(".") || entry.name === "templates" || entry.name === POCKET.artifacts || entry.name === "node_modules") continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...markdownIn(full));
+    else if (entry.name.endsWith(".md")) out.push(full);
+  }
+  return out;
+}
+
+/**
+ * THE ONE DRAWER OF A SITE'S FIGURES. Every `dg` block of the book is drawn into an SVG file named by its spec's hash, so a site finds
+ * the asset from the block alone and never draws one. A drawing no block uses any more is removed; the run says what it wrote, kept
+ * and removed. An asset that is not named by a hash (an authored figure) is never touched.
+ */
+function drawBook(args: string[], dry: boolean): number {
+  const root = scopeOf(args, OPTIONAL)[0];
+  let sites: { code: string; type: string; expose: string }[] = [];
+  try { sites = JSON.parse(readFileSync(join(root, "sprepo.json"), "utf8"))?.artifacts?.sites ?? []; } catch { /* no manifest: no site */ }
+  let findings = 0, wrote = 0, kept = 0, removed = 0;
+  let sitesDrawn = 0;
+  for (const site of sites) {
+    const files = site.type === "WORKSTREAMS"
+      ? markdownIn(join(root, WORKSTREAMS_FOLDER))
+      : site.code === "docs"
+        ? [...BOOK_FILES.map((f) => join(root, f)).filter(existsSync), ...BOOK_FOLDERS.flatMap((f) => markdownIn(join(root, f)))]
+        : [];
+    if (!files.length) continue;
+    sitesDrawn += 1;
+    const folder = join(root, POCKET.artifacts, site.expose.toLowerCase(), site.code, ...FIGURE_ASSET_DIR.split("/"));
+    const wanted = new Map<string, string>();
+    for (const file of files) {
+      const texts = [...readFileSync(file, "utf8").matchAll(/```dg\n([\s\S]*?)```/g)].map((m) => m[1]);
+      texts.forEach((text, i) => {
+        const where = `${relative(root, file)}\n         spec${i + 1}`;
+        let spec: Parameters<typeof draw>[0];
+        try { spec = JSON.parse(text); }
+        catch (e) { findings += 1; console.log(`✗ RULE figure    ${where}: not valid JSON — ${(e as Error).message}`); return; }
+        const { svg, findings: df } = draw(spec);
+        for (const f of df) { findings += 1; console.log(`✗ RULE figure    ${where}: ${f}`); }
+        if (!svg) return;
+        const hash = specHash(spec);
+        wanted.set(hash, figureAsset(svg, hash));
+      });
+    }
+    const where = relative(root, folder);
+    if (!dry) mkdirSync(folder, { recursive: true });
+    for (const [hash, text] of wanted) {
+      const target = join(folder, `${hash}.svg`);
+      if (existsSync(target) && readFileSync(target, "utf8") === text) { kept += 1; continue; }
+      wrote += 1;
+      console.log(`wrote    ${where}/${hash}.svg`);
+      if (!dry) writeFileSync(target, text);
+    }
+    if (existsSync(folder)) for (const name of readdirSync(folder).sort()) {
+      const m = /^([0-9a-f]{16})\.svg$/.exec(name);
+      if (!m || wanted.has(m[1])) continue;
+      // Only a drawing this command made is removed: it carries the hash it is named by.
+      if (assetHash(readFileSync(join(folder, name), "utf8")) !== m[1]) continue;
+      removed += 1;
+      console.log(`removed  ${where}/${name}`);
+      if (!dry) unlinkSync(join(folder, name));
+    }
+  }
+  if (!sitesDrawn) console.log("no site of this repository holds a book to draw");
+  console.log(`${dry ? "would draw" : "drawn"} — ${wrote} written · ${kept} kept · ${removed} removed${findings ? ` · ${findings} finding${findings > 1 ? "s" : ""}` : ""}`);
+  return findings ? 1 : 0;
+}
+
 // ---------------------------------------------------------------------------- the actions
 
 export const actions: Record<string, Action> = {
@@ -338,8 +422,8 @@ export const actions: Record<string, Action> = {
     run: render,
   },
   draw: {
-    describe: "print the drawing of each spec — a `.json` file, or a `.md` page's own ```dg``` blocks; a `.flow.json` is read against its specs",
-    usage: "<spec.json…> [--case]",
+    describe: "print the drawing of each spec — a `.json` file, or a `.md` page's own ```dg``` blocks; a `.flow.json` is read against its specs; with `--book`, write every `dg` block of the book as an SVG asset named by its spec's hash",
+    usage: "<spec.json…> [--case] | --book [<repo>] [--dry]",
     run: drawSpecs,
   },
 };

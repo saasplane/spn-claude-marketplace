@@ -11,12 +11,17 @@ description: Decide what a node IS, and design a requirement inside that shape -
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "d4e2fa97"
+      "seen": "96d9c685"
+    },
+    {
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "section": "The challenge round",
+      "seen": "66dd6f81"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "b8b710da"
+      "seen": "198cfa05"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
@@ -26,7 +31,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "A page is written in two passes",
-      "seen": "b428fcc6"
+      "seen": "57e9989f"
     }
   ]
 }
@@ -107,18 +112,18 @@ A page that the requirement holds → the `design` skill of the apps plugin, bef
 
 ### 1 · Boundary
 
-Shortest, and first. **What this node owns, and what it deliberately does not.** Ask both; write both.
+Shortest, and first. **What this node owns, and what it deliberately does not.** Ask both; write both. It lands in the `Approach` section, as list items.
 
 - **The refusal must be as specific as the inclusion.** *"Not payments"* is a boundary; *"we'll keep it focused"* is not.
 - Nothing else starts until this is agreed, because every later section inherits it.
 
 ### 2 · Outline
 
-Propose the section list **for this kind** — and get the *set* agreed before writing any of it, so nobody writes a section that should not exist.
+Propose the head and the section list **for this kind** — and get the *set* agreed before writing any of it, so nobody writes a section that should not exist.
 
-Every concept opens with what it is, who it serves, and what it will not do. The middle varies:
+Every concept opens with a head (the punchline, the statement and the description) and runs the same outline: Overview, Problem, Vision, The Way, Approach, People, Goals, Domains and Start here, then the shipping sections where the repo owes them, then a closing section. What varies by kind is what Domains holds:
 
-| Kind | Its middle sections |
+| Kind | What its Domains hold |
 | --- | --- |
 | `FOUNDATION` (repo) | what it standardizes · what it refuses to standardize · the parts |
 | `APPS` (repo) | the domains it will hold · the surfaces · why each project is separate |
@@ -129,7 +134,7 @@ Every concept opens with what it is, who it serves, and what it will not do. The
 
 ### 3 · Section by section
 
-One section: **preview it, wait, then write it.** Never two at once, never the whole thing.
+One section: **preview it, wait, then write it.** Never two at once, never the whole thing. **Write it as a glance**: a lead sentence, at most one list, small table or figure, and one link to the pocket that holds the depth. A sentence the glance leaves out goes to that pocket, never to the bin.
 
 - **Ask; do not fill** — when ideating. A section the person has not decided stays `DRAFT` with three lines. **Inventing plausible detail is the failure mode**, because it reads as agreement and gets built on. When *harvesting*, the seats are the source and filling from them is the job. What stays banned in both directions is writing a sentence no person and no seat has said.
 - **Status is theirs to set.** `DRAFT` while being ideated · `AGREED` once reviewed and safe to build against · `REALIZED` once the seats and code carry it. Nothing becomes `AGREED` because it reads well.
@@ -137,6 +142,8 @@ One section: **preview it, wait, then write it.** Never two at once, never the w
 - **Stay at concept altitude.** A field list, a table schema, a method signature — all of these mean you have left ideation. Say so and stop.
 
 ### 4 · Open
+
+**Before you raise any card, at any number of signs, ask yourself: do the developer's own words in this exchange already answer it?** Where they do, record the answer with their words quoted and raise no card. The check that stops a reply for lacking a whole card accepts that record, and a question answered once is not asked again.
 
 Every unanswered question is a card with **real options and a recommendation**. A card with no options is a status update; a card with no recommendation makes the person do the analysis twice. **The shape is [`refs/devex/workspace/docs/decision-cards.md`](../../refs/devex/workspace/docs/decision-cards.md)** — the same one every open item uses, here and everywhere else.
 
@@ -176,6 +183,14 @@ Every unanswered question is a card with **real options and a recommendation**. 
 - **Tell each fresh `spn-panel` in its brief that its reply opens with its verdict, in one of three words: Pass, Pass with advice or Blocked** (`RULE.DEVEX.AGENT.181` · MUST · skill:spn-devex/ideate). The workspace records a view on its card from that first line, and a view that opens with anything else is not recorded. Check the first line of each reply before you fold it into a card.
 - **A view does not replace the review.** Once a draft exists, the convened lens still reads it.
 
+### The challenge round
+
+**A proposal with one sign of complexity or more goes to one fresh `spn-panel` before the developer sees it.** Convene it in its challenge mode: hand it the problem and the nearest constructs, and nothing else. It answers first, then you send the draft, and it tries to reject the draft, starting from the cut test: *which layer could go with nothing failing?* Never tell it your goal, because a reviewer who knows the goal reads the draft to confirm it. Run a second round only if the first round changed the shape.
+
+**How much second look a piece of work gets follows its problem and what it affects.** The self-check against the developer's own words and the book's checks on the files you wrote are cheap, so they always run. A fresh challenger runs only where the choice crosses a repository, changes what a partner builds on, or sets a pattern. Show one line for each round in the reply.
+
+**A docs finding in a file you wrote this turn is fixed before the reply.** A finding in a file you did not touch stays a warning. Code, the estate and the Surface need no send-back of their own, because their hooks check a file as it is written and their validate commands run at commit.
+
 ## Structure first, and what other platforms do
 
 **Design the structure before you produce content, and show it to the developer** (`RULE.DEVEX.AGENT.088` · GUIDE). Content is what fills a structure: screens, modules, pages. The structure is the units, their names, their grouping and the pattern each one follows. Content made first fixes a structure nobody designed, and moving it later moves everything put into it.
@@ -193,13 +208,13 @@ The full text of all three is in [`refs/devex/workspace/workstream.md`](../../re
 ## The file itself
 
 - **A root marker, not a corpus document.** No metadata block, no tag line — found by its fixed name, like `README.md`. No validator walks it.
-- **It links only to the repo's `artifacts/` and to external sources — nothing else.** A concept sits above what realizes it, so it never links to a seat, a chapter, or a `README`. Cite a decision by id, never by link.
+- **It links to its pockets and to the outside world, and to nothing below a pocket.** The pockets are the Purpose pages, each domain's overview, the guides and the approach documents that argue it. A concept sits above what realizes it, so it never links to a seat, a chapter, or a node `README`. Cite a decision by id, never by link.
 - **Sections carry status inline**, beside the heading.
 - **It is never deleted once realized.** It stays as the standing one-page view; the seats hold the depth.
 
 ## What you hand over, and what you never do
 
-`FRAME` reads **only `AGREED` sections** and writes the seats: `Why` → `01-purpose` (the six pages: problem, vision, the way, approach, people, goals), `Who` → `01-purpose/05-people.md`, the outcomes → behavior rows with ids. Those sections then flip to `REALIZED`.
+`FRAME` reads **only `AGREED` sections** and writes the seats: `Why` → `01-purpose` (the six pages: why, vision, people, what, how, goals), `Who` → `01-purpose/03-people.md`, the outcomes → behavior rows with ids. Those sections then flip to `REALIZED`.
 
 - **Never write into `docs/`.** One file, at the repository root.
 - **Never design.** Fields, tables, signatures are `plan` and later.

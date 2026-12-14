@@ -2039,9 +2039,10 @@ export function buildChapterMap(faceFile: string): { body: string; findings: Fin
 }
 
 /**
- * A domain's face, generated from the concept's own section: the bridge paragraph, then its
- * constructs in dependency order. The story is written once, in the concept, so the tree cannot
- * disagree with it.
+ * The concept's own sections, kept for a concept that still writes one section for each domain: the
+ * bridge paragraph, then the constructs it lists. A concept that names its domains as `cards` holds no
+ * such section, and `conceptDomains` reads those; a domain it names that way has a README that is its
+ * hand-written overview (rule RULE.DEVEX.WORKSPACE.631), and the face writes no bridge into it.
  */
 export function conceptSections(concept: string): Map<string, { bridge: string; lines: string[] }> {
   const out = new Map<string, { bridge: string; lines: string[] }>();
@@ -2086,6 +2087,54 @@ export function conceptSections(concept: string): Map<string, { bridge: string; 
     out.set(key, { bridge: cells.slice(1).filter(Boolean).join(" — "), lines: [] });
   }
   return out;
+}
+
+/**
+ * The domains a concept names in its `## Domains` section, in the model of 12-15: the section is a
+ * glance, and each domain is one `cards` line, one `###` under it, or one link to a domain
+ * `README.md`. A card's link names the folder; a heading names it by its comparable key.
+ *
+ * The folders come back as absolute paths (a link is resolved from the concept's own folder), so a
+ * caller asks whether a folder is one of them, sits inside one, or holds one. `lines` is the card's
+ * own sentence, which a group's map carries for that domain.
+ */
+export function conceptDomains(concept: string): { folders: Map<string, string>; keys: Set<string> } {
+  const folders = new Map<string, string>(), keys = new Set<string>();
+  const dir = dirname(concept);
+  let inDomains = false, inFence: string | null = null;
+  for (const l of readFileSync(concept, "utf8").split("\n")) {
+    if (inFence === null && /^##\s/.test(l)) { inDomains = /^##\s+Domains\b/i.test(l); continue; }
+    if (!inDomains) continue;
+    const fence = /^```(\w*)/.exec(l.trim());
+    if (fence) { inFence = inFence === null ? fence[1] : null; continue; }
+    if (inFence === "cards") {
+      const parts = l.split("|").map((c) => c.trim());
+      if (parts.length < 3) continue;
+      const target = parts[parts.length - 1];
+      if (!/README\.md$/.test(target)) continue;
+      folders.set(resolve(dir, dirname(target)), parts.slice(1, -1).join(" | "));
+      keys.add(sectionKey(parts[0]));
+      continue;
+    }
+    if (inFence !== null) continue;
+    if (/^###\s/.test(l)) { keys.add(sectionKey(l.replace(/^###\s*/, ""))); continue; }
+    for (const m of l.matchAll(/\]\(([^)\s#]*README\.md)(?:#[^)]*)?\)/g)) {
+      if (/^(?:https?:|mailto:|\/)/.test(m[1])) continue;
+      const folder = resolve(dir, dirname(m[1]));
+      // A link to the constructs seat's own README names the seat, never a domain.
+      if (/constructs$/.test(folder)) continue;
+      if (!folders.has(folder)) folders.set(folder, "");
+    }
+  }
+  return { folders, keys };
+}
+
+/** Whether a folder is a domain the concept names: itself a card's folder, inside one, or the group above one. */
+export function namedByConcept(domains: { folders: Map<string, string> }, dir: string): boolean {
+  const here = resolve(dir);
+  for (const f of domains.folders.keys())
+    if (f === here || f.startsWith(here + "/") || here.startsWith(f + "/")) return true;
+  return false;
 }
 
 /**
@@ -2195,6 +2244,7 @@ export function domainFaces(tree: string, concept: string | null): { faces: Map<
   const faces = new Map<string, string>();
   const sections = concept ? conceptSections(concept) : new Map();
   const conceptDir = concept ? dirname(concept) : tree;
+  const domains = concept ? conceptDomains(concept) : { folders: new Map<string, string>(), keys: new Set<string>() };
 
   const constructsSeat = constructsDir(tree);
   const folders = constructFolders(constructsSeat);
@@ -2216,6 +2266,18 @@ export function domainFaces(tree: string, concept: string | null): { faces: Map<
     return [...sections.keys()].find((k) => k === key) ?? null;
   };
 
+  /** What a domain holds, in the concept's own card line, or the summary its README's block carries. */
+  const cardLine = (dir: string): string => {
+    const card = domains.folders.get(resolve(dir));
+    if (card) return card;
+    const readme = join(dir, "README.md");
+    if (existsSync(readme)) {
+      const { block } = readBlock(readFileSync(readme, "utf8"));
+      if (block?.summary) return block.summary;
+    }
+    return "—";
+  };
+
   for (const dir of folders) {
     const depth = relative(constructsSeat, dir).split("/").length;
     const key = named(dir);
@@ -2224,21 +2286,32 @@ export function domainFaces(tree: string, concept: string | null): { faces: Map<
     // depth 1 flat or depth 2 grouped; anything deeper is a level, which organizes an argument and
     // is named by its author rather than by the concept.
     const isDomainOrGroup = depth === 1 || (depth === 2 && isGroup(dirname(dir)));
-    if (!key && concept && isDomainOrGroup) {
+    // THE CONCEPT'S DOMAINS SECTION IS A GLANCE (12-15): a `cards` line, a `###` or a link names a
+    // domain, and a section of its own is no longer the only way to be named.
+    const byDomains = namedByConcept(domains, dir) || domains.keys.has(folderKey(basename(dir)));
+    if (!key && !byDomains && concept && isDomainOrGroup) {
       findings.push({ check: "face", grade: "RULE", file: dir, message: `the concept names no section \`${folderKey(basename(dir))}\`, and a domain folder exists only where the concept names that domain (invariant 1)` });
     }
 
+    // THE BRIDGE IS WRITTEN ONLY WHERE THE CONCEPT STILL HOLDS A SECTION OF ITS OWN. A domain named
+    // by a card has its intro written by hand in its README, which is its overview (rule 631), so
+    // the face carries the table of constructs and no prose of its own.
     const bridge = key ? rebase(sections.get(key)!.bridge, conceptDir, dir) : "";
 
     // A group's face maps the domains under it; a domain's face lists its constructs in order.
     const body = isGroup(dir)
       ? [bridge, "", "| Domain | What it holds |", "| --- | --- |",
          ...readdirSync(dir).filter((e) => { try { return statSync(join(dir, e)).isDirectory(); } catch { return false; } }).sort()
-           .map((e) => { const k = named(join(dir, e)); return `| [${k ?? folderKey(e)}](${e}/README.md) | ${k ? rebase(sections.get(k)!.bridge.split(". ")[0], conceptDir, dir) : "—"} |`; })]
+           .map((e) => { const k = named(join(dir, e)); return `| [${k ?? folderKey(e)}](${e}/README.md) | ${k ? rebase(sections.get(k)!.bridge.split(". ")[0], conceptDir, dir) : cardLine(join(dir, e))} |`; })]
       : [bridge, "", "| Construct | What it is |", "| --- | --- |",
          ...readingOrder(constructsUnder(dir)).map((c) => `| [${c.title}](${relative(dir, c.file)}) | ${c.summary} |`)];
 
-    faces.set(join(dir, "README.md"), body.filter((l, i) => !(i === 0 && !l)).join("\n"));
+    // AN OVERVIEW IS NOT A FACE (rule 631). Where the concept names this folder by a card, a `###` or a
+    // link and holds no section of its own for it, the README is the overview, hand-written. The face
+    // keeps only the table inside the markers the README already carries, and never adds the markers.
+    const readme = join(dir, "README.md");
+    if (!key && byDomains && !(existsSync(readme) && readFileSync(readme, "utf8").includes(BEGIN("constructs")))) continue;
+    faces.set(readme, body.filter((l, i) => !(i === 0 && !l)).join("\n"));
   }
 
   return { faces, findings };
@@ -2288,7 +2361,7 @@ const SURFACE_MARKER = /<!-- spn:generated (surface-catalogue|surface-design-lan
 
 /**
  * The surface blocks: each marker in a seat names what it draws, and a marker that cannot be resolved is a finding, never a skip.
- * `surface-catalogue` is drawn from the folder `specs/surface/catalogue/`, `surface-design-language` from the spec its `spec=` names.
+ * `surface-catalogue` is drawn from the folder `content/surface/catalogue/`, `surface-design-language` from the spec its `spec=` names.
  */
 function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: string[], findings: Finding[]): void {
   const carriers: Array<{ file: string; src: string; markers: Array<{ block: string; what: string; spec: string | null }> }> = [];
@@ -2298,7 +2371,7 @@ function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: 
     const markers = [...src.matchAll(SURFACE_MARKER)].map((m) => ({ block: m[1], what: m[1] + m[2], spec: /(?:^| )spec=(\S+)/.exec(m[2])?.[1] ?? null }));
     if (markers.length) carriers.push({ file, src, markers });
   }
-  const catalogueFile = join(tree, "specs", "surface", "catalogue", "spcatalogue.json");
+  const catalogueFile = join(tree, "..", "content", "surface", "catalogue", "spcatalogue.json");
   const asked = (b: string): boolean => scope.blocks.includes(b);
   const problem = (file: string, message: string) => findings.push({ check: "face", grade: "RULE", file, message });
   const read = carriers.length ? readCatalogue(catalogueFile) : { catalogue: null, problems: [] };
@@ -2312,11 +2385,11 @@ function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: 
       let body: string;
       if (marker.block === "surface-catalogue") {
         if (marker.what !== "surface-catalogue") { problem(file, `\`${marker.what}\`: a surface-catalogue marker takes no parameter`); continue; }
-        body = renderCatalogue(read.catalogue, "docs/specs/surface/catalogue/spcatalogue.json");
+        body = renderCatalogue(read.catalogue, "content/surface/catalogue/spcatalogue.json");
       } else {
         if (!marker.spec || marker.what !== `surface-design-language spec=${marker.spec}`) { problem(file, `\`${marker.what}\`: a surface-design-language marker names its spec as \`spec=<path from docs/>\` and nothing else`); continue; }
         const specFile = join(tree, marker.spec);
-        const { chain, problems } = readChain(specFile, read.catalogue.outline, [join(tree, "specs", "surface", "languages"), join(tree, "specs", "design-languages")]);
+        const { chain, problems } = readChain(specFile, read.catalogue.outline, [join(tree, "..", "content", "surface")]);
         if (problems.length) { problem(file, `\`${marker.what}\` cannot be drawn:\n         ${problems.join("\n         ")}`); continue; }
         const resolved = resolveLanguage(read.catalogue, chain);
         for (const m of resolved.problems) problem(file, `\`${marker.what}\`: ${m}`);
@@ -2697,7 +2770,7 @@ export function behaviourRows(file: string): BehaviourRow[] {
     if (!/^[A-Z]/.test(id.replace(/[`*]/g, ""))) continue;   // a continuation line, not a row
     out.push({
       id: id.replace(/[`*]/g, ""),
-      // `Who` is the actor the row is written for, and `personaCoverage` joins it to the people table, `01-purpose/05-people.md`.
+      // `Who` is the actor the row is written for, and `personaCoverage` joins it to the people table, `01-purpose/03-people.md`.
       who: cells[at("who")] ?? cells[at("actor")] ?? "",
       does: cells[at("does")] ?? cells[at("journey")] ?? "",
       tier: cells[at("tier")] ?? "—",
@@ -2960,7 +3033,7 @@ export function duplicateIds(repo: string): Finding[] {
  * idea, disagreeing about the same estate.
  *
  * **A check that cannot run says so.** An absent scan and an absent finding must never share a
- * verdict, so a seat with no ids and a repository with no `05-people.md` are each reported by name with the
+ * verdict, so a seat with no ids and a repository with no `03-people.md` are each reported by name with the
  * reason, rather than counted clean.
  *
  * **Every one of them ships SOFT.** An agent once read a rule off a buggy check and renamed a page to
@@ -2970,7 +3043,7 @@ export function duplicateIds(repo: string): Finding[] {
 /** A seat file that is neither a face nor the people table — the files the seats mirror. */
 export const isTopicFile = (p: string) => {
   const name = basename(p);
-  return name !== "README.md" && name !== "05-people.md";
+  return name !== "README.md" && name !== "03-people.md";
 };
 
 /** Every topic file under a seat, as paths relative to that seat. */
@@ -3103,7 +3176,7 @@ export function personaKey(value: string): string {
 }
 
 /** The page the people table lives on, inside the purpose seat. */
-export const PEOPLE_PAGE = "05-people.md";
+export const PEOPLE_PAGE = "03-people.md";
 /** The people page as a repository's docs name it, for the messages. */
 const PEOPLE_AT = `docs/${SEAT.purpose}/${PEOPLE_PAGE}`;
 
@@ -3116,7 +3189,7 @@ export interface PeopleRow {
   kind: string;
   /** The Group cell; `""` where there is none. */
   group: string;
-  /** A row whose Who cell links to another repository's `05-people.md`: it counts as a local row, and is never checked in reverse. */
+  /** A row whose Who cell links to another repository's `03-people.md`: it counts as a local row, and is never checked in reverse. */
   cited: boolean;
 }
 
@@ -3152,7 +3225,7 @@ export function peopleRows(file: string): PeopleRow[] {
         shown, key: personaKey(shown),
         kind: (cells[at("kind")] ?? "").replace(/[`*]/g, "").trim().toUpperCase(),
         group: at("group") < 0 ? "" : (cells[at("group")] ?? "").replace(/[`*]/g, "").trim(),
-        cited: !!link && /(?:^|\/)05-people\.md(?:#.*)?$/.test(link[1].trim()),
+        cited: !!link && /(?:^|\/)03-people\.md(?:#.*)?$/.test(link[1].trim()),
       });
     }
   }
@@ -3169,7 +3242,7 @@ export function personasIn(file: string): Map<string, string> {
 /**
  * Every `Who` resolves to the people table, and every role is named by a row.
  *
- * The table is `01-purpose/05-people.md`. The rule is `02-document.md`'s — *every `Who` resolves to one
+ * The table is `01-purpose/03-people.md`. The rule is `02-document.md`'s — *every `Who` resolves to one
  * people table, and a person is invented nowhere else*. It is anchored to the CELL, so a seat whose
  * rows carry no `Who` owes no people table: `spn-infra` and `spn-support-infra` write their rows as
  * `Observably · Where · Because`, with neither an id nor an actor, and there is nothing to compare.
@@ -3177,7 +3250,7 @@ export function personasIn(file: string): Map<string, string> {
  * **A `Who` is somebody who acts**, so it resolves only to a ROLE, PERSON or SYSTEM row, never an AUDIENCE
  * (an audience is a kind of person the product serves, with the job they come for). **A name is one row.**
  * **Every row has a Kind and a Group**, the Group being the repository's own family and never SaaS Plane's.
- * **A cited row**, whose Who cell links to another repository's `05-people.md`, counts as a local row
+ * **A cited row**, whose Who cell links to another repository's `03-people.md`, counts as a local row
  * and is skipped by the reverse check, which belongs to the level that owns the row.
  *
  * Both directions, because each is invisible to the other. A `Who` nobody declared is a person
@@ -3216,7 +3289,7 @@ export function personaCoverage(repo: string): Finding[] {
   const rows = peopleRows(people);
   if (!rows.length) {
     f.push({ check: "personas", grade: "SOFT", file: people,
-      message: "`05-people.md` is here and holds no people table, so nothing was compared — the table's header names `Kind`, `Who` and `Group`" });
+      message: "`03-people.md` is here and holds no people table, so nothing was compared — the table's header names `Kind`, `Who` and `Group`" });
     return f;
   }
 
@@ -3323,7 +3396,7 @@ export function gapReport(repo: string, workspace: string, asJson: boolean): num
     const key = [...sections.keys()].find((k) => k === folderKey(basename(dir)));
     return {
       domain: relative(constructsSeat, dir),
-      named: Boolean(key),
+      named: Boolean(key) || (existsSync(conceptFile) && namedByConcept(conceptDomains(conceptFile), dir)),
       has: walkFiles(dir, (p) => p.endsWith(".md") && basename(p) !== "README.md").length,
       owed: key ? sections.get(key)!.lines.length : 0,
     };

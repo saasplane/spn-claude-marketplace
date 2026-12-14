@@ -1,110 +1,78 @@
 # spn-claude-marketplace — Concept
 
-## Overview   `DRAFT`
+**Your agent session loads the SaaS Plane standards, instead of waiting for you to read them.**
 
-The public marketplace that delivers the instruments of the SaaS Plane agent. **The foundation states;
-this repository delivers.** Every rule here restates a chapter of the foundation book and adds none
-of its own — so what is genuinely this repository's is not the rules but the machinery: the code
-that reads them, the events it runs on, and the shape each instrument takes.
+The public Claude plugins that carry the SaaS Plane rules into your workspace.
 
-## Boundary   `DRAFT`
+This repository holds the plugins that deliver the SaaS Plane agent to a workspace: the hooks, skills, reference cards and briefs a Claude session loads. Read this page to see what it owns, what it refuses and which plugin to open. Each area below links to its own page.
 
-**What it owns.** The instruments themselves, as code and as files a runtime loads: the hooks that
-fire on an event, the tools somebody runs by name, the skills that carry a stage's steps, the refs
-that restate a chapter, and the agent briefs. It owns how one is shaped, what it may refuse, what it
-may never do, and how the set reaches a workspace.
+<!-- concept-note: A concept is the whole idea of a repository read at a glance, under RULE.DEVEX.WORKSPACE.080. Each section
+is one lead sentence, at most one small list, table or figure, and a link to the pocket that holds the depth: the Purpose
+pages, each plugin's overview and the guides. It may link to those pockets and to the outside world. Every section is
+DRAFT. For authors and agents only; a site never draws this note. -->
 
-**What it refuses.** Authoring a rule. A rule that is true of every repository belongs in the
-foundation book, and a copy here is a second source that will drift — which is why every file that
-carries one declares the chapter it restates, and a checker compares them.
+## Overview
 
-**Why it is public while the book is not.** An instrument is loaded by a runtime on your machine,
-so you have to be able to reach it without a grant. You cannot reach the book the same way, and that
-is the whole reason a ref restates a chapter instead of linking to one.
+The public marketplace that delivers the instruments of the SaaS Plane agent. **The foundation states; this repository delivers.** Every rule here restates a chapter of the foundation book and adds none of its own — so what is genuinely this repository's is not the rules but the machinery: the code that reads them, the events it runs on, and the shape each instrument takes.
 
-## Who it serves   `DRAFT`
+Read the three [Purpose](docs/01-purpose/README.md) pages for the whole story.
 
-If you are a **partner**, you hold this repository and not the book, so every citation you meet here
-names a chapter rather than linking to one. If you are a **builder**, you hold both, and the drift
-checker is yours: it is the only thing in the workspace that reads across the two trees, and you run
-it here, before you publish — `node packages/plugin-spn-devex/src/dist/cli.mjs restates check` (or
-`spn-devex restates check`, once installed), which reads the `spn-foundation` of the workspace it runs in
-and names it on its first line, or takes a book's path as the one argument.
+## Problem
 
-## Domains — The domains it holds   `DRAFT`
+A rule that lives only in a book chapter reaches nobody, because an agent session never opens the book.
 
-**This repository is a monorepo of plugins, so it divides by plugin.** A monorepo divides by the
-thing it holds many of, and what this one holds many of is Claude plugins for SaaS Plane. Each is a
-domain, with a subsection here and one folder of the same name in every *What* seat.
+Read [Problem](docs/01-purpose/01-why.md) for the gap and why this repository authors no rule of its own.
 
-| Domain | Ships | Instruments it carries |
-| --- | --- | --- |
-| **`spn-devex`** | the stack-agnostic plugin, loaded by every repository | all five kinds — plugins, hooks, skills, refs and agents |
-| **`spn-surface`** | the surface domain, stack-agnostic | what a person sees and touches: the Surface refs, the design skill and the guard over the Figma connector |
-| **`spn-apps`** | the apps domain, stack-agnostic with its stacks inside it | the model an application is built from, the platform a partner adopts, the rules a change must obey, and a parser per stack under `providers/` |
-| **`spn-infra`** | the estate plugin | one guard, plus the skills and refs that change an estate |
+## Vision
 
-### devex
+The standard arrives in the session itself, as hooks, skills and references a runtime loads.
 
-**The stack-agnostic plugin, and the one every repository loads.** It holds what is true of every plugin: what an instrument of each of the five kinds is, the events a hook may run on, the grades it may return, and how the set a workspace loads is derived from that workspace's own claim.
+Read [What you get](docs/01-purpose/04-what.md) for what a marketplace changes.
 
-**A grammar shared by all four lives here, and the domain plugins restate none of it.**
-The same hook grammar governs a check here and one in `spn-apps`, so a question about *what a
-hook is* has one answer and one place: `spn-devex`'s hook set. A domain plugin's chapter says what its
-own checks decide, never what a check is.
+## The Way
 
-**That is what keeps the division by plugin from splitting one concept across four plugins.**
-Dividing by delivery has one risk: a reader with a general question, such as *what is a hook?*, might
-have to guess which plugin answers it. That risk does not arise here. A general answer is never in a
-domain plugin; it is in the one every repository loads — for the hook, in
-[`spn-devex`'s hooks construct](docs/02-constructs/01-devex/02-hooks.md).
+This repository works the SaaS Plane Way as the foundation states it, and does not narrow it.
 
-#### The five instrument kinds are a shape, not a seat
+Read [The Way](https://foundation.saasplane.ai/purpose/how).
 
-**Plugin · hook · skill · ref · agent are what an instrument can be**, and every one of them is
-defined once, in `spn-devex`. They are a vocabulary the four domains are written in rather than a
-division of the tree — which is why you will find *the hook set* as a chapter under `spn-devex` and
-never as a folder of its own.
+## Approach
 
-### surface
+It restates the book as installable instruments, and it holds a boundary.
 
-**The stack-agnostic plugin for what a person sees and touches.** It holds the Surface refs (the standards of content and interaction, the patterns, the names, and the design system with its library and its delivery), the specs a page starts from, the `design` skill that states a page as a tree of named blocks, and the one guard that reads a script before the Figma connector runs it. A different act needs different instructions, and drawing a page is not wiring a web module, so it is a plugin of its own beside `spn-apps`.
+- Five kinds of instrument: plugins, hooks, skills, references and agents.
+- It owns the instruments, how one is shaped, what it may refuse, and how the set reaches a workspace.
+- It refuses to author a rule: a rule true of every repository belongs in the foundation book.
+- It is public because a runtime loads an instrument on your machine, with no grant.
+- It declares a world with no stack, so a tool run here must tolerate the absence of nodes.
 
-**It names no stack.** What only a stack can say, how a block is built in TypeScript and where a web module's files sit, stays in `spn-apps`, and a Surface ref points at it by name.
+Read [Approach](docs/01-purpose/04-what.md) for the three plugins, the five kinds and what it refuses to be.
 
-### apps
+## People
 
-**The TypeScript domain plugin.** It holds what only a stack can say: a check whose rule is true of one stack and nowhere else, a tool over that stack's own register, and
-the skills that can only be said in its own words. **A skill that is stack-agnostic stays in
-`spn-devex` and reaches a concrete step through a ref here**, rather than being copied.
+Two kinds of reader consume it, and only one is a person: the developer and the `spnutils` CLI that installs the set.
 
-### infra
+Read [People](docs/01-purpose/03-people.md) for the builder, the partner and who it is not for.
 
-**The estate plugin** holds what changes an estate: one shell script standing between an estate edit and the file it would write, the skills that change
-what an estate is, and the estate's own vocabulary restated for a reader who may never open the
-book.
+## Goals
 
-## Declared world — The world it declares   `DRAFT`
+A restated rule never drifts from its chapter, and a checker compares every file that carries one against the book.
 
-**This repository declares `CLAUDE_MARKETPLACE` in `sprepo.json`, which is a world with no stack in it.** A
-manifest declares which world a repository belongs to — `FOUNDATION`, `WORKSPACE`, `DEVEX`, `APPS`, `INFRA` or `CLAUDE_MARKETPLACE` —
-and a plugin marketplace is the last of those: it ships no application, no package a service depends
-on, and no estate declaration, and it loads `spn-devex` and `spn-product` and no stack plugin. It holds one docs tree and no nodes at all, so the `apps` and `infra`
-commands refuse it by name. It keeps its name beside the world: a partner may add `<org>-claude-marketplace` of its own.
+Read [Problem](docs/01-purpose/01-why.md) for why authoring no rule keeps it true.
 
-So a tool you run here must tolerate the absence of nodes rather than refuse the repository, and if
-one refuses you, that is the tool's defect and not this repository's. **A tool finds a docs tree by
-the `docs/` folder on disk, never by what a manifest declares** (`Q107`, 2026-09-20).
+## Domains
 
-## `packages/` is source   `DRAFT`
+This repository is a monorepo of plugins, so it divides by plugin.
 
-The capabilities seat is one chapter per construct, inside the one folder named for the plugin that
-ships it — `01-devex/plugin-spn-devex/`, `02-surface/plugin-spn-surface/`, `03-apps/plugin-spn-apps/`, `04-infra/plugin-spn-infra/`. Here the package **is**
-the plugin, so the domain holds exactly one such folder rather than one document per source folder.
-When you add a checker and write no chapter for it, you have added a surface nobody documented, and
-invariant 4 is what tells you so.
+```cards
+spn-devex | the stack-agnostic plugin every repository loads | docs/02-constructs/01-devex/README.md
+spn-surface | what a person sees and touches: the surface references and the design skill | docs/02-constructs/02-surface/README.md
+spn-apps | the model an application is built from, with a parser per stack | docs/02-constructs/03-apps/README.md
+spn-infra | the estate plugin: one guard, plus the skills that change an estate | docs/02-constructs/04-infra/README.md
+```
 
-**What the book covers and what it does not.** The book names a checker under `packages/` only where
-one of its rules cites that checker. Four checkers are not named in the book at all:
-`contract-cycle`, `prose-triage`, `restate-drift` and `partner-shape`. Naming is not documenting: the rule belongs to the book and the
-implementation belongs here.
+## Start here
+
+Install the plugins first, then run the hook tests.
+
+Read [Install the plugins](content/guides/pages/set-up/01-install-the-plugins.md), [Run the hook tests](content/guides/pages/prove/02-run-the-hooks-tests.md) and the [book's map](docs/README.md).
+

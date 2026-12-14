@@ -1,0 +1,143 @@
+{
+  "entries": [
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "Marketplace guides",
+      "summary": "The tasks somebody follows against these plugins: putting them into a workspace, and running the suites that prove them.",
+      "keywords": []
+    },
+    {
+      "pageCode": "RUN_THE_HOOKS_TESTS",
+      "path": "/prove/run-the-hooks-tests",
+      "title": "Run the Suites",
+      "summary": "Run the plugins' own suites over the source, and read the behaviour cells a run is allowed to write.",
+      "keywords": [
+        "tests",
+        "hooks",
+        "suites",
+        "behaviours"
+      ]
+    },
+    {
+      "pageCode": "RUN_THE_HOOKS_TESTS",
+      "path": "/prove/run-the-hooks-tests",
+      "title": "Whole set — Run the whole set",
+      "summary": "Run the Suites",
+      "keywords": [],
+      "anchor": "whole-set-run-the-whole-set"
+    },
+    {
+      "pageCode": "RUN_THE_HOOKS_TESTS",
+      "path": "/prove/run-the-hooks-tests",
+      "title": "Run one suite",
+      "summary": "Run the Suites",
+      "keywords": [],
+      "anchor": "run-one-suite"
+    },
+    {
+      "pageCode": "RUN_THE_HOOKS_TESTS",
+      "path": "/prove/run-the-hooks-tests",
+      "title": "Reading results — Read the result honestly",
+      "summary": "Run the Suites",
+      "keywords": [],
+      "anchor": "reading-results-read-the-result-honestly"
+    },
+    {
+      "pageCode": "RUN_THE_HOOKS_TESTS",
+      "path": "/prove/run-the-hooks-tests",
+      "title": "Run record — What a run writes down",
+      "summary": "Run the Suites",
+      "keywords": [],
+      "anchor": "run-record-what-a-run-writes-down"
+    },
+    {
+      "pageCode": "RUN_THE_HOOKS_TESTS",
+      "path": "/prove/run-the-hooks-tests",
+      "title": "Writing the rows",
+      "summary": "Run the Suites",
+      "keywords": [],
+      "anchor": "writing-the-rows"
+    },
+    {
+      "pageCode": "RUN_THE_HOOKS_TESTS",
+      "path": "/prove/run-the-hooks-tests",
+      "title": "Row standing — Where the rows stand today",
+      "summary": "Run the Suites",
+      "keywords": [],
+      "anchor": "row-standing-where-the-rows-stand-today"
+    },
+    {
+      "pageCode": "INSTALL_THE_PLUGINS",
+      "path": "/set-up/install-the-plugins",
+      "title": "Install the Plugins",
+      "summary": "Put the plugin set into a workspace from a directory or from git, refresh it so the installed bytes are replaced, and prove which version a session is running.",
+      "keywords": [
+        "install",
+        "plugins",
+        "marketplace",
+        "agent-sync",
+        "scope",
+        "cache",
+        "refresh",
+        "verify"
+      ]
+    },
+    {
+      "pageCode": "INSTALL_THE_PLUGINS",
+      "path": "/set-up/install-the-plugins",
+      "title": "Step 1 — Install source — know which source you are installing from",
+      "summary": "Install the Plugins",
+      "keywords": [],
+      "anchor": "step-1-install-source-know-which-source-you-are-installing-from"
+    },
+    {
+      "pageCode": "INSTALL_THE_PLUGINS",
+      "path": "/set-up/install-the-plugins",
+      "title": "Step 2 — Marketplace — register the marketplace, once",
+      "summary": "Install the Plugins",
+      "keywords": [],
+      "anchor": "step-2-marketplace-register-the-marketplace-once"
+    },
+    {
+      "pageCode": "INSTALL_THE_PLUGINS",
+      "path": "/set-up/install-the-plugins",
+      "title": "Step 3 — Declared plugins — install what the repository declares",
+      "summary": "Install the Plugins",
+      "keywords": [],
+      "anchor": "step-3-declared-plugins-install-what-the-repository-declares"
+    },
+    {
+      "pageCode": "INSTALL_THE_PLUGINS",
+      "path": "/set-up/install-the-plugins",
+      "title": "Doing it by hand",
+      "summary": "Install the Plugins",
+      "keywords": [],
+      "anchor": "doing-it-by-hand"
+    },
+    {
+      "pageCode": "INSTALL_THE_PLUGINS",
+      "path": "/set-up/install-the-plugins",
+      "title": "The traps",
+      "summary": "Install the Plugins",
+      "keywords": [],
+      "anchor": "the-traps"
+    },
+    {
+      "pageCode": "INSTALL_THE_PLUGINS",
+      "path": "/set-up/install-the-plugins",
+      "title": "Step 4 — prove it loaded",
+      "summary": "Install the Plugins",
+      "keywords": [],
+      "anchor": "step-4-prove-it-loaded"
+    },
+    {
+      "pageCode": "INSTALL_THE_PLUGINS",
+      "path": "/set-up/install-the-plugins",
+      "title": "Step 5 — Fresh window — take a fresh window",
+      "summary": "Install the Plugins",
+      "keywords": [],
+      "anchor": "step-5-fresh-window-take-a-fresh-window"
+    }
+  ]
+}

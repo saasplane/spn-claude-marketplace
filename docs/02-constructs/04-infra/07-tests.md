@@ -109,10 +109,10 @@ There is no `integration/` folder and no `setup/` folder. Nothing runs at that t
 
 `unit/t-dist-current.mjs` and `unit/t-bundle-parity.mjs` sit at the tree's root rather than under any one mirror, because each proves a property of the whole plugin:
 
-```catalog layout=LIST
-`unit/t-dist-current.mjs` | recomputes a bundle's declared sources against the banner esbuild wrote into it
-`unit/t-bundle-parity.mjs` | runs a recorded payload through the source and through the committed bundle and asserts the two agree
-```
+:::records{view=rows}
+- **`unit/t-dist-current.mjs`** — recomputes a bundle's declared sources against the banner esbuild wrote into it
+- **`unit/t-bundle-parity.mjs`** — runs a recorded payload through the source and through the committed bundle and asserts the two agree
+:::
 
 Both call the one shared harness the foundation's plugins realization states, `packages/plugin-support-lib/tests/helpers/`, so the build and the check can never quietly disagree. This plugin ships no `commands/`, but `hooks.json` still runs a built `dist/events/pretooluse.mjs`, so it owes both cases exactly as its two siblings do.
 

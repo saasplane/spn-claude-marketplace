@@ -25,11 +25,28 @@ export function layoutFor(category: string, kind: string, layouts: string[]): st
 
 const generic = (kind: CatKind): Tree => sec([feat({ title: kind.title, description: sentence(kind.description), type: "MEDIA_BOTTOM", media: art(slot(`${kind.title}, as the catalogue describes it`, "16:5")) })]);
 
+// A language may hold no words a section reads, such as a site with no quotes or no people yet (MKT.SCRIPTS.743). The
+// section then stands as planned and says so, it is named on the error stream, and every other page is still written.
+const WORDLESS = "The language's samples hold no words this section reads yet, so it stands as planned.";
+function drawWithWords(label: string, draw: () => Tree | null): { node: Tree | null; wordless: boolean } {
+  try {
+    return { node: draw(), wordless: false };
+  } catch (error) {
+    if (!(error instanceof TypeError)) throw error;
+    process.stderr.write(`samples: ${label} stands as planned, as the language's samples hold no words it reads\n`);
+    return { node: null, wordless: true };
+  }
+}
+const wordlessEntry = (kind: CatKind, one: CatCase | undefined, label: string): Entry => ({ kind: kind.title, case: one ? words(one.code) : "", note: `${noteOf(kind, one)} ${WORDLESS}`, node: plannedSection(kind.title, WORDLESS, label), planned: true });
+
 /** One section of a kind in one case: its recipe, or the kind drawn from its description where the language holds none, or the planned mark. */
 export function containerEntry(kind: CatKind, one: CatCase | undefined, b: Brief): Entry {
   const planned = kind.status !== "BUILT" || (one !== undefined && one.status !== undefined && one.status !== "BUILT");
-  const recipe = planned ? null : siteContainer(kind.code, one?.code ?? "", b);
-  const node = recipe ?? (planned ? plannedSection(kind.title, sentence(one?.when ?? kind.description), `${kind.title}${one ? `, ${words(one.code)}` : ""}`) : generic(kind));
+  const label = `${kind.title}${one ? `, ${words(one.code)}` : ""}`;
+  const drawn = planned ? { node: null, wordless: false } : drawWithWords(label, () => siteContainer(kind.code, one?.code ?? "", b));
+  if (drawn.wordless) return wordlessEntry(kind, one, label);
+  const recipe = drawn.node;
+  const node = recipe ?? (planned ? plannedSection(kind.title, sentence(one?.when ?? kind.description), label) : generic(kind));
   return { kind: kind.title, case: one ? words(one.code) : "", note: planned ? noteOf(kind, one) : recipe ? noteOf(kind, one) : `${noteOf(kind, one)} Drawn from the kind's description.`, node, planned };
 }
 
@@ -104,9 +121,11 @@ export function sitePages(category: string, cat: Record<string, CatKind[]>, b: B
     const entries: Entry[] = [];
     for (const k of kinds) for (const one of casesOf(k)) {
       const planned = k.status !== "BUILT" || (one !== undefined && one.status !== undefined && one.status !== "BUILT");
-      const node = planned ? null : siteWidget(k.code, one?.code ?? "", b);
       const label = `${k.title}${one ? ` · ${words(one.code)}` : ""}`;
+      const drawn = planned ? { node: null, wordless: false } : drawWithWords(label, () => siteWidget(k.code, one?.code ?? "", b));
       entries.push(headingEntry(label, siteHeading(label)));
+      if (drawn.wordless) { entries.push(wordlessEntry(k, one, label)); continue; }
+      const node = drawn.node;
       entries.push({ kind: k.title, case: one ? words(one.code) : "", note: node ? noteOf(k, one) : planned ? noteOf(k, one) : `${noteOf(k, one)} Drawn from the kind's description.`, node: node ?? (planned ? plannedSection(k.title, sentence(one?.when ?? k.description), label) : generic(k)), planned });
     }
     pages.push({ file: familyFile(folders.base, "WIDGETS", at + 1, family), title: familyTitle(family), category, part: "WIDGETS", kinds: kinds.map((k) => k.code), entries, ask: `The ${familyTitle(family).toLowerCase()} widgets, every kind and case at once, each in its home section.`, layout: usual });

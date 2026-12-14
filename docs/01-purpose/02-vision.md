@@ -1,25 +1,21 @@
 <!-- spn:doc
 {
-  "id": "spn-claude-marketplace-vision",
-  "title": "The Vision for spn-claude-marketplace",
-  "lenses": ["LEAD", "ARCHITECT", "SERVER_DEV", "WEB_DEV", "QA", "INFRA", "TRUST", "PARTNER"],
-  "status": "DONE",
-  "summary": "What is true once the standards reach every session: a window opens already knowing them, a write that breaks one is answered before it lands, and a partner holds the same instruments a builder does.",
-  "keywords": ["purpose","vision","plugins","session","partner"]
+  "id": "spn-claude-marketplace-purpose-vision",
+  "title": "Vision",
+  "lenses": ["LEAD", "PRODUCT", "ARCHITECT"],
+  "status": "PLANNING",
+  "summary": "What is true once the problem is solved? For the marketplace this is read in the foundation's Vision page.",
+  "keywords": ["purpose", "vision"]
 }
 -->
 
-# The Vision for spn-claude-marketplace
+# Vision
 
-`For: Engineering leader · Architect · Backend developer · Web developer · Quality engineer · DevOps / SRE · DevSecOps / Security · Partner / integrator` · `Status: ✅ DONE`
+`For: Engineering leader · Product manager · Architect` · `Status: 🔮 PLANNING`
 
-## Overview
-
-What is true once this repository's slice is solved? Every agent session in a SaaS Plane workspace already knows the standards when its window opens: a write that breaks a rule is answered before it lands, a skill brings its own steps with the task, and a partner outside the team holds the same instruments a builder does.
-
-The repository's vision serves the foundation's: [What SaaS Plane Makes True](https://foundation.saasplane.ai/purpose/vision), whose source is `spn-foundation/docs/01-purpose/02-vision.md`.
+What is true once the problem is solved? the marketplace states no vision of its own yet. It follows the foundation's: read [Vision](https://github.com/saasplane/spn-foundation/blob/HEAD/docs/01-purpose/02-vision.md) there. What this repository adds on top is stated in [the problem](01-why.md), [what it gives you](04-what.md) and [who it is for](03-people.md).
 
 ---
 
 <!-- book-nav -->
-📖 ← [problem](01-problem.md) · ↑ [purpose](README.md) · [way](03-way.md) →
+📖 ← [why](01-why.md) · ↑ [purpose](README.md) · [people](03-people.md) →

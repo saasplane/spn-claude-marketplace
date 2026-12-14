@@ -74,6 +74,14 @@
 
 **A sweep is a report, run before a major release or when a lead asks, never per change** (`RULE.DEVEX.AGENT.101` · MUST · skill:spn-devex/report). Each lens file names its sweep.
 
+## The challenge round
+
+**A proposal is read once by someone who did not write it, before you see it.** A proposal with one sign of complexity or more goes to one fresh panel before you see it. The panel is given the problem and the nearest constructs, and it answers first. Then it reads the draft and tries to reject it, starting from the cut test: *which layer could go with nothing failing?* It is never told the agent's goal, because a reviewer who knows the goal reads the draft to confirm it. A second round runs only if the first round changed the shape. The `spn-panel` agent's challenge mode is this reader.
+
+**Before any card is raised, at any number of signs, the agent asks itself one more question: does what you have already said in this exchange answer it?** Where it does, the agent records the answer with your words quoted and raises no card, and the check that stops a reply for lacking a whole card accepts that record. A question you answered once is not asked again.
+
+**How much second look a piece of work gets follows its problem and what it affects.** The self-check and the book's checks on the files written are cheap and always run. A fresh challenger runs only where the choice crosses a repository, changes what a partner builds on, or sets a pattern, because that is where doing it over costs most. The reply shows one line for each round.
+
 ## What a window carries, and when
 
 **A window always carries only the index — the way and the ask router, one line each — and reads one lens file for one task** (`RULE.DEVEX.AGENT.102` · MUST · check:orientation).

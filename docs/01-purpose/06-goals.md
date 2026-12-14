@@ -1,25 +1,21 @@
 <!-- spn:doc
 {
-  "id": "spn-claude-marketplace-goals",
-  "title": "How We Know spn-claude-marketplace Works",
-  "lenses": ["LEAD", "ARCHITECT", "SERVER_DEV", "WEB_DEV", "QA", "INFRA", "TRUST", "PARTNER"],
-  "status": "DONE",
-  "summary": "How we know the marketplace works: each behaviour row cites the test that proves it, every restatement names its chapter and passes the drift check, and the installed copy matches the source file by file.",
-  "keywords": ["purpose","goals","proof","drift","install"]
+  "id": "spn-claude-marketplace-purpose-goals",
+  "title": "Goals",
+  "lenses": ["LEAD", "PRODUCT", "ARCHITECT"],
+  "status": "PLANNING",
+  "summary": "How do we know it works? For the marketplace this is read in the foundation's Goals page.",
+  "keywords": ["purpose", "goals"]
 }
 -->
 
-# How We Know spn-claude-marketplace Works
+# Goals
 
-`For: Engineering leader · Architect · Backend developer · Web developer · Quality engineer · DevOps / SRE · DevSecOps / Security · Partner / integrator` · `Status: ✅ DONE`
+`For: Engineering leader · Product manager · Architect` · `Status: 🔮 PLANNING`
 
-## Overview
-
-How do we know this repository works? Each behaviour row cites the test that proves it, every file that restates a rule names its chapter and passes the drift check against the book, and the installed copy in a workspace matches this checkout file by file.
-
-The goals serve the foundation's: [How We Know It Works](https://foundation.saasplane.ai/purpose/goals), whose source is `spn-foundation/docs/01-purpose/06-goals.md`.
+How do we know it works? the marketplace states no goals of its own yet. It follows the foundation's: read [Goals](https://github.com/saasplane/spn-foundation/blob/HEAD/docs/01-purpose/06-goals.md) there. What this repository adds on top is stated in [the problem](01-why.md), [what it gives you](04-what.md) and [who it is for](03-people.md).
 
 ---
 
 <!-- book-nav -->
-📖 ← [people](05-people.md) · ↑ [purpose](README.md) · [constructs](../02-constructs/README.md) →
+📖 ← [how](05-how.md) · ↑ [purpose](README.md) · [constructs](../02-constructs/README.md) →

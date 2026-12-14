@@ -3,19 +3,15 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
-      "seen": "27890173"
+      "seen": "8ebca29b"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
-      "seen": "20d0751a"
-    },
-    {
-      "path": "spn-foundation/docs/05-guides/README.md",
-      "seen": "415ebff3"
+      "seen": "239aba5e"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "21d5f0db"
+      "seen": "74fef39c"
     }
   ]
 }
@@ -23,7 +19,7 @@
 
 # Bootstrap — Empty Folder to First Feature
 
-**Source of truth:** the foundation's `02-constructs/01-devex/01-function/01-bootstrap.md` and `04-capabilities/01-devex/01-function/01-bootstrap.md` for the stage, the guides seat (`docs/05-guides/`) for the walk itself, and `04-capabilities/01-devex/03-utils/01-spnutils/01-utils.md` for `workspace init <name>`. This file restates them for use inside a wired workspace and adds nothing; where the two disagree, the book wins and this file is regenerated.
+**Source of truth:** the foundation's `02-constructs/01-devex/01-function/01-bootstrap.md` and `04-capabilities/01-devex/01-function/01-bootstrap.md` for the stage, the foundation's guide site (`content/guides/`) for the walk itself, and `04-capabilities/01-devex/03-utils/01-spnutils/01-utils.md` for `workspace init <name>`. This file restates them for use inside a wired workspace and adds nothing; where the two disagree, the book wins and this file is regenerated.
 
 Follow this walk from an empty folder to one sample platform answering on the laptop, then a first feature in flight. Every step names the command or skill that carries it; statuses are honest — ✅ runs today, 🚧 the step works but by hand, or with the agent improvising more than it should. No cloud account is needed: AWS is only for standing environments in the cloud, and that walk comes later.
 

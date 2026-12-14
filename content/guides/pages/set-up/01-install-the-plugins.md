@@ -1,11 +1,18 @@
-<!-- spn:doc
+<!-- spn:page
 {
-  "id": "spn-claude-marketplace-install-the-plugins",
+  "mtype": "TOPIC",
   "title": "Install the Plugins",
-  "lenses": ["SERVER_DEV", "WEB_DEV", "ARCHITECT", "INFRA"],
-  "status": "DONE",
-  "summary": "Putting the plugin set into a workspace from a directory or from git, the refresh that actually replaces the installed bytes, and the checks that tell you which version a session is really running.",
-  "keywords": ["install", "plugins", "marketplace", "agent-sync", "scope", "cache", "refresh", "verify"]
+  "description": "Put the plugin set into a workspace from a directory or from git, refresh it so the installed bytes are replaced, and prove which version a session is running.",
+  "keywords": [
+    "install",
+    "plugins",
+    "marketplace",
+    "agent-sync",
+    "scope",
+    "cache",
+    "refresh",
+    "verify"
+  ]
 }
 -->
 
@@ -171,8 +178,3 @@ The order is load-bearing, and reversing it costs you a second reload:
 4. one fresh window.
 
 All three of the things step 3 writes are read when a session starts. A window opened before it loads the previous generation, and a half-reloaded session is one where you cannot tell which surface answered you.
-
----
-
-<!-- book-nav -->
-📖 ← [guides](README.md) · ↑ [guides](README.md) · [run the hooks tests](02-run-the-hooks-tests.md) →

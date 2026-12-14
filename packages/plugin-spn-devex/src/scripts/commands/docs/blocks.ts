@@ -48,7 +48,7 @@ export function unitsOf(text: string): Unit[] {
   const close = (at: number) => {
     if (current.prose.length || current.blocks.length) {
       current.to = skipped + at;
-      for (const [, message] of blockFit([`## ${current.path.join(" › ")}`, ...raw].join("\n"), false, "seat")) current.hints.push(message);
+      for (const [, message] of blockFit([`## ${current.path.join(" › ")}`, ...raw].join("\n"), false, "seat")) current.hints.push(message.replace(/^line \d+: /, ""));
       units.push(current);
     }
   };
@@ -70,6 +70,17 @@ export function unitsOf(text: string): Unit[] {
       while (at + 1 < lines.length && !lines[at + 1].trim().startsWith(fence[1])) { at += 1; raw.push(lines[at]); }
       if (at + 1 < lines.length) { at += 1; raw.push(lines[at]); }
       current.blocks.push({ kind: "fence", from: skipped + start + 1, to: skipped + at + 1, detail: fence[2] || "no language" });
+      continue;
+    }
+    // A colon container is one block of its own: the bullets inside it are its records, not a list of the page.
+    const container = /^(:{3,})\s*([A-Za-z][\w-]*)/.exec(line.trim());
+    if (container) {
+      const start = at;
+      raw.push(line);
+      const closer = new RegExp(`^:{${container[1].length}}\\s*$`);
+      while (at + 1 < lines.length && !closer.test(lines[at + 1].trim())) { at += 1; raw.push(lines[at]); }
+      if (at + 1 < lines.length) { at += 1; raw.push(lines[at]); }
+      current.blocks.push({ kind: "fence", from: skipped + start + 1, to: skipped + at + 1, detail: `container ${container[2]}` });
       continue;
     }
     const heading = /^(#{1,6})\s+(.*\S)\s*$/.exec(line);

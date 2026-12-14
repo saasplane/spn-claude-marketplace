@@ -11,7 +11,7 @@ description: Review the pages of a site or an app that exist. Use when the user 
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "d4e2fa97"
+      "seen": "96d9c685"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",

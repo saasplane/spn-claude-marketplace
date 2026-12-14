@@ -102,11 +102,11 @@ A rule that throws is skipped. When a subject refuses, the dispatcher prints the
 
 ### Three folders — three folders, and what decides which one a file goes in
 
-```catalog layout=LIST
-`events/` | what the wiring calls, and there is one such file because there is one wired moment
-`checks/` | the gate, which knows which subjects exist and how to reach a provider's parse of each
-`lib/` | everything more than one of them needs: the rule bodies, the event shape, the timing recorder
-```
+:::records{view=rows}
+- **`events/`** — what the wiring calls, and there is one such file because there is one wired moment
+- **`checks/`** — the gate, which knows which subjects exist and how to reach a provider's parse of each
+- **`lib/`** — everything more than one of them needs: the rule bodies, the event shape, the timing recorder
+:::
 
 **The axis is what the file is for, not what it is about**, which is why a rule about secrets and a rule about built output sit side by side.
 

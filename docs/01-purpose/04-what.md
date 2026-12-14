@@ -1,6 +1,6 @@
 <!-- spn:doc
 {
-  "id": "spn-claude-marketplace-approach",
+  "id": "spn-claude-marketplace-what",
   "title": "What You Get",
   "lenses": ["LEAD", "ARCHITECT", "SERVER_DEV", "WEB_DEV", "QA", "INFRA", "TRUST", "PARTNER"],
   "status": "DONE",
@@ -12,11 +12,6 @@
 # What You Get
 
 `For: Engineering leader · Architect · Backend developer · Web developer · Quality engineer · DevOps / SRE · DevSecOps / Security · Partner / integrator` · `Status: ✅ DONE`
-
-## Overview
-
-How does this repository solve the problem? It ships the way of working as four plugins a repository loads by what it declares, each made of five kinds of instrument, and it is both the source and the marketplace, so publishing it is pushing it. This page holds the plugins, the instruments, what the repository refuses to be, and how a change reaches you.
-
 
 **The way of working, installable.** This repository is both the source and the marketplace, so publishing it is pushing it. There is no build step between the two. What you install is what you can read here, folder for folder.
 
@@ -60,11 +55,40 @@ Each boundary below exists because crossing it would make something else here un
 
 A change here is four moves: edit, install, sync, fresh window. A hook script is live on its next run, and everything else waits for the install — so an edit on disk and a change in behaviour are two different events, and the version field is what tells them apart.
 
-The tasks you actually perform are written up as guides: [installing the plugins](../05-guides/01-install-the-plugins.md) and [running the suites](../05-guides/02-run-the-hooks-tests.md).
+The tasks you actually perform are written up as guides: [installing the plugins](../../content/guides/pages/set-up/01-install-the-plugins.md) and [running the suites](../../content/guides/pages/prove/02-run-the-hooks-tests.md).
 
-Who all of this is for, and who acts in it, is the next page: [Who it's for](05-people.md).
+Who all of this is for, and who else consumes it, is the next page: [Who it's for](03-people.md).
+
+## From the concept: Boundary
+
+**What it owns.** The instruments themselves, as code and as files a runtime loads: the hooks that
+fire on an event, the tools somebody runs by name, the skills that carry a stage's steps, the refs
+that restate a chapter, and the agent briefs. It owns how one is shaped, what it may refuse, what it
+may never do, and how the set reaches a workspace.
+
+**What it refuses.** Authoring a rule. A rule that is true of every repository belongs in the
+foundation book, and a copy here is a second source that will drift — which is why every file that
+carries one declares the chapter it restates, and a checker compares them.
+
+**Why it is public while the book is not.** An instrument is loaded by a runtime on your machine,
+so you have to be able to reach it without a grant. You cannot reach the book the same way, and that
+is the whole reason a ref restates a chapter instead of linking to one.
+
+
+## From the concept: Declared world — The world it declares
+
+**This repository declares `CLAUDE_MARKETPLACE` in `sprepo.json`, which is a world with no stack in it.** A
+manifest declares which world a repository belongs to — `FOUNDATION`, `WORKSPACE`, `DEVEX`, `APPS`, `INFRA` or `CLAUDE_MARKETPLACE` —
+and a plugin marketplace is the last of those: it ships no application, no package a service depends
+on, and no estate declaration, and it loads `spn-devex` and `spn-product` and no stack plugin. It holds one docs tree and no nodes at all, so the `apps` and `infra`
+commands refuse it by name. It keeps its name beside the world: a partner may add `<org>-claude-marketplace` of its own.
+
+So a tool you run here must tolerate the absence of nodes rather than refuse the repository, and if
+one refuses you, that is the tool's defect and not this repository's. **A tool finds a docs tree by
+the `docs/` folder on disk, never by what a manifest declares** (`Q107`, 2026-09-20).
+
 
 ---
 
 <!-- book-nav -->
-📖 ← [way](03-way.md) · ↑ [purpose](README.md) · [people](05-people.md) →
+📖 ← [people](03-people.md) · ↑ [purpose](README.md) · [how](05-how.md) →

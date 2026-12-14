@@ -59,7 +59,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The agent loads what the work needs",
-      "seen": "8afe8c0e"
+      "seen": "368887a2"
     }
   ]
 }
@@ -384,6 +384,23 @@ creating a workstream is always the developer's decision.
 **A correction is fixed in the map or the reference in the work that found it.** When you correct a proposal for something the book, the code or a saved review already answered, the agent logs the correction, names the map row or reference that should have held it, and amends that place before it goes on. A rule you change reaches the references through the restate drift check, which already exists.
 
 **Your corrections are the measure.** The count of corrections you make on a proposal for something already answered is what shows whether the agent loads what it needs, and a machinery count does not. A reply that adds a rule where the agent was not looking when the mistake was made is not an improvement until the count falls.
+
+**Each kind of work states what an idea unfolds into, from the top down, and where each level is named.** The work map's row for a kind carries an *Unfolds into* column. A level names the chapter whose rule names it and never restates that rule, so the agent opens the chapter instead of guessing a shape.
+
+| Kind of work | An idea unfolds into | Where each level is named |
+| --- | --- | --- |
+| workspace | organization → product area → domain → person → promise | the docs tree, § Products as areas |
+| repository | workspace → repository kind → node → project | the repositories construct |
+| docs | repository → seat → domain → construct → section → block | the docs tree and the blocks chapter |
+| code | repository → project → module → layer → file → symbol | the app shape |
+| tests | behaviour → tier → case titled with its id | the tests chapter |
+| estate | organization → platform → environment → row | the estate shape |
+| Figma | library → page → component set → variant → property | the design library |
+| artifact site | docs → site → page kind → section → block | the docs site map, drawn from the seats by one map |
+
+**How much second look a piece of work gets follows its problem and what it affects, and it is the same for a discussion, docs and code.** The self-check against your own words in the exchange and the book's checks on the files written are cheap, so they always run. A fresh challenger runs only where the choice crosses a repository, changes what a partner builds on, or sets a pattern, because that is where doing the work over costs most. The core of a kind is done right to the end, and its periphery follows.
+
+**Where a domain chapter states the shape of a kind, the agent follows that shape whole and says which chapter it followed.** The shapes already stated are the docs seats, a module's layers, the estate's nodes, the Surface levels and the Figma library. Where no chapter states a shape, the agent organizes by one default drawn from the book's ways: structure before content, one home for each thing, dependencies one way, and names that carry meaning. It divides by what the thing holds many of. One level holds one kind of thing. It groups what changes and releases together, and it names each level by what it is, from the closed vocabulary. It goes one level deeper only when a group holds more than can be read as one, or gains a second reason to change. And it proposes a new kind's shape for the book, rather than inventing it twice.
 
 **Before a panel weighs the options, it is asked whether the premise is true and what would make the question unnecessary.** An option chosen well over a false premise is still wrong, so the premise question comes first and the options second.
 

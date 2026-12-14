@@ -29,7 +29,7 @@ const filesUnder = (folder) => {
 
 console.log("=== the plugin's templates are the book's, byte for byte");
 {
-  const book = findBook(undefined, CHECKOUT);
+  const book = findBook(process.env.SPN_BOOK || undefined, CHECKOUT);
   if (book === null) ok("[MKT.SCRIPTS.407] no book beside this checkout: the plugin's copy is what is committed, and there is nothing to compare", true);
   else {
     const from = join(book, BOOK_TEMPLATES);
@@ -54,8 +54,11 @@ console.log("\n=== the templates are laid out by where the made file lives, and 
 {
   const files = filesUnder(COPY).filter((file) => file !== "README.md");
   const folders = new Set(files.map((file) => file.split(/[\\/]/)[0]));
-  ok("[MKT.SCRIPTS.407] the folders are artifacts, docs, plugin, surface and workstream, and the old pages, seat-files and agent folders are gone",
-    [...folders].sort().join() === "artifacts,docs,plugin,surface,workstream" && files.some((file) => file.startsWith(join("artifacts", "docs"))) && files.some((file) => file.startsWith(join("docs", "pages"))) && files.some((file) => file.startsWith(join("docs", "constructs"))), [...folders].join());
+  // THE FOLDERS ARE THE BOOK'S TEMPLATE FOLDERS: artifacts (the Markdown pages of a site), docs, plugin, surface and workstream. The old pages,
+  // seat-files and agent folders are gone.
+  const bookFolders = ["artifacts", "docs", "plugin", "surface", "workstream"];
+  ok("[MKT.SCRIPTS.407] the folders are the book's template folders (artifacts, docs, plugin, surface and workstream), and the old pages, seat-files and agent folders are gone",
+    [...folders].sort().join() === bookFolders.join() && !folders.has("pages") && !folders.has("seat-files") && !folders.has("agent") && files.some((file) => file.startsWith(join("docs", "pages"))) && files.some((file) => file.startsWith(join("docs", "constructs"))), [...folders].join());
   const pages = files.filter((file) => file.endsWith(".html"));
   const text = (file) => readFileSync(join(COPY, file), "utf8");
   const ownCopy = pages.filter((file) => !/blocks-template/.test(file));

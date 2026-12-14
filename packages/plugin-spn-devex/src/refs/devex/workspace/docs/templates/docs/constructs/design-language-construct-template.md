@@ -70,7 +70,7 @@
 
 ### The language as data
 
-{{The language's choices are its spec, `docs/specs/surface/languages/{{name}}/spdl.json`, and this page draws the whole spec as one generated section, written by `docs face write --block surface-design-language` and never by hand. The spec carries no version: it only grows.}}
+{{The language's choices are its spec, `content/surface/{{name}}/spdl.json`, and this page draws the whole spec as one generated section, written by `docs face write --block surface-design-language` and never by hand. The spec carries no version: it only grows.}}
 
 ### The references
 

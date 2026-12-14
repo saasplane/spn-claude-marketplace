@@ -107,3 +107,24 @@ Read the first two before anything else. The plugin is the container, and the ho
 | [the runner](08-tests.md) | `run.mjs` | the file that finds every suite by walking the tree, runs each, and reports |
 | [the tier](08-tests.md) | `unit/` · `integration/` | the first folder under `tests/`, saying what kind of proof the suites below it are |
 <!-- /spn:generated -->
+
+## devex
+
+**A grammar shared by all four lives here, and the domain plugins restate none of it.**
+The same hook grammar governs a check here and one in `spn-apps`, so a question about *what a
+hook is* has one answer and one place: `spn-devex`'s hook set. A domain plugin's chapter says what its
+own checks decide, never what a check is.
+
+**That is what keeps the division by plugin from splitting one concept across four plugins.**
+Dividing by delivery has one risk: a reader with a general question, such as *what is a hook?*, might
+have to guess which plugin answers it. That risk does not arise here. A general answer is never in a
+domain plugin; it is in the one every repository loads — for the hook, in
+[`spn-devex`'s hooks construct](02-hooks.md).
+
+### The five instrument kinds are a shape, not a seat
+
+**Plugin · hook · skill · ref · agent are what an instrument can be**, and every one of them is
+defined once, in `spn-devex`. They are a vocabulary the four domains are written in rather than a
+division of the tree — which is why you will find *the hook set* as a chapter under `spn-devex` and
+never as a folder of its own.
+

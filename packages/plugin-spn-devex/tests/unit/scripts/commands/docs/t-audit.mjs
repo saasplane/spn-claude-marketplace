@@ -1323,7 +1323,7 @@ console.log("\n=== a guide page and the index of artifacts are pages the audit k
   const guideAt = `docs/${POCKET.artifacts}/${ARTIFACT.guides}/getting-started-guide.html`;
   const indexAt = `docs/${POCKET.artifacts}/index.html`;
   const guideBlock = { id: "t-guide-getting-started", variant: "guide", title: "Getting Started", lenses: ["SERVER_DEV", "WEB_DEV"],
-    summary: "Clone to running.", keywords: ["getting started"], source: `docs/${SEAT.guides}/01-getting-started.md` };
+    summary: "Clone to running.", keywords: ["getting started"], source: `content/guides/pages/build/01-getting-started.md` };
   const guide = (o = guideBlock, { chip = "" } = {}) =>
     `<meta charset="utf-8">\n<title>${o.title}</title>\n<!-- spn:doc\n${JSON.stringify(o)}\n-->\n` +
     `<!-- Produced by \`docs guide\` from ${o.source}. Never edit this page: change the guide, and produce the page again. -->\n` +

@@ -61,6 +61,6 @@ description: Ideate stage - research a partner's industry lens by lens from name
 - **The brand, legal and contact facts of an org and a product are held once, in the org's node in the estate, and a page reads them.** (`RULE.SUPPORT.PRODUCT.006` · MUST · skill:spn-product/brief)
 - **A product names its industry, each audience it serves, and the job each audience comes to do.** (`RULE.SUPPORT.PRODUCT.007` · MUST · skill:spn-product/brief)
 - **Deciders are read as [RULE.DEVEX.TEAM.008](../../../../02-constructs/01-devex/02-team/02-roles.md) says: the workspace repository names them, each by GitHub login, for each area.** (`RULE.SUPPORT.PRODUCT.008` · MUST · skill:spn-product/brief)
-- **A goal names the measure that says whether it is met and the target that measure should reach.** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief)
+- **A goal is a bet that names the measures that read it, which way each is better, and the reading that proves it wrong; it holds a target where a number is held.** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief)
 - **A goal refers to a measure by the word and definition Support › Analytics › Measures gives it, and does not define one itself; a target lives in Goals, and never inside a measure's definition.** (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief)
 - **An industry fact on a page cites a research source by name and the date it was read.** (`RULE.SUPPORT.PRODUCT.028` · MUST · skill:spn-product/brief)

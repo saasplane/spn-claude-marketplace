@@ -1,0 +1,26 @@
+{
+  "code": "HOME",
+  "slug": "home",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-14T14:04:37.461Z",
+  "updatedAt": "2026-12-14T14:04:37.461Z",
+  "name": "Home",
+  "mtype": "HOME",
+  "categoryCode": "ROOT",
+  "language": "en-US",
+  "title": "Marketplace guides",
+  "description": "The tasks somebody follows against these plugins: putting them into a workspace, and running the suites that prove them.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "keywords": [],
+  "subtitle": "Each guide is named for the task it carries out.",
+  "body": {
+    "blocks": []
+  },
+  "picks": {
+    "featured": [],
+    "popular": []
+  }
+}

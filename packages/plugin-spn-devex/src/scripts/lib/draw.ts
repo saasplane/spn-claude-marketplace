@@ -4673,11 +4673,51 @@ const skelSay = (findings: string[], message: string): void => {
 
 /**
  * THE UNITS A SPEC MAY NAME: every unit the design system's barrel exports (`spn-support-ts`
- * `packages/support-web-ds-ts/src/index.ts` @ `368b3262`, and `DSFeatureGridSectionContainer` @ `v5.31.0`), leaving out its
+ * `packages/support-web-ds-ts/src/index.ts` @ `368b3262`, and `DSFeatureGridSectionContainer` @ `v5.31.0`; the units the 042 barrel added since are the first lines, read from `design-system-units.json`), leaving out its
  * contexts and its observers, which are no unit a page is drawn from. A `unit` that is not here is a finding, since a sketch
  * names the real unit.
  */
 const SKEL_UNITS = new Set([
+  "DSChart",
+  "DSChartSparkline",
+  "DSChartTooltip",
+  "DSFeatureCard",
+  "DSQuote",
+  "DSSearchBar",
+  "DSDataFilters",
+  "DSChatMessage",
+  "DSCodeView",
+  "DSCommandView",
+  "DSDiffView",
+  "DSJSONValue",
+  "DSMarkdownView",
+  "DSRatingView",
+  "DSSurfaceTree",
+  "DSTimeline",
+  "DSTreeView",
+  "DSControlGroup",
+  "DSIconPicker",
+  "DSInputNumberGroup",
+  "DSAudio",
+  "DSEmbed",
+  "DSGallery",
+  "DSLogoBadge",
+  "DSVideo",
+  "DSWindowFrame",
+  "DSStepper",
+  "DSPageCategory",
+  "DSPageFrameAside",
+  "DSPageFrameGroups",
+  "DSPageHead",
+  "DSArrange",
+  "DSBox",
+  "DSFormatBytes",
+  "DSFormatDuration",
+  "DSFormatQuantity",
+  "DSFormatUnit",
+  "DSSurfaceUnits",
+  "DSDataTablePanelContainer",
+  "DSSitePage",
   "DSFeatureGridSectionContainer",
   "DSAccordion",
   "DSAccordionGroup",
