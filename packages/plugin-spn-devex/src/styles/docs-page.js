@@ -749,8 +749,25 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(
   });
 })();
 
-/* A JSON FACT'S DIALOG: its chip opens it with showModal and focus goes to the close button; the close button, Escape and a click outside close it,
-   and focus returns to the chip. Copy JSON copies the value's formatted JSON. */
+/* A JSON FACT: a short value's chip is the invoker of a native popover (popovertarget), which the browser opens under the page's top layer, closes on Escape or a click
+   outside and hands focus back from; the script only places it under the chip and keeps the chip's aria-expanded. A long value's chip opens a native dialog drawn as a
+   sheet (showModal): the close button, Escape and a click outside close it, and focus returns to the chip. Collapse all and Expand all toggle every <details> of the
+   sheet; the copy button copies the value's formatted JSON. */
+document.addEventListener('beforetoggle', function (e) {
+  var pop = e.target;
+  if (!pop || !pop.classList || !pop.classList.contains('sds-json-pop') || e.newState !== 'open') return;
+  var chip = document.querySelector('[popovertarget="' + pop.id + '"]');
+  if (!chip) return;
+  var r = chip.getBoundingClientRect(), gap = 6, vw = document.documentElement.clientWidth;
+  pop.style.top = Math.round(r.bottom + gap) + 'px';
+  pop.style.left = Math.max(8, Math.min(Math.round(r.left), vw - Math.min(pop.offsetWidth || 448, vw - 16) - 8)) + 'px';
+}, true);
+document.addEventListener('toggle', function (e) {
+  var pop = e.target;
+  if (!pop || !pop.classList || !pop.classList.contains('sds-json-pop')) return;
+  var chip = document.querySelector('[popovertarget="' + pop.id + '"]');
+  if (chip) chip.setAttribute('aria-expanded', e.newState === 'open' ? 'true' : 'false');
+}, true);
 document.addEventListener('click', function (e) {
   var t = e.target && e.target.closest ? e.target : null;
   if (!t) return;
@@ -767,9 +784,16 @@ document.addEventListener('click', function (e) {
   }
   if (t.closest('.sds-json-close')) { t.closest('dialog').close(); return; }
   if (t.classList && t.classList.contains('sds-json-dialog')) { t.close(); return; }
+  var f = t.closest('.sds-json-fold');
+  if (f) {
+    var open = f.getAttribute('data-json-fold') === 'expand';
+    f.closest('dialog').querySelectorAll('details').forEach(function (d) { d.open = open; });
+    return;
+  }
   var b = t.closest('.sds-json-copy');
   if (!b) return;
-  var live = b.closest('.sds-json-code') && b.closest('.sds-json-code').querySelector('.sds-json-live');
+  var host = b.closest('.sds-json-pop, .sds-json-dialog');
+  var live = host && host.querySelector('.sds-json-live');
   var done = function () { b.classList.add('sds-is-copied'); if (live) live.textContent = 'Copied'; setTimeout(function () { b.classList.remove('sds-is-copied'); if (live) live.textContent = ''; }, 1500); };
   var text = b.getAttribute('data-json') || '';
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done); else done();

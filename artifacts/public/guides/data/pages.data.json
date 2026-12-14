@@ -1,0 +1,57 @@
+{
+  "pages": [
+    {
+      "code": "HOME",
+      "slug": "home",
+      "status": "PUBLISHED",
+      "publishedAt": "2026-12-14T14:04:37.461Z",
+      "updatedAt": "2026-12-14T14:04:37.461Z",
+      "name": "Home",
+      "categoryCode": "ROOT",
+      "language": "en-US",
+      "title": "Marketplace guides",
+      "description": "The tasks somebody follows against these plugins: putting them into a workspace, and running the suites that prove them.",
+      "tagCodes": [],
+      "personaCodes": [],
+      "authorCodes": [],
+      "relatedCodes": [],
+      "path": "/"
+    },
+    {
+      "code": "RUN_THE_HOOKS_TESTS",
+      "slug": "run-the-hooks-tests",
+      "status": "PUBLISHED",
+      "publishedAt": "2026-12-14T14:04:43.343Z",
+      "updatedAt": "2026-12-14T14:04:43.343Z",
+      "name": "Run the Suites",
+      "categoryCode": "PROVE",
+      "language": "en-US",
+      "title": "Run the Suites",
+      "description": "Run the plugins' own suites over the source, and read the behaviour cells a run is allowed to write.",
+      "tagCodes": [],
+      "personaCodes": [],
+      "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 6,
+      "path": "/prove/run-the-hooks-tests"
+    },
+    {
+      "code": "INSTALL_THE_PLUGINS",
+      "slug": "install-the-plugins",
+      "status": "PUBLISHED",
+      "publishedAt": "2026-12-14T14:04:43.343Z",
+      "updatedAt": "2026-12-14T14:04:43.343Z",
+      "name": "Install the Plugins",
+      "categoryCode": "SET_UP",
+      "language": "en-US",
+      "title": "Install the Plugins",
+      "description": "Put the plugin set into a workspace from a directory or from git, refresh it so the installed bytes are replaced, and prove which version a session is running.",
+      "tagCodes": [],
+      "personaCodes": [],
+      "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 6,
+      "path": "/set-up/install-the-plugins"
+    }
+  ]
+}

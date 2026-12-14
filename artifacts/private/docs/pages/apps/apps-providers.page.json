@@ -259,9 +259,51 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The path is composed from the declaration, which is why a second stack costs a folder and no edit.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the claim\", \"note\": \"the stack the nearest sprepo.json declares\" },\n    { \"id\": \"b\", \"label\": \"the composed path\", \"note\": \"providers/<stack>/ — never written out in a gate\" },\n    { \"id\": \"c\", \"label\": \"the skills half\", \"note\": \"a procedure: what to do, in order, in this stack\" },\n    { \"id\": \"d\", \"label\": \"the scripts half\", \"note\": \"a parse, and the private rules that read it\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"composes\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"a skill loads\" },\n    { \"from\": \"b\", \"to\": \"d\", \"label\": \"a gate imports\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "The path is composed from the declaration, which is why a second stack costs a folder and no edit.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "the claim",
+              "note": "the stack the nearest sprepo.json declares"
+            },
+            {
+              "id": "b",
+              "label": "the composed path",
+              "note": "providers/<stack>/ — never written out in a gate"
+            },
+            {
+              "id": "c",
+              "label": "the skills half",
+              "note": "a procedure: what to do, in order, in this stack"
+            },
+            {
+              "id": "d",
+              "label": "the scripts half",
+              "note": "a parse, and the private rules that read it"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "composes"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "a skill loads"
+            },
+            {
+              "from": "b",
+              "to": "d",
+              "label": "a gate imports"
+            }
+          ]
+        },
+        "url": "assets/figures/apps_providers/fig-1.svg"
       },
       {
         "mtype": "HEADING",

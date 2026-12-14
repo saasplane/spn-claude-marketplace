@@ -2,18 +2,17 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A WORKSTREAM PAGE: a workstream's home on the workstreams site, at areas/<workstream folder>/pages/home.page.json,
-     a WORKSTREAM page. It argues the change, as the approach page does, and the site draws its arcs, its
-     progress and its questions from the generated data/workstream.data.json. A block names no workstream
-     and copies no card's words. The finished example is the plugin's sample,
-     artifacts/samples/workstreams/areas/001-structured-scorecards/pages/home.page.json.
+<!-- A WORKSTREAM PAGE: a workstream's home on the workstreams site, at workstreams/<workstream folder>/approach.md,
+     an APPROACH page. It argues the change, as the approach page does, and the site draws its arcs, its
+     progress and its questions from the workstream's records. A block names no workstream and copies no
+     card's words.
      Placeholders: {{SUBJECT}} the workstream's subject, in plain words · {{GOAL}} what changes when it is
      done, in one sentence. -->
 # Workstream page
 
 ## Head
 
-<!-- Fields of the page file. The site's page unit draws them: the trail, "Workstream" and its number above
+<!-- Keys of the head, `<!-- spn:page { "mtype": "APPROACH", "code": … } -->`. The site's page unit draws them: the trail, "Workstream" and its number above
      the title, the title, and its status badge and opening date under it, read from the workstream's
      records. Never write any of them as a block, and never type the number or the status. -->
 

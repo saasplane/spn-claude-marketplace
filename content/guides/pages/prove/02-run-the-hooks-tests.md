@@ -1,11 +1,14 @@
-<!-- spn:doc
+<!-- spn:page
 {
-  "id": "spn-claude-marketplace-run-the-hooks-tests",
+  "mtype": "TOPIC",
   "title": "Run the Suites",
-  "lenses": ["QA", "SERVER_DEV", "ARCHITECT"],
-  "status": "DONE",
-  "summary": "Running the plugins' own suites over the source, reading a result honestly rather than by its exit code, and the behaviour cells a run is allowed to write.",
-  "keywords": ["tests", "suites", "runner", "behaviour rows", "register", "tier", "status", "hooks"]
+  "description": "Run the plugins' own suites over the source, and read the behaviour cells a run is allowed to write.",
+  "keywords": [
+    "tests",
+    "hooks",
+    "suites",
+    "behaviours"
+  ]
 }
 -->
 
@@ -91,7 +94,7 @@ A row still reading `PLANNED` is left alone. It has never been proven, so a run 
 
 ### Row standing — Where the rows stand today
 
-A case whose title carries an id, such as `[MKT.SCRIPTS.48]`, speaks for its row. A row no case names reads `PLANNED` in [`03-behaviors/`](../03-behaviors/README.md), which is true: it is declared rather than proven, until a case title carries its id.
+A case whose title carries an id, such as `[MKT.SCRIPTS.48]`, speaks for its row. A row no case names reads `PLANNED` in `03-behaviors/`, which is true: it is declared rather than proven, until a case title carries its id.
 
 You can ask the writer what it would do without letting it write, by naming the run to it directly:
 
@@ -100,8 +103,3 @@ node packages/plugin-spn-devex/src/scripts/cli.ts behaviours stamp check full-10
 ```
 
 It prints one line per row it would change, then a tally. The action `check` changes nothing; only `write` puts `Status` and `Updated at` into the rows.
-
----
-
-<!-- book-nav -->
-📖 ← [install the plugins](01-install-the-plugins.md) · ↑ [guides](README.md) · [purpose](../01-purpose/README.md) →

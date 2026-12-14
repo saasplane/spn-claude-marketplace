@@ -229,9 +229,51 @@
         "text": "A card sits between the book and the moment somebody needs a word, and it is reached by name rather than read as a folder. The book's estate sections are restated as a card, one subject in full under a stamp. A skill or a refusal names the card at the moment the words are needed, and the reader reaches the vocabulary with no book checkout at all."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The card is reached by a citation rather than by a folder, so the reader needs no book checkout.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the book\", \"note\": \"the estate sections of the foundation's own concept\" },\n    { \"id\": \"b\", \"label\": \"the card\", \"note\": \"one subject, restated in full, under a stamp\" },\n    { \"id\": \"c\", \"label\": \"a skill or a refusal\", \"note\": \"names the card at the moment the words are needed\" },\n    { \"id\": \"d\", \"label\": \"the reader\", \"note\": \"reaches the vocabulary with no book checkout at all\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"restated as\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"cited by\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"reaches\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "The card is reached by a citation rather than by a folder, so the reader needs no book checkout.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "the book",
+              "note": "the estate sections of the foundation's own concept"
+            },
+            {
+              "id": "b",
+              "label": "the card",
+              "note": "one subject, restated in full, under a stamp"
+            },
+            {
+              "id": "c",
+              "label": "a skill or a refusal",
+              "note": "names the card at the moment the words are needed"
+            },
+            {
+              "id": "d",
+              "label": "the reader",
+              "note": "reaches the vocabulary with no book checkout at all"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "restated as"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "cited by"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "reaches"
+            }
+          ]
+        },
+        "url": "assets/figures/infra_refs/fig-1.svg"
       },
       {
         "mtype": "PARAGRAPH",

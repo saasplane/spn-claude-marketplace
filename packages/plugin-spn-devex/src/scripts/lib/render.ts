@@ -460,7 +460,7 @@ function table(lines: string[], findings: Finding[] = []): string {
     ?? numberedShape(head, rows) ?? sentenceShape(head, rows);
   // SOFT: a table of names and what each is, past four rows, is a catalog a reader browses (the block table in 05-pages.md).
   const described = ITEM_SHAPES.includes(shape as (typeof ITEM_SHAPES)[number]) ? null : readsAsCatalog(head, rows);
-  if (described) findings.push({ message: `a table of ${rows.length} rows reads as a catalog, a \`${bare(head[0])}\` column and a \`${described}\` column: a \`catalog\` fence (\`layout=GRID\`, or \`LIST\` where the names are long) lets a reader browse them, and a plain table is for a wide comparison of attributes` });
+  if (described) findings.push({ message: `a table of ${rows.length} rows reads as a catalog, a \`${bare(head[0])}\` column and a \`${described}\` column: a \`:::records\` block (\`view=grid\`, or \`rows\` where the names are long) lets a reader browse them, and a plain table is for a wide comparison of attributes` });
   let columns = shape ? shape.columns : head.map(inline);
   let drawn = rows.map((r) => shape ? shape.row(r) : r.map(inline));
   let tableClass = shape?.tableClass;
@@ -622,13 +622,13 @@ export function sideFactKeys(items: CatalogItem[]): string[] | null {
   return keys.length <= 2 ? keys : null;
 }
 
-/** The value of a fact as JSON when it is an object or a list (a whole value in backticks or bare), else null. A string, a number or an empty one is not. */
+/** The value of a fact as JSON when it is an object or a list (a whole value in backticks or bare, an empty one too), else null. A string or a number is not. */
 function jsonOf(value: string): unknown | null {
   const text = value.trim().replace(/^`([^`]+)`$/, "$1").trim();
   if (!/^[\[{]/.test(text)) return null;
   try {
     const parsed = JSON.parse(text);
-    return parsed !== null && typeof parsed === "object" && Object.keys(parsed).length ? parsed : null;
+    return parsed !== null && typeof parsed === "object" ? parsed : null;
   } catch { return null; }
 }
 
@@ -640,62 +640,74 @@ export function keyInWords(key: string): string {
 
 let jsonPopovers = 0;
 
-/** One JSON scalar: an enum code in code font, other text as text. */
-function jsonScalar(v: unknown): string {
-  if (typeof v === "string") return /^[A-Z][A-Z0-9_]*$/.test(v) ? `<code>${esc(v)}</code>` : esc(v);
-  return `<code>${esc(String(v))}</code>`;
-}
-
-/** One JSON value in words: a scalar, a list of scalars as small tags, or an indented list of keys (a list of objects is one entry each). */
-function jsonValue(v: unknown): string {
-  if (Array.isArray(v)) {
-    if (v.every((one) => one === null || typeof one !== "object")) return `<ul class="sds-json-tags">${v.map((one) => `<li>${jsonScalar(one)}</li>`).join("")}</ul>`;
-    return `<dl class="sds-json-nest">${v.map((one, i) => `<div><dt>${i + 1}</dt><dd>${jsonValue(one)}</dd></div>`).join("")}</dl>`;
-  }
-  if (v !== null && typeof v === "object") return jsonList(v as Record<string, unknown>, true);
-  return jsonScalar(v);
-}
-
-function jsonList(obj: Record<string, unknown>, nested: boolean): string {
-  return `<dl class="${nested ? "sds-json-nest" : "sds-json-list"}">${Object.entries(obj).map(([key, v]) => `<div><dt>${esc(keyInWords(key))}</dt><dd>${jsonValue(v)}</dd></div>`).join("")}</dl>`;
-}
-
 /** The pretty JSON with quiet colours: a key, a string, a number, and a boolean or null each take their own class. */
 function jsonColoured(pretty: string): string {
   return esc(pretty).replace(/("(?:[^"\\\n]|\\.)*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g,
     (m, str, colon, word, num) => str ? (colon ? `<span class="sds-jk">${str}</span>${colon}` : `<span class="sds-js">${str}</span>`) : word ? `<span class="sds-jb">${word}</span>` : `<span class="sds-jn">${num}</span>`);
 }
 
+/** The chip's words in the code face: an object's count of keys, `{ 3 keys }`, never a key's name; a list's item count; `{}` or `[]` when empty. */
+export function jsonChipWords(json: unknown): string {
+  if (Array.isArray(json)) return json.length ? `[ ${json.length} ${json.length === 1 ? "item" : "items"} ]` : "[]";
+  const count = Object.keys(json as object).length;
+  if (!count) return "{}";
+  return `{ ${count} ${count === 1 ? "key" : "keys"} }`;
+}
+
+const jsonBrackets = (v: unknown): [string, string] => (Array.isArray(v) ? ["[", "]"] : ["{", "}"]);
+
+/** One scalar of the foldable tree, coloured like the formatted JSON. */
+function jsonLeaf(v: unknown): string {
+  return typeof v === "string" ? `<span class="sds-js">${esc(JSON.stringify(v))}</span>` : v === null || typeof v === "boolean" ? `<span class="sds-jb">${String(v)}</span>` : `<span class="sds-jn">${esc(String(v))}</span>`;
+}
+
 /**
- * A fact whose value is a JSON object or list (RULE.DEVEX.WORKSPACE.580): a chip with a tree icon, its first keys in words and its count, and a native dialog it
- * opens (the page script calls showModal). The dialog's head names the fact, with Copy JSON and a close button; its body is two panels,
- * the value in words and the formatted JSON.
+ * One value of the foldable tree. An object or a list that holds something is a `<details>`: its summary shows the key and the opening bracket (and, closed, ` … }` or ` … ]`),
+ * and it is open down to two levels (depth 0 and 1). An empty one and a scalar are one line.
+ */
+function jsonTree(v: unknown, key: string | null, depth: number, last: boolean): string {
+  const k = key === null ? "" : `<span class="sds-jk">${esc(JSON.stringify(key))}</span>: `;
+  const comma = last ? "" : ",";
+  if (v === null || typeof v !== "object") return `<div class="sds-jt-line">${k}${jsonLeaf(v)}${comma}</div>`;
+  const [open, close] = jsonBrackets(v);
+  const entries = Array.isArray(v) ? v.map((one): [string | null, unknown] => [null, one]) : Object.entries(v as Record<string, unknown>);
+  if (!entries.length) return `<div class="sds-jt-line">${k}${open}${close}${comma}</div>`;
+  const inner = entries.map(([name, one], i) => jsonTree(one, name, depth + 1, i === entries.length - 1)).join("");
+  return `<details class="sds-jt"${depth < 2 ? " open" : ""}><summary>${k}${open}<span class="sds-jt-more"> … ${close}${comma}</span></summary><div class="sds-jt-in">${inner}</div><div class="sds-jt-line sds-jt-end">${close}${comma}</div></details>`;
+}
+
+/**
+ * A fact whose value is a JSON object or list (RULE.DEVEX.WORKSPACE.580): a chip with a tree icon and the value's count of keys or items, on one fill in the code face.
+ * A short value (its formatted JSON is at most 20 lines) opens a popover under the chip, holding the coloured JSON with its copy button in the corner.
+ * A long one opens a native dialog drawn as a sheet from the right (the whole screen on a phone): its head holds the fact's label, Collapse all, Expand all, copy
+ * and close; its body is the value as nested `<details>`, open to two levels.
  */
 function jsonFact(json: unknown, name: string): string {
   const id = `sds-json-${++jsonPopovers}`;
-  const keys = Array.isArray(json) ? [] : Object.keys(json as object);
   const title = name.replace(/<[^>]*>/g, "").trim() || (Array.isArray(json) ? "List" : "Values");
-  const label = Array.isArray(json) ? (json.every((one) => one === null || typeof one !== "object") ? json.slice(0, 2).map((one) => keyInWords(String(one))).join(", ") : title) : keys.slice(0, 2).map(keyInWords).join(", ");
-  const body = Array.isArray(json) ? jsonValue(json) : jsonList(json as Record<string, unknown>, false);
+  const label = jsonChipWords(json);
   const pretty = JSON.stringify(json, null, 2);
   const attr = pretty.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  // The design system's overlay scale (extent.ts): two panels side by side need XL (720px) or more, so a short value (at most 24 formatted lines, none over 56 characters) takes XL and a longer one FIT (capped at 85vw).
-  const lines = pretty.split("\n");
-  const extent = lines.length <= 24 && Math.max(...lines.map((l) => l.length)) <= 56 ? "XL" : "FIT";
+  const short = pretty.split("\n").length <= 20;
   const close = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
   const icon = (cls: string, paths: string) => `<svg class="${cls}" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
   const copyIcon = icon("sds-json-ico-copy", `<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`);
   const checkIcon = icon("sds-json-ico-check", `<path d="M20 6 9 17l-5-5"/>`);
   const tree = `<svg class="sds-json-mark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12h-8"/><path d="M21 6H8"/><path d="M21 18h-8"/><path d="M3 6v4c0 1.1.9 2 2 2h3"/><path d="M3 10v6c0 1.1.9 2 2 2h3"/></svg>`;
-  return `<button type="button" class="sds-json-chip" data-json-open="${id}" aria-haspopup="dialog" aria-expanded="false" aria-label="${esc(label)}, JSON value, opens a dialog">${tree}<span class="sds-json-label">${esc(label)}</span></button>`
-    + `<dialog id="${id}" class="sds-json-dialog" data-extent="${extent}" aria-labelledby="${id}-t">`
+  const copy = `<button type="button" class="sds-json-copy" aria-label="Copy JSON" data-tip="Copy JSON" data-json="${attr}">${copyIcon}${checkIcon}</button>`;
+  const live = `<span class="sds-json-live" role="status" aria-live="polite"></span>`;
+  const chipLabel = `${tree}<span class="sds-json-label">${esc(label)}</span>`;
+  if (short) {
+    return `<button type="button" class="sds-json-chip" data-json-open="${id}" popovertarget="${id}" aria-haspopup="true" aria-expanded="false" aria-label="${esc(label)}, JSON value, opens a popover">${chipLabel}</button>`
+      + `<div id="${id}" class="sds-json-pop" popover="auto" aria-label="${esc(title)}">${copy}<pre><code>${jsonColoured(pretty)}</code></pre>${live}</div>`;
+  }
+  const fold = (action: string, text: string) => `<button type="button" class="sds-json-fold" data-json-fold="${action}">${text}</button>`;
+  return `<button type="button" class="sds-json-chip" data-json-open="${id}" aria-haspopup="dialog" aria-expanded="false" aria-label="${esc(label)}, JSON value, opens a sheet">${chipLabel}</button>`
+    + `<dialog id="${id}" class="sds-json-dialog" aria-labelledby="${id}-t">`
     + `<div class="sds-json-head"><div class="sds-json-titles"><div class="sds-json-title" id="${id}-t" role="heading" aria-level="2">${esc(title)}</div></div>`
-    + `<button type="button" class="sds-json-close" aria-label="Close" autofocus>${close}</button></div>`
-    + `<div class="sds-json-body"><section class="sds-json-words" role="region" tabindex="0" aria-label="In words"><div class="sds-json-cap">In words</div>${body}</section>`
-    + `<section class="sds-json-code"><div class="sds-json-caprow"><div class="sds-json-cap">JSON</div>`
-    + `<button type="button" class="sds-json-copy" aria-label="Copy JSON" data-tip="Copy JSON" data-json="${attr}">${copyIcon}${checkIcon}</button></div>`
-    + `<div class="sds-json-scroll" role="region" tabindex="0" aria-label="JSON"><pre><code>${jsonColoured(pretty)}</code></pre></div>`
-    + `<span class="sds-json-live" role="status" aria-live="polite"></span></section></div></dialog>`;
+    + `${fold("collapse", "Collapse all")}${fold("expand", "Expand all")}${copy}`
+    + `<button type="button" class="sds-json-close" aria-label="Close" autofocus>${close}</button>${live}</div>`
+    + `<div class="sds-json-body sds-json-code" role="region" tabindex="0" aria-label="JSON">${jsonTree(json, null, 0, true)}</div></dialog>`;
 }
 
 /** A fact's value drawn inline: a JSON object or list as a chip with its dialog (named by the fact's key), anything else as words (`inline`). */
@@ -1040,7 +1052,127 @@ function codeFrame(o: { path: string | null; range: string | null; href: string 
 }
 
 /** One section's body: paragraphs, tables, lists, fenced blocks and figures. */
+/** The `key=value` and `key="a value"` words of a container's `{…}`. */
+function containerOptions(text: string | undefined): Record<string, string> {
+  const options: Record<string, string> = {};
+  for (const word of (text ?? "").matchAll(/([A-Za-z][\w-]*)=(?:"([^"]*)"|(\S+))/g)) options[word[1]] = word[2] ?? word[3];
+  return options;
+}
+
+/** A record's item line: `**Name** — line` (or `Name — line`), as the page writer draws it. */
+function recordItem(text: string): { name: string; line: string } {
+  const [head, ...rest] = text.split(/\s+—\s+/);
+  return { name: head.trim().replace(/^\*\*(.+)\*\*$/, "$1"), line: rest.join(" — ").trim() };
+}
+
+/**
+ * The records chapter's spelling (`06-blocks.md` § Each block, once), read as the fence the block draws from: `:::records{view=…}` over
+ * bullets, a fact a sub-bullet. `rows` is a `catalog layout=LIST`, `grid` a `catalog layout=GRID`, `table` a `catalog layout=TABLE`, `facts` a line of
+ * facts, and a grid or rows of `[**Title**](page.md) — line` bullets are doors, a `cards` fence. A `pager` is the `next` fence.
+ */
+function recordsFence(options: Record<string, string>, body: string[]): string[] {
+  const view = options.view ?? "rows";
+  const bullets = body.filter((line) => line.trim());
+  if (view === "facts") {
+    const facts = bullets.map((line) => line.replace(/^\s*[-*]\s+/, "").trim()).map((fact) => { const [key, ...value] = fact.split(/:\s+/); return value.length ? `**${key.trim()}:** ${value.join(": ").trim()}` : fact; });
+    return [facts.join(" · "), ""];
+  }
+  if (view === "pager") {
+    const doors = bullets.map((line) => /^\s*[-*]\s+\[(Previous|Next):\s*([^\]]+)\]\(([^)]+)\)/i.exec(line)).filter((one): one is RegExpExecArray => one !== null)
+      .map((one) => `${one[1].toLowerCase()} | ${one[2].trim()} | ${one[3].trim()}`);
+    return ["```next", ...doors, "```", ""];
+  }
+  const doorLine = (line: string) => /^[-*]\s+\[\*\*(.+?)\*\*\]\(([^)]+)\)(?:\s+—\s+(.*))?$/.exec(line.trim());
+  if ((view === "grid" || view === "rows") && bullets.length && bullets.every((line) => /^\S/.test(line) ? doorLine(line) !== null : false)) {
+    return ["```cards", ...bullets.map((line) => { const door = doorLine(line)!; return `${door[1]} | ${door[3] ?? ""} | ${door[2]}`; }), "```", ""];
+  }
+  const layout = view === "grid" ? "GRID" : view === "table" ? "TABLE" : "LIST";
+  const tag = ["catalog", `layout=${layout}`, options.media ? `media=${options.media.toUpperCase()}` : "", options.facts ? `facts=${options.facts.toUpperCase().replace(/-/g, "_")}` : "", options.name ? `name=${options.name.replace(/\s+/g, "_")}` : ""].filter(Boolean).join(" ");
+  const rows: string[] = [];
+  for (const line of body) {
+    if (!line.trim()) continue;
+    const top = /^[-*]\s+(.*)$/.exec(line);
+    if (top) { const item = recordItem(top[1]); rows.push(item.line ? `${item.name} | ${item.line}` : item.name); continue; }
+    rows.push(`  ${line.trim().replace(/^[-*]\s+/, "")}`);
+  }
+  return ["```" + tag, ...rows, "```", ""];
+}
+
+/** True where every line of a body is a record: a bold-named bullet, with its sub-bullets, quote and note lines under it. */
+function readsAsRecords(body: string[]): boolean {
+  const held = body.filter((line) => line.trim());
+  return held.length > 0 && /^[-*]\s+\*\*/.test(held[0]) && held.every((line) => /^[-*]\s+\*\*/.test(line) || /^\s+(?:[-*]\s+|>\s*|~\s*)\S/.test(line));
+}
+
+/**
+ * The colon containers and the `<details>` fold of the book's one dialect, read as the fences the renderer draws from: `:::records`,
+ * `:::panel[Name]{description="…"}`, `::::tabs{look=pill|line|switch}` over `:::tab[Label]`, and `<details><summary>…</summary>`. A line that
+ * is none of them passes through, so a page in the older spelling reads as it did.
+ */
+function modernBlocks(lines: string[]): string[] {
+  const out: string[] = [];
+  let i = 0;
+  const closeAt = (from: number, colons: number): number => {
+    let depth = 0, fenced = false;
+    for (let k = from; k < lines.length; k++) {
+      if (/^\s*(`{3,}|~{3,})/.test(lines[k])) { fenced = !fenced; continue; }
+      if (fenced) continue;
+      const colonLine = /^(:{3,})(\S*)\s*$/.exec(lines[k]);
+      if (!colonLine || colonLine[1].length !== colons) continue;
+      if (colonLine[2] === "") { if (depth === 0) return k; depth--; } else depth++;
+    }
+    return -1;
+  };
+  while (i < lines.length) {
+    const line = lines[i];
+    if (/^\s*(`{3,}|~{3,})/.test(line)) {
+      const mark = /^\s*(`{3,}|~{3,})/.exec(line)![1];
+      out.push(line); i++;
+      while (i < lines.length && !lines[i].trim().startsWith(mark)) out.push(lines[i++]);
+      if (i < lines.length) out.push(lines[i++]);
+      continue;
+    }
+    const open = /^(:{3,})([a-z]+)(?:\[([^\]]*)\])?(?:\{(.*)\})?\s*$/.exec(line);
+    if (open && ["records", "panel", "tabs"].includes(open[2])) {
+      const end = closeAt(i + 1, open[1].length);
+      if (end > 0) {
+        const body = modernBlocks(lines.slice(i + 1, end));
+        const options = containerOptions(open[4]);
+        if (open[2] === "records") out.push(...recordsFence(options, lines.slice(i + 1, end)));
+        else if (open[2] === "panel" && !options.frame && !options.href) {
+          out.push(`~~~group ${open[3] ?? "Group"}${options.description ? ` | ${options.description}` : ""}`);
+          out.push(...(readsAsRecords(lines.slice(i + 1, end)) ? recordsFence({ view: "rows" }, lines.slice(i + 1, end)) : body), "~~~", "");
+        } else if (open[2] === "tabs") {
+          const panels: string[] = [];
+          const inner = lines.slice(i + 1, end);
+          for (let k = 0; k < inner.length; k++) {
+            const tab = /^(:{3,})tab\[([^\]]*)\]\s*$/.exec(inner[k]);
+            if (!tab) { if (inner[k].trim()) panels.push(inner[k]); continue; }
+            const tabEnd = (() => { let depth = 0; for (let m = k + 1; m < inner.length; m++) { const c = /^(:{3,})(\S*)\s*$/.exec(inner[m]); if (!c || c[1].length !== tab[1].length) continue; if (c[2] === "") { if (depth === 0) return m; depth--; } else depth++; } return -1; })();
+            if (tabEnd < 0) break;
+            panels.push(`--- ${tab[2]}`);
+            const tabBody = inner.slice(k + 1, tabEnd);
+            panels.push(...(readsAsRecords(tabBody) ? recordsFence({ view: "rows" }, tabBody) : modernBlocks(tabBody)));
+            k = tabEnd;
+          }
+          out.push(`~~~tabs look=${(options.look ?? "line").toUpperCase()}`, ...panels, "~~~", "");
+        } else { out.push(...lines.slice(i, end + 1)); }
+        i = end + 1;
+        continue;
+      }
+    }
+    const fold = /^<details(?:\s+open)?>\s*<summary>(.*?)<\/summary>\s*$/.exec(line);
+    if (fold) {
+      const end = lines.findIndex((one, at) => at > i && /^<\/details>\s*$/.test(one));
+      if (end > 0) { out.push(`~~~fold ${fold[1]}`, ...modernBlocks(lines.slice(i + 1, end)), "~~~", ""); i = end + 1; continue; }
+    }
+    out.push(line); i++;
+  }
+  return out;
+}
+
 function renderBody(lines: string[], findings: Finding[], nested = false): string {
+  lines = modernBlocks(lines);
   const out: string[] = [];
   let i = 0;
   const para: string[] = [];

@@ -1,0 +1,134 @@
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md § One dialect, and one reader that holds it · § Each block, once · § Figures, and when a section earns one
+// The chapter is the source of truth. A rule change is edited there first, then here, in the same change.
+//
+// The write-time reading of a page's spellings (RULE.DEVEX.WORKSPACE.626, 627, 628 and 629). The book, a site's source and a
+// workstream page are one Markdown dialect, and the chapter's table is its whole list. A fence or a container that is not one of
+// those spellings is a finding, so a page never reaches gen with a spelling the reader would refuse.
+//
+//   a mermaid fence                                     refused (RULE), naming `dg` and its seven kinds
+//   a `dg` fence whose kind the drawer does not draw    a finding (RULE)
+//   a container never closed, or closed twice           a finding (RULE)
+//   a retired spelling: `catalog`, `next`, a tilde `tabs`, `group` or `fold`, an uppercase `:::KIND {json}`
+//                                                       a SOFT finding that names its replacement
+//   a container, a leaf directive or a view the chapter does not list
+//                                                       a SOFT finding
+//   a callout whose name is not one of the five         a SOFT finding that names the one name for its tone
+//                                                       (`> [!NOTE] Title words` keeps its title; a `Table: caption` line under a pipe table is its caption)
+//
+// Fenced code is read only at its own level: a fence or a container that stands inside a longer fence is the fence's text.
+
+import type { Finding } from "./block-fit.ts";
+
+/** The drawer's kinds, and the one name a figure takes when no kind can say it. */
+export const FIGURE_KINDS = ["map", "chain", "flowchart", "sequence", "skeleton", "entities", "system"] as const;
+
+/** The containers a page writes, a colon line of three or more. */
+export const CONTAINERS = ["records", "panel", "card", "tabs", "tab", "columns", "col", "group", "actions", "gallery", "feature"] as const;
+/** The leaf directives, a line of two colons. */
+export const LEAVES = ["video", "audio", "file", "preview", "markdown"] as const;
+/** `records` takes one of these views, a `panel` one of these frames. */
+export const VIEWS = ["rows", "grid", "table", "facts", "pager"] as const;
+export const FRAMES = ["plain", "card", "widget"] as const;
+/** One name for each tone the design system has. */
+export const CALLOUTS = ["NOTE", "TIP", "IMPORTANT", "WARNING", "CAUTION"] as const;
+/** A retired callout name, and the one that replaces it. */
+const CALLOUT_REPLACED: Record<string, string> = { INFO: "NOTE", MUST: "IMPORTANT", DANGER: "CAUTION", ERROR: "CAUTION", SUCCESS: "TIP", WARN: "WARNING" };
+
+/** What a retired fence is written as now. */
+const RETIRED_FENCES: Record<string, string> = {
+  catalog: "`:::records{view=grid}` (or `view=rows`, `view=table`) over bullets, a fact a sub-bullet",
+  next: "`:::records{view=pager}` over `- [Previous: Title](a.md)` and `- [Next: Title](b.md)`",
+  table: "a pipe table, or `:::records{view=facts}` for labelled facts",
+  stats: "`:::records{view=facts}` over `- Key: value` bullets",
+};
+const RETIRED_TILDE: Record<string, string> = {
+  tabs: "`::::tabs{look=pill}` over `:::tab[Label]`",
+  group: "`:::panel[Name]{description=\"…\"}` over one `records` or `tabs`",
+  fold: "`<details><summary>…</summary>` over the Markdown",
+};
+
+const FENCE_OPEN = /^(\s*)(`{3,}|~{3,})\s*(.*)$/;
+const COLONS = /^(:{2,})\s*(.*)$/;
+
+const REMEDY_MERMAID = `a mermaid fence is refused: draw the figure as a \`dg\` fence of one kind (${FIGURE_KINDS.join(", ")}), or place an authored SVG (RULE.DEVEX.WORKSPACE.628)`;
+
+/** The spellings of a markdown text, front matter and comments kept out. `strict` adds the chapter-list findings, and without it only a mermaid fence is read. */
+export function spellingFindings(text: string, strict = true): Finding[] {
+  const out: Finding[] = [];
+  const lines = text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, (front) => front.replace(/[^\n]/g, "")).replace(/<!--[\s\S]*?-->/g, (match) => match.replace(/[^\n]/g, " ")).split("\n");
+  const stack: number[] = [];
+  for (let at = 0; at < lines.length; at += 1) {
+    const line = lines[at];
+    const fence = FENCE_OPEN.exec(line);
+    if (fence) {
+      const mark = fence[2];
+      const info = fence[3].trim();
+      const tag = (info.split(/\s+/)[0] ?? "").toLowerCase();
+      const start = at;
+      const body: string[] = [];
+      let closed = false;
+      while (at + 1 < lines.length) {
+        at += 1;
+        const held = lines[at].trim();
+        if (held.startsWith(mark[0].repeat(mark.length)) && /^(`+|~+)$/.test(held) && held.length >= mark.length) { closed = true; break; }
+        body.push(lines[at]);
+      }
+      const where = `line ${start + 1}`;
+      if (tag === "mermaid") { out.push(["RULE", `${where}: ${REMEDY_MERMAID}`]); continue; }
+      if (!strict) continue;
+      if (!closed) out.push(["RULE", `${where}: a ${mark[0] === "~" ? "tilde" : "code"} fence is never closed`]);
+      if (mark[0] === "`") {
+        if (tag in RETIRED_FENCES && !/^\s*$/.test(body.join("")) ) out.push(["SOFT", `${where}: the \`${tag}\` fence is a retired spelling (RULE.DEVEX.WORKSPACE.627): write ${RETIRED_FENCES[tag]}`]);
+        if (tag === "dg") {
+          let kind: unknown;
+          try { kind = (JSON.parse(body.join("\n")) as { kind?: unknown }).kind; }
+          catch { out.push(["RULE", `${where}: a \`dg\` fence holds strict JSON, and this does not read`]); continue; }
+          if (typeof kind !== "string" || !(FIGURE_KINDS as readonly string[]).includes(kind))
+            out.push(["RULE", `${where}: a \`dg\` figure of kind ${JSON.stringify(kind)} — the drawer's kinds are ${FIGURE_KINDS.join(", ")}; a figure none of them draws is an authored SVG (RULE.DEVEX.WORKSPACE.629)`]);
+        }
+      } else if (tag in RETIRED_TILDE) {
+        out.push(["SOFT", `${where}: the tilde \`${tag}\` fence is a retired spelling (RULE.DEVEX.WORKSPACE.627): write ${RETIRED_TILDE[tag]}`]);
+      }
+      continue;
+    }
+    if (!strict) continue;
+    const callout = /^\s*>\s*\[!([A-Za-z]+)\](?:\s.*)?$/.exec(line);
+    if (callout) {
+      const name = callout[1].toUpperCase();
+      if (!(CALLOUTS as readonly string[]).includes(name)) {
+        const instead = CALLOUT_REPLACED[name];
+        out.push(["SOFT", `line ${at + 1}: \`[!${callout[1]}]\` is no callout name${instead ? `: ${name} is written \`[!${instead}]\`` : ""} — the names are ${CALLOUTS.join(", ")}, one for each tone (RULE.DEVEX.WORKSPACE.627)`]);
+      }
+      continue;
+    }
+    const colons = COLONS.exec(line.trim());
+    if (!colons || !/^\s*:/.test(line)) continue;
+    const count = colons[1].length;
+    const rest = colons[2];
+    if (rest === "") {
+      // A closing line: it closes the nearest container opened with as many colons.
+      const open = stack.lastIndexOf(count);
+      if (open < 0) out.push(["RULE", `line ${at + 1}: a line of ${count} colons closes no container opened with ${count} colons`]);
+      else stack.length = open;
+      continue;
+    }
+    const name = /^([A-Za-z][\w-]*)/.exec(rest)?.[1] ?? "";
+    if (count === 2) {
+      if (!(LEAVES as readonly string[]).includes(name)) out.push(["SOFT", `line ${at + 1}: \`::${name}\` is no leaf directive — the leaves are ${LEAVES.join(", ")} (RULE.DEVEX.WORKSPACE.627)`]);
+      continue;
+    }
+    if (/^[A-Z][A-Z_]*$/.test(name)) {
+      out.push(["SOFT", `line ${at + 1}: \`:::${name} {json}\` is a retired spelling (RULE.DEVEX.WORKSPACE.627): write the block in its own spelling, from the chapter's table of each block`]);
+      stack.push(count);
+      continue;
+    }
+    if (!(CONTAINERS as readonly string[]).includes(name)) out.push(["SOFT", `line ${at + 1}: \`:::${name}\` is no container the chapter lists — the containers are ${CONTAINERS.join(", ")} (RULE.DEVEX.WORKSPACE.627)`]);
+    const view = /\bview=([\w-]+)/.exec(rest)?.[1];
+    if (name === "records" && view && !(VIEWS as readonly string[]).includes(view)) out.push(["SOFT", `line ${at + 1}: \`view=${view}\` is no view of records — the views are ${VIEWS.join(", ")}`]);
+    const frame = /\bframe=([\w-]+)/.exec(rest)?.[1];
+    if (name === "panel" && frame && !(FRAMES as readonly string[]).includes(frame)) out.push(["SOFT", `line ${at + 1}: \`frame=${frame}\` is no frame of a panel — the frames are ${FRAMES.join(", ")}`]);
+    stack.push(count);
+  }
+  if (strict && stack.length) out.push(["RULE", `a container opened with ${stack[stack.length - 1]} colons is never closed`]);
+  return out;
+}

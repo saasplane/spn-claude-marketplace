@@ -44,7 +44,9 @@ const CHECK_USAGE = "usage: spn-devex docs guide check <guide.md…> [--name <na
 const WRITE_USAGE = "usage: spn-devex docs guide write <guide.md…> [--name <name>] [--out <file>]";
 const USAGE = `${CHECK_USAGE}\n${WRITE_USAGE.replace("usage: ", "       ")}`;
 
-const GUIDES = `${DOCS}/${SEAT.guides}`;
+// `docs guide` is the earlier pipeline: it reads a guide from inside a docs tree, so a fixture keeps its guides there.
+const GUIDE_SRC = "guide-sources";
+const GUIDES = `${DOCS}/${GUIDE_SRC}`;
 const PAGES = `${DOCS}/${POCKET.artifacts}/public/${ARTIFACT.guides}`;
 
 let made = 0;
@@ -159,7 +161,7 @@ After the last step the service is down again.
   ok("a link to a construct's seat file points at that construct's page, from the page's own place",
     text.includes(`<a href="../${ARTIFACT.docs}/01-core/${CONSTRUCT_PAGES}/thing-construct.html">the model</a>`), each(text, /(<a [^>]*>)/g).join(" "));
   ok("a link to another file is written again against the page's own place, and keeps its anchor",
-    text.includes('<a href="../../../README.md#the-map">the face</a>') && text.includes(`<a href="../../../${SEAT.guides}/02-build.md">Build</a>`));
+    text.includes('<a href="../../../README.md#the-map">the face</a>') && text.includes(`<a href="../../../${GUIDE_SRC}/02-build.md">Build</a>`));
   ok("a repository with no hub gives the page no way back, and not a link to the index",
     !text.includes("sds-home") && !text.includes("../index.html"), each(text, /(<a [^>]*sds-home[^>]*>)/g).join(" "));
   const lines = linesFor(NEWEST, undefined, HASHES[NEWEST]);

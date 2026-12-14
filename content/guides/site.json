@@ -1,0 +1,51 @@
+{
+  "mtype": "GUIDE",
+  "product": null,
+  "app": {
+    "themes": {
+      "main": "RESOURCES",
+      "categories": {
+        "RESOURCES": {
+          "app": {
+            "primary": null,
+            "mode": null,
+            "size": null,
+            "radius": null,
+            "motionSpeed": null,
+            "neutralTemperature": null
+          },
+          "layout": null,
+          "container": null,
+          "widget": null,
+          "component": null
+        }
+      }
+    },
+    "layout": {
+      "type": "RAIL",
+      "toolActions": [
+        "SEARCH",
+        "THEME",
+        "COPY_LINK"
+      ],
+      "notice": null,
+      "nav": [],
+      "actions": []
+    },
+    "footer": null
+  },
+  "seo": {
+    "titleSuffix": "Marketplace guides",
+    "description": null,
+    "image": null,
+    "isIndexable": true,
+    "socialApps": []
+  },
+  "marketingSection": null,
+  "pages": null,
+  "categories": null,
+  "picks": {
+    "featured": [],
+    "popular": []
+  }
+}

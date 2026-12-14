@@ -31,7 +31,7 @@ const cap = (s: string): string => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 // ---------------------------------------------------------------------------- the reader
 
-/** The catalogue's folder, `docs/specs/surface/catalogue/` (or its `spcatalogue.json`), or the reasons it cannot be drawn. */
+/** The catalogue's folder, `content/surface/catalogue/` (or its `spcatalogue.json`), or the reasons it cannot be drawn. */
 export function readCatalogue(path: string): { catalogue: Catalogue | null; problems: string[] } {
   const folder = catalogueFolderOf(path);
   if (!existsSync(folder)) return { catalogue: null, problems: [`${folder} does not exist`] };
@@ -83,6 +83,8 @@ function gapCases(g: Json): Json[] | null {
 }
 
 const SPEC_TOP = ["name", "extends", "domain", "references", "shared", "categories", "gaps"];
+/** A language may name the dataset its samples read (`"dataset": "atelier"`); a language that names none inherits its parent's. */
+const SPEC_OPTIONAL = ["dataset"];
 const DECISION_KEYS = ["source", "why", "values", "kinds"];
 const KINDS_KEYS = ["isPickAll", "pick", "customize", "add", "notUsed"];
 
@@ -91,7 +93,8 @@ export function checkSpec(raw: Json, outline: Outline): { spec: Spec | null; pro
   const problems: string[] = [];
   if (!isObj(raw)) return { spec: null, problems: ["the spec is not an object"] };
   // `version` is read and ignored for one release: a language only grows and carries none (RULE.SUPPORT.SURFACE.630).
-  for (const k of Object.keys(raw)) if (!SPEC_TOP.includes(k) && k !== "version") problems.push(`\`${k}\` is not a key of a language (${SPEC_TOP.join(", ")})`);
+  for (const k of Object.keys(raw)) if (!SPEC_TOP.includes(k) && !SPEC_OPTIONAL.includes(k) && k !== "version") problems.push(`\`${k}\` is not a key of a language (${[...SPEC_TOP, ...SPEC_OPTIONAL].join(", ")})`);
+  if ("dataset" in raw && typeof raw.dataset !== "string") problems.push("`dataset` is the name of a dataset");
   for (const k of SPEC_TOP) if (!(k in raw)) problems.push(`\`${k}\` is missing`);
   if (typeof raw.name !== "string") problems.push("`name` is not a string");
   if (raw.extends !== null && typeof raw.extends !== "string") problems.push("`extends` is null or the parent's name");
@@ -245,7 +248,7 @@ export function resolve(catalogue: Catalogue, chain: Spec[]): Resolved {
       const base = catalogue.categories[cat]?.[p.code] ?? [];
       const order: string[] = base.map((k) => k.code);
       chain.forEach((spec, i) => {
-        const d = spec.categories[cat]?.[p.code] as Decision | undefined;
+        let d = spec.categories[cat]?.[p.code] as Decision | undefined;
         const root = i === 0;
         const touch = (code: string, state: State, extra: Partial<Entry> = {}): void => {
           const had = entries.get(code);

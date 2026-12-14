@@ -8,7 +8,7 @@
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
-      "seen": "45172363"
+      "seen": "c8e9c72c"
     },
     {
       "path": "spn-foundation/docs/03-behaviors/README.md",

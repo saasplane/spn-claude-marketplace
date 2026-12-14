@@ -10,6 +10,14 @@
     {
       "pageCode": "HOME",
       "path": "/",
+      "title": "Overview   DRAFT",
+      "summary": "SaaS Plane Marketplace",
+      "keywords": [],
+      "anchor": "overview-draft"
+    },
+    {
+      "pageCode": "HOME",
+      "path": "/",
       "title": "Boundary   DRAFT",
       "summary": "SaaS Plane Marketplace",
       "keywords": [],
@@ -3318,8 +3326,16 @@
       "pageCode": "PURPOSE",
       "path": "/purpose",
       "title": "Purpose — spn-claude-marketplace",
-      "summary": "The purpose seat of spn-claude-marketplace — the argument for a marketplace beside the book, what installing it gives you, and the developers and the CLI that consume it.",
+      "summary": "The purpose seat of spn-claude-marketplace in six pages — the problem a marketplace beside the book ends, what is true once it is solved, the way it works, what installing it gives you, who it is for and who acts in it, and how we know it works.",
       "keywords": []
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Overview",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "overview"
     },
     {
       "pageCode": "PURPOSE",
@@ -3327,7 +3343,15 @@
       "title": "Why This Repository Exists",
       "summary": "Purpose — spn-claude-marketplace",
       "keywords": [],
-      "anchor": "why"
+      "anchor": "problem"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Overview",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "overview-2"
     },
     {
       "pageCode": "PURPOSE",
@@ -3356,10 +3380,50 @@
     {
       "pageCode": "PURPOSE",
       "path": "/purpose",
+      "title": "The Vision for spn-claude-marketplace",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "vision"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Overview",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "overview-3"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "The Way spn-claude-marketplace Works",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "way"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Overview",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "overview-4"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
       "title": "What You Get",
       "summary": "Purpose — spn-claude-marketplace",
       "keywords": [],
-      "anchor": "what"
+      "anchor": "approach"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Overview",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "overview-5"
     },
     {
       "pageCode": "PURPOSE",
@@ -3399,7 +3463,23 @@
       "title": "Who It's For",
       "summary": "Purpose — spn-claude-marketplace",
       "keywords": [],
-      "anchor": "who"
+      "anchor": "people"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Overview",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "overview-6"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Who it is for",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "who-it-is-for"
     },
     {
       "pageCode": "PURPOSE",
@@ -3440,6 +3520,30 @@
       "summary": "Purpose — spn-claude-marketplace",
       "keywords": [],
       "anchor": "who-it-is-not-for"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Who acts in it",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "who-acts-in-it"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "How We Know spn-claude-marketplace Works",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "goals"
+    },
+    {
+      "pageCode": "PURPOSE",
+      "path": "/purpose",
+      "title": "Overview",
+      "summary": "Purpose — spn-claude-marketplace",
+      "keywords": [],
+      "anchor": "overview-7"
     },
     {
       "pageCode": "SURFACE_OVERVIEW",

@@ -9,22 +9,34 @@
       "data": null,
       "label": "Back to the workstream",
       "href": "/001-structured-scorecards/",
-      "startIcon": "HOME",
+      "startIcon": "ARROW_LEFT",
       "endIcon": null,
       "color": null,
       "count": null,
       "countLook": null
     },
     {
-      "mtype": "ITEM",
+      "mtype": "SECTION",
       "data": null,
-      "label": "Cards",
-      "href": "/001-structured-scorecards/dl-brightpath/marketing/cards",
+      "label": "Brightpath language",
       "startIcon": null,
       "endIcon": null,
       "color": null,
       "count": null,
-      "countLook": null
+      "countLook": null,
+      "entries": [
+        {
+          "data": null,
+          "endIcon": null,
+          "color": null,
+          "count": null,
+          "countLook": null,
+          "startIcon": null,
+          "mtype": "ITEM",
+          "label": "Cards",
+          "href": "/001-structured-scorecards/dl-brightpath/marketing/cards"
+        }
+      ]
     }
   ]
 }

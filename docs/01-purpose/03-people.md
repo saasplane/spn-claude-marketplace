@@ -69,7 +69,17 @@ Somebody authors all of this, and that person works here rather than anywhere el
 
 If you install it and your next window simply knows more than your last one, you are the reader this was written for.
 
+## From the concept: Who it serves
+
+If you are a **partner**, you hold this repository and not the book, so every citation you meet here
+names a chapter rather than linking to one. If you are a **builder**, you hold both, and the drift
+checker is yours: it is the only thing in the workspace that reads across the two trees, and you run
+it here, before you publish — `node packages/plugin-spn-devex/src/dist/cli.mjs restates check` (or
+`spn-devex restates check`, once installed), which reads the `spn-foundation` of the workspace it runs in
+and names it on its first line, or takes a book's path as the one argument.
+
+
 ---
 
 <!-- book-nav -->
-📖 ← [what](02-what.md) · ↑ [purpose](README.md) · [constructs](../02-constructs/README.md) →
+📖 ← [vision](02-vision.md) · ↑ [purpose](README.md) · [what](04-what.md) →

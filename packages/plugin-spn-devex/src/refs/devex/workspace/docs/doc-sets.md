@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/README.md",
-      "seen": "03d9446a"
+      "seen": "28b8f32b"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "ee035c46"
+      "seen": "4dbf92a4"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -21,19 +21,19 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "seen": "aebfb7fe"
+      "seen": "71b0b9f0"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-      "seen": "f6102a8a"
+      "seen": "7fb13f89"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-      "seen": "bcf102ab"
+      "seen": "b51d1966"
     },
     {
       "path": "spn-foundation/CONCEPT.md",
-      "seen": "7c79a856"
+      "seen": "19984b41"
     }
   ],
   "decisions": [
@@ -66,7 +66,8 @@ because its chapters are named for the constructs it realizes, so what moves is 
 than a page's subject; and a behaviour that crosses packages finally has a home — the domain that
 would have to change if the behaviour changed. The cost is honest and small: a package extracted
 into another repository takes its chapters with it as a move, and the domain list has to follow the
-concept, which invariant 1 checks.
+concept, which invariant 1 checks, reading a domain as named when the concept's `Domains` section holds a
+`cards` line, a `###` heading or a link to its `README.md`.
 
 > [!IMPORTANT]
 > **A node you open carries `README.md` and no docs tree.** That README is the index: about
@@ -88,10 +89,11 @@ Documentation is not one place. Resolve which surface a change belongs to **befo
 | `README.md` | repository root | how to get in — identity, children map, doc map | scaffold, then by hand | the children change |
 | `README.md` | **node** root — package, app, module | this node in a paragraph, and links into the seats it realizes. About twenty-five lines, and **none of the house words** (`RULE.DEVEX.WORKSPACE.088` · GUIDE) (`RULE.DEVEX.WORKSPACE.125` · GUIDE) | scaffold, then by hand | the node's identity moves |
 | `docs/README.md` | the repository's one docs tree | the tree's face — the seats, and the map | generated map, hand-written identity | the file set changes |
-| seat face | `01-purpose` · `02-constructs` · `03-behaviors` · `04-capabilities` · `05-guides` | the fixed answer, distilled, plus the map below it | `FRAME`, then `develop` | the answer moves |
+| seat face | `01-purpose` · `02-constructs` · `03-behaviors` · `04-capabilities` | the fixed answer, distilled, plus the map below it | `FRAME`, then `develop` | the answer moves |
 | domain folder | beneath a seat, named for a domain the **concept** names | that domain's share of the seat's answer | `plan` lands rows, `develop` proves them | rows land or change |
 | capability chapter | `04-capabilities/<domain>/<package>/`, carrying the number of the **construct** it realizes | what this package does that the pattern does not | `develop` | the construct or the package moves |
 | `registers/` | pocket, **governing nodes only** | the node's own rules and decision log | on a decision | a rule is decided |
+| `releases/` | pocket, one file for each release, named by its version and never numbered | what a release Added, Changed, Fixed and Removed, in a product reader's words | the repository that releases | each release |
 | **intent comment** | every contract method and exported component | why this exists, in one line, harvested into the symbol index | `develop` (`RULE.SUPPORT.APPS.006` · MUST · skill:spn-apps/implement) | the symbol's intent moves |
 
 **Three rules resolve almost every case.**
@@ -100,12 +102,120 @@ Documentation is not one place. Resolve which surface a change belongs to **befo
 - **A repo has one concept; a node has none.** However many packages a repo grows, ideating one of them lands as sections of the repo's concept. A `CONCEPT.md` beside a package manifest is always wrong.
 - **Structure is fixed, depth is earned.** Seats exist from day one and a seat holding only its face is the compact state. Everything below a seat — a second file, a folder, a child node — exists only when there is content a reader would otherwise wade past.
 
+## One reader
+
+**Every page has one reader: a builder of any lens.** A repository's `docs/`, its docs site and a workstream's pages are read by the same person: an engineer, a product manager, a designer, someone in operations or in security, on SaaS Plane's own team or on a partner's. The person shaping SaaS Plane is a builder like any partner. So the same words hold everywhere: you, plain terms, a house word explained where it first appears, and none of the agent's working in running text. Only the records under `.spndevex/` are written for the agent, and a reader never sees them as they are. Every page names its reader in its `For:` chip, and when a page serves no lens in particular, the reader is a partner.
+
+- **A page speaks to you, never about "the developer".** Say *you*, *your team* or *SaaS Plane's team*. Name the role that acts when a role matters (*the architect signs off*), and say *you* when the actor is the reader.
+- **A reader never meets a rule id in running text.** A rule's tag belongs to the source: it is how a check, a test and a restatement find the rule. A sentence a person reads says the rule in words and leaves the id out. The source keeps its tag, and the build that draws a page strips it, so a drawn page holds no rule id at all.
+- **A house word is explained where a page first uses it, and the list of house words is data.** A house word is one this book gives its own meaning, such as seam, port, estate, lens, construct, register, enablement, seat, arc, tier, node and kind. Each page explains one in a clause the first time it appears, and then uses it. A new house word enters the list in the same change that first uses it.
+
+## Seats by repository kind
+
+**The seats are the same in every repository, and what a kind of repository puts in them differs.** The numbers, the names and the order never change. Behaviours divide by area and domain exactly as constructs do, with the same numbers.
+
+| Repository | `01-purpose/` | `personas.md` | Its docs site |
+| --- | --- | --- | --- |
+| WORKSPACE, an organization's | the organization, each product's purpose and its goals | the product's people: the one list for the organization | the product's site |
+| FOUNDATION, the book | SaaS Plane's purpose, until SaaS Plane has a workspace repository of its own | the people the book serves | the Purpose group and the areas |
+| APPS: platform, launchpad, support | a short account of why this code exists | names only people from the workspace's list | Home opens with that account and links to the product's site |
+| INFRA | the same | the same | the same |
+
+A Who cell is always a person. A built repository's behaviour row names the promise it delivers, in the book or in the workspace.
+
+### Products as areas
+
+**An organization keeps one workspace repository, and each of its products is an area in it.** An area is the first level of every seat, and a product's domains sit under it, as the book's own domains sit under its areas. A product is never a domain: a domain is a part of one product, such as Orders, and a product has several.
+
+```text
+docs/01-purpose/01-org.md · 02-<product>.md · 03-<product>.md      the organization, then a page for each product
+docs/02-constructs/01-<product>/01-<domain>/ …                      a product's domain map
+docs/02-constructs/00-shared/   (only when two products share a domain, such as sign-in)
+docs/03-behaviors/personas.md                                       one people list for the organization
+docs/03-behaviors/01-<product>/04-<domain>/                         promises, beside their domain
+```
+
+The workspace repository's artifacts sit at its root, in `artifacts/`, as in every repository. It has one docs site, with the products as its areas: Product › Domain › construct. Each product page carries a "Realized by" table, and two products that share a platform each say so (`repos.md` holds the table).
+
+**One fact has one home, and nothing is written twice by hand.** The workspace holds the product's decisions and nothing engineering derives. A code repository holds how the product is built and what is proved.
+
+| Fact | Its one home | Written when | The other side |
+| --- | --- | --- | --- |
+| purpose, goals, measures | the workspace's `01-purpose/` | the product changes | a code repository's Home links to it |
+| people | the workspace's `personas.md` | a new audience arrives | a code repository's `personas.md` names them only, and the check refuses a name not in the workspace list |
+| domains: what each owns, refuses and opens to others | the workspace's `02-constructs/<domain>/README.md` | a boundary moves | the code repository's domain face names the workspace domain it realizes, and the workspace domain names the repository and module, one line each |
+| things and their fields | the code repository's `02-constructs/` | the contract changes | never in the workspace |
+| promises: Who · Does · Sees, the asker's words, acceptance | the workspace's `03-behaviors/<domain>/` | a requirement is decided, before the build | the code repository's row names it |
+| where built, tier, status, updated at | the code repository's `03-behaviors/` rows | a run proves it | the workspace site reads it through the Names link at build, and the workspace stores no status |
+| journeys | the workspace's `03-behaviors/` face | a journey changes | each step links a promise |
+| how packages build it, and guides | the code repository's `04-capabilities/` and its guide site, `content/guides/` | the code changes | never in the workspace |
+| releases | the code repository that releases, in `releases/` | each release | the product site can list them all |
+| decisions | a product's: the workspace's `registers/`; engineering's: the code repository's `registers/` | a decision is made | linked, never copied |
+
+**A drift is a finding, and the check refuses it.** A row whose Names link reaches no promise, and a persona missing from the workspace list, are both refused.
+
+### The pockets
+
+A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat. **`releases/` holds one file for each release, named by its version, and it is never numbered.** A file such as `releases/16.0.0.md` states the version, the date, the areas it touched, and what was Added, Changed, Fixed and Removed, in words a reader of the product uses. When a release breaks something, the file links the guide that moves you across. The repository that releases writes the file at every release, whether or not a changelog site is on, and the site orders the files by version.
+
+## The docs site — drawn from the seats by one map
+
+**A repository's docs site is drawn from its `docs/` by one map, and nobody writes it by hand.** Two repositories with the same seats get the same menu. The site's source is a `content/docs/site.json` and no `pages/`: the pages come from `docs/`, and `repo artifacts gen docs` writes the built site, its data files and its figures into `artifacts/`.
+
+| Source file | Site page | Menu |
+| --- | --- | --- |
+| `docs/README.md` | Home, with the journeys that cross domains | top |
+| `01-purpose/*.md` | the Purpose pages (the book and a workspace repository only) | Purpose |
+| `03-behaviors/personas.md` | *Who it's for*: each person is an item, and each person has a page listing every promise made to them, by domain | Purpose › Who it's for |
+| `03-behaviors/README.md` | *What people can do*: how a promise reads, the reader's parts only | Purpose |
+| `02-constructs/<area>/README.md` | the area overview | Area |
+| `02-constructs/<area>/<domain>/README.md` | the domain overview, with one counted line for each construct linking to its section | Area › Domain |
+| `02-constructs/…/NN-x.md` | the construct page, with a short *What people can do* that links to its section | Area › Domain › x |
+| `03-behaviors/<area>/<domain>/` | one *What people can do* page for each domain, last in its menu: a section for each construct, and each promise drawn as an item | Area › Domain |
+| `releases/<version>.md` | one changelog page, built by `repo artifacts gen` | Changelog site |
+| `04-capabilities/`, `registers/` | not on a docs site: capabilities and registers are for building | none |
+
+**A promise is drawn as an item, and the item carries only what a reader needs.** The person is the item's eyebrow, the outcome is its title, and what the person sees is its description. A badge appears only when the promise is proved or refused. The promise's id is an anchor and never shows as text.
+
+**The menu uses two names for what a reader asks.** *Who it's for* holds the people, and *What people can do* holds the promises, the same words as the section on every construct page. A page named *Personas* or *What the Plane Promises* is not in the menu.
+
+### The sites by kind
+
+**Each repository kind builds the sites below and no others.** A site is built from its `content/<site>/` source and the repository's `data/`, and nothing in a built site's folder is written by hand. The repository's `sprepo.json` lists each site, and its `expose` puts the build in `public/` or `private/`.
+
+| Repository kind | `artifacts/public/` | `artifacts/private/` |
+| --- | --- | --- |
+| WORKSPACE, one for each organization | `docs/`: the product site, with the products as its areas | none |
+| FOUNDATION | `docs/`: the book · `guides/` · `changelog/` · `surface/` | none |
+| APPS, many | `guides/` · `changelog/`, and a platform's customer-facing `help/`, `blog/` and its own product's sites such as `hiring-help/` | `docs/` · `reports/`, and a platform's `guides/` and `surface/` |
+| INFRA, one for each organization | `docs/` · `guides/` · `changelog/` | `reports/` |
+| CLAUDE_MARKETPLACE | none | none |
+| DEVEX, one for each organization | none | `workstreams/` |
+
+**A site is private when its words are for the team.** Support's docs and reports are private, and so are Platform's docs, guides and surface. A product's help, a blog and a changelog are public.
+
+## The sources of a site — content, data and artifacts
+
+**Sites are built from three folders.** `content/<site>/` is one site's source, `data/` is what sites and languages read as records, and `docs/` is the book a DOCS site draws. `repo artifacts add <code> --type <type>` writes the source folder, `repo artifacts gen <code>` builds `artifacts/public|private/<site>/`, and `repo artifacts check` reads everything gen refuses and finds a built file somebody edited by hand. Gen is the only writer of `artifacts/`. `artifacts.md` holds the agent's runbook.
+
+| Path | Holds | Read by |
+| --- | --- | --- |
+| `content/<site>/site.json` | the site: type, product code, look and menu, picks and feed; no company, no address | gen |
+| `content/<site>/pages/<category>/<page>.md` | a page: an `spn:page` head keyed by `mtype`, then a Markdown body | gen |
+| `content/<site>/data/` | `categories`, `tags` and `authors` data files, for the types that take them | gen |
+| `content/<site>/assets/` | covers, images and the rest, copied as is | gen |
+| `data/product/product.data.json`, `data/product/<code>.product.data.json`, `data/product/assets/` | the default product, each other product with its own policy links, their pictures | a site whose `product` is `null` or that code |
+| `data/datasets/<name>/` | a design language's sample records | a Surface site, the showcase |
+| the workspace's `data/company/org.data.json` | the one company: `org`, `legal`, `contact`, `policies`, `locale` | every site in every repository |
+
+**A product is not a company.** A product says what a site speaks for; the company is one file for the workspace. **A built page carries no address**: the viewer builds the head from the address it is served at.
+
 ## Before the shape — `CONCEPT.md`
 
-**A concept belongs to a repo root, never to a node** (`RULE.DEVEX.WORKSPACE.080` · MUST · check:doc-check) — nodes carry `README.md` alone. The repo's `CONCEPT.md` sits at the repository root and states what the repo *is* — its boundary, the sections its shape calls for, the shape drawn, and the open questions.
+**A concept belongs to a repo root, never to a node** (`RULE.DEVEX.WORKSPACE.080` · MUST · check:doc-check) — nodes carry `README.md` alone. The repo's `CONCEPT.md` sits at the repository root and states what the repo *is* — a head (the punchline, the statement and the description, which a site draws as the page's masthead), then the outline Overview, Problem, Vision, The Way, Approach (the boundary as list items), People, Goals, Domains and Start here, the shipping sections where the repo owes them, and a closing section. **Each section is a glance**: a lead sentence, at most one list, small table or figure, and one link to the pocket that holds its depth (`RULE.DEVEX.WORKSPACE.145`).
 
 - **A root marker, not a corpus document.** No metadata block, no tag line — found by its fixed name, walked by no validator.
-- **It links only to the repo's `artifacts/` and to external sources — nothing else.** A concept sits above what realizes it, so it never links to a seat, a chapter, or a `README`. Cite a decision by id, never by link.
+- **It links to its pockets and to the outside world, and to nothing below a pocket.** The pockets are the Purpose pages, each domain's overview, the guides and the approach documents that argue it. A concept sits above what realizes it, so it never links to a seat, a chapter, or a node `README`. Cite a decision by id, never by link.
 - **Sections carry status inline** — `DRAFT` · `AGREED` · `REALIZED`. **`FRAME` reads only `AGREED` sections**, which is the gate that stops undecided scope reaching the seats.
 - It is produced by the **`ideate` skill** and never deleted once realized: the concept stays the standing one-page view, and the seats hold the depth. Ideating a node lands as sections of its repo's concept, never as a file at the node.
 - **Scaffolding a node never creates a concept.** Ask whether the repo's concept needs a section or an edited boundary when a package, app or module is added — never offer the node a concept of its own. This is the most likely wrong turn on a growing repo, because the node feels like the thing being decided.
@@ -115,18 +225,17 @@ Documentation is not one place. Resolve which surface a change belongs to **befo
 ```text
 <repository>/docs/
 ├── README.md              the tree's face — the seats, and the map
-├── 01-purpose/            WHY — six pages: 01-problem · 02-vision · 03-way · 04-approach · 05-people · 06-goals
+├── 01-purpose/            WHY — why this repository exists
 ├── 02-constructs/         WHAT, the model — the things it is about, and the word for each
 ├── 03-behaviors/          WHAT, as product — what a person can do
 ├── 04-capabilities/       WHAT, as engineering — what must exist for that to be possible
-├── 05-guides/             HOW — how to use what was realized
 └── registers/             POCKET — the repository's own rules and decisions
 ```
 
 **The numbering IS the mental model, so the folder listing teaches it.** The concept's framework runs
 **Why → What → How**, and *What* has three parts. One folder answers Why, three answer What in the
-order they are written, and one answers How. Read the names top to bottom and you have read the
-framework.
+order they are written. How is the repository's guide site, which sits beside the tree in
+`content/guides/`. Read the names top to bottom and you have read the framework.
 
 **Constructs come first inside *What*, and that is the whole reason the seat exists.** Behaviors and
 capabilities are both written in the constructs' words — one in the consumer's spelling, one in the
@@ -140,7 +249,7 @@ invents the vocabulary it needs, which is how one noun ends up meaning two thing
 - **A seat holding nothing but its face is the compact state, not a defect.**
 - **Number what is ordered; never number what is named.** The seats, the area and domain levels, and
   every construct file with the behaviour and capability files carrying its number, are numbered.
-  `README.md`, `data-model.md`, `surface-map.md`, `schema.sql`, `registers/`,
+  `README.md`, `data-model.md`, `surface-map.md`, `route-map.md`, `schema.sql`, `personas.md`, `registers/`,
   `templates/` and **every package folder in the capabilities seat** are not — a package folder's
   name must stay identical to the package it is named for.
 - **One level holds numbered folders or numbered files, never both.** A file browser sorts every
@@ -223,7 +332,7 @@ Which makes the seat checkable in every direction:
 Every rule above is written against `src/` because that is where almost every repository keeps its
 source — but a repository declaring `CLAUDE_MARKETPLACE` has no nodes, and may have no `src/` and no `tests/`
 at all. The marketplace's source is `packages/plugin-<name>/`; another general repository's is
-whatever it is. **The grammar is untouched**: the seats are the same five, a chapter is still numbered as its
+whatever it is. **The grammar is untouched**: the seats are the same four, a chapter is still numbered as its
 construct, and a construct with no behaviours file at its own path is still a finding.
 
 **What changes in a general repository is only what a cell RESOLVES TO**, and the reason is the same
@@ -243,12 +352,13 @@ and a repository that cannot run a tier today may ship a runner tomorrow (`RULE.
 | Seat | Holds | Reads as |
 | --- | --- | --- |
 | `README.md` | identity and orientation | what this repository is, and the map of what sits under it |
-| `01-purpose` | why the repository exists | explains and persuades. Carries **no rules** — normative language here is a defect. **Six pages, with fixed file names and free titles**, each opening on `## Overview` before its first topic: `01-problem` (what is wrong today), `02-vision` (what is true once it is solved), `03-way` (how we think, decide and work; an org other than SaaS Plane names the SaaS Plane Way it inherits), `04-approach` (how we solve it, with what it refuses), `05-people` (who it is for and who acts in it: **one table**, with a **Kind** of AUDIENCE, ROLE, PERSON or SYSTEM, a **Group** in the repository's own words, and the person's name in **Who**; a row may cite the level above by linking its `05-people.md`) and `06-goals` (how we will know). The old names `01-why`, `02-what`, `03-who` and `04-way` are gone |
+| `01-purpose` | why the repository exists | explains and persuades. Carries **no rules** — normative language here is a defect. It answers four questions — the problem it ends, the payoff of solving that once, what you get, and who it is for — and the check reads for the four answers, never for a file count |
 | `02-constructs` | the model — one file per construct, under a folder per domain | contract terms: what a thing is, what it is made of, what it depends on, what it refuses. **A construct never appears before one it depends on**, and the face carries the order, generated from the declared dependencies and the concept's own sequence. **A construct declares the contract it names, as code copied from the contract** (`RULE.DEVEX.WORKSPACE.583` · MUST · skill:spn-devex/develop): each closed list and shape a repository publishes, and each file a tool reads, is shown in the construct that owns it, one short comment on each, before the prose that argues it |
-| `03-behaviors` | what a person can do — **one file of rows per topic**, beside the construct of the same number; every `Who` resolves to a ROLE, PERSON or SYSTEM row of `01-purpose/05-people.md` | in the foundation a **promise**: `Id · Who · Does · Sees · Type`, `Type` reading `PROMISE`, and **no status at all**, because this book ships no code that could write one. In a built repository the row is **proven** and carries the same cells plus `Where`, `Tier`, `Status` and `Updated at`, with a `Names` cell naming the promise it fulfils. `Updated at` is the instant the run finished, in UTC, then ` · ` and the run's name — `2026-09-30T18:54:19Z · full-1001`. The run's name is a label, and nothing checks the row against that run's file. Written in the consumer's own words. **A behaviour belongs to the domain that would have to change if the behaviour changed**, which is what its id's prefix names |
+| `03-behaviors` | what a person can do — **one file of rows per topic**, beside the construct of the same number, with `personas.md` | in the foundation a **promise**: `Id · Who · Does · Sees · Type`, `Type` reading `PROMISE`, and **no status at all**, because this book ships no code that could write one. In a built repository the row is **proven** and carries the same cells plus `Where`, `Tier`, `Status` and `Updated at`, with a `Names` cell naming the promise it fulfils. `Updated at` is the instant the run finished, in UTC, then ` · ` and the run's name — `2026-09-30T18:54:19Z · full-1001`. The run's name is a label, and nothing checks the row against that run's file. Written in the consumer's own words. **A behaviour belongs to the domain that would have to change if the behaviour changed**, which is what its id's prefix names |
 | `04-capabilities` | what must exist for that to be possible — in this book the standard for one topic; in a built repository **one chapter per construct per package that realizes it** | engineering content in the one voice (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), and **normative wherever a consumer can violate the statement** — the sequence, the guard, the reason a rule exists (`RULE.DEVEX.WORKSPACE.098` · MUST · check:book-classes) (`RULE.DEVEX.WORKSPACE.133` · GUIDE); see the altitude note below |
-| `05-guides` | how to use what was realized | task-shaped — install, mount, configure, run. It carries no id and nothing tests it; the face is the adoption path in phases, each naming the guides it takes. **An app's design language guide is a page in that app's own docs, never the repository's** (`RULE.DEVEX.WORKSPACE.521` · GUIDE), because the apps of one repository serve different people; it says the pick in plain words, and the app's code holds the same pick as a data file |
 | `registers/` | the repository's own rules and decisions | lookup material, consulted rather than read start to end |
+
+**A repository's guides are a guide site, never a seat** (`RULE.DEVEX.WORKSPACE.074` · MUST · skill:spn-apps/new). The source is `content/guides/` — a folder for each category, a page for each guide, each named as the task — and `repo artifacts gen guides` builds it. A guide is task-shaped — install, mount, configure, run. It carries no id and nothing tests it; the site's home is the adoption path in phases, each naming the guides it takes. **An app's design language guide is a page in that app's own docs, never the repository's** (`RULE.DEVEX.WORKSPACE.521` · GUIDE), because the apps of one repository serve different people; it says the pick in plain words, and the app's code holds the same pick as a data file.
 
 **A domain face carries its glossary, and it is generated.** One table, three columns — the word a
 consumer uses, the term the contract uses, and what it means — joined from every construct `Terms`
@@ -328,10 +438,10 @@ The pocket holds what the node **authors** rather than derives, and its three au
 
 | Kind | Path | Produced by | Produced from |
 | --- | --- | --- | --- |
-| **Guide page** | `artifacts/public/guides/<name>-guide.html` | `docs guide write <guide.md>` | the guide's markdown in `05-guides/`, and `guide-template.html` |
+| **Guide page** | `artifacts/public/guides/<name>-guide.html` | `docs guide write <guide.md>` | the guide's markdown in `content/guides/pages/`, and `guide-template.html` |
 | **The index pages** | `artifacts/public/index.html` and `artifacts/private/index.html` | `docs index write <repository>` | the pages on disk, and `index-template.html` |
 
-**The pocket has two halves** (`RULE.DEVEX.WORKSPACE.221` · MUST · check:corpus). `public/` holds `docs/`, `guides/`, `changelog/` and `surface/` (a design language's samples home, in `surface/<language>/`), and `private/` holds `reports/` and `workstreams/`, each only where the repository's kind builds that site (below). Each half has an index page from the index template, and the pocket's `README.md` says which to open. A repository that still holds the earlier layout keeps `docs/`, `guides/` and `reports/` directly in the pocket until the rewrite pass moves them, and the page writer keeps writing there and says so in one line.
+**The pocket has two halves** (`RULE.DEVEX.WORKSPACE.221` · MUST · check:corpus). `public/` holds `docs/`, `guides/` and `surface/` (a design language's samples home, in `surface/<language>/`), and `private/` holds `reports/`. Each half has an index page from the index template, and the pocket's `README.md` says which to open. A repository that still holds the earlier layout keeps `docs/`, `guides/` and `reports/` directly in the pocket until the rewrite pass moves them, and the page writer keeps writing there and says so in one line.
 
 **`public/` is self-contained** (`RULE.DEVEX.WORKSPACE.555` · MUST · check:doc-check). A public page links only inside `public/` or out of the repository, never into `private/` and never to a `.md` seat file; the page writer turns a seat link into the built page's link, or into the file's address on github.com, read from the git remote. **`private/` may link into `public/`** (`RULE.DEVEX.WORKSPACE.556` · GUIDE).
 
@@ -341,9 +451,9 @@ The pocket holds what the node **authors** rather than derives, and its three au
 
 **Every repository has its getting-started guide and its test-and-verify guide as a page.** A newcomer needs these before any other guide: the first says how to start, and the second says how to check that a change works. Every other guide stays markdown, unless a developer asks for it as a page. A guide page is stages, and a stage is steps. A step holds why, the command and what you see, in that order. The stylesheet numbers the steps, so nobody types a number. A guide page has no status. Where `docs guide` finds no step in a guide, it reports the guide and writes nothing.
 
-**The index opens every page of a repository from one place.** A tree of the pages sits on the left, in the groups Docs, Guides (drawn as two groups, tasks from `05-guides/` and moves from `releases/moves/`) and Reports, and a group that holds nothing is left out. One page is open at a time on the right, and a click on a tree entry changes it. The index has no masthead and no header line, because it is a frame around other pages. `docs index` refuses a repository that has no `docs/artifacts`. The hub stays the page you read first: it explains the model, and the index is where you look for one file among all of them.
+**The index opens every page of a repository from one place.** A tree of the pages sits on the left, in the groups Docs, Guides and Reports, and a group that holds nothing is left out. One page is open at a time on the right, and a click on a tree entry changes it. The index has no masthead and no header line, because it is a frame around other pages. `docs index` refuses a repository that has no `docs/artifacts`. The hub stays the page you read first: it explains the model, and the index is where you look for one file among all of them.
 
-**The folder set is fixed, and adding one is a decision**: `public/` holding `docs/`, `guides/`, `changelog/` and `surface/`, and `private/` holding `reports/` and `workstreams/`, each only where the repository's kind builds that site, and nothing else, beside the pocket's `README.md` (`RULE.DEVEX.WORKSPACE.221` · MUST · check:corpus). `docs/` holds the hub, the overviews and the construct pages, and the index reads its groups and its domains from these folders. A `resources/` folder for *what a document was written from* is refused by name: every such file is a file some seat needs, and **nothing in a pocket may be depended on** (`RULE.DEVEX.WORKSPACE.138` · GUIDE).
+**The folder set is fixed, and adding one is a decision**: `docs/`, `guides/`, `reports/` and nothing else, beside the one `index.html` (`RULE.DEVEX.WORKSPACE.221` · MUST · check:corpus). `docs/` holds the hub, the overviews and the construct pages, and the index reads its groups and its domains from these folders. A `resources/` folder for *what a document was written from* is refused by name: every such file is a file some seat needs, and **nothing in a pocket may be depended on** (`RULE.DEVEX.WORKSPACE.138` · GUIDE).
 
 ### A construct page has six sections, in one order
 
@@ -392,6 +502,7 @@ a reader meets first.
 | Page kind | Title | Subtitle (one plain sentence) | Description (one paragraph) |
 | --- | --- | --- | --- |
 | **hub** (`concept-overview.html`) | the benefit line | the what line | what the plane is · why read this page first · how it is laid out |
+| **concept** (`CONCEPT.md`) | the head's bold punchline | the head's statement, the paragraph after it | the head's description, the paragraph after that. All three leave the body |
 | **repository overview** | the repository's benefit line | the repository's what line | what this repository holds · why read on · how it is laid out |
 | **concept overview** (one reading path, `<name>-overview.html`) | the area's benefit line | the area's what line | what this area covers · why read on · what the pages below cover |
 | **construct** | the construct's name | its one-line promise | what it is · why read this page · how the page runs |
@@ -452,7 +563,7 @@ kind: a good example beside a poor one shows the difference faster than the rule
 | Page kind | Title | Subtitle | Description |
 | --- | --- | --- | --- |
 | **construct** — the workstream | *The Workstream* | *Your work stays together in one folder, even after you close the window you started it in.* | *A workstream is a folder that holds one piece of work, from the first idea until you close it. Read this before you start a change that will take more than one working session. The page explains how the folder is named, how it moves between waiting, open and closed, and what is checked before you can close it.* |
-| **hub** — the foundation's | *Launch and scale SaaS products on one foundation, with AI agents.* | *The AI-native, DevEx-first Foundation for Building and Launching Secure, Scalable, Compliance-ready SaaS Products.* | *Every stage from the first idea to production comes ready, so your team spends its time on what your customers will love. Read this page first to see how the parts fit together before you open any of them. Each area below links to the page that explains it in full.* |
+| **hub** — the foundation's | *Launch and scale SaaS products on one foundation, with AI agents.* | *The AI-native, DevEx-first foundation for building and launching secure, scalable, compliance-ready SaaS products.* | *Every stage from the first idea to production comes ready, so your team spends its time on what your customers will love. Read this page first to see how the parts fit together before you open any of them. Each area below links to the page that explains it in full.* |
 | **concept overview** — `concept-devex-agent-overview.html` | *The agent is a member of the team, not a tool beside it.* | *The SaaS Plane DevEx Agent: what it is, what you can ask it to do, and how it works in your folder.* | *This page explains the coding agent that works with you in this workspace. Read it before you install the agent or ask it for anything. The pages below cover how a session opens, the skills it runs, and the roles it looks through.* |
 | **repository overview** — `spn-support-ts` | *Every app starts from the same shape.* | *The TypeScript backbone every SaaS Plane app is built on.* | *This repository holds the TypeScript libraries and the command-line tool that every SaaS Plane application is built from. Read this page to find the part you need before you open its code. Each area below links to its own page.* |
 | **approach** — `plain-language-approach.html` | *Plain Language* | *Decides how every page in the book opens, and how the agent talks to you.* | *This page plans a change to how the book's pages open and to what the agent says when you open a new window. Read it before you review the work it lists. Why comes first, then what changes, then how the work runs.* |
@@ -501,22 +612,16 @@ Every page somebody writes by hand is copied from a template, and the templates 
 
 | Folder | Holds | Shapes |
 | --- | --- | --- |
-| `templates/docs/pages/` | `hub-template.html` · `overview-template.html` · `construct-template.html` · `guide-template.html` · `index-template.html` · `page-template.html` · `blocks-template.html` | the page kinds a repository has — hub, overview, construct, guide and the index of artifacts; the blocks template shows every block and figure kind rendered |
-| `templates/artifacts/` | `home-template.md` · `docs/hub-template.md` · `docs/overview-template.md` · `docs/report-template.md` · `help/article-template.md` · `changelog/release-template.md` · `blog/post-template.md` · `workstreams/workstream-template.md` · `workstreams/arc-template.md` · `workstreams/sample-template.md` | the pages of an artifact site the agent writes by hand (a report has no HTML template, and an HTML page template whose pages have all moved onto a site is deleted with its row): an outline that opens with Collect, then each section with what feeds it, its blocks and what the reader gets (`RULE.DEVEX.WORKSPACE.621` · MUST · skill:spn-devex/report) |
-| `templates/docs/constructs/` | `construct-template.md` · `design-language-construct-template.md` · `design-language-reference-template.md` | a file of `02-constructs/`: the markdown a construct page is produced from |
-| `templates/docs/behaviors/` | `behaviors-template.md` | a file of `03-behaviors/`: a promise for each row |
-| `templates/docs/capabilities/` | `capability-template.md` · `design-language-capability-template.md` · `data-model-template.md` · `schema-template.sql` · `surface-map-template.md` | a file of `04-capabilities/`: a chapter, the data model and its authoritative schema, and the surface map |
-| `templates/docs/guides/` | `guide-template.md` · `test-and-verify-template.md` | a file of `05-guides/`: a guide, and the *Test and verify* guide a repository that can run owes |
-| `templates/docs/registers/` | `register-template.md` | a register in `registers/` |
-| `templates/docs/specs/` | `design-language-spec-template.json` · `design-language-spec-sample.json` | a spec in `specs/`: a design language's `spdl.json`, blank and filled in |
+| `templates/docs/pages/` | `hub-template.html` · `overview-template.html` · `construct-template.html` · `guide-template.html` · `index-template.html` · `page-template.html` · `report-template.html` · `blocks-template.html` | the page kinds a repository has — hub, overview, construct, guide and the index of artifacts — and the report; the blocks template shows every block and figure kind rendered |
+| `templates/docs/seats/` | `construct-seat-template.md` · `schema-template.sql` | what an author writes *inside* a seat: the markdown a construct page is produced from, and the authoritative data model |
 | `templates/workstream/` | `approach-template.html` · `arc-template.html` · `arc-record-template.md` · `order-template.md` · `handover-template.md` | the workstream's own files. **The approach document is here because an argument is a workstream's**, never a repository's |
 | `templates/plugin/` | `skill-template.md` · `agent-template.md` · `lens-template.md` · `ref-template.md` · `hook-template.ts` | the agent's own files — hand-written too, and a kind with no template gets written from the last one its author happened to see |
 
-**The plugin and the CLI carry different sets, because they answer different moments.** `docs/` ships in both, since the agent copies one to write a page or a seat file, from the folder named for the seat, and `repo create` emits a started hub page. `artifacts/`, `workstream/`, `surface/` and `plugin/` ship in the plugin alone: the CLI creates a workstream folder with `mkdir` and owes no shape, and it never writes a skill. The copies are stamped with the book's hash and exported on release, so a release whose copies disagree with the source fails rather than publishing drift.
+**The plugin and the CLI carry different sets, because they answer different moments.** `docs/pages/` and `docs/seats/` ship in both, since the agent copies one to write a page and `repo create` emits a started hub page. `workstream/`, `surface/` and `plugin/` ship in the plugin alone: the CLI creates a workstream folder with `mkdir` and owes no shape, and it never writes a skill. The copies are stamped with the book's hash and exported on release, so a release whose copies disagree with the source fails rather than publishing drift.
 
 **A scaffold beats a template, a template beats a document, and a document beats a conversation.** Where the CLI creates a file, that scaffold *is* the template and none is kept in the book — a seat face, a behaviour file, a capability chapter and the glossary are all made that way.
 
-**The page templates, and the seat files behind them**: `hub-template.html` for the one hub a repository has, `overview-template.html` for one reading path or the hub of a repository other than the foundation, `construct-template.html` for a produced construct page (`docs page` copies its two lines that load the shared stylesheet and script into every page it produces), `guide-template.html` for a guide page that `docs guide` produces, `index-template.html` for the index that `docs index` produces, `approach-template.html` for a workstream's argument, `arc-template.html` for an arc's page in a workstream, `surface-page-template.html` for a surface page review (below), `page-template.html` for the bare frame every other template shares. `construct-template.md` is the seat file an author actually writes, and `capability-template.md` one capability chapter. `blocks-template.html` is copied into nothing: it shows every block and every figure kind rendered, and you consult it beside a page template. **A hub has no breadcrumb above its masthead** (`RULE.DEVEX.WORKSPACE.220` · MUST · check:corpus): it is the root, so no page sits above it for a link to lead back to.
+**The page templates, and the seat files behind them**: `hub-template.html` for the one hub a repository has, `overview-template.html` for one reading path or the hub of a repository other than the foundation, `construct-template.html` for a produced construct page (`docs page` copies its two lines that load the shared stylesheet and script into every page it produces), `guide-template.html` for a guide page that `docs guide` produces, `index-template.html` for the index that `docs index` produces, `approach-template.html` for a workstream's argument, `arc-template.html` for an arc's page in a workstream, `surface-page-template.html` for a surface page review (below), `page-template.html` for the bare frame every other template shares, and `report-template.html` for a report — one shell for all five report types. `construct-seat-template.md` is the seat file an author actually writes, and `capability-template.md` one capability chapter. `blocks-template.html` is copied into nothing: it shows every block and every figure kind rendered, and you consult it beside a page template. **A hub has no breadcrumb above its masthead** (`RULE.DEVEX.WORKSPACE.220` · MUST · check:corpus): it is the root, so no page sits above it for a link to lead back to.
 
 **A surface preview is one file, the surface page template in `templates/surface/`, for reviewing a site's or an app's pages, and only once the app's design language exists** (`RULE.DEVEX.WORKSPACE.534` · GUIDE). Reach for it when the developer asks to review the pages of a surface, and never before the design language the pages follow is written; until then the review is of the design language, on the arc's page. **The page holds a bar, the frame and the page's markup and nothing else** (`RULE.DEVEX.WORKSPACE.535` · MUST · skill:spn-devex/ideate): the bar has the page's title, then the Case switch as labelled tabs where the page is a whole screen with cases, then the width switch (Desktop, Tablet, Phone), the mode switch (Light, Dark) and Notes, off by default, as icon buttons, and pads its sides by `--sds-page-pad`; the frame takes the stage's full width with the device's width scaled to fit; the markup stands in one `<template>` for each case, device and mode rendered, named `page-<MODE>-<DEVICE>` for the default case and `page-<CASE>-<MODE>-<DEVICE>` for each other, which is what `spnutils apps surface render` prints or the body of a copy of a running page, with no wrapper, aside or attribute added. The notes stand outside the page in `<script type="application/json" id="sample-notes">`, a list, or on a page with cases an object holding a list for each case, and a `#<id>` in the address scrolls the frame to that element. The markup is the work's own, so the sample rule (`RULE.DEVEX.WORKSPACE.267` · MUST · check:workstream-state) holds for it. **The page names the design system and the app's stylesheet in two metas, and the shared script builds the frame's document** (`RULE.DEVEX.WORKSPACE.536` · MUST · skill:spn-devex/ideate): the `surface-ds` meta names the version of the design system the markup was drawn with, the `surface-app-css` meta names the app's stylesheet by a relative path, or is empty for Surface's own look, and the script links `design-system.css` from the published `assets/docs/<docs version>/design-system.css`, the folder it was served from, links the app's stylesheet, sets `data-mode` from the Light and Dark switch and sizes the frame by the width switch; the switches set the frame's own document directly, so no message and no meta in the markup is needed. `spn-devex docs check` refuses a surface page without the template, the two metas or the bar. **The frame's document, the metas, the template names and the notes list change only with a new stylesheet version** (`RULE.DEVEX.WORKSPACE.537` · MUST · skill:spn-devex/ideate). **A group of previews reviews the app's top navigation and footer once**, in its layout sample `00-layout` with the menus open and the phone drawer; every other page shows its own content only.
 
@@ -580,7 +685,7 @@ A register row records what was decided and what it was weighed against, in one 
 
 - **The overview set is the hub, one page per domain, and one more for every further reading path** (`RULE.DEVEX.WORKSPACE.154` · GUIDE). A reading path is a run of constructs somebody reads in order to decide one thing. **The first page in a domain is owed; every one after it is earned** — a hub with nothing beneath it dead-ends at the first click, so the middle rung exists wherever a domain has construct pages at all. `concept-overview.html` is the concept's readable HTML face, the hub, one per repository; `concept-<domain>-overview.html` is a domain's own face: it gives each of that domain's topics a section of its own, which summarizes the construct and ends in one door to its construct page, and it carries the domain's generated glossary (§ What an overview and a hub hold, section by section).
 - **Every construct the pocket holds is linked from the hub — MUST.** Prove it by listing both sets and diffing them, never by scanning the page. A hub section standing over no construct is a **declared gap**, which is the honest kind and what the next workstream picks up; a construct the hub does not link is an orphan.
-- **Keep reports under their own name** in the private reports site, as the page file `pages/reports/<type>.page.json`; one kept for its moment is `pages/reports/<type>-<date>.page.json`. What a report is — its report types, its header, its five sections and who decides what it finds — is the foundation's construct *The Report*, and the `report` skill carries how to write one. **There are five kinds and the set is closed**. `audit` asks whether the repository is set up the way the standard says, and never reports a finding another report owns. `code` finds where the source departs from the stack's standards, and `docs` where the corpus departs from the docs standards. `tests` says what the tests have proved and what nothing has proved yet. `coverage` says how much is written, built and proved, per domain, per app, per package and for the repository, and never lists a row (`RULE.DEVEX.WORKSPACE.191` · MUST · skill:spn-devex/report); its numbers come from `spn-devex coverage measure <repo> --json`. A `MANUAL` row, proved by a person following the repository's browser guide, counts in none of the coverage or tests numbers; both reports list it in one Findings line and a Records group, *Proved by hand*. Each run of a type writes the same page file again, so the site never holds six audits nobody will re-read. A report kept because the moment mattered — an incident, or what one release carried — is dated in its filename and never overwritten, and a new kind is a decision entry rather than a new filename. **A report is written by the agent and not produced by a command**: it reads the repository and writes the page file from what it measured, in the outline of the Markdown report template, which is how it can name a fault no check could. **A report is written or refreshed only when somebody asks for it** (`RULE.DEVEX.WORKSPACE.212` · MUST · check:doc-check): a release, a close or a finished run is not a reason, and stamping the rows stays part of every run. **A report fixes nothing itself**: the agent opens an arc for the records it may close and a question card for each the developer decides. **A report is never published unless the developer asks** (`RULE.DEVEX.WORKSPACE.117` · MUST · check:publish); it is handed over as a full path. **A source a seat cites is not the pocket's to hold**, and one sentence decides it: **nothing in a pocket may be depended on.** A pocket once carried a `resources/` folder for *what a document was written from* — and every such file was a file some seat needed, so every one was a seat depending on a pocket. It is gone, and a fact a seat needs lives in a seat: the node's *why* in `01-purpose/`, what consuming it observably does in `03-behaviors/`, its *how* in `05-guides/`. The same sentence keeps the templates with the chapters whose rules they restate, and `schema.sql` in the capabilities seat beside the `data-model.md` it is the authoritative form of (`Q88`).
+- **Keep reports under their own name** in `reports/`, as `<kind>-report.html`. What a report is — its report types, its header, its five sections and who decides what it finds — is the foundation's construct *The Report*, and the `report` skill carries how to write one. **There are five kinds and the set is closed**. `audit` asks whether the repository is set up the way the standard says, and never reports a finding another report owns. `code` finds where the source departs from the stack's standards, and `docs` where the corpus departs from the docs standards. `tests` says what the tests have proved and what nothing has proved yet. `coverage` says how much is written, built and proved, per domain, per app, per package and for the repository, and never lists a row (`RULE.DEVEX.WORKSPACE.191` · MUST · skill:spn-devex/report); its numbers come from `spn-devex coverage measure <repo> --json`. A `MANUAL` row, proved by a person following the repository's browser guide, counts in none of the coverage or tests numbers; both reports list it in one Findings line and a Records group, *Proved by hand*. Each one is replaced in place by the next report of its kind, so a pocket never holds six audits nobody will re-read. A report kept because the moment mattered — an incident, or what one release carried — is dated in its filename and never overwritten, and a new kind is a decision entry rather than a new filename. **A report is written by the agent and not produced by a command**: it reads the repository and fills the template, which is how it can name a fault no check could. **A report is written or refreshed only when somebody asks for it** (`RULE.DEVEX.WORKSPACE.212` · MUST · check:doc-check): a release, a close or a finished run is not a reason, and stamping the rows stays part of every run. **A report fixes nothing itself**: the agent opens an arc for the records it may close and a question card for each the developer decides. **A report is never published unless the developer asks** (`RULE.DEVEX.WORKSPACE.117` · MUST · check:publish); it is handed over as a full path. **A source a seat cites is not the pocket's to hold**, and one sentence decides it: **nothing in a pocket may be depended on.** A pocket once carried a `resources/` folder for *what a document was written from* — and every such file was a file some seat needed, so every one was a seat depending on a pocket. It is gone, and a fact a seat needs lives in a seat: the node's *why* in `01-purpose/`, what consuming it observably does in `03-behaviors/`, its *how* in the guide site, `content/guides/`. The same sentence keeps the templates with the chapters whose rules they restate, and `schema.sql` in the capabilities seat beside the `data-model.md` it is the authoritative form of (`Q88`).
 - **Nothing here is validated against current state.** An artifact records a moment, so a checker that flags one for disagreeing with today's tree has misread what it is looking at.
 
 **An approach document is never kept in step with code.** It argues at a moment, so three relations are all legitimate: **ahead**, **level**, and **behind**. **Ahead** is arguing something not built yet — early iteration, leading the code as a concept does. **Behind** is a correct record of what was argued then. A design can reach an empty `Open` long before a line exists, and is complete at that point. **The defect is a silent rewrite** — editing one to read as though it always argued the current shape destroys the only record of what was weighed and rejected. Flag the contradiction; leave the artifact as the moment it was.

@@ -332,8 +332,8 @@ console.log("\n=== the page renderer — a skeleton of a built unit, and a table
 
   const rows = (n) => Array.from({ length: n }, (_, k) => [`Thing ${k + 1}`, `what thing ${k + 1} is`]);
   const catalog = made(table(["Name", "Description"], ...rows(5)));
-  ok("[MKT.SCRIPTS.630] a plain table of a name column and a description column past four rows is a soft finding that points to a catalog fence",
-    catalog.findings.length === 1 && !catalog.findings[0].stops && catalog.findings[0].message.includes("reads as a catalog") && catalog.findings[0].message.includes("`catalog`"), JSON.stringify(catalog.findings));
+  ok("[MKT.SCRIPTS.630] a plain table of a name column and a description column past four rows is a soft finding that points to a records block",
+    catalog.findings.length === 1 && !catalog.findings[0].stops && catalog.findings[0].message.includes("reads as a catalog") && catalog.findings[0].message.includes(":::records"), JSON.stringify(catalog.findings));
   ok("[MKT.SCRIPTS.630] four rows, a wide comparison of attributes, and a Terms table draw none",
     made(table(["Name", "Description"], ...rows(4))).findings.length === 0
       && made(table(["Name", "Reads", "Writes", "Owns"], ...rows(6).map((r) => [...r, "x", "y"]))).findings.length === 0
@@ -671,41 +671,45 @@ console.log("\n=== the page renderer — the page's name and its title are two t
 }
 
 {
-  // A fact whose value is JSON opens in a popover (rule 580).
+  // A fact whose value is JSON: a chip of the value's words in the code face, a popover for a short value and a sheet for a long one (rule 580).
   const catalog = (value) => produced("```catalog layout=LIST\nRoom | the room\n  Value: " + value + "\n```\n");
   const obj = catalog('`{"roomAndLayouts": {"kind": "SPLIT", "sizes": [1, 2]}, "tone": "WARM", "tags": ["A", "B"]}`');
-  ok("[MKT.SCRIPTS.660] a JSON object fact draws a chip with a tree icon and its first keys in words (no count), bound to a dialog",
-    /<button type="button" class="sds-json-chip" data-json-open="(sds-json-\d+)" aria-haspopup="dialog" aria-expanded="false"[^>]*><svg class="sds-json-mark"[^>]*aria-hidden="true"[\s\S]*?<\/svg><span class="sds-json-label">Room and layouts, Tone<\/span><\/button><dialog id="\1" class="sds-json-dialog"/.test(obj), obj.slice(-1200));
-  const head = obj.slice(obj.indexOf('<div class="sds-json-head">'), obj.indexOf('<div class="sds-json-body">'));
-  ok("[MKT.SCRIPTS.660] the dialog's head is one slim line: the fact's name and the close button, no count and no Copy button",
-    head.includes('<div class="sds-json-title" id=') && head.includes('>Value</div></div><button type="button" class="sds-json-close" aria-label="Close"') && !/\d+ (keys?|items?)/.test(head) && !head.includes("sds-json-copy") && !head.includes("sds-json-count") && !obj.includes("sds-json-count"), head);
-  ok("[MKT.SCRIPTS.660] Copy JSON is a copy icon button at the JSON panel's top right, labelled and with a tooltip, holding the JSON, with a check icon and a polite live region",
-    /<div class="sds-json-caprow"><div class="sds-json-cap">JSON<\/div><button type="button" class="sds-json-copy" aria-label="Copy JSON" data-tip="Copy JSON" data-json="\{\n  &quot;roomAndLayouts&quot;[^>]*><svg class="sds-json-ico-copy"[\s\S]*?<svg class="sds-json-ico-check"/.test(obj)
-      && obj.includes('<span class="sds-json-live" role="status" aria-live="polite"></span>') && /<div class="sds-json-scroll" role="region" tabindex="0" aria-label="JSON">/.test(obj));
-  ok("[MKT.SCRIPTS.660] the words panel lists each key in words, an enum code in code, a list as tags, a nested object indented",
-    obj.includes('<section class="sds-json-words"') && obj.includes("<dt>Room and layouts</dt><dd><dl class=\"sds-json-nest\">") && obj.includes("<dt>Kind</dt><dd><code>SPLIT</code></dd>") && obj.includes('<ul class="sds-json-tags"><li><code>A</code></li><li><code>B</code></li></ul>'), obj.slice(-2400));
-  ok("[MKT.SCRIPTS.660] the JSON panel holds the indented JSON with its keys, strings and numbers marked, and the fact no longer draws one line of code",
+  ok("[MKT.SCRIPTS.660] a JSON object of three keys draws a chip with a tree icon and its keys as written, bound to a popover",
+    /<button type="button" class="sds-json-chip" data-json-open="(sds-json-\d+)" popovertarget="\1" aria-haspopup="true" aria-expanded="false"[^>]*><svg class="sds-json-mark"[^>]*aria-hidden="true"[\s\S]*?<\/svg><span class="sds-json-label">\{ 3 keys \}<\/span><\/button><div id="\1" class="sds-json-pop" popover="auto"/.test(obj), obj.slice(-1200));
+  ok("[MKT.SCRIPTS.660] a value of at most 20 formatted lines opens a popover with no head, the copy button in it and the coloured JSON; no sheet and no In words",
+    obj.includes('class="sds-json-pop" popover="auto"') && !obj.includes("<dialog") && !obj.includes("sds-json-head") && !obj.includes("In words") && !obj.includes("sds-json-words")
+      && /<button type="button" class="sds-json-copy" aria-label="Copy JSON" data-tip="Copy JSON" data-json="\{\n  &quot;roomAndLayouts&quot;[^>]*><svg class="sds-json-ico-copy"[\s\S]*?<svg class="sds-json-ico-check"/.test(obj)
+      && obj.includes('<span class="sds-json-live" role="status" aria-live="polite"></span>'), obj.slice(-1200));
+  ok("[MKT.SCRIPTS.660] the popover holds the indented JSON with its keys, strings and numbers marked",
     obj.includes('<span class="sds-jk">"roomAndLayouts"</span>:') && obj.includes('<span class="sds-js">"SPLIT"</span>') && obj.includes('<span class="sds-jn">1</span>') && !/<dd><code>\{/.test(obj));
+  const many = catalog('`{"a": 1, "b": 2, "c": 3, "d": 4}`');
+  ok("[MKT.SCRIPTS.660] an object shows its count of keys and never a key's name", many.includes('<span class="sds-json-label">{ 4 keys }</span>') && !many.includes('{ a, b'), many.slice(-800));
   const arr = catalog('`["ONE", "TWO", "THREE"]`');
-  ok("[MKT.SCRIPTS.660] a JSON list draws a chip with its first items in words, and no count", arr.includes('<span class="sds-json-label">One, Two</span>') && arr.includes('aria-label="One, Two, JSON value, opens a dialog"') && !/\d+ items/.test(arr) && arr.includes("<li><code>ONE</code></li>"), arr.slice(-900));
-  ok("[MKT.SCRIPTS.660] a value that is not JSON draws as before, and no dialog stands for it",
-    !catalog("`PLAIN`").includes("<dialog") && catalog("`PLAIN`").includes("<code>PLAIN</code>") && !catalog("`{not json}`").includes("<dialog") && catalog("a sentence").includes("a sentence"));
-  ok("[MKT.SCRIPTS.660] a short value takes the design system's XL extent, and each panel is focusable and labelled",
-    obj.includes('class="sds-json-dialog" data-extent="XL"') && obj.includes('role="region" tabindex="0" aria-label="In words"') && obj.includes('role="region" tabindex="0" aria-label="JSON"'));
-  const long = catalog('`{"alpha": ' + JSON.stringify(Array.from({ length: 30 }, (_, i) => "ITEM_" + i)) + '}`');
-  ok("[MKT.SCRIPTS.660] a value of more than 24 formatted lines takes the FIT extent", long.includes('class="sds-json-dialog" data-extent="FIT"'));
-  const wide = catalog('`{"note": "' + "w".repeat(60) + '"}`');
-  ok("[MKT.SCRIPTS.660] a value with a line over 56 characters takes FIT",
-    wide.includes('data-extent="FIT"') && !wide.includes('data-extent="XL"'));
+  ok("[MKT.SCRIPTS.660] a JSON list draws `[ 3 items ]`", arr.includes('<span class="sds-json-label">[ 3 items ]</span>') && arr.includes('aria-label="[ 3 items ], JSON value, opens a popover"'), arr.slice(-900));
+  ok("[MKT.SCRIPTS.660] a list of one is `[ 1 item ]`", catalog('`["ONE"]`').includes('<span class="sds-json-label">[ 1 item ]</span>'));
+  const emptyObj = catalog("`{}`"), emptyList = catalog("`[]`");
+  ok("[MKT.SCRIPTS.660] an empty object or list draws `{}` or `[]`", emptyObj.includes('<span class="sds-json-label">{}</span>') && emptyList.includes('<span class="sds-json-label">[]</span>'), emptyObj.slice(-600));
+  ok("[MKT.SCRIPTS.660] a value that is not JSON draws as before, and no popover or dialog stands for it",
+    !catalog("`PLAIN`").includes("<dialog") && !catalog("`PLAIN`").includes("popover") && catalog("`PLAIN`").includes("<code>PLAIN</code>") && !catalog("`{not json}`").includes("<dialog") && catalog("a sentence").includes("a sentence"));
+  const lines = (n) => '`{"alpha": ' + JSON.stringify(Array.from({ length: n }, (_, i) => "ITEM_" + i)) + "}`";
+  // {"alpha": [ n items ]} formats as n + 4 lines.
+  const edge = catalog(lines(16)), over = catalog(lines(17));
+  ok("[MKT.SCRIPTS.660] a value of exactly 20 formatted lines is a popover, and 21 lines is a sheet", edge.includes('popover="auto"') && !edge.includes("<dialog") && over.includes("<dialog") && !over.includes("popover="), over.slice(-600));
+  const head = over.slice(over.indexOf('<div class="sds-json-head">'), over.indexOf('<div class="sds-json-body'));
+  ok("[MKT.SCRIPTS.660] the sheet's head holds the fact's label as the title, then Collapse all, Expand all, copy and close",
+    /sds-json-title" id="[^"]+" role="heading" aria-level="2">Value<\/div><\/div><button type="button" class="sds-json-fold" data-json-fold="collapse">Collapse all<\/button><button type="button" class="sds-json-fold" data-json-fold="expand">Expand all<\/button><button type="button" class="sds-json-copy"[^>]*>[\s\S]*?<button type="button" class="sds-json-close" aria-label="Close"/.test(head), head);
+  ok("[MKT.SCRIPTS.660] the sheet's body is foldable details open to two levels, the closed form `{ … }` or `[ … ]` and no In words",
+    over.includes('<details class="sds-jt" open><summary>{<span class="sds-jt-more"> … }</span></summary>') && over.includes('<details class="sds-jt" open><summary><span class="sds-jk">"alpha"</span>: [<span class="sds-jt-more"> … ]</span></summary>') && !over.includes("In words"), over.slice(-900));
+  const deep = catalog('`{"a": {"b": {"c": {"d": 1, "e": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]}}}}`');
+  ok("[MKT.SCRIPTS.660] the root and its children are open, and levels past the second are folded",
+    deep.includes('<details class="sds-jt" open><summary><span class="sds-jk">"a"</span>: {') && deep.includes('<details class="sds-jt"><summary><span class="sds-jk">"b"</span>: {') && deep.includes('<details class="sds-jt"><summary><span class="sds-jk">"c"</span>: {'), deep.slice(-1500));
   const css = (await import("node:fs")).readFileSync(resolve(HERE, "src", "styles", "docs-language.src.css"), "utf8");
-  ok("[MKT.SCRIPTS.660] the stylesheet gives the dialog the XL width capped at 95vw, FIT capped at 85vw, 80vh at most, panels that scroll alone, and panels stacking under 48rem",
-    /\.sds-json-chip\s*\{/.test(css) && /\.sds-json-dialog\s*\{[^}]*width:\s*min\(720px, 95vw\)[^}]*max-height:\s*80vh/.test(css) && /data-extent="FIT"\][^}]*max-width:\s*85vw/.test(css)
-    && /\.sds-json-body > section:not\(\.sds-json-code\), \.sds-json-scroll\s*\{[^}]*overflow:\s*auto/.test(css) && /max-width:\s*47\.99rem/.test(css));
-  ok("[MKT.SCRIPTS.660] the stylesheet gives the head the SM step, a 32px close button with a 40px hit area, and pins Copy beside the JSON caption",
-    /\.sds-json-head\s*\{[^}]*padding:\s*1rem \.75rem 1rem 1\.25rem/.test(css) && /\.sds-json-close\s*\{[^}]*width:\s*2rem/.test(css) && /\.sds-json-close::after\s*\{[^}]*inset:\s*-4px/.test(css) && /\.sds-json-caprow\s*\{/.test(css) && !css.includes(".sds-json-count"));
+  ok("[MKT.SCRIPTS.660] the stylesheet gives the popover 28rem at most and a scroll, the sheet 40rem from the right and the whole screen at 640px",
+    /\.sds-json-chip\s*\{/.test(css) && /\.sds-json-pop\s*\{[^}]*max-width:\s*min\(28rem[^}]*overflow:\s*auto/.test(css) && /\.sds-json-dialog\s*\{[^}]*width:\s*min\(40rem, 100vw\)[^}]*height:\s*100dvh[^}]*margin:\s*0 0 0 auto/.test(css)
+    && /@media \(max-width: 640px\)\s*\{\s*\.sds-json-dialog\s*\{\s*width:\s*100vw/.test(css) && /\.sds-jt:not\(\[open\]\) > \.sds-jt-in\s*\{\s*display:\s*none/.test(css) && !css.includes("sds-json-words"));
   const js = (await import("node:fs")).readFileSync(resolve(HERE, "src", "styles", "docs-page.js"), "utf8");
-  ok("[MKT.SCRIPTS.660] the page script opens with showModal, closes on the button and outside, returns focus to the chip and copies the JSON",
-    js.includes("showModal") && js.includes(".sds-json-close") && js.includes("chip.focus()") && js.includes("navigator.clipboard.writeText"));
+  ok("[MKT.SCRIPTS.660] the page script opens the sheet with showModal, closes on the button and outside, returns focus to the chip, folds and unfolds every details, places the popover and copies the JSON",
+    js.includes("showModal") && js.includes(".sds-json-close") && js.includes("chip.focus()") && js.includes("navigator.clipboard.writeText") && js.includes("querySelectorAll('details')") && js.includes("beforetoggle"));
 }
 
 {
@@ -715,6 +719,39 @@ console.log("\n=== the page renderer — the page's name and its title are two t
   const row = produced("~~~group G | a group\n```catalog layout=LIST\nClosing call | What do I do now?\n  Code: [ACTION_CLOSING]\n  Anchor: marketing-action-closing\n```\n~~~\n");
   ok("[MKT.SCRIPTS.661] and in a group panel it is the id of the row", row.includes('<tr id="marketing-action-closing">') && !row.includes(">Anchor<"), row.slice(-700));
   ok("[MKT.SCRIPTS.661] an item with no `Anchor:` gets no id", !produced("```catalog layout=LIST\nHero | what\n  Code: [INTRO_HERO]\n```\n").includes('class="sds-tile" id='));
+}
+
+{
+  // The book's one dialect (`06-blocks.md` § Each block, once): the colon containers and the details fold are read as the fences the page draws from.
+  const made2 = (body) => renderPage({
+    block: { id: "probe", title: "Probe", status: "DONE", lenses: ["ARCHITECT"], summary: "What a probe is." },
+    markdown: `# Probe\n\nThe lead.\n\n## What it is\n\nSome prose.\n\n${body}`,
+    workspace: "/workspace", location: "/workspace/docs/02-constructs/probe.md",
+    furniture: { stylesheet: "", script: "", footer: "" },
+  });
+  const grid = made2(":::records{view=grid}\n- **Hub** — the page every path starts from\n- **Guide** — stages and steps\n:::\n");
+  ok("[RULE.DEVEX.WORKSPACE.532] `:::records{view=grid}` over bullets draws the tiles the catalog fence drew, with no finding",
+    grid.html.includes('data-layout="GRID"') && grid.html.includes('<h4>Hub</h4><p class="sds-tile-line">the page every path starts from</p>') && grid.html.includes("<h4>Guide</h4>") && grid.findings.length === 0, JSON.stringify(grid.findings));
+  const rows = made2(":::records{view=rows name=Form facts=end}\n- **Trees** — boxes\n  - Items: 11\n  - State: new\n- **Tables** — rows\n  - Items: 24\n  - State: old\n:::\n");
+  ok("[RULE.DEVEX.WORKSPACE.563] `view=rows facts=end` puts the sub-bullet facts in columns under a header that names the main column",
+    rows.html.includes("data-facts") && rows.html.includes("Form") && rows.findings.length === 0, JSON.stringify(rows.findings));
+  const table = made2(":::records{view=table}\n- **A** — first\n  - Layouts: x\n  - Pages: p\n- **B** — second\n  - Layouts: y\n  - Sections: s\n:::\n");
+  ok("[RULE.DEVEX.WORKSPACE.532] `view=table` draws the things in columns", table.html.includes("sds-catalog-table") && table.findings.length === 0, JSON.stringify(table.findings));
+  const doors = made2(":::records{view=grid}\n- [**Reading path**](path.md) — what it covers\n- [**Other**](other.md) — a second door\n:::\n");
+  ok("[RULE.DEVEX.WORKSPACE.532] `view=grid` over `[**Title**](page.md) — line` bullets draws doors, each tile one link",
+    doors.html.includes('<a class="sds-tile sds-door" href="path.md">') && doors.html.includes('href="other.md"') && doors.findings.length === 0, JSON.stringify(doors.findings));
+  const pager = made2(":::records{view=pager}\n- [Previous: Why](01-why.md)\n- [Next: Vision](02-vision.md)\n:::\n");
+  ok("[RULE.DEVEX.WORKSPACE.532] `view=pager` draws the two doors either side of the page", pager.html.includes("sds-nextnav") && pager.html.includes('href="01-why.md"') && pager.html.includes('href="02-vision.md"') && pager.findings.length === 0, JSON.stringify(pager.findings));
+  const facts = made2(":::records{view=facts display=line}\n- Status: DONE\n- Owner: Mira\n:::\n");
+  ok("[RULE.DEVEX.WORKSPACE.532] `view=facts` is one line of labelled values", facts.html.includes("<strong>Status:</strong> DONE") && facts.html.includes("<strong>Owner:</strong> Mira") && facts.findings.length === 0, JSON.stringify(facts.findings));
+  const tabs = made2("::::tabs{look=pill}\n:::tab[Rooms]\nThe wheel room.\n:::\n:::tab[Teaching]\nMornings at the wheel.\n:::\n::::\n");
+  ok("[RULE.DEVEX.WORKSPACE.570] `::::tabs{look=pill}` over `:::tab[Label]` draws one tab set, every panel in the markup", tabs.html.includes('data-type="PILL"') && tabs.html.includes(">Rooms</button>") && tabs.html.includes("Mornings at the wheel.") && tabs.findings.length === 0, JSON.stringify(tabs.findings));
+  const panel = made2(':::panel[Teachers]{description="who runs each session"}\n- **Mira** — wheel work\n  - For: a first taste\n:::\n');
+  ok("[RULE.DEVEX.WORKSPACE.565] `:::panel[Name]{description=\"…\"}` over bullets is one panel with its name, description and count", panel.html.includes("Teachers") && panel.html.includes("who runs each session") && panel.findings.length === 0, JSON.stringify(panel.findings));
+  const fold = made2("<details><summary>More on the wheel</summary>\n\nThe wheel turns.\n\n</details>\n");
+  ok("[RULE.DEVEX.WORKSPACE.532] `<details><summary>…</summary>` over Markdown is a closed fold", fold.html.includes('<summary>More on the wheel</summary>') && fold.html.includes("The wheel turns.") && fold.findings.length === 0, JSON.stringify(fold.findings));
+  const fenced = made2(":::records{view=rows}\n- **A** — a\n:::\n\n```md\n:::records{view=grid}\n- **Kept** — literal\n:::\n```\n");
+  ok("[RULE.DEVEX.WORKSPACE.627] a container written inside a code fence is the fence's text, never drawn", fenced.html.includes(":::records{view=grid}") && !fenced.html.includes("<h4>Kept</h4>"), fenced.html.slice(-500));
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — t-render` : `\n  all ${total} passed — t-render`);

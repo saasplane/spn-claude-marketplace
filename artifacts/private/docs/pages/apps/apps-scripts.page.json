@@ -309,9 +309,51 @@
         "text": "The folder has two halves that never meet. One is reached by the wiring and answers about a single write. The other is reached by its own path and answers about a whole repository. The wired half asks the gate, which reads the declaration and resolves into the provider for it. The commanded half stands apart from both, and each reads the shared half, which holds what the two have in common."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The wired half answers about one write; the commanded half answers about a repository, and neither reads the other.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the wired half\", \"note\": \"events/ and checks/ — one process per write\" },\n    { \"id\": \"b\", \"label\": \"the gate\", \"note\": \"reads the declaration, resolves into the provider for it\" },\n    { \"id\": \"c\", \"label\": \"the commanded half\", \"note\": \"tools/ — run by its own path, over one repository\" },\n    { \"id\": \"d\", \"label\": \"the shared half\", \"note\": \"lib/ — the payload, the reading, the register, the hash\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"asks\" },\n    { \"from\": \"a\", \"to\": \"d\", \"label\": \"reads\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"reads\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "The wired half answers about one write; the commanded half answers about a repository, and neither reads the other.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "the wired half",
+              "note": "events/ and checks/ — one process per write"
+            },
+            {
+              "id": "b",
+              "label": "the gate",
+              "note": "reads the declaration, resolves into the provider for it"
+            },
+            {
+              "id": "c",
+              "label": "the commanded half",
+              "note": "tools/ — run by its own path, over one repository"
+            },
+            {
+              "id": "d",
+              "label": "the shared half",
+              "note": "lib/ — the payload, the reading, the register, the hash"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "asks"
+            },
+            {
+              "from": "a",
+              "to": "d",
+              "label": "reads"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "reads"
+            }
+          ]
+        },
+        "url": "assets/figures/apps_scripts/fig-1.svg"
       },
       {
         "mtype": "HEADING",
@@ -504,9 +546,88 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"flowchart\",\n  \"caption\": \"The writer changes a row only at the last step. At every earlier question the run cannot speak for the row, so the row is left exactly as it was.\",\n  \"boxes\": [\n    { \"id\": \"row\", \"label\": \"A row in a register\", \"shape\": \"terminator\" },\n    { \"id\": \"hand\", \"label\": \"Is it hand-checked?\", \"note\": \"MANUAL\", \"shape\": \"decision\" },\n    { \"id\": \"tier\", \"label\": \"Did the run cover its tier?\", \"shape\": \"decision\" },\n    { \"id\": \"left\", \"label\": \"Left as it was\", \"shape\": \"terminator\" },\n    { \"id\": \"reached\", \"label\": \"Did a case reach the runner with its id?\", \"shape\": \"decision\" },\n    { \"id\": \"says\", \"label\": \"The row says so\", \"note\": \"no case ran for it\", \"shape\": \"terminator\" },\n    { \"id\": \"write\", \"label\": \"Write the two run cells\", \"note\": \"status, and the moment it was found\", \"shape\": \"terminator\" }\n  ],\n  \"links\": [\n    { \"from\": \"row\", \"to\": \"hand\" },\n    { \"from\": \"hand\", \"to\": \"left\", \"label\": \"yes\" },\n    { \"from\": \"hand\", \"to\": \"tier\", \"label\": \"no\" },\n    { \"from\": \"tier\", \"to\": \"left\", \"label\": \"no\" },\n    { \"from\": \"tier\", \"to\": \"reached\", \"label\": \"yes\" },\n    { \"from\": \"reached\", \"to\": \"says\", \"label\": \"no\" },\n    { \"from\": \"reached\", \"to\": \"write\", \"label\": \"yes\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "FLOWCHART",
+          "caption": "The writer changes a row only at the last step. At every earlier question the run cannot speak for the row, so the row is left exactly as it was.",
+          "boxes": [
+            {
+              "id": "row",
+              "label": "A row in a register",
+              "shape": "terminator"
+            },
+            {
+              "id": "hand",
+              "label": "Is it hand-checked?",
+              "note": "MANUAL",
+              "shape": "decision"
+            },
+            {
+              "id": "tier",
+              "label": "Did the run cover its tier?",
+              "shape": "decision"
+            },
+            {
+              "id": "left",
+              "label": "Left as it was",
+              "shape": "terminator"
+            },
+            {
+              "id": "reached",
+              "label": "Did a case reach the runner with its id?",
+              "shape": "decision"
+            },
+            {
+              "id": "says",
+              "label": "The row says so",
+              "note": "no case ran for it",
+              "shape": "terminator"
+            },
+            {
+              "id": "write",
+              "label": "Write the two run cells",
+              "note": "status, and the moment it was found",
+              "shape": "terminator"
+            }
+          ],
+          "links": [
+            {
+              "from": "row",
+              "to": "hand"
+            },
+            {
+              "from": "hand",
+              "to": "left",
+              "label": "yes"
+            },
+            {
+              "from": "hand",
+              "to": "tier",
+              "label": "no"
+            },
+            {
+              "from": "tier",
+              "to": "left",
+              "label": "no"
+            },
+            {
+              "from": "tier",
+              "to": "reached",
+              "label": "yes"
+            },
+            {
+              "from": "reached",
+              "to": "says",
+              "label": "no"
+            },
+            {
+              "from": "reached",
+              "to": "write",
+              "label": "yes"
+            }
+          ]
+        },
+        "url": "assets/figures/apps_scripts/fig-2.svg"
       },
       {
         "mtype": "HEADING",

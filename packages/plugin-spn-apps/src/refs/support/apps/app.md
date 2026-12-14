@@ -3,16 +3,16 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/03-apps/05-app.md",
-      "seen": "8f105eaa"
+      "seen": "b3ad3584"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/05-app/",
-      "seen": "eb1fcf8f"
+      "seen": "4ce5bd3f"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/03-entry/01-pages.md",
       "section": "The address of a screen",
-      "seen": "2e85e346"
+      "seen": "f38e8312"
     }
   ]
 }
@@ -58,16 +58,16 @@ Every variable follows one naming grammar, so its owner is predictable from its 
 
 ```text
 APP_ENV · APP_MODE                              bootstrap — unprefixed
-{CODE}_LOG_* · {CODE}_API_* · {CODE}_AUTH_*     app-shell namespaces — where a capability has
+{APP}_LOG_* · {APP}_API_* · {APP}_AUTH_*     app-shell namespaces — where a capability has
                                                 implementations, _PROVIDER selects and the
                                                 chosen one's keys nest beneath it
-{CODE}_RESOURCE_{FAMILY}_{WORLD}_*              resource blocks — estate-published; the same
+{INFRA}_RESOURCE_{FAMILY}_{WORLD}_*             resource blocks — estate-published; the same
                                                 selection rule, per block
-{CODE}_ORGANIZATION_* · {CODE}_PLATFORM_*       identity facts — estate-published
-{CODE}_{MODULE}_*                               module namespaces
+{SPC}_ORGANIZATION_* · {SPC}_PLATFORM_*         identity facts — estate-published
+{SPC}_{MODULE}_* · {APP}_{MODULE}_*             module namespaces: a platform module's, and one the app owns
 ```
 
-**The prefix is a bootstrap input, never typed inline.** The code a deployment passes is what a node reads, normalized. That is what keeps one module portable: it reads one deployment's prefix in one place and another's in the next, with no line changing.
+**The prefix is a bootstrap input, never typed inline.** An app's code is five capitals, four of its stem then `S` for a service or `W` for a web app (`HIRES`), unique in its platform; a platform's is three, so the first segment never reads ambiguously. The code a deployment passes is what a node reads, normalized. That is what keeps one module portable: it reads one deployment's prefix in one place and another's in the next, with no line changing.
 
 `APP_ENV` and `APP_MODE` are the only unprefixed variables, because they exist before the configuration they select: one names which setup's values load, the other names which entries wake up. Both are set by the operator or the deployment — **never** inside a committed file.
 
@@ -85,13 +85,13 @@ APP_ENV · APP_MODE                              bootstrap — unprefixed
 Where a capability group has more than one implementation, **which one runs is a configuration value, never a code path.** The group declares one selection variable from a closed vocabulary, and the chosen implementation's keys nest beneath it:
 
 ```text
-{CODE}_EMAIL_PROVIDER=SES            the selection — a closed vocabulary, not free text
+{APP}_EMAIL_PROVIDER=SES            the selection — a closed vocabulary, not free text
 
-{CODE}_EMAIL_SES_REGION=eu-west-1    the chosen implementation's keys
-{CODE}_EMAIL_SES_SENDER=
+{APP}_EMAIL_SES_REGION=eu-west-1    the chosen implementation's keys
+{APP}_EMAIL_SES_SENDER=
 
-{CODE}_EMAIL_SMTP_HOST=              the other implementation's keys — declared, unset
-{CODE}_EMAIL_SMTP_PORT=
+{APP}_EMAIL_SMTP_HOST=              the other implementation's keys — declared, unset
+{APP}_EMAIL_SMTP_PORT=
 ```
 
 Declare every implementation's keys, not only the active one, so a reader sees what a deployment could switch to without finding the code. **Validate the selection at boot** and fail naming the group and the unrecognized value — never fall back silently. Give most groups one selection variable; give the connection families **named instances** instead, because a service genuinely needs several credentials of one kind at once.
@@ -125,8 +125,8 @@ Plug a module into the application through a manager class. **A module offers tw
 - **A module names itself.** Its one code names its tables, permissions, labels, env keys, API path and CLI namespace, and is the code sent over the network when another service calls it. Boot derives the API path and the CLI namespace from the code, in lower case, so the start file cannot mount one module under two paths.
 - **The line names no service.** A remote module reads its address under its own prefix, and the service's settings write that key as a reference to the address the estate publishes, so moving a module to another service is a change of one settings line and no code.
 - **A service that has more than one address for a remote module refuses to boot**, and names the key.
-- **A breaker stands in front of each remote module**: after five unanswered calls in thirty seconds a call fails at once for fifteen seconds, then one trial call goes through, and a refusal the other service sent never counts. The settings are `{CODE}_REMOTE_BREAKER_FAILURES`, `{CODE}_REMOTE_BREAKER_WINDOW_SECONDS` and `{CODE}_REMOTE_BREAKER_OPEN_SECONDS`.
-- **A service names itself and the callers it accepts.** `{CODE}_DEPLOYMENT_KIND_CODE` is the app row's kind code, which the estate renders and without which boot refuses to start, and `{CODE}_REMOTE_CREDENTIAL_SERVICES` lists the kind codes of the platform's server apps, so a call from any other service is refused.
+- **A breaker stands in front of each remote module**: after five unanswered calls in thirty seconds a call fails at once for fifteen seconds, then one trial call goes through, and a refusal the other service sent never counts. The settings are `{APP}_REMOTE_BREAKER_FAILURES`, `{APP}_REMOTE_BREAKER_WINDOW_SECONDS` and `{APP}_REMOTE_BREAKER_OPEN_SECONDS`.
+- **A service names itself and the callers it accepts.** `{APP}_DEPLOYMENT_KIND_CODE` is the app row's kind code, which the estate renders and without which boot refuses to start, and `{APP}_REMOTE_CREDENTIAL_SERVICES` lists the kind codes of the platform's server apps, so a call from any other service is refused.
 
 What every manager answers:
 

@@ -323,9 +323,51 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The gate never spells an instance, so the arrow into a provider folder is resolved rather than typed.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"sprepo.json\", \"note\": \"the repository's own claim — the stack, or the cloud\" },\n    { \"id\": \"b\", \"label\": \"the gate\", \"note\": \"a skill or a check that states no rule about any instance\" },\n    { \"id\": \"c\", \"label\": \"providers/<instance>/\", \"note\": \"the skills half, the scripts half, or only one of them\" },\n    { \"id\": \"d\", \"label\": \"the answer\", \"note\": \"the steps a skill loads, or the verdict a check returns\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"read by\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"dispatches into\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"produces\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "The gate never spells an instance, so the arrow into a provider folder is resolved rather than typed.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "sprepo.json",
+              "note": "the repository's own claim — the stack, or the cloud"
+            },
+            {
+              "id": "b",
+              "label": "the gate",
+              "note": "a skill or a check that states no rule about any instance"
+            },
+            {
+              "id": "c",
+              "label": "providers/<instance>/",
+              "note": "the skills half, the scripts half, or only one of them"
+            },
+            {
+              "id": "d",
+              "label": "the answer",
+              "note": "the steps a skill loads, or the verdict a check returns"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "read by"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "dispatches into"
+            },
+            {
+              "from": "c",
+              "to": "d",
+              "label": "produces"
+            }
+          ]
+        },
+        "url": "assets/figures/devex_providers/fig-1.svg"
       },
       {
         "mtype": "PARAGRAPH",

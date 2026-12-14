@@ -58,6 +58,7 @@ import { ARC_ID } from "../lib/workstream-schema.ts";
 /** An arc's address as a pattern part, read from `ARC_ID`: `N<nnn>`, `ideate` or `follow-ups`. */
 const ARC_PART = ARC_ID.source.slice(1, -1);
 import { blockFit, fitKind, templateFrameFindings } from "../lib/block-fit.ts";
+import { spellingFindings } from "../lib/block-spellings.ts";
 import { shownCommandFindings } from "./shown-commands.ts";
 import { tableHintsOf } from "../commands/docs/blocks.ts";
 import { stampFindings } from "../lib/overview-stamp.ts";
@@ -1625,6 +1626,8 @@ export function check(path: string, text: string, fragment = false): Finding[] {
   const judged = !(isHtml && (inClosedWorkstream(path) || exemptWorkstream(path)));
   // The hook scores what it was handed, so a fragment gets the same block and figure hints as a whole page (RULE.DEVEX.WORKSPACE.548).
   if (fit && judged) out.push(...blockFit(text, isHtml, fit));
+  // A mermaid fence is refused wherever a markdown page holds one, and a site's content page is read for its spellings as a seat file is (RULE.DEVEX.WORKSPACE.626, 628).
+  if (!isHtml && path.endsWith(".md") && !fit) out.push(...spellingFindings(text, /(?:^|[\\/])content[\\/][^\\/]+[\\/]pages[\\/]/.test(path)));
   if (!isHtml && fit && judged) out.push(...tableHintsOf(text).map((message): Finding => ["SOFT", message]));
   // A command a page shows is one the command line accepts today (RULE.DEVEX.WORKSPACE.557).
   if ((fit || (isHtml && inPocket(path))) && judged) out.push(...shownCommandFindings(text).map((message): Finding => ["SOFT", message]));

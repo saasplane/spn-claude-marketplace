@@ -12,7 +12,8 @@
 // Refuses a whole suite, by any runner the repository uses, unless a baseline, full or proof run of a go is running for that
 // repository: `workstream go start` marks one running in the lead arc's `go.json`. A narrowed run always passes.
 
-import { readdirSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { bashWrites } from "./doc-check.ts";
 import { markAge } from "./split-plan.ts";
@@ -143,12 +144,29 @@ function openPlans(root: string): Array<{ ws: string; plan: GoPlan }> {
   return out;
 }
 
-/** The repository a command runs in: its member folder, or the one a workstream's worktree checks out. */
+/**
+ * The name a checkout's git remote gives its repository (`git@host:org/spn-support-infra.git` is `spn-support-infra`), or null where it has no
+ * remote or is no checkout. It reads the remote with git and never the network.
+ */
+function remoteNameOf(folder: string): string | null {
+  try {
+    const url = execFileSync("git", ["-C", folder, "remote", "get-url", "origin"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    return /([^/:\\]+?)(?:\.git)?\/?$/.exec(url)?.[1] ?? null;
+  } catch { return null; }
+}
+
+/**
+ * The repository a command runs in: its member folder, or the one a workstream's worktree checks out. A worktree's repository is named by
+ * its checkout's remote, where that names a member of the workspace (a folder holding `sprepo.json`), and never by the worktree's folder
+ * name, which a lane may suffix (`spn-support-infra-proof`). A checkout with no remote that names a member is known by its folder.
+ */
 function repoAt(root: string, dir: string): string | null {
   const member = repoOf(root, dir);
   if (member) return member;
-  const [first, , repo] = relative(root, dir).split(sep);
-  return first === ".worktrees" && repo ? repo : null;
+  const [first, ws, repo] = relative(root, dir).split(sep);
+  if (first !== ".worktrees" || !repo) return null;
+  const named = remoteNameOf(join(root, first, ws, repo));
+  return named && existsSync(join(root, named, "sprepo.json")) ? named : repo;
 }
 
 /** The workstream's number, `036`, as a refusal names its go. */

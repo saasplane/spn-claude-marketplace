@@ -229,9 +229,36 @@
         "text": "One moment, narrowed to one tool name, behind one command. A connector call about to run is matched by the one entry, the entry runs the dispatcher, and the dispatcher hands the call to the connector check and returns a verdict."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"chain\",\n  \"title\": \"A connector call, from the matcher to a verdict\",\n  \"caption\": \"The matcher is applied by the harness first, so a session that never draws in Figma never starts this plugin's process.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"a connector call about to run\", \"note\": \"mcp__figma__use_figma, and no other tool\" },\n    { \"id\": \"b\", \"label\": \"the one entry\", \"note\": \"hooks.json, one command and one timeout\" },\n    { \"id\": \"c\", \"label\": \"the dispatcher\", \"note\": \"hands the call to the connector check\" },\n    { \"id\": \"d\", \"label\": \"a verdict\", \"note\": \"a refusal, advice, or silence\", \"em\": true }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "CHAIN",
+          "title": "A connector call, from the matcher to a verdict",
+          "caption": "The matcher is applied by the harness first, so a session that never draws in Figma never starts this plugin's process.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "a connector call about to run",
+              "note": "mcp__figma__use_figma, and no other tool"
+            },
+            {
+              "id": "b",
+              "label": "the one entry",
+              "note": "hooks.json, one command and one timeout"
+            },
+            {
+              "id": "c",
+              "label": "the dispatcher",
+              "note": "hands the call to the connector check"
+            },
+            {
+              "id": "d",
+              "label": "a verdict",
+              "note": "a refusal, advice, or silence",
+              "em": true
+            }
+          ]
+        },
+        "url": "assets/figures/surface_hooks/fig-1.svg"
       },
       {
         "mtype": "HEADING",

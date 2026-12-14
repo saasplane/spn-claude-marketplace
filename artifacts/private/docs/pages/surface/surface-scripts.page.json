@@ -35,7 +35,7 @@
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "seen": "3813729d5a207659b821635737b26c642fa9d05c"
+      "seen": "1eb5f04d5713d899f167a586081eabb7e634257a"
     }
   ],
   "body": {
@@ -94,15 +94,33 @@
         "mtype": "ITEMS",
         "items": [
           {
-            "title": "`check scan`",
+            "title": "check scan",
+            "titleParts": [
+              {
+                "mtype": "CODE",
+                "text": "check scan"
+              }
+            ],
             "description": "reads Surface code whole for every note the check gives"
           },
           {
-            "title": "`unit find`",
+            "title": "unit find",
+            "titleParts": [
+              {
+                "mtype": "CODE",
+                "text": "unit find"
+              }
+            ],
             "description": "names the units a task's words point to"
           },
           {
-            "title": "`unit show`",
+            "title": "unit show",
+            "titleParts": [
+              {
+                "mtype": "CODE",
+                "text": "unit show"
+              }
+            ],
             "description": "prints one unit from the CONSTRUCT snapshot the plugin carries, or a unit beyond the core from the symbol index of the repository it runs in, or, from a workspace's root, of each repository in it"
           }
         ]
@@ -377,9 +395,41 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"chain\",\n  \"title\": \"From the wiring to the bundle\",\n  \"caption\": \"The shared helpers are imported by relative path and bundled in, so an installed plugin needs nothing outside its own folder.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the wiring\", \"note\": \"hooks.json names dist/events/pretooluse.mjs\" },\n    { \"id\": \"b\", \"label\": \"the dispatcher\", \"note\": \"events/pretooluse.ts\" },\n    { \"id\": \"c\", \"label\": \"the check\", \"note\": \"checks/figma-connector.ts\" },\n    { \"id\": \"d\", \"label\": \"the shared library\", \"note\": \"plugin-support-lib: payload, timing, source\" },\n    { \"id\": \"e\", \"label\": \"the bundle\", \"note\": \"dist/, the committed build\", \"em\": true }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "CHAIN",
+          "title": "From the wiring to the bundle",
+          "caption": "The shared helpers are imported by relative path and bundled in, so an installed plugin needs nothing outside its own folder.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "the wiring",
+              "note": "hooks.json names dist/events/pretooluse.mjs"
+            },
+            {
+              "id": "b",
+              "label": "the dispatcher",
+              "note": "events/pretooluse.ts"
+            },
+            {
+              "id": "c",
+              "label": "the check",
+              "note": "checks/figma-connector.ts"
+            },
+            {
+              "id": "d",
+              "label": "the shared library",
+              "note": "plugin-support-lib: payload, timing, source"
+            },
+            {
+              "id": "e",
+              "label": "the bundle",
+              "note": "dist/, the committed build",
+              "em": true
+            }
+          ]
+        },
+        "url": "assets/figures/surface_scripts/fig-1.svg"
       },
       {
         "mtype": "HEADING",
@@ -808,9 +858,36 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"chain\",\n  \"title\": \"How unit find answers a task's words\",\n  \"caption\": \"Look at the order: a unit is found, then ranked, and only the first eight print.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"what it searches\", \"note\": \"the snapshot and the symbol index\" },\n    { \"id\": \"b\", \"label\": \"how a unit matches\", \"note\": \"by its name, or by its line or intent\" },\n    { \"id\": \"c\", \"label\": \"how it ranks\", \"note\": \"words carried, then the name over the line\" },\n    { \"id\": \"d\", \"label\": \"what prints\", \"note\": \"the first eight\", \"em\": true }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "CHAIN",
+          "title": "How unit find answers a task's words",
+          "caption": "Look at the order: a unit is found, then ranked, and only the first eight print.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "what it searches",
+              "note": "the snapshot and the symbol index"
+            },
+            {
+              "id": "b",
+              "label": "how a unit matches",
+              "note": "by its name, or by its line or intent"
+            },
+            {
+              "id": "c",
+              "label": "how it ranks",
+              "note": "words carried, then the name over the line"
+            },
+            {
+              "id": "d",
+              "label": "what prints",
+              "note": "the first eight",
+              "em": true
+            }
+          ]
+        },
+        "url": "assets/figures/surface_scripts/fig-2.svg"
       },
       {
         "mtype": "HEADING",
@@ -3403,7 +3480,7 @@
           ],
           [
             {
-              "text": "Web developer or the agent",
+              "text": "Web developer",
               "facts": []
             },
             {

@@ -71,12 +71,12 @@ A refusal ends a chain, because anything said after an answer is noise. Advice d
 
 The whole tree sits under `scripts/`, and the plugin's `hooks/` folder holds the wiring file alone. Each of the four folders holds one kind of file:
 
-```catalog layout=LIST name=Folder
-`checks/` | the files a moment's dispatcher composes
-`events/` | one file per moment, which is the only code the wiring names
-`tools/` | the files nothing wires, reached by typing a path
-`lib/` | what more than one of the others reads and what none of them owns
-```
+:::records{view=rows name=Folder}
+- **`checks/`** — the files a moment's dispatcher composes
+- **`events/`** — one file per moment, which is the only code the wiring names
+- **`tools/`** — the files nothing wires, reached by typing a path
+- **`lib/`** — what more than one of the others reads and what none of them owns
+:::
 
 ### Check header — A check is a file, and its header names its source
 
@@ -138,12 +138,12 @@ One tool here writes. It reads the files of the one run it is told to read and p
 
 An author writes markdown and a reader opens HTML, and the whole of what sits between the two is a job of the documents tool:
 
-```catalog layout=LIST name=Job
-`page` | produces
-`face` | writes the generated regions of a face
-`figures` | measures every drawing
-`audit` | produces a page again and compares it byte for byte, so a hand edit is found rather than inherited
-```
+:::records{view=rows name=Job}
+- **`page`** — produces
+- **`face`** — writes the generated regions of a face
+- **`figures`** — measures every drawing
+- **`audit`** — produces a page again and compares it byte for byte, so a hand edit is found rather than inherited
+:::
 
 What the tool must not decide is what a page is made of. **The block vocabulary, the figure grammar and the furniture a page carries are the foundation's**, stated in `spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md` with the templates beside it, and this folder only realizes them. Where the two disagree, the chapter wins.
 

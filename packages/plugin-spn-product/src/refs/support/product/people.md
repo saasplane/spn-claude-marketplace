@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/03-people/",
-      "seen": "1678168d"
+      "seen": "35d174b7"
     }
   ]
 }
@@ -40,6 +40,10 @@ Write or check a people page. Say who the product is for, and the page, the flow
 A person drawn on a page is an `SPPerson`: a display name, an avatar or a colour behind initials, and a website if they have one.
 
 not decided yet: which areas a new workspace starts with beyond the ones the Team area names.
+
+## The people are one list for the organization
+
+The workspace repository keeps one list of people, in `personas.md`, and a code repository names only people from that list. A person described twice is described two ways. With one list, every promise made to a person is found from that person, and the check refuses a name the list does not hold.
 
 ## Where it stops
 

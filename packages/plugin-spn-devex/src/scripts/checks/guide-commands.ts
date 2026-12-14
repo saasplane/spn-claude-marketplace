@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // A guide names the spnutils command that does the job, never the `npx` or `pnpm` one under it.
 //
-// WHAT IT READS. The text a `.md` or `.html` write adds under a `guides/` folder (`05-guides/` included).
+// WHAT IT READS. The text a `.md` or `.html` write adds under a `guides/` folder, such as `content/guides/pages/`.
 
 import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
 
