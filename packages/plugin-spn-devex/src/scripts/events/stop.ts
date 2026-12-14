@@ -1229,8 +1229,15 @@ const REPORTS = /\b(?:answered|decided|chose|chosen|settled|recorded)\b/i;
 // THE ONE LINE OF AN OLDER CARD IS A REFERENCE TOO (RULE.DEVEX.WORKSPACE.189). It may name the letter
 // the agent recommends, and reading that as an ask demanded the whole card the **Needs you** check
 // forbids. So a line that names a card open before this turn is set aside whole, and the rest is read.
+//
+// A QUESTION THE DEVELOPER ALREADY ANSWERED IN THIS EXCHANGE IS RECORDED WITH THEIR WORDS QUOTED, AND RAISES NO CARD
+// (RULE.DEVEX.FUNCTION.116). The record has no shape of its own: it is the quotation. So a letter the developer
+// wrote inside a quoted passage — a block quote, or a run of words in quotation marks — is their answer repeated,
+// and the reply is not asking for it. The passage must be a stretch of words, not a bare letter, so `pick "A"`
+// still asks. A letter the reply puts in its own voice is read as before.
+const QUOTED_WORDS = /^[ \t]{0,3}>.*$|"[^"\n]{12,}"|\u201c[^\u201d\n]{12,}\u201d/gm;
 const asking = (reply: string, older: string[] = []) =>
-  ASKS.test(withoutFences(reply).split("\n").filter((line) => !older.some((card) => namesCard(line, card))).join("\n")
+  ASKS.test(withoutFences(reply).replace(QUOTED_WORDS, " ").split("\n").filter((line) => !older.some((card) => namesCard(line, card))).join("\n")
     .split(/(?<=[.!?\n])\s+/).filter((line) => !REPORTS.test(line)).join(" "));
 
 // A markdown options table: a header row and the `| --- |` separator the grammar requires.

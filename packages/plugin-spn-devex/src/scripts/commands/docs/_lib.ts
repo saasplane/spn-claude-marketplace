@@ -23,7 +23,7 @@ import { readCatalogue, readChain, renderCatalogue, renderLanguage, resolve as r
 import { filesUnder as proseFilesUnder, paragraphs as proseParagraphs, score as proseScore } from "./prose.ts";
 
 import { withOffset } from "../../lib/clock.ts";
-import { GUIDE_PAGE_SUFFIX, ARTIFACT_FOLDERS, VISIBILITY, VISIBILITY_OF, visibilityOf, ARTIFACT_INDEX, DEVEX_WORKSTREAMS, DOCS, FACE, HUB, POCKET, SEAT, SEATS, TEMPLATES,
+import { GUIDE_PAGE_SUFFIX, ARTIFACT_FOLDERS, VISIBILITY, VISIBILITY_OF, visibilityOf, ARTIFACT_INDEX, DEVEX_WORKSTREAMS, DOCS, FACE, HUB, PEOPLE_KINDS, POCKET, SEAT, SEATS, TEMPLATES,
   artifactDocsDir, artifactFolderOf, behaviorsDir, bookTemplatesDir, capabilitiesDir, constructsDir, docsOf, domainDirOf, hubPage, inSeat, inTemplates,
   docsRootOf, isApproachPage, isOverview, isProducedPage, isSeatFile, mirrorPath, pagePlaceOf, producedPageOf, seatOf, slashes, splitAtSeat,
   workstreamDirOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
@@ -2770,7 +2770,7 @@ export function behaviourRows(file: string): BehaviourRow[] {
     if (!/^[A-Z]/.test(id.replace(/[`*]/g, ""))) continue;   // a continuation line, not a row
     out.push({
       id: id.replace(/[`*]/g, ""),
-      // `Who` is the actor the row is written for, and `personaCoverage` joins it to `personas.md`.
+      // `Who` is the actor the row is written for, and `personaCoverage` joins it to the people table, `01-purpose/05-people.md`.
       who: cells[at("who")] ?? cells[at("actor")] ?? "",
       does: cells[at("does")] ?? cells[at("journey")] ?? "",
       tier: cells[at("tier")] ?? "—",
@@ -3033,17 +3033,17 @@ export function duplicateIds(repo: string): Finding[] {
  * idea, disagreeing about the same estate.
  *
  * **A check that cannot run says so.** An absent scan and an absent finding must never share a
- * verdict, so a seat with no ids and a seat with no `personas.md` are each reported by name with the
+ * verdict, so a seat with no ids and a repository with no `05-people.md` are each reported by name with the
  * reason, rather than counted clean.
  *
  * **Every one of them ships SOFT.** An agent once read a rule off a buggy check and renamed a page to
  * satisfy it; a check firing over a whole corpus on day one is read as noise and then obeyed anyway.
  */
 
-/** A seat file that is neither a face nor the personas table — the files the seats mirror. */
+/** A seat file that is neither a face nor the people table — the files the seats mirror. */
 export const isTopicFile = (p: string) => {
   const name = basename(p);
-  return name !== "README.md" && name !== "personas.md";
+  return name !== "README.md" && name !== "05-people.md";
 };
 
 /** Every topic file under a seat, as paths relative to that seat. */
@@ -3165,84 +3165,170 @@ export function capabilityMirror(repo: string, workspace: string): Finding[] {
 /**
  * A persona as the join compares it — the actor, with the article and the formatting off.
  *
- * `Service app` in the personas table and `a service app` in a `Who` cell are the same person, and
+ * `Service app` in the people table and `a service app` in a `Who` cell are the same person, and
  * the two repositories that write them differently are each internally consistent. So a leading
- * article comes off, the formatting comes off, and the rest must match WHOLE. **No substring**: that
- * looseness is exactly what the retired `Node` resolver did, and a `Who` of *a module* would have
- * matched a persona called *a module service* without anybody being told.
+ * article comes off, the formatting comes off, a link keeps only its text, and the rest must match
+ * WHOLE. **No substring**: that looseness is exactly what the retired `Node` resolver did, and a
+ * `Who` of *a module* would have matched a persona called *a module service* without anybody being told.
  */
 export function personaKey(value: string): string {
-  return value.replace(/[`*]/g, "").replace(/^(?:a|an|the)\s+/i, "").replace(/\s+/g, " ").trim().toLowerCase();
+  return value.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*]/g, "").replace(/^(?:a|an|the)\s+/i, "").replace(/\s+/g, " ").trim().toLowerCase();
 }
 
-/** Every actor the personas table names, keyed for comparison, with the spelling it used. */
-export function personasIn(file: string): Map<string, string> {
-  const out = new Map<string, string>();
-  let head: string[] | null = null;
+/** The page the people table lives on, inside the purpose seat. */
+export const PEOPLE_PAGE = "05-people.md";
+/** The people page as a repository's docs name it, for the messages. */
+const PEOPLE_AT = `docs/${SEAT.purpose}/${PEOPLE_PAGE}`;
+
+/** One row of the people table, read by header. */
+export interface PeopleRow {
+  /** The name as shown, with the formatting and any link off. */
+  shown: string;
+  key: string;
+  /** The Kind cell, upper-cased; `""` where the table has no such column or the cell is empty. */
+  kind: string;
+  /** The Group cell; `""` where there is none. */
+  group: string;
+  /** A row whose Who cell links to another repository's `05-people.md`: it counts as a local row, and is never checked in reverse. */
+  cited: boolean;
+}
+
+/**
+ * Every row of the people table, by header. THE COLUMNS ARE FOUND BY NAME, in any order: `Who` is the
+ * person's name, `Kind` is one of the four, `Group` is the repository's own family. The page also carries
+ * explanatory tables (a legend of the kinds, for one), and reading every table as people would index
+ * prose as people, so a table is the people table when its header holds `Who` and `Kind`, and where
+ * more than one does, the one that also holds `Group`.
+ */
+export function peopleRows(file: string): PeopleRow[] {
+  const tables: { head: string[]; rows: string[][] }[] = [];
+  let cur: { head: string[]; rows: string[][] } | null = null;
   for (const raw of outsideFences(readFileSync(file, "utf8")).split("\n")) {
     const t = raw.trim();
-    if (!(t.startsWith("|") && t.endsWith("|") && t.length > 2)) { head = null; continue; }
+    if (!(t.startsWith("|") && t.endsWith("|") && t.length > 2)) { cur = null; continue; }
     const cells = t.slice(1, -1).split("|").map((c) => c.trim());
     if (/^[\s:|-]*$/.test(cells.join(""))) continue;
-    if (!head) { head = cells.map((c) => c.toLowerCase()); continue; }
-    // THE TABLE IS FOUND BY ITS OWN FIRST COLUMN. A personas page also carries explanatory tables,
-    // and reading every table's first cell as an actor indexed prose as people.
-    if (head[0] !== "actor" && head[0] !== "persona") continue;
-    const shown = cells[0].replace(/[`*]/g, "").trim();
-    if (shown) out.set(personaKey(shown), shown);
+    if (!cur) { cur = { head: cells.map((c) => c.replace(/[`*]/g, "").trim().toLowerCase()), rows: [] }; tables.push(cur); continue; }
+    cur.rows.push(cells);
+  }
+  const people = tables.filter((x) => x.head.includes("who") && x.head.includes("kind"));
+  const grouped = people.filter((x) => x.head.includes("group"));
+  const out: PeopleRow[] = [];
+  for (const table of grouped.length ? grouped : people) {
+    const at = (name: string): number => table.head.indexOf(name);
+    for (const cells of table.rows) {
+      const cell = cells[at("who")] ?? "";
+      const link = /\[[^\]]*\]\(([^)]*)\)/.exec(cell);
+      const shown = cell.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*]/g, "").trim();
+      if (!shown) continue;
+      out.push({
+        shown, key: personaKey(shown),
+        kind: (cells[at("kind")] ?? "").replace(/[`*]/g, "").trim().toUpperCase(),
+        group: at("group") < 0 ? "" : (cells[at("group")] ?? "").replace(/[`*]/g, "").trim(),
+        cited: !!link && /(?:^|\/)05-people\.md(?:#.*)?$/.test(link[1].trim()),
+      });
+    }
   }
   return out;
 }
 
+/** Every name the people table carries, keyed for comparison, with the spelling it used. */
+export function personasIn(file: string): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const r of peopleRows(file)) if (!out.has(r.key)) out.set(r.key, r.shown);
+  return out;
+}
+
 /**
- * Every `Who` resolves to the personas table, and every persona is named by a row.
+ * Every `Who` resolves to the people table, and every role is named by a row.
  *
- * The rule is `02-document.md`'s — *every `Who` resolves to one personas table, in the behaviors
- * seat's face, and a persona is invented nowhere else*. It is anchored to the CELL, so a seat whose
- * rows carry no `Who` owes no personas table: `spn-infra` and `spn-support-infra` write their rows as
+ * The table is `01-purpose/05-people.md`. The rule is `02-document.md`'s — *every `Who` resolves to one
+ * people table, and a person is invented nowhere else*. It is anchored to the CELL, so a seat whose
+ * rows carry no `Who` owes no people table: `spn-infra` and `spn-support-infra` write their rows as
  * `Observably · Where · Because`, with neither an id nor an actor, and there is nothing to compare.
  *
+ * **A `Who` is somebody who acts**, so it resolves only to a ROLE, PERSON or SYSTEM row, never an AUDIENCE
+ * (an audience is a kind of person the product serves, with the job they come for). **A name is one row.**
+ * **Every row has a Kind and a Group**, the Group being the repository's own family and never SaaS Plane's.
+ * **A cited row**, whose Who cell links to another repository's `05-people.md`, counts as a local row
+ * and is skipped by the reverse check, which belongs to the level that owns the row.
+ *
  * Both directions, because each is invisible to the other. A `Who` nobody declared is a person
- * invented in a row; a persona no row names is a person the seat promises nothing to.
+ * invented in a row; a ROLE no row names is a role the seat promises nothing to. Audiences, persons
+ * and systems are never checked in reverse.
  */
 export function personaCoverage(repo: string): Finding[] {
   const f: Finding[] = [];
-  const behaviors = behaviorsDir(docsOf(repo));
+  const docs = docsOf(repo);
+  const behaviors = behaviorsDir(docs);
   if (!existsSync(behaviors)) return f;
+  const people = join(docs, SEAT.purpose, PEOPLE_PAGE);
+  const old = join(behaviors, "personas.md");
+  if (existsSync(old))
+    f.push({ check: "personas", grade: "SOFT", file: old,
+      message: `personas.md moved to ${PEOPLE_AT} — the people table is one page in Purpose, with a Kind and a Group on every row; move the rows there and delete this file` });
 
   const used = new Map<string, { shown: string; file: string }>();
-  for (const file of walkFiles(behaviors, (p) => p.endsWith(".md") && isTopicFile(p))) {
+  for (const file of walkFiles(behaviors, (p) => p.endsWith(".md") && isTopicFile(p) && basename(p) !== "personas.md")) {
     for (const who of behaviourRows(file).map((r) => r.who)) {
       const key = personaKey(who);
-      if (key && !used.has(key)) used.set(key, { shown: who.replace(/[`*]/g, "").trim(), file });
+      if (key && !used.has(key)) used.set(key, { shown: who.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*]/g, "").trim(), file });
     }
   }
 
-  const table = join(behaviors, "personas.md");
-  if (!existsSync(table)) {
+  if (!existsSync(people)) {
     if (used.size)
       f.push({ check: "personas", grade: "SOFT", file: behaviors,
-        message: `${used.size} \`Who\` cell${used.size > 1 ? "s" : ""} name a person and there is no \`personas.md\` beside the rows — every \`Who\` resolves to one personas table, in the behaviors seat's face (02-document.md)` });
-    else
+        message: `${used.size} \`Who\` cell${used.size > 1 ? "s" : ""} name a person and there is no \`${SEAT.purpose}/${PEOPLE_PAGE}\` — every \`Who\` resolves to one row of the people table, in Purpose (02-document.md)` });
+    else if (!existsSync(old))
       f.push({ check: "personas", grade: "SOFT", file: behaviors,
-        message: "no `personas.md` and no row carrying a `Who`, so nothing was compared — this seat's rows are written without an actor" });
+        message: `no \`${SEAT.purpose}/${PEOPLE_PAGE}\` and no row carrying a \`Who\`, so nothing was compared — this seat's rows are written without an actor` });
     return f;
   }
 
-  const declared = personasIn(table);
-  if (!declared.size) {
-    f.push({ check: "personas", grade: "SOFT", file: table,
-      message: "`personas.md` is here and its table declares no actor, so nothing was compared — the first column is `Actor`" });
+  const rows = peopleRows(people);
+  if (!rows.length) {
+    f.push({ check: "personas", grade: "SOFT", file: people,
+      message: "`05-people.md` is here and holds no people table, so nothing was compared — the table's header names `Kind`, `Who` and `Group`" });
     return f;
   }
-  for (const [key, { shown, file }] of used)
-    if (!declared.has(key))
+
+  const count = new Map<string, number>();
+  for (const r of rows) count.set(r.key, (count.get(r.key) ?? 0) + 1);
+  const said = new Set<string>();
+  for (const r of rows) {
+    if (!(PEOPLE_KINDS as readonly string[]).includes(r.kind))
+      f.push({ check: "personas", grade: "SOFT", file: people,
+        message: `\`${r.shown}\` has ${r.kind ? `the Kind \`${r.kind}\`` : "no Kind"}, and a Kind is one of ${PEOPLE_KINDS.join(", ")}` });
+    if (!r.group)
+      f.push({ check: "personas", grade: "SOFT", file: people,
+        message: `\`${r.shown}\` has no Group — every row names the family it belongs to, in this repository's own words` });
+    if (count.get(r.key)! > 1 && !said.has(r.key)) {
+      said.add(r.key);
+      f.push({ check: "personas", grade: "SOFT", file: people,
+        message: `\`${r.shown}\` is named in ${count.get(r.key)} rows of the people table — a name is one row` });
+    }
+  }
+
+  // A name in two rows is reported once, above; for the join it resolves to the row that can act.
+  const byKey = new Map<string, PeopleRow>();
+  for (const r of rows) {
+    const had = byKey.get(r.key);
+    if (!had || (had.kind === "AUDIENCE" && r.kind !== "AUDIENCE")) byKey.set(r.key, r);
+  }
+  for (const [key, { shown, file }] of used) {
+    const row = byKey.get(key);
+    if (!row)
       f.push({ check: "personas", grade: "SOFT", file,
-        message: `\`${shown}\` is a \`Who\` and \`personas.md\` declares no such actor — a persona is invented nowhere else (02-document.md)` });
-  for (const [key, shown] of declared)
-    if (!used.has(key))
-      f.push({ check: "personas", grade: "SOFT", file: table,
-        message: `\`${shown}\` is declared as a persona and no behaviour row names it — a persona is somebody the rows promise an outcome` });
+        message: `\`${shown}\` is a \`Who\` and the people table declares no such person — a person is invented nowhere else (02-document.md)` });
+    else if (row.kind === "AUDIENCE")
+      f.push({ check: "personas", grade: "SOFT", file,
+        message: `\`${shown}\` is a \`Who\` and the people table lists it as an AUDIENCE — an audience is who the product serves, never who acts; a \`Who\` names a ROLE, PERSON or SYSTEM row` });
+  }
+  for (const [key, r] of byKey)
+    if (r.kind === "ROLE" && !r.cited && !used.has(key))
+      f.push({ check: "personas", grade: "SOFT", file: people,
+        message: `\`${r.shown}\` is declared as a role and no behaviour row names it — a role is somebody the rows promise an outcome` });
   return f;
 }
 

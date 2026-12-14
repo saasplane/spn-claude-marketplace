@@ -1,0 +1,171 @@
+{
+  "code": "SURFACE_OVERVIEW",
+  "slug": "overview",
+  "status": "PUBLISHED",
+  "name": "spn-surface",
+  "mtype": "OVERVIEW",
+  "categoryCode": "SURFACE",
+  "language": "en-US",
+  "title": "spn-surface",
+  "description": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface refs, and the proof the plugin owes.",
+  "keywords": [],
+  "readers": [
+    "UX designer",
+    "Web developer"
+  ],
+  "lenses": [
+    "UX",
+    "WEB_DEV"
+  ],
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/02-surface/README.md",
+      "seen": "8a16868db8013f94add100d8ae0ff591ba18a4cd"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The model for everything a plugin can say about what a person sees and touches before a stack is chosen. One file per construct, in an order where nothing appears before something it depends on."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Each construct here is the Surface form of one in the core domain, so read its counterpart there first. The shape a check takes, what a skill is, and how a ref is stamped are all settled in the core domain and are not restated in this one."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "LIST",
+        "marker": "BULLET",
+        "items": [
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "The Plugin",
+                "href": "/surface/plugin#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 2 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Hooks",
+                "href": "/surface/hooks#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 8 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Skills",
+                "href": "/surface/skills#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 3 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Scripts",
+                "href": "/surface/scripts#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 63 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Refs",
+                "href": "/surface/refs#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 3 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Tests",
+                "href": "/surface/tests#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 2 planned"
+              }
+            ],
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 81 planned in all. See every row, with its id, kind and tier, on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-surface behaviours",
+            "href": "page:SURFACE_BEHAVIOURS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The words this domain uses, one meaning each, are on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-surface glossary",
+            "href": "page:SURFACE_GLOSSARY"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      }
+    ]
+  }
+}

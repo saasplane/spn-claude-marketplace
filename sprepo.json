@@ -11,6 +11,14 @@
         "apps": null,
         "expose": "PUBLIC",
         "publish": null
+      },
+      {
+        "code": "docs",
+        "type": "REPOSITORY",
+        "audience": "DEVELOPERS",
+        "apps": null,
+        "expose": "PRIVATE",
+        "publish": null
       }
     ]
   }

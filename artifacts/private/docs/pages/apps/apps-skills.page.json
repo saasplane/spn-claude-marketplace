@@ -1,0 +1,905 @@
+{
+  "editedByHand": true,
+  "code": "APPS_SKILLS",
+  "slug": "skills",
+  "status": "PUBLISHED",
+  "name": "Skills",
+  "mtype": "SEAT",
+  "categoryCode": "APPS",
+  "language": "en-US",
+  "title": "Skills",
+  "description": "A skill belongs to this domain when it describes work on a piece of an apps repository — scaffolding a project, building a capability, running the suites, proving a package, or publishing the repository.",
+  "keywords": [
+    "skill",
+    "steps",
+    "mode",
+    "classification",
+    "stage",
+    "absence"
+  ],
+  "subtitle": "The commands an apps repository can be asked to run, one folder each.",
+  "readers": [
+    "Backend developer",
+    "Web developer"
+  ],
+  "lenses": [
+    "SERVER_DEV",
+    "WEB_DEV"
+  ],
+  "variant": "CONSTRUCT",
+  "docStatus": "PLANNING",
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/03-apps/03-skills.md",
+      "seen": "1a747736fa5210757c9a1e7789fab58139dbd942"
+    },
+    {
+      "path": "docs/03-behaviors/03-apps/03-skills.md",
+      "seen": "c8358475949443318d819df613da877d32be38fe"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A skill belongs to this domain when it describes work on a piece of an apps repository — scaffolding a project, building a capability, running the suites, proving a package, or publishing the repository. Read this page before you add a new skill here, or when you want to know why one is missing. It explains why the longest skills read their steps from elsewhere, why a mode is an argument rather than a second folder, and which skill is deliberately absent."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Each of those is a different walk, and each lives in one folder under this plugin's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "skills/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The thing to check first is that "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "a skill here names no stack",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". The steps of a build differ in every language, so the skill states the order and reads the step files from the provider the node's own "
+          },
+          {
+            "mtype": "CODE",
+            "text": "sprepo.json"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " declares."
+          }
+        ]
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"chain\",\n  \"title\": \"How a skill reaches a step without naming a stack\",\n  \"caption\": \"Look at the middle box: the provider is the only place the stack is named.\",\n  \"boxes\": [{ \"id\": \"a\", \"label\": \"A skill\" }, { \"id\": \"b\", \"label\": \"The provider\", \"note\": \"declared in sprepo.json\" },\n            { \"id\": \"c\", \"label\": \"The step files\" }] }"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The second thing is the absence: "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "planning is not a skill of this domain.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " The book's skill set is closed and folded planning into a stack-agnostic skill, so shipping one here would add a value the standard does not have, and two skills would then compete for the same ask."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This construct realizes the book's "
+          },
+          {
+            "mtype": "CODE",
+            "text": "01-devex/02-agent/02-skills"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "terms",
+        "level": 2,
+        "text": "Terms"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Term"
+          },
+          {
+            "code": "c2",
+            "title": "Contract term"
+          },
+          {
+            "code": "c3",
+            "title": "What it means"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "a skill"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "SKILL.md"
+                }
+              ]
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "one folder under this plugin's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "skills/"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": ", named for a command of the group this domain answers to"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "the value"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "APPS_{SKILL}"
+                }
+              ]
+            },
+            {
+              "text": "the name the enum carries for that folder, its domain prefix derived from the plugin's own claim"
+            }
+          ],
+          [
+            {
+              "text": "the stage"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "—"
+                }
+              ]
+            },
+            {
+              "text": "the one stage a skill serves, which is what makes the applicable standards derivable from the skill that was invoked"
+            }
+          ],
+          [
+            {
+              "text": "a mode"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "an argument a skill's own description names, so one folder answers several close asks"
+            }
+          ],
+          [
+            {
+              "text": "a step"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "steps/"
+                }
+              ]
+            },
+            {
+              "text": "one file of a longer walk, read only when the skill's own router names it"
+            }
+          ],
+          [
+            {
+              "text": "the classification"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "the first thing the router does: deciding which layers an ask actually touches"
+            }
+          ],
+          [
+            {
+              "text": "the closing gate"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "the review a skill hands its own work to, named in its description so the hand-off happens without being asked for"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "model",
+        "level": 2,
+        "text": "Model"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The ask is matched to a skill, the skill is narrowed by a mode, and the longest skill sequences steps it reads from the provider for the node's own stack."
+      },
+      {
+        "mtype": "CODE",
+        "language": "dg",
+        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The skill names the step and its order; the provider holds the file, so the walk is concrete without the skill naming a stack.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the ask\", \"note\": \"build, scaffold, run, prove, review, publish — in your own words\" },\n    { \"id\": \"b\", \"label\": \"the skill\", \"note\": \"one folder under skills/, chosen by its own description\" },\n    { \"id\": \"c\", \"label\": \"the mode\", \"note\": \"an argument the description names, never a second skill\" },\n    { \"id\": \"d\", \"label\": \"the steps\", \"note\": \"named and ordered here, read from the provider for the declared stack\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"matched to\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"narrowed by\" },\n    { \"from\": \"c\", \"to\": \"d\", \"label\": \"sequences\" }\n  ] }"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "parts",
+        "level": 2,
+        "text": "Parts"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "steps-one-skill-divides-into-steps-and-the-order-is-the-rule",
+        "level": 3,
+        "text": "Steps — One skill divides into steps, and the order is the rule"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The contract comes first, and everything downstream is generated from it or written against it. A service written before its state is a service that will be rewritten. So the build skill is the only folder here that sequences steps at all, the order is fixed, and each step is read before that layer's code is written rather than after."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "provider-steps-the-skill-names-the-step-the-provider-holds-it",
+        "level": 3,
+        "text": "Provider steps — The skill names the step; the provider holds it"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A step file is written in a language, so it cannot live in a skill that serves every stack this domain may grow. The skill states the step names, their order and what each one settles, and composes the path "
+          },
+          {
+            "mtype": "CODE",
+            "text": "providers/{stack}/skills/implement/steps/{step}.md"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " from the nearest "
+          },
+          {
+            "mtype": "CODE",
+            "text": "sprepo.json"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". A step file the declared stack does not ship is a step that stack does not walk, and nothing here stubs one."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "router-the-router-classifies-before-it-sequences",
+        "level": 3,
+        "text": "Router — The router classifies before it sequences"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The build skill first decides whether the ask touches the back end alone, the front end alone, or both, and that classification decides which steps apply. Sequencing every step for every ask would make the smallest change cost the largest walk."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "modes-a-mode-is-an-argument-not-a-second-folder",
+        "level": 3,
+        "text": "Modes — A mode is an argument, not a second folder"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Two folders with almost the same description compete for the same match, and the matching gets worse as the pair grows. So a skill answering several close asks takes a mode, names its modes in the sentence a session matches against, and says which neighbouring skill an adjacent ask belongs to instead. A destructive mode says it is destructive in that same sentence rather than in the body it loads afterwards."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "stage-each-skill-declares-the-one-stage-it-serves",
+        "level": 3,
+        "text": "Stage — Each skill declares the one stage it serves"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A skill and a stage are separate closed sets mapped many to one, and the mapping is what makes "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "which standards apply to this request",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " derivable from the skill that was invoked. Scaffolding answers to the repository stage, proving answers to the test stage, and the build loop's skills answer to the develop stage. Flattening them derives nothing."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "skill-stamp-a-skill-carries-a-stamp-so-a-chapter-it-fell-behind-can-say-so",
+        "level": 3,
+        "text": "Skill stamp — A skill carries a stamp, so a chapter it fell behind can say so"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A skill is prose the agent loads, and prose drifts from the book silently because nothing compares it. Every skill here opens with a block naming the chapters it restates and the hash last read from each, so a drift run reads a skill exactly as it reads a ref."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "closing-gate-the-closing-gate-belongs-to-the-skill",
+        "level": 3,
+        "text": "Closing gate — The closing gate belongs to the skill"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A contract change reviewed at the end of a session is reviewed by the context that wrote it. So the build skill closes with the suites and then hands the change to the review skill in its contract mode, and the hand-off is named in the description, so it happens even when nobody asks for it."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "absent-skills-the-absent-skills-and-where-their-material-lives",
+        "level": 3,
+        "text": "Absent skills — The absent skills, and where their material lives"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Designing a page, a flow or a mock is the Surface domain's, and its skill ships in "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-surface"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ": it states a page as a tree of named blocks. This plugin carries the build, and the build skill names the Surface refs, in "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-surface"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", for the rules of a page."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Deciding what a node is belongs to a skill that is the same in every world, and it lives once in the core plugin. What this plugin supplies is the part of that walk only a stack can answer, and it sits under the provider for that stack rather than under "
+          },
+          {
+            "mtype": "CODE",
+            "text": "skills/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "boundary",
+        "level": 2,
+        "text": "Boundary"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "This page answers which skills this domain ships and how they are shaped. It does not answer what a skill is — the frontmatter, the matching against a listing, and the rule that a skill carries steps and never a rule of its own are "
+          },
+          {
+            "mtype": "LINK",
+            "text": "The Skill",
+            "href": "page:DEVEX_SKILLS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". It does not answer what any step file says either."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Owns"
+          },
+          {
+            "code": "c2",
+            "title": "Refuses"
+          },
+          {
+            "code": "c3",
+            "title": "Who owns that instead"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "the skills this domain answers to, the step order behind the longest of them, and the modes each one takes"
+            },
+            {
+              "text": "the frontmatter, the listing, the matching and the step mechanism"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "The Skill",
+                  "href": "page:DEVEX_SKILLS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that a skill names a step and never a stack"
+            },
+            {
+              "text": "the step files themselves, and which stack ships which of them"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Providers",
+                  "href": "page:APPS_PROVIDERS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that deciding what a node is belongs to a skill this plugin does not ship"
+            },
+            {
+              "text": "that skill, and the walk it runs"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "The Skill",
+                  "href": "page:DEVEX_SKILLS"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "text": "that a skill hands its own work to a review at its close"
+            },
+            {
+              "text": "what that review checks, and which viewpoint it convenes"
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Agents",
+                  "href": "page:DEVEX_AGENTS"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "binds",
+        "level": 2,
+        "text": "Binds"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Rule"
+          },
+          {
+            "code": "c2",
+            "title": "What it decides"
+          },
+          {
+            "code": "c3",
+            "title": "Weight"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "one folder per skill value and one value per folder, the prefix derived from the shipping plugin's own claim"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "each skill declares the one stage it serves, so the standards that apply are derivable from the skill"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "planning folds into a stack-agnostic skill, which is why this domain ships none"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "text": "—"
+            },
+            {
+              "text": "a skill that carries a rule it does not own is a restatement, and says so under a stamp"
+            },
+            {
+              "text": "MUST"
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "the foundation's "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "02-delivery.md"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " § When an edit becomes behaviour"
+                }
+              ]
+            },
+            {
+              "text": "a skill edit is loadable only after an install and a fresh window"
+            },
+            {
+              "text": "MUST"
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Try it:"
+      },
+      {
+        "mtype": "CODE",
+        "language": "sh",
+        "code": "spn-devex restates check"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 9 planned. Every row with its id, kind and tier is on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-apps behaviours",
+            "href": "/apps/behaviours#skills"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Who"
+          },
+          {
+            "code": "c2",
+            "title": "Can do"
+          },
+          {
+            "code": "c3",
+            "title": "And sees"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "build a capability in an order that does not have to be undone",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The contract step is read before the service, and each step before that layer's code",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Web developer",
+              "facts": []
+            },
+            {
+              "text": "make a front-end change without walking the server steps",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The ask is classified first, and the classification decides which steps apply",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "reach a step written for this node's own language without naming one",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The skill composes the step path from the stack the nearest manifest declares",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "ask for a review and get the mode the ask meant",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each skill names its modes in the sentence a session matches against",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Backend developer",
+              "facts": []
+            },
+            {
+              "text": "learn a mode is destructive before it runs",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The reset mode is marked destructive in the description rather than only in the body",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "derive which standards apply from the skill that was invoked",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Each skill declares the one stage it serves rather than mapping every skill to one",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Editor",
+              "facts": []
+            },
+            {
+              "text": "be told when a skill has fallen behind the chapters it restates",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "Every skill carries a stamp, so a drift run reads a skill exactly as it reads a ref",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Engineering leader",
+              "facts": []
+            },
+            {
+              "text": "have a contract change reviewed by something that did not write it",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "The build skill closes with the suites and hands the change to the review skill",
+              "facts": []
+            }
+          ],
+          [
+            {
+              "text": "Architect",
+              "facts": []
+            },
+            {
+              "text": "decide what a node is without a second skill competing for the ask",
+              "facts": [
+                {
+                  "mtype": "BADGE",
+                  "label": "Status",
+                  "text": "Planned",
+                  "labelDisplay": null
+                }
+              ]
+            },
+            {
+              "text": "That skill lives once in the core plugin, and this plugin supplies only the material it loads",
+              "facts": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

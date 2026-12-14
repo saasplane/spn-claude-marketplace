@@ -11,7 +11,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
-      "seen": "4c4b8bcf"
+      "seen": "8f11db23"
     }
   ]
 }
@@ -80,7 +80,7 @@ The order matters. A grid of things that each open a page is `EXPLAIN_CATEGORIES
 - **The search of a site is a `DSSearchBar`, and the head of a page of results is the same bar folded.** The bar stands in `INTRO_HERO` or `BROWSE_SEARCH` with its fields, and tabs by vertical are its `scopes`; folded, it is one line that keeps the words asked, with the count of what answers them: the search head of `BLOG_SEARCH`, `DOCS_SEARCH`, `GUIDE_SEARCH`, `HELP_SEARCH` and `MARKET_SEARCH`. The search of one list is a `DSFilterBar`, not this bar.
 - **A checkout's payment step offers the ways of paying the site chooses to offer, and says where a payment stands.** A payment that failed comes back to the step as the case `FAILED` of `ACTION_CHECKOUT`, with what went wrong and the details kept, and never charges twice; a payment still on its way is the case `PENDING` of `ACTION_CONFIRMATION`, which says nothing is confirmed yet.
 - **A category is the page of its records, at any depth, and a search is the page of its results.** `MARKET_CATEGORY` and `MARKET_SEARCH` each end on the results section, `BROWSE_RESULTS`, so neither takes a separate Listing page.
-- **A results section's facets, where there are more than four filters, stand in a rail at the start of a desktop**: the aside of a `DSPageFrameAside` at `asidePlacement` `START` and `asideWidth` `NARROW`, 256 px, with the records in the main part, so the page writes no row of its own and the rail folds by its place as every frame does. On a tablet and a phone a Filters button opens the same facets in a sheet.
+- **A results section's facets, where there are more than four filters, stand in a rail at the start of a desktop**: the aside of a `DSPageFrameAside` with an `asideColumn` of `placement` `START` and the width `NARROW` of `DS_COLUMN_WIDTH`, 256 px, with the records in the main part, so the page writes no row of its own and the rail folds by its place as every frame does. On a tablet and a phone a Filters button opens the same facets in a sheet, with a button that shows the results, and the sort is a button of its own. `DSDataFilters` draws both: the bar as its row, the facets as its rail (`orientation` `VERTICAL`), with the counts of a `SPDataFacet` beside the choices.
 - **A help centre always draws `DSBreadcrumb` under the bar, one link for each level above the page and the page itself unlinked, and so does any site whose bar does not list its groups or that runs deeper than three levels** (`RULE.SUPPORT.SURFACE.598` · MUST · skill:spn-surface/design). Any other site may draw none.
 
 ## The kinds of page of a marketplace — 🔮
@@ -103,11 +103,11 @@ A marketplace's page kinds, in the groups Find, Choose and Act, are `spn-surface
 
 ### EXPLAIN_SHOWCASE, one picture
 
-- **Look.** A `DSFeature` with `mediaNode`. The frame follows the kind of the media (`RULE.SUPPORT.SURFACE.293` · MUST · skill:spn-surface/design): a product is `frames` `MEDIA`, `surface` raised, `elevation` `MD`, or `LG` in the page's emphasis; an illustration or a diagram is flat on the section; a photo is flush and rounded; code panes are flat, each as tall as its lines. Use `type` `SPLIT_END` when the picture is one thing the title names and reads at half width, about 630px at 1440; `MEDIA_BOTTOM` for two or more panes compared, a wide table or chart, or four thumbnails. Points go beside the picture as a `LIST`, or across above it as a `GRID`. Where the picture and the words differ in height, `verticalAlign` stands the shorter against the taller: a picture shorter than its words takes `CENTER`, the default, or `BOTTOM` where it draws the points and its foot meets the last of them; a picture taller than its words takes `TOP`. Where the words run long and the picture draws the points, use the head across. `reveal`: `text` `RISE`, `media` `FADE`, `items` `RISE`. The fill is `BASE`; `DEFAULT` only where the neighbours hold another kind of reading.
+- **Look.** A `DSFeature` with its art as `media` of the `CUSTOM` kind. The frame follows the kind of the media (`RULE.SUPPORT.SURFACE.293` · MUST · skill:spn-surface/design): a product is `frames` `MEDIA`, `surface` raised, `elevation` `MD`, or `LG` in the page's emphasis; an illustration or a diagram is flat on the section; a photo is flush and rounded; code panes are flat, each as tall as its lines. Use `type` `SPLIT_END` when the picture is one thing the title names and reads at half width, about 630px at 1440; `MEDIA_BOTTOM` for two or more panes compared, a wide table or chart, or four thumbnails. Points go beside the picture as a `LIST`, or across above it as a `GRID`. Where the picture and the words differ in height, `verticalAlign` stands the shorter against the taller: a picture shorter than its words takes `CENTER`, the default, or `BOTTOM` where it draws the points and its foot meets the last of them; a picture taller than its words takes `TOP`. Where the words run long and the picture draws the points, use the head across. `reveal`: `text` `RISE`, `media` `FADE`, `items` `RISE`. The fill is `BASE`; `DEFAULT` only where the neighbours hold another kind of reading.
 
 ### EXPLAIN_SHOWCASE, tabs or a carousel
 
-- **Under.** `type` `MEDIA_BOTTOM`, and the `mediaNode` is a `DSTabs` at `pageLevel` `CONTAINER` with `type` `PILL`, the look of a website's pages (`RULE.SUPPORT.SURFACE.209` · GUIDE); the level gives its size, and it stands grouped on its track. Tab names are short, one or two words. The tabs only choose which panel is open, and the open tab's panel is the page's own node: the tab's line, one description that says what only this part says, then its picture at the feature's full width. The line and the description are the page's words at the title and description steps of `WIDGET`, so no tab and no `DSFeature` prop is needed. Every panel's picture is one shape, so the section does not jump as the tabs change, and each has its own alt.
+- **Under.** `type` `MEDIA_BOTTOM`, and the feature's `media`, of the `CUSTOM` kind, is a `DSTabs` at `pageLevel` `CONTAINER` with `type` `PILL`, the look of a website's pages (`RULE.SUPPORT.SURFACE.209` · GUIDE); the level gives its size, and it stands grouped on its track. Tab names are short, one or two words. The tabs only choose which panel is open, and the open tab's panel is the page's own node: the tab's line, one description that says what only this part says, then its picture at the feature's full width. The line and the description are the page's words at the title and description steps of `WIDGET`, so no tab and no `DSFeature` prop is needed. Every panel's picture is one shape, so the section does not jump as the tabs change, and each has its own alt.
 
 ### EXPLAIN_DOORS
 
@@ -179,11 +179,11 @@ Some sections have long words, and a picture that draws their items rather than 
 
 | | The head across |
 | --- | --- |
-| The parts | The head stands across the feature's full width: the eyebrow, the title, the description, the facts, and the actions where `actionsPlacement` is `BEFORE_ITEMS`. Under it, the split: one column holds the items, or the `contentNode` in their place, with the actions where `actionsPlacement` is `AFTER_ITEMS` under them; the other column holds the media |
+| The parts | The head stands across the feature's full width: the eyebrow, the title, the description, the facts, and the actions where `actionsPlacement` is `BEFORE_ITEMS`. Under it, the split: one column holds the items, then the `afterNode` under them, with the actions where `actionsPlacement` is `AFTER_ITEMS` under them; the other column holds the media |
 | Alignment | `textAlign` `CENTER` centres the head alone. The split's words stand at the start. `verticalAlign` stands the items' column and the media at the `TOP`, the `CENTER` or the `BOTTOM` of their row; `BOTTOM` brings the foot of a picture shorter than its items level with the last item |
 | Levels | `PAGE` and `CONTAINER`, as the two splits are |
 | On a phone | One column. `ITEMS_SPLIT_END`: the head, the items, the actions after them, then the media. `ITEMS_SPLIT_START`: the head, the media, then the items and the actions after them |
-| Not when | The words are a title and a line, or the picture shows the claim and not the items: `SPLIT_END`. There are no items and no `contentNode`. The items are a `GRID` three or more across, or the media is panes, a wide table or a chart: `MEDIA_BOTTOM` |
+| Not when | The words are a title and a line, or the picture shows the claim and not the items: `SPLIT_END`. There are no items and no `afterNode`. The items are a `GRID` three or more across, or the media is panes, a wide table or a chart: `MEDIA_BOTTOM` |
 
 ## On the web: hover on a site — 🔮
 

@@ -1,0 +1,33 @@
+{
+  "head": null,
+  "categories": [
+    {
+      "code": "DEVEX",
+      "slug": "devex",
+      "status": "PUBLISHED",
+      "label": "spn-devex",
+      "description": "The model behind the plugin every SaaS Plane repository loads — the folder that delivers it, the code the runtime calls, the commands run by name, the page production, and the skills, restatements, viewpoints and personas a session reads."
+    },
+    {
+      "code": "SURFACE",
+      "slug": "surface",
+      "status": "PUBLISHED",
+      "label": "spn-surface",
+      "description": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface refs, and the proof the plugin owes."
+    },
+    {
+      "code": "APPS",
+      "slug": "apps",
+      "status": "PUBLISHED",
+      "label": "spn-apps",
+      "description": "The model behind the apps world made concrete for TypeScript — the write-time rules only this stack has, the tools that read its own registers, the skills that build in it, and the planning layer it ships for a skill it does not own."
+    },
+    {
+      "code": "INFRA",
+      "slug": "infra",
+      "status": "PUBLISHED",
+      "label": "spn-infra",
+      "description": "The model behind the plugin every estate repository loads — the single guard standing between an edit and an estate file, the skills that change what an estate is, and the cards holding the estate's own vocabulary."
+    }
+  ]
+}

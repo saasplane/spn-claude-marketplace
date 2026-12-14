@@ -95,7 +95,7 @@ console.log("=== a topic the constructs seat does not name is refused in the oth
       has("`ghost` is a numbered chapter of the capabilities seat"));
 
   one("an unnumbered file in either seat is not a topic and is not judged",
-      run(repo({ ...good, [`docs/${SEAT.behaviors}/01-core/personas.md`]: doc({ id: "p", title: "Personas", lenses: ["QA"], status: "PLANNING" }) }), ["topics", "check", "."]),
+      run(repo({ ...good, [`docs/${SEAT.behaviors}/01-core/glossary.md`]: doc({ id: "p", title: "Glossary", lenses: ["QA"], status: "PLANNING" }) }), ["topics", "check", "."]),
       has("clean — 1 repository"));
 
   // THE REGRESSION. Unnumbered constructs and numbered behaviours is the corpus mid-move, and the

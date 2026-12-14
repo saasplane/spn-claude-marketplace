@@ -1,0 +1,342 @@
+{
+  "code": "APPS_OVERVIEW",
+  "slug": "overview",
+  "status": "PUBLISHED",
+  "name": "spn-apps",
+  "mtype": "OVERVIEW",
+  "categoryCode": "APPS",
+  "language": "en-US",
+  "title": "spn-apps",
+  "description": "The model behind the apps world made concrete for TypeScript — the write-time rules only this stack has, the tools that read its own registers, the skills that build in it, and the planning layer it ships for a skill it does not own.",
+  "keywords": [],
+  "readers": [
+    "Backend developer",
+    "Web developer"
+  ],
+  "lenses": [
+    "SERVER_DEV",
+    "WEB_DEV"
+  ],
+  "fields": {},
+  "restates": [
+    {
+      "path": "docs/02-constructs/03-apps/README.md",
+      "seen": "c442eb7ab6038c847033228137c85b133081d4e2"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The model for everything that can only be said about one stack. One file per construct, in an order where nothing appears before something it depends on."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Each construct here is the stack-concrete form of one in the core domain, so read its counterpart there first. The shape a check takes, what a tool is, and how a skill is matched are all settled in the core domain and are not restated in this one."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The TypeScript domain plugin.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " It holds what only a stack can say: a check whose rule is true of one stack and nowhere else, a tool over that stack's own register, and the skills that can only be said in its own words. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "A skill that is stack-agnostic stays in ",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-devex"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and reaches a concrete step through a ref here",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", rather than being copied."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "c1",
+            "title": "Construct"
+          },
+          {
+            "code": "c2",
+            "title": "What it is"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "The Plugin",
+                  "href": "page:APPS_PLUGIN"
+                }
+              ]
+            },
+            {
+              "text": "This plugin is the one folder everything in the apps domain ships from, and the folder an install copies whole."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Hooks",
+                  "href": "page:APPS_HOOKS"
+                }
+              ]
+            },
+            {
+              "text": "This plugin wires exactly one moment of a session — the point where a file is about to change — because every rule it holds is about what a file contains."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Skills",
+                  "href": "page:APPS_SKILLS"
+                }
+              ]
+            },
+            {
+              "text": "A skill belongs to this domain when it describes work on a piece of an apps repository — scaffolding a project, building a capability, running the suites, proving a package, or publishing the repository."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Scripts",
+                  "href": "page:APPS_SCRIPTS"
+                }
+              ]
+            },
+            {
+              "text": "Scripts holds everything this plugin executes, divided by what calls each file — the wiring, the gate the wiring asks, the tools a person or agent runs by typing their path, and the libraries the others read."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:APPS_REFS"
+                }
+              ]
+            },
+            {
+              "text": "Refs carries, inside this plugin, the foundation-book rules a partner needs but has no checkout to read."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Providers",
+                  "href": "page:APPS_PROVIDERS"
+                }
+              ]
+            },
+            {
+              "text": "Providers is the one folder in this plugin allowed to name a language, holding everything that varies with the language a project is written in, one folder per stack."
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Tests",
+                  "href": "page:APPS_TESTS"
+                }
+              ]
+            },
+            {
+              "text": "This plugin ships rules that other repositories are held to, so it owes proof of its own, carried in a Tests folder built the same way this domain asks every project it governs to build one."
+            }
+          ]
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what-people-can-do",
+        "level": 2,
+        "text": "What people can do"
+      },
+      {
+        "mtype": "LIST",
+        "marker": "BULLET",
+        "items": [
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "The Plugin",
+                "href": "/apps/plugin#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 6 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Hooks",
+                "href": "/apps/hooks#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 13 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Skills",
+                "href": "/apps/skills#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 9 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Scripts",
+                "href": "/apps/scripts#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 13 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Refs",
+                "href": "/apps/refs#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 8 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Providers",
+                "href": "/apps/providers#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 16 planned"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "LINK",
+                "text": "Tests",
+                "href": "/apps/tests#what-people-can-do"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ": 0 proven, 9 planned"
+              }
+            ],
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 74 planned in all. See every row, with its id, kind and tier, on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-apps behaviours",
+            "href": "page:APPS_BEHAVIOURS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The words this domain uses, one meaning each, are on the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "spn-apps glossary",
+            "href": "page:APPS_GLOSSARY"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " page."
+          }
+        ]
+      }
+    ]
+  }
+}

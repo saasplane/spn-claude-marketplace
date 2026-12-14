@@ -717,6 +717,9 @@ console.log("\n=== reply-shape — a sentence that reports an answer is not aski
     ["a letter in the past tense", "After you answered, your A now changes the generator too."],
     ["a decision reported with no table", "Q136 was decided A, and it is built."],
     ["a plain report", "I fixed the drawer and committed it."],
+    // RULE.DEVEX.FUNCTION.116 — an answer the developer already gave is recorded with their words quoted, and raises no card.
+    ["an answer recorded with the developer's words quoted", 'You said "pick A and keep the drawer where it is" earlier, so I kept it and raised no card.'],
+    ["an answer recorded in a block quote", "The developer already answered:\n> say A, and build it now\nSo it is built."],
     // A WHOLE card stays silent, and it is the only offer shape that does now.
     ["an offer carrying every part", `Q9 · which way\n\n**What** — the drawer, kept or moved.\n\n` +
       `**Why** — what it costs to leave it: the sweep grows every week.\n\n${TABLE}\n\nRecommended: A.`],
@@ -734,6 +737,8 @@ console.log("\n=== reply-shape — a sentence that reports an answer is not aski
     ["pick B with no table", "Pick B and we move on."],
     ["A, B or C with no table", "It is A, B or C."],
     ["a recommendation with no table", "Recommendation is A."],
+    ["a quotation of the developer's words beside a lettered choice put in the reply's own voice", 'You said "keep the drawer where it is" earlier. Say A and I will start, or say B to wait.'],
+    ["a quoted bare letter is no record of an answer", 'Pick "A" or "B" and we move on.'],
     ["two options with the table and no What or Why", `Option A keeps it. Option B moves it.\n${TABLE}`],
     ["a recommendation with the table and nothing else", `Recommendation is A.\n${TABLE}`],
   ]) { n += 1; const ok = checkReplyShape(reply).length === 1; if (!ok) failed += 1;

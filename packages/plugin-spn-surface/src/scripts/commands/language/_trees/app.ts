@@ -122,7 +122,7 @@ function drawing(code: string, c: string, w: W): Drawn {
     case "RECORD_HOME": return { children: find(w, c), layout: null };
     case "RECORD_VIEW_OWN": return { children: setup(w, c), layout: D ? null : "DOCK" };
     case "RECORD_VIEW": return { children: belongs(w, c), layout: null };
-    case "SETUP_SECTION": return { layout: null, children: [panel("Channels", "How Lumen Labs reaches people", [grid([["Email", "MAIL_OPEN", "Postmark", "Connected · 12,400 sent"], ["SMS", "MESSAGE_CIRCLE", "No provider yet", "Not connected"], ["Push", "BELL", "Firebase", "Connected · 3,100 sent"]].map(([k, ic, pr, st]) => U("DSCardWidget", { header: { title: k, pageLevel: "WIDGET", media: { mtype: "ICON", node: ic } }, parts: [{ mtype: "ITEMS", key: "p", items: [{ key: "p1", title: pr, description: st, endNode: btn("Manage", undefined, "OUTLINE") }] }] })), 3, 2, 1)], { full: true })] };
+    case "SETUP_SECTION": return { layout: null, children: [panel("Channels", "How Lumen Labs reaches people", [grid([["Email", "MAIL_OPEN", "Postmark", "Connected · 12,400 sent"], ["SMS", "MESSAGE_CIRCLE", "No provider yet", "Not connected"], ["Push", "BELL", "Firebase", "Connected · 3,100 sent"]].map(([k, ic, pr, st]) => U("DSCardWidget", { header: { title: k, pageLevel: "WIDGET", media: { mtype: "ICON", node: ic } }, parts: [{ mtype: "ITEMS", key: "p", items: [{ key: "p1", title: pr, description: st, afterNode: btn("Manage", undefined, "OUTLINE") }] }] })), 3, 2, 1)], { full: true })] };
     case "SETUP_COMPARE": {
       const subj = ["Owner", "Admin", "Editor", "Viewer"].map((k) => ({ key: k.toLowerCase(), title: k }));
       const rows: Array<[string, string, boolean[]]> = [["invite", "Invite people", [true, true, false, false]], ["publish", "Publish a site", [true, true, true, false]], ["billing", "See billing", [true, true, false, false]]];
@@ -237,7 +237,7 @@ function containerNodes(code: string, c: string, w: W): Tree[] | null {
   const { lists } = mei(w);
   switch (code) {
     case "HEAD_PAGE": return [U("DSPageHead", { header: { title: w.title, description: w.description }, headerActions: actions(w) })];
-    case "HEAD_RECORD": return [U("DSPageHead", { header: { title: w.record, description: w.recordLine, media: D(w) ? { mtype: "ICON", node: "APP_WINDOW" } : { mtype: "ICON", node: "STORE" }, endNode: D(w) ? badge("Active", "SUCCESS") : badge("On its way", "INFO") }, headerActions: U("DSButtonGroup", {}, [btn(D(w) ? "Deactivate" : "Track order", undefined, "OUTLINE"), btn(D(w) ? "Edit" : "Start a return", D(w) ? "PRIMARY" : undefined, D(w) ? "SOLID" : "OUTLINE")]), backAnchor: { href: "#back" }, backLabel: w.title })];
+    case "HEAD_RECORD": return [U("DSPageHead", { header: { title: w.record, description: w.recordLine, media: D(w) ? { mtype: "ICON", node: "APP_WINDOW" } : { mtype: "ICON", node: "STORE" }, afterNode: D(w) ? badge("Active", "SUCCESS") : badge("On its way", "INFO") }, headerActions: U("DSButtonGroup", {}, [btn(D(w) ? "Deactivate" : "Track order", undefined, "OUTLINE"), btn(D(w) ? "Edit" : "Start a return", D(w) ? "PRIMARY" : undefined, D(w) ? "SOLID" : "OUTLINE")]), backAnchor: { href: "#back" }, backLabel: w.title })];
     case "HEAD_GREETING": return [U("DSPageHead", { header: { title: "Good morning, Dana", description: D(w) ? "Here is what needs you today" : "Here is where your orders stand" } })];
     case "HEAD_PART": return [row([txt("Roles", "TITLE_LG"), btn("Add role", undefined, "OUTLINE", "PLUS")], "MD")];
     case "HOME_WAITING": return [waiting(w)];
