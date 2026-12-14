@@ -1,159 +1,127 @@
-<!-- This file states no rule of the book: it is how the agent prepares and keeps an artifact site, written from the contract's `saasplane/devex/artifact.ts` and from what `spnutils repo artifacts` refuses. The book has no artifact-site chapter yet; when it has, this file restates it. -->
+<!-- This file states no rule of the book: it is how the agent prepares and keeps an artifact site, written from the contract's `saasplane/devex/artifact.ts` and from what `spnutils repo artifacts` refuses. The book's pages chapter holds the shape (§ The sources of a site), and this file restates it. -->
 # Artifact sites — preparing one and keeping it current
 
-An artifact site is the agent's presentation of what a repository knows, for one kind of reader: page files of blocks, in the shape its type takes. A person lists a site once as an entry in the repository's manifest (`sprepo.json` today); the agent does the rest. `spnutils repo artifacts` writes the folder and the generated files and checks; **the agent writes every page**, and a viewer draws them.
+An artifact site is the presentation of what a repository knows, for one kind of reader. Its source is a folder of Markdown pages and a few record files, `content/<code>/`; **the agent writes the pages, and gen builds the site**. A person lists a site once as an entry in the repository's manifest (`sprepo.json`); `spnutils repo artifacts` writes the source folder, builds `artifacts/` from it and checks. Nobody edits a built file: `check` finds a hand edit.
 
-## The entry and the folder
+## The entry, the source and the build
 
 ```jsonc
 // the manifest's "artifacts": { "sites": [ … ] }
-{ "mtype": "GUIDE", "code": "guides", "type": "REPOSITORY", "audience": "DEVELOPERS", "apps": null, "expose": "PUBLIC", "publish": null }
+{ "code": "guides", "type": "REPOSITORY", "audience": "DEVELOPERS", "apps": null, "expose": "PUBLIC", "publish": null }
 ```
 
-`mtype` is the site's type (six, below). `type` is what it covers and so what the agent reads: `REPOSITORY` (the repository's own docs), `PRODUCT` (a product's apps, named in `apps`, which is null for every other type), `WORKSTREAMS`, `REPORTS`, `COMPANY`. `audience` is who reads it (`DEVELOPERS`, `USERS`, `VISITORS`) and so whose words and depth. `expose` is `PUBLIC` or `PRIVATE` and names the folder: `artifacts/<expose in lowercase>/<code>/`. `publish: null` keeps a site on the machine.
+`type` is what the site covers and so what the agent reads: `REPOSITORY` (the repository's own docs), `PRODUCT` (a product's apps, named in `apps`, which is null for every other type), `WORKSTREAMS`, `REPORTS`, `COMPANY`. `audience` is who reads it (`DEVELOPERS`, `USERS`, `VISITORS`) and so whose words and depth. `expose` is `PUBLIC` or `PRIVATE` and names the built folder, `artifacts/<expose in lowercase>/<code>/`. `publish: null` keeps a site on the machine. The site's own type (seven, below) is the `--type` of `add` and the `mtype` of its `site.json`.
 
 ```
-artifacts/public/<code>/
-  spn.devex.artifact.site.json     the site: mtype, product, org, app (layout, nav, theme), seo
-  data/                            categories.data.json (every type) · site.data.json (every type; a feed on CHANGELOG, BLOG)
-                                   tags.data.json (HELP, BLOG) · authors.data.json (BLOG)
-                                   written by `gen`, never by hand: urls · areas · pages · search (+ workstreams, workstream)
-  pages/home.page.json             the home; every other page in the folder of its category
-  assets/                          every file a page shows: logos, images, figures, surface trees
+content/<code>/
+  site.json                    the site: mtype, product (a code, or null), app (themes, layout, footer groups), seo, marketingSection,
+                               and by type: pages · categories · tags · authors · picks · feed (each null when unset)
+  pages/home.md                head only, mtype HOME, no body
+  pages/<category>/<page>.md   a folder is a category (kebab case), a file is a page; an NN- prefix orders and is dropped
+  data/categories.data.json    { "categories": [...] }   DOCS, GUIDE, HELP, BLOG
+  data/tags.data.json          { "tags": [...] }         HELP, BLOG
+  data/authors.data.json       { "authors": [...] }      BLOG
+  assets/                      copied as is: covers/<slug>.*, images/<slug>.*
+data/product/product.data.json            the repository's default product (an SPProduct)
+data/product/<code>.product.data.json     each other product, with its own policy links; pictures in data/product/assets/
+data/datasets/<name>/                     a design language's sample records (index.json, types.json, records/, assets/)
+<workspace>/data/company/org.data.json    the one company: org, legal, contact, policies, locale (read by every site)
+artifacts/<expose>/<code>/                built by gen; never edited
 ```
+
+`site.json` has **no company and no address**: `product` is the code of a product file or `null` for the default, and `seo` has no base address. **A product is not a company.** The footer's policy links are the product's own where it has them, else the company's. **A built page carries no address**: the viewer builds each page's head (title, description, canonical link, social card) from the address it is served at. A DOCS site of a book has `site.json` and no `pages/`: gen reads `docs/`. Personas are never written: gen builds them from the People table of `docs/01-purpose/` through its `Code` column, so add that column where a site cites persona codes.
 
 ## Starting a site and the loop
 
-1. Write the entry. 2. `spnutils repo artifacts add <code>` writes the folder from the type's defaults (it refuses a code with no entry and a folder that exists; it never writes into one). 3. Write the categories, then each page into its category's folder, then the nav as paths, then `site.data.json`; fill `org` in the site file (`check` says it is missing). 4. `spnutils repo artifacts gen <code>` writes the four generated files and refuses, naming each fault, before it writes anything. 5. `spnutils repo artifacts check [<code>]` says everything `gen` refuses, and the stale; it exits 1 on any finding. Run `gen` and `check` in the same change as any edit to a site.
+1. Write the entry. 2. `spnutils repo artifacts add <code> --type <type>` writes `content/<code>/` from the type's defaults and, where there is none, `data/product/product.data.json`. 3. Write the categories, then each page into its category's folder. 4. `spnutils repo artifacts gen <code>` builds the site and refuses, naming the file to edit, what it cannot build. 5. `spnutils repo artifacts check [<code>]` says everything gen refuses, and each built file a hand edit changed. Run `gen` and `check` in the same change as any edit to a site. `--workspace <dir>` names the workspace repository whose company file is read when it is not the sibling.
 
-The rules every type shares:
+## A page: the head and the body
 
-- A page's `code` is in capitals, unique in its site, fixed once saved. Its file is the code in lowercase with hyphens, `<code>.page.json`, in the folder of its category (`billing/invoices/`; categories nest by `parentCode`). `home.page.json` is the only home; its category is `ROOT`, as a page that stands alone at the top. `ROOT` and `HOME` are reserved. The slug (`standards-core`) makes the address and may change; the file never moves for it.
-- A page's address is its category slugs from the top, then its slug. A category's OVERVIEW page (DOCS) stands at the category's own address (`/pipeline/`), one OVERVIEW to a folder. `search`, `tag`, `author`, `categories`, `tags`, `authors` are reserved and never a slug.
-- **Links** are site-relative addresses with a leading `/`, each registered in `data/urls.data.json`; another site is `site:<code>/<path>`; outside is a full URL. **Assets** are file paths from the site's folder with no leading `/` (`assets/logo.svg`). Moving a page or changing a slug changes its address: rewrite every link and nav entry to it in the same change.
-- **Only a WORKSTREAMS site holds areas.** Every other type groups pages by category folders; an `areas/` folder in one is refused.
-- Every page is read by its site's own page type, picked by `mtype`: the page file's `mtype` is a kind of that type (below), and each kind carries its own fields beside the shared ones (`code`, `slug`, `name`, `status`, `categoryCode`, `language`, `title`, `description`, `tagCodes`, `authorCodes`, `keywords`, `subtitle`, `fields`, `restates`, `body`). Copy the shape from a sample; a field left null is written null.
+A page opens with one head, the same form as the book's `spn:doc`, strict JSON in an HTML comment, keyed by `mtype`. A key left out takes its empty value (`null`, `[]`), so write only what you decide.
+
+```
+<!-- spn:page
+{
+  "mtype": "TOPIC",
+  "title": "Reset your password",
+  "description": "…"
+}
+-->
+```
+
+| `mtype` | Adds to `title`, `description`, `subtitle`, `keywords` | Used by |
+| --- | --- | --- |
+| `HOME` | nothing; no body | `pages/home.md` of every site |
+| `TOPIC` | `name`, `tagCodes`, `personaCodes`, `relatedCodes` | DOCS content pages, GUIDE, HELP; a report |
+| `POST` | the topic's keys, `authorCodes`, `published` (YYYY-MM-DD) | BLOG |
+| `RELEASE` | the topic's keys, `version`, `published` | CHANGELOG |
+| `APPROACH`, `ARC` | `code` | a workstream's approach page, an arc page |
+| `SURFACE_PAGE` | `tree`, a file under the page's `assets/trees/` | a sample page of an arc's sample set, a Surface page |
+
+Gen derives and you never write: `code` and `slug` (the file name), `categoryCode` (the folder), `language` (the company's locale), `name` (the title when null), `updatedAt` (the file's last commit), `publishedAt` (`published`, else `updatedAt`), the cover and banner (from `assets/`), the reading time, and the built page's `mtype`.
+
+**The body is Markdown in the one dialect the book is written in** (`docs/blocks.md` holds each block's one spelling): headings, paragraphs, lists, quotes, tables, code, images and rules are Markdown; every other block is a colon container (`:::records`, `:::panel[Title]{…}`, `::::tabs`), a leaf directive (`::video[Title]{src=…}`) or a fence (`dg`, `ext`, `chart`, `tree`, `json inspect`). One reader, `support-ts` `utils/markdown.ts`, reads it for gen, the showcase and the viewer, and gen refuses an unread spelling with its file and line. A mermaid fence is refused and names `dg`; the old `:::KIND {json}` containers and the `catalog`, `next` and tilde `tabs`, `group` and `fold` fences are retired. A callout is `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING` or `CAUTION`, a figure row is FACTS and a chart is ANALYTICS. A site's one band is `marketingSection` in `site.json`. The table at the end of this file says which block to reach for.
+
+Rules every type shares:
+
+- A page's address is its category slugs from the top, then its slug; a category's own page stands at the category's address. `search`, `tag`, `author`, `categories`, `tags`, `authors` are reserved and never a slug.
+- **Links** are site-relative addresses with a leading `/`; another site is `site:<code>/<path>`; outside is a full URL. **Assets** are paths from the site's folder with no leading `/` (`assets/images/mark.svg`). Moving a page or changing a slug changes its address: rewrite every link in the same change.
 - Words are the reader's: plain sentences, no repository path or book id on a visitor's or a user's page.
 
-## The six types
+## The seven types
 
-Each step gives what the site is prepared from, its page kinds in order, the blocks each takes, its data files, its menu and its site file. A sample folder holds the type's site file and pages copied from an invented organization, Brightpath; change every name and fact, keep the shape. Samples are at `artifacts/samples/<type>/`; they are pages only (the generated data files, the logos and the large media are left out).
+Each gives what the site is prepared from, its page heads, its data files and its menu.
 
-### DOCS
+- **DOCS** (`type` REPOSITORY, REPORTS or PRODUCT): a book, a stack's or a product's docs, a repository's reports. A book's pages are `docs/` read by one map and need no `pages/`; a site with its own pages (reports) writes TOPIC pages and keeps its numbers in `content/reports/data/`. Data: categories. Menu: RAIL, RESOURCES, SEARCH, THEME, COPY_LINK.
+- **GUIDE** (REPOSITORY): tasks, each named as the task, from `content/guides/pages/<category>/<guide>.md`. TOPIC pages. Data: categories, personas from the People table. Menu: RAIL, a group for each category.
+- **HELP** (PRODUCT, `audience` USERS): a product's help centre, written in the product's platform repository from its screens and behaviours; a behaviour is not help, an article answers one question in the reader's words. TOPIC pages. Data: categories, tags. Menu: TOPNAV.
+- **CHANGELOG** (REPOSITORY or PRODUCT): what each release changed, newest first, from `docs/releases/versions/<version>.md`. RELEASE pages. `site.json` carries the `feed`. Menu: TOPNAV, an item for each release.
+- **BLOG** (COMPANY, `audience` VISITORS, never private): what the organization ships and why. POST pages with `authorCodes` from `data/authors.data.json`. Data: categories, tags, authors; `feed`. Menu: TOPNAV, theme MARKETING.
+- **WORKSTREAMS** (WORKSTREAMS, private): the team's work. `content/workstreams/site.json` has the shared core only; pages come from each workstream's `approach.md` (APPROACH) and `arcs/<arc>/arc.md` (ARC). An arc's sample set is `arcs/<arc>/samples/<set>/` with `pages/NN-<page>.md` (SURFACE_PAGE, built as page kind SAMPLE), `assets/trees/<page>.tree.json`, and in a language arc the draft `spdl.json`. Folders under `pages/` are content groups; there is no area file, no nav file and no HTML. An IDEATE or follow-ups arc with no `arc.md` has no side bar entry. A sample page is drawn full page.
+- **SURFACE** (REPOSITORY): a design language: `content/surface/site.json`, then one folder for each language, `content/surface/<language>/`, with `spdl.json` naming its dataset, `assets/drawings/` and the base language's `samples.json`. Gen builds an area for each language: Rules, World (the dataset in `data/datasets/<name>/`), then the catalogue tour (base) or Apps (reserved). A Surface page names a `pageKind` the catalogue holds. Screens are drawn into `artifacts/` and never saved in `content/`; `--surface-trees <dir>` names a folder of drawn screens.
 
-A book, a stack's or a product's docs, a repository's reports.
+## Which sites are private
 
-- **Prepared from** `CONCEPT.md` and `01-purpose/` (the hub), `02-constructs/<domain>/` (an overview page for each domain, then each seat file), `04-capabilities/` (the construct's chapters), and the report skill's measures (a REPORTS site). `type` is `REPOSITORY` or `REPORTS`.
-- **Page kinds:** `HOME` (written by `add`: a short landing); `HUB` (the page a reader opens first, one a repository, from the root README and concept); `OVERVIEW` (one reading path, a domain's or a journey's, in reading order, at its category's address); `SEAT` (one doc copied word for word; `variant` is the doc's kind, `docStatus` its state; `readers` and `lenses` fill the head); `REPORT` (true of one day: `reportType` AUDIT, CODE, DOCS or TESTS and `measuredAt`; the report skill writes it).
-- **Blocks:** HUB: FACTS, CALLOUT, ARRANGE, GRID of CARDs and CARD_WIDGETs, PANEL, ACTIONS, ITEMS. SEAT: HEADING, PARAGRAPH, TABLE, CODE, JSON, TREE, DIFF, CALLOUT, DIAGRAM, SURFACE_PREVIEW, EQUATION. OVERVIEW: PARAGRAPH, LIST, DIAGRAM, TABS, ACCORDION. REPORT: FACTS, TABLE, CALLOUT, LIST.
-- **Data:** categories, site. **Menu:** RAIL, theme RESOURCES, tool actions SEARCH, THEME, COPY_LINK. The nav: Home, the site's own pages (hub, concept), then each domain a SECTION whose first entry is its overview as "Overview" and whose children are groups (a group with no entries becomes a link); icons on the top level only; a nav entry for `/` is required.
-- **Site file and samples:** `artifacts/samples/docs/spn.devex.artifact.site.json`; hub `pages/hub.page.json`; seat with a figure and every code block `pages/pipeline/pipeline-stage.page.json` (figure `assets/figures/pipeline-stage/move.svg`); seat with a screen `pages/pipeline/candidate-card.page.json` (trees `assets/trees/`); report `pages/reports/tests-2026-12-01.page.json`.
-
-### GUIDE
-
-Tasks, each named as the task.
-
-- **Prepared from** `docs/05-guides/<category>/NN-<guide>.md`, each guide in its category folder; the guide's head gives its outcome, level and minutes. `type` is `REPOSITORY`.
-- **Page kinds:** `HOME` (doors to the categories); `GUIDE` (one task, copied word for word; `readers` fills the For line).
-- **Blocks:** PARAGRAPH, LIST (numbered steps), COMMAND, CODE, DIFF, JSON, TREE, CALLOUT, FILE (a file the reader downloads).
-- **Data:** categories, site. **Menu:** RAIL, RESOURCES, SEARCH, THEME, COPY_LINK; Home, then a group for each category with its guides in the order a newcomer meets them.
-- **Samples:** `artifacts/samples/guide/` — site file, `pages/home.page.json`, `pages/pipelines/create-a-pipeline.page.json` (COMMAND, CODE), `pages/start/import-your-candidates.page.json` (FILE; its `assets/files/` file).
-
-### HELP
-
-A product's help centre, for the people who use it.
-
-- **Prepared from** the product's screens and behaviours, personas, plans and contacts, and `07-help/<category>/<topic>.md` where it exists; `type` is `PRODUCT` with `apps` naming the web apps, `audience` is `USERS`. Written in the product's platform repository. A behaviour says what the product does for the people who build it: it is not help; an article answers one question in a reader's words.
-- **Page kinds:** `HOME` (search and the categories); `ARTICLE`. A category has its own page drawn from its record (its description is its lead); categories nest (`candidates/importing/`).
-- **Blocks:** PARAGRAPH, LIST (steps), CALLOUT, IMAGE, VIDEO, ACCORDION, MARKDOWN.
-- **Data:** categories, tags, site. **Menu:** TOPNAV, RESOURCES, SEARCH, THEME; the main menu holds a group for each category and an item for Tags.
-- **Samples:** `artifacts/samples/help/` — site file, `pages/account/reset-your-password.page.json`, `pages/candidates/move-a-candidate.page.json` (VIDEO, IMAGE, ACCORDION; its image in `assets/images/`; the video file is left out).
-
-### CHANGELOG
-
-What each release changed, newest first.
-
-- **Prepared from** `06-releases/<version>.md`, one note per version, written from the release's pull request; a release writes its page (below). `type` is `REPOSITORY` or `PRODUCT`.
-- **Page kinds:** `HOME` (the latest releases); `RELEASE` (one version: what changed, for whom, what to do).
-- **Blocks:** HEADING, LIST (one line per change), CALLOUT (a breaking change and its move), CODE, DIFF (a before and after), IMAGE.
-- **Data:** categories, site with its **feed** (`title`, `description`, `size`, the newest pages first). **Menu:** TOPNAV; no side bar: an item for each release, newest first (the nav changes with each release).
-- **Samples:** `artifacts/samples/changelog/` — site file, `pages/releases/v2-3-0.page.json` (DIFF, IMAGE, CALLOUT; its image in `assets/images/`).
-
-### BLOG
-
-What the organization ships and why, for anyone.
-
-- **Prepared from** `08-posts/<category>/<date>-<post>.md`, drawing on the releases and the workstreams; `type` is `COMPANY`, `audience` `VISITORS`, never a private site. Written in the organization's workspace repository.
-- **Page kinds:** `HOME` (the newest posts); `POST` (its author in `authorCodes`; every code must be in `data/authors.data.json`).
-- **Blocks:** PARAGRAPH, QUOTE, CALLOUT, IMAGE, GALLERY, VIDEO, AUDIO, LIST, HTML.
-- **Data:** categories, tags, authors, site with its feed. **Menu:** TOPNAV, theme MARKETING; groups for the categories, items for Authors and Tags.
-- **Samples:** `artifacts/samples/blog/` — site file and three posts (QUOTE and VIDEO; AUDIO and GALLERY; GALLERY and HTML). Their cover images and media files are left out.
-
-### WORKSTREAMS
-
-The team's work: an area for each workstream.
-
-- **Prepared from** each workstream's folder (its records, approach and arcs; its `notes/` are never drawn) by the workstream commands. `type` is `WORKSTREAMS` (the entry's `mtype` must be `WORKSTREAMS` too), private (`expose: PRIVATE`), `publish: null` or review copies only.
-- **Page kinds:** `HOME` (every workstream by status); `WORKSTREAM` (a workstream's home: its approach, arcs, progress and open questions); `ARC` (`arcType` and, for a build arc, `arc`); `SAMPLE` (a design language's samples page).
-- **Areas:** an area for each workstream (`areas/<workstream folder>/` with `spn.devex.artifact.site.area.json`: `code` equal to its folder, `path` its parent's path plus its code, `title`, `nav`, `parentCode`), and a sub-area for each design language's samples, with its own pages, nav and `assets/`. An asset or a tree sits in its own area's `assets/`, never another's.
-- **Blocks:** the four `EXTENSION` blocks with `kind` `DEVEX.<NAME>` and `data.mtype` `<NAME>`: `WORKSTREAM_INDEX` (top home only), `WORKSTREAM_ARCS`, `WORKSTREAM_PROGRESS`, `WORKSTREAM_QUESTIONS` (the last two take `arcType` and `arc`, null for the whole workstream; QUESTIONS also `ids` and `status` OPEN or ALL). A block names no workstream and copies no card's words; it reads its area's generated `data/workstream.data.json`. Samples use SURFACE_PREVIEW and FILE.
-- **Data:** categories, site, and `gen` writes `data/workstreams.data.json` and each area's `data/workstream.data.json` from the records; `gen` refuses a workstream with no area.
-- **Menu:** RAIL; a workstream's rail replaces the site's inside its area, in two parts: first one ITEM back to the site's home, `All workstreams` with the `ARROW_LEFT` icon, then one SECTION whose `label` is the workstream's name and whose `entries` are the area's own (its overview, each arc in order, its samples). A sub-area's rail does the same: back to its workstream's overview, then a SECTION named for the sub-area.
-- **Samples:** `artifacts/samples/workstreams/` — site file, the home, an area file and its home and an arc page, and a sub-area with its area file and a page of SURFACE_PREVIEW (its trees).
+A site is private when its words are for the team: Platform's and Support's docs, Platform's guides and surface, the reports and the workstreams. A product's help, a blog and a changelog are public; Foundation builds all its sites public. `expose` is the manifest's, and the folder follows it.
 
 ## Adding and moving
 
-A page: write the file in its category's folder, add its nav entry, `gen`, `check`. A category: a record in `categories.data.json` (code, slug, label, `parentCode`, description) and its folder. Moving a page: `mv` the file with its category folder, fix `categoryCode` and every link, `gen`. A WORKSTREAMS area or sub-area: a folder under `areas/` or the parent area's `areas/` with its area file; moving an area changes its assets' paths, rewritten in the same change.
+A page: write the file in its category's folder, `gen`, `check`. A category: a record in `categories.data.json` (code, slug, label, `parentCode`, description) and its folder. Moving a page: `mv` the file with its category folder and rewrite every link to it, `gen`. A product: a `data/product/<code>.product.data.json` and `product` set to the code in `site.json`; a missing product file is refused, naming its path.
 
-## Figures and their hash
+## Figures and surface previews
 
-A DIAGRAM block holds the `diagram` spec and a `url`, the drawn SVG at `assets/figures/<page code in lowercase>/<name>.svg`. The root `<svg>` carries `data-spec-hash`: the first 12 hex characters of the SHA-256 of the `diagram` written as JSON with its keys sorted at every level, no spaces, every null field written. Draw the spec with `spn-devex docs figure draw <spec.json>` (null fields removed), place its `<svg>` in the file and stamp the hash. Change the spec and the file goes stale: `gen` refuses a missing file and a hash that no longer matches. Each kind needs its body: MAP, CHAIN, FLOWCHART, ENTITIES `boxes`; SEQUENCE `boxes` and `links`; SYSTEM `layers`; SKELETON `frame` or `views`. SVG only. Sample: `artifacts/samples/docs/assets/figures/pipeline-stage/move.svg`.
-
-## Surface previews
-
-A screen is a SURFACE_PREVIEW block whose `cases` are each `{ key, title, url }`, never an inline `tree` on a site. `url` is a path from the site's folder to a file in the page's own area's `assets/`, named `<kind>-<case>.tree.json` in lowercase with hyphens, where `<kind>` is a kind of the surface catalogue and `<case>` one of that kind's cases, the case `key` being that case's name. The file is a surface tree and must read as one. Samples: `artifacts/samples/docs/pages/pipeline/candidate-card.page.json` and its `assets/trees/`.
+A figure is a `dg` fence, and gen places the SVG the drawer made. An AUTHORED figure, one no `dg` kind draws, is an SVG you put in the site's figure folder and place with an image line; it is never a MAP standing in for it. A DIAGRAM block names the drawn SVG at `assets/figures/<page code in lowercase>/<name>.svg` and holds its `diagram` spec; the root `<svg>` carries `data-spec-hash`, the first 12 hex characters of the SHA-256 of the spec as sorted-key JSON. Draw it with `spn-devex docs figure draw <spec.json>`; a missing file or a stale hash is refused. A screen is a SURFACE_PREVIEW container whose cases are each `{ "key", "title", "url": "assets/trees/<file>.tree.json", "tree": null }`: `url` names a file of the site, `tree` stays null, and a case that names no file is refused. A tree's page kind and a Surface page's `pageKind` are read against the catalogue.
 
 ## What gen refuses and check says
 
-`gen` refuses, naming the page or file, and writes nothing. `check` says all of that and then what has gone stale.
+`gen` refuses, naming the page or file, and writes nothing. `check` says all of that and then what a hand edit changed.
 
 | Message holds | Meaning, and the mend |
 | --- | --- |
-| the site's folder does not exist; the site has no site file | run `add`; write the site file |
-| `spn.devex.artifact.site.json:` or a page `:` followed by field issues | a field is missing or wrong, or the page's `mtype` is no kind of this type: mend the field |
-| the area folder has no area file; its code is not its folder's name; its path is not its parent's path and its code | fix the area file (WORKSTREAMS only) |
-| a `<TYPE>` site holds no areas | move the pages under category folders; delete `areas/` |
-| `data/<name>`: the site's type takes this file and it is not there | write the data file the type takes (tags for HELP and BLOG, authors for BLOG) |
-| a category held twice; sits in a parentCode cycle; names a parentCode that is no category | mend `categories.data.json` |
-| `'<slug>'` is a reserved word | rename the slug |
-| the file is named X and its code names Y; the page's folder is X and its category is Y; its category is not in `categories.data.json`; HOME is in category ROOT, or is not `home.page.json` | rename or move the file, or fix `categoryCode` |
-| an OVERVIEW at ROOT; a second OVERVIEW in a folder | one OVERVIEW to a category folder |
-| the author code is not in `data/authors.data.json` | add the author or fix the code |
-| two addresses alike | two pages share a path: change a slug |
-| the link `'…'` reaches no address (a page or a nav) | fix the link to a registered address |
-| the asset leaves the site's folder, is no file, or sits in another area's `assets/` | fix the path; keep an asset in its own area or the site's |
-| a figure names no file, its file is no file, has no `data-spec-hash`, or is stale | draw and stamp the figure again |
-| the DIAGRAM block does not read, or holds no body for its kind | write the body its kind needs |
-| a case carries a tree; holds neither a url nor a tree; the tree is no path, leaves the folder, is no file, sits outside its area's `assets/`, is no surface tree | write the case as a `url` to a tree file in the right folder |
-| the block kind names no workstream block; its `data.mtype` differs from its kind; WORKSTREAM_INDEX is not on a top page, or another block is on one | fix the block |
-| the workstream has no area | add `areas/<workstream folder>/` with its area file |
-| org is not filled in; the site file's `mtype` differs from its entry | fill `org`; make the two agree |
-| no nav entry reaches the page; a file in `assets/` no page uses | add the entry; use or delete the file |
-| the tree file is not named `<kind>-<case>.tree.json`; its name starts with no kind of the catalogue; the catalogue holds no such case; the case key differs from the file's | rename the file or the key to the catalogue's names |
-| it restates a doc that is no file, or whose hash moved | read the doc again, update the page, write the doc's new hash |
-| the generated file is missing or differs from a fresh run | run `gen` |
-| no entry of the artifacts list names this site folder | list the site or remove the folder |
+| the company file is not there | clone the workspace repository beside this one, or pass `--workspace` |
+| the product file is not there | write `data/product/<code>.product.data.json` (or `product.data.json` for null) |
+| a page head does not read, or its `mtype` is no head of this type | mend the head's keys |
+| a category held twice, in a cycle, or with no parent | mend `categories.data.json` |
+| `'<slug>'` is a reserved word; two addresses alike | rename the file |
+| an author, tag or persona code that is in no data file | add it or fix the code |
+| the link reaches no address; an asset leaves the site or is no file | fix the link or the path |
+| a figure names no file, or its hash is stale | draw and stamp the figure again |
+| a SURFACE_PREVIEW case names no file of the site, or its tree is no surface tree | write the case as a `url` to a tree file under `assets/trees/` |
+| a Surface page's `pageKind`, or a tree's category, is not in the catalogue | fix the name to the catalogue's |
+| an ANALYTICS block's answers file is missing or does not read | write the file the block names |
+| an arc with no `arc.md` is linked from the plan | write the arc page, or drop the link |
+| a built file differs from a fresh run | run `gen`; never edit `artifacts/` by hand |
 
 ## Keeping a site current
 
-- **As docs change.** A page prepared from a doc lists it in `restates`: `[{ "path": "docs/…md", "seen": "<git hash-object of the doc>" }]`, the full 40 characters. A change to a doc is the same change that refreshes the page that restates it, its nav entry and its `seen`; `check` lists each page whose doc moved. Never refresh `seen` without re-reading.
+- **As docs change.** A site prepared from a doc is rebuilt in the same change as the doc: `gen`, `check`.
 - **As an app changes.** A HELP site's articles about a changed screen are refreshed in the same change.
-- **As a release ships.** The release's note goes to `06-releases/<version>.md` and, where a CHANGELOG is listed, its `RELEASE` page `pages/releases/v<major>-<minor>-<patch>.page.json` (code `V<major>_<minor>_<patch>`) with its nav item, newest first; then `gen` and `check`, so the feed re-sorts.
-- **As a workstream moves.** `gen` rewrites the two workstream data files from the records; the area's pages are written from the same records.
+- **As a release ships.** The release's record goes to `docs/releases/versions/<version>.md` and, where a CHANGELOG is listed, its RELEASE page to `content/changelog/pages/releases/`; then `gen` and `check`, so the feed re-sorts.
+- **As a workstream moves.** The approach and arc pages are the workstream's own files; `gen` rebuilds the site from them.
 
 ## The content blocks
 
-All 33 `SPContentBlockType` members, grouped as the contract groups them.
+The content blocks a source page writes, from the contract's `SPContentBlockType`, each in the one spelling `docs/blocks.md` gives it. The arrangement blocks (PANEL, CARD, TABS, ACCORDION, ARRANGE, FEATURE) are written in the body too; PANEL takes over CONTAINER, CARD and WIDGET, so a box that leads somewhere is a panel with `frame=card` and an `href`.
 
 | Block | Use it for |
 | --- | --- |
@@ -161,12 +129,11 @@ All 33 `SPContentBlockType` members, grouped as the contract groups them.
 | PARAGRAPH | a run of text, with strong and link parts |
 | LIST | bullets, numbered steps, arrows or a checklist |
 | QUOTE | a quotation with its speaker (`speaker`, `speakerUrl`) |
-| CALLOUT | a note, a warning or a breaking change the reader must not miss |
-| EQUATION | a formula the page explains |
+| CALLOUT | a note, a warning or a breaking change the reader must not miss: NOTE, TIP, IMPORTANT, WARNING or CAUTION |
 | FACTS | labelled facts: a record's head, a few badges under one label |
-| CODE | a code listing in one language |
+| CODE | a code listing in one language, with a path, marked lines or a fold |
 | DIFF | before and after of a code or file change |
-| COMMAND | a command the reader types |
+| COMMAND | one command a line with its result under it; `run=claude` marks a step asked of the agent |
 | TREE | a file tree |
 | JSON | a data sample, or a file's content |
 | TABLE | rows and columns that compare or list |
@@ -175,28 +142,20 @@ All 33 `SPContentBlockType` members, grouped as the contract groups them.
 | AUDIO | a recording |
 | FILE | a file to download |
 | GALLERY | several pictures to browse |
-| DIAGRAM | a drawn figure: its spec and its SVG file |
+| DIAGRAM | a drawn figure: its spec and its SVG file, or an AUTHORED asset |
 | SURFACE_PREVIEW | a screen of the product from its tree files, with a case selector and numbered notes |
-| TABS | the same thing in alternative forms (per tool, per language) |
-| ACCORDION | answers a reader opens one at a time |
-| ARRANGE | stands its children in a row or a stack and paints nothing |
-| PANEL | a framed region with a title |
-| CARD | one box with a title and body |
-| CARD_WIDGET | a product-style card with a picture, price or action |
-| ITEMS | a list of doors or rows, each with a title, a kicker and facts |
-| FEATURE | a landing block: an eyebrow, a title, text and actions |
+| ACCORDION | detail a reader opens, a long table folded |
+| ITEMS | a set of things as rows, a grid, a table, facts or a pager, each with a title, a line, facts and a link |
+| PANEL | a named set with its head, description and count, or a card that leads somewhere |
+| CARD | one thing marked by its state, with an `accent` |
+| TABS | whole alternatives, or one block in several forms |
+| ARRANGE | two or three columns side by side |
+| FEATURE | words, items and a call, at the top of a page |
 | ACTIONS | buttons and links that go somewhere |
+| ANALYTICS | a chart or a figure drawn from an answer, `block` an `SPAnalyticsBlock` |
 | DIVIDER | a rule between sections |
 | HTML | a rare embed no other block covers |
 | MARKDOWN | text kept as a Markdown file, read from its `url` |
 | EXTENSION | a block of an app's own kind; here the four `DEVEX.WORKSTREAM_*` blocks |
 
-### A fence becomes blocks: what the writer derives
-
-A `catalog` or `dg` fence states what a page holds; the page writer derives how its blocks are stored, and never adds a size: every block takes the size of the content page it stands on.
-
-- **A fact's label shows where its value does not say what it is.** `labelDisplay: SHOWN` for a bare number, a version, a code or an enum word, or yes and no; null (a tooltip on a line) for a date, a status, a name, a count with its unit or a phrase. A grid shows every label either way.
-- **A GRID's columns follow its count**, so no entry stands alone on a row: two or four entries stand two across, three or six stand three across.
-- **A LIST with `facts=END` stays a TABLE** with a head row naming its columns, until items can hold facts at a row's end.
-- **A `dg` fence's `motion` is kept** on the DIAGRAM block's `diagram`, so a flowchart that draws once still draws once on the site.
 - **An icon is any lucide name**, in any spelling; a name lucide lacks is refused by `repo artifacts check`.

@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § The five seats · § The two pockets · § A seat may carry `templates/`
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § The four seats · § The two pockets · § A seat may carry `templates/`
 //           docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § What the pocket holds · § The approach document — a workstream's, never a repository's
 // The chapters are the source of truth; a rule change is edited there first, then here.
 //
@@ -9,7 +9,7 @@
 // Two layouts meet here:
 //
 //   <repo>/docs/                                     a repository's docs tree
-//     01-purpose/ … 05-guides/                       the five seats, numbered in reading order
+//     01-purpose/ … 04-capabilities/                 the four seats, numbered in reading order
 //     registers/decisions.md                         the pocket holding the repository's own rules
 //     artifacts/                                     the pocket holding what a node produced
 //       public/index.html · private/index.html       the two index pages, one over each half
@@ -46,13 +46,12 @@ export function isWorkspaceDevex(entries: string[]): boolean {
 /** The folder a repository's docs tree sits in, at the repository root. */
 export const DOCS = "docs";
 
-/** The five seats, by the question each answers, in reading order (03-tree.md § The five seats). */
+/** The four seats, by the question each answers, in reading order (03-tree.md § The four seats). */
 export const SEAT = {
   purpose: "01-purpose",
   constructs: "02-constructs",
   behaviors: "03-behaviors",
   capabilities: "04-capabilities",
-  guides: "05-guides",
 } as const;
 export type Seat = keyof typeof SEAT;
 /** The seat folders in reading order. */

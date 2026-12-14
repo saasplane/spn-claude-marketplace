@@ -226,6 +226,79 @@ const GROUPED = {
 }
 
 
+console.log("\n=== a concept names its domains as cards, and a domain README is its overview");
+{
+  const C = (extra = "") => ({
+    "CONCEPT.md": "# c\n\n## Domains\n\nThe book has two domains.\n\n```cards\n" +
+      `Alpha | the first domain | docs/${SEAT.constructs}/01-alpha/README.md\n` +
+      `Beta | the second domain | docs/${SEAT.constructs}/02-beta/README.md\n` + "```\n\n## Start here\n\nRead on.\n" + extra,
+    [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }),
+    [`docs/${SEAT.constructs}/01-alpha/README.md`]:
+      doc({ id: "a", title: "Alpha", lenses: ["ARCHITECT"], status: "PLANNING" },
+        `Hand-written intro.\n\n${"<!-- spn:generated constructs — do not edit inside these markers; `docs.ts face` writes it -->"}\nold\n<!-- /spn:generated -->\n\n## The chapter\n\nHand-written section.\n`),
+    [`docs/${SEAT.constructs}/02-beta/README.md`]:
+      doc({ id: "b", title: "Beta", lenses: ["ARCHITECT"], status: "PLANNING" }, "Hand-written, no markers.\n"),
+    [`docs/${SEAT.constructs}/01-alpha/one.md`]:
+      doc({ id: "one", variant: "construct", parentId: "a", dependsOn: [], title: "One", lenses: ["ARCHITECT"], status: "PLANNING" }),
+    [`docs/${SEAT.constructs}/02-beta/two.md`]:
+      doc({ id: "two", variant: "construct", parentId: "b", dependsOn: [], title: "Two", lenses: ["ARCHITECT"], status: "PLANNING" }),
+  });
+  const root = repo(C());
+  one("a domain a `cards` line names satisfies invariant 1", run(root, ["face", "check", "docs"]), lacks("invariant 1"));
+  const betaBefore = readAt(root, `docs/${SEAT.constructs}/02-beta/README.md`);
+  const alphaBefore = readAt(root, `docs/${SEAT.constructs}/01-alpha/README.md`);
+  run(root, ["face", "write", "docs"]);
+  const alpha = readAt(root, `docs/${SEAT.constructs}/01-alpha/README.md`);
+  one("the table lands inside the markers the overview already carries", alpha, has("[One](one.md)"));
+  one("and the hand-written intro and section are untouched",
+    alpha, (a) => a.includes("Hand-written intro.") && a.includes("## The chapter\n\nHand-written section."));
+  one("an overview with no markers gets none added — nothing is written into it",
+    readAt(root, `docs/${SEAT.constructs}/02-beta/README.md`).includes("spn:generated constructs"), false);
+  void betaBefore; void alphaBefore;
+  one("the concept's prose is not copied into a card-named domain as a bridge", alpha, lacks("The book has two domains."));
+}
+{
+  const root = repo({
+    "CONCEPT.md": "# c\n\n## Domains\n\n```cards\nArea | an area | docs/" + SEAT.constructs + "/01-area/README.md\n```\n",
+    [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }),
+    [`docs/${SEAT.constructs}/01-area/README.md`]: doc({ id: "g", title: "Area", lenses: ["ARCHITECT"], status: "PLANNING" }),
+    [`docs/${SEAT.constructs}/01-area/01-dom/README.md`]: doc({ id: "dm", title: "Dom", lenses: ["ARCHITECT"], status: "PLANNING" }),
+    [`docs/${SEAT.constructs}/01-area/01-dom/c.md`]:
+      doc({ id: "c", variant: "construct", parentId: "dm", dependsOn: [], title: "C", lenses: ["ARCHITECT"], status: "PLANNING" }),
+  });
+  one("a domain inside a group a card names is named by it", run(root, ["face", "check", "docs"]), lacks("invariant 1"));
+}
+{
+  const root = repo({ ...{
+    "CONCEPT.md": "# c\n\n## Domains\n\n```cards\nAlpha | the first | docs/" + SEAT.constructs + "/01-alpha/README.md\n```\n",
+    [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }),
+    [`docs/${SEAT.constructs}/01-alpha/README.md`]: doc({ id: "a", title: "Alpha", lenses: ["ARCHITECT"], status: "PLANNING" }),
+    [`docs/${SEAT.constructs}/02-stray/README.md`]: doc({ id: "s", title: "Stray", lenses: ["ARCHITECT"], status: "PLANNING" }),
+  } });
+  one("a domain folder no card, heading or link names is still invariant 1's finding", run(root, ["face", "check", "docs"]), has("invariant 1"));
+}
+{
+  const root = repo({
+    "CONCEPT.md": "# c\n\n## Domains\n\n### Alpha\n\nThe first.\n\nSee [Beta](docs/" + SEAT.constructs + "/02-beta/README.md).\n",
+    [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }),
+    [`docs/${SEAT.constructs}/01-alpha/README.md`]: doc({ id: "a", title: "Alpha", lenses: ["ARCHITECT"], status: "PLANNING" }),
+    [`docs/${SEAT.constructs}/02-beta/README.md`]: doc({ id: "b", title: "Beta", lenses: ["ARCHITECT"], status: "PLANNING" }),
+  });
+  one("a `###` under Domains and a link to a domain README each name one", run(root, ["face", "check", "docs"]), lacks("invariant 1"));
+}
+
+{
+  // The Surface Catalogue lives in `content/surface/catalogue/`, beside `docs/`, and no longer under `docs/specs/`.
+  const root = repo({
+    "CONCEPT.md": "# c\n",
+    [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" },
+      "<!-- spn:generated surface-catalogue — do not edit inside these markers; `docs.ts face` writes it -->\n<!-- /spn:generated -->\n"),
+  });
+  one("a surface-catalogue marker looks for the catalogue in content/surface/catalogue/",
+    run(root, ["face", "check", "docs"]), has("content/surface/catalogue"));
+}
+
+
 console.log("\n=== a concept may name its domains in a table");
 {
   // The document chapter's format rule is *prefer a table over a prose list of parallel facts*, and

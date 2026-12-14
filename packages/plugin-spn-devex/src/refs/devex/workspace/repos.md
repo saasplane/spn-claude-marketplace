@@ -134,7 +134,7 @@ You change a pin by editing this one file, and the one-line difference is the wh
 
 ## One workspace
 
-An organization has one workspace repository, however many products and platforms it builds. Each product is an area inside it, and its domains sit under that area (`docs/doc-sets.md` § *Products as areas* shows the folders). The workspace repository keeps its artifacts at its root, in `artifacts/`, like every other repository.
+An organization has one workspace repository, however many products and platforms it builds. Each product is an area inside it, and its domains sit under that area (`docs/doc-sets.md` § *Products as areas* shows the folders). The workspace repository keeps its artifacts at its root, in `artifacts/`, like every other repository. It also keeps the one company file every site in every repository reads, `data/company/org.data.json`, and its own product files in `data/product/`; a product is what a site speaks for, and the company is the organization behind all of them.
 
 Each product page carries a **Realized by** table: one row for each kind of thing that realizes the product, and each row names where that thing lives, never its detail. A row says where to look, so a reader and the agent can reach the thing. It never restates a value that lives there, such as a region, a port, a grant, a colour or a key.
 
@@ -143,7 +143,7 @@ Each product page carries a **Realized by** table: one row for each kind of thin
 | apps | the platform repository, with its modules and apps | the code repository |
 | estate | the estate repository, with its platform and environments | the estate declaration, where grants stay in the app rows |
 | design | the design language and its Figma files | the language folder and its `spdl.json` |
-| sites | the product docs site, the guide site and the changelog site | each repository's `artifacts/` |
+| sites | the product docs site, the guide site and the changelog site | each repository's `content/<site>/` and `data/product/`, built into its `artifacts/` |
 | work | the DevEx repository: the workstreams | the workstream records |
 
 The check reads each locator and refuses one that does not resolve. Each workspace domain's face also carries one line for each repository that realizes it, naming the repository and the module or node in it, and a product's page lists its repositories from those lines.

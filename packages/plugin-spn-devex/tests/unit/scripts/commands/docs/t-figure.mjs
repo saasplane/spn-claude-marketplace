@@ -139,7 +139,7 @@ function pageIn(name, text) {
   const USAGE = "usage: spn-devex docs figure check <path…> [--variant <name>]\n" +
                 "       spn-devex docs figure colour <path…> [--variant <name>]\n" +
                 "       spn-devex docs figure render <svg-or-html…>\n" +
-                "       spn-devex docs figure draw <spec.json…> [--case]\n";
+                "       spn-devex docs figure draw <spec.json…> [--case] | --book [<repo>] [--dry]\n";
   const bare = run([svg]);
   one("[MKT.SCRIPTS.111] a file where the action belongs is refused: each usage line, an action is owed, and exit 2",
     bare.code === 2 && bare.out === `${USAGE}\`docs figure\` needs an action.\n`);
@@ -184,7 +184,7 @@ console.log("\n=== `draw` prints the drawing of a spec a hand-written page holds
 
   const noPath2 = run(["draw"]);
   one("[MKT.SCRIPTS.628] `draw` with no path says a path is owed, and exits 2",
-    noPath2.code === 2 && noPath2.out === "usage: spn-devex docs figure draw <spec.json…> [--case]\n`docs figure draw` needs a path.\n");
+    noPath2.code === 2 && noPath2.out === "usage: spn-devex docs figure draw <spec.json…> [--case] | --book [<repo>] [--dry]\n`docs figure draw` needs a path.\n");
 }
 
 console.log("\n=== `draw` reads a flow file against the specs beside it, and draws nothing");
@@ -261,6 +261,41 @@ console.log("\n=== a map is centred in its frame, and its wires stay inside the 
   const xs = [...svg.matchAll(/<path class="dl-wire" d="([^"]+)"/g)].flatMap((m) => [...m[1].matchAll(/[ML]\s?([\d.]+)\s([\d.]+)/g)].map((q) => [Number(q[1]), Number(q[2])]));
   one("no wire runs outside the boxes' own extent, so none loops round the drawing's edge", xs.length > 0 && xs.every(([x]) => x >= left && x <= right));
   one("every wire's vertical run stays between the first row and the last box's bottom", xs.every(([, y]) => y >= top && y <= Math.max(...boxes.map((b) => b[1] + b[3]))));
+}
+
+// `draw --book`: the one drawer writes a site's figure assets, named by their spec's hash, and a site only places them.
+console.log("\n=== `figure draw --book` writes the assets a site places");
+{
+  const { readFileSync, existsSync, readdirSync } = await import("node:fs");
+  const { specHash } = await import("../../../../../src/scripts/lib/figure-style.ts");
+  const repo = join(BASE, "book");
+  mkdirSync(join(repo, "docs", "01-purpose"), { recursive: true });
+  writeFileSync(join(repo, "sprepo.json"), JSON.stringify({ artifacts: { sites: [{ code: "docs", type: "REPOSITORY", expose: "PUBLIC" }] } }));
+  const spec = { kind: "map", title: "T", caption: "What to notice.", boxes: [{ id: "a", label: "A" }, { id: "b", label: "B" }], links: [{ from: "a", to: "b", label: "go" }] };
+  const page = (s) => "# Why\n\nBefore.\n\n```dg\n" + JSON.stringify(s) + "\n```\n\nAfter.\n";
+  writeFileSync(join(repo, "docs", "01-purpose", "01-why.md"), page(spec));
+  const folder = join(repo, "artifacts", "public", "docs", "assets", "figures");
+  const first = run(["draw", "--book", repo]);
+  const file = join(folder, specHash(spec) + ".svg");
+  const svg = existsSync(file) ? readFileSync(file, "utf8") : "";
+  one("it writes one asset at assets/figures/<spec-hash>.svg and says it wrote it", first.code === 0 && first.out.includes("1 written") && svg !== "");
+  one("the asset is the drawer's own drawing (dl-svg), stamped with its spec's hash, in the SVG namespace",
+    svg.startsWith("<svg xmlns=\"http://www.w3.org/2000/svg\"") && svg.includes(`data-spec-hash="${specHash(spec)}"`) && svg.includes("class=\"dl-svg\"") && !svg.includes("pf-svg"));
+  one("every theme variable in its style has a light fallback, and a dark block follows under prefers-color-scheme",
+    /var\(--draw-ink,#[0-9a-f]{6}\)/.test(svg) && svg.includes("@media (prefers-color-scheme:dark)") && !/var\(--(?!dlf-|sds-)[a-z0-9-]+\)/.test(svg.replace(/<style[\s\S]*?<\/style>/, (m) => m.replace(/var\(--[a-z0-9-]+,/g, ""))));
+  one("the style is the one the viewer removes, and only rules for the classes it uses are carried",
+    svg.includes("<style data-figure-style=\"docs\">") && svg.includes(".dl-tile") && !svg.includes(".dl-sk-window"));
+  const again = run(["draw", "--book", repo]);
+  one("a second run keeps it: nothing written, nothing removed", again.out.includes("0 written · 1 kept · 0 removed"));
+  writeFileSync(join(folder, "authored.svg"), "<svg xmlns=\"http://www.w3.org/2000/svg\"/>");
+  writeFileSync(join(repo, "docs", "01-purpose", "01-why.md"), page({ ...spec, title: "T2" }));
+  const changed = run(["draw", "--book", repo]);
+  one("a changed spec writes a new asset and removes the old one; an authored file is left alone",
+    changed.out.includes("1 written") && changed.out.includes("1 removed") && !existsSync(file) && existsSync(join(folder, "authored.svg")) && readdirSync(folder).length === 2);
+  const bad = join(repo, "docs", "01-purpose", "02-bad.md");
+  writeFileSync(bad, "```dg\n{ \"kind\": \"nonesuch\" }\n```\n");
+  const refused = run(["draw", "--book", repo]);
+  one("a block the drawer refuses is named and the exit is 1", refused.code === 1 && refused.out.includes("RULE figure") && refused.out.includes("nonesuch"));
 }
 
 console.log(failed ? `\n  ${failed} of ${n} FAILED` : `\n  all ${n} passed`);

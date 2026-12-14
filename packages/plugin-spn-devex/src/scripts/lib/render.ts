@@ -460,7 +460,7 @@ function table(lines: string[], findings: Finding[] = []): string {
     ?? numberedShape(head, rows) ?? sentenceShape(head, rows);
   // SOFT: a table of names and what each is, past four rows, is a catalog a reader browses (the block table in 05-pages.md).
   const described = ITEM_SHAPES.includes(shape as (typeof ITEM_SHAPES)[number]) ? null : readsAsCatalog(head, rows);
-  if (described) findings.push({ message: `a table of ${rows.length} rows reads as a catalog, a \`${bare(head[0])}\` column and a \`${described}\` column: a \`catalog\` fence (\`layout=GRID\`, or \`LIST\` where the names are long) lets a reader browse them, and a plain table is for a wide comparison of attributes` });
+  if (described) findings.push({ message: `a table of ${rows.length} rows reads as a catalog, a \`${bare(head[0])}\` column and a \`${described}\` column: a \`:::records\` block (\`view=grid\`, or \`rows\` where the names are long) lets a reader browse them, and a plain table is for a wide comparison of attributes` });
   let columns = shape ? shape.columns : head.map(inline);
   let drawn = rows.map((r) => shape ? shape.row(r) : r.map(inline));
   let tableClass = shape?.tableClass;
@@ -1052,7 +1052,127 @@ function codeFrame(o: { path: string | null; range: string | null; href: string 
 }
 
 /** One section's body: paragraphs, tables, lists, fenced blocks and figures. */
+/** The `key=value` and `key="a value"` words of a container's `{…}`. */
+function containerOptions(text: string | undefined): Record<string, string> {
+  const options: Record<string, string> = {};
+  for (const word of (text ?? "").matchAll(/([A-Za-z][\w-]*)=(?:"([^"]*)"|(\S+))/g)) options[word[1]] = word[2] ?? word[3];
+  return options;
+}
+
+/** A record's item line: `**Name** — line` (or `Name — line`), as the page writer draws it. */
+function recordItem(text: string): { name: string; line: string } {
+  const [head, ...rest] = text.split(/\s+—\s+/);
+  return { name: head.trim().replace(/^\*\*(.+)\*\*$/, "$1"), line: rest.join(" — ").trim() };
+}
+
+/**
+ * The records chapter's spelling (`06-blocks.md` § Each block, once), read as the fence the block draws from: `:::records{view=…}` over
+ * bullets, a fact a sub-bullet. `rows` is a `catalog layout=LIST`, `grid` a `catalog layout=GRID`, `table` a `catalog layout=TABLE`, `facts` a line of
+ * facts, and a grid or rows of `[**Title**](page.md) — line` bullets are doors, a `cards` fence. A `pager` is the `next` fence.
+ */
+function recordsFence(options: Record<string, string>, body: string[]): string[] {
+  const view = options.view ?? "rows";
+  const bullets = body.filter((line) => line.trim());
+  if (view === "facts") {
+    const facts = bullets.map((line) => line.replace(/^\s*[-*]\s+/, "").trim()).map((fact) => { const [key, ...value] = fact.split(/:\s+/); return value.length ? `**${key.trim()}:** ${value.join(": ").trim()}` : fact; });
+    return [facts.join(" · "), ""];
+  }
+  if (view === "pager") {
+    const doors = bullets.map((line) => /^\s*[-*]\s+\[(Previous|Next):\s*([^\]]+)\]\(([^)]+)\)/i.exec(line)).filter((one): one is RegExpExecArray => one !== null)
+      .map((one) => `${one[1].toLowerCase()} | ${one[2].trim()} | ${one[3].trim()}`);
+    return ["```next", ...doors, "```", ""];
+  }
+  const doorLine = (line: string) => /^[-*]\s+\[\*\*(.+?)\*\*\]\(([^)]+)\)(?:\s+—\s+(.*))?$/.exec(line.trim());
+  if ((view === "grid" || view === "rows") && bullets.length && bullets.every((line) => /^\S/.test(line) ? doorLine(line) !== null : false)) {
+    return ["```cards", ...bullets.map((line) => { const door = doorLine(line)!; return `${door[1]} | ${door[3] ?? ""} | ${door[2]}`; }), "```", ""];
+  }
+  const layout = view === "grid" ? "GRID" : view === "table" ? "TABLE" : "LIST";
+  const tag = ["catalog", `layout=${layout}`, options.media ? `media=${options.media.toUpperCase()}` : "", options.facts ? `facts=${options.facts.toUpperCase().replace(/-/g, "_")}` : "", options.name ? `name=${options.name.replace(/\s+/g, "_")}` : ""].filter(Boolean).join(" ");
+  const rows: string[] = [];
+  for (const line of body) {
+    if (!line.trim()) continue;
+    const top = /^[-*]\s+(.*)$/.exec(line);
+    if (top) { const item = recordItem(top[1]); rows.push(item.line ? `${item.name} | ${item.line}` : item.name); continue; }
+    rows.push(`  ${line.trim().replace(/^[-*]\s+/, "")}`);
+  }
+  return ["```" + tag, ...rows, "```", ""];
+}
+
+/** True where every line of a body is a record: a bold-named bullet, with its sub-bullets, quote and note lines under it. */
+function readsAsRecords(body: string[]): boolean {
+  const held = body.filter((line) => line.trim());
+  return held.length > 0 && /^[-*]\s+\*\*/.test(held[0]) && held.every((line) => /^[-*]\s+\*\*/.test(line) || /^\s+(?:[-*]\s+|>\s*|~\s*)\S/.test(line));
+}
+
+/**
+ * The colon containers and the `<details>` fold of the book's one dialect, read as the fences the renderer draws from: `:::records`,
+ * `:::panel[Name]{description="…"}`, `::::tabs{look=pill|line|switch}` over `:::tab[Label]`, and `<details><summary>…</summary>`. A line that
+ * is none of them passes through, so a page in the older spelling reads as it did.
+ */
+function modernBlocks(lines: string[]): string[] {
+  const out: string[] = [];
+  let i = 0;
+  const closeAt = (from: number, colons: number): number => {
+    let depth = 0, fenced = false;
+    for (let k = from; k < lines.length; k++) {
+      if (/^\s*(`{3,}|~{3,})/.test(lines[k])) { fenced = !fenced; continue; }
+      if (fenced) continue;
+      const colonLine = /^(:{3,})(\S*)\s*$/.exec(lines[k]);
+      if (!colonLine || colonLine[1].length !== colons) continue;
+      if (colonLine[2] === "") { if (depth === 0) return k; depth--; } else depth++;
+    }
+    return -1;
+  };
+  while (i < lines.length) {
+    const line = lines[i];
+    if (/^\s*(`{3,}|~{3,})/.test(line)) {
+      const mark = /^\s*(`{3,}|~{3,})/.exec(line)![1];
+      out.push(line); i++;
+      while (i < lines.length && !lines[i].trim().startsWith(mark)) out.push(lines[i++]);
+      if (i < lines.length) out.push(lines[i++]);
+      continue;
+    }
+    const open = /^(:{3,})([a-z]+)(?:\[([^\]]*)\])?(?:\{(.*)\})?\s*$/.exec(line);
+    if (open && ["records", "panel", "tabs"].includes(open[2])) {
+      const end = closeAt(i + 1, open[1].length);
+      if (end > 0) {
+        const body = modernBlocks(lines.slice(i + 1, end));
+        const options = containerOptions(open[4]);
+        if (open[2] === "records") out.push(...recordsFence(options, lines.slice(i + 1, end)));
+        else if (open[2] === "panel" && !options.frame && !options.href) {
+          out.push(`~~~group ${open[3] ?? "Group"}${options.description ? ` | ${options.description}` : ""}`);
+          out.push(...(readsAsRecords(lines.slice(i + 1, end)) ? recordsFence({ view: "rows" }, lines.slice(i + 1, end)) : body), "~~~", "");
+        } else if (open[2] === "tabs") {
+          const panels: string[] = [];
+          const inner = lines.slice(i + 1, end);
+          for (let k = 0; k < inner.length; k++) {
+            const tab = /^(:{3,})tab\[([^\]]*)\]\s*$/.exec(inner[k]);
+            if (!tab) { if (inner[k].trim()) panels.push(inner[k]); continue; }
+            const tabEnd = (() => { let depth = 0; for (let m = k + 1; m < inner.length; m++) { const c = /^(:{3,})(\S*)\s*$/.exec(inner[m]); if (!c || c[1].length !== tab[1].length) continue; if (c[2] === "") { if (depth === 0) return m; depth--; } else depth++; } return -1; })();
+            if (tabEnd < 0) break;
+            panels.push(`--- ${tab[2]}`);
+            const tabBody = inner.slice(k + 1, tabEnd);
+            panels.push(...(readsAsRecords(tabBody) ? recordsFence({ view: "rows" }, tabBody) : modernBlocks(tabBody)));
+            k = tabEnd;
+          }
+          out.push(`~~~tabs look=${(options.look ?? "line").toUpperCase()}`, ...panels, "~~~", "");
+        } else { out.push(...lines.slice(i, end + 1)); }
+        i = end + 1;
+        continue;
+      }
+    }
+    const fold = /^<details(?:\s+open)?>\s*<summary>(.*?)<\/summary>\s*$/.exec(line);
+    if (fold) {
+      const end = lines.findIndex((one, at) => at > i && /^<\/details>\s*$/.test(one));
+      if (end > 0) { out.push(`~~~fold ${fold[1]}`, ...modernBlocks(lines.slice(i + 1, end)), "~~~", ""); i = end + 1; continue; }
+    }
+    out.push(line); i++;
+  }
+  return out;
+}
+
 function renderBody(lines: string[], findings: Finding[], nested = false): string {
+  lines = modernBlocks(lines);
   const out: string[] = [];
   let i = 0;
   const para: string[] = [];

@@ -16,12 +16,12 @@ description: Write one of the five reports on a repository — coverage (how muc
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "b8b710da"
+      "seen": "198cfa05"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "Reports and templates",
-      "seen": "8fe55314"
+      "seen": "05802e4f"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -36,7 +36,7 @@ description: Write one of the five reports on a repository — coverage (how muc
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "A page is written in two passes",
-      "seen": "b428fcc6"
+      "seen": "57e9989f"
     }
   ]
 }
@@ -296,7 +296,7 @@ Developers and leaders who have not learned the book's words read a report, so i
 | **Unit and states** | one check is one page. FAIL is a page with a RULE finding, WARN a page with SOFT findings only; the page says so once, because RULE and SOFT are the command's own words |
 | **Tiles** | Pages passed · Docs folders complete · Design topics done |
 | **Breakdown bar** | pages: PASS · WARN · FAIL |
-| **Findings** | **Standards — Standard by docs folder**: Docs folder · Pages · PASS · WARN · FAIL · **Status — Status by docs folder**: Docs folder · Pages · DONE · IMPLEMENTING · PLANNING · No status — both in the docs tree's order (`01-purpose` → `02-constructs` → `03-behaviors` → `04-capabilities` → `05-guides` → `registers` → `artifacts` → `README.md`), not worst first · **Rules**: Rule · State · Pages. **No Repository, Apps or Packages tables** |
+| **Findings** | **Standards — Standard by docs folder**: Docs folder · Pages · PASS · WARN · FAIL · **Status — Status by docs folder**: Docs folder · Pages · DONE · IMPLEMENTING · PLANNING · No status — both in the docs tree's order (`01-purpose` → `02-constructs` → `03-behaviors` → `04-capabilities` → `registers` → `artifacts` → `README.md`), not worst first · **Rules**: Rule · State · Pages. **No Repository, Apps or Packages tables** |
 | **Records** | level 1 the rule, FAIL rules first; level 2 the docs folder. An item is `page:line` and the finding |
 
 **A construct page counts at the status its behaviours work out to, and every other page at the status it states**; a report states none. A construct page stating another status than its behaviours work out to is the FAIL finding *status contradicts rows*. `docs audit` runs the same status check on each construct page it reads and writes nothing, so count that finding once.
@@ -347,7 +347,7 @@ Developers and leaders who have not learned the book's words read a report, so i
 
 - **A lens's sweep is a report over the whole, for drift that no single change shows. It runs before a major release or when a lead asks where things stand, never on every change** (`RULE.DEVEX.AGENT.101` · MUST · skill:spn-devex/report)
 - **A measure is read only from a named source, and each source states when it lands** (`RULE.DEVEX.FUNCTION.110` · MUST · skill:spn-devex/report)
-- **After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one card for each miss** (`RULE.DEVEX.FUNCTION.111` · MUST · skill:spn-devex/report)
+- **After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one card for each miss, a miss being a reading past a target or past a bet's wrong-if** (`RULE.DEVEX.FUNCTION.111` · MUST · skill:spn-devex/report)
 - **Measure owns none of the targets, the collection, the measure vocabulary, user-facing dashboards or the fixing of an outage** (`RULE.DEVEX.FUNCTION.112` · MUST · skill:spn-devex/report)
 - **The Agent stewards artifacts and never manufactures them** (`RULE.DEVEX.WORKSPACE.104` · MUST · skill:spn-devex/report)
 - **A report says where a repository stands at one moment, for two readers** (`RULE.DEVEX.WORKSPACE.149` · MUST · skill:spn-devex/report)
@@ -365,4 +365,5 @@ Developers and leaders who have not learned the book's words read a report, so i
 - **A `MANUAL` row counts in none of the numbers** (`RULE.DEVEX.WORKSPACE.415` · MUST · skill:spn-devex/report)
 - **The audit report is about setup only** (`RULE.DEVEX.WORKSPACE.416` · MUST · skill:spn-devex/report)
 - **A section that holds only a table or a code block is drawn flush, and the fix is made for the whole kind** (`RULE.DEVEX.WORKSPACE.438` · MUST · skill:spn-devex/report)
+- **A page of an artifact site has a Markdown template, which the agent reads before it writes the page file** (`RULE.DEVEX.WORKSPACE.621` · MUST · skill:spn-devex/report)
 - **A measure whose source has not landed reads "not measured yet" and raises no card, as [RULE.DEVEX.FUNCTION.110](../../../01-devex/01-lifecycle/06-measure.md#every-measure-names-its-source) says** (`RULE.SUPPORT.ANALYTICS.022` · MUST · skill:spn-devex/report)

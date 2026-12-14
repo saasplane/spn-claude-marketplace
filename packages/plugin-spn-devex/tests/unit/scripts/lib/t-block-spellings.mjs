@@ -1,0 +1,82 @@
+// The write-time reading of a page's spellings (RULE.DEVEX.WORKSPACE.626, 627, 628 and 629): a spelling the chapter lists is silent, one it does not is a
+// finding that names what to write, a mermaid fence is refused naming `dg`, and a figure of a kind the drawer does not draw is refused.
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const HERE = resolve(import.meta.dirname, "..", "..", "..", "..");
+const { spellingFindings, FIGURE_KINDS } = await import(pathToFileURL(resolve(HERE, "src", "scripts", "lib", "block-spellings.ts")).href);
+const { blockFit } = await import(pathToFileURL(resolve(HERE, "src", "scripts", "lib", "block-fit.ts")).href);
+
+let total = 0, failed = 0;
+const ok = (label, condition, detail = "") => {
+  total += 1;
+  if (condition) { console.log(`  PASS  ${label}`); return; }
+  failed += 1;
+  console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`);
+};
+const say = (text, strict = true) => spellingFindings(`## A part\n\n${text}\n`, strict).map(([severity, message]) => `${severity} ${message}`);
+
+console.log("=== RULE.DEVEX.WORKSPACE.626 — one dialect: every spelling the chapter lists reads clean");
+{
+  const listed = [
+    ":::records{view=rows name=Plan facts=end}\n- **Solo** — one teacher\n  - Seats: 12\n:::",
+    ":::records{view=grid}\n- [**Workshops**](workshops.md) — what a learner can book\n:::",
+    ":::records{view=pager}\n- [Previous: Enrolments](enrolments.md)\n:::",
+    ":::panel[Teachers]{frame=card href=\"teachers.md\"}\nWho runs each session.\n:::",
+    ":::card[Q143 · Which seats stay open?]{accent=warning}\nOpen.\n:::",
+    "::::tabs{look=pill}\n:::tab[Rooms]\n- **Wheel room** — twelve wheels\n:::\n:::tab[Teaching]\n- **Mornings** — wheel work\n:::\n::::",
+    "::::columns{count=2}\n:::col\n**Morning**\n:::\n:::col\n**Afternoon**\n:::\n::::",
+    ":::feature[Teach what you know]{description=\"One page\"}\n- **Page** — says what you teach\n::::actions\n- [**Start**](/teach)\n::::\n:::",
+    "::video[A walk]{src=assets/video/walk.mp4}\n\n::markdown{src=content/shared/house-rules.md}",
+    "> [!IMPORTANT]\n> **A teacher sets the date.**",
+    "> [!NOTE] Before you start\n> Bring a clean apron.",
+    "| A | B |\n| --- | --- |\n| 1 | 2 |\nTable: What the rows hold",
+    "```ts file=packages/x/src/theme.ts lines=3-12 mark=5-6\n```\n\n```sh run=claude\n$ atelier workshops list\n```\n\n```tree\nacademy/  one folder\n```",
+    "```dg\n{ \"kind\": \"map\", \"boxes\": [{ \"id\": \"a\", \"label\": \"A\" }], \"links\": [] }\n```",
+    "```cards\nReading path | what the path covers | path.md\n```",
+  ];
+  listed.forEach((spelling) => ok(`[RULE.DEVEX.WORKSPACE.626] silent: ${spelling.split("\n")[0].slice(0, 56)}`, say(spelling).length === 0, say(spelling).join(" | ")));
+  const inside = "````markdown\n```mermaid\ngraph TD\n```\n:::records{view=wide}\n````";
+  ok("[RULE.DEVEX.WORKSPACE.626] a spelling inside a longer fence is the fence's text, read as none", say(inside).length === 0, say(inside).join(" | "));
+}
+
+console.log("\n=== RULE.DEVEX.WORKSPACE.627 — a spelling the chapter does not list is a finding that names what to write instead");
+{
+  const catalog = say("```catalog layout=GRID\nHub | the page\n```");
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a `catalog` fence names `:::records`", catalog.length === 1 && /retired/.test(catalog[0]) && /:::records/.test(catalog[0]), catalog.join(" | "));
+  const tabs = say("~~~tabs look=LINE\n--- A\ntext\n~~~");
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a tilde `tabs` fence names `::::tabs`", tabs.length === 1 && /::::tabs/.test(tabs[0]), tabs.join(" | "));
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a tilde `group` and a tilde `fold` each name their replacement", /:::panel/.test(say("~~~group Name | d\n~~~").join()) && /<details>/.test(say("~~~fold Why\n| a |\n~~~").join()));
+  const next = say("```next\nprevious | A | a.md\n```");
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a `next` fence names the pager", next.length === 1 && /view=pager/.test(next[0]), next.join(" | "));
+  const upper = say(":::CALLOUT {\"callout\":\"INFO\"}\ntext\n:::");
+  ok("[RULE.DEVEX.WORKSPACE.627] red: an uppercase `:::KIND {json}` container is a retired spelling", upper.length === 1 && /retired/.test(upper[0]), upper.join(" | "));
+  const unknown = say(":::sidebar\ntext\n:::");
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a container the chapter does not list is named with the list", unknown.length === 1 && /no container the chapter lists/.test(unknown[0]) && /records/.test(unknown[0]), unknown.join(" | "));
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a view and a frame outside the lists are named", /no view of records/.test(say(":::records{view=wide}\n- x\n:::").join()) && /no frame of a panel/.test(say(":::panel[A]{frame=round}\nx\n:::").join()));
+  const callout = say("> [!INFO]\n> text");
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a callout name outside the five is named with the one for its tone", callout.length === 1 && /`\[!NOTE\]`/.test(callout[0]), callout.join(" | "));
+  const titled = say("> [!INFO] A title\n> text");
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a titled callout with a name outside the five is still named", titled.length === 1 && /`\[!NOTE\]`/.test(titled[0]), titled.join(" | "));
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a container never closed is a RULE finding", /^RULE .*never closed/.test(say(":::records{view=rows}\n- x").join()), say(":::records{view=rows}\n- x").join());
+  ok("[RULE.DEVEX.WORKSPACE.627] green: the findings reach a seat file through blockFit, and `docs blocks units` hints", blockFit("## A part\n\n```catalog\nHub | the page\n```\n", false, "seat").some(([, message]) => /retired spelling/.test(message)));
+}
+
+console.log("\n=== RULE.DEVEX.WORKSPACE.628 — a mermaid fence is refused and names `dg`");
+{
+  const mermaid = say("```mermaid\ngraph TD\n  A --> B\n```");
+  ok("[RULE.DEVEX.WORKSPACE.628] red: a mermaid fence is a RULE finding naming `dg` and its kinds", mermaid.length === 1 && /^RULE /.test(mermaid[0]) && /`dg`/.test(mermaid[0]) && FIGURE_KINDS.every((kind) => mermaid[0].includes(kind)), mermaid.join(" | "));
+  ok("[RULE.DEVEX.WORKSPACE.628] a page that is not strict is still refused a mermaid fence", say("```mermaid\ngraph TD\n```", false).length === 1);
+  ok("[RULE.DEVEX.WORKSPACE.628] green: the same text as a `dg` fence is silent", say("```dg\n{ \"kind\": \"chain\", \"boxes\": [], \"links\": [] }\n```").length === 0);
+}
+
+console.log("\n=== RULE.DEVEX.WORKSPACE.629 — a figure is a `dg` block of one of the drawer's kinds");
+{
+  ok("[RULE.DEVEX.WORKSPACE.629] the drawer's seven kinds are listed", FIGURE_KINDS.length === 7 && ["map", "chain", "flowchart", "sequence", "skeleton", "entities", "system"].every((kind) => FIGURE_KINDS.includes(kind)));
+  const blob = say("```dg\n{ \"kind\": \"blob\" }\n```");
+  ok("[RULE.DEVEX.WORKSPACE.629] red: a kind the drawer does not draw names the seven and the authored asset", blob.length === 1 && /^RULE /.test(blob[0]) && /authored SVG/.test(blob[0]), blob.join(" | "));
+  ok("[RULE.DEVEX.WORKSPACE.629] red: a `dg` fence that is not strict JSON is a RULE finding", /^RULE .*strict JSON/.test(say("```dg\n{ kind: map }\n```").join()));
+}
+
+console.log(failed ? `\n  ${failed} of ${total} FAILED — block spellings` : `\n  all ${total} passed — block spellings`);
+process.exit(failed ? 1 : 0);

@@ -24,7 +24,6 @@ export const PAGE_KINDS: Record<string, { template: string; script: string }> = 
   overview: { template: "docs/pages/overview-template.html", script: PAGE_SCRIPT },
   guide: { template: "docs/pages/guide-template.html", script: PAGE_SCRIPT },
   hub: { template: "docs/pages/hub-template.html", script: PAGE_SCRIPT },
-  report: { template: "docs/pages/report-template.html", script: PAGE_SCRIPT },
   blocks: { template: "docs/pages/blocks-template.html", script: PAGE_SCRIPT },
   page: { template: "docs/pages/page-template.html", script: PAGE_SCRIPT },
 };

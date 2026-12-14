@@ -456,7 +456,7 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
   // THE 🤖 LINE GREETS BY NAME AS THE HEADING DOES, so the body is built for the name a case runs under (DEC.DEVEX.AGENT.105).
   const PARTNER_SENTENCE = "And I speak for every partner who builds on SaaS Plane, so nothing we change breaks them without a version and a way across.";
   const body = (name = null, builder = false) => [
-    "*The AI-native, DevEx-first Foundation for Building and Launching Secure, Scalable, Compliance-ready SaaS Platforms.*",
+    "*The AI-native, DevEx-first foundation for building and launching secure, scalable, compliance-ready SaaS products.*",
     "\n&nbsp;\n",
     `🤖 **I'm your DevEx agent${name ? `, ${name}` : ""}.** Think of me as the teammate who has read every standard in this workspace, so your time goes to the product.`,
     "\n&nbsp;\n",
@@ -532,7 +532,7 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
 
   // THE KNOWN-BAD CASE. The check above has to reject the welcome it replaced, or it proves nothing.
   const OLD = "# Welcome to SaaS Plane, Dhruv! Good to see you 👋\n\n## Your team's time belongs to your product. 🚀\n\n"
-    + "**The AI-native, DevEx-first Foundation for Building and Launching Secure, Scalable, Compliance-ready SaaS Platforms.**\n\n"
+    + "**The AI-native, DevEx-first foundation for building and launching secure, scalable, compliance-ready SaaS products.**\n\n"
     + "🤖 **I am the DevEx agent** — think of me as your engineering brain for this platform, and I work on it with you.\n\n"
     + "1 repo · 1 workstream open (042)";
   says("the old welcome fails the same check, under either heading",

@@ -1,7 +1,7 @@
 // `lib/work-map.ts` — the work map's table parsed, a row opened by a skill, a written path, a layer or a command, a sibling plugin's reference
 // resolved from the installed list and from the checkout (MKT.SCRIPTS.518), and every row of the shipped map naming a skill and references that
 // exist (MKT.REFS.09).
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { PLUGIN } from "../../../helpers/harness.mjs";
@@ -79,7 +79,10 @@ console.log("\n=== the shipped map names a skill and references that exist");
   }
   // A skill that is not one of the four plugins' is named as the host lists it.
   const OUTSIDE = new Set(["artifact-diagramming"]);
-  ok("[MKT.REFS.09] the map holds a row for each of the 26 kinds of work", rows.length === 26 && new Set(rows.map((row) => row.work)).size === 26, String(rows.length));
+  // THE MAP IS COUNTED, NOT ASSUMED: its table's data lines are the kinds of work, so a kind added to the map never breaks a number kept here.
+  const mapText = readFileSync(join(marketplace, "packages", "plugin-spn-devex", "src", "refs", "devex", "agent", "work-map.md"), "utf8");
+  const tableRows = mapText.split("\n").filter((line) => line.startsWith("|") && !/^\|\s*:?-{3,}/.test(line)).length - 1;
+  ok("[MKT.REFS.09] the map holds a row for each kind of work its table lists, each kind once", rows.length > 0 && rows.length === tableRows && new Set(rows.map((row) => row.work)).size === rows.length, `${rows.length} rows read, ${tableRows} in the table`);
   const unknownSkill = rows.filter((row) => row.skill && !SKILLS.has(row.skill) && !OUTSIDE.has(row.skill)).map((row) => `${row.work}: ${row.skill}`);
   ok("[MKT.REFS.09] every row's skill is a skill of the plugins, or one the host lists", unknownSkill.length === 0, unknownSkill.join("; "));
   const dropped = rows.flatMap((row) => resolvedRow(row, { installed: null, checkout: workspaceDir }).missing.map((ref) => `${row.work}: ${ref.text}`));

@@ -165,7 +165,8 @@ async function writeRules() {
   const bundle = join(PACKAGES, "plugin-spn-devex", "src", "dist", "commands", "restates", "check.mjs");
   if (!isFile(bundle)) return null;
   const { findBook, writeRulesIndex } = await import(pathToFileURL(bundle).href);
-  const book = findBook(undefined, ROOT);
+  // SPN_BOOK names a book that is not the sibling `spn-foundation`, as a worktree set holds it beside its checkouts.
+  const book = findBook(process.env.SPN_BOOK || undefined, ROOT);
   if (book === null) return { book: null };
   return { book, ...writeRulesIndex(book, ROOT) };
 }

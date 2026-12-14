@@ -11,24 +11,38 @@ Take the units of one file and give each the block that shows it best. A unit is
 tables, lists and fences, and the hints the page writer's checks raised for it. **Change only a unit's form.**
 
 Run `spn-devex docs blocks units <file>` yourself, or work from the units your order carries. Read
-`refs/devex/workspace/docs/blocks.md` and `refs/devex/workspace/docs/figures.md` first: *Which block a content takes* and *Which figure, for what you need to show* decide every
+`refs/devex/workspace/docs/blocks.md` and `refs/devex/workspace/docs/figures.md` first: *What you type, block by block*, *Which block a content takes* and *Which figure, for what you need to show* decide every
 change. Do not re-derive a hint, and do not go looking for more files.
 
 ## What you change
 
-- **A table becomes a catalog** where each row is a name and a sentence a reader scans, and a catalog becomes a table where the
-  reader compares columns.
-- **Every `catalog layout=LIST` you write or touch names `facts=`** (rule 563): `facts=END` when every fact is short (a word, a
-  number, a status, a version or up to three tags; up to three columns), else `facts=AFTER_DESCRIPTION`. A list without facts
-  needs none. An item whose one fact is a few codes may write them as a line of tags with no key (rule 564).
-- **A list becomes tabs** where its items are alternatives a reader picks one of, or a table of item cells where the items run long.
-- **Detail folds away** where a unit's second half is reference a reader opens on demand.
-- **A matching figure is added beside a passage** that walks through three or more steps, relations, states or layers. The passage
-  keeps its words. Every box of the figure is a thing the passage names, in its words; every link is a relation it states.
-- **A named set that needs a head becomes a group panel** (rule 565; `refs/devex/workspace/docs/blocks.md`, *Group panels*): `~~~group <name> | <description>` over one `catalog layout=LIST facts=AFTER_DESCRIPTION` for a set of items, or over one `tabs` fence for a set split into two to six sub-sets. A list with nothing above it to name stays a plain `catalog`, alternatives with no group to name stay `tabs`, and more than six items in groups read as one list take `## Group` lines. A fenced group draws no row of links, and groups never nest.
-- **Code is an excerpt read from its file** (rule 573): `file=<path> lines=a-b`, an empty body, `mark=a-b` on the lines that matter; never paste code the file holds. Two forms of one thing are `tabs`.
-- **A long table folds** (rule 575): `~~~fold <summary>` over the table. A numbered table keeps its number and title on one line (rule 569), a Terms table with no contract term loses that column (rule 574), and a glossary, a Terms table and a Binds table stay tables (rule 577).
-- **An item's `For:`, `Choose when:`, `Not when:` (`condition → instead`) and `Rules:` lines stay lines under it**; the writer draws them as a closed Guidance fold (rule 567).
+Every block is written in the one dialect `refs/devex/workspace/docs/blocks.md` spells, and the hints name any spelling the
+write-time check reads as retired (rules 626 and 627). **A mermaid fence is never kept**: it becomes a `dg` figure of one
+kind, or an authored SVG (rules 628 and 629).
+
+- **A table becomes records** where each row is a name and a sentence a reader scans: `:::records{view=grid}` for short
+  items, `view=rows` for long ones, `view=table` for two to four things compared fact by fact. Records become a table
+  where the reader compares columns or the first column is a condition (rule 549).
+- **A fact is a sub-bullet** under its item (`  - Key: value`). `facts=end` is for up to three short facts as columns at the
+  row's end, else the facts stand under the description (rule 563). Codes from a closed set are tags, `[UNIT] [COMPONENT]` (rule 564).
+- **A list becomes tabs** where its items are alternatives a reader picks one of, `::::tabs{look=pill}` over `:::tab[Label]`,
+  or a table of item cells where the items run long.
+- **Detail folds away** where a unit's second half is reference a reader opens on demand: `<details><summary>…</summary>`,
+  and a table past about 20 rows that a reader looks one row up in (rule 575).
+- **A matching figure is added beside a passage** that walks through three or more steps, relations, states or layers
+  (rule 630). The passage keeps its words. Every box of the figure is a thing the passage names; every link is a relation it states.
+- **A named set that needs a head becomes a panel** (rule 565): `:::panel[Name]{description="…" count=auto}` over one `records`
+  for a set of items or one `tabs` for a set split into two to six sub-sets. A box that leads somewhere is
+  `:::panel[Name]{frame=card href="page.md"}`. A list with nothing above it to name stays plain `records`.
+- **Doors and the pager** are `:::records{view=grid}` over links and `:::records{view=pager}` (a `cards` fence reads as the same block).
+- **A callout is `> [!NOTE]`**, with `TIP`, `IMPORTANT`, `WARNING` or `CAUTION`: one name for each tone (rule 627).
+- **Code is an excerpt read from its file** (rule 573): `file=<path> lines=a-b`, an empty body, `mark=a-b` on the lines that matter;
+  never paste code the file holds. Two forms of one thing are `tabs`. A command is a `sh` fence, one `$ command` a line with its
+  result under it, and `run=claude` for a step asked of the agent.
+- A numbered table keeps its number and title on one line (rule 569), a Terms table with no contract term loses that column (rule 574),
+  and a glossary, a Terms table and a Binds table stay tables (rule 577).
+- **An item's `For:`, `Choose when:`, `Not when:` (`condition → instead`) and `Rules:` lines stay sub-bullets under it**; the writer
+  draws them as a closed Guidance fold (rule 567).
 - **A `unit` fence on a docs page is a skeleton** of its parts in their design-system names, with a line naming the showcase page, and a single component keeps its words only (rule 571).
 - A condition list stays a table (rule 549), and a tree stays a `tree` block (rule 238).
 

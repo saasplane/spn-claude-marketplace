@@ -284,8 +284,8 @@ console.log("\n=== `docs parity` needs its action as a word, and a narrow path r
   const oneFile = typed(root, ["parity", "check", `docs/${OTHER}`]);
   one("[MKT.SCRIPTS.137] a run narrowed to one file still pairs it with the constructs seat outside its path",
     oneFile, (got) => got.out.includes(NO_CONSTRUCT) && !got.out.includes(NO_ROWS) && got.out.includes("1 finding(s)"));
-  mkdirSync(join(root, "docs", SEAT.guides));
-  const clean = typed(root, ["parity", "check", `docs/${SEAT.guides}`]);
+  mkdirSync(join(root, "docs", "scratch"));
+  const clean = typed(root, ["parity", "check", `docs/scratch`]);
   one("[MKT.SCRIPTS.137] a run narrowed to a folder with no finding is clean and exits 0", clean, (got) => got.code === 0 && got.out.includes("clean — 1 repository"));
 
   const inside = typed(join(root, "docs", SEAT.constructs), ["parity", "check"]);

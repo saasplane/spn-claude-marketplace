@@ -14,6 +14,7 @@
 
 import { basename } from "node:path";
 import { figureHints } from "./figure-hints.ts";
+import { spellingFindings } from "./block-spellings.ts";
 
 export type Finding = [severity: string, message: string];
 
@@ -139,6 +140,9 @@ function unitsOfMarkdown(text: string): Unit[] {
   for (let at = 0; at < lines.length; at += 1) {
     const line = lines[at];
     if (/^```/.test(line)) { flush(); part.other = true; at += 1; while (at < lines.length && !/^```/.test(lines[at])) at += 1; continue; }
+    // A colon container is one block of its own, whatever it holds: its bullets and paragraphs are never read as the page's prose.
+    const colons = /^(:{3,})\s*[A-Za-z]/.exec(line.trim());
+    if (colons) { flush(); part.other = true; const mark = colons[1].length; at += 1; while (at < lines.length && !new RegExp(`^:{${mark}}\\s*$`).test(lines[at].trim())) at += 1; continue; }
     if (/^#{1,4}\s/.test(line)) { flush(); if (/^#{2,4}\s/.test(line)) part = { name: line.replace(/^#+\s*/, ""), other: false }; continue; }
     if (/^\s*\|/.test(line)) { flush(); part.other = true; continue; }
     if (/^\s*>\s?/.test(line)) { flush(); part.other = true; const q = [line.replace(/^\s*>\s?/, "")]; while (at + 1 < lines.length && /^\s*>\s?/.test(lines[at + 1])) { at += 1; q.push(lines[at].replace(/^\s*>\s?/, "")); } if (!/^\s*\[!/.test(q[0])) out.push({ kind: "callout", text: q.join(" ").replace(/\*\*/g, ""), part }); continue; }
@@ -278,7 +282,7 @@ export type FitOptions = { kind: FitKind };
 /** The findings for one page's content. */
 export function blockFit(text: string, isHtml: boolean, kind: FitKind): Finding[] {
   const units = isHtml ? unitsOfHtml(text) : unitsOfMarkdown(text);
-  const out: Finding[] = isHtml ? [...tileFindings(text), ...treeFindings(text)] : figureHints(text);
+  const out: Finding[] = isHtml ? [...tileFindings(text), ...treeFindings(text)] : [...figureHints(text), ...spellingFindings(text)];
   const bound = BOUNDS[kind];
   for (const unit of units) {
     if (unit.kind === "callout") {

@@ -11,7 +11,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "d4e2fa97"
+      "seen": "96d9c685"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
@@ -21,7 +21,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "b8b710da"
+      "seen": "198cfa05"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
@@ -31,7 +31,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "A page is written in two passes",
-      "seen": "b428fcc6"
+      "seen": "57e9989f"
     }
   ]
 }
@@ -112,18 +112,18 @@ A page that the requirement holds → the `design` skill of the apps plugin, bef
 
 ### 1 · Boundary
 
-Shortest, and first. **What this node owns, and what it deliberately does not.** Ask both; write both.
+Shortest, and first. **What this node owns, and what it deliberately does not.** Ask both; write both. It lands in the `Approach` section, as list items.
 
 - **The refusal must be as specific as the inclusion.** *"Not payments"* is a boundary; *"we'll keep it focused"* is not.
 - Nothing else starts until this is agreed, because every later section inherits it.
 
 ### 2 · Outline
 
-Propose the section list **for this kind** — and get the *set* agreed before writing any of it, so nobody writes a section that should not exist.
+Propose the head and the section list **for this kind** — and get the *set* agreed before writing any of it, so nobody writes a section that should not exist.
 
-Every concept opens with what it is, who it serves, and what it will not do. The middle varies:
+Every concept opens with a head (the punchline, the statement and the description) and runs the same outline: Overview, Problem, Vision, The Way, Approach, People, Goals, Domains and Start here, then the shipping sections where the repo owes them, then a closing section. What varies by kind is what Domains holds:
 
-| Kind | Its middle sections |
+| Kind | What its Domains hold |
 | --- | --- |
 | `FOUNDATION` (repo) | what it standardizes · what it refuses to standardize · the parts |
 | `APPS` (repo) | the domains it will hold · the surfaces · why each project is separate |
@@ -134,7 +134,7 @@ Every concept opens with what it is, who it serves, and what it will not do. The
 
 ### 3 · Section by section
 
-One section: **preview it, wait, then write it.** Never two at once, never the whole thing.
+One section: **preview it, wait, then write it.** Never two at once, never the whole thing. **Write it as a glance**: a lead sentence, at most one list, small table or figure, and one link to the pocket that holds the depth. A sentence the glance leaves out goes to that pocket, never to the bin.
 
 - **Ask; do not fill** — when ideating. A section the person has not decided stays `DRAFT` with three lines. **Inventing plausible detail is the failure mode**, because it reads as agreement and gets built on. When *harvesting*, the seats are the source and filling from them is the job. What stays banned in both directions is writing a sentence no person and no seat has said.
 - **Status is theirs to set.** `DRAFT` while being ideated · `AGREED` once reviewed and safe to build against · `REALIZED` once the seats and code carry it. Nothing becomes `AGREED` because it reads well.
@@ -207,7 +207,7 @@ The full text of all three is in [`refs/devex/workspace/workstream.md`](../../re
 ## The file itself
 
 - **A root marker, not a corpus document.** No metadata block, no tag line — found by its fixed name, like `README.md`. No validator walks it.
-- **It links only to the repo's `artifacts/` and to external sources — nothing else.** A concept sits above what realizes it, so it never links to a seat, a chapter, or a `README`. Cite a decision by id, never by link.
+- **It links to its pockets and to the outside world, and to nothing below a pocket.** The pockets are the Purpose pages, each domain's overview, the guides and the approach documents that argue it. A concept sits above what realizes it, so it never links to a seat, a chapter, or a node `README`. Cite a decision by id, never by link.
 - **Sections carry status inline**, beside the heading.
 - **It is never deleted once realized.** It stays as the standing one-page view; the seats hold the depth.
 
@@ -295,10 +295,16 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **One proposal is kept current while a shape is discussed** (`RULE.DEVEX.AGENT.185` · MUST · skill:spn-devex/ideate)
 - **A review walk shows the current item whole, with a one-line tally** (`RULE.DEVEX.AGENT.186` · MUST · skill:spn-devex/ideate)
 - **A change is shown as a diff against what is there today** (`RULE.DEVEX.AGENT.187` · MUST · skill:spn-devex/ideate)
+- **Each kind of work states what an idea unfolds into, from the top down, and where each level is named** (`RULE.DEVEX.AGENT.190` · MUST · skill:spn-devex/ideate)
+- **How much second look a piece of work gets follows its problem and what it affects, and it is the same for a discussion, docs and code** (`RULE.DEVEX.AGENT.191` · MUST · skill:spn-devex/ideate)
+- **Where a domain chapter states the shape of a kind, the agent follows that shape whole and says which chapter it followed** (`RULE.DEVEX.AGENT.192` · MUST · skill:spn-devex/ideate)
 - **spec-first** (`RULE.DEVEX.FUNCTION.007` · MUST · skill:spn-devex/ideate)
 - **`IDEATE` decides the shape, and designing a requirement inside that shape is part of it** (`RULE.DEVEX.FUNCTION.016` · MUST · skill:spn-devex/ideate)
 - **The DevEx stages are seven, and this phase covers both deciding a node's shape and designing a requirement inside it** (`RULE.DEVEX.FUNCTION.062` · MUST · skill:spn-devex/ideate)
 - **A partner's or developer's idea is unfolded in one order, the one their own words lead** (`RULE.DEVEX.FUNCTION.098` · MUST · skill:spn-devex/ideate)
+- **A proposal with one sign of complexity or more goes to one fresh panel before you see it** (`RULE.DEVEX.FUNCTION.115` · MUST · skill:spn-devex/ideate)
+- **Before any card is raised, at any number of signs, the agent asks whether what you have already said in the exchange answers it** (`RULE.DEVEX.FUNCTION.116` · MUST · skill:spn-devex/ideate)
+- **A docs finding in a file the turn wrote is sent back and fixed before the reply** (`RULE.DEVEX.FUNCTION.117` · MUST · skill:spn-devex/ideate)
 - **A stage is a step of the lifecycle, and a function is a discipline of the team; the two are never one list** (`RULE.DEVEX.TEAM.001` · MUST · skill:spn-devex/ideate)
 - **SaaS Plane serves the functions that build the product, and no others** (`RULE.DEVEX.TEAM.003` · MUST · skill:spn-devex/ideate)
 - **A lens names the measures its function is judged by, so a review says which one a change moves, and which way** (`RULE.DEVEX.TEAM.004` · MUST · skill:spn-devex/ideate)

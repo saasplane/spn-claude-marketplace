@@ -47,7 +47,7 @@ const PAGE = join(DOMAIN, CONSTRUCT_PAGES, `02-thing${tree.CONSTRUCT_PAGE_SUFFIX
 const OVERVIEW = join(DOMAIN, `domain${tree.OVERVIEW_PAGE_SUFFIX}`);
 
 console.log("=== the tree — seats, pockets and the pages between them");
-same("the seats are five, in reading order", SEATS, [SEAT.purpose, SEAT.constructs, SEAT.behaviors, SEAT.capabilities, SEAT.guides]);
+same("the seats are four, in reading order", SEATS, [SEAT.purpose, SEAT.constructs, SEAT.behaviors, SEAT.capabilities]);
 same("each seat folder sits directly in the docs tree",
   Object.keys(SEAT).map((seat) => tree.seatDir(DOCS_TREE, seat)), SEATS.map((name) => join(DOCS_TREE, name)));
 same("the decisions register sits in the registers pocket",
