@@ -3,7 +3,7 @@
   "files": [
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates",
-      "seen": "a0242bd7"
+      "seen": "c8232746"
     }
   ]
 }

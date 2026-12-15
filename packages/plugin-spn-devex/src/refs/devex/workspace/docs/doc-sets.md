@@ -167,17 +167,17 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 | `docs/README.md` | Home, with the journeys that cross domains | top |
 | `01-purpose/*.md` | the Purpose pages (the book and a workspace repository only) | Purpose |
 | `03-behaviors/personas.md` | *Who it's for*: each person is an item, and each person has a page listing every promise made to them, by domain | Purpose › Who it's for |
-| `03-behaviors/README.md` | *What people can do*: how a promise reads, the reader's parts only | Purpose |
+| `03-behaviors/README.md` | *Behaviors*: how a promise reads, the reader's parts only | Purpose |
 | `02-constructs/<area>/README.md` | the area overview | Area |
-| `02-constructs/<area>/<domain>/README.md` | the domain overview, with one counted line for each construct linking to its section | Area › Domain |
-| `02-constructs/…/NN-x.md` | the construct page, with a short *What people can do* that links to its section | Area › Domain › x |
-| `03-behaviors/<area>/<domain>/` | one *What people can do* page for each domain, last in its menu: a section for each construct, and each promise drawn as an item | Area › Domain |
+| `02-constructs/<area>/<domain>/README.md` | the domain overview, with no counted line for the promises: the Behaviors entry in its menu carries the link | Area › Domain |
+| `02-constructs/…/NN-x.md` | the construct page, with no Behaviors section: the domain's Behaviors entry in the menu holds its promises | Area › Domain › x |
+| `03-behaviors/<area>/<domain>/` | one *Behaviors* page for each domain, last in its menu: a section for each construct, and each promise drawn as an item | Area › Domain |
 | `releases/<version>.md` | one changelog page, built by `repo artifacts gen` | Changelog site |
 | `04-capabilities/`, `registers/` | not on a docs site: capabilities and registers are for building | none |
 
 **A promise is drawn as an item, and the item carries only what a reader needs.** The person is the item's eyebrow, the outcome is its title, and what the person sees is its description. A badge appears only when the promise is proved or refused. The promise's id is an anchor and never shows as text.
 
-**The menu uses two names for what a reader asks.** *Who it's for* holds the people, and *What people can do* holds the promises, the same words as the section on every construct page. A page named *Personas* or *What the Plane Promises* is not in the menu.
+**The menu uses two names for what a reader asks.** *Who it's for* holds the people, and *Behaviors* holds the promises, one entry under each domain beside its Glossary. An overview and a construct page repeat neither as a section, because the menu carries both links. A page named *Personas* or *What the Plane Promises* is not in the menu.
 
 ### The sites by kind
 
@@ -711,9 +711,9 @@ unlearn.
 4. **Glossary** — generated on a domain overview. `docs face` writes it between its markers, three
    columns (`Term` · `Contract term` · `Description`) grouped by construct in the domain's reading order, and nobody types a row
    inside them.
-5. **Where to go next.**
+An overview closes on its Glossary and has no Next section: a neighbouring domain the reader needs is linked in the overview's own text. It has no status and no cards.
 
-An overview has no status and no cards.
+A domain overview and a construct page carry no *What people can do* or *Next* section. The menu's *Behaviors* and *Glossary* entries under each domain carry both links (rule RULE.DEVEX.WORKSPACE.632 · MUST · check:doc-check).
 
 **The hub is the concept at reading depth.** Its Overview takes each promise the Subtitle makes, one
 subsection each. The concept's narrative sections follow as they are, each with its figure. Then one
