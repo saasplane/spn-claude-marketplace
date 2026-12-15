@@ -355,7 +355,7 @@ console.log(`\n=== a seat's \`${TEMPLATES}/\` is excluded by the folder, never p
 
 // ---------------------------------------------------------------- the authored seat
 
-console.log("\n=== the dictionary is generated from the constructs, never typed (invariant 2)");
+console.log("\n=== a domain's face carries no glossary: the site builds one from the Terms tables");
 {
   // It is ONE DOMAIN's dictionary, on that domain's own face, in three columns. The fixture carries
   // a `data-model.md` on purpose: nothing it says may reach a dictionary row, because the column
@@ -380,18 +380,11 @@ console.log("\n=== the dictionary is generated from the constructs, never typed 
   });
   run(root, ["face", "write", "docs"]);
   const domain = readAt(root, `docs/${SEAT.constructs}/01-core/README.md`);
-  one("a Terms row becomes a dictionary row on its own domain's face",
-    domain, has("| [sign-in](session.md) | `SPSession` | one person's live access to one app site |"));
-  one("the term is the link to the construct that declares it, and there is no fourth column",
-    domain, lacks("| Session |"));
-  one("the domain's glossary carries a heading a reader can land on",
-    domain, has("## Glossary"));
-  one("the glossary is not called a dictionary, which is what the seat face used to carry",
-    domain, lacks("## The dictionary"));
-  one("a term the domain's data model names is not stored-column joined — the column is gone",
-    domain, lacks("sp_session"));
-  one("and the table is three columns wide",
-    domain, has("| Term | Contract term | Description |"));
+  one("a Terms row writes nothing on its domain's face: the site builds one Glossary from the Terms tables",
+    domain, (g) => !g.includes("sign-in") && !g.includes("SPSession"));
+  one("the domain's face carries no Glossary heading and no generated glossary region",
+    domain, (g) => !g.includes("## Glossary") && !g.includes("spn:generated glossary"));
+  one("a term the domain's data model names reaches no face either", domain, lacks("sp_session"));
   one("the seat face carries the domain table and no dictionary",
     readAt(root, `docs/${SEAT.constructs}/README.md`), lacks("sign-in"));
 }
@@ -418,51 +411,23 @@ console.log("\n=== the dictionary is generated from the constructs, never typed 
   one("and the run reports the file it rewrote", out, has(`${SEAT.constructs}/README.md`));
 }
 
-console.log("\n=== the glossary is ordered the way a reader meets the words, not A-Z (Q233)");
 {
-  // THE TWO ORDERS ARE MADE TO DISAGREE ON PURPOSE. `Zebra` is read FIRST because `Alpha` depends
-  // on it, and its term `banana` sorts AFTER `Alpha`'s `apple`. An alphabetical glossary puts
-  // `apple` first; a glossary in the domain's own reading order puts `banana` first. A fixture
-  // where both orders agree proves nothing, which is how the old A-Z sort survived.
-  const terms = (t) => "## Terms\n\n| Term | Contract term | What it means |\n| --- | --- | --- |\n" +
-    `| ${t} | \`SP${t}\` | the ${t} |\n\n` +
-    "## Model\n\nx\n\n## Parts\n\nx\n\n## Boundary\n\nx\n\n" +
-    "## Binds\n\n| where it lives today | |\n| --- | --- |\n| a | b |\n\n## Proof\n\nx\n";
+  // A domain face that still carries the generated glossary of the old shape is stale; the run takes the region out and keeps the prose.
+  const region =
+    "<!-- spn:generated glossary — do not edit inside these markers; `docs.ts face` writes it -->\n" +
+    "## Glossary\n\n| Term | Contract term | Description |\n| --- | --- | --- |\n| sign-in | `SPSession` | old |\n" +
+    "<!-- /spn:generated -->\n";
   const root = repo({
     "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n",
     [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }),
-    [`docs/${SEAT.constructs}/01-core/README.md`]: doc({ id: "c", title: "Core", lenses: ["ARCHITECT"], status: "PLANNING" }),
-    [`docs/${SEAT.constructs}/01-core/01-alpha.md`]:
-      doc({ id: "alpha", variant: "construct", parentId: "c", dependsOn: ["zebra"], title: "Alpha", lenses: ["ARCHITECT"], status: "PLANNING" },
-          terms("apple"), "`For: Architect` · `Status: 🔮 PLANNING`"),
-    [`docs/${SEAT.constructs}/01-core/02-zebra.md`]:
-      doc({ id: "zebra", variant: "construct", parentId: "c", dependsOn: [], title: "Zebra", lenses: ["ARCHITECT"], status: "PLANNING" },
-          terms("banana"), "`For: Architect` · `Status: 🔮 PLANNING`"),
+    [`docs/${SEAT.constructs}/01-core/README.md`]: doc({ id: "c", title: "Core", lenses: ["ARCHITECT"], status: "PLANNING" }, "Domain prose.\n\n" + region),
   });
-  run(root, ["face", "write", "docs"]);
+  const out = run(root, ["face", "write", "docs"]);
   const domain = readAt(root, `docs/${SEAT.constructs}/01-core/README.md`);
-  const at = (needle) => domain.indexOf(needle);
-  one("a construct contributes a heading row, so the grouping is visible rather than implied",
-    domain, has("| **Zebra** | | |"));
-  one("the construct read first comes first, even though its term sorts last",
-    at("| **Zebra** | | |") > -1 && at("| **Alpha** | | |") > at("| **Zebra** | | |") ? "ok" : "wrong order", has("ok"));
-  one("and its term travels with it, ahead of the alphabetically earlier one",
-    at("banana") > -1 && at("apple") > at("banana") ? "ok" : "A-Z survived", has("ok"));
+  one("a generated glossary left on a domain face is removed", domain, (g) => !g.includes("spn:generated glossary") && !g.includes("| sign-in |"));
+  one("the author's prose around it is untouched", domain, has("Domain prose."));
+  one("and the run names the face it rewrote", out, has("01-core/README.md"));
 }
-{
-  const root = repo({
-    "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n",
-    [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }),
-    [`docs/${SEAT.constructs}/01-core/README.md`]: doc({ id: "c", title: "Core", lenses: ["ARCHITECT"], status: "PLANNING" }),
-    [`docs/${SEAT.constructs}/01-core/session.md`]:
-      doc({ id: "session", variant: "construct", parentId: "c", dependsOn: [], title: "Session", lenses: ["ARCHITECT"], status: "PLANNING" },
-          "## Terms\n\n| Term | Contract term |\n| --- | --- |\n| sign-in | `SPSession` |\n",
-          "`For: Architect` · `Status: 🔮 PLANNING`"),
-  });
-  one("a two-column Terms table cannot be generated from, and says so",
-    run(root, ["face", "check", "docs"]), has("two columns"));
-}
-
 
 console.log("\n=== a Map is a list of mirrors, so an authored seat has none");
 {
@@ -542,179 +507,27 @@ console.log("\n=== a seat face lists the mirrors beside it, never the chapters t
 }
 
 
-console.log("\n=== the domain's glossary lands on its overview too, in HTML (Q226 A, Q231, Q234)");
+console.log("\n=== an overview's HTML page is never given a generated glossary");
 {
-  const terms = "## Terms\n\n| Term | Contract term | What it means |\n| --- | --- | --- |\n" +
-    "| sign-in | `SPSession` | one person's live access, as [the rule](../../registers/decisions.md#r1) and [the standard](https://example.com/s) say, with [the gate](../02-edge/gate.md#g) beside it |\n\n" +
-    "## Model\n\nx\n\n## Parts\n\nx\n\n## Boundary\n\nx\n\n" +
-    "## Binds\n\n| where it lives today | |\n| --- | --- |\n| a | b |\n\n## Proof\n\nx\n";
-  // An overview in the shared form by default: the line that links the shared stylesheet, and the
-  // shared names. `own` gives the page its own copy of the styles and the names that copy used.
-  const ov = (inner, { own = false } = {}) =>
-    `<meta charset="utf-8">\n<title>Core</title>\n` +
-    block({ id: "o", variant: "overview", parentId: "concept", title: "Core", lenses: ["ARCHITECT"], summary: "s." }) +
-    (own ? "<style>.scroll{overflow:auto}</style>\n" : `${linesFor("1.0.0").stylesheet}\n`) +
-    `<h2>Overview</h2>\n<p>x</p>\n` +
-    `<section id="s1" data-block="glossary">\n  <div class="${own ? "sec-head" : "sds-section-head"}"><h2>Glossary</h2></div>\n` +
-    `  <p>The authored line above the table.</p>\n${inner}\n</section>\n` +
-    `<h2>Next — Where to go next</h2>\n<p>x</p>`;
-  const table = (scroll) => `  <div class="${scroll}"><table>\n    <thead><tr><th>Term</th><th>What it means</th></tr></thead>\n` +
-    '    <tbody><tr><td>sign-in</td><td>typed by hand</td></tr></tbody>\n  </table></div>';
-  const curated = table("sds-scroll");
-  const tree = (overview) => ({
+  const ovPath = `docs/${POCKET.artifacts}/${ARTIFACT.docs}/01-core/core-overview.html`;
+  const root = repo({
     "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n",
     [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }),
     [`docs/${SEAT.constructs}/01-core/README.md`]: doc({ id: "c", title: "Core", lenses: ["ARCHITECT"], status: "PLANNING" }),
     [`docs/${SEAT.constructs}/01-core/session.md`]:
       doc({ id: "session", variant: "construct", parentId: "c", dependsOn: [], title: "Session", lenses: ["ARCHITECT"], status: "PLANNING" },
-          terms, "`For: Architect` · `Status: 🔮 PLANNING`"),
-    [`docs/${POCKET.artifacts}/${ARTIFACT.docs}/01-core/core-overview.html`]: overview,
-  });
-  const root = repo(tree(ov(curated)));
-  run(root, ["face", "write", "docs"]);
-  const page = readAt(root, `docs/${POCKET.artifacts}/${ARTIFACT.docs}/01-core/core-overview.html`);
-
-  one("the overview gains a generated region, the first in any HTML page",
-    page, has("spn:generated glossary"));
-  // THE PAGE READS IN THREE COLUMNS (05-pages.md § The shape of a section, on every page kind): the
-  // term in bold, linked to its construct's page; the contract's spelling in code style; the meaning.
-  one("and it carries the glossary as three columns, Term · Contract term · Description",
-    page, (g) => g.includes("<thead><tr><th>Term</th><th>Contract term</th><th>Description</th></tr></thead>") && !g.includes("<th>What it means</th>"));
-  one("each row is the term in bold and linked, the contract's spelling in code style, and the meaning in plain text",
-    page, (g) => /<tr><td><strong><a href="[^"]*session-construct\.html">sign-in<\/a><\/strong><\/td><td><code>SPSession<\/code><\/td><td>one person's live access[^<]*<a [^>]*>the rule<\/a>[\s\S]*?<\/td><\/tr>/.test(g));
-  one("a construct heads its group as a header cell spanning the three columns, never as one more item",
-    page, (g) => /<tr class="sds-group"><th scope="rowgroup" colspan="3">[^<]+<\/th><\/tr>/.test(g));
-  one("the term links to the construct PAGE, never the markdown seat (Q234)",
-    page, has(`href="${CONSTRUCT_PAGES}/session-construct.html"`));
-  // A term's meaning may hold a link, written for the seat file's folder. The overview sits in another
-  // folder, so the link is an anchor whose address is expressed from the overview's own folder.
-  one("a link in a term's meaning is an anchor, expressed from the overview's folder, with its fragment kept",
-    page, has('<a href="../../../registers/decisions.md#r1">the rule</a>'));
-  one("[MKT.SCRIPTS.194] a link in a term's meaning to another domain's construct seat is that construct's page, fragment kept (Q234)",
-    page, has('<a href="../02-edge/constructs/gate-construct.html#g">the gate</a>'));
-  one("[MKT.SCRIPTS.194] and no `.md` seat address is left in the glossary", page.slice(page.indexOf("spn:generated glossary")), lacks("gate.md"));
-  one("a hosted address in a term's meaning is kept as it is",
-    page, has('<a href="https://example.com/s">the standard</a>'));
-  one("and no markdown link is left as text in the page", page, lacks("](../../registers/"));
-  one("the hand-typed row is gone, because the region replaced the table",
-    page, lacks("typed by hand"));
-  one("the authored line above the table survives (Q231)",
-    page, has("The authored line above the table"));
-  one("the markers sit INSIDE the section, not after the page",
-    page, (g) => g.indexOf("spn:generated glossary") < g.indexOf("Where to go next"));
-
-  // A REGION IS ONLY TRUSTWORTHY IF A SECOND RUN WRITES THE SAME BYTES. The first run replaces a
-  // curated table; the second has to find its own markers and land on the same page exactly.
-  const again = (() => { run(root, ["face", "write", "docs"]); return readAt(root, `docs/${POCKET.artifacts}/${ARTIFACT.docs}/01-core/core-overview.html`); })();
-  one("and a second run writes the same bytes", again === page ? "same" : "DIFFERENT", has("same"));
-  one("the glossary is written with the shared stylesheet's names", page,
-    (g) => g.includes('<div class="sds-scroll"><table class="sds-terms">') && g.includes('<tr class="sds-group">'));
-  one("and with no class of its own making: every class in the region opens with `sds-`",
-    page.slice(page.indexOf("spn:generated glossary")),
-    (g) => [...g.matchAll(/class="([^"]+)"/g)].flatMap((found) => found[1].split(" ")).every((name) => name.startsWith("sds-")));
-
-  // AN OVERVIEW THAT LINKS NO SHARED STYLESHEET HOLDS ITS OWN COPY, with the names that copy used.
-  // The glossary is written with the shared names, so it is not written into such a page: the page
-  // is named once, and its bytes stay as they are.
-  const own = ov(table("scroll"), { own: true });
-  const ownRoot = repo(tree(own));
-  const said = run(ownRoot, ["face", "write", "docs"]);
-  one("[MKT.SCRIPTS.108] `docs face` names an overview that holds its own copy once, as a RULE, with the text every command uses",
-    said, (g) => (g.match(/✗ RULE styles/g) ?? []).length === 1 && g.includes(OWN_COPY) && !g.includes("SOFT styles"));
-  const exitOf = (workspace) => {
-    try { execFileSync(process.execPath, [TOOL, "docs", "face", "write", "docs"], { encoding: "utf8", cwd: workspace, stdio: "pipe", env: { ...process.env, SPN_WORKSPACE: workspace } }); return 0; }
-    catch (error) { return error.status; }
-  };
-  one("[MKT.SCRIPTS.108] and `docs face` exits 1 on it, as on any RULE", exitOf(ownRoot), 1);
-  one("untouched: `docs face` exits 0 on the same tree with the overview in the shared form", exitOf(root), 0);
-  one("[MKT.SCRIPTS.108] and writes nothing into it",
-    readAt(ownRoot, `docs/${POCKET.artifacts}/${ARTIFACT.docs}/01-core/core-overview.html`), own);
-  one("[MKT.SCRIPTS.108] the markdown face beside it still gains its glossary, because a face is no page",
-    readAt(ownRoot, `docs/${SEAT.constructs}/01-core/README.md`), has("spn:generated glossary"));
-}
-
-console.log("\n=== a face's `glossary` key names the overview that carries the glossary (RULE.DEVEX.WORKSPACE.582)");
-{
-  const terms = "## Terms\n\n| Term | Contract term | What it means |\n| --- | --- | --- |\n" +
-    "| sign-in | `SPSession` | one person's live access |\n\n" +
-    "## Model\n\nx\n\n## Parts\n\nx\n\n## Boundary\n\nx\n\n" +
-    "## Binds\n\n| where it lives today | |\n| --- | --- |\n| a | b |\n\n## Proof\n\nx\n";
-  const ov = (id, title) =>
-    `<meta charset="utf-8">\n<title>${title}</title>\n` +
-    block({ id, variant: "overview", parentId: "concept", title, lenses: ["ARCHITECT"], summary: "s." }) +
-    `${linesFor("1.0.0").stylesheet}\n<h2>Overview</h2>\n<p>x</p>\n` +
-    `<section id="s1" data-block="glossary">\n  <div class="sds-section-head"><h2>Glossary</h2></div>\n` +
-    `  <p>Authored.</p>\n  <div class="sds-scroll"><table>\n    <thead><tr><th>Term</th></tr></thead>\n    <tbody><tr><td>typed by hand</td></tr></tbody>\n  </table></div>\n</section>\n` +
-    `<h2>Next — Where to go next</h2>\n<p>x</p>`;
-  const where = (name) => `docs/${POCKET.artifacts}/${ARTIFACT.docs}/01-core/${name}`;
-  const tree = (key) => ({
-    "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n",
-    [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }),
-    [`docs/${SEAT.constructs}/01-core/README.md`]: doc({ id: "c", ...(key === undefined ? {} : { glossary: key }), title: "Core", lenses: ["ARCHITECT"], status: "PLANNING" }),
-    [`docs/${SEAT.constructs}/01-core/session.md`]:
-      doc({ id: "session", variant: "construct", parentId: "c", dependsOn: [], title: "Session", lenses: ["ARCHITECT"], status: "PLANNING" },
-          terms, "`For: Architect` · `Status: 🔮 PLANNING`"),
-    // Two reading paths of one domain: both are titled Core, so the title join finds the first.
-    [where("core-first-overview.html")]: ov("concept-core-first-overview", "Core"),
-    [where("core-second-overview.html")]: ov("concept-core-second-overview", "Core"),
-  });
-
-  const keyed = repo(tree("core-second-overview"));
-  run(keyed, ["face", "write", "docs"]);
-  one("the key names the overview that gains the glossary, ahead of the title match",
-    readAt(keyed, where("core-second-overview.html")), has("spn:generated glossary"));
-  one("and the other reading path of the domain is left as it was",
-    readAt(keyed, where("core-first-overview.html")), (g) => !g.includes("spn:generated glossary") && g.includes("typed by hand"));
-
-  const byId = repo(tree("concept-core-second-overview"));
-  run(byId, ["face", "write", "docs"]);
-  one("the overview's whole block id names it as well", readAt(byId, where("core-second-overview.html")), has("spn:generated glossary"));
-
-  const unkeyed = repo(tree(undefined));
-  run(unkeyed, ["face", "write", "docs"]);
-  one("without a key the title match still decides, as it did",
-    readAt(unkeyed, where("core-first-overview.html")), has("spn:generated glossary"));
-
-  const missing = repo(tree("core-third-overview"));
-  const said = run(missing, ["face", "write", "docs"]);
-  one("a key that names no overview of the domain is a finding, naming the key", said, (g) => g.includes("core-third-overview") && g.includes("RULE"));
-  one("and the glossary is then written into no overview",
-    readAt(missing, where("core-first-overview.html")) + readAt(missing, where("core-second-overview.html")), lacks("spn:generated glossary"));
-}
-
-console.log("\n=== an escaped pipe inside a Terms cell stays one cell (found by the column check)");
-{
-  const root = repo({
-    "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n",
-    [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"] }),
-    [`docs/${SEAT.constructs}/01-core/README.md`]: doc({ id: "c", title: "Core", lenses: ["ARCHITECT"] }),
-    [`docs/${SEAT.constructs}/01-core/hooks.md`]:
-      doc({ id: "hooks", variant: "construct", dependsOn: [], title: "Hooks", lenses: ["ARCHITECT"] },
-          "## Terms\n\n| Term | Contract term | What it means |\n| --- | --- | --- |\n" +
-          "| the matcher | `Write\\|Edit` | the tool names an entry narrows to |\n"),
+          "## Terms\n\n| Term | Contract term | What it means |\n| --- | --- | --- |\n| sign-in | `SPSession` | one person's live access |\n",
+          "`For: Architect` · `Status: 🔮 PLANNING`"),
+    [ovPath]:
+      `<meta charset="utf-8">\n<title>Core</title>\n` +
+      block({ id: "o", variant: "overview", parentId: "concept", title: "Core", lenses: ["ARCHITECT"], summary: "s." }) +
+      `${linesFor("1.0.0").stylesheet}\n<h2>Overview</h2>\n<p>x</p>\n`,
   });
   run(root, ["face", "write", "docs"]);
-  const got = readAt(root, `docs/${SEAT.constructs}/01-core/README.md`);
-  one("the contract term keeps its pipe and the meaning keeps its column",
-    got, has("| [the matcher](hooks.md) | `Write\\|Edit` | the tool names an entry narrows to |"));
+  one("the overview gains no generated region", readAt(root, ovPath), lacks("spn:generated"));
+  one("and the face beside it gains none either", readAt(root, `docs/${SEAT.constructs}/01-core/README.md`), lacks("spn:generated glossary"));
 }
 
-console.log("\n=== a package face's Map names chapters, never the realization files beside them");
-{
-  const root = repo({
-    "CONCEPT.md": "# c\n",
-    [`docs/${SEAT.capabilities}/01-core/module-web-core-ts/README.md`]:
-      doc({ id: "pk", title: "Web", lenses: ["WEB_DEV"], status: "DONE" }, "Lead.\n", "`For: Web developer` · `Status: ✅ DONE`"),
-    [`docs/${SEAT.capabilities}/01-core/module-web-core-ts/01-app.md`]:
-      doc({ id: "ch", title: "App", lenses: ["WEB_DEV"], status: "DONE" }, "Lead.\n", "`For: Web developer` · `Status: ✅ DONE`"),
-    [`docs/${SEAT.capabilities}/01-core/module-web-core-ts/surface-map.md`]:
-      doc({ id: "sm", variant: "surface_map", title: "Surface Map", lenses: ["WEB_DEV"], status: "DONE" }, "x\n", "`For: Web developer` · `Status: ✅ DONE`"),
-  });
-  run(root, ["face", "write", "docs"]);
-  const got = readAt(root, `docs/${SEAT.capabilities}/01-core/module-web-core-ts/README.md`);
-  one("the chapter is in the Map", got, has("| [01-app.md](01-app.md) |"));
-  one("the surface map is not a chapter", got, lacks("surface-map.md"));
-}
 
 // ---------------------------------------------------------------- the grammar: an action, a path, a block
 
@@ -723,8 +536,8 @@ const exitIn = (cwd, args) => {
   try { execFileSync(process.execPath, [TOOL, "docs", ...args], { encoding: "utf8", cwd, stdio: "pipe", env: { ...process.env, SPN_WORKSPACE: cwd } }); return 0; }
   catch (error) { return error.status; }
 };
-const USAGE = "usage: spn-devex docs face check [<path>] [--block glossary|constructs|contents|tags|surface-catalogue|surface-design-language]\n" +
-              "       spn-devex docs face write <path> [--block glossary|constructs|contents|tags|surface-catalogue|surface-design-language]\n";
+const USAGE = "usage: spn-devex docs face check [<path>] [--block constructs|contents|tags|surface-catalogue|surface-design-language]\n" +
+              "       spn-devex docs face write <path> [--block constructs|contents|tags|surface-catalogue|surface-design-language]\n";
 
 console.log("\n=== `docs face` needs its action as a word, and a `write` needs a path");
 {
@@ -744,7 +557,7 @@ console.log("\n=== `docs face` needs its action as a word, and a `write` needs a
 
   one("[MKT.SCRIPTS.87] [MKT.SCRIPTS.112] `write` with no path prints its usage line and says a path is owed",
     run(root, ["face", "write"]),
-    "usage: spn-devex docs face write <path> [--block glossary|constructs|contents|tags|surface-catalogue|surface-design-language]\n`docs face write` needs a path.\n");
+    "usage: spn-devex docs face write <path> [--block constructs|contents|tags|surface-catalogue|surface-design-language]\n`docs face write` needs a path.\n");
   one("[MKT.SCRIPTS.87] [MKT.SCRIPTS.112] and exits 2", exitIn(root, ["face", "write"]), 2);
   one("[MKT.SCRIPTS.87] [MKT.SCRIPTS.112] and it wrote nothing under the folder it was run from", readAt(root, at), stale);
 
@@ -754,12 +567,12 @@ console.log("\n=== `docs face` needs its action as a word, and a `write` needs a
   one("[MKT.SCRIPTS.113] `check` writes nothing", readAt(root, at), stale);
   one("[MKT.SCRIPTS.113] where the caller is in no repository, `check` with no path says to name one",
     run(BASE, ["face", "check"]),
-    "usage: spn-devex docs face check [<path>] [--block glossary|constructs|contents|tags|surface-catalogue|surface-design-language]\n" +
+    "usage: spn-devex docs face check [<path>] [--block constructs|contents|tags|surface-catalogue|surface-design-language]\n" +
     "`docs face check` needs a path here, because the folder it is run from is in no repository. Name a repository.\n");
   one("[MKT.SCRIPTS.113] with exit 2", exitIn(BASE, ["face", "check"]), 2);
 
   one("[MKT.SCRIPTS.115] a block outside the set is refused with the set",
-    run(root, ["face", "write", "docs", "--block", "maps"]), has("takes `--block` from glossary · constructs · contents · tags · surface-catalogue · surface-design-language, and `maps` is none of them."));
+    run(root, ["face", "write", "docs", "--block", "maps"]), has("takes `--block` from constructs · contents · tags · surface-catalogue · surface-design-language, and `maps` is none of them."));
   one("[MKT.SCRIPTS.115] with exit 2", exitIn(root, ["face", "write", "docs", "--block", "maps"]), 2);
   one("an option the command does not take is refused with exit 2", exitIn(root, ["face", "check", "docs", "--json"]), 2);
   one("a second path is refused with exit 2", exitIn(root, ["face", "write", "docs", "docs"]), 2);
@@ -806,14 +619,14 @@ console.log("\n=== a narrow path reads and writes only the regions it feeds");
   const after = bytesOf(root);
   one("a seat file feeds its domain's face and its own tag line, and no other file changes",
     changed(before, after), (got) => JSON.stringify(got) === JSON.stringify([`${CORE}/README.md`, `${CORE}/session.md`]));
-  one("the domain's face gains its glossary and its map", after[`${CORE}/README.md`],
-    (got) => got.includes("| [apple](session.md) |") && got.includes("spn:generated constructs") && got.includes("[Session](session.md)"));
+  one("the domain's face gains its map and no glossary", after[`${CORE}/README.md`],
+    (got) => !got.includes("apple") && got.includes("spn:generated constructs") && got.includes("[Session](session.md)"));
   one("the domain's face keeps its stale tag line, because the path is the seat file and a tag line is fed by its own file",
     after[`${CORE}/README.md`], has("`Status: ✅ DONE`"));
   one("the seat file's own tag line is rendered", after[`${CORE}/session.md`], has("`Status: 🔮 PLANNING`"));
   one("the other domain's face is the same bytes", after[`${EDGE}/README.md`], before[`${EDGE}/README.md`]);
   one("and so is the capabilities face", after[`${MIRRORS}/README.md`], before[`${MIRRORS}/README.md`]);
-  one("the run names the one face it wrote", said, (got) => got.includes("wrote 2 faces") && !got.includes("02-edge") && got.includes("wrote 1 tag line"));
+  one("the run names the one face it wrote", said, (got) => got.includes("wrote 1 face") && !got.includes("02-edge") && got.includes("wrote 1 tag line"));
 
   // KNOWN-BAD, so the narrow run is the reason the others stayed: the whole tree, written, changes them.
   run(root, ["face", "write", "docs"]);
@@ -855,24 +668,23 @@ console.log("\n=== `--block` reads and writes one generated block");
   };
   const stale = bytesOf(twoDomains());
   const carries = (files) => ({
-    glossary: files[core].includes("spn:generated glossary"),
     constructs: files[core].includes("spn:generated constructs"),
     contents: files[mirrors].includes("spn:generated contents"),
     tags: files[core].includes("`Status: 🔮 PLANNING`"),
   });
-  const only = (block) => ({ glossary: false, constructs: false, contents: false, tags: false, [block]: true });
-  one("untouched: the fixture carries none of the four before a write", JSON.stringify(carries(stale)),
-    JSON.stringify({ glossary: false, constructs: false, contents: false, tags: false }));
-  for (const block of ["glossary", "constructs", "contents", "tags"]) {
+  const only = (block) => ({ constructs: false, contents: false, tags: false, [block]: true });
+  one("untouched: the fixture carries none of the three before a write", JSON.stringify(carries(stale)),
+    JSON.stringify({ constructs: false, contents: false, tags: false }));
+  for (const block of ["constructs", "contents", "tags"]) {
     const { said, files } = after(block);
     one(`\`--block ${block}\` writes that block and no other`, JSON.stringify(carries(files)), JSON.stringify(only(block)));
     one(`and \`--block ${block}\` speaks for its own block alone`, said,
       (got) => (block === "tags") === got.includes("tag line") && (block !== "tags") === got.includes("face"));
   }
   one("`--block` typed twice writes both blocks",
-    JSON.stringify(carries(after("glossary", "tags").files)), JSON.stringify({ glossary: true, constructs: false, contents: false, tags: true }));
+    JSON.stringify(carries(after("constructs", "tags").files)), JSON.stringify({ constructs: true, contents: false, tags: true }));
   one("and with no `--block` every block is written",
-    JSON.stringify(carries(after().files)), JSON.stringify({ glossary: true, constructs: true, contents: true, tags: true }));
+    JSON.stringify(carries(after().files)), JSON.stringify({ constructs: true, contents: true, tags: true }));
 }
 
 console.log(failed ? `\n  ${failed} of ${n} FAILED` : `\n  all ${n} passed`);

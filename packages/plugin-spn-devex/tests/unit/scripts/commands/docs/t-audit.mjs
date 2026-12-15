@@ -233,19 +233,19 @@ const overview = (sections) =>
 const CONCEPT_TREE = "# c\n\n## SaaS Plane — Foundation\n\nstage.\n\n### DevEx\n\nhow it runs.\n\n### Docs\n\nhow it is written.\n\n## Adoption\n\nlast.\n";
 {
   const root = repo({ "CONCEPT.md": CONCEPT_TREE,
-    [`${POCKET_DOCS}/o-overview.html`]: overview(["Overview", "DevEx", "Docs", "Glossary", "Next — Where to go next"]) });
+    [`${POCKET_DOCS}/o-overview.html`]: overview(["Overview", "DevEx", "Docs", "Next — Where to go next"]) });
   one("a domain heading at `###` is a real heading, and the overview may borrow it",
     run(root, ["audit", "check", `${POCKET_DOCS}/o-overview.html`]), lacks("no counterpart"));
 }
 {
   const root = repo({ "CONCEPT.md": CONCEPT_TREE,
-    [`${POCKET_DOCS}/o-overview.html`]: overview(["Overview", "DevEx", "Invented", "Glossary", "Next — Where to go next"]) });
+    [`${POCKET_DOCS}/o-overview.html`]: overview(["Overview", "DevEx", "Invented", "Next — Where to go next"]) });
   one("a heading the concept does not have anywhere is still a finding",
     run(root, ["audit", "check", `${POCKET_DOCS}/o-overview.html`]), has("Invented — an overview never invents"));
 }
 {
   const root = repo({ "CONCEPT.md": CONCEPT_TREE,
-    [`${POCKET_DOCS}/o-overview.html`]: overview(["Overview", "Docs", "DevEx", "Glossary", "Next — Where to go next"]) });
+    [`${POCKET_DOCS}/o-overview.html`]: overview(["Overview", "Docs", "DevEx", "Next — Where to go next"]) });
   one("and the source's order still binds across depths",
     run(root, ["audit", "check", `${POCKET_DOCS}/o-overview.html`]), has("an overview holds its source's order"));
 }
@@ -253,7 +253,7 @@ const CONCEPT_TREE = "# c\n\n## SaaS Plane — Foundation\n\nstage.\n\n### DevEx
   // A concept that SHOWS an example page in a fenced block is not declaring those headings.
   const root = repo({
     "CONCEPT.md": CONCEPT_TREE + "\n```markdown\n## Fenced Heading\n```\n",
-    [`${POCKET_DOCS}/o-overview.html`]: overview(["Overview", "Fenced Heading", "Glossary", "Next — Where to go next"]) });
+    [`${POCKET_DOCS}/o-overview.html`]: overview(["Overview", "Fenced Heading", "Next — Where to go next"]) });
   one("a heading inside a fence is not a heading the concept has",
     run(root, ["audit", "check", `${POCKET_DOCS}/o-overview.html`]), has("Fenced Heading — an overview never invents"));
 }
@@ -858,23 +858,23 @@ console.log("\n=== a domain overview borrows from its DOMAIN, not from the conce
   // no `<header>`, so `checkHeader` fires on it and a bare `lacks("✗")` was failing for a reason
   // that has nothing to do with the source of an overview's sections.
   one("a section per construct, in the face's reading order, is accepted",
-    audit(["Overview", "Gamma", "Beta", "Glossary", "Next — Where to go next"]), lacks("name no construct"));
+    audit(["Overview", "Gamma", "Beta", "Next — Where to go next"]), lacks("name no construct"));
   one("and its order is not questioned either",
-    audit(["Overview", "Gamma", "Beta", "Glossary", "Next — Where to go next"]), lacks("reading order"));
+    audit(["Overview", "Gamma", "Beta", "Next — Where to go next"]), lacks("reading order"));
   one("and the concept naming nothing below the domain no longer refuses it",
-    audit(["Overview", "Gamma", "Beta", "Glossary", "Next — Where to go next"]), lacks("no counterpart"));
+    audit(["Overview", "Gamma", "Beta", "Next — Where to go next"]), lacks("no counterpart"));
   one("one section naming no construct is the connective one, and it is allowed",
-    audit(["Overview", "Gamma", "Beta", "The rules this path shares", "Glossary", "Next — Where to go next"]),
+    audit(["Overview", "Gamma", "Beta", "The rules this path shares", "Next — Where to go next"]),
     lacks("name no construct"));
   one("two are refused, because the second is an argument the domain does not account for",
-    audit(["Overview", "Gamma", "Beta", "The rules", "Something else", "Glossary", "Next — Where to go next"]),
+    audit(["Overview", "Gamma", "Beta", "The rules", "Something else", "Next — Where to go next"]),
     has("name no construct of this domain"));
-  one("[RULE.DEVEX.WORKSPACE.632] an overview that closes on its Glossary, with no Next, is accepted",
-    audit(["Overview", "Gamma", "Beta", "Glossary"]), lacks("an overview closes with"));
-  one("and one that does not close on its Glossary is refused",
-    audit(["Overview", "Gamma", "Beta"]), has("an overview closes with Glossary"));
+  one("[RULE.DEVEX.WORKSPACE.632] an overview that closes on its last topic, with no Glossary and no Next, is accepted",
+    audit(["Overview", "Gamma", "Beta"]), (got) => !got.includes("carries no Glossary") && !got.includes("an overview closes with"));
+  one("and one that carries a Glossary section is refused, because the site builds one from the Terms tables",
+    audit(["Overview", "Gamma", "Beta", "Glossary"]), has("an overview carries no Glossary section"));
   one("and the reading order is held, so the file order cannot be mistaken for it",
-    audit(["Overview", "Beta", "Gamma", "Glossary", "Next — Where to go next"]),
+    audit(["Overview", "Beta", "Gamma", "Next — Where to go next"]),
     has("holds its face's reading order"));
 }
 
@@ -1107,7 +1107,7 @@ console.log("\n=== a page's furniture is the shared files': a version that exist
     `<span class="sds-line"><span class="sds-label">Type:</span> <span class="sds-badge sds-type">${type}</span><span class="sds-separator">|</span>` +
     `<span class="sds-label">For:</span> <span class="sds-audience"><span class="sds-badge sds-lens">Architect</span></span></span></div>\n` +
     `<h1>Know where you are.</h1>\n<p class="sds-standfirst">This page covers the core.</p>\n</header>\n` +
-    ["Overview", "Glossary", "Next — Where to go next"].map((name, at) =>
+    ["Overview", "Next — Where to go next"].map((name, at) =>
       `<section id="s${at}"><div class="sds-section-head"><h2>${name}</h2></div>\n<p>x</p></section>\n`).join("");
   const head = `<meta charset="utf-8">\n<title>Core</title>\n` + block(o);
   const shared = ({ link = LINES.stylesheet, own = "", type } = {}) => `${head}${link}\n${own}${content(type)}${LINES.script}\n`;
