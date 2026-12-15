@@ -21,13 +21,13 @@ Read the three [Purpose](docs/01-purpose/README.md) pages for the whole story.
 
 A rule that lives only in a book chapter reaches nobody, because an agent session never opens the book.
 
-Read [Problem](docs/01-purpose/01-why.md) for the gap and why this repository authors no rule of its own.
+Read [Scope](docs/01-purpose/README.md#scope) for the gap and why this repository authors no rule of its own.
 
 ## Vision
 
 The standard arrives in the session itself, as hooks, skills and references a runtime loads.
 
-Read [What you get](docs/01-purpose/04-what.md) for what a marketplace changes.
+Read [Holds](docs/01-purpose/README.md#holds) for what a marketplace changes.
 
 ## The Way
 
@@ -45,7 +45,7 @@ It restates the book as installable instruments, and it holds a boundary.
 - It is public because a runtime loads an instrument on your machine, with no grant.
 - It declares a world with no stack, so a tool run here must tolerate the absence of nodes.
 
-Read [Approach](docs/01-purpose/04-what.md) for the three plugins, the five kinds and what it refuses to be.
+Read [Holds](docs/01-purpose/README.md#holds) for the five plugins, the five kinds and what it refuses to be.
 
 ## People
 
@@ -57,7 +57,7 @@ Read [People](docs/01-purpose/03-people.md) for the builder, the partner and who
 
 A restated rule never drifts from its chapter, and a checker compares every file that carries one against the book.
 
-Read [Problem](docs/01-purpose/01-why.md) for why authoring no rule keeps it true.
+Read [Refuses](docs/01-purpose/README.md#refuses) for why authoring no rule keeps it true.
 
 ## Domains
 

@@ -22,7 +22,7 @@ You do not read this repository to use it. You install it, and then it is simply
 
 That is the shape of the relationship, and it changes what the audience means here. A hook you never invoke answers a write you were about to make. A skill you never open loads because the work matched it. A lens you have not heard of argues a review at a gate. So the thing you notice is not a document — it is that your session already knows your standards.
 
-Every engineering function meets them, because the standards are not a developer's alone. Each behaviour row in [03-behaviors](../03-behaviors/README.md) names the person who does the behaviour. Those people are defined once in [personas](../03-behaviors/personas.md), and they come from the lens register rather than from this repository's imagination.
+Every engineering function meets them, because the standards are not a developer's alone. Each behaviour row in [03-behaviors](../03-behaviors/README.md) names the person who does the behaviour. Those people are the lens register's own names, and no area invents a word of its own.
 
 | You are | What reaches you | Where you meet it |
 | --- | --- | --- |
@@ -62,6 +62,8 @@ So the things this repository keeps stable are the things that program reads:
 
 Somebody authors all of this, and that person works here rather than anywhere else. They hold this checkout beside the foundation book, which makes them the only reader able to run the drift checker — the one program that reads across both trees at once. They also carry a habit nobody else has to: every file here that states a rule names the chapter it restates, and the stamp it carries is re-read before a release.
 
+A partner holds this repository and not the book, so every citation they meet here names a chapter and does not link to one. A builder holds both and runs the drift checker before publishing: `node packages/plugin-spn-devex/src/dist/cli.mjs restates check`, or `spn-devex restates check` once installed. It reads the `spn-foundation` of the workspace it runs in and names it on its first line, or takes a book's path as the one argument.
+
 ## Who it is not for
 
 - **Not for somebody looking for the standards themselves.** The full argument is the foundation book. What is here is as much of it as a session needs, restated.
@@ -70,17 +72,7 @@ Somebody authors all of this, and that person works here rather than anywhere el
 
 If you install it and your next window simply knows more than your last one, you are the reader this was written for.
 
-## From the concept: Who it serves
-
-If you are a **partner**, you hold this repository and not the book, so every citation you meet here
-names a chapter rather than linking to one. If you are a **builder**, you hold both, and the drift
-checker is yours: it is the only thing in the workspace that reads across the two trees, and you run
-it here, before you publish — `node packages/plugin-spn-devex/src/dist/cli.mjs restates check` (or
-`spn-devex restates check`, once installed), which reads the `spn-foundation` of the workspace it runs in
-and names it on its first line, or takes a book's path as the one argument.
-
-
 ---
 
 <!-- book-nav -->
-📖 ← [vision](02-vision.md) · ↑ [purpose](README.md) · [what](04-what.md) →
+📖 ← [purpose](README.md) · ↑ [purpose](README.md) · [constructs](../02-constructs/README.md) →
