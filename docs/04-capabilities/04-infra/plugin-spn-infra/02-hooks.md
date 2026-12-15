@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-infra-capabilities-estate-hooks", "variant": "capability", "title": "Hooks in spn-infra", "lenses": ["INFRA", "TRUST"], "status": "DONE", "realizes": ["estate-hooks"], "summary": "One wiring entry: the moment before a call runs, narrowed to writes and edits, naming this plugin's dispatcher against the plugin root, with an allowance generous enough for a cold run.", "keywords": ["hook", "hooks.json", "PreToolUse", "matcher", "timeout", "plugin root"]}
+{"id":"spn-infra-capabilities-estate-hooks","variant":"capability","title":"Hooks in spn-infra","lenses":["INFRA","TRUST"],"status":"DONE","realizes":["estate-hooks"],"description":"One wiring entry: the moment before a call runs, narrowed to writes and edits, naming this plugin's dispatcher against the plugin root, with an allowance…","summary":"One wiring entry: the moment before a call runs, narrowed to writes and edits, naming this plugin's dispatcher against the plugin root, with an allowance generous enough for a cold run.","keywords":["hook","hooks.json","PreToolUse","matcher","timeout","plugin root"]}
 -->
 
 # Hooks in spn-infra

@@ -4,6 +4,7 @@
   "title": "Behaviors — spn-claude-marketplace",
   "lenses": ["PRODUCT", "QA"],
   "status": "PLANNING",
+  "description": "The behaviors seat of spn-claude-marketplace — one file of rows beside each construct, written by the plugins' own suites because this repository declares no…",
   "summary": "The behaviors seat of spn-claude-marketplace — one file of rows beside each construct, written by the plugins' own suites because this repository declares no stack.",
   "keywords": ["behaviors", "rows", "register", "runner", "tier", "id"]
 }

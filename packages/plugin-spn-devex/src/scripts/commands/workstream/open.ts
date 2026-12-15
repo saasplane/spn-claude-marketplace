@@ -67,7 +67,7 @@ function pageFrom(text: string, block: Block, number: string, workspace: string,
     .replace(/^(?:<!--(?!\s*spn:doc)[\s\S]*?-->\n?)+/, "")
     .replace(/<!-- spn:doc[\s\S]*?-->/, () => `<!-- spn:doc\n${JSON.stringify({
       id: `ws-${number}-${block.subject}`, variant: "approach", title, lenses: ["LEAD"], status: "PLANNING",
-      summary: block.goal, keywords: [block.subject],
+      description: block.goal, keywords: [block.subject],
     }).replace(/[^\x00-\x7f]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`)}\n-->`)
     .replace('<span class="sds-badge sds-lens">{{ROLE}}</span><span class="sds-badge sds-lens">{{ROLE}}</span>', '<span class="sds-badge sds-lens">LEAD</span>')
     .replace("{{SUBTITLE}}", escapeHtml(block.goal))

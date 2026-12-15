@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-infra-capabilities-estate-providers", "variant": "capability", "title": "Providers in spn-infra", "lenses": ["INFRA", "ARCHITECT"], "status": "DONE", "realizes": ["estate-providers"], "summary": "One folder per cloud, each holding a scripts half and no skills half — the validators a gate dispatches into, the spellings that belong to each cloud, and why the authoring stack rather than the instance decides which halves a provider has.", "keywords": ["provider", "cloud", "aws", "gcp", "scripts half", "discovery"]}
+{"id":"spn-infra-capabilities-estate-providers","variant":"capability","title":"Providers in spn-infra","lenses":["INFRA","ARCHITECT"],"status":"DONE","realizes":["estate-providers"],"description":"One folder per cloud, each holding a scripts half and no skills half — the validators a gate dispatches into, the spellings that belong to each cloud, and why…","summary":"One folder per cloud, each holding a scripts half and no skills half — the validators a gate dispatches into, the spellings that belong to each cloud, and why the authoring stack rather than the instance decides which halves a provider has.","keywords":["provider","cloud","aws","gcp","scripts half","discovery"]}
 -->
 
 # Providers in spn-infra

@@ -3,10 +3,10 @@
   "id": "stack-skills",
   "variant": "construct",
   "title": "Skills",
-  "subtitle": "The commands an apps repository can be asked to run, one folder each.",
   "lenses": ["SERVER_DEV", "WEB_DEV"],
   "status": "PLANNING",
   "dependsOn": ["skill-set"],
+  "description": "The commands an apps repository can be asked to run, one folder each.",
   "summary": "A skill belongs to this domain when it describes work on a piece of an apps repository — scaffolding a project, building a capability, running the suites, proving a package, or publishing the repository.",
   "keywords": ["skill", "steps", "mode", "classification", "stage", "absence"]
 }

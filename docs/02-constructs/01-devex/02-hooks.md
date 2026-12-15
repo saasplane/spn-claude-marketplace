@@ -3,10 +3,10 @@
   "id": "hook-set",
   "variant": "construct",
   "title": "Hooks",
-  "subtitle": "A hook is how a rule gets asked again, every single time, instead of trusted from memory.",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",
   "dependsOn": ["plugin-set"],
+  "description": "A hook is how a rule gets asked again, every single time, instead of trusted from memory.",
   "summary": "A hook is code a plugin wires to a moment a session offers, so the runtime calls it and the rule is asked again on every single call.",
   "keywords": ["hook", "hooks.json", "moment", "payload", "verdict", "dispatcher"]
 }

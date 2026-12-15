@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-surface-capabilities-tests", "variant": "capability", "title": "Tests in spn-surface", "lenses": ["QA", "WEB_DEV"], "status": "PLANNING", "realizes": ["surface-tests"], "summary": "How this plugin proves itself — one tier, mirrored on its own source, behind a runner that walks and judges on an exit code.", "keywords": ["tests", "mirror", "runner", "harness"]}
+{"id":"spn-surface-capabilities-tests","variant":"capability","title":"Tests in spn-surface","lenses":["QA","WEB_DEV"],"status":"PLANNING","realizes":["surface-tests"],"description":"How this plugin proves itself — one tier, mirrored on its own source, behind a runner that walks and judges on an exit code.","keywords":["tests","mirror","runner","harness"]}
 -->
 
 # Tests in spn-surface

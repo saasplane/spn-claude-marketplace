@@ -1467,9 +1467,9 @@ function renderPageBody(opts: Parameters<typeof renderPage>[0]): { html: string;
   const statusPart = block.variant === "overview" || !block.status ? "" :
     `<span class="sds-state"><span class="sds-label">Status:</span> <span class="sds-badge sds-status sds-${String(block.status).toLowerCase()}">${STATUS_GLYPH[block.status] ?? ""} ${block.status}</span></span>`;
 
-  // The Subtitle is the seat block's `subtitle` field, one plain sentence under the title; the lead's
-  // first paragraph stays the Description (RULE.DEVEX.WORKSPACE.187).
-  const subtitle = block.subtitle ? `  <p class="sds-subtitle">${esc(String(block.subtitle))}</p>\n` : "";
+  // The line under the title is the seat block's `description`, one plain sentence of at most 160 characters; the lead's
+  // first paragraph stays the standfirst, and the block's `summary` is a paragraph only the page draws (Q156).
+  const subtitle = block.description ? `  <p class="sds-subtitle">${esc(String(block.description))}</p>\n` : "";
 
   // THE PAGE'S SHORT NAME AND ITS HEADING ARE TWO THINGS. `name` is the tab, the outline's title, the eyebrow's last segment and the index
   // entry, at most three words (RULE.DEVEX.WORKSPACE.517); `title` is the heading, in the `<h1>` alone. A block with no `name` has the

@@ -1,9 +1,9 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § Guides — the site beside the tree
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § How — guides: steps, and nothing proven
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- The one guide every repository that can run owes
-     (RULE.DEVEX.WORKSPACE.181), at content/guides/pages/<category>/test-and-verify.md.
+     (RULE.DEVEX.WORKSPACE.181), at 05-guides/<NN>-test-and-verify.md.
      Write it for a person at a terminal. Every step is the same three things: a sentence or two
      saying what the step does and why, the commands in a block they can copy and run exactly as
      written, and what they should see when it worked. Name the folder to run from when it is not

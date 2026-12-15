@@ -5,6 +5,7 @@
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",
   "governs": "plugins",
+  "description": "The capabilities seat of spn-claude-marketplace — a mirror per folder that earns one under plugins/, the repository's own source root, since this GENERAL…",
   "summary": "The capabilities seat of spn-claude-marketplace — a mirror per folder that earns one under plugins/, the repository's own source root, since this GENERAL repository has no src/ at all."
 }
 -->

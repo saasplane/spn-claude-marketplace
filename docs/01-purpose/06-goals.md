@@ -4,7 +4,7 @@
   "title": "Goals",
   "lenses": ["LEAD", "PRODUCT", "ARCHITECT"],
   "status": "PLANNING",
-  "summary": "How do we know it works? For the marketplace this is read in the foundation's Goals page.",
+  "description": "How do we know it works? For the marketplace this is read in the foundation's Goals page.",
   "keywords": ["purpose", "goals"]
 }
 -->

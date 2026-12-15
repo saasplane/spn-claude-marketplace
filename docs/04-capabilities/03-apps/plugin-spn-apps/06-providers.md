@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-apps-capabilities-providers", "variant": "capability", "title": "Providers in spn-apps", "lenses": ["ARCHITECT", "SERVER_DEV"], "status": "DONE", "realizes": ["apps-providers"], "summary": "One folder for the stack this domain serves, carrying both halves — the build steps and the material a core skill loads, and the two doors whose private rules read this stack's own syntax.", "keywords": ["provider", "stack", "steps", "subject", "door", "private"]}
+{"id":"spn-apps-capabilities-providers","variant":"capability","title":"Providers in spn-apps","lenses":["ARCHITECT","SERVER_DEV"],"status":"DONE","realizes":["apps-providers"],"description":"One folder for the stack this domain serves, carrying both halves — the build steps and the material a core skill loads, and the two doors whose private rules…","summary":"One folder for the stack this domain serves, carrying both halves — the build steps and the material a core skill loads, and the two doors whose private rules read this stack's own syntax.","keywords":["provider","stack","steps","subject","door","private"]}
 -->
 
 # Providers in spn-apps

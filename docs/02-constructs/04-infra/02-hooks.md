@@ -3,10 +3,10 @@
   "id": "estate-hooks",
   "variant": "construct",
   "title": "Hooks",
-  "subtitle": "One moment wired, because every rule here is about a file about to be written.",
   "lenses": ["INFRA", "TRUST"],
   "status": "PLANNING",
   "dependsOn": ["hook-set", "estate-plugin"],
+  "description": "One moment wired, because every rule here is about a file about to be written.",
   "summary": "This plugin wires exactly one moment of a session — the point just before a write happens — because every rule it holds is about what a file contains.",
   "keywords": ["hook", "hooks.json", "PreToolUse", "matcher", "timeout", "plugin root"]
 }

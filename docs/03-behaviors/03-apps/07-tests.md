@@ -5,6 +5,7 @@
   "title": "Behaviors — Tests",
   "lenses": ["QA", "SERVER_DEV"],
   "status": "PLANNING",
+  "description": "What this plugin's own proof promises: a suite found by being written, a verdict read from an exit code, a rule and its proof that move together, and nothing…",
   "summary": "What this plugin's own proof promises: a suite found by being written, a verdict read from an exit code, a rule and its proof that move together, and nothing that breaks the next time the folder moves.",
   "keywords": ["tests", "tier", "mirror", "runner", "harness", "rows"]
 }

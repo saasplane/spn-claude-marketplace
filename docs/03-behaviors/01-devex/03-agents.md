@@ -5,6 +5,7 @@
   "title": "Behaviors — Agents",
   "lenses": ["LEAD", "ARCHITECT"],
   "status": "PLANNING",
+  "description": "What a persona promises: an independent read without a second window, an authority you can check before you trust it, one procedure wearing any viewpoint, a…",
   "summary": "What a persona promises: an independent read without a second window, an authority you can check before you trust it, one procedure wearing any viewpoint, a reviewer that may refuse on one stated condition, and exactly one brief permitted to write.",
   "keywords": ["agent", "brief", "lens", "authority", "block", "rows"]
 }

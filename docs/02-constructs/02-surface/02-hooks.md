@@ -3,10 +3,10 @@
   "id": "surface-hooks",
   "variant": "construct",
   "title": "Hooks",
-  "subtitle": "One moment wired, because the one rule here is about a script about to run.",
   "lenses": ["ARCHITECT", "UX"],
   "status": "PLANNING",
   "dependsOn": ["surface-plugin", "hook-set"],
+  "description": "One moment wired, because the one rule here is about a script about to run.",
   "summary": "This plugin wires exactly one moment of a session, the point where the Figma connector is about to run a script, and one tool, because its one rule is about what that script says.",
   "keywords": ["hook", "hooks.json", "PreToolUse", "matcher", "entry", "connector"]
 }

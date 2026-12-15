@@ -4,7 +4,7 @@
   "title": "spn-devex — What It Promises",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",
-  "summary": "The promises the stack-agnostic plugin makes, one file of rows beside each construct that states them, at the same path and the same number.",
+  "description": "The promises the stack-agnostic plugin makes, one file of rows beside each construct that states them, at the same path and the same number.",
   "keywords": ["behaviors", "promises", "spn-devex", "rows", "register", "tier"]
 }
 -->

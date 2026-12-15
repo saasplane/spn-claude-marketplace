@@ -68,7 +68,7 @@ const COPY_INDEX = "README.md";
 const BOOK_INDEX = "index.md";
 
 /** The `spn:doc` block a page inside a docs tree opens with. */
-export type DocBlock = { id: string; title: string; lenses: string[]; status: string; summary: string; keywords: string[] };
+export type DocBlock = { id: string; title: string; lenses: string[]; status: string; description: string; summary?: string; keywords: string[] };
 
 /**
  * One folder of the book that a plugin carries as a byte-identical copy.
@@ -90,7 +90,8 @@ function renderDocBlock(doc: DocBlock): string[] {
     `  "title": ${JSON.stringify(doc.title)},`,
     `  "lenses": ${list(doc.lenses)},`,
     `  "status": ${JSON.stringify(doc.status)},`,
-    `  "summary": ${JSON.stringify(doc.summary)},`,
+    `  "description": ${JSON.stringify(doc.description)},`,
+    ...(doc.summary ? [`  "summary": ${JSON.stringify(doc.summary)},`] : []),
     `  "keywords": ${list(doc.keywords)}`,
     "}",
     "-->",
@@ -268,7 +269,7 @@ export const PATTERNS_SET: CopySet = {
     title: "The specs of the app patterns this book owns",
     lenses: ["WEB_DEV", "PRODUCT", "QA", "UX"],
     status: "PLANNING",
-    summary: "The generated index of the app-pattern specs, one row for each spec with the hash of its contents.",
+    description: "The generated index of the app-pattern specs, one row for each spec with the hash of its contents.",
     keywords: ["app pattern", "spec", "index", "hash", "restates files"],
   },
   bookIndex: specsBookIndex("The specs of the app patterns this book owns", "Web developer · Product manager · Quality engineer · UX designer"),
@@ -286,7 +287,7 @@ export const SITE_PATTERNS_SET: CopySet = {
     title: "The specs of the site patterns this book owns",
     lenses: ["WEB_DEV", "MARKETING", "QA", "UX"],
     status: "PLANNING",
-    summary: "The generated index of the site-pattern specs, one row for each spec with the hash of its contents.",
+    description: "The generated index of the site-pattern specs, one row for each spec with the hash of its contents.",
     keywords: ["site pattern", "spec", "index", "hash", "restates files"],
   },
   bookIndex: specsBookIndex("The specs of the site patterns this book owns", "Web developer · Product marketer · Quality engineer · UX designer"),

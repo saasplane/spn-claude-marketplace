@@ -4,6 +4,7 @@
   "title": "What You Get",
   "lenses": ["LEAD", "ARCHITECT", "SERVER_DEV", "WEB_DEV", "QA", "INFRA", "TRUST", "PARTNER"],
   "status": "DONE",
+  "description": "What installing the marketplace puts into a session — four plugins, five kinds of instrument, and the checkers that read a repository — and the four things…",
   "summary": "What installing the marketplace puts into a session — four plugins, five kinds of instrument, and the checkers that read a repository — and the four things this repository declines to be.",
   "keywords": ["what", "plugins", "instruments", "hooks", "skills", "refs", "agents", "scope"]
 }

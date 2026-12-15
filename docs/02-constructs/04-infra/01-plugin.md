@@ -3,10 +3,10 @@
   "id": "estate-plugin",
   "variant": "construct",
   "title": "Plugin",
-  "subtitle": "The one folder that carries this repository's infrastructure rules into a working session.",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
   "dependsOn": ["plugin-set"],
+  "description": "The one folder that carries this repository's infrastructure rules into a working session.",
   "summary": "This plugin carries this repository's estate standard — the rules for the infrastructure a product runs on — into a session that is working on one, in one folder.",
   "keywords": ["plugin", "manifest", "version", "lockstep", "description", "INFRA"]
 }

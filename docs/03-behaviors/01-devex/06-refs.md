@@ -5,6 +5,7 @@
   "title": "Behaviors — Refs",
   "lenses": ["VOICE", "ARCHITECT"],
   "status": "PLANNING",
+  "description": "What a restatement promises: a chapter readable with no book checkout, a stamp as precise as the sentence it replaces, a report when the chapter moves, and a…",
   "summary": "What a restatement promises: a chapter readable with no book checkout, a stamp as precise as the sentence it replaces, a report when the chapter moves, and a source named in prose that cannot be left out of the block.",
   "keywords": ["ref", "stamp", "hash", "drift", "undeclared", "rows"]
 }
