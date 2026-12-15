@@ -2,12 +2,19 @@
   "code": "APPS_REFS",
   "slug": "refs",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Refs",
   "mtype": "SEAT",
   "categoryCode": "APPS",
   "language": "en-US",
   "title": "Refs",
-  "description": "Refs carries, inside this plugin, the foundation-book rules a partner needs but has no checkout to read.",
+  "description": "The foundation book's rules, carried inside this plugin for a reader with no other copy.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 6,
   "keywords": [
     "ref",
     "restatement",
@@ -16,26 +23,21 @@
     "leaf",
     "generated"
   ],
-  "subtitle": "The foundation book's rules, carried inside this plugin for a reader with no other copy.",
-  "readers": [
-    "Backend developer",
-    "Architect"
-  ],
+  "summary": "Refs carries, inside this plugin, the foundation-book rules a partner needs but has no checkout to read.",
   "lenses": [
     "SERVER_DEV",
     "ARCHITECT"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/05-refs.md",
-      "seen": "39bb57e3b218350a6c7467b1ac7c7286a539811c"
+      "seen": "1c1f50f3c5f76c1b73507e016501fd47f89f7aa6"
     },
     {
       "path": "docs/03-behaviors/03-apps/05-refs.md",
-      "seen": "dd54e4b1c19a8b3c0577e95e5e549521a43b9cc5"
+      "seen": "e331ebcca3a3de9a767cc05c36350533cd38d26c"
     }
   ],
   "body": {
@@ -112,22 +114,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "a ref"
+              "text": "a ref",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-ref"
             },
             {
               "textParts": [
@@ -135,37 +140,58 @@
                   "mtype": "CODE",
                   "text": "refs/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a self-contained markdown leaf restating a chapter of the book, written out rather than linked to"
+              "text": "a self-contained markdown leaf restating a chapter of the book, written out rather than linked to",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a domain folder"
+              "text": "a domain folder",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-domain-folder"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one folder per book domain, and the only kind of folder this tree holds at its top"
+              "text": "one folder per book domain, and the only kind of folder this tree holds at its top",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a group"
+              "text": "a group",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-group"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a folder under a domain; a file under it is named for a construct the book states"
+              "text": "a folder under a domain; a file under it is named for a construct the book states",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the face"
+              "text": "the face",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-face"
             },
             {
               "textParts": [
@@ -173,15 +199,22 @@
                   "mtype": "CODE",
                   "text": "README.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a folder's own subject, which is what makes a folder a subject rather than a bucket"
+              "text": "a folder's own subject, which is what makes a folder a subject rather than a bucket",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the stamp"
+              "text": "the stamp",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-stamp"
             },
             {
               "textParts": [
@@ -189,26 +222,40 @@
                   "mtype": "CODE",
                   "text": "spn:restates"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the block at the top naming each chapter this file restates and the hash last read from it"
+              "text": "the block at the top naming each chapter this file restates and the hash last read from it",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "drift"
+              "text": "drift",
+              "facts": [],
+              "blocks": [],
+              "id": "term-drift"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the state where a stamped hash no longer matches the chapter, which is what a run reports"
+              "text": "the state where a stamped hash no longer matches the chapter, which is what a run reports",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a stack entry"
+              "text": "a stack entry",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-stack-entry"
             },
             {
               "textParts": [
@@ -216,7 +263,9 @@
                   "mtype": "CODE",
                   "text": "providers/<stack>/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -237,10 +286,13 @@
                   "mtype": "TEXT",
                   "text": " of one stack — its kinds, naming, generation, tests and conformance"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -297,7 +349,7 @@
             }
           ]
         },
-        "url": "assets/figures/apps_refs/fig-1.svg"
+        "url": "assets/figures/e4ce5f12004aaa19.svg"
       },
       {
         "mtype": "HEADING",
@@ -431,25 +483,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "which domains this plugin carries, and that the top of the tree holds domain folders alone"
+              "text": "which domains this plugin carries, and that the top of the tree holds domain folders alone",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the block, the stamp, the hash and the drift comparison"
+              "text": "the block, the stamp, the hash and the drift comparison",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -458,15 +514,21 @@
                   "text": "The Ref",
                   "href": "page:DEVEX_REFS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a stack entry states what is true of a stack"
+              "text": "that a stack entry states what is true of a stack",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the procedure a skill walks in that stack, and the rules a gate runs against it"
+              "text": "the procedure a skill walks in that stack, and the rules a gate runs against it",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -475,15 +537,21 @@
                   "text": "Providers",
                   "href": "page:APPS_PROVIDERS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that one file here is written by a command and carries the citation saying so"
+              "text": "that one file here is written by a command and carries the citation saying so",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what that command reads, and what it leaves out"
+              "text": "what that command reads, and what it leaves out",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -492,21 +560,30 @@
                   "text": "Scripts",
                   "href": "page:APPS_SCRIPTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a ref carries the book rather than citing it"
+              "text": "that a ref carries the book rather than citing it",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what the book says"
+              "text": "what the book says",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the foundation's own chapters"
+              "text": "the foundation's own chapters",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -518,50 +595,83 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.WORKSPACE.118"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a file carrying a rule it does not own is a restatement, and says so under the restates command"
+              "text": "a file carrying a rule it does not own is a restatement, and says so under the restates command",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.UTILS.019"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the plugins are authored and delivered in one public repository, so the corpus is restatements that add no rule of their own"
+              "text": "the plugins are authored and delivered in one public repository, so the corpus is restatements that add no rule of their own",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.WORKSPACE.176"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a repository answers to the world it declares, which is what makes a stack a claim rather than something detected"
+              "text": "a repository answers to the world it declares, which is what makes a stack a claim rather than something detected",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -579,16 +689,23 @@
                   "mtype": "TEXT",
                   "text": " § When an edit becomes behaviour"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a ref is readable only after an install, so an edit here is not live in the open session"
+              "text": "a ref is readable only after an install, so an edit here is not live in the open session",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -597,218 +714,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "spn-devex restates check"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 8 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-apps behaviours",
-            "href": "/apps/behaviours#refs"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "read a rule this plugin needs with no copy of the book beside them",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Every ref is a self-contained leaf, written out rather than linked to",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "find where a restatement belongs without being told",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The top of the tree holds one folder per book domain, and nothing else is allowed a place",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "open a folder and learn its subject rather than its contents",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A folder's face is about the folder, never a listing of what sits inside it",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "compare two stacks question by question",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Every stack answers the same questions under the same file names, so the listing is the coverage",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "tell a stack this plugin describes from one it does not",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A stack with no capability for a question writes the file anyway and says what to do instead",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Editor",
-              "facts": []
-            },
-            {
-              "text": "be told when a restatement has fallen behind the chapter it copies",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each ref carries the chapters it restates and the hash last read from each, and a run compares them",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "trust the list of packages a node may depend on after a release",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "That one file is written by a command and carries the citation naming it, so re-running the command checks it",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "look for a procedure and not find one here",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A ref states what is true; what a skill performs lives under the provider for the stack",
-              "facts": []
-            }
-          ]
-        ]
+        "code": "spn-devex restates check",
+        "marks": []
       }
     ]
   }

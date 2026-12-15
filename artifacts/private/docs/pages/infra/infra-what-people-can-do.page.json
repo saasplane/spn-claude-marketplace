@@ -1,0 +1,4677 @@
+{
+  "code": "INFRA_WHAT_PEOPLE_CAN_DO",
+  "slug": "behaviors",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
+  "name": "Behaviors in spn-infra",
+  "mtype": "SEAT",
+  "categoryCode": "INFRA",
+  "language": "en-US",
+  "title": "Behaviors in spn-infra",
+  "description": "61 behaviors of spn-infra, 0 proven, 61 planned.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 5,
+  "keywords": [],
+  "lenses": [
+    "INFRA",
+    "ARCHITECT",
+    "TRUST",
+    "QA"
+  ],
+  "variant": "BEHAVIORS",
+  "restates": [
+    {
+      "path": "docs/03-behaviors/04-infra/01-plugin.md",
+      "seen": "e5d254143a871b29518b59f5f593b9e3cd2d0e6d"
+    },
+    {
+      "path": "docs/03-behaviors/04-infra/02-hooks.md",
+      "seen": "c9c53b14a1eb421f9f32381f93ffd90edba12f14"
+    },
+    {
+      "path": "docs/03-behaviors/04-infra/03-skills.md",
+      "seen": "8255a36032af252ffde566e84f460cc1ae025b0a"
+    },
+    {
+      "path": "docs/03-behaviors/04-infra/04-scripts.md",
+      "seen": "c5365b798f59c331ba81909c7a82369d4f4ea1ed"
+    },
+    {
+      "path": "docs/03-behaviors/04-infra/05-refs.md",
+      "seen": "d1c1af256adb596ea3f2aeb2fdcb7d5a12aeec5e"
+    },
+    {
+      "path": "docs/03-behaviors/04-infra/06-providers.md",
+      "seen": "52bed05de16951f16740e41ab1e092b20521182c"
+    },
+    {
+      "path": "docs/03-behaviors/04-infra/07-tests.md",
+      "seen": "d72369cd6124e36f3cccd4c6740b8f99e2dc6683"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "0 proven, 61 planned, 0 pending."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Each section is one construct of spn-infra. Under it, the promises are grouped by the person they are made to: open a person to read what they can do, what they see when they do it, and whether a test proves it yet. The first person in each construct is open."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "plugin",
+        "level": 2,
+        "text": "Plugin"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these promises is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Plugin",
+            "href": "page:INFRA_PLUGIN"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "ACCORDION",
+        "isBordered": true,
+        "isMultiple": true,
+        "size": "MD",
+        "items": [
+          {
+            "title": "DevOps / SRE · 3 promises",
+            "isOpen": true,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 3,
+                "text": "0/3",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Read one number and know whether the whole set is current",
+                      "id": "MKT.PLUGIN.13",
+                      "description": "The four plugins carry the same version, and a release moves all four whether or not each one changed",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PLUGIN.13"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Find a stale installed copy instead of running it unknowingly",
+                      "id": "MKT.PLUGIN.15",
+                      "description": "A cache directory is keyed by version, so bytes edited without an increment are findable",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PLUGIN.15"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Work in the blueprint repository under the same estate laws",
+                      "id": "MKT.PLUGIN.17",
+                      "description": "A declared world of INFRA covers the estate repository and the blueprint repository alike",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PLUGIN.17"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Architect · 3 promises",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 3,
+                "text": "0/3",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Tell published bytes apart from bytes somebody is working on",
+                      "id": "MKT.PLUGIN.14",
+                      "description": "The version names what is published, and the count moves after a release rather than before",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PLUGIN.14"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Read one description saying in full what the plugin carries",
+                      "id": "MKT.PLUGIN.18",
+                      "description": "The manifest description is matched against the work at hand, and it is the current side wherever the marketplace entry disagrees",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PLUGIN.18"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Find no agent brief here and know the absence is deliberate",
+                      "id": "MKT.PLUGIN.19",
+                      "description": "This plugin ships no agents/ folder, and nothing stands in its place",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PLUGIN.19"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Partner / integrator · 1 promise",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 1,
+                "text": "0/1",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Have the estate plugin loaded without naming it anywhere",
+                      "id": "MKT.PLUGIN.16",
+                      "description": "The repository's own declared world decides the set, and a workspace types no plugin name",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PLUGIN.16"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "hooks",
+        "level": 2,
+        "text": "Hooks"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these promises is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Hooks",
+            "href": "page:INFRA_HOOKS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "ACCORDION",
+        "isBordered": true,
+        "isMultiple": true,
+        "size": "MD",
+        "items": [
+          {
+            "title": "DevOps / SRE · 4 promises",
+            "isOpen": true,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 4,
+                "text": "0/4",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Pay nothing for a call that is not a write",
+                      "id": "MKT.HOOKS.22",
+                      "description": "The matcher narrows the moment before the command runs, so no process starts for a read or a search",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.22"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Change what a rule refuses without reinstalling the plugin",
+                      "id": "MKT.HOOKS.24",
+                      "description": "The wiring names a script, and an edit to that script is live on its next run",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.24"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be refused an organization declaration whose names break the rule",
+                      "id": "MKT.HOOKS.399",
+                      "description": "Organization-names refuses a declaration whose org is not a token or whose name repeats the token, and names the token form (RULE.ESTATE.ORGANIZATION.001)",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.399"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be refused a published estate key that carries the reading module",
+                      "id": "MKT.HOOKS.400",
+                      "description": "Published-keys refuses a published estate key that carries the module of the code that reads it, and names the key without the module (RULE.SUPPORT.INFRA.111)",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.400"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "DevSecOps / Security · 2 promises",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 2,
+                "text": "0/2",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Have every write and every edit read before it lands",
+                      "id": "MKT.HOOKS.21",
+                      "description": "One entry at the moment before a call runs, which is the only moment a call can still be refused",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.21"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be sure a slow first run is not quietly given up on",
+                      "id": "MKT.HOOKS.26",
+                      "description": "The declared allowance covers a run that imports each cloud's validators before it answers",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.26"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Partner / integrator · 1 promise",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 1,
+                "text": "0/1",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Run the same wiring wherever the plugin was installed",
+                      "id": "MKT.HOOKS.23",
+                      "description": "The command is written against the plugin root rather than against any checkout",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.23"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Architect · 1 promise",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 1,
+                "text": "0/1",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Find when a refusal fires in one file and what it says in another",
+                      "id": "MKT.HOOKS.25",
+                      "description": "Hooks/ holds the wiring alone, and code sits under scripts/",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.25"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "skills",
+        "level": 2,
+        "text": "Skills"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these promises is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Skills",
+            "href": "page:INFRA_SKILLS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "ACCORDION",
+        "isBordered": true,
+        "isMultiple": true,
+        "size": "MD",
+        "items": [
+          {
+            "title": "DevOps / SRE · 4 promises",
+            "isOpen": true,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 4,
+                "text": "0/4",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Change what the estate is and read it as one line per choice",
+                      "id": "MKT.SKILLS.17",
+                      "description": "The manifest is edited and validated, and the difference is shown in that shape",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SKILLS.17"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Read what a change would render before anybody approves it",
+                      "id": "MKT.SKILLS.19",
+                      "description": "The review states what a rendering must name and what it must never contain",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SKILLS.19"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Author a module from the first scaffold to the pin flip in one walk",
+                      "id": "MKT.SKILLS.21",
+                      "description": "One file covers scaffolding, rendering, proving, releasing and repointing the consumer",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SKILLS.21"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Keep a package version in one place",
+                      "id": "MKT.SKILLS.22",
+                      "description": "The version is a reviewed edit to the package manifest, and the release command does the rest",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SKILLS.22"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Architect · 3 promises",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 3,
+                "text": "0/3",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Send an authoring ask to the authoring skill rather than the declaring one",
+                      "id": "MKT.SKILLS.18",
+                      "description": "Each description names its neighbours, so a wrong ask lands in the right folder",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SKILLS.18"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Learn that a networked vendor is not a module before building one",
+                      "id": "MKT.SKILLS.20",
+                      "description": "The authoring skill rules the networked case out in the sentence a session matches against",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SKILLS.20"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Read one walk whichever cloud the estate runs on",
+                      "id": "MKT.SKILLS.24",
+                      "description": "No skill here loads a per-cloud procedure, because the cloud does not change what an author writes",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SKILLS.24"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "DevSecOps / Security · 1 promise",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 1,
+                "text": "0/1",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Be sure no skill here changes a cloud on its own",
+                      "id": "MKT.SKILLS.23",
+                      "description": "Each skill names the tool's command that does, and restates the caution rather than working around it",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SKILLS.23"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "scripts",
+        "level": 2,
+        "text": "Scripts"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these promises is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Scripts",
+            "href": "page:INFRA_SCRIPTS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "ACCORDION",
+        "isBordered": true,
+        "isMultiple": true,
+        "size": "MD",
+        "items": [
+          {
+            "title": "DevOps / SRE · 8 promises",
+            "isOpen": true,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 8,
+                "text": "0/8",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Keep working when the gate cannot read its input",
+                      "id": "MKT.SCRIPTS.37",
+                      "description": "No parser, unreadable input or no file path all end in silence with the call allowed",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.37"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Edit a file that already carries a fault without being refused for it",
+                      "id": "MKT.SCRIPTS.38",
+                      "description": "The text this call would add is judged, rather than the file on disk",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.38"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be refused a hand edit under a build output folder",
+                      "id": "MKT.SCRIPTS.39",
+                      "description": "The path alone decides, before any text is read, and the message names the source folder",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.39"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Write a plain number without it being read as an account",
+                      "id": "MKT.SCRIPTS.40",
+                      "description": "A key spelled as an account identifier is needed; a loose number is left alone",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.40"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Reference a credential by variable rather than pinning one",
+                      "id": "MKT.SCRIPTS.41",
+                      "description": "A quoted literal of real length on a credential-named key is refused; a reference is not",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.41"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Spell a provider region in the entry that sanctions it",
+                      "id": "MKT.SCRIPTS.42",
+                      "description": "The sanctioned homes are removed from the text first, and only the remainder is searched",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.42"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Keep the remaining rules when one of them throws",
+                      "id": "MKT.SCRIPTS.44",
+                      "description": "Each rule is asked on its own and a fault is skipped, so a single fault cannot take the chain down",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.44"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Write the one sanctioned test ARN without being denied",
+                      "id": "MKT.SCRIPTS.62",
+                      "description": "An ARN naming the placeholder account 000000000000 is allowed only inside a .tftest.hcl file; the same ARN elsewhere, or any other account inside a test file, is denied — proven in tests/unit/scripts/lib/laws/t-estate.mjs",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.62"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "DevSecOps / Security · 3 promises",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 3,
+                "text": "0/3",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Have an estate leak caught before the file exists",
+                      "id": "MKT.SCRIPTS.36",
+                      "description": "The write is refused at the moment it would land, with the law named in the message",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.36"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "See the run end cleanly whatever it decided",
+                      "id": "MKT.SCRIPTS.43",
+                      "description": "A refusal is the printed decision, and every path exits zero",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.43"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be caught spelling one cloud's region while the declaration names another",
+                      "id": "MKT.SCRIPTS.46",
+                      "description": "Every cloud's validators run rather than only the declared one's",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.46"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Architect · 1 promise",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 1,
+                "text": "0/1",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Add a cloud without editing the gate",
+                      "id": "MKT.SCRIPTS.45",
+                      "description": "The gate reads which provider folders exist rather than naming any cloud",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.45"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Partner / integrator · 1 promise",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 1,
+                "text": "0/1",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Install this plugin on its own and still have the gate work",
+                      "id": "MKT.SCRIPTS.47",
+                      "description": "The event and timing helpers are this plugin's own copies, so nothing is resolved out of a sibling",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.47"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Quality engineer · 1 promise",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 1,
+                "text": "0/1",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Be refused at write time for filing a test under the wrong tier folder",
+                      "id": "MKT.SCRIPTS.61",
+                      "description": "A case-like file outside the tier folder its extension belongs to is denied, naming the tier it should sit under — proven in tests/unit/scripts/lib/t-test-tree-shape.mjs",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.61"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "refs",
+        "level": 2,
+        "text": "Refs"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these promises is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Refs",
+            "href": "page:INFRA_REFS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "ACCORDION",
+        "isBordered": true,
+        "isMultiple": true,
+        "size": "MD",
+        "items": [
+          {
+            "title": "DevOps / SRE · 3 promises",
+            "isOpen": true,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 3,
+                "text": "0/3",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Reach the reasoning one hop from a refusal",
+                      "id": "MKT.REFS.18",
+                      "description": "Every refusal message points at the laws card, and each law states its own defect",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.REFS.18"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Resolve a node from where you are standing rather than from a folder name",
+                      "id": "MKT.REFS.19",
+                      "description": "The manifests card names which file answers which question, and carries the path locator",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.REFS.19"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Diagnose a layer that will not start from the order alone",
+                      "id": "MKT.REFS.20",
+                      "description": "The card lists the layer nouns, gives each the same commands, and states the order",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.REFS.20"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Partner / integrator · 2 promises",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 2,
+                "text": "0/2",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Read the estate's whole vocabulary with no book checkout",
+                      "id": "MKT.REFS.17",
+                      "description": "Each card restates its subject in full and cites the book by name",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.REFS.17"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Look up what one cloud calls something without leaving the refs tree",
+                      "id": "MKT.REFS.24",
+                      "description": "Each cloud's words are restated subject by subject, whether or not any code reads them",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.REFS.24"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Architect · 1 promise",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 1,
+                "text": "0/1",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Compose a resource name from coordinates rather than from a label",
+                      "id": "MKT.REFS.21",
+                      "description": "The naming card gives the grammar and the closed vocabulary each part is drawn from",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.REFS.21"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "DevSecOps / Security · 1 promise",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 1,
+                "text": "0/1",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Read a public card and find no real coordinate in it",
+                      "id": "MKT.REFS.22",
+                      "description": "Every example uses one invented platform, and the sample exists for no other purpose",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.REFS.22"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Editor · 1 promise",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 1,
+                "text": "0/1",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Be told when a card has fallen behind the book",
+                      "id": "MKT.REFS.23",
+                      "description": "Each card carries a stamp, and the drift run re-reads the sections it names",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.REFS.23"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "providers",
+        "level": 2,
+        "text": "Providers"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these promises is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Providers",
+            "href": "page:INFRA_PROVIDERS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "ACCORDION",
+        "isBordered": true,
+        "isMultiple": true,
+        "size": "MD",
+        "items": [
+          {
+            "title": "Architect · 3 promises",
+            "isOpen": true,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 3,
+                "text": "0/3",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Admit a cloud by adding a folder",
+                      "id": "MKT.PROVIDERS.20",
+                      "description": "The folder is the whole registration, and no gate, import list or manifest is edited",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PROVIDERS.20"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Read a rule once rather than once per cloud",
+                      "id": "MKT.PROVIDERS.22",
+                      "description": "The judgement is shared and written as a factory each cloud feeds its own patterns to",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PROVIDERS.22"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Find no skill discovered inside a provider folder",
+                      "id": "MKT.PROVIDERS.27",
+                      "description": "A provider folder holds the material a gate runs and never a skill of its own",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PROVIDERS.27"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "DevOps / SRE · 3 promises",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 3,
+                "text": "0/3",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Find one cloud's own spellings only inside that cloud's folder",
+                      "id": "MKT.PROVIDERS.21",
+                      "description": "Each validator carries its own region and instance-class patterns and nothing else does",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PROVIDERS.21"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Learn one walk rather than one per cloud",
+                      "id": "MKT.PROVIDERS.23",
+                      "description": "No cloud here carries a skills half, because the cloud does not change the authoring stack",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PROVIDERS.23"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Ship a validator for one subject and not another",
+                      "id": "MKT.PROVIDERS.26",
+                      "description": "A subject a cloud has no file for simply does not run for that cloud",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PROVIDERS.26"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Partner / integrator · 2 promises",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 2,
+                "text": "0/2",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Tell a cloud with no write-time check from one that has one",
+                      "id": "MKT.PROVIDERS.24",
+                      "description": "A cloud with no validator has no folder, and nothing stands in its place",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PROVIDERS.24"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Look up a cloud's words even where no code reads them",
+                      "id": "MKT.PROVIDERS.25",
+                      "description": "The vocabulary is restated in the refs tree, because a name is a fact rather than a parse",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.PROVIDERS.25"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "tests",
+        "level": 2,
+        "text": "Tests"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The model behind these promises is "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Tests",
+            "href": "page:INFRA_TESTS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "ACCORDION",
+        "isBordered": true,
+        "isMultiple": true,
+        "size": "MD",
+        "items": [
+          {
+            "title": "Quality engineer · 6 promises",
+            "isOpen": true,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 6,
+                "text": "0/6",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Run every suite the tree holds with one command",
+                      "id": "MKT.TESTS.18",
+                      "description": "The runner walks the whole tree and reports each suite it found, with a count of cases",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.TESTS.18"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Move a source file and find its proof at the matching path",
+                      "id": "MKT.TESTS.19",
+                      "description": "A suite sits under the tier and then at its source's own path",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.TESTS.19"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Trust the run rather than the summary line it printed",
+                      "id": "MKT.TESTS.20",
+                      "description": "Each suite's exit code is the verdict, and the printed line supplies only the count",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.TESTS.20"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Move the suites without breaking them",
+                      "id": "MKT.TESTS.22",
+                      "description": "Nothing counts folders: the harness finds the plugin root once and the runner walks",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.TESTS.22"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Know a rule is conservative rather than merely working",
+                      "id": "MKT.TESTS.24",
+                      "description": "Each rule is asserted against what it must refuse and against what it must let through",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.TESTS.24"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Find no tier standing empty to look complete",
+                      "id": "MKT.TESTS.25",
+                      "description": "A tier nothing runs at has no folder, and neither does a fixture step nothing needs",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.TESTS.25"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "DevOps / SRE · 1 promise",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 1,
+                "text": "0/1",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Read a run without a fixture's own warnings in it",
+                      "id": "MKT.TESTS.21",
+                      "description": "Standard error is discarded rather than inherited, so a fixture's findings stay out of the summary",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.TESTS.21"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "DevSecOps / Security · 1 promise",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "SHOWN",
+                "value": 0,
+                "max": 1,
+                "text": "0/1",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Catch a rule that refuses for the wrong reason",
+                      "id": "MKT.TESTS.23",
+                      "description": "A case states a fragment the refusal must carry, not only that something was refused",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.TESTS.23"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

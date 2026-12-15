@@ -2,12 +2,19 @@
   "code": "INFRA_REFS",
   "slug": "refs",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Refs",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
   "language": "en-US",
   "title": "Refs",
-  "description": "Refs is where the estate's own vocabulary — the words for the infrastructure a product runs on — is restated in full, as cards, for a reader who may never open the foundation book.",
+  "description": "This domain's own words, explained for a reader who has never opened the book.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 6,
   "keywords": [
     "card",
     "manifest",
@@ -16,26 +23,21 @@
     "laws",
     "grammar"
   ],
-  "subtitle": "This domain's own words, explained for a reader who has never opened the book.",
-  "readers": [
-    "DevOps / SRE",
-    "Architect"
-  ],
+  "summary": "Refs is where the estate's own vocabulary — the words for the infrastructure a product runs on — is restated in full, as cards, for a reader who may never open the foundation book.",
   "lenses": [
     "INFRA",
     "ARCHITECT"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/05-refs.md",
-      "seen": "cd7b1057629d241e20e48283fe4f973be9fbbceb"
+      "seen": "8f8b3a3f1ecd767ca5a83ae5056b18bf5b3d09d3"
     },
     {
       "path": "docs/03-behaviors/04-infra/05-refs.md",
-      "seen": "60be5f295985b4af8105828af756e9847cc5d365"
+      "seen": "d1c1af256adb596ea3f2aeb2fdcb7d5a12aeec5e"
     }
   ],
   "body": {
@@ -103,22 +105,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "a card"
+              "text": "a card",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-card"
             },
             {
               "textParts": [
@@ -126,15 +131,22 @@
                   "mtype": "CODE",
                   "text": "refs/support/infra/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one markdown file restating one subject of the estate model, in full, under a stamp"
+              "text": "one markdown file restating one subject of the estate model, in full, under a stamp",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the manifests"
+              "text": "the manifests",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-manifests"
             },
             {
               "textParts": [
@@ -150,59 +162,94 @@
                   "mtype": "CODE",
                   "text": "spinfrapkg.json"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the files that mark an estate node and name what kind it is"
+              "text": "the files that mark an estate node and name what kind it is",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the path locator"
+              "text": "the path locator",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-path-locator"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "how a node is resolved from wherever you are standing, rather than guessed from a folder name"
+              "text": "how a node is resolved from wherever you are standing, rather than guessed from a folder name",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a layer"
+              "text": "a layer",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-layer"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one band of the estate, with the same commands as every other and a fixed place in the order"
+              "text": "one band of the estate, with the same commands as every other and a fixed place in the order",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a coordinate"
+              "text": "a coordinate",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-coordinate"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one part a resource name is composed from, drawn from a closed vocabulary"
+              "text": "one part a resource name is composed from, drawn from a closed vocabulary",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a law"
+              "text": "a law",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-law"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one thing a declaration must never do, written with the checkable defect it names"
+              "text": "one thing a declaration must never do, written with the checkable defect it names",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a cloud's vocabulary"
+              "text": "a cloud's vocabulary",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-cloud-s-vocabulary"
             },
             {
               "textParts": [
@@ -210,13 +257,18 @@
                   "mtype": "CODE",
                   "text": "refs/support/infra/providers/<cloud>/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what that cloud calls the things the model names, restated subject by subject"
+              "text": "what that cloud calls the things the model names, restated subject by subject",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -273,7 +325,7 @@
             }
           ]
         },
-        "url": "assets/figures/infra_refs/fig-1.svg"
+        "url": "assets/figures/9bf4e3d0489ede2d.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -400,25 +452,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the subjects restated here, and that every value in them is grammar rather than a real one"
+              "text": "the subjects restated here, and that every value in them is grammar rather than a real one",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the block, the stamp, the hash and the drift comparison"
+              "text": "the block, the stamp, the hash and the drift comparison",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -427,15 +483,21 @@
                   "text": "Refs",
                   "href": "page:DEVEX_REFS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a cloud's vocabulary is restated as a fact"
+              "text": "that a cloud's vocabulary is restated as a fact",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the code that parses one cloud's text at write time"
+              "text": "the code that parses one cloud's text at write time",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -444,15 +506,21 @@
                   "text": "Providers",
                   "href": "page:INFRA_PROVIDERS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a refusal's reasoning is one hop from the refusal"
+              "text": "that a refusal's reasoning is one hop from the refusal",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what is refused at the moment an estate file is written"
+              "text": "what is refused at the moment an estate file is written",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -461,15 +529,21 @@
                   "text": "Scripts",
                   "href": "page:INFRA_SCRIPTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a card holds the words a skill uses"
+              "text": "that a card holds the words a skill uses",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the skills themselves, and the walk each one sequences"
+              "text": "the skills themselves, and the walk each one sequences",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -478,10 +552,13 @@
                   "text": "Skills",
                   "href": "page:INFRA_SKILLS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -493,40 +570,53 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "a card is a restatement, carrying its sources and adding no rule"
+              "text": "a card is a restatement, carrying its sources and adding no rule",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "which manifest declares which kind of estate node, which the manifest card restates"
+              "text": "which manifest declares which kind of estate node, which the manifest card restates",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a card carries rules it does not own and adds none"
+              "text": "a card carries rules it does not own and adds none",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -535,218 +625,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "spn-devex restates check"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 8 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-infra behaviours",
-            "href": "/infra/behaviours#refs"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "read the estate's whole vocabulary with no book checkout",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each card restates its subject in full and cites the book by name",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "reach the reasoning one hop from a refusal",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Every refusal message points at the laws card, and each law states its own defect",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "resolve a node from where you are standing rather than from a folder name",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The manifests card names which file answers which question, and carries the path locator",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "diagnose a layer that will not start from the order alone",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The card lists the layer nouns, gives each the same commands, and states the order",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "compose a resource name from coordinates rather than from a label",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The naming card gives the grammar and the closed vocabulary each part is drawn from",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevSecOps / Security",
-              "facts": []
-            },
-            {
-              "text": "read a public card and find no real coordinate in it",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Every example uses one invented platform, and the sample exists for no other purpose",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Editor",
-              "facts": []
-            },
-            {
-              "text": "be told when a card has fallen behind the book",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each card carries a stamp, and the drift run re-reads the sections it names",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "look up what one cloud calls something without leaving the refs tree",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each cloud's words are restated subject by subject, whether or not any code reads them",
-              "facts": []
-            }
-          ]
-        ]
+        "code": "spn-devex restates check",
+        "marks": []
       }
     ]
   }

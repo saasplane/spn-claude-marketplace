@@ -1,14 +1,20 @@
 {
-  "editedByHand": true,
   "code": "SURFACE_SKILLS",
   "slug": "skills",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Skills",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
   "language": "en-US",
   "title": "Skills",
-  "description": "A skill belongs to this domain when it describes work on what a person sees and touches before any code is written, which today is one skill: design.",
+  "description": "The command a page, a flow or a mock is asked for, in one folder.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 5,
   "keywords": [
     "skill",
     "design",
@@ -17,26 +23,21 @@
     "figma",
     "stage"
   ],
-  "subtitle": "The command a page, a flow or a mock is asked for, in one folder.",
-  "readers": [
-    "UX designer",
-    "Web developer"
-  ],
+  "summary": "A skill belongs to this domain when it describes work on what a person sees and touches before any code is written, which today is one skill: design.",
   "lenses": [
     "UX",
     "WEB_DEV"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/03-skills.md",
-      "seen": "992e2c83c074bf0ba101ac428f90bc8555dde970"
+      "seen": "3c5941c896b67058db836f1778386a126320b694"
     },
     {
       "path": "docs/03-behaviors/02-surface/03-skills.md",
-      "seen": "d74055ce21469c9320aa21ce4e38c2c459e91697"
+      "seen": "f02af55359f22c61fde5dd6129fa298a1e64c5fc"
     }
   ],
   "body": {
@@ -117,9 +118,40 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"chain\",\n  \"title\": \"The order the design skill decides a page in\",\n  \"caption\": \"The blocks come last: each step is decided before the one after it.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the person\" },\n    { \"id\": \"b\", \"label\": \"the flow\" },\n    { \"id\": \"c\", \"label\": \"the pattern\" },\n    { \"id\": \"d\", \"label\": \"the panels\" },\n    { \"id\": \"e\", \"label\": \"the tasks\" },\n    { \"id\": \"f\", \"label\": \"the blocks\", \"em\": true }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "CHAIN",
+          "title": "The order the design skill decides a page in",
+          "caption": "The blocks come last: each step is decided before the one after it.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "the person"
+            },
+            {
+              "id": "b",
+              "label": "the flow"
+            },
+            {
+              "id": "c",
+              "label": "the pattern"
+            },
+            {
+              "id": "d",
+              "label": "the panels"
+            },
+            {
+              "id": "e",
+              "label": "the tasks"
+            },
+            {
+              "id": "f",
+              "label": "the blocks",
+              "em": true
+            }
+          ]
+        },
+        "url": "assets/figures/5f2d9d458623b9c5.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -148,22 +180,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "a skill"
+              "text": "a skill",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-skill"
             },
             {
               "textParts": [
@@ -171,7 +206,9 @@
                   "mtype": "CODE",
                   "text": "SKILL.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -187,12 +224,17 @@
                   "mtype": "TEXT",
                   "text": ", named for a command of the group this domain answers to"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the value"
+              "text": "the value",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-value"
             },
             {
               "textParts": [
@@ -200,31 +242,45 @@
                   "mtype": "CODE",
                   "text": "SURFACE_{SKILL}"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the name the enum carries for that folder, its domain prefix derived from the plugin's own claim"
+              "text": "the name the enum carries for that folder, its domain prefix derived from the plugin's own claim",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the stage"
+              "text": "the stage",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-stage"
             },
             {
               "textParts": [
                 {
                   "mtype": "CODE",
-                  "text": "—"
+                  "text": "RULE.DEVEX.AGENT.017"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the one stage a skill serves, which is what makes the applicable standards derivable from the skill that was invoked"
+              "text": "the one stage a skill serves, which is what makes the applicable standards derivable from the skill that was invoked",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a step"
+              "text": "a step",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-step"
             },
             {
               "textParts": [
@@ -232,24 +288,36 @@
                   "mtype": "CODE",
                   "text": "steps/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one file of a longer walk, read only when the skill's own router names it"
+              "text": "one file of a longer walk, read only when the skill's own router names it",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a tree"
+              "text": "a tree",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-tree"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one page as every block by the name the book gives it, with its props, in the order the decisions were taken"
+              "text": "one page as every block by the name the book gives it, with its props, in the order the decisions were taken",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -262,9 +330,51 @@
         "text": "The ask is matched to the skill, the skill orders the decisions and reads the refs for each, and the Figma steps load only where the window holds the connector."
       },
       {
-        "mtype": "CODE",
-        "language": "dg",
-        "code": "{ \"kind\": \"map\",\n  \"caption\": \"The tree is complete without Figma: the drawing steps are read only where the window can draw.\",\n  \"boxes\": [\n    { \"id\": \"a\", \"label\": \"the ask\", \"note\": \"design, lay out or draw a page, a screen or a flow\" },\n    { \"id\": \"b\", \"label\": \"the skill\", \"note\": \"design — the order of decisions and the form of the result\" },\n    { \"id\": \"c\", \"label\": \"the refs\", \"note\": \"standards, patterns and names, read where each decision needs them\" },\n    { \"id\": \"d\", \"label\": \"the steps\", \"note\": \"draw and change-library, read only with the Figma connector\" }\n  ],\n  \"links\": [\n    { \"from\": \"a\", \"to\": \"b\", \"label\": \"matched to\" },\n    { \"from\": \"b\", \"to\": \"c\", \"label\": \"reads\" },\n    { \"from\": \"b\", \"to\": \"d\", \"label\": \"reaches\" }\n  ] }"
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "MAP",
+          "caption": "The tree is complete without Figma: the drawing steps are read only where the window can draw.",
+          "boxes": [
+            {
+              "id": "a",
+              "label": "the ask",
+              "note": "design, lay out or draw a page, a screen or a flow"
+            },
+            {
+              "id": "b",
+              "label": "the skill",
+              "note": "design — the order of decisions and the form of the result"
+            },
+            {
+              "id": "c",
+              "label": "the refs",
+              "note": "standards, patterns and names, read where each decision needs them"
+            },
+            {
+              "id": "d",
+              "label": "the steps",
+              "note": "draw and change-library, read only with the Figma connector"
+            }
+          ],
+          "links": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "matched to"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "reads"
+            },
+            {
+              "from": "b",
+              "to": "d",
+              "label": "reaches"
+            }
+          ]
+        },
+        "url": "assets/figures/530ca56613f25ec1.svg"
       },
       {
         "mtype": "HEADING",
@@ -427,25 +537,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the skill this domain answers to, the order of its decisions, and the steps it reads only with the connector"
+              "text": "the skill this domain answers to, the order of its decisions, and the steps it reads only with the connector",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the frontmatter, the listing, the matching and the step mechanism"
+              "text": "the frontmatter, the listing, the matching and the step mechanism",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -454,15 +568,21 @@
                   "text": "The Skill",
                   "href": "page:DEVEX_SKILLS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that the skill gives a page as a tree and writes no code"
+              "text": "that the skill gives a page as a tree and writes no code",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the screen's code, and the steps of the build"
+              "text": "the screen's code, and the steps of the build",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -471,15 +591,21 @@
                   "text": "Skills",
                   "href": "page:APPS_SKILLS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a window with no connector still gets the tree"
+              "text": "that a window with no connector still gets the tree",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what the connector accepts"
+              "text": "what the connector accepts",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -488,10 +614,13 @@
                   "text": "Hooks",
                   "href": "page:SURFACE_HOOKS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -503,44 +632,73 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.AGENT.025"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one folder per skill value and one value per folder, the prefix derived from the shipping plugin's own claim"
+              "text": "one folder per skill value and one value per folder, the prefix derived from the shipping plugin's own claim",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.AGENT.017"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "each skill declares the one stage it serves, so the standards that apply are derivable from the skill"
+              "text": "each skill declares the one stage it serves, so the standards that apply are derivable from the skill",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.AGENT.080"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -556,21 +714,36 @@
                   "mtype": "TEXT",
                   "text": ", which serves the ideate stage and gives a page as a tree of named blocks"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.WORKSPACE.118"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a skill that carries a rule it does not own is a restatement, and says so under a stamp"
+              "text": "a skill that carries a rule it does not own is a restatement, and says so under a stamp",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -588,16 +761,23 @@
                   "mtype": "TEXT",
                   "text": " § When an edit becomes behaviour"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a skill edit is loadable only after an install and a fresh window"
+              "text": "a skill edit is loadable only after an install and a fresh window",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -606,134 +786,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "spn-devex restates check"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 3 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-surface behaviours",
-            "href": "/surface/behaviours#skills"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "design a page before its code is written",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The design skill serves the ideate stage, and states the page as a tree of named blocks with their props",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "get the design of a page in a window that holds no Figma connector",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The skill reads its steps, "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "draw"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "change-library"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", only where the window holds the connector and the work reaches them"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "design from the plugin alone",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The skill names the refs and the specs this plugin carries, and asks for no copy of the book",
-              "facts": []
-            }
-          ]
-        ]
+        "code": "spn-devex restates check",
+        "marks": []
       }
     ]
   }

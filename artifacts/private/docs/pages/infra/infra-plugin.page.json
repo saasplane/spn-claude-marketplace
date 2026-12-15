@@ -2,12 +2,19 @@
   "code": "INFRA_PLUGIN",
   "slug": "plugin",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Plugin",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
   "language": "en-US",
   "title": "Plugin",
-  "description": "This plugin carries this repository's estate standard — the rules for the infrastructure a product runs on — into a session that is working on one, in one folder.",
+  "description": "The one folder that carries this repository's infrastructure rules into a working session.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 6,
   "keywords": [
     "plugin",
     "manifest",
@@ -16,26 +23,21 @@
     "description",
     "INFRA"
   ],
-  "subtitle": "The one folder that carries this repository's infrastructure rules into a working session.",
-  "readers": [
-    "DevOps / SRE",
-    "Architect"
-  ],
+  "summary": "This plugin carries this repository's estate standard — the rules for the infrastructure a product runs on — into a session that is working on one, in one folder.",
   "lenses": [
     "INFRA",
     "ARCHITECT"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/01-plugin.md",
-      "seen": "923bbd8dbfd12e177d25987a866a935d90c7c430"
+      "seen": "69c903e3b3f235666e29e06f91d56da03d3079a3"
     },
     {
       "path": "docs/03-behaviors/04-infra/01-plugin.md",
-      "seen": "31610d4d853d1c45fc57a9e089471e5b8e8c8bc1"
+      "seen": "e5d254143a871b29518b59f5f593b9e3cd2d0e6d"
     }
   ],
   "body": {
@@ -124,22 +126,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "the manifest"
+              "text": "the manifest",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-manifest"
             },
             {
               "textParts": [
@@ -147,7 +152,9 @@
                   "mtype": "CODE",
                   "text": "plugin.json"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -159,12 +166,17 @@
                   "mtype": "TEXT",
                   "text": " inside this plugin's own folder, carrying its name, version, description and author"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the name"
+              "text": "the name",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-name"
             },
             {
               "textParts": [
@@ -172,15 +184,22 @@
                   "mtype": "CODE",
                   "text": "spn-infra"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what the marketplace entry and every install refer to this folder by"
+              "text": "what the marketplace entry and every install refer to this folder by",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the description"
+              "text": "the description",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-description"
             },
             {
               "textParts": [
@@ -188,15 +207,22 @@
                   "mtype": "CODE",
                   "text": "description"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the sentence a session matches the work at hand against; it decides whether this plugin is loaded"
+              "text": "the sentence a session matches the work at hand against; it decides whether this plugin is loaded",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the version"
+              "text": "the version",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-version"
             },
             {
               "textParts": [
@@ -204,15 +230,22 @@
                   "mtype": "CODE",
                   "text": "version"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "which published bytes a session is reading, shared with the other three plugins"
+              "text": "which published bytes a session is reading, shared with the other three plugins",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "an INFRA repository"
+              "text": "an INFRA repository",
+              "facts": [],
+              "blocks": [],
+              "id": "term-an-infra-repository"
             },
             {
               "textParts": [
@@ -220,7 +253,9 @@
                   "mtype": "CODE",
                   "text": "sprepo.json"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -236,12 +271,17 @@
                   "mtype": "TEXT",
                   "text": " — the estate repository, and the blueprint repository beside it"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the plugin root"
+              "text": "the plugin root",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-plugin-root"
             },
             {
               "textParts": [
@@ -249,13 +289,18 @@
                   "mtype": "CODE",
                   "text": "CLAUDE_PLUGIN_ROOT"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the installed copy a session reads, and the base every wired command is written against"
+              "text": "the installed copy a session reads, and the base every wired command is written against",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -333,7 +378,7 @@
             }
           ]
         },
-        "url": "assets/figures/infra_plugin/fig-1.svg"
+        "url": "assets/figures/caec9126e1c35409.svg"
       },
       {
         "mtype": "HEADING",
@@ -465,9 +510,33 @@
         ]
       },
       {
-        "mtype": "CODE",
-        "language": "tree",
-        "code": "hooks/\nskills/\nscripts/\nrefs/\nproviders/\ntests/"
+        "mtype": "TREE",
+        "nodes": [
+          {
+            "name": "hooks/",
+            "children": []
+          },
+          {
+            "name": "skills/",
+            "children": []
+          },
+          {
+            "name": "scripts/",
+            "children": []
+          },
+          {
+            "name": "refs/",
+            "children": []
+          },
+          {
+            "name": "providers/",
+            "children": []
+          },
+          {
+            "name": "tests/",
+            "children": []
+          }
+        ]
       },
       {
         "mtype": "PARAGRAPH",
@@ -528,15 +597,15 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
@@ -552,10 +621,14 @@
                   "mtype": "CODE",
                   "text": "INFRA"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the shape of a manifest, a marketplace entry, and what an installed copy is"
+              "text": "the shape of a manifest, a marketplace entry, and what an installed copy is",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -564,15 +637,21 @@
                   "text": "The Plugin",
                   "href": "page:DEVEX_PLUGIN"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that the version is the set's and moves after a release"
+              "text": "that the version is the set's and moves after a release",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "which moments this plugin wires, and what the wiring declares"
+              "text": "which moments this plugin wires, and what the wiring declares",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -581,7 +660,9 @@
                   "text": "Hooks",
                   "href": "page:INFRA_HOOKS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -599,10 +680,14 @@
                   "mtype": "TEXT",
                   "text": " folder is shipped"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what the folders it does ship hold"
+              "text": "what the folders it does ship hold",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -647,10 +732,13 @@
                   "text": "Tests",
                   "href": "page:INFRA_TESTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -662,39 +750,56 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "—"
+              "text": "DEC.CLAUDE_MARKETPLACE.DEVEX.006",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the manifest is the current description, and a marketplace entry disagreeing with it is the stale side"
+              "text": "the manifest is the current description, and a marketplace entry disagreeing with it is the stale side",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.WORKSPACE.176"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a repository answers to the world it declares, which is what decides this plugin is loaded at all"
+              "text": "a repository answers to the world it declares, which is what decides this plugin is loaded at all",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -712,13 +817,19 @@
                   "mtype": "TEXT",
                   "text": " § The set a repo gets is derived from its own claim"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a workspace never types a plugin name; the set comes from the consuming repository's own manifest"
+              "text": "a workspace never types a plugin name; the set comes from the consuming repository's own manifest",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -732,16 +843,23 @@
                   "mtype": "CODE",
                   "text": "04-plugins/02-shape.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "source beside a committed build, one command entry, a shared folder never installed on its own"
+              "text": "source beside a committed build, one command entry, a shared folder never installed on its own",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -750,223 +868,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "spn-devex plugin partner check"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 7 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-infra behaviours",
-            "href": "/infra/behaviours#plugin"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "read one number and know whether the whole set is current",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The four plugins carry the same version, and a release moves all four whether or not each one changed",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "tell published bytes apart from bytes somebody is working on",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The version names what is published, and the count moves after a release rather than before",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "find a stale installed copy instead of running it unknowingly",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A cache directory is keyed by version, so bytes edited without an increment are findable",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "have the estate plugin loaded without naming it anywhere",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The repository's own declared world decides the set, and a workspace types no plugin name",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "work in the blueprint repository under the same estate laws",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "A declared world of "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "INFRA"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " covers the estate repository and the blueprint repository alike"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "read one description saying in full what the plugin carries",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The manifest description is matched against the work at hand, and it is the current side wherever the marketplace entry disagrees",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "find no agent brief here and know the absence is deliberate",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "This plugin ships no "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "agents/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " folder, and nothing stands in its place"
-                }
-              ],
-              "facts": []
-            }
-          ]
-        ]
+        "code": "spn-devex plugin partner check",
+        "marks": []
       }
     ]
   }

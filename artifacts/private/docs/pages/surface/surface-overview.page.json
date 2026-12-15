@@ -2,26 +2,30 @@
   "code": "SURFACE_OVERVIEW",
   "slug": "overview",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "spn-surface",
   "mtype": "OVERVIEW",
   "categoryCode": "SURFACE",
   "language": "en-US",
   "title": "spn-surface",
-  "description": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface refs, and the proof the plugin owes.",
+  "description": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface…",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 3,
   "keywords": [],
-  "readers": [
-    "UX designer",
-    "Web developer"
-  ],
+  "summary": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface refs, and the proof the plugin owes.",
   "lenses": [
     "UX",
     "WEB_DEV"
   ],
-  "fields": {},
+  "docStatus": "PLANNING",
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/README.md",
-      "seen": "8a16868db8013f94add100d8ae0ff591ba18a4cd"
+      "seen": "d03247817adba5357d812ac909f10fb42fd0efa2"
     }
   ],
   "body": {
@@ -35,134 +39,192 @@
         "text": "Each construct here is the Surface form of one in the core domain, so read its counterpart there first. The shape a check takes, what a skill is, and how a ref is stamped are all settled in the core domain and are not restated in this one."
       },
       {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The stack-agnostic plugin for what a person sees and touches.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " It holds the Surface refs (the standards of content and interaction, the patterns, the names, and the design system with its library and its delivery), the specs a page starts from, the "
+          },
+          {
+            "mtype": "CODE",
+            "text": "design"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " skill that states a page as a tree of named blocks, and the one guard that reads a script before the Figma connector runs it. A different act needs different instructions, and drawing a page is not wiring a web module, so it is a plugin of its own beside "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-apps"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "construct",
+            "title": "Construct"
+          },
+          {
+            "code": "what-it-is",
+            "title": "What it is"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "The Plugin",
+                  "href": "page:SURFACE_PLUGIN"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "This plugin is the one folder everything in the Surface domain ships from, and the folder an install copies whole.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Hooks",
+                  "href": "page:SURFACE_HOOKS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "This plugin wires exactly one moment of a session, the point where the Figma connector is about to run a script, and one tool, because its one rule is about what that script says.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Skills",
+                  "href": "page:SURFACE_SKILLS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "A skill belongs to this domain when it describes work on what a person sees and touches before any code is written, which today is one skill: design.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Scripts",
+                  "href": "page:SURFACE_SCRIPTS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Scripts holds everything this plugin executes, divided by what calls each file: the entry the wiring names, the check it asks, the command line a person types, and the libraries the others read from the shared support folder.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:SURFACE_REFS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Refs carries, inside this plugin, the Surface rules a partner needs but has no checkout to read: the standards, the patterns, the architecture of the design system, its library and its delivery, and the specs a page starts from.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Tests",
+                  "href": "page:SURFACE_TESTS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "This plugin ships a rule that runs on a person's design file, so it owes proof of its own: one tier, mirrored on its source, behind a runner that walks and judges on an exit code.",
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": []
+      },
+      {
         "mtype": "HEADING",
-        "id": "what-people-can-do",
+        "id": "surface",
         "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "LIST",
-        "marker": "BULLET",
-        "items": [
-          {
-            "textParts": [
-              {
-                "mtype": "LINK",
-                "text": "The Plugin",
-                "href": "/surface/plugin#what-people-can-do"
-              },
-              {
-                "mtype": "TEXT",
-                "text": ": 0 proven, 2 planned"
-              }
-            ],
-            "blocks": []
-          },
-          {
-            "textParts": [
-              {
-                "mtype": "LINK",
-                "text": "Hooks",
-                "href": "/surface/hooks#what-people-can-do"
-              },
-              {
-                "mtype": "TEXT",
-                "text": ": 0 proven, 8 planned"
-              }
-            ],
-            "blocks": []
-          },
-          {
-            "textParts": [
-              {
-                "mtype": "LINK",
-                "text": "Skills",
-                "href": "/surface/skills#what-people-can-do"
-              },
-              {
-                "mtype": "TEXT",
-                "text": ": 0 proven, 3 planned"
-              }
-            ],
-            "blocks": []
-          },
-          {
-            "textParts": [
-              {
-                "mtype": "LINK",
-                "text": "Scripts",
-                "href": "/surface/scripts#what-people-can-do"
-              },
-              {
-                "mtype": "TEXT",
-                "text": ": 0 proven, 63 planned"
-              }
-            ],
-            "blocks": []
-          },
-          {
-            "textParts": [
-              {
-                "mtype": "LINK",
-                "text": "Refs",
-                "href": "/surface/refs#what-people-can-do"
-              },
-              {
-                "mtype": "TEXT",
-                "text": ": 0 proven, 3 planned"
-              }
-            ],
-            "blocks": []
-          },
-          {
-            "textParts": [
-              {
-                "mtype": "LINK",
-                "text": "Tests",
-                "href": "/surface/tests#what-people-can-do"
-              },
-              {
-                "mtype": "TEXT",
-                "text": ": 0 proven, 2 planned"
-              }
-            ],
-            "blocks": []
-          }
-        ]
+        "text": "surface"
       },
       {
         "mtype": "PARAGRAPH",
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "0 proven, 81 planned in all. See every row, with its id, kind and tier, on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-surface behaviours",
-            "href": "page:SURFACE_BEHAVIOURS"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "The words this domain uses, one meaning each, are on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-surface glossary",
-            "href": "page:SURFACE_GLOSSARY"
+            "text": "It names no stack.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
           },
           {
             "mtype": "TEXT",
-            "text": " page."
+            "text": " What only a stack can say, how a block is built in TypeScript and where a web module's files sit, stays in "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-apps"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", and a Surface ref points at it by name."
           }
         ]
       }

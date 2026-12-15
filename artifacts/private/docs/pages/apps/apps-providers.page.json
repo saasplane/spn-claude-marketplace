@@ -2,12 +2,19 @@
   "code": "APPS_PROVIDERS",
   "slug": "providers",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Providers",
   "mtype": "SEAT",
   "categoryCode": "APPS",
   "language": "en-US",
   "title": "Providers",
-  "description": "Providers is the one folder in this plugin allowed to name a language, holding everything that varies with the language a project is written in, one folder per stack.",
+  "description": "The one folder where a language may be named at all.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 8,
   "keywords": [
     "provider",
     "instance",
@@ -16,26 +23,21 @@
     "subject",
     "private"
   ],
-  "subtitle": "The one folder where a language may be named at all.",
-  "readers": [
-    "Architect",
-    "Backend developer"
-  ],
+  "summary": "Providers is the one folder in this plugin allowed to name a language, holding everything that varies with the language a project is written in, one folder per stack.",
   "lenses": [
     "ARCHITECT",
     "SERVER_DEV"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/06-providers.md",
-      "seen": "d5c5248547059558abbb6a9942db528fe9877f12"
+      "seen": "33a562dd0d104104077fa4a7f03856d334059ad3"
     },
     {
       "path": "docs/03-behaviors/03-apps/06-providers.md",
-      "seen": "558825375509447e7128c5e721c9b8d5d72ec72f"
+      "seen": "f9f5d8db292580a663ce5bfa88adf74cd409db9c"
     }
   ],
   "body": {
@@ -108,22 +110,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "an instance"
+              "text": "an instance",
+              "facts": [],
+              "blocks": [],
+              "id": "term-an-instance"
             },
             {
               "textParts": [
@@ -131,15 +136,22 @@
                   "mtype": "CODE",
                   "text": "providers/<instance>/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one realization this plugin serves, which in this domain is a stack"
+              "text": "one realization this plugin serves, which in this domain is a stack",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the claim"
+              "text": "the claim",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-claim"
             },
             {
               "textParts": [
@@ -147,15 +159,22 @@
                   "mtype": "CODE",
                   "text": "config.stack"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what a repository declares about its own stack, and the only place a gate reads one from"
+              "text": "what a repository declares about its own stack, and the only place a gate reads one from",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the skills half"
+              "text": "the skills half",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-skills-half"
             },
             {
               "textParts": [
@@ -163,15 +182,22 @@
                   "mtype": "CODE",
                   "text": "providers/<stack>/skills/<skill>/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the procedure a skill loads once it has resolved which stack it is standing in"
+              "text": "the procedure a skill loads once it has resolved which stack it is standing in",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the scripts half"
+              "text": "the scripts half",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-scripts-half"
             },
             {
               "textParts": [
@@ -179,15 +205,22 @@
                   "mtype": "CODE",
                   "text": "providers/<stack>/scripts/checks/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the parse a gate resolves into, and the rules that read what the parse produced"
+              "text": "the parse a gate resolves into, and the rules that read what the parse produced",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a door"
+              "text": "a door",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-door"
             },
             {
               "textParts": [
@@ -203,15 +236,22 @@
                   "mtype": "CODE",
                   "text": "tests.ts"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the file a gate imports for one subject: it parses once, orders the verdicts, and isolates a rule that throws"
+              "text": "the file a gate imports for one subject: it parses once, orders the verdicts, and isolates a rule that throws",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a private rule"
+              "text": "a private rule",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-private-rule"
             },
             {
               "textParts": [
@@ -219,13 +259,18 @@
                   "mtype": "CODE",
                   "text": "_<subject>/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one rule, behind an underscore folder, private to the door standing beside it"
+              "text": "one rule, behind an underscore folder, private to the door standing beside it",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -303,7 +348,7 @@
             }
           ]
         },
-        "url": "assets/figures/apps_providers/fig-1.svg"
+        "url": "assets/figures/58d90475e7878a91.svg"
       },
       {
         "mtype": "HEADING",
@@ -486,22 +531,24 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "both halves for the stacks this domain serves, the subjects, and the private rules behind each door"
+              "text": "both halves for the stacks this domain serves, the subjects, and the private rules behind each door",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -522,7 +569,9 @@
                   "mtype": "TEXT",
                   "text": " rule"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -531,15 +580,21 @@
                   "text": "The Provider",
                   "href": "page:DEVEX_PROVIDERS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the parse, the verdict order and the isolation of a rule that throws"
+              "text": "the parse, the verdict order and the isolation of a rule that throws",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the gate that resolves into this folder, and the process it runs in"
+              "text": "the gate that resolves into this folder, and the process it runs in",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -557,15 +612,21 @@
                   "text": "Hooks",
                   "href": "page:APPS_HOOKS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the procedure a skill loads in this stack"
+              "text": "the procedure a skill loads in this stack",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "which skills exist, what each one is for, and the order they name"
+              "text": "which skills exist, what each one is for, and the order they name",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -574,7 +635,9 @@
                   "text": "Skills",
                   "href": "page:APPS_SKILLS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -597,10 +660,14 @@
                   "mtype": "TEXT",
                   "text": " is not a procedure"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "those entries, and the domain folder holding them"
+              "text": "those entries, and the domain folder holding them",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -609,10 +676,13 @@
                   "text": "Refs",
                   "href": "page:APPS_REFS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -624,48 +694,65 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "a repository answers to the world it declares, which is what makes its manifest the one place a stack is read from"
+              "text": "a repository answers to the world it declares, which is what makes its manifest the one place a stack is read from",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a folder per skill value and a value per folder, so a provider folder carries material and never a skill of its own"
+              "text": "a folder per skill value and a value per folder, so a provider folder carries material and never a skill of its own",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a rule reaches a write-time hook only where review would be too late, which is why the cycle rule is here as well as in the command-line tool"
+              "text": "a rule reaches a write-time hook only where review would be too late, which is why the cycle rule is here as well as in the command-line tool",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the enablement grammar the source subject's refusals are written against"
+              "text": "the enablement grammar the source subject's refusals are written against",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -674,497 +761,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "node packages/plugin-spn-apps/tests/run.mjs"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 16 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-apps behaviours",
-            "href": "/apps/behaviours#providers"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "add a second stack by adding a folder",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Both halves mirror the plugin's own folder names, and no gate is edited",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "walk a build step written for this node's own language",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The step files sit under the provider for the declared stack, one per layer",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "have a core-plugin skill load this stack's own half",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A provider folder is named for the skill that loads it, not for the plugin that ships it",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "see the doors when listing a checks folder, and nothing else",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A rule is private to its subject, behind an underscore folder, and nothing outside imports into it",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "edit a file somebody else wrote without being refused for their pattern",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Only a pattern the pending write brings in is answered for",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "write the name of a pattern inside a comment or a string safely",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Comments and string bodies are blanked before the search runs",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "be refused an enablement code that is not prefixed by its own module",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The refusal names the code, the module it belongs to, and the card carrying the reasoning",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "be refused a read method returning a list type under a plural name",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The suggested name is given, and a keyed map, a write method and a search are left alone",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "be refused a contract state write that would close a dependency cycle",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The refusal explains that a loop resolves to nothing at start-up, and names the one release valve",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "be refused a navigation assertion whose host pattern could match inside a longer address",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The host is compared as a parsed host, or the pattern is anchored",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "be warned rather than refused where the model behind a rule is still open",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The coverage findings warn, and the file marks what to replace when the model lands",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "find the one home of a rule that is written in two places",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The header names the command-line tool's own file, and the instruction to change it there first",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "be refused an exclude that gives no reason",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The check denies a new "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "coveragePathIgnorePatterns"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " or "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "coverage.exclude"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " entry with no comment beside it"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "be warned of a journey assertion written over several lines with a trailing comma and no message",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The trailing comma is not counted as a message, so the assertion gets the note a bare assertion gets",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "be refused a category code in an enablement ceiling",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The check names the code and says a ceiling names org types; a ceiling of "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "OrgType.PLATFORM"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " passes"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "be refused a table, enum, index or JSON name in a migration that breaks the naming grammar",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The check reads "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "**/migrations/*.ts"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and refuses a "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "CREATE TABLE"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " not named "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "{prefix}_{entity}"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " in singular snake_case, one with no schema or in the "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "migration"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " schema, an enum not ending "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "_type"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", an index not starting "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "idx_{table}_"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", a unique constraint not "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "uq_{table}_"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", a JSON column not ending "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "_json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", and a business table not ending "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "created_at, updated_at, created_by, updated_by"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": "; each denial names its rule, and migrations that already follow the grammar pass"
-                }
-              ],
-              "facts": []
-            }
-          ]
-        ]
+        "code": "node packages/plugin-spn-apps/tests/run.mjs",
+        "marks": []
       }
     ]
   }
