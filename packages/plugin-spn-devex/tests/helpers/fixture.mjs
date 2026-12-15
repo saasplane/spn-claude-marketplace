@@ -1,6 +1,7 @@
 // A throwaway workspace on disk, so a gate can be run against a state this workspace is not in.
 // Built fresh per run in a temporary folder, never inside a real workspace — the real workstreams
 // stay untouched, and no run depends on another run's leftovers.
+import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readdirSync, realpathSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -25,13 +26,35 @@ process.on("exit", () => rmSync(BASE, { recursive: true, force: true }));
  * @param folders   extra empty folders to create
  * @param migrated  false leaves the migrations ledger out, for a case about a migration
  */
+/**
+ * EVERY FIXTURE WORKSTREAM SAYS WHAT IT IS FOR (RULE.DEVEX.WORKSPACE.623): one that keeps arcs as data gets a RUN `value.json`, and the `value` line on its first arc's
+ * log that says a command wrote it, unless the fixture brings its own file.
+ */
+function withValue(files) {
+  const held = { ...files };
+  const text = `${JSON.stringify({ stream: "RUN", products: [], bets: [], why: "the probe", arcs: {} }, null, 2)}\n`;
+  const sha = createHash("sha256").update(text).digest("hex");
+  const seen = new Set();
+  for (const key of Object.keys(files)) {
+    const found = /^(\.spndevex\/workstreams\/[^/]+\/[^/]+)\/arcs\/([^/]+)\//.exec(key);
+    if (!found || seen.has(found[1]) || `${found[1]}/value.json` in held) continue;
+    seen.add(found[1]);
+    held[`${found[1]}/value.json`] = text;
+    const log = `${found[1]}/arcs/${found[2]}/log.jsonl`;
+    const line = `${JSON.stringify({ v: 1, at: "2026-01-01T00:00+05:30", kind: "value", row: null, note: null, sha })}\n`;
+    const was = held[log] ?? "";
+    held[log] = was && !was.endsWith("\n") ? `${was}\n${line}` : `${was}${line}`;
+  }
+  return held;
+}
+
 export function workspace(name, files = {}, folders = [], { migrated = true } = {}) {
   const root = join(BASE, name);
   rmSync(root, { recursive: true, force: true });
   mkdirSync(join(root, ".spndevex"), { recursive: true });
   if (migrated) writeFileSync(join(root, ".spndevex", LEDGER), LEDGER_APPLIED, "utf8");
   for (const dir of folders) mkdirSync(join(root, dir), { recursive: true });
-  for (const [path, body] of Object.entries(files)) {
+  for (const [path, body] of Object.entries(withValue(files))) {
     const full = join(root, path);
     mkdirSync(join(full, ".."), { recursive: true });
     writeFileSync(full, body, "utf8");

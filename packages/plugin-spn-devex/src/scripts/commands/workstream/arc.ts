@@ -22,6 +22,7 @@ import {
   previewPathFault, proposedLines, readArc, readJsonl, restamped, sheetFileOf, stampsOn, suggestionsFileOf, whatEntryOf, whatId, holdsArcEntries, withEntryLink, withWhatEntry, workspaceOf, writeArc, writeJsonl, writeWhole,
 } from "../../lib/workstream.ts";
 import { isFile } from "../../lib/payload.ts";
+import { STREAMS, retagArc } from "../../lib/workstream-value.ts";
 import { candidatesAt, precedentFor, wordsOf } from "../../lib/precedent.ts";
 import { refreshViews } from "../docs/cycles.ts";
 import { ARC_ID, ROW_KINDS, SHEET_SCHEMA_VERSION, cardId, cardName, subjectFault, type ArcData } from "../../lib/workstream-schema.ts";
@@ -34,7 +35,7 @@ const HEADER_TEXT = ["title", "subject", "goal", "reason", "decides", "cycle", "
 
 const OPTIONS = {
   title: VALUE, subject: VALUE, goal: VALUE, status: STORED_STATUSES, reason: VALUE, wait: VALUE, start: FLAG, "review-fixes": FLAG, decides: VALUE, repos: VALUE, cycle: VALUE, follows: VALUE,
-  model: VALUE, preview: VALUE, under: VALUE, note: VALUE, carries: VALUE, proposes: VALUE,
+  model: VALUE, preview: VALUE, under: VALUE, note: VALUE, carries: VALUE, proposes: VALUE, stream: STREAMS,
 } as const;
 
 const TITLE_WORDS = 5;
@@ -264,6 +265,12 @@ function edit(args: string[]): number {
   if (more.length) throw new UsageFault("takes one arc; a row is `row edit <workstream>/<arc> <row>`.");
   const { ws, arc } = arcNamed(ref, true);
   const note = words.value("note");
+  // A RETAG IS ITS OWN WRITE (RULE.DEVEX.WORKSPACE.624): `--stream` takes `--reason`, and after DECIDED the developer's words in `--note`.
+  if (words.given("stream")) {
+    try { retagArc(ws, arc, words.value("stream")!, words.value("reason") ?? "", note); } catch (thrown) { throw new UsageFault(`${(thrown as Error).message}.`); }
+    console.log(`ok · ${arc} · retagged ${words.value("stream")}`);
+    return 0;
+  }
   const subject = words.value("subject");
   const short = subject === null ? null : subjectFault(subject);
   if (short) throw new UsageFault(`takes a short subject: \`${subject}\` ${short}, such as \`layout-model\` (RULE.DEVEX.WORKSPACE.265).`);

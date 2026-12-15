@@ -35,7 +35,6 @@
 - **Art, a picture or the product running, keeps the level's gap in every form** (`RULE.SUPPORT.SURFACE.434` · MUST · skill:spn-surface/design)
 - **A unit's usage is one primary use, at the width one cell of its row takes, in light and in dark** (`RULE.SUPPORT.SURFACE.436` · MUST · skill:spn-surface/design)
 - **Every prop of a unit is sorted into exactly one category, and the category stands in the library column of its props table** (`RULE.SUPPORT.SURFACE.437` · MUST · skill:spn-surface/design)
-- **The level sizes a sign, and the place sizes a picture** (`RULE.SUPPORT.SURFACE.684` · MUST · skill:spn-surface/design)
 - **A block unit shows its kinds on sub pages of its own page, and its drawers have no page of their own** (`RULE.SUPPORT.SURFACE.686` · MUST · skill:spn-surface/design)
 - **The level says who frames a record, and padding comes only from a frame or a row** (`RULE.SUPPORT.SURFACE.691` · MUST · skill:spn-surface/design)
 - **The theme holds no feature look, and its card look reaches records at `WIDGET`** (`RULE.SUPPORT.SURFACE.695` · MUST · skill:spn-surface/design)

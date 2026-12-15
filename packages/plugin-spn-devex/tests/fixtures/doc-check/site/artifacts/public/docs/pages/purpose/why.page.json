@@ -1,0 +1,13 @@
+{
+  "code": "PURPOSE_WHY",
+  "status": "PUBLISHED",
+  "mtype": "SEAT",
+  "title": "PURPOSE_WHY",
+  "variant": "PURPOSE",
+  "restates": [
+    {
+      "path": "docs/01-purpose/01-why.md",
+      "seen": "0"
+    }
+  ]
+}

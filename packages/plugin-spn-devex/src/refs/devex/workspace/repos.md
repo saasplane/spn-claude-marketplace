@@ -134,7 +134,7 @@ You change a pin by editing this one file, and the one-line difference is the wh
 
 ## One workspace
 
-An organization has one workspace repository, however many products and platforms it builds. Each product is an area inside it, and its domains sit under that area (`docs/doc-sets.md` § *Products as areas* shows the folders). The workspace repository keeps its artifacts at its root, in `artifacts/`, like every other repository. It also keeps the one company file every site in every repository reads, `data/company/org.data.json`, and its own product files in `data/product/`; a product is what a site speaks for, and the company is the organization behind all of them.
+An organization has one workspace repository, however many products and platforms it builds. Each product is a construct page in the workspace's one Products domain, and the product's own purpose, domains and promises live in its lead repository, the one that realizes most of it (`docs/doc-sets.md` § *Products as constructs* shows the folders). The workspace repository keeps its artifacts at its root, in `artifacts/`, like every other repository. It also keeps the one company file every site in every repository reads, `data/company/org.data.json`, and its own product files in `data/product/`; a product is what a site speaks for, and the company is the organization behind all of them.
 
 Each product page carries a **Realized by** table: one row for each kind of thing that realizes the product, and each row names where that thing lives, never its detail. A row says where to look, so a reader and the agent can reach the thing. It never restates a value that lives there, such as a region, a port, a grant, a colour or a key.
 

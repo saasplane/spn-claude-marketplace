@@ -1,0 +1,13 @@
+{
+  "code": "DEVEX_LIFECYCLE",
+  "status": "PUBLISHED",
+  "mtype": "SEAT",
+  "title": "DEVEX_LIFECYCLE",
+  "variant": "CONSTRUCT",
+  "restates": [
+    {
+      "path": "docs/02-constructs/01-devex/01-lifecycle.md",
+      "seen": "0"
+    }
+  ]
+}
