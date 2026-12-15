@@ -1,20 +1,21 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md · 05-pages.md · 02-document.md
 // The chapters are the source of truth; a rule change is edited there first, then here.
 //
-// What is generated, between markers: a domain's glossary, the maps, and the tag lines, and the surface catalogue and a design language's spec.
+// What is generated, between markers: the maps and the tag lines, and the surface catalogue and a design language's spec.
 //
 //   spn-devex docs face check [<path>] [--block <name>]   report what a write would change
 //   spn-devex docs face write <path> [--block <name>]     write it
 //
 // A SUBJECT WITH TWO ACTIONS, AND A `tree` PATH. The path may be a docs tree, a folder inside one, or
 // one seat file. The command finds the docs tree from the path, and reads only the generated regions
-// that the path feeds. `--block` narrows the run to the blocks it names.
+// that the path feeds. `--block` narrows the run to the blocks it names. A domain keeps no glossary region: the site builds one Glossary from the
+// `Terms` tables, so a run takes a region a face still carries out and writes none.
 
 import { relative } from "node:path";
 import { type Action, OPTIONAL, REQUIRED, docsTreeOf, onePath, readWords, scopeOf } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { FACE_BLOCKS, face, resolveWorkspace } from "./_lib.ts";
 
-export const describe = "what is generated, between markers: a domain's glossary, the maps, the tag lines";
+export const describe = "what is generated, between markers: the maps, the tag lines, the surface catalogue and a design language's spec";
 
 const OPTIONS = { block: FACE_BLOCKS };
 const BLOCK_USAGE = `[--block ${FACE_BLOCKS.join("|")}]`;
