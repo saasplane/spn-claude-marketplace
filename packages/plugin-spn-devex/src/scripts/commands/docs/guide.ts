@@ -407,7 +407,7 @@ function guidePage(template: string, guide: Guide, sections: string[], where: { 
   const lenses = Array.isArray(block.lenses) ? block.lenses.map(String) : [];
   // A guide page has no status, so the block of the page has no `status` field.
   const pageBlock = { id: block.id ?? slug(title), variant: "guide", title, ...(name !== title ? { name } : {}),
-    ...(block.subtitle ? { subtitle: block.subtitle } : {}), lenses, summary: block.summary ?? "",
+    description: block.description ?? "", ...(block.summary ? { summary: block.summary } : {}), lenses,
     ...(block.keywords ? { keywords: block.keywords } : {}), source: where.source };
   const page = withHead(template, { tab: name, block: pageBlock, version: newestCut(), script: PAGE_SCRIPT,
     produced: `Produced by \`docs guide\` from ${where.source}. Never edit this page: change the guide, and produce the page again.` });
@@ -429,7 +429,7 @@ function guidePage(template: string, guide: Guide, sections: string[], where: { 
   shell = swap(shell, /(<span class="sds-audience">)(?:<span class="sds-badge sds-lens">[^<]*<\/span>)+/,
     `<span class="sds-audience">${lenses.map((lens) => `<span class="sds-badge sds-lens">${escaped(LENS_LABEL[lens] ?? lens)}</span>`).join("")}`,
     "audience in its header");
-  const subtitle = typeof block.subtitle === "string" && block.subtitle ? block.subtitle : "";
+  const subtitle = typeof block.description === "string" && block.description ? block.description : "";
   shell = swap(shell, /[ \t]*<p class="sds-subtitle">[\s\S]*?<\/p>\n/,
     subtitle ? `  <p class="sds-subtitle">${inline(subtitle, (href) => href)}</p>\n` : "", "subtitle");
   const summary = typeof block.summary === "string" && block.summary ? block.summary : "";

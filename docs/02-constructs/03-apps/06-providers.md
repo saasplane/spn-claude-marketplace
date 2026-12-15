@@ -3,10 +3,10 @@
   "id": "apps-providers",
   "variant": "construct",
   "title": "Providers",
-  "subtitle": "The one folder where a language may be named at all.",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",
   "dependsOn": ["provider-set", "stack-skills", "stack-checks"],
+  "description": "The one folder where a language may be named at all.",
   "summary": "Providers is the one folder in this plugin allowed to name a language, holding everything that varies with the language a project is written in, one folder per stack.",
   "keywords": ["provider", "instance", "stack", "steps", "subject", "private"]
 }

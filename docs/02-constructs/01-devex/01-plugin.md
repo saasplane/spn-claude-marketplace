@@ -3,10 +3,10 @@
   "id": "plugin-set",
   "variant": "construct",
   "title": "The Plugin",
-  "subtitle": "One folder holds everything a rule needs to reach a running session.",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
   "dependsOn": [],
+  "description": "One folder holds everything a rule needs to reach a running session.",
   "summary": "A plugin carries one of this repository's standards into a running session, in one folder: its manifest, its entry in the marketplace list, the installed copy a session actually reads, and the version field that names which bytes those are.",
   "keywords": ["plugin", "marketplace", "manifest", "version", "install", "plugin root"]
 }

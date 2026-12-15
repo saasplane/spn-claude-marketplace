@@ -4,6 +4,7 @@
   "title": "Decisions — Marketplace-Scoped",
   "lenses": ["ARCHITECT", "VOICE"],
   "status": "DONE",
+  "description": "The decision register for this repository — choices that bind the marketplace and are not derivable from the foundation book, and every conflict found between…",
   "summary": "The decision register for this repository — choices that bind the marketplace and are not derivable from the foundation book, and every conflict found between a document here and the plugin source.",
   "keywords": ["decisions", "register", "marketplace", "conflict", "plugin source", "drift"]
 }

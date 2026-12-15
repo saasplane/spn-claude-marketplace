@@ -5,6 +5,7 @@
   "title": "Behaviors — Scripts",
   "lenses": ["INFRA", "TRUST"],
   "status": "PLANNING",
+  "description": "What the scripts tree promises: a leak caught before the file exists, a refusal only where a key names what it holds, a provider string allowed in the place…",
   "summary": "What the scripts tree promises: a leak caught before the file exists, a refusal only where a key names what it holds, a provider string allowed in the place that sanctions it, a call allowed wherever the input cannot be read, and a cloud that joins by adding a folder.",
   "keywords": ["scripts", "secret", "account id", "dist", "region", "rows"]
 }

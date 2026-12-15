@@ -82,7 +82,7 @@ console.log("=== restates files — the specs of the app patterns, a flat folder
     bookIndex.startsWith('<!-- spn:doc\n{\n  "id": "surface-standards-patterns-specs-index",\n  "title": ') && bookIndex.includes('"status": "PLANNING"') && bookIndex.includes("-->\n\n# The specs of the app patterns this book owns"), bookIndex.slice(0, 300));
   ok("[MKT.SCRIPTS.176] the block is strict JSON with the fields of a doc block", (() => {
     const block = JSON.parse(bookIndex.slice(bookIndex.indexOf("{"), bookIndex.indexOf("\n-->")));
-    return ["id", "title", "lenses", "status", "summary", "keywords"].every((field) => field in block);
+    return ["id", "title", "lenses", "status", "description", "keywords"].every((field) => field in block);
   })());
   ok("[MKT.SCRIPTS.176] the copy's index, outside the docs tree, carries no `spn:doc` block", !index.includes("spn:doc"));
   const again = [];

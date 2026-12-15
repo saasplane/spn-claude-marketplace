@@ -4,6 +4,7 @@
   "title": "Who It's For",
   "lenses": ["LEAD", "ARCHITECT", "SERVER_DEV", "WEB_DEV", "QA", "INFRA", "TRUST", "PARTNER"],
   "status": "DONE",
+  "description": "The developers who meet these plugins through their agent, the CLI that installs and syncs them as a machine consumer, the builder who authors them here, and…",
   "summary": "The developers who meet these plugins through their agent, the CLI that installs and syncs them as a machine consumer, the builder who authors them here, and who this repository is not for.",
   "keywords": ["who", "audience", "developer", "spnutils", "builder", "partner", "consumer"]
 }

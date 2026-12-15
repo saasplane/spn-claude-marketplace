@@ -5,6 +5,7 @@
   "title": "Behaviors — Plugin",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
+  "description": "What delivery promises for the estate plugin: one number across the four, a version that names the published bytes, a load decided by the repository's own…",
   "summary": "What delivery promises for the estate plugin: one number across the four, a version that names the published bytes, a load decided by the repository's own declaration, and a folder that ships no agent brief.",
   "keywords": ["plugin", "version", "lockstep", "install", "INFRA", "rows"]
 }

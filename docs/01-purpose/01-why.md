@@ -4,6 +4,7 @@
   "title": "Why This Repository Exists",
   "lenses": ["LEAD", "ARCHITECT", "SERVER_DEV", "WEB_DEV", "QA", "INFRA", "TRUST", "PARTNER"],
   "status": "DONE",
+  "description": "The argument for a marketplace beside the book — a rule a session cannot load reaches nobody, a partner is granted no book at all, and a standard enforced by…",
   "summary": "The argument for a marketplace beside the book — a rule a session cannot load reaches nobody, a partner is granted no book at all, and a standard enforced by review is one somebody has to remember.",
   "keywords": ["why", "marketplace", "delivery", "plugins", "restatement", "partner", "drift"]
 }

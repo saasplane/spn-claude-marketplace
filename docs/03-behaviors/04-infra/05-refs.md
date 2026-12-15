@@ -5,6 +5,7 @@
   "title": "Behaviors — Refs",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
+  "description": "What the estate cards promise: the vocabulary readable with no book checkout, a law reachable one hop from the refusal that cited it, a node resolved from its…",
   "summary": "What the estate cards promise: the vocabulary readable with no book checkout, a law reachable one hop from the refusal that cited it, a node resolved from its manifest, a cloud's own words looked up in one place, and no real coordinate anywhere in an example.",
   "keywords": ["card", "laws", "manifest", "layer", "naming", "rows"]
 }

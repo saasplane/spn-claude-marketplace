@@ -5,6 +5,7 @@
   "title": "Behaviors — The Plugin",
   "lenses": ["ARCHITECT", "UX"],
   "status": "PLANNING",
+  "description": "What this plugin's identity and version promise: material reached because a description matched the work, a plugin that arrives in a repository that builds a…",
   "summary": "What this plugin's identity and version promise: material reached because a description matched the work, a plugin that arrives in a repository that builds a page, and a number that names what is published.",
   "keywords": ["plugin", "description", "world", "version", "rows"]
 }

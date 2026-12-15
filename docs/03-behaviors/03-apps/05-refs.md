@@ -5,6 +5,7 @@
   "title": "Behaviors — Refs",
   "lenses": ["SERVER_DEV", "ARCHITECT"],
   "status": "PLANNING",
+  "description": "What this plugin's restatements promise: a rule readable with no book beside it, a folder whose shape says where to look, a stack answered under the same file…",
   "summary": "What this plugin's restatements promise: a rule readable with no book beside it, a folder whose shape says where to look, a stack answered under the same file names as every other, and a copy that reports itself when the book moves.",
   "keywords": ["ref", "restatement", "domain", "stamp", "generated", "rows"]
 }

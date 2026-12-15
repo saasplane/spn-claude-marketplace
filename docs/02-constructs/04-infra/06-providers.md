@@ -3,10 +3,10 @@
   "id": "estate-providers",
   "variant": "construct",
   "title": "Providers",
-  "subtitle": "One folder per cloud, holding only what changes between them.",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
   "dependsOn": ["provider-set", "estate-guard"],
+  "description": "One folder per cloud, holding only what changes between them.",
   "summary": "This plugin serves every cloud an estate can run on, and everything that varies between clouds sits in one folder per cloud under Providers.",
   "keywords": ["provider", "cloud", "aws", "gcp", "scripts half", "discovery"]
 }

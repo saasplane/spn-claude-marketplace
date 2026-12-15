@@ -5,6 +5,7 @@
   "title": "Behaviors — Hooks",
   "lenses": ["ARCHITECT", "UX"],
   "status": "PLANNING",
+  "description": "What this plugin's wiring promises: nothing paid for at a moment that cannot put a bad script into the connector, one entry for the whole chain, and a script…",
   "summary": "What this plugin's wiring promises: nothing paid for at a moment that cannot put a bad script into the connector, one entry for the whole chain, and a script refused before the call rather than after it.",
   "keywords": ["hook", "matcher", "entry", "connector", "rows"]
 }

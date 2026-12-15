@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-infra-capabilities-estate-tests", "variant": "capability", "title": "Tests in spn-infra", "lenses": ["INFRA", "QA"], "status": "DONE", "realizes": ["estate-tests"], "summary": "How this plugin proves its own gate — a tree filed by tier and then by what a suite proves, a runner that walks, a harness that drives a real process and finds the plugin root once, and the tiers that deliberately do not exist.", "keywords": ["test", "runner", "harness", "tier", "mirror", "suite"]}
+{"id":"spn-infra-capabilities-estate-tests","variant":"capability","title":"Tests in spn-infra","lenses":["INFRA","QA"],"status":"DONE","realizes":["estate-tests"],"description":"How this plugin proves its own gate — a tree filed by tier and then by what a suite proves, a runner that walks, a harness that drives a real process and…","summary":"How this plugin proves its own gate — a tree filed by tier and then by what a suite proves, a runner that walks, a harness that drives a real process and finds the plugin root once, and the tiers that deliberately do not exist.","keywords":["test","runner","harness","tier","mirror","suite"]}
 -->
 
 # Tests in spn-infra

@@ -233,14 +233,14 @@ export function groupsOf(artifacts: string, half?: Visibility): { groups: TreeNo
 }
 
 /** What an index says of itself in its head, where it is not a repository's index page. */
-type Headed = { tab: string; id: string; title: string; summary: string };
+type Headed = { tab: string; id: string; title: string; description: string };
 
 /** The index page: the template's shell, with its head and its slots filled and its tree written. */
 function indexPage(template: string, tree: Tree, where: { organisation: string; location: string; repository: string; hub: string }, headed?: Headed): string {
   const shell = withHead(template, {
     tab: headed?.tab ?? `${where.location} Artifacts`,
     block: { id: headed?.id ?? `${basename(where.repository)}-artifacts-index`, variant: "index", title: headed?.title ?? "Artifacts",
-      summary: headed?.summary ?? `Every page of this repository's ${POCKET_PATH}, in one tree, one page open at a time.` },
+      description: headed?.description ?? `Every page of this repository's ${POCKET_PATH}, in one tree, one page open at a time.` },
     produced: "Produced by `docs index` from the pages on disk. Never edit this page: produce it again.",
     version: newestCut(), script: INDEX_SCRIPT,
   });
@@ -339,7 +339,7 @@ function runSamples(samples: string, write: boolean, out: string | null): number
     const base = dirname(index) === samples ? "" : `${slashes(relative(dirname(index), samples))}/`;
     const produce = (): string => indexPage(pageTemplate(templatesDir(workspace), TEMPLATE), { base, groups }, {
       organisation: "SaaS Plane", location: `${stream} ${arc}`, repository: samples, hub: base + (groups.flatMap(entriesOf)[0]?.path ?? ""),
-    }, { tab: `${stream} ${arc} samples`, id: `${stream}-${arc}-samples-index`, title: "Samples", summary: `Every sample page of arc ${arc}, in one tree grouped by what each is for, opened in tabs.` });
+    }, { tab: `${stream} ${arc} samples`, id: `${stream}-${arc}-samples-index`, title: "Samples", description: `Every sample page of arc ${arc}, in one tree grouped by what each is for, opened in tabs.` });
     if (write) return say(place(index, produce(), true, workspace, "index"), workspace) ? 1 : 0;
     const found = compare(index, samples, pages);
     if (!found.length) {
@@ -401,7 +401,7 @@ function run(args: string[], write: boolean): number {
       const hubBack = existsSync(hubPage(docs)) ? slashes(relative(dirname(out), hubPage(docs))) : base + first;
       const headed = half ? { tab: `${named === "—" ? basename(repository) : named} ${half === VISIBILITY.public ? "Public" : "Private"}`, id: `${basename(repository)}-artifacts-${half}-index`,
         title: half === VISIBILITY.public ? "Public" : "Private",
-        summary: `Every page of this repository's ${slashes(relative(repository, root))}, in one tree, one page open at a time.` } : undefined;
+        description: `Every page of this repository's ${slashes(relative(repository, root))}, in one tree, one page open at a time.` } : undefined;
       const produce = (): string => indexPage(pageTemplate(templatesDir(workspace), TEMPLATE), { base, groups }, {
         organisation: "SaaS Plane",
         location: named === "—" ? basename(repository) : named,

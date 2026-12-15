@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-devex-capabilities-agent-set", "variant": "capability", "title": "Agents in spn-devex", "lenses": ["LEAD", "ARCHITECT"], "status": "DONE", "realizes": ["agent-set"], "summary": "The briefs a session can convene — one fixed engineering persona, one reviewer parameterized by a viewpoint, a rewrite and review pair in which only the rewriter may edit, and the viewpoint files the parameterized one reads by name.", "keywords": ["agent", "persona", "lens", "panel", "rewriter", "authority"]}
+{"id":"spn-devex-capabilities-agent-set","variant":"capability","title":"Agents in spn-devex","lenses":["LEAD","ARCHITECT"],"status":"DONE","realizes":["agent-set"],"description":"The briefs a session can convene — one fixed engineering persona, one reviewer parameterized by a viewpoint, a rewrite and review pair in which only the…","summary":"The briefs a session can convene — one fixed engineering persona, one reviewer parameterized by a viewpoint, a rewrite and review pair in which only the rewriter may edit, and the viewpoint files the parameterized one reads by name.","keywords":["agent","persona","lens","panel","rewriter","authority"]}
 -->
 
 # Agents in spn-devex

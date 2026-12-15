@@ -5,7 +5,7 @@
   "title": "Behaviors — Tests",
   "lenses": ["QA", "WEB_DEV"],
   "status": "PLANNING",
-  "summary": "What this plugin's proof promises: a suite found by walking, a bundle held to its source, and a launcher held to the code.",
+  "description": "What this plugin's proof promises: a suite found by walking, a bundle held to its source, and a launcher held to the code.",
   "keywords": ["tests", "mirror", "runner", "bundle", "rows"]
 }
 -->

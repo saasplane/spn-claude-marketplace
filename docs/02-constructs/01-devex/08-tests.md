@@ -3,10 +3,10 @@
   "id": "tests",
   "variant": "construct",
   "title": "Tests",
-  "subtitle": "A suite sits at the same path as the file it proves, so nothing has to be searched for.",
   "lenses": ["QA", "SERVER_DEV"],
   "status": "PLANNING",
   "dependsOn": ["plugin-set", "checks"],
+  "description": "A suite sits at the same path as the file it proves, so nothing has to be searched for.",
   "summary": "Tests is the folder a plugin proves itself from, arranged so a reader can find the suite that covers a script just by following that script's own path.",
   "keywords": ["test", "suite", "tier", "mirror", "runner", "harness"]
 }

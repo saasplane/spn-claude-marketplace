@@ -3,10 +3,10 @@
   "id": "stack-refs",
   "variant": "construct",
   "title": "Refs",
-  "subtitle": "The foundation book's rules, carried inside this plugin for a reader with no other copy.",
   "lenses": ["SERVER_DEV", "ARCHITECT"],
   "status": "PLANNING",
   "dependsOn": ["ref-set"],
+  "description": "The foundation book's rules, carried inside this plugin for a reader with no other copy.",
   "summary": "Refs carries, inside this plugin, the foundation-book rules a partner needs but has no checkout to read.",
   "keywords": ["ref", "restatement", "domain", "stamp", "leaf", "generated"]
 }

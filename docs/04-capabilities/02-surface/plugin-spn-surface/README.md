@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-surface-capabilities", "variant": "capability", "title": "Capabilities — spn-surface", "lenses": ["UX", "WEB_DEV"], "status": "PLANNING", "summary": "The six constructs of the Surface domain plugin, one chapter each: the plugin, its one hook, its design skill, its scripts, its refs and its tests.", "keywords": ["spn-surface", "capabilities", "hooks", "skills", "refs"]}
+{"id":"spn-surface-capabilities","variant":"capability","title":"Capabilities — spn-surface","lenses":["UX","WEB_DEV"],"status":"PLANNING","description":"The six constructs of the Surface domain plugin, one chapter each: the plugin, its one hook, its design skill, its scripts, its refs and its tests.","keywords":["spn-surface","capabilities","hooks","skills","refs"]}
 -->
 
 # Capabilities — spn-surface

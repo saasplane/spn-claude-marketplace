@@ -76,7 +76,7 @@ const blockOf = (text) => JSON.parse(/<!--\s*spn:doc\s*(\{[\s\S]*?\})\s*-->/.exe
 // ---------------------------------------------------------------------------- a guide written as a table
 
 const TABLE_GUIDE = `${block({ id: "sample-getting-started", title: "Getting Started", lenses: ["SERVER_DEV", "QA"], status: "DONE",
-  summary: "From a clone to a first run, with \`tool\`.", keywords: ["start"] })}
+  description: "From a clone to a first run, with \`tool\`.", keywords: ["start"] })}
 # Getting Started
 
 \`For: Backend developer · Quality engineer\` · \`Status: ✅ DONE\`
@@ -174,12 +174,12 @@ After the last step the service is down again.
     /<span class="sds-line1">SaaS Plane &middot; (?:<a href="[^"]*">)?Sample(?:<\/a>)? &middot; Getting Started<\/span>/.test(text)
       && text.includes('<span class="sds-badge sds-type">Guide</span>')
       && text.includes('<span class="sds-audience"><span class="sds-badge sds-lens">Backend developer</span><span class="sds-badge sds-lens">Quality engineer</span></span>'));
-  ok("the title is on the tab, in the rail and in the masthead, and the summary is the description",
+  ok("the title is on the tab, in the rail and in the masthead, and the description is the line under the title",
     text.includes("<title>Getting Started</title>") && text.includes('<div class="sds-rail-title">Getting Started</div>')
-      && text.includes("<h1>Getting Started</h1>") && text.includes('<p class="sds-standfirst">From a clone to a first run, with <code>tool</code>.</p>'));
-  ok("a guide whose block has no subtitle gives a page with no subtitle line", !text.includes("sds-subtitle"));
+      && text.includes("<h1>Getting Started</h1>") && text.includes('<p class="sds-subtitle">From a clone to a first run, with <code>tool</code>.</p>'));
+  ok("a guide whose block has no summary gives a page with no standfirst line", !text.includes("sds-standfirst"));
   same("the page's block names the guide it was produced from", blockOf(text), { id: "sample-getting-started", variant: "guide",
-    title: "Getting Started", lenses: ["SERVER_DEV", "QA"], summary: "From a clone to a first run, with `tool`.", keywords: ["start"],
+    title: "Getting Started", description: "From a clone to a first run, with `tool`.", lenses: ["SERVER_DEV", "QA"], keywords: ["start"],
     source: `${GUIDES}/01-getting-started.md` });
   ok("the page holds no slot, no footer, no note to an author of the template, and none of the book's own navigation",
     !text.includes("{{") && !text.includes("<footer>") && !text.includes("RESTATES") && !text.includes("book-nav") && !text.includes("📖")
@@ -200,7 +200,7 @@ After the last step the service is down again.
 
 // ---------------------------------------------------------------------------- a guide written under headings
 
-const HEADINGS_GUIDE = `${block({ id: "sample-test-and-verify", title: "Test and Verify", subtitle: "Prove a change at every tier.",
+const HEADINGS_GUIDE = `${block({ id: "sample-test-and-verify", title: "Test and Verify", description: "Prove a change at every tier.",
   lenses: ["QA"], status: "DONE", summary: "A full run of every tier." })}
 # Test and Verify
 
@@ -310,7 +310,7 @@ Read the first failure only.
 
 // ---------------------------------------------------------------------------- a guide whose sections are its steps
 
-const STEP_SECTIONS = `${block({ id: "sample-verify", title: "Verify", lenses: ["QA"], status: "DONE", summary: "Every tier, in order." })}
+const STEP_SECTIONS = `${block({ id: "sample-verify", title: "Verify", lenses: ["QA"], status: "DONE", description: "Every tier, in order." })}
 # Verify
 
 \`For: Quality engineer\` · \`Status: ✅ DONE\`
@@ -374,7 +374,7 @@ tool record
     headsOf(text), ["Overview", "Before you start", "Steps", "Clean reset", "Steps"]);
   ok("[MKT.SCRIPTS.106] step sections: the run counts each stage and each step", ran.out.includes("3 stage(s) · 4 step(s)"), ran.out);
   // A guide that numbers its sections, `## 1. …`, says the same thing as one that writes `## Step 1 — …`.
-  const NUMBERED = block({ id: "sample-stand-it-up", title: "Stand It Up", lenses: ["QA"], status: "DONE", summary: "Stand it up." }) + "\n# Stand It Up\n\nYou stand the platform up and check it.\n\n## 1. Stand the platform\n\nThe tests need the platform.\n\n```bash\ntool platform up\n```\n\n" +
+  const NUMBERED = block({ id: "sample-stand-it-up", title: "Stand It Up", lenses: ["QA"], status: "DONE", description: "Stand it up." }) + "\n# Stand It Up\n\nYou stand the platform up and check it.\n\n## 1. Stand the platform\n\nThe tests need the platform.\n\n```bash\ntool platform up\n```\n\n" +
     "## 2. Run the unit tests\n\n```bash\ntool test\n```\n\n## 3. Remove the data\n\n```bash\ntool clean\n```\n\n## 4. Record the run\n\n```bash\ntool record\n```\n";
   const numbered = repo({ [`${GUIDES}/01-stand-it-up.md`]: NUMBERED });
   const numberedRun = guide(["write", join(numbered, GUIDES, "01-stand-it-up.md")]);
@@ -405,7 +405,7 @@ tool record
 
 // ---------------------------------------------------------------------------- a guide with no step
 
-const NO_STEP = `${block({ id: "sample-notes", title: "Notes", lenses: ["QA"], status: "DONE", summary: "Notes on a run." })}
+const NO_STEP = `${block({ id: "sample-notes", title: "Notes", lenses: ["QA"], status: "DONE", description: "Notes on a run." })}
 # Notes
 
 Some prose, and a section that holds a command under no heading.
@@ -497,7 +497,7 @@ tool run
 
 console.log("\n=== a guide goes back to the hub of its repository, one step up the chain");
 {
-  const hub = `<!-- spn:doc\n{"id":"hub","variant":"overview","title":"The Hub &amp; More","lenses":["LEAD"],"summary":"s"}\n-->\n<h1>x</h1>\n`;
+  const hub = `<!-- spn:doc\n{"id":"hub","variant":"overview","title":"The Hub &amp; More","lenses":["LEAD"],"description":"s"}\n-->\n<h1>x</h1>\n`;
   const root = repo({ [`${GUIDES}/01-getting-started.md`]: TABLE_GUIDE, [`${GUIDES}/02-build.md`]: "# Build\n",
     [`${DOCS}/README.md`]: "# Docs\n", [`${DOCS}/${POCKET.artifacts}/public/${ARTIFACT.docs}/concept-overview.html`]: hub });
   const ran = guide(["write", join(root, GUIDES, "01-getting-started.md")]);

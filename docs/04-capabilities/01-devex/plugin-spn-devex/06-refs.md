@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-devex-capabilities-ref-set", "variant": "capability", "title": "Ref in spn-devex", "lenses": ["VOICE", "ARCHITECT"], "status": "DONE", "realizes": ["ref-set"], "summary": "Restatements a reader with no book checkout can still read in full, filed by the part of the book they restate and each stamped with the hash of what it last saw, and the one parser two different drift checks share.", "keywords": ["ref", "restates", "hash", "drift", "seen", "partner"]}
+{"id":"spn-devex-capabilities-ref-set","variant":"capability","title":"Ref in spn-devex","lenses":["VOICE","ARCHITECT"],"status":"DONE","realizes":["ref-set"],"description":"Restatements a reader with no book checkout can still read in full, filed by the part of the book they restate and each stamped with the hash of what it last…","summary":"Restatements a reader with no book checkout can still read in full, filed by the part of the book they restate and each stamped with the hash of what it last saw, and the one parser two different drift checks share.","keywords":["ref","restates","hash","drift","seen","partner"]}
 -->
 
 # Ref in spn-devex

@@ -4,7 +4,7 @@
   "title": "The Way",
   "lenses": ["LEAD", "PRODUCT", "ARCHITECT"],
   "status": "PLANNING",
-  "summary": "How does the work get done, and by what principles? For the marketplace this is read in the foundation's The Way page.",
+  "description": "How does the work get done, and by what principles? For the marketplace this is read in the foundation's The Way page.",
   "keywords": ["purpose", "how"]
 }
 -->

@@ -3,10 +3,10 @@
   "id": "surface-scripts",
   "variant": "construct",
   "title": "Scripts",
-  "subtitle": "Every file this plugin runs, sorted by what calls it.",
   "lenses": ["WEB_DEV", "ARCHITECT"],
   "status": "PLANNING",
   "dependsOn": ["surface-hooks", "checks"],
+  "description": "Every file this plugin runs, sorted by what calls it.",
   "summary": "Scripts holds everything this plugin executes, divided by what calls each file: the entry the wiring names, the check it asks, the command line a person types, and the libraries the others read from the shared support folder.",
   "keywords": ["dispatcher", "check", "cli", "support-lib", "mask", "bundle"]
 }

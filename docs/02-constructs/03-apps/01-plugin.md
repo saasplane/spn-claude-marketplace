@@ -3,10 +3,10 @@
   "id": "apps-plugin",
   "variant": "construct",
   "title": "The Plugin",
-  "subtitle": "The one folder that makes spn-apps its own plugin, separate from every other.",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
   "dependsOn": ["plugin-set"],
+  "description": "The one folder that makes spn-apps its own plugin, separate from every other.",
   "summary": "This plugin is the one folder everything in the apps domain ships from, and the folder an install copies whole.",
   "keywords": ["plugin", "manifest", "identity", "description", "version", "lockstep"]
 }

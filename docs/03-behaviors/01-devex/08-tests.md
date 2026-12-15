@@ -5,6 +5,7 @@
   "title": "Behaviors — Tests",
   "lenses": ["QA", "SERVER_DEV"],
   "status": "PLANNING",
+  "description": "What the test tree promises: a suite found from its source's own path, a second tier that lands beside the first rather than on it, a move that breaks…",
   "summary": "What the test tree promises: a suite found from its source's own path, a second tier that lands beside the first rather than on it, a move that breaks nothing, a run with nothing installed, and an absent tier that says so.",
   "keywords": ["test", "suite", "tier", "mirror", "runner", "rows"]
 }

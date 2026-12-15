@@ -4,7 +4,7 @@
   "title": "Constructs — The Model This Repository Is About",
   "lenses": ["ARCHITECT", "SERVER_DEV", "WEB_DEV"],
   "status": "PLANNING",
-  "summary": "The model this repository is about — one file per construct under the domains its concept names, each domain's face carrying the glossary of its own terms."
+  "description": "The model this repository is about — one file per construct under the domains its concept names, each domain's face carrying the glossary of its own terms."
 }
 -->
 

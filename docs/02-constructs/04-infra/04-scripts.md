@@ -3,10 +3,10 @@
   "id": "estate-guard",
   "variant": "construct",
   "title": "Scripts",
-  "subtitle": "The gate that catches what should never be written into an infrastructure declaration.",
   "lenses": ["INFRA", "TRUST"],
   "status": "PLANNING",
   "dependsOn": ["checks", "estate-hooks"],
+  "description": "The gate that catches what should never be written into an infrastructure declaration.",
   "summary": "Scripts holds the gate that catches what must never appear in an estate declaration — a credential, an identifier a tool should discover for itself, a cloud provider's own string outside the one entry allowed to hold it — before it is written.",
   "keywords": ["scripts", "dispatcher", "subject", "rule", "secret", "allow"]
 }

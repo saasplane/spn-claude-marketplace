@@ -4,6 +4,7 @@
   "title": "spn-devex",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",
+  "description": "The model behind the plugin every SaaS Plane repository loads — the folder that delivers it, the code the runtime calls, the commands run by name, the page…",
   "summary": "The model behind the plugin every SaaS Plane repository loads — the folder that delivers it, the code the runtime calls, the commands run by name, the page production, and the skills, restatements, viewpoints and personas a session reads."
 }
 -->

@@ -4,7 +4,7 @@
   "title": "Docs — spn-claude-marketplace",
   "lenses": ["ARCHITECT"],
   "status": "PLANNING",
-  "summary": "The docs tree of spn-claude-marketplace — its five seats, and what each answers."
+  "description": "The docs tree of spn-claude-marketplace — its five seats, and what each answers."
 }
 -->
 

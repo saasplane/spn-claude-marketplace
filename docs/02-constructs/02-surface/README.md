@@ -4,6 +4,7 @@
   "title": "spn-surface",
   "lenses": ["UX", "WEB_DEV"],
   "status": "PLANNING",
+  "description": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface…",
   "summary": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface refs, and the proof the plugin owes."
 }
 -->

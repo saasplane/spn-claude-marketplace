@@ -71,7 +71,7 @@ first heading.** In a construct seat you type them in three places:
 | Level | What you type in the seat | What it holds |
 | --- | --- | --- |
 | **Title** | the `# Title` line, matching the block's `title` | the construct's own name, in full |
-| **Subtitle** | a `subtitle` field in the `spn:doc` block. Never a paragraph in the body, because `docs page` reads the first lead paragraph as the Description | one plain sentence: the construct's one-line promise |
+| **Description** | a `description` field in the `spn:doc` block (one sentence of at most 160 characters; a `subtitle` is refused, and a paragraph only the page draws is the `summary` field). Never a paragraph in the body, because `docs page` reads the first lead paragraph as the standfirst | one plain sentence: the construct's one-line promise |
 | **Description** | the first paragraph after the tag line, and only one | what it is · why read this page · at most two short sentences on how the page runs |
 
 **All three are plain language** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check): everyday
