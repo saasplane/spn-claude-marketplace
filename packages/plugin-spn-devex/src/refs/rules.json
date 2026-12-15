@@ -2812,7 +2812,13 @@
       "chapter": "02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
       "heading": "Overview",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.064",
