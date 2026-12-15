@@ -116,41 +116,45 @@ Documentation is not one place. Resolve which surface a change belongs to **befo
 
 | Repository | `01-purpose/` | `personas.md` | Its docs site |
 | --- | --- | --- | --- |
-| WORKSPACE, an organization's | the organization, each product's purpose and its goals | the product's people: the one list for the organization | the product's site |
-| FOUNDATION, the book | SaaS Plane's purpose, until SaaS Plane has a workspace repository of its own | the people the book serves | the Purpose group and the areas |
-| APPS: platform, launchpad, support | a short account of why this code exists | names only people from the workspace's list | Home opens with that account and links to the product's site |
+| WORKSPACE, an organization's | the organization: why it exists, where it is going, who it serves, what it builds and how it works; one Products domain in `02-constructs/`, with a construct page for each product | the organization's people: the one list for the organization | the organization's site |
+| FOUNDATION, the book | the Foundation product's purpose in six pages, which tell SaaS Plane's whole argument | the people the book serves | the Purpose group and the areas |
+| APPS: platform, launchpad, support | the product's purpose in six pages, in its lead repository; a repository that realizes only part of a product holds one This repository page instead | names only people from the workspace's list | Home opens with that account and links to the product's page in the workspace |
 | INFRA | the same | the same | the same |
 
-A Who cell is always a person. A built repository's behaviour row names the promise it delivers, in the book or in the workspace.
+A Who cell is always a person. A built repository's behaviour row names the promise it delivers, in its own `03-behaviors/` or in the book.
 
-### Products as areas
+### Products as constructs
 
-**An organization keeps one workspace repository, and each of its products is an area in it.** An area is the first level of every seat, and a product's domains sit under it, as the book's own domains sit under its areas. A product is never a domain: a domain is a part of one product, such as Orders, and a product has several.
+**An organization keeps one workspace repository, and each of its products is a construct in the workspace's one Products domain, never a domain and never an area.** The workspace holds the organization and the map of its products. A product's own purpose, goals, measures, domains and promises live in the product's lead repository, the repository that realizes most of it. A product is never a domain: a domain is a part of one product, such as Orders, and a product has several. So the workspace has one domain, Products, and a page for each product in it, as the book has one page for each construct in a domain.
 
 ```text
-docs/01-purpose/01-org.md · 02-<product>.md · 03-<product>.md      the organization, then a page for each product
-docs/02-constructs/01-<product>/01-<domain>/ …                      a product's domain map
-docs/02-constructs/00-shared/   (only when two products share a domain, such as sign-in)
-docs/03-behaviors/personas.md                                       one people list for the organization
-docs/03-behaviors/01-<product>/04-<domain>/                         promises, beside their domain
+docs/01-purpose/README.md · 01-why.md … 06-goals.md        the organization, in six pages
+docs/01-purpose/07-<product>/                              a product with no repository of its own yet keeps its six pages here
+docs/02-constructs/01-products/README.md                   the Products overview: the line, and every repository with its product
+docs/02-constructs/01-products/01-<product>.md · 02-…      one page for each product
+docs/03-behaviors/README.md · docs/04-capabilities/README.md   one paragraph each, linking the repositories that hold them
 ```
 
-The workspace repository's artifacts sit at its root, in `artifacts/`, as in every repository. It has one docs site, with the products as its areas: Product › Domain › construct. Each product page carries a "Realized by" table, and two products that share a platform each say so (`repos.md` holds the table).
+A product page has six sections: Overview, Realized by, Domains, Sites, Boundary and Binds. Its Overview links the product's purpose in the lead repository. Its **Realized by** table has one row for each repository that realizes the product, and each row names where the thing lives, never its detail. A repository that realizes part of a product, such as an infrastructure repository, carries one `01-purpose/README.md` page named *This repository* (Scope, Holds, Refuses, Built, Proved, Product), and its Product section links the lead repository.
 
-**One fact has one home, and nothing is written twice by hand.** The workspace holds the product's decisions and nothing engineering derives. A code repository holds how the product is built and what is proved.
+The workspace repository's artifacts sit at its root, in `artifacts/`, as in every repository. It has one docs site: Products › product page. The product's own domains are read from the lead repository, and two products that share a platform each say so (`repos.md` holds the table).
+
+**One fact has one home, and nothing is written twice by hand.** The workspace holds the organization and the map. A code repository holds its product's purpose, what it builds and what is proved.
 
 | Fact | Its one home | Written when | The other side |
 | --- | --- | --- | --- |
-| purpose, goals, measures | the workspace's `01-purpose/` | the product changes | a code repository's Home links to it |
+| the organization's purpose and goals | the workspace's `01-purpose/` | the organization changes | a code repository's Home links to the product page |
+| a product's purpose, goals, measures | the product's lead repository, `01-purpose/` | the product changes | the workspace's product page links to it and never copies it |
+| the map of products: the line, the repositories, what binds them | the workspace's `02-constructs/01-products/` | a product or repository arrives, or a binding moves | each lead repository's README links its product page, under "Product map" |
 | people | the workspace's `personas.md` | a new audience arrives | a code repository's `personas.md` names them only, and the check refuses a name not in the workspace list |
-| domains: what each owns, refuses and opens to others | the workspace's `02-constructs/<domain>/README.md` | a boundary moves | the code repository's domain face names the workspace domain it realizes, and the workspace domain names the repository and module, one line each |
+| domains: what each owns, refuses and opens to others | the product's lead repository, `02-constructs/<domain>/README.md` | a boundary moves | the workspace's product page lists each domain with its repository, one line each |
 | things and their fields | the code repository's `02-constructs/` | the contract changes | never in the workspace |
-| promises: Who · Does · Sees, the asker's words, acceptance | the workspace's `03-behaviors/<domain>/` | a requirement is decided, before the build | the code repository's row names it |
-| where built, tier, status, updated at | the code repository's `03-behaviors/` rows | a run proves it | the workspace site reads it through the Names link at build, and the workspace stores no status |
-| journeys | the workspace's `03-behaviors/` face | a journey changes | each step links a promise |
+| promises: Who · Does · Sees, the asker's words, acceptance | the product's lead repository, `03-behaviors/<domain>/` | a requirement is decided, before the build | the code repository's row names it |
+| where built, tier, status, updated at | the code repository's `03-behaviors/` rows | a run proves it | the workspace stores no status |
+| journeys | the product's lead repository, `03-behaviors/` face | a journey changes | each step links a promise |
 | how packages build it, and guides | the code repository's `04-capabilities/` and its guide site, `content/guides/` | the code changes | never in the workspace |
 | releases | the code repository that releases, in `releases/` | each release | the product site can list them all |
-| decisions | a product's: the workspace's `registers/`; engineering's: the code repository's `registers/` | a decision is made | linked, never copied |
+| decisions | a product's: its lead repository's `registers/`; the organization's: the workspace's `registers/`; engineering's: the code repository's `registers/` | a decision is made | linked, never copied |
 
 **A drift is a finding, and the check refuses it.** A row whose Names link reaches no promise, and a persona missing from the workspace list, are both refused.
 
@@ -185,7 +189,7 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 
 | Repository kind | `artifacts/public/` | `artifacts/private/` |
 | --- | --- | --- |
-| WORKSPACE, one for each organization | `docs/`: the product site, with the products as its areas | none |
+| WORKSPACE, one for each organization | `docs/`: the organization's site, with a page for each product | none |
 | FOUNDATION | `docs/`: the book · `guides/` · `changelog/` · `surface/` | none |
 | APPS, many | `guides/` · `changelog/`, and a platform's customer-facing `help/`, `blog/` and its own product's sites such as `hiring-help/` | `docs/` · `reports/`, and a platform's `guides/` and `surface/` |
 | INFRA, one for each organization | `docs/` · `guides/` · `changelog/` | `reports/` |
@@ -353,7 +357,7 @@ and a repository that cannot run a tier today may ship a runner tomorrow (`RULE.
 | --- | --- | --- |
 | `README.md` | identity and orientation | what this repository is, and the map of what sits under it |
 | `01-purpose` | why the repository exists | explains and persuades. Carries **no rules** — normative language here is a defect. It answers four questions — the problem it ends, the payoff of solving that once, what you get, and who it is for — and the check reads for the four answers, never for a file count |
-| `02-constructs` | the model — one file per construct, under a folder per domain | contract terms: what a thing is, what it is made of, what it depends on, what it refuses. **A construct never appears before one it depends on**, and the face carries the order, generated from the declared dependencies and the concept's own sequence. **A construct declares the contract it names, as code copied from the contract** (`RULE.DEVEX.WORKSPACE.583` · MUST · skill:spn-devex/develop): each closed list and shape a repository publishes, and each file a tool reads, is shown in the construct that owns it, one short comment on each, before the prose that argues it |
+| `02-constructs` | the model — one file per construct, under a folder per domain | contract terms: what a thing is, what it is made of, what it depends on, what it refuses. **A construct never appears before one it depends on**, and the face carries the order, generated from the declared dependencies and the concept's own sequence. **A construct declares the contract it names, as code copied from the contract** (`RULE.DEVEX.WORKSPACE.583` · MUST · skill:spn-devex/build): each closed list and shape a repository publishes, and each file a tool reads, is shown in the construct that owns it, one short comment on each, before the prose that argues it |
 | `03-behaviors` | what a person can do — **one file of rows per topic**, beside the construct of the same number, with `personas.md` | in the foundation a **promise**: `Id · Who · Does · Sees · Type`, `Type` reading `PROMISE`, and **no status at all**, because this book ships no code that could write one. In a built repository the row is **proven** and carries the same cells plus `Where`, `Tier`, `Status` and `Updated at`, with a `Names` cell naming the promise it fulfils. `Updated at` is the instant the run finished, in UTC, then ` · ` and the run's name — `2026-09-30T18:54:19Z · full-1001`. The run's name is a label, and nothing checks the row against that run's file. Written in the consumer's own words. **A behaviour belongs to the domain that would have to change if the behaviour changed**, which is what its id's prefix names |
 | `04-capabilities` | what must exist for that to be possible — in this book the standard for one topic; in a built repository **one chapter per construct per package that realizes it** | engineering content in the one voice (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), and **normative wherever a consumer can violate the statement** — the sequence, the guard, the reason a rule exists (`RULE.DEVEX.WORKSPACE.098` · MUST · check:book-classes) (`RULE.DEVEX.WORKSPACE.133` · GUIDE); see the altitude note below |
 | `registers/` | the repository's own rules and decisions | lookup material, consulted rather than read start to end |
@@ -369,7 +373,7 @@ constraint matters and why each index exists.
 
 **A domain's overview is its face in HTML**: it sits in `artifacts/public/docs/<domain>/` and links into the `constructs/` folder beside it.
 
-**A domain overview may group its topics into reading paths, and the rail nests them** (`RULE.DEVEX.WORKSPACE.582` · MUST · skill:spn-devex/develop). A path is a `##` heading named before its colon, with its topics as `###` beneath it, each linking its construct file; the rail shows the path as a group holding those topics in order, and a domain whose overview names none stays flat. Page addresses do not change. A rail label drops the name that already leads it, and the page title keeps every word.
+**A domain overview may group its topics into reading paths, and the rail nests them** (`RULE.DEVEX.WORKSPACE.582` · MUST · skill:spn-devex/build). A path is a `##` heading, named before its colon, with its topics as `###` beneath it, each linking its construct file. Each path opens on an overview page of its own, built from its `##` section, and standing at `/<domain>/<path name>/`: it opens with a lead, then says who the path is for, what to unlearn on a first page and what you can decide after it, and it carries a figure where it walks three or more steps; each topic then gets two to four paragraphs in the path's order, a figure where one helps, its **Helps you decide** line and its door. The domain overview shows the path as one card (its name, its first paragraph, one door to the path's page); the rail shows the path as a group that opens on that page and lists it first as Overview, then the topics in order; and a domain whose overview names none stays flat. A path named as a topic of its domain stands at its name followed by `-overview`, and one whose address is still taken is refused at build. Topic addresses do not change. The rail label of a topic drops the name that already leads it (the path's, the domain's, or a word most of the domain's topics lead with), while the page title keeps every word.
 
 **An overview moves with the construct pages it summarises: writing a construct page again rewrites each overview that
 summarises it, in the same work and unasked** (`RULE.DEVEX.WORKSPACE.581` · MUST · check:doc-check). Its `spn:doc` block
@@ -693,8 +697,9 @@ unlearn.
 1. **Overview** — the reading path in a paragraph, and what you can decide after reading it.
 2. **One section per topic, in reading order.** Its heading carries the topic's name in full, never
    its number. It holds a summary you can decide from — what the topic is, what it fixes, what you
-   would decide there — then a *Decide here* line naming that decision, then one door: a *Read …*
-   line that opens the construct page, named by the words the heading carries. The *Decide here*
+   would decide there — then a *Helps you decide* line naming that decision to the reader in the
+   active voice, drawn on the site as a neutral callout before the door, then one door: a *Read …*
+   line that opens the construct page, named by the words the heading carries. The *Helps you decide*
    line is not a door.
 3. **The rules the path shares**, only where a rule is decided on one page and relied on by the
    others: one item cell per rule — the rule in one sentence, why it holds, and where it is decided

@@ -20,7 +20,7 @@ One row for each kind of work: which skill covers it, which references to read f
 
 | Kind of work | An idea unfolds into | Where each level is named |
 | --- | --- | --- |
-| workspace | organization → product area → domain → person → promise | the docs tree (`04-capabilities/01-devex/05-workspace/04-docs/03-tree.md#products-as-areas`) |
+| workspace | organization → product (a construct in the Products domain) → domain, in the product's lead repository → person → promise | the docs tree (`04-capabilities/01-devex/05-workspace/04-docs/03-tree.md#products-as-constructs`) |
 | repository | workspace → repository kind → node → project | the repositories construct (`02-constructs/01-devex/05-workspace/03-repos.md`) |
 | docs | repository → seat → domain → construct → section → block | the docs tree (`04-capabilities/01-devex/05-workspace/04-docs/03-tree.md`) and the blocks chapter (`04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md`) |
 | code | repository → project → module → layer → file → symbol | the app shape (`04-capabilities/02-support/03-apps/01-shape/03-architecture.md`) |
@@ -46,7 +46,7 @@ One row for each kind of work: which skill covers it, which references to read f
 | estate | layer:estate | spn-infra:implement | infra blueprints.md · packages.md · modules.md | the spn-infra and spn-support-infra manifests | organization → platform → environment → row | — |
 | tests | — | spn-devex:test | apps tests.md · providers/ts/13-tests.md | the sibling module's test tree | behaviour → tier → case titled with its id | — |
 | preview | skill:spn-devex:ideate · write:**/notes/N*/arc.html · write:**/notes/N*/preview.html · write:**/notes/N*/plan.md | spn-devex:ideate | devex workspace/docs/doc-sets.md · workspace/docs/blocks.md · workspace/docs/figures.md | the pinned code of every construct drawn | — | a part carries no For, Layer or Reads line; a chat proposal follows the preview's layers; a change agreed on an arc reaches the preview before any handover |
-| workspace | — | spn-devex:ideate | devex workspace/docs/doc-sets.md · workspace/workspace.md | the organization's workspace repository: its `01-purpose/`, `personas.md` and `02-constructs/` | organization → product area → domain → person → promise (the docs tree, § Products as areas) | — |
+| workspace | — | spn-devex:ideate | devex workspace/docs/doc-sets.md · workspace/workspace.md | the organization's workspace repository: its `01-purpose/`, `personas.md` and `02-constructs/` | organization → product (a construct in the Products domain) → domain, in the product's lead repository → person → promise (the docs tree, § Products as constructs) | — |
 | repository | — | spn-devex:build | devex workspace/repos.md | the repository kinds the workspace already holds, and their `sprepo.json` | workspace → repository kind → node → project (the repositories construct) | — |
 | artifact-site | — | spn-devex:ideate | devex workspace/docs/doc-sets.md · workspace/docs/blocks.md · workspace/artifacts.md | a site of the same kind that already exists, and its menu | docs → site → page kind → section → block (the docs site map, drawn from the seats by one map) | — |
 | figure | — | artifact-diagramming | devex workspace/docs/figures.md | a page of the same kind that already carries one | — | — |
