@@ -10,6 +10,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, sep } from "node:path";
 import { gzipSync } from "node:zlib";
+import { SEATS } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 
 export type SiteFinding = [severity: string, message: string];
 type Json = Record<string, unknown>;
@@ -157,7 +158,6 @@ const PAGE_OF_KIND: Record<string, string> = {
   purpose: "SEAT/PURPOSE", construct: "SEAT/CONSTRUCT", behaviors: "SEAT/BEHAVIORS", register: "SEAT/REGISTER",
   face: "OVERVIEW/", overview: "OVERVIEW/",
 };
-const SEATS = ["01-purpose", "02-constructs", "03-behaviors"];
 
 /** The kind a Markdown file's own `spn:doc` header names: its `kind`, or its `variant`. Null where it has none. */
 export function headerKindOf(text: string): string | null {
