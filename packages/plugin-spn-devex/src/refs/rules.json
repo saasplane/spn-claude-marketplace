@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "cc69ed16"
+    "commit": "14a23bbc"
   },
   "rules": [
     {
@@ -15905,6 +15905,19 @@
           "heading": "Figures, and when a section earns one"
         }
       ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.632",
+      "level": "MUST",
+      "params": {
+        "check": "doc-check"
+      },
+      "class": "checked",
+      "sentence": null,
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "What an overview and a hub hold, section by section",
+      "decision": null,
+      "restated": []
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
