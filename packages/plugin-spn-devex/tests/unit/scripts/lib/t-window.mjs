@@ -5,7 +5,7 @@ import { PLUGIN } from "../../../helpers/harness.mjs";
 // because the Stop hook bound a window to any folder whose NAME appeared in the text of a write, and the
 // PreToolUse note read every open workstream with no window at all. Every case here fails on that code.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { workspace } from "../../../helpers/fixture.mjs";
 import { CARD as RAISED_CARD } from "../../../helpers/workstream-fixture.mjs";
@@ -122,7 +122,7 @@ console.log("\n=== window — owning and visiting a workstream");
   bindNamed(root, "owner", A, "prompt");
   pre(root, "owner", { file_path: join(root, open(B), "notes", "N001", "plan.md"), old_string: "x", new_string: "y" });
   stop(root, "owner");                                           // a baseline, with the notes as they stand
-  writeFileSync(join(root, open(B), "arcs", "N001", "log.jsonl"),
+  appendFileSync(join(root, open(B), "arcs", "N001", "log.jsonl"),          // the fixture's `value` line stays, so the workstream still says what it is for
     `${JSON.stringify({ at: "2026-10-06T10:00+05:30", kind: "answered", row: null, note: "q9 B · the developer said so" })}\n`);
   recordWrites(root, "owner", root, [join(root, open(B), "arcs", "N001", "log.jsonl")]);
   const noted = stop(root, "owner");

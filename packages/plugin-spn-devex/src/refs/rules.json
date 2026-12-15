@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "cbc8ac83"
+    "commit": "a305be1b"
   },
   "rules": [
     {
@@ -2797,6 +2797,25 @@
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.063",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/bootstrap"
+      },
+      "class": "stated in a skill",
+      "sentence": "Bootstrap is a stage of its own, it reads first, before ideate, and it is what `DEVEX_BOOTSTRAP` serves",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
+      "heading": "Overview",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -15808,7 +15827,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
       "heading": "A connector is a claim that two things touch",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.626",
@@ -17433,7 +17458,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A module registers its own entity types in its MDM contribution, and a registered type may opt only into capabilities the closed set names.",
+      "sentence": "A module registers its own record types in its MDM contribution, and a registered type may opt only into capabilities the closed set names.",
       "chapter": "04-capabilities/03-platform/02-modules/01-reference-data/01-reference-data.md",
       "heading": "The registry is open, and its capability set is closed",
       "decision": null,
@@ -17756,8 +17781,8 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A record type says which cross-cutting patterns it accepts, in the entity-type registry, and never per pattern here.",
-      "chapter": "04-capabilities/03-platform/02-modules/05-entities/01-entities.md",
+      "sentence": "A record type says which cross-cutting patterns it accepts, in the record-type registry, and never per pattern here.",
+      "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
       "heading": "Opting in is declared once, in the registry",
       "decision": null,
       "restated": [
@@ -17776,7 +17801,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A custom field definition and a value written against it are separate.",
-      "chapter": "04-capabilities/03-platform/02-modules/05-entities/01-entities.md",
+      "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
       "heading": "A definition and a value are different things",
       "decision": null,
       "restated": [
@@ -17794,8 +17819,8 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "An AUTOCOMPLETE custom field's source is the code of a registered entity type that opted into `LOOKUP`.",
-      "chapter": "04-capabilities/03-platform/02-modules/05-entities/01-entities.md",
+      "sentence": "An AUTOCOMPLETE custom field's source is the code of a registered record type that opted into `LOOKUP`.",
+      "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
       "heading": "A field that picks from a list names a registered type",
       "decision": null,
       "restated": [
@@ -17814,7 +17839,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An attachment is a link between a record and a file, carrying a description and an order.",
-      "chapter": "04-capabilities/03-platform/02-modules/05-entities/01-entities.md",
+      "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
       "heading": "Attachments link, they do not store",
       "decision": null,
       "restated": [
@@ -17833,7 +17858,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An activity entry says one thing happened to a record, and the kinds are a closed vocabulary.",
-      "chapter": "04-capabilities/03-platform/02-modules/05-entities/01-entities.md",
+      "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
       "heading": "Activity is a closed list, and it is not the audit trail",
       "decision": null,
       "restated": [
@@ -17852,7 +17877,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A record grant gives one subject a named relation to one record, and it may expire on its own.",
-      "chapter": "04-capabilities/03-platform/02-modules/05-entities/01-entities.md",
+      "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
       "heading": "Sharing is a named relation, not a permission",
       "decision": null,
       "restated": [
@@ -18176,7 +18201,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "One event is about one record: it carries that record's entity type, id and fields, relations are fields, and a child with a life of its own is its own record type",
+      "sentence": "One event is about one record: it carries that record's record type, id and fields, relations are fields, and a child with a life of its own is its own record type",
       "chapter": "04-capabilities/02-support/05-analytics/02-events/01-events.md",
       "heading": "One event is about one record",
       "decision": null,
@@ -18382,7 +18407,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A record handler names its own `entityType` and `capabilities`, writes `getSchemaView`, `searchRecords`, `getEventFields` and `getOptions`, and a method for a capability the type does not declare answers with the not-implemented error naming the entity type",
+      "sentence": "A record handler names its own `recordType` and `capabilities`, writes `getSchemaView`, `searchRecords`, `getEventFields` and `getOptions`, and a method for a capability the type does not declare answers with the not-implemented error naming the record type",
       "chapter": "04-capabilities/02-support/05-analytics/04-sources/01-sources.md",
       "heading": "A record handler writes every method",
       "decision": null,
@@ -18630,7 +18655,7 @@
         "skill": "spn-apps/verify"
       },
       "class": "stated in a skill",
-      "sentence": "Every write and read names its organization first, a write is idempotent by event id, and an erase removes a record's facts and state by owner module, entity type and entity id",
+      "sentence": "Every write and read names its organization first, a write is idempotent by event id, and an erase removes a record's facts and state by owner module, record type and record id",
       "chapter": "04-capabilities/02-support/05-analytics/07-providers/01-providers.md",
       "heading": "Organization first, writes idempotent",
       "decision": null,
@@ -42697,11 +42722,6 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "Page — 🔮"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -44044,11 +44064,6 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "The groups — 🔮"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/steps/mock.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -44298,7 +44313,13 @@
       "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/01-tokens.md",
       "heading": "The density of the content blocks",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     }
   ]
 }
