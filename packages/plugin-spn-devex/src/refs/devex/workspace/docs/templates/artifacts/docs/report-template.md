@@ -3,8 +3,9 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A REPORT PAGE: one repository, one question, one moment. Read this outline, collect, then write
-     artifacts/private/reports/pages/reports/<type>.page.json, a REPORT page. Each run of a type writes its
-     page again. The finished example is the plugin's sample, artifacts/samples/docs/pages/reports/.
+     content/reports/pages/reports/<type>.md, a TOPIC page of the private reports site. Each run of a type
+     writes its page again, and `repo artifacts gen reports` builds it. The numbers a run measured sit in
+     content/reports/data/.
      Placeholders: {{VERDICT}} the finding in one plain sentence, with the headline number and its unit ·
      {{SUBJECT}} what was measured and on which repository · {{AXIS}} one of the type's axes · {{CAUSE}}
      one cause of records. -->
@@ -12,17 +13,15 @@
 
 ## Head
 
-<!-- Fields of the page file. The site's page unit draws them: the trail, "Report" above the title, the
-     title, the type and "Measured <date>" under it, and the outline beside the body. Never write any of
-     them as a block. -->
+<!-- Keys of the head, `<!-- spn:page { "mtype": "TOPIC", … } -->`. The site's page unit draws them: the trail, the
+     title, and the outline beside the body. Never write any of them as a block. -->
 
 | Field | Holds |
 | --- | --- |
 | `title` | {{VERDICT}} |
 | `description` | {{SUBJECT}}, ending `Measured <Month D, YYYY>.` |
-| `reportType` | COVERAGE, TESTS, AUDIT, CODE or DOCS |
-| `measuredAt` | when the numbers were true; refresh writes it for coverage and tests |
-| `subtitle`, `readers` | null and empty |
+| `name` | the report's type, such as `Tests report` |
+| `keywords`, `personaCodes` | empty |
 
 ## Collect
 
@@ -48,13 +47,13 @@
 
 <!-- Heading: "Summary", level 2. From: the headline numbers. Blocks: PARAGRAPH, the verdict, then at most
      one short paragraph of terms; three or four tiles, ANALYTICS where an answers file feeds the measure
-     and FACTS otherwise; a CALLOUT of the three largest gaps. Reader gets: where the repository stands,
+     and FACTS otherwise; a callout (`> [!NOTE] Three largest gaps`) of the three largest gaps. Reader gets: where the repository stands,
      on the first screen, alone. -->
 
 ### Findings
 
 <!-- Heading: "Findings", level 2, then one level-3 HEADING per axis. From: the type's output, cut by its
-     axes. Blocks: one TABLE per axis, totals in its foot; a chart above its table where one draws it.
+     axes. Blocks: one pipe table per axis, its caption a `Table: caption words` line under it; a chart above its table where one draws it.
      Reader gets: where the gaps sit.
      coverage   Repository · Apps · Packages
      tests      By tier (from `tiers`) · Repository · Apps · Packages

@@ -2,17 +2,17 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SAMPLE PAGE: one page of a design language's samples, in the language's own sub-area of a workstream,
-     at areas/<workstream folder>/areas/<language>/pages/<category>/<kind>.page.json, a SAMPLE page. Its
-     trees and assets sit in that sub-area's assets/. The finished example is the plugin's sample,
-     artifacts/samples/workstreams/areas/001-structured-scorecards/areas/dl-brightpath/pages/marketing/cards.page.json.
+<!-- A SAMPLE PAGE: one page of a design language's samples, in a workstream arc's sample set,
+     at workstreams/<workstream folder>/arcs/<arc>/samples/<set>/pages/NN-<page>.md, a SAMPLE head naming siteType SURFACE,
+     pageType PAGE and the fields {"pageKind", "tree"}, the tree a file under the set's assets/trees/. It is built as a
+     Surface page under the arc's sample address.
      Placeholders: {{KIND}} the kind of unit the page samples, such as "Cards" · {{CATEGORY}} the surface
      category · {{CASE}} one case of the kind, by its code. -->
 # Sample page
 
 ## Head
 
-<!-- Fields of the page file. The site's page unit draws them: the trail, the design language above the
+<!-- Keys of the head, `<!-- spn:page { "mtype": "SAMPLE", "siteType": "SURFACE", "pageType": "PAGE", "fields": { "pageKind": …, "tree": … } } -->`. The site's page unit draws them: the trail, the design language above the
      title, and the title. Never write them as blocks. -->
 
 | Field | Holds |
@@ -36,5 +36,5 @@
 
 ### Each case
 
-<!-- Heading: {{CASE}}, level 2. Blocks: a SURFACE_PREVIEW of the case's tree, from the sub-area's assets/;
-     a FILE where the reader downloads the case. Reader gets: the case as it will look, with its notes. -->
+<!-- Heading: {{CASE}}, level 2. Blocks: a SURFACE_PREVIEW of the case's tree, from the set's assets/trees/ (`url`, with `tree` null);
+     a `::file[Title]{src=…}` line where the reader downloads the case. Reader gets: the case as it will look, with its notes. -->
