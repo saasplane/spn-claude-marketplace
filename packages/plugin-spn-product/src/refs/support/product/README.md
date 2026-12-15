@@ -39,7 +39,7 @@ Write, read back or check any page of a product. This is the entry to the Produc
 
 **An org holds its products, and each product is written as a set of pages, one for each kind of decision the Product domain names** (`RULE.SUPPORT.PRODUCT.001` · MUST · skill:spn-product/shape). An org is drawn by its brand, its legal part and how to reach it; a product by its own brand and contacts. Those facts are held once, in the org's node in the estate, and a page reads them.
 
-**A product's pages live in the org's workspace repository, and a code repository holds none of the product's purpose** (`RULE.SUPPORT.PRODUCT.002` · MUST · skill:spn-product/shape).
+**A product's purpose lives in its lead repository, and the org's workspace repository holds the organization's purpose and a map of its products** (`RULE.SUPPORT.PRODUCT.002` · MUST · skill:spn-product/shape). A purpose kept beside the code it explains changes in the same pull request as the code. The workspace states what no one product owns: why the organization exists, who it serves and how its products bind. A repository that realizes only part of a product carries a This repository page that links its lead repository.
 
 **Each decision is written at one page and every other page cites it rather than repeating it** (`RULE.SUPPORT.PRODUCT.003` · MUST · skill:spn-product/shape).
 
@@ -61,9 +61,9 @@ Each shapes something Build, Test and Measure read without asking again. The Ide
 
 not decided yet: where a product's plans (what each plan unlocks, what is billed) and its category tree and apps are written. The sources name them as parts of Ideate, and no chapter holds them yet.
 
-## A product's pages sit in the workspace seats
+## A product's pages sit in its lead repository's seats
 
-Each kind of product page has one seat in the workspace repository, and a product is an area in every seat. Purpose and goals sit in `01-purpose/`, the people in `personas.md`, and the domain map in `02-constructs/`. Requirements sit as planned behaviour rows in `03-behaviors/<domain>/`, journeys on the `03-behaviors/` face, and decisions in `registers/decisions.md`. A reader who knows the seats of any repository knows where to look in this one.
+Each kind of product page has one seat in the product's lead repository, and the workspace holds one Products domain with a construct page for each product. Purpose, goals and the people sit in `01-purpose/` (`03-people.md`), and the domain map in `02-constructs/`. Requirements sit as planned behaviour rows in `03-behaviors/<domain>/`, journeys on the `03-behaviors/` face, and decisions in `registers/decisions.md`. The workspace's `02-constructs/01-products/` maps the products and links each one's purpose. A reader who knows the seats of any repository knows where to look in this one.
 
 ## Where it stops
 

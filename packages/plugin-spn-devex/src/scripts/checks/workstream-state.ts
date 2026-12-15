@@ -21,6 +21,7 @@ import {
   holdsArcEntries, localLinks, planRowOf, previewHrefOf, previewOwners, slotsIn, whatEntryOf, whatId, whatRange, workstreamName,
 } from "../lib/workstream.ts";
 import { arcFromWire } from "../lib/workstream-wire.ts";
+import { closeValueFindings, valueFindings } from "../lib/workstream-value.ts";
 import { ARC_ID, WORK, DONE_STATES, arcFaults, factFaults, findingFaults, type Finding as ReviewFinding, sheetFaults, logFaults, questionFaults, cardName, subjectFault, suggestionFaults, type ArcData, type ArcRow, type Fact } from "../lib/workstream-schema.ts";
 
 export type Finding = { workstream: string; arc: string | null; check: string; message: string };
@@ -492,7 +493,7 @@ export function checkWorkstream(ws: string): Finding[] {
   const legacy = markdownArcsOf(ws);
   if (legacy.length)
     return [say(null, "layout")(`keeps ${legacy.length} arc(s) as Markdown under \`arcs/\` — the one-time move brings it to the data layout`)];
-  const out: Finding[] = [];
+  const out: Finding[] = valueFindings(ws).map((message) => say(null, "value")(message));
   const page = approachOf(ws);
   const text = page ? readFileSync(page, "utf8") : "";
   const owners = previewOwners(ws);
@@ -559,6 +560,9 @@ export function checkWorkstream(ws: string): Finding[] {
   out.push(...cardsDiffer(ws, records).map(say(null, "questions")));
   return out;
 }
+
+/** The close gate's refusals of a workstream's value, as lines (RULE.DEVEX.WORKSPACE.624); none where it may close. */
+export const closeValueRefusals = (ws: string): string[] => closeValueFindings(ws);
 
 /** Every finding of every open and backlog workstream, or of the ones named. A closed workstream is never read. */
 export function checkWorkspace(root: string, only: readonly string[] | null = null): Finding[] {

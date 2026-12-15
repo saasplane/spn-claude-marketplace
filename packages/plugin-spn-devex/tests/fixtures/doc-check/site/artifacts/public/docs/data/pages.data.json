@@ -1,0 +1,34 @@
+{
+  "pages": [
+    {
+      "code": "HOME",
+      "status": "PUBLISHED",
+      "path": "/"
+    },
+    {
+      "code": "CONCEPT",
+      "status": "PUBLISHED",
+      "path": "/concept"
+    },
+    {
+      "code": "PURPOSE_WHY",
+      "status": "PUBLISHED",
+      "path": "/purpose/why"
+    },
+    {
+      "code": "DEVEX_OVERVIEW",
+      "status": "PUBLISHED",
+      "path": "/devex/"
+    },
+    {
+      "code": "DEVEX_LIFECYCLE",
+      "status": "PUBLISHED",
+      "path": "/devex/lifecycle"
+    },
+    {
+      "code": "DEVEX_BEHAVIOURS",
+      "status": "PUBLISHED",
+      "path": "/devex/behaviours"
+    }
+  ]
+}

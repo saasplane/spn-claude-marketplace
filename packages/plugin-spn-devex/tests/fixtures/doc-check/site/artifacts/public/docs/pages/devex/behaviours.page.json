@@ -1,0 +1,13 @@
+{
+  "code": "DEVEX_BEHAVIOURS",
+  "status": "PUBLISHED",
+  "mtype": "SEAT",
+  "title": "DEVEX_BEHAVIOURS",
+  "variant": "BEHAVIORS",
+  "restates": [
+    {
+      "path": "docs/03-behaviors/01-devex.md",
+      "seen": "0"
+    }
+  ]
+}

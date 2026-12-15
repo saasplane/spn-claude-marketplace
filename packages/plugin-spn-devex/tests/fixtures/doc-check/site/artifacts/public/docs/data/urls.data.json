@@ -1,0 +1,44 @@
+{
+  "urls": [
+    {
+      "path": "/",
+      "mtype": "PAGE",
+      "code": "HOME",
+      "file": "pages/home.page.json"
+    },
+    {
+      "path": "/concept",
+      "mtype": "PAGE",
+      "code": "CONCEPT",
+      "file": "pages/concept.page.json"
+    },
+    {
+      "path": "/purpose/why",
+      "mtype": "PAGE",
+      "code": "PURPOSE_WHY",
+      "file": "pages/purpose/why.page.json"
+    },
+    {
+      "path": "/devex/",
+      "mtype": "PAGE",
+      "code": "DEVEX_OVERVIEW",
+      "file": "pages/devex/overview.page.json"
+    },
+    {
+      "path": "/devex/lifecycle",
+      "mtype": "PAGE",
+      "code": "DEVEX_LIFECYCLE",
+      "file": "pages/devex/lifecycle.page.json"
+    },
+    {
+      "path": "/devex/behaviours",
+      "mtype": "PAGE",
+      "code": "DEVEX_BEHAVIOURS",
+      "file": "pages/devex/behaviours.page.json"
+    },
+    {
+      "path": "/search",
+      "mtype": "SEARCH"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import { PLUGIN } from "../../../helpers/harness.mjs";
 import { execFileSync } from "node:child_process";
 import { bindOpen, workspace } from "../../../helpers/fixture.mjs";
 
+
 import { existsSync, symlinkSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { WORKSTREAMS, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";

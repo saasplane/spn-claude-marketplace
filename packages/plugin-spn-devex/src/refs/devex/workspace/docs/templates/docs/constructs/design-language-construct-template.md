@@ -6,7 +6,7 @@
   "lenses": ["UX", "UI"],
   "status": "PLANNING",
   "dependsOn": ["surfaces"],
-  "subtitle": "{{One plain sentence: what is true for you once this exists. Example: every page and drawing of the platform looks like one hand made it.}}",
+  "description": "{{One plain sentence: what is true for you once this exists. Example: every page and drawing of the platform looks like one hand made it.}}",
   "summary": "{{The Description's first sentence, word for word.}}"
 }
 -->
@@ -70,7 +70,7 @@
 
 ### The language as data
 
-{{The language's choices are its spec, `docs/specs/surface/languages/{{name}}/spdl.json`, and this page draws the whole spec as one generated section, written by `docs face write --block surface-design-language` and never by hand. The spec carries no version: it only grows.}}
+{{The language's choices are its spec, `content/surface/{{name}}/spdl.json`, and this page draws the whole spec as one generated section, written by `docs face write --block surface-design-language` and never by hand. The spec carries no version: it only grows.}}
 
 ### The references
 

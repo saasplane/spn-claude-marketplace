@@ -389,7 +389,7 @@ creating a workstream is always the developer's decision.
 
 | Kind of work | An idea unfolds into | Where each level is named |
 | --- | --- | --- |
-| workspace | organization → product area → domain → person → promise | the docs tree, § Products as areas |
+| workspace | organization → product (a construct in the Products domain) → domain, in the product's lead repository → person → promise | the docs tree, § Products as constructs |
 | repository | workspace → repository kind → node → project | the repositories construct |
 | docs | repository → seat → domain → construct → section → block | the docs tree and the blocks chapter |
 | code | repository → project → module → layer → file → symbol | the app shape |
@@ -529,7 +529,7 @@ below). The refusal names the report the order says the child owes, so the child
 rest of the order goes to a fresh child whose new order quotes the report. A follow-up never goes by
 `SendMessage` to a child past 150,000: it becomes the first line of a fresh child's order. An order is cut
 so that each child can stop between rows. A child's stop records the child's turns in telemetry, tagged with
-its `agent`, so the cost of a child is read from telemetry as a window's is (`RULE.DEVEX.AGENT.082` · MUST · skill:spn-devex/develop).
+its `agent`, so the cost of a child is read from telemetry as a window's is (`RULE.DEVEX.AGENT.082` · MUST · skill:spn-devex/build).
 
 ### The four token levers are hooks that refuse or note, not lines of prose
 

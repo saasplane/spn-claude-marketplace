@@ -20,7 +20,7 @@ The public marketplace that delivers the instruments of the SaaS Plane agent. Th
 
 | Seat | Answers |
 | --- | --- |
-| [01-purpose/](01-purpose/README.md) | **Why** — the problem, the vision, the way, the approach, the people and the goals |
+| [01-purpose/](01-purpose/README.md) | **Why** — this repository's scope, what it holds and refuses, how it is built and proved, the product it belongs to, and who it is for |
 | [02-constructs/](02-constructs/README.md) | **What** — the model — the things this repository is about, and the word for each |
 | [03-behaviors/](03-behaviors/README.md) | **What** — what a person can do, in the consumer's own words |
 | [04-capabilities/](04-capabilities/README.md) | **What** — what must exist for those behaviours to be possible |
