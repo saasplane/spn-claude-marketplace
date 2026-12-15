@@ -158,9 +158,9 @@ export const SOFT_OUTLINES = new Set<Variant>(["data_model", "surface_map"]);
 /** A fixed file name and the kind it must declare — the name is the location's claim, the block the file's. */
 export const NAMED_KIND: Record<string, Variant> = { "data-model.md": "data_model", "surface-map.md": "surface_map" };
 
-/** An overview's outline is borrowed, with one fixed opener and a fixed closer. A hub may also close on `Next`; a domain overview has none. */
+/** An overview's outline is borrowed, with one fixed opener. A hub may close on `Next`; a domain overview has none, and it carries no Glossary either: the site builds one from the `Terms` tables. */
 export const OVERVIEW_FIXED_FIRST = "Overview";
-export const OVERVIEW_FIXED_LAST = ["Glossary"];
+export const OVERVIEW_BARRED = "Glossary";
 export const OVERVIEW_OPTIONAL_AFTER = "Next";
 
 // ---------------------------------------------------------------------------- reading
@@ -1341,12 +1341,11 @@ export function checkOverviewSource(file: string, src: string, block: any, works
 
   if (got[0] !== OVERVIEW_FIXED_FIRST)
     f.push({ check: "overview", grade: "RULE", file, message: `an overview opens with \`${OVERVIEW_FIXED_FIRST}\`, not \`${got[0]}\`` });
-  // A hub may keep a `Next` after its Glossary; a domain overview closes on the Glossary, and a missing `Next` is never a finding.
+  // A hub may close on `Next`; a domain overview closes on its last section, and a missing `Next` is never a finding. It carries no Glossary:
+  // the site builds one Glossary from the `Terms` tables of every topic.
   const closing = got[got.length - 1] === OVERVIEW_OPTIONAL_AFTER ? got.slice(0, -1) : got;
-  const tailLen = OVERVIEW_FIXED_LAST.length;
-  const tail = closing.slice(-tailLen);
-  if (tail.join(" · ") !== OVERVIEW_FIXED_LAST.join(" · "))
-    f.push({ check: "overview", grade: "RULE", file, message: `an overview closes with ${OVERVIEW_FIXED_LAST.join(" then ")}; it closes with ${tail.join(" then ")}` });
+  if (closing.includes(OVERVIEW_BARRED))
+    f.push({ check: "overview", grade: "RULE", file, message: `an overview carries no ${OVERVIEW_BARRED} section; the site builds one Glossary from the \`Terms\` tables` });
 
   // A DOMAIN OVERVIEW BORROWS FROM ITS DOMAIN, NOT FROM `CONCEPT.md` (Q228). The concept names a
   // domain and, in most repositories, nothing below it — so holding a domain overview to the
@@ -1361,7 +1360,7 @@ export function checkOverviewSource(file: string, src: string, block: any, works
       if (b?.id) constructs.push({ id: b.id, title: b.title, summary: b.summary, deps: b.dependsOn ?? [], file: cf });
     }
     const order = readingOrder(constructs).map((c) => sectionName(c.title));
-    const borrowed = closing.slice(1, -tailLen);
+    const borrowed = closing.slice(1);
     // AT MOST ONE SECTION NAMES NO CONSTRUCT (Q229). `overview-template.html` ships it as `s3` and
     // marks it *only when a rule is decided on one page and relied on by the others*; seven
     // foundation overviews carry exactly one. Two would mean the page has grown an argument its
@@ -1395,7 +1394,7 @@ export function checkOverviewSource(file: string, src: string, block: any, works
   const source = outsideFences(readFileSync(concept, "utf8"))
     .split("\n").filter((l) => /^#{2,4} /.test(l))
     .map((l) => sectionName(l.replace(/^#{2,4}\s*/, "").replace(/`[^`]*`/g, "").trim()));
-  const borrowed = closing.slice(1, -tailLen);
+  const borrowed = closing.slice(1);
   const unknown = borrowed.filter((b) => !source.includes(b));
   if (unknown.length)
     f.push({ check: "overview", grade: "RULE", file, message: `section${unknown.length > 1 ? "s" : ""} with no counterpart in ${relative(workspace, concept)}: ${unknown.join(" · ")} — an overview never invents a heading its source does not have` });
@@ -1790,121 +1789,12 @@ export function directFiles(dir: string, keep: (p: string) => boolean): string[]
   return out;
 }
 
-/**
- * The glossary of ONE DOMAIN: one row per term, three columns, generated from that domain's own
- * constructs.
- *
- * IT SITS ON THE DOMAIN RATHER THAN ON THE SEAT. A repository-wide table ran to 573 rows in the
- * foundation and 347 in the platform, where a single domain's is twelve to a hundred and twenty-two
- * — and a term written twice in one domain sat two hundred rows apart, which is why 55 duplicates
- * across the workspace were never read as duplicates (`refs/doc-sets.md`, *A domain face carries its
- * glossary*).
- *
- * THERE IS NO *WHERE IT IS STORED* COLUMN, AND ITS DELETION IS THE REPAIR. It was joined from the
- * domain's `data-model.md` by taking each row's first cell as a table name, and it named a table in
- * none of 252 rows measured. No correction to those files could have repaired it either: a data
- * model is grouped by table and a glossary row is keyed by term, so even a faithful storage mirror
- * answers *which terms live in this table* while the column asks the opposite. Storage is read in
- * the data model itself, beside the migrations it mirrors (RULE.DEVEX.WORKSPACE.134).
- *
- * THE CONSTRUCT IS THE TERM'S LINK RATHER THAN A FOURTH COLUMN. A reader wanting the page that
- * defines the word follows the word.
- */
-/**
- * The rows of one domain's glossary, gathered once.
- *
- * TWO RENDERERS SHARE THIS AND NEITHER GATHERS ITS OWN. The markdown face and the HTML overview
- * carry the same glossary, and this file has already learned three times what happens when two
- * halves of one tool are given different inputs — the Proof join, the link rewriter, and the way
- * back, each of which reported a correct corpus as broken until both halves were handed the same
- * thing. A glossary written twice would be the fourth.
- */
-export function glossaryRows(domainDir: string): { rows: Array<Row & { group: string }>; findings: Finding[] } {
-  const findings: Finding[] = [];
-  const rows: Row[] = [];
-  type Construct = { id: string; title: string; summary: string; deps: string[]; file: string };
-  const constructs: Construct[] = [];
-  for (const file of walkFiles(domainDir, (p) => p.endsWith(".md") && basename(p) !== "README.md")) {
-    const src = readFileSync(file, "utf8");
-    const { block } = readBlock(src);
-    if (block?.id) constructs.push({ id: block.id, title: block.title, summary: block.summary, deps: block.dependsOn ?? [], file });
-    const body = sectionBody(src, /Terms\b/);
-    if (!body) continue;
-    const cells = mdRows(body);
-    if (cells.length && cells[0].length < 3) {
-      findings.push({ check: "face", grade: "RULE", file, message: "the `Terms` table has two columns; the glossary needs the consumer's word, the contract term and the meaning (03-tree.md, the glossary's three sources)" });
-      continue;
-    }
-    for (const c of cells) rows.push({ term: c[0], contract: c[1], means: c[2], file });
-  }
-
-  // THE ORDER A NEWCOMER MEETS THEM, NOT THE ALPHABET (Q233). `overview-template.html` asks a
-  // glossary for "capitalised concept names, in the order a newcomer meets them" and this sorted
-  // A-Z, so a reader met `Access token` two hundred rows before the `Identity` it hangs off. The
-  // order is the domain face's OWN reading order — the one the construct table directly above is
-  // already written in — and terms sort by name inside their construct. A construct contributes a
-  // heading row, so the grouping is visible rather than implied.
-  const order = new Map(readingOrder(constructs).map((c, i) => [c.file, i]));
-  const label = new Map(constructs.map((c) => [c.file, sectionName(c.title)]));
-  const rank = (f: string) => order.get(f) ?? Number.MAX_SAFE_INTEGER;
-  rows.sort((a, b) => rank(a.file) - rank(b.file) || a.term.localeCompare(b.term));
-
-  return { rows: rows.map((r) => ({ ...r, group: label.get(r.file) ?? basename(r.file, ".md") })), findings };
-}
 
 /** The produced page a construct seat becomes, so an HTML page links an HTML page (Q234). */
 export function pageForSeat(seat: string): string {
   return producedPageOf(seat);
 }
 
-/**
- * The overview that is a domain's face in HTML, or null where the domain has none.
- *
- * NINE DOMAINS HAVE NO OVERVIEW and they arrive with `N41`; a null here means the glossary lands on
- * the markdown face alone, which is what every domain had before this. The join is the title, the
- * same one the way back uses.
- */
-export function overviewForDomain(domainDir: string): string | null {
-  const dir = resolve(domainDir).replace(/\\/g, "/");
-  const split = splitAtSeat(dir, "constructs", "last");
-  if (!split) return null;
-  const face = join(dir, "README.md");
-  if (!existsSync(face)) return null;
-  const { block } = readBlock(readFileSync(face, "utf8"));
-  const pages = overviewPages(split.docs);
-  // A FACE'S `glossary` KEY NAMES THE OVERVIEW THAT CARRIES THE DOMAIN'S GLOSSARY (RULE.DEVEX.WORKSPACE.582), and it wins over the
-  // title join, because a domain with several reading paths has one title and more than one overview. The value is the overview's `id`;
-  // the page's file name without its suffix, and the `id` without its `concept-` lead, name the same page.
-  if (typeof block?.glossary === "string" && block.glossary.trim()) {
-    const named = pages.find((page) => overviewIdsOf(page).includes(block.glossary.trim()));
-    if (named) return named;
-    return null;
-  }
-  const title = block?.title;
-  if (!title) return null;
-  return pages.find((page) => readBlock(readFileSync(page, "utf8")).block?.title === title) ?? null;
-}
-
-/** The ids one overview answers to: its block `id`, that id without `concept-`, and its file name without the suffix. */
-function overviewIdsOf(page: string): string[] {
-  const id = readBlock(readFileSync(page, "utf8")).block?.id;
-  const ids = [basename(page).replace(/\.html$/, "")];
-  if (typeof id === "string") ids.push(id, id.replace(/^concept-/, ""));
-  return ids;
-}
-
-/** The overview a domain face's `glossary` key names, as a finding where it names none of the domain's overviews. */
-export function glossaryKeyFinding(domainDir: string): Finding | null {
-  const face = join(resolve(domainDir), "README.md");
-  if (!existsSync(face)) return null;
-  const key = readBlock(readFileSync(face, "utf8")).block?.glossary;
-  if (key === undefined) return null;
-  if (typeof key !== "string" || !key.trim())
-    return { check: "face", grade: "RULE", file: face, message: "`glossary` names an overview by its `id`, a non-empty string" };
-  return overviewForDomain(domainDir)
-    ? null
-    : { check: "face", grade: "RULE", file: face, message: `\`glossary\` names \`${key}\`, and this domain has no overview with that id, so its glossary is written nowhere (RULE.DEVEX.WORKSPACE.582)` };
-}
 
 /**
  * Every overview of a docs tree, in the order of its path: the hub and each overview beside it, and
@@ -1914,68 +1804,6 @@ export function overviewPages(docs: string): string[] {
   return walkFiles(artifactDocsDir(docs), isOverview).sort();
 }
 
-/** The same glossary, as the domain's overview carries it (Q226 `A`). */
-export function buildGlossaryHtml(domainDir: string, overviewFile: string): { body: string; findings: Finding[] } {
-  const { rows, findings } = glossaryRows(domainDir);
-  const esc = (x: string) => x.replace(/&(?![a-zA-Z#][a-zA-Z0-9]*;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  // `\|` is markdown's way to keep a pipe inside a cell; HTML has no such need, so the pipe is bare.
-  // A LINK IN A TERM'S MEANING IS WRITTEN FOR THE SEAT FILE'S OWN FOLDER. The overview sits elsewhere,
-  // so the link is written as an anchor whose address is expressed again from the overview's folder. A
-  // hosted address and a link inside the page are kept as they are.
-  const linked = (text: string, seat: string): string => text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_all, label: string, target: string) => {
-    if (/^(?:[a-z][a-z0-9+.-]*:|#|\/)/i.test(target)) return `<a href="${target}">${label}</a>`;
-    const [path, fragment] = target.split("#");
-    // A LINK TO A CONSTRUCT SEAT IS A LINK TO THE PAGE THAT SEAT IS PRODUCED AS (Q234), wherever it sits in the page.
-    const linkedFile = resolve(dirname(seat), path);
-    const address = relative(dirname(overviewFile), isSeatFile(linkedFile) ? pageForSeat(linkedFile) : linkedFile).replace(/\\/g, "/");
-    return `<a href="${address}${fragment === undefined ? "" : `#${fragment}`}">${label}</a>`;
-  });
-  const cell = (x: string, seat: string) => linked(esc(x.replace(/\\\|/g, "|")).replace(/`([^`]*)`/g, "<code>$1</code>"), seat);
-  // THREE COLUMNS (05-pages.md § The shape of a section, on every page kind): the term, linked to its
-  // construct's page, in bold; the contract's spelling as the seat writes it, in code style, empty where the
-  // seat has a dash, with a note the seat adds after the code under it in small type; and the meaning. A row
-  // with no consumer word is titled by the contract's spelling. A construct's name heads its group as a header
-  // cell spanning the three columns, so it reads as a label and never as one more item.
-  const blank = (x: string) => /^(?:—|–|-)?$/.test(x.trim());
-  const contractOf = (x: string, seat: string): string => {
-    if (blank(x)) return "";
-    const noted = x.match(/^((?:`[^`]+`(?:\s*[·,]\s*)?)+)\s+[—–]\s+([\s\S]+)$/);
-    return noted ? `${cell(noted[1].trim(), seat)}<br><span class="sds-small">${cell(noted[2], seat)}</span>` : cell(x, seat);
-  };
-  const out = [
-    '  <div class="sds-scroll"><table class="sds-terms">',
-    "    <thead><tr><th>Term</th><th>Contract term</th><th>Description</th></tr></thead>",
-    "    <tbody>",
-  ];
-  let group: string | null = null;
-  for (const r of rows) {
-    if (r.group !== group) { out.push(`      <tr class="sds-group"><th scope="rowgroup" colspan="3">${esc(r.group)}</th></tr>`); group = r.group; }
-    const href = relative(dirname(overviewFile), pageForSeat(r.file));
-    const noWord = blank(r.term);
-    const title = noWord ? cell(r.contract, r.file) : `<strong><a href="${href}">${esc(r.term)}</a></strong>`;
-    out.push(`      <tr><td>${title}</td><td>${noWord ? "" : contractOf(r.contract, r.file)}</td><td>${cell(r.means, r.file)}</td></tr>`);
-  }
-  if (!rows.length) out.push('      <tr><td colspan="3">no construct in this domain carries a <code>Terms</code> table yet</td></tr>');
-  out.push("    </tbody>", "  </table></div>");
-  return { body: out.join("\n"), findings };
-}
-
-/** One domain's glossary as the markdown face carries it. */
-export function buildGlossary(domainDir: string, faceFile: string): { body: string; findings: Finding[] } {
-  const { rows, findings } = glossaryRows(domainDir);
-  const lines = ["## Glossary", "", "| Term | Contract term | Description |", "| --- | --- | --- |"];
-  let group: string | null = null;
-  for (const r of rows) {
-    if (r.group !== group) { lines.push(`| **${r.group}** | | |`); group = r.group; }
-    // A term no consumer speaks of carries a deliberate dash in this column, and a dash links
-    // nowhere — the reader is being told there is no word, not sent to a page.
-    const target = relative(dirname(faceFile), r.file);
-    const term = r.term && r.term !== "—" ? `[${r.term}](${target})` : r.term;
-    lines.push(`| ${term} | ${r.contract} | ${r.means} |`);
-  }
-  if (!rows.length) lines.push("| — | — | no construct in this domain carries a `Terms` table yet |");
-  return { body: lines.join("\n"), findings };
-}
 
 /**
  * A capability face's Map.
@@ -2321,36 +2149,6 @@ export function domainFaces(tree: string, concept: string | null): { faces: Map<
   return { faces, findings };
 }
 
-/**
- * The generated glossary placed inside an overview's `Glossary` section.
- *
- * AN OVERVIEW IS WRITTEN BY HAND AND THIS IS THE FIRST GENERATED REGION IN ONE. So the markers go
- * INSIDE the section rather than at the end of the file, which is where `replaceRegion` puts a
- * region it cannot find — correct for a markdown face, and after the closing tag on a page.
- *
- * THE AUTHORED LEAD SENTENCE ABOVE THE TABLE SURVIVES (Q231): only the table is replaced, because
- * a generated table with no sentence above it makes a reader work out what they are looking at.
- * Null where the page has no `Glossary` section or no table in it — the caller reports that rather
- * than inventing a place to put it.
- */
-export function placeGlossary(src: string, body: string): string | null {
-  const m = src.match(/<section[^>]*data-block="glossary"[^>]*>[\s\S]*?<\/section>/);
-  if (!m) return null;
-  const sec = m[0];
-  const begin = BEGIN("glossary-html");
-  const i = sec.indexOf(begin);
-  let next: string;
-  if (i >= 0) {
-    const j = sec.indexOf(END, i);
-    if (j < 0) return null;
-    next = sec.slice(0, i) + `${begin}\n${body}\n  ${END}` + sec.slice(j + END.length);
-  } else {
-    const t = sec.match(/[ \t]*<div class="sds-scroll"><table>[\s\S]*?<\/table><\/div>/);
-    if (!t) return null;
-    next = sec.replace(t[0], `  ${begin}\n${body}\n  ${END}`);
-  }
-  return src.replace(sec, next);
-}
 
 /**
  * The generated blocks `face` writes, by the name a run selects one with. `glossary` is a domain's
@@ -2358,7 +2156,7 @@ export function placeGlossary(src: string, body: string): string | null {
  * constructs seat, and `contents` the map on a face of the capabilities seat. `tags` is the tag line
  * of each document.
  */
-export const FACE_BLOCKS = ["glossary", "constructs", "contents", "tags", "surface-catalogue", "surface-design-language"] as const;
+export const FACE_BLOCKS = ["constructs", "contents", "tags", "surface-catalogue", "surface-design-language"] as const;
 
 /** A marker of the two surface blocks: `surface-catalogue`, or `surface-design-language spec=<path from docs/>`. */
 const SURFACE_MARKER = /<!-- spn:generated (surface-catalogue|surface-design-language)((?: [\w-]+=\S+)*) —/g;
@@ -2437,51 +2235,20 @@ export function face(tree: string, write: boolean, scope: FaceScope = { paths: [
   const fed = (carrier: string, source: string): boolean =>
     under(carrier, scope.paths) || scope.paths.some((path) => under(path, [source]));
 
-  // ONE DICTIONARY PER DOMAIN, AND NONE ON THE SEAT. The seat face keeps the domain table it already
-  // carries, and a reader who wants the words goes to the domain that decides their meaning
-  // (`refs/doc-sets.md`, *It sits on the domain, not on the seat face*).
+  // A DOMAIN KEEPS NO GLOSSARY OF ITS OWN. The site has one Glossary, built from every topic's `Terms` table, so a domain face that
+  // still carries a generated `glossary` region is stale, and a run takes the region out. Nothing is written in its place.
   const constructsSeat = constructsDir(tree);
-  for (const dir of asked("glossary") ? constructFolders(constructsSeat).filter((d) => isDomainFolder(constructsSeat, d)) : []) {
+  for (const dir of constructFolders(constructsSeat).filter((d) => isDomainFolder(constructsSeat, d))) {
     const domainFace = join(dir, "README.md");
-    const overviewOfDomain = overviewForDomain(dir);
-    const keyFinding = glossaryKeyFinding(dir);
-    if (keyFinding && (fed(domainFace, dir) || under(domainFace, scope.paths))) findings.push(keyFinding);
-    if (!fed(domainFace, dir) && !(overviewOfDomain && under(overviewOfDomain, scope.paths))) continue;
-    if (!existsSync(domainFace)) {
-      findings.push({ check: "face", grade: "SOFT", file: domainFace, message: "no domain face to write the glossary into" });
-      continue;
-    }
-    const { body, findings: df } = buildGlossary(dir, domainFace);
-    findings.push(...df);
+    if (!existsSync(domainFace) || !fed(domainFace, dir)) continue;
     const before = readFileSync(domainFace, "utf8");
-    const after = replaceRegion(before, "glossary", body);
+    const after = removeRegion(before, "glossary");
     if (after !== before) { if (write) writeFileSync(domainFace, after); touched.push(relative(tree, domainFace)); }
-
-    // AND THE SAME GLOSSARY ON THE DOMAIN'S OVERVIEW (Q226 `A`). A reader of the overview meets the
-    // whole vocabulary at once and then learns it going through the constructs, which is what earns
-    // the contract term a column there. The rows are gathered once for both, so the two cannot
-    // drift; the findings are taken from the markdown build alone, or every two-column `Terms`
-    // table would be reported twice.
-    const overview = overviewOfDomain;
-    if (overview) {
-      const { body: html } = buildGlossaryHtml(dir, overview);
-      const ovBefore = readFileSync(overview, "utf8");
-      // THE GLOSSARY IS WRITTEN WITH THE SHARED STYLESHEET'S CLASS NAMES, so it goes only into an
-      // overview that links the shared stylesheet. An overview that links none is named once, with
-      // the text every command uses, and nothing is written into it.
-      const ownCopy = holdsOwnCopy(overview, ovBefore);
-      const ovAfter = ownCopy ? ovBefore : placeGlossary(ovBefore, html);
-      if (ownCopy)
-        findings.push({ check: "styles", grade: "RULE", file: overview, message: OWN_COPY });
-      else if (ovAfter === null)
-        findings.push({ check: "face", grade: "SOFT", file: overview, message: "this domain's overview has no `Glossary` section with a table in it, so the domain's glossary has nowhere to land" });
-      else if (ovAfter !== ovBefore) { if (write) writeFileSync(overview, ovAfter); touched.push(relative(tree, overview)); }
-    }
   }
 
   // The seat face carries no glossary, so nothing feeds it: it is read where it sits under a path.
   const seatFace = join(constructsSeat, "README.md");
-  const seatFaceInRun = asked("glossary") && under(seatFace, scope.paths);
+  const seatFaceInRun = under(seatFace, scope.paths);
   if (seatFaceInRun && existsSync(seatFace)) {
     const before = readFileSync(seatFace, "utf8");
     const after = removeRegion(before, "glossary");
@@ -2544,7 +2311,7 @@ export function face(tree: string, write: boolean, scope: FaceScope = { paths: [
   }
 
   // Each line speaks for the blocks the run asked for, and for those alone.
-  if (asked("glossary") || asked("constructs") || asked("contents") || asked("surface-catalogue") || asked("surface-design-language"))
+  if (asked("constructs") || asked("contents") || asked("surface-catalogue") || asked("surface-design-language"))
     console.log(touched.length
       ? `${write ? "wrote" : "would write"} ${touched.length} face${touched.length > 1 ? "s" : ""}:\n  ${touched.join("\n  ")}`
       : "every face is already current");

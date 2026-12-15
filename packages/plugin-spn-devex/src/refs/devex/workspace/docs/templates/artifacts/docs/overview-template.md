@@ -29,7 +29,7 @@
 
 | Read | Gives |
 | --- | --- |
-| `docs/02-constructs/<domain>/README.md` | the domain's face and its glossary |
+| `docs/02-constructs/<domain>/README.md` | the domain's face, its overview |
 | `docs/02-constructs/<domain>/NN-<topic>.md`, each in order | what each construct is, in one or two sentences |
 | `CONCEPT.md`, the domain's section | the benefit line, the what line and how to read it |
 | `content/<code>/pages/<category>/` | each construct's page, for the links |

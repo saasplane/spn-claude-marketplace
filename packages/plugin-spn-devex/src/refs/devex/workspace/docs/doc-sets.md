@@ -177,7 +177,7 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 
 **A promise is drawn as an item, and the item carries only what a reader needs.** The person is the item's eyebrow, the outcome is its title, and what the person sees is its description. A badge appears only when the promise is proved or refused. The promise's id is an anchor and never shows as text.
 
-**The menu uses two names for what a reader asks.** *Who it's for* holds the people, and *Behaviors* holds the promises, one entry under each domain beside its Glossary. An overview and a construct page repeat neither as a section, because the menu carries both links. A page named *Personas* or *What the Plane Promises* is not in the menu.
+**The menu uses two names for what a reader asks.** *Who it's for* holds the people, and *Behaviors* holds the promises, one entry under each domain, last in it. An overview and a construct page repeat neither as a section, because the menu carries both links. A page named *Personas* or *What the Plane Promises* is not in the menu.
 
 ### The sites by kind
 
@@ -360,25 +360,16 @@ and a repository that cannot run a tier today may ship a runner tomorrow (`RULE.
 
 **A repository's guides are a guide site, never a seat** (`RULE.DEVEX.WORKSPACE.074` · MUST · skill:spn-apps/new). The source is `content/guides/` — a folder for each category, a page for each guide, each named as the task — and `repo artifacts gen guides` builds it. A guide is task-shaped — install, mount, configure, run. It carries no id and nothing tests it; the site's home is the adoption path in phases, each naming the guides it takes. **An app's design language guide is a page in that app's own docs, never the repository's** (`RULE.DEVEX.WORKSPACE.521` · GUIDE), because the apps of one repository serve different people; it says the pick in plain words, and the app's code holds the same pick as a data file.
 
-**A domain face carries its glossary, and it is generated.** One table, three columns — the word a
-consumer uses, the term the contract uses, and what it means — joined from every construct `Terms`
-table in that domain, with the term linked to the construct that declares it. A `Terms` table of two
-columns cannot be generated from, and the audit reports it.
-
-**The glossary sits on the domain, not on the seat face.** A repository-wide table ran to 573 rows in the
-foundation and 347 in the platform, where a domain's is twelve to a hundred and twenty-two — and a
-term written twice in one domain sits in adjacent rows rather than two hundred apart. The seat face
-keeps the domain table it already carries and no glossary.
+**A domain's pages run Overview, topics, Behaviors, and it keeps no glossary page.** Each topic carries its words in its own `Terms` table, three columns — the word a consumer uses, the term the contract uses, and what it means. The docs site builds one Glossary from every `Terms` table, A to Z, each word linked to its row and to the pages that use it, in the rail under Reference. A domain face and an overview carry no generated glossary block, and `docs face` takes one out where it finds it.
 
 **There is no *where it is stored* column.** It was joined from the domain's `data-model.md` and
 named a table in none of 252 rows measured; deleting it repaired the defect that no correction to
 the files could. Storage is read in the data model itself, which is grouped by table and says which
 constraint matters and why each index exists.
 
-**A domain's overview is its face in HTML**: it sits in `artifacts/public/docs/<domain>/`, links into the `constructs/` folder beside it, and
-carries the same glossary. Extra reading paths beneath it carry none.
+**A domain's overview is its face in HTML**: it sits in `artifacts/public/docs/<domain>/` and links into the `constructs/` folder beside it.
 
-**A domain with several reading paths names the overview that carries its glossary** (`RULE.DEVEX.WORKSPACE.582` · MUST · skill:spn-devex/develop): its face's block holds `"glossary"`, the overview's `id`, and `docs face` writes the glossary into that overview, ahead of the title match. A key that names no overview of the domain is a finding, and the glossary is then written nowhere.
+**A domain overview may group its topics into reading paths, and the rail nests them** (`RULE.DEVEX.WORKSPACE.582` · MUST · skill:spn-devex/develop). A path is a `##` heading named before its colon, with its topics as `###` beneath it, each linking its construct file; the rail shows the path as a group holding those topics in order, and a domain whose overview names none stays flat. Page addresses do not change. A rail label drops the name that already leads it, and the page title keeps every word.
 
 **An overview moves with the construct pages it summarises: writing a construct page again rewrites each overview that
 summarises it, in the same work and unasked** (`RULE.DEVEX.WORKSPACE.581` · MUST · check:doc-check). Its `spn:doc` block
@@ -708,12 +699,11 @@ unlearn.
 3. **The rules the path shares**, only where a rule is decided on one page and relied on by the
    others: one item cell per rule — the rule in one sentence, why it holds, and where it is decided
    and relied on as facts — then the check that enforces it.
-4. **Glossary** — generated on a domain overview. `docs face` writes it between its markers, three
-   columns (`Term` · `Contract term` · `Description`) grouped by construct in the domain's reading order, and nobody types a row
-   inside them.
-An overview closes on its Glossary and has no Next section: a neighbouring domain the reader needs is linked in the overview's own text. It has no status and no cards.
+4. **Shared rules** — a domain overview carries no Glossary section: the words are in each topic's `Terms` table and in the site's one Glossary.
 
-A domain overview and a construct page carry no *What people can do* or *Next* section. The menu's *Behaviors* and *Glossary* entries under each domain carry both links (rule RULE.DEVEX.WORKSPACE.632 · MUST · check:doc-check).
+An overview closes on its last section and has no Next section: a neighbouring domain the reader needs is linked in the overview's own text. It has no status and no cards.
+
+A domain overview and a construct page carry no *What people can do* or *Next* section. The menu's *Behaviors* entry under each domain and the site's one *Glossary* under *Reference* carry both links (rule RULE.DEVEX.WORKSPACE.632 · MUST · check:doc-check).
 
 **The hub is the concept at reading depth.** Its Overview takes each promise the Subtitle makes, one
 subsection each. The concept's narrative sections follow as they are, each with its figure. Then one
@@ -727,8 +717,8 @@ section per area, then Glossary, then Where to go next.
   can decide after it. A sub-area with one reading path ends in one door under its text; one with
   several ends in one tile per path.
 - **A hub's Glossary is written by hand, one item cell per term: the term in bold, then what it
-  means.** The term links to the page that defines it. There is no *Contract term* fact; the generated
-  glossary, with its contract terms, belongs to each domain (`RULE.DEVEX.WORKSPACE.150` · GUIDE).
+  means.** The term links to the page that defines it. There is no *Contract term* fact; the site's one generated
+  Glossary, with its contract terms, is built from the topics' `Terms` tables (`RULE.DEVEX.WORKSPACE.150` · GUIDE).
 
 **Every page walks up one step, by the breadcrumb, which is the masthead's first line** (`RULE.DEVEX.WORKSPACE.232` · MUST · check:corpus).
 Each level above the page is a link, the page's own name is plain, and ` · ` stands between the levels; there is no separate back-link line above the masthead. The top of a chain has no link. A construct page goes back to its overview: where a domain has more than one
