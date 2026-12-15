@@ -207,6 +207,23 @@ console.log("\n=== prepare refuses a book with a parenthesis that does not read"
   } finally { f.cleanup(); }
 }
 
+console.log("\n=== prepare reads the book SPN_BOOK names, as the build does");
+{
+  const f = fixture();
+  try {
+    const dir = join(f.work, "packages", "plugin-spn-devex", "src", "dist", "commands", "restates");
+    mkdirSync(dir, { recursive: true });
+    // The sibling book reads clean; only the book SPN_BOOK names holds the fault, so a release that ignores SPN_BOOK passes.
+    writeFileSync(join(dir, "check.mjs"),
+      'export const findBook = (named) => named ?? "/sibling";\n' +
+      'export const writeRulesIndex = (book) => ({ commit: "abc", rules: 1, written: [], faults: book === "/named" ? ["x.md:3: RULE.DEVEX.AGENT.113 — names no level"] : [] });\n', "utf8");
+    f.git(f.work, "add", "-A");
+    f.git(f.work, "commit", "-q", "-m", "a stub restates bundle");
+    const result = spawnSync(process.execPath, [SCRIPT, "prepare", "0.76.0"], { cwd: f.work, env: { ...isolatedEnv(f.home), SPN_BOOK: "/named" }, encoding: "utf8" });
+    ok("[MKT.SCRIPTS.211] the release checks the book SPN_BOOK names, not the sibling", result.status !== 0 && /RULE\.DEVEX\.AGENT\.113 — names no level/.test(said(result)), said(result));
+  } finally { f.cleanup(); }
+}
+
 console.log("\n=== prepare reads the book before it writes the version or builds anything");
 {
   const f = fixture();
