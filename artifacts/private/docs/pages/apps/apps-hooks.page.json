@@ -2,12 +2,19 @@
   "code": "APPS_HOOKS",
   "slug": "hooks",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Hooks",
   "mtype": "SEAT",
   "categoryCode": "APPS",
   "language": "en-US",
   "title": "Hooks",
-  "description": "This plugin wires exactly one moment of a session — the point where a file is about to change — because every rule it holds is about what a file contains.",
+  "description": "One moment wired, because every rule here is about a file about to change.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 5,
   "keywords": [
     "hook",
     "hooks.json",
@@ -16,26 +23,21 @@
     "entry",
     "dispatch"
   ],
-  "subtitle": "One moment wired, because every rule here is about a file about to change.",
-  "readers": [
-    "Architect",
-    "Backend developer"
-  ],
+  "summary": "This plugin wires exactly one moment of a session — the point where a file is about to change — because every rule it holds is about what a file contains.",
   "lenses": [
     "ARCHITECT",
     "SERVER_DEV"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/02-hooks.md",
-      "seen": "078a63254435b1849fbf10d23bc19ed9baa07bb5"
+      "seen": "7940dc3db76e5fd2ecac4491a65843abf955d22a"
     },
     {
       "path": "docs/03-behaviors/03-apps/02-hooks.md",
-      "seen": "211a38bf9bb3a4e8a765214de5a154601aadbfb9"
+      "seen": "194343dd3569378422143044fe1db887ea7efe8f"
     }
   ],
   "body": {
@@ -99,22 +101,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "the wiring"
+              "text": "the wiring",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-wiring"
             },
             {
               "textParts": [
@@ -122,15 +127,22 @@
                   "mtype": "CODE",
                   "text": "hooks.json"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the single file declaring what this plugin claims, at which moment, with which command and which timeout"
+              "text": "the single file declaring what this plugin claims, at which moment, with which command and which timeout",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a call about to run"
+              "text": "a call about to run",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-call-about-to-run"
             },
             {
               "textParts": [
@@ -138,15 +150,22 @@
                   "mtype": "CODE",
                   "text": "PreToolUse"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the moment before a tool call is performed, and the only moment that may refuse one"
+              "text": "the moment before a tool call is performed, and the only moment that may refuse one",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the matcher"
+              "text": "the matcher",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-matcher"
             },
             {
               "textParts": [
@@ -154,26 +173,40 @@
                   "mtype": "CODE",
                   "text": "Write|Edit"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the tool names this entry narrows to, so nothing else in a session reaches the chain at all"
+              "text": "the tool names this entry narrows to, so nothing else in a session reaches the chain at all",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the entry"
+              "text": "the entry",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-entry"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one declaration behind which every rule runs, rather than one declaration per rule"
+              "text": "one declaration behind which every rule runs, rather than one declaration per rule",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the dispatcher"
+              "text": "the dispatcher",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-dispatcher"
             },
             {
               "textParts": [
@@ -181,15 +214,22 @@
                   "mtype": "CODE",
                   "text": "pretooluse.ts"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the single process the entry names, which resolves what to run and joins the answers"
+              "text": "the single process the entry names, which resolves what to run and joins the answers",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a subject"
+              "text": "a subject",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-subject"
             },
             {
               "textParts": [
@@ -197,13 +237,18 @@
                   "mtype": "CODE",
                   "text": "SUBJECT_NAMES"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one grouping of rules the dispatcher asks about a write, resolved per call rather than listed"
+              "text": "one grouping of rules the dispatcher asks about a write, resolved per call rather than listed",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -260,7 +305,7 @@
             }
           ]
         },
-        "url": "assets/figures/apps_hooks/fig-1.svg"
+        "url": "assets/figures/8446d6f6c681e5dc.svg"
       },
       {
         "mtype": "HEADING",
@@ -369,25 +414,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "which moment this plugin claims, the tools it narrows to, and the single entry behind it"
+              "text": "which moment this plugin claims, the tools it narrows to, and the single entry behind it",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the payload, the verdict, the always-zero exit and the moments themselves"
+              "text": "the payload, the verdict, the always-zero exit and the moments themselves",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -396,15 +445,21 @@
                   "text": "Hooks",
                   "href": "page:DEVEX_HOOKS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that what runs is resolved from the repository's own declaration"
+              "text": "that what runs is resolved from the repository's own declaration",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the rules that are resolved to, and what each of them decides"
+              "text": "the rules that are resolved to, and what each of them decides",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -422,10 +477,13 @@
                   "text": "Providers",
                   "href": "page:APPS_PROVIDERS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -437,39 +495,61 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.WORKSPACE.176"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a repository answers to the world it declares, which is what makes its manifest the one place a stack is read from"
+              "text": "a repository answers to the world it declares, which is what makes its manifest the one place a stack is read from",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "DEC.DEVEX.FUNCTION.035"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a rule reaches a write-time hook only where review would be too late"
+              "text": "a rule reaches a write-time hook only where review would be too late",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -487,13 +567,19 @@
                   "mtype": "TEXT",
                   "text": " § When an edit becomes behaviour"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a hook script is live on its next run, and the wiring file is not"
+              "text": "a hook script is live on its next run, and the wiring file is not",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -507,16 +593,23 @@
                   "mtype": "CODE",
                   "text": "04-plugins/02-shape.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a hook is the Event kind of script, run from a committed bundle a staleness test keeps current"
+              "text": "a hook is the Event kind of script, run from a committed bundle a staleness test keeps current",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -525,506 +618,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "node packages/plugin-spn-apps/tests/run.mjs"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 13 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-apps behaviours",
-            "href": "/apps/behaviours#hooks"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "read a file or run a command without paying for this plugin at all",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The wiring claims the moment a write is about to happen, and no other",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "have a call filtered out before any process of this plugin's starts",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The entry narrows to the tool names that change a file, and the harness applies that first",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "pay one interpreter start-up for this plugin's whole chain",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The wiring declares one entry, and one process runs everything behind it",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "know the longest a write can wait on this plugin",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The budget for the whole chain is declared in the wiring rather than trusted to the scripts",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "have one installed plugin serve whatever stack a node declares",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The dispatcher resolves its subjects per write from the nearest manifest rather than holding a list",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "install this plugin anywhere and still have its entry resolve",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The wired command is written against the plugin root, never against a path in this repository",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "trust a hook reflects the source that was last checked in",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "hooks.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " runs the committed "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "dist/events/pretooluse.mjs"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", and a bundle older than its declared sources is refused by "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "tests/unit/t-dist-current.mjs"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "have a name that departs from the naming chapter caught as it is written",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "In any "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": ".ts"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " file under "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "src/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", a method with no leading verb, a boolean that does not read yes or no, an enum type not ending in "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "_type"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " or a reference column not named "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "<table>_id"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " is refused with the name it should take"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "be told when a style is forced onto a design-system unit in an app",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "A forced "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "!"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " utility, or a colour or spacing set by hand, on a design-system unit is noted with the app's stylesheet and the surface context as the better way, and the write goes on"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "be refused a branch on the environment's name",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "env-name-branch"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses, in application source, a comparison of "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "env"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "APP_ENV"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " or "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "NODE_ENV"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " against a literal environment name, and names the declared value to read instead"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "be refused a second component in a file",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "one-component-per-file"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses a second exported component in a "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": ".tsx"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " file and a runtime export from an interfaces file, and names the file to move it to"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "be refused a hand edit of generated component files",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "shadcn-hands-off"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses any Write or Edit to a path under "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "src/_shadcn/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and names the command that regenerates it"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "be refused a runtime slot beyond the three the contract names",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "runtime-slots"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses an "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "SPApp"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " interface that declares a member beside "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "config"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "providers"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "modules"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", and passes the empty "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "SPServiceApp"
-                }
-              ],
-              "facts": []
-            }
-          ]
-        ]
+        "code": "node packages/plugin-spn-apps/tests/run.mjs",
+        "marks": []
       }
     ]
   }

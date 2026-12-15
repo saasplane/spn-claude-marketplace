@@ -2,12 +2,19 @@
   "code": "SURFACE_SCRIPTS",
   "slug": "scripts",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Scripts",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
   "language": "en-US",
   "title": "Scripts",
-  "description": "Scripts holds everything this plugin executes, divided by what calls each file: the entry the wiring names, the check it asks, the command line a person types, and the libraries the others read from the shared support folder.",
+  "description": "Every file this plugin runs, sorted by what calls it.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 8,
   "keywords": [
     "dispatcher",
     "check",
@@ -16,26 +23,21 @@
     "mask",
     "bundle"
   ],
-  "subtitle": "Every file this plugin runs, sorted by what calls it.",
-  "readers": [
-    "Web developer",
-    "Architect"
-  ],
+  "summary": "Scripts holds everything this plugin executes, divided by what calls each file: the entry the wiring names, the check it asks, the command line a person types, and the libraries the others read from the shared support folder.",
   "lenses": [
     "WEB_DEV",
     "ARCHITECT"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/04-scripts.md",
-      "seen": "86df8a894bf1302bd9577201238b20ef91e0a66c"
+      "seen": "90a12ef3e1d5a99ada9d4a5a720cb593330eb90c"
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "seen": "1eb5f04d5713d899f167a586081eabb7e634257a"
+      "seen": "41a451087274fe7d359e5d5e5845d124dd24568f"
     }
   ],
   "body": {
@@ -92,36 +94,25 @@
       },
       {
         "mtype": "ITEMS",
+        "arrange": {
+          "mtype": "STACK",
+          "border": "ALL"
+        },
         "items": [
           {
             "title": "check scan",
-            "titleParts": [
-              {
-                "mtype": "CODE",
-                "text": "check scan"
-              }
-            ],
-            "description": "reads Surface code whole for every note the check gives"
+            "description": "reads Surface code whole for every note the check gives",
+            "facts": []
           },
           {
             "title": "unit find",
-            "titleParts": [
-              {
-                "mtype": "CODE",
-                "text": "unit find"
-              }
-            ],
-            "description": "names the units a task's words point to"
+            "description": "names the units a task's words point to",
+            "facts": []
           },
           {
             "title": "unit show",
-            "titleParts": [
-              {
-                "mtype": "CODE",
-                "text": "unit show"
-              }
-            ],
-            "description": "prints one unit from the CONSTRUCT snapshot the plugin carries, or a unit beyond the core from the symbol index of the repository it runs in, or, from a workspace's root, of each repository in it"
+            "description": "prints one unit from the CONSTRUCT snapshot the plugin carries, or a unit beyond the core from the symbol index of the repository it runs in, or, from a workspace's root, of each repository in it",
+            "facts": []
           }
         ]
       },
@@ -173,22 +164,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "the dispatcher"
+              "text": "the dispatcher",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-dispatcher"
             },
             {
               "textParts": [
@@ -196,15 +190,22 @@
                   "mtype": "CODE",
                   "text": "pretooluse.ts"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the single process behind the wired entry, which keeps the first refusal and joins the advice"
+              "text": "the single process behind the wired entry, which keeps the first refusal and joins the advice",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a check"
+              "text": "a check",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-check"
             },
             {
               "textParts": [
@@ -212,15 +213,22 @@
                   "mtype": "CODE",
                   "text": "figma-connector.ts"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one rule, in its own file, that returns a verdict and can also run alone"
+              "text": "one rule, in its own file, that returns a verdict and can also run alone",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "masking"
+              "text": "masking",
+              "facts": [],
+              "blocks": [],
+              "id": "term-masking"
             },
             {
               "textParts": [
@@ -228,15 +236,22 @@
                   "mtype": "CODE",
                   "text": "mask"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "blanking comments and string bodies before searching, so a word inside a quote is never read as code"
+              "text": "blanking comments and string bodies before searching, so a word inside a quote is never read as code",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the resulting text"
+              "text": "the resulting text",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-resulting-text"
             },
             {
               "textParts": [
@@ -244,15 +259,22 @@
                   "mtype": "CODE",
                   "text": "resultingText"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the source as the pending write would leave it, which is what a rule actually reads"
+              "text": "the source as the pending write would leave it, which is what a rule actually reads",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the entry"
+              "text": "the entry",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-entry"
             },
             {
               "textParts": [
@@ -260,15 +282,22 @@
                   "mtype": "CODE",
                   "text": "cli.ts"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the one command line the plugin ships, dispatching by group and action"
+              "text": "the one command line the plugin ships, dispatching by group and action",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the unit search"
+              "text": "the unit search",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-unit-search"
             },
             {
               "textParts": [
@@ -276,7 +305,9 @@
                   "mtype": "CODE",
                   "text": "unit find"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -292,12 +323,17 @@
                   "mtype": "TEXT",
                   "text": " reads, each with its package, its repository and the core block its name points to"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the unit lookup"
+              "text": "the unit lookup",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-unit-lookup"
             },
             {
               "textParts": [
@@ -305,15 +341,22 @@
                   "mtype": "CODE",
                   "text": "unit show"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one unit's props, values, defaults, usage, cases with their rules and index by value, read from the snapshot beside the refs; a unit beyond the core, its props from the repository's symbol index and the core block its name points to"
+              "text": "one unit's props, values, defaults, usage, cases with their rules and index by value, read from the snapshot beside the refs; a unit beyond the core, its props from the repository's symbol index and the core block its name points to",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the read advice"
+              "text": "the read advice",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-read-advice"
             },
             {
               "textParts": [
@@ -321,7 +364,9 @@
                   "mtype": "CODE",
                   "text": "unit-read.ts"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -345,12 +390,17 @@
                   "mtype": "TEXT",
                   "text": " on the file's name"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the bundle"
+              "text": "the bundle",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-bundle"
             },
             {
               "textParts": [
@@ -358,13 +408,18 @@
                   "mtype": "CODE",
                   "text": "dist/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the committed build a hook runs, kept current by a staleness test"
+              "text": "the committed build a hook runs, kept current by a staleness test",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -429,7 +484,7 @@
             }
           ]
         },
-        "url": "assets/figures/surface_scripts/fig-1.svg"
+        "url": "assets/figures/a08cb6fe48188cfc.svg"
       },
       {
         "mtype": "HEADING",
@@ -887,7 +942,7 @@
             }
           ]
         },
-        "url": "assets/figures/surface_scripts/fig-2.svg"
+        "url": "assets/figures/674b1afcbb27d8db.svg"
       },
       {
         "mtype": "HEADING",
@@ -1001,42 +1056,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the dispatcher, the checks it asks and the entry this plugin ships"
+              "text": "the dispatcher, the checks it asks and the entry this plugin ships",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the kinds of script, the bundle rule and the entry's grammar"
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "LINK",
-                  "text": "Scripts",
-                  "href": "page:DEVEX_SCRIPTS"
-                }
-              ]
-            }
-          ],
-          [
-            {
-              "text": "which shared helpers this plugin imports"
-            },
-            {
-              "text": "the helpers' own proof, which sits with the shared folder"
+              "text": "the kinds of script, the bundle rule and the entry's grammar",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -1045,15 +1087,44 @@
                   "text": "Scripts",
                   "href": "page:DEVEX_SCRIPTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the connector check's refusals and notes"
+              "text": "which shared helpers this plugin imports",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "which APIs the connector supports"
+              "text": "the helpers' own proof, which sits with the shared folder",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Scripts",
+                  "href": "page:DEVEX_SCRIPTS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "text": "the connector check's refusals and notes",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "which APIs the connector supports",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -1062,10 +1133,13 @@
                   "text": "Hooks",
                   "href": "page:SURFACE_HOOKS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -1077,39 +1151,61 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "DEC.DEVEX.FUNCTION.035"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a rule reaches a write-time hook only where review would be too late"
+              "text": "a rule reaches a write-time hook only where review would be too late",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.AGENT.066"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a gate never names an instance"
+              "text": "a gate never names an instance",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -1123,16 +1219,23 @@
                   "mtype": "CODE",
                   "text": "04-plugins/02-shape.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "source beside a committed build, one command entry, a shared folder never installed on its own"
+              "text": "source beside a committed build, one command entry, a shared folder never installed on its own",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -1141,2432 +1244,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "node scripts/build-plugins.mjs plugin-spn-surface"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 63 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-surface behaviours",
-            "href": "/surface/behaviours#scripts"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "run the connector check by hand and get the verdict the chain gives",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The check exports one verdict function and runs alone on a payload from stdin",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "find the masker, the resulting text and the stack read in one place",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "They are one copy each in the shared support folder, and each plugin that reads them bundles them in",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "type the plugin's name and see the commands it ships",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The entry prints the grammar under the plugin's own name, lists "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "check scan"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "unit find"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "unit show"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", and refuses an unknown group by name"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "look a unit up with "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "spn-surface unit show <Unit>"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " before writing its props"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Its props with their values, defaults and the library's word, its usage, its cases from the top with the rule each rests on, and its index by value; its second line names the book's release, and for a core unit it reads nothing outside the plugin. A unit beyond the core gives its package, its props with their defaults, values and descriptions, and the core block its name points to, from the symbol index of the repository it runs in, or, from a workspace's root, of each repository in it, which the line names",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "ask "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "unit show"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " for a unit neither the snapshot nor the symbol index of the repository or the workspace it runs in holds, or for none"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "An unknown name is refused with the three closest units of both, a missing name is a usage fault, a release with no snapshot says so, and a workspace whose repositories hold no index says that rather than that there is none here",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "find the unit a task needs with "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "spn-surface unit find <words>"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", from a repository or a workspace's root"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The units whose name or line carries the words, best first: a module's unit by its name, with its package, the repository it came from and the core block whose cases it leaves to, and a core unit by its line; a word matches by its first five letters",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "ask "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "unit find"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " with no words, or with words no unit carries"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "No words is a usage fault; words no unit's name or line carries exit 1 and say so",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "read one repository's unit with "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "--repo <name or path>"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " on "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "unit show"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " or "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "unit find"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", or see which other members carry a name from the workspace's root"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "--repo"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " reads only the repository named, by a member's name or a path inside it, and the line says "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "--repo"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " named it; at the root, a name several members carry prints one line naming the others; a value that names no repository is a usage fault that lists the members"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "open a unit's own "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": ".tsx"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " with a Read"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "A note beside the Read names "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "spn-surface unit show <the file's name>"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and says to read the source only for what it leaves out; the Read goes ahead"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "read a unit's test or story, a file outside a unit's folder, or search the source",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "No note, and nothing is refused",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "read one slice of the catalogue with "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "spn-surface catalogue show <CATEGORY> [<PART>] [<KIND>]"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "A category gives its parts and a line per kind; a part gives its kinds whole but their cases; a kind gives every fact and every case, "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "--case"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " one case, and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "--json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " the same slice as JSON; a value is matched in any case of letters"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "ask "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "catalogue show"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " for a category, a part, a kind or a case the catalogue does not hold, or for no category"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each is refused naming the values that exist, and no category is a usage fault",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Builder",
-              "facts": []
-            },
-            {
-              "text": "have the plugin carry the release's catalogue",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "build:plugins"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " copies the book's "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "docs/specs/surface/catalogue.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " into spn-surface's refs byte for byte, and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "catalogue show"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " reads that copy alone"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "lay a unit's set out with "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "layout.js"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The set's versions take the cells of the layout in the section's shared plugin data: in each table every row group crosses every column group, the column groups stand side by side, and the stack's default stands at the top left",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "make a unit's cases with "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "cases.js"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "Each case is an instance of the default version with the boolean, text or swap property it names set, tied to its layer; a case no property reaches is named in "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "problems"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and not drawn"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "change or read a set whose header still carries layout clauses, or whose section holds no layout",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Every script of the design skill reads a set's layout from its section's plugin data and never from a header's text: a header's clauses lay nothing out, and a section with no layout is reported and left as it is",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "have a page refused for a colour or a class a unit forbids",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "check page"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses a hex colour in a drawing, with its line, and a "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "className"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " on a design-system unit; a drawing in tokens and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "currentColor"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", and the same unit without the class, pass"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "have a page refused for an icon the app's set does not hold",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "check page"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses an icon name the app's set does not hold and a drawing offered as an icon with other paths; an icon the set holds passes"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "have a hero scene only where a hero has one",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "check page"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses a scene in a split hero and a hero scene on a feature that is no hero; a scene in a backdrop hero passes"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "have a section keep one emphasis",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "check page"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses a primary band and a highlight in one section, and passes one emphasis"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "have a sheet only on a feature's media",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "check page"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses a sheet on a section's media and passes one on the feature's media"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "have a drawing as wide as the content",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "check page"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses a drawing 480 wide under the words in a 1120 section and passes one as wide as the content"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "have a module's folders hold assets and entry only",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "check module"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses a folder beside "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "assets/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "entry/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and an "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "assets"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " folder holding folders and files; "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "assets/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "entry/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " with folders by kind passes"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "find "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "check page"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "check module"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "language write"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " in the CLI's list"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The surface CLI lists "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "check page"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "check module"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "language write"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "have "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "language write"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " say what it did in one line"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "It prints one OK line naming the construct and the data it filled the figures from, and exits 0",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "have "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "language write"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " fill each marked block with its table"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each marked block of the design-language construct holds its table of elements and styles, read from the data",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "keep the author's words when "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "language write"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " fills the blocks"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The words outside the marked blocks are unchanged",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "have a second "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "language write"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " change nothing"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A second run on a filled construct leaves the file as it was",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "be refused by name when the data has no rows for a block",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "language write"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " is refused naming the data and the block, exits 1, and the block stays as written"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "read each case of a unit as a tree",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "spn-surface unit show <Unit>"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " prints each case's tree in the render's form, "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "{ \"unit\", \"props\" }"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", under its sentence, and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "--json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " gives it as "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "tree"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "check a module with no design-language data file read",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "spn-surface check module"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " reads no "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "design-language.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", so a file off any schema neither passes nor fails it"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "fill a design-language construct from its own data",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "language write"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " reads the construct's fenced "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " block whose top key is "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "language"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", and refuses a construct with none, naming it and the heading "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "### The language as data"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "have a placeholder filled by its part id",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "language write"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " finds a placeholder by the nearest "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "spn:part"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " marker under its "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "###"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " or "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "####"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " heading, reads its rows from "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "language.<part>.<subsection>"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", and falls back to the heading's words where there is no marker"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "be refused for a language block of a template version the command does not read",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "language write"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "language check"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuse a block whose "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "template"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " is not one they read, naming the version, and change nothing"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "have the construct found in any surfaces domain folder",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "With no "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "--construct"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "language write"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " finds "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "docs/02-constructs/<NN>-surfaces/<NN>-design-language.md"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " above the app, whatever the numbers"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "have a construct refused when a filled table differs from its data",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "language check"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses a construct whose filled table differs from the "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "language"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " block it is filled from, naming its key, and passes one that matches"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "draw a language's samples with "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "spn-surface language samples write <language>"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "It prints one OK line with the pages, sections and planned sections it drew, then one line for each category with its layouts, pages, containers and widgets, and exits 0",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "find a language's samples home in its one shape",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "Under each category: "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "01-overview.html"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "02-layouts.html"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "03-pages/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " with a folder for each page-kind family and a page for each kind (Common one page), "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "04-containers/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "05-widgets/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " with a page for each family, then "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "06-media.html"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "07-motion.html"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "08-words.html"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": "; no Theme page"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "read a sample page in the surface page template",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The page names the design system's version in its meta, holds one note for each section and no placeholder",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "see a case the catalogue marks planned drawn as the planned mark",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The case is the planned mark and its note says what it needs",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "see a section the design system cannot draw drawn as the planned mark",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The render's finding sets the section aside as the planned mark, and its note names the unit",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "open the home and find every page in the catalogue's own folders",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "samples.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " lists each page with its category, part and kinds, and the home's tree names the folders by the catalogue's words"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "run "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "language samples write"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " twice"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The second run writes the same bytes",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "have a language draw only what its spec serves and picks",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Only the categories the spec names and the kinds it picks, less those it does not use, are drawn",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "point the pages at a local assets folder with "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "--assets"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each page links the stylesheet and the script from that folder by a path relative to the page, with no integrity attribute",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "be refused for a language with no spec, or for none named",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "A missing spec is refused naming "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "--spec"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and the book, and no language is a usage fault; nothing is written"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "find the Shared parts of a language, Brand, Drawing, Motion and Voice, drawn as pages",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "Each is a page in "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "01-shared"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", one section for each value the outline lists for it, with the spec's reason as its note"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "find a category's Media, Motion and Words drawn as pages",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each is page 06 to 08 of the category's folder, with a head section for what the spec sets and one section for each kind of the part; a language holds no Theme part, so there is no Theme page",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "read the index in the home's own order",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "samples.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and the home list Shared first, then each category's Overview, Layouts, Pages, Containers, Widgets, Media, Motion and Words"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "keep a language in its own folder, "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "<name>/<name>.spdl.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " with a "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "data/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " beside it"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "language samples write"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " finds the folder's spec, reads the old flat "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "<name>.spdl.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " for one release and says so when it does, and hands the folder's data to the drawers"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "check a language's dataset with "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "spn-surface language data check <name>"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "It prints one OK line when every record file names a medium and roles and every link resolves",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "be refused a dataset that breaks its rules",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A link that resolves to no record, a record file with no medium or no roles, a stored count, rating average or total, and a page kind the language picks whose records are missing are each refused, naming the file",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "be refused a change that removes or renames a kind, case or field with "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "spn-surface language diff"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A name the old reading had and the new one lacks is refused and listed; an added name, a changed value and a retired entry kept as DEPRECATED are not",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "name a parent as "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "surface"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " or as "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "surface@1"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The commands read both forms, the bare name alone being the one written from now on",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "name the people of each surface and the page each sample shows, in "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "index.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "pages.json"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "language data check"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses a person outside the surface person types, a seen file that is not there, a page record or a section filter that resolves to no record, and a container kind the catalogue lacks"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "show the tenancy of a platform with "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "organizations.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "members.json"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "An organization's parent, plan and level, and a member's person, org and role, are each refused where they do not resolve",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "give a record a picture from "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "assets/"
-                }
-              ],
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "An "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "asset"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " path must stand under "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "assets/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", which holds a "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "sources.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": "; one that does not is refused"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "see every kind and case of a container or widget family at once",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A family page draws each kind in each case one after another, each under a heading that carries no note, and the notes count every top-level section",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "compare a page kind's cases on one page",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "A page kind with cases is one page whose bar holds the Case switch, the default first, with a template set "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "page-<CASE>-<MODE>-<DEVICE>"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " for each other case and its notes keyed by case; a page of one screen has no Case switch"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "open a category's Overview",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The first page of each category holds the person its samples are drawn for, the families the language picks in each part, and its flows",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "see a sample draw a picture its language holds",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "A slot the render drew as "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "src=\"asset:<language>/<path>\""
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " is copied from the resolved language's "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "assets/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " into the home's "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "assets/<language>/<path>"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and its src written relative to the page; a file not found stays as drawn and is said"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "resolve a language no repository holds or installs yet",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "language resolve <name>"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " reads the plugin's "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "languages.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " after the installed step, fetches a listed package once at its version into "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "~/.saasplane/languages/<package>@<version>/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and reads it there, printing the step; the repository's own answers first"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "be refused a language that holds a Theme part",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "language check"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "categories.<CATEGORY>.THEME"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and says to move its values to the app's "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "src/spn.surface.json"
-                }
-              ],
-              "facts": []
-            }
-          ]
-        ]
+        "code": "node scripts/build-plugins.mjs plugin-spn-surface",
+        "marks": []
       }
     ]
   }

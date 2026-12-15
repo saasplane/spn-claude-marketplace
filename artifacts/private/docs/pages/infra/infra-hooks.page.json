@@ -2,12 +2,19 @@
   "code": "INFRA_HOOKS",
   "slug": "hooks",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Hooks",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
   "language": "en-US",
   "title": "Hooks",
-  "description": "This plugin wires exactly one moment of a session — the point just before a write happens — because every rule it holds is about what a file contains.",
+  "description": "One moment wired, because every rule here is about a file about to be written.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 5,
   "keywords": [
     "hook",
     "hooks.json",
@@ -16,26 +23,21 @@
     "timeout",
     "plugin root"
   ],
-  "subtitle": "One moment wired, because every rule here is about a file about to be written.",
-  "readers": [
-    "DevOps / SRE",
-    "DevSecOps / Security"
-  ],
+  "summary": "This plugin wires exactly one moment of a session — the point just before a write happens — because every rule it holds is about what a file contains.",
   "lenses": [
     "INFRA",
     "TRUST"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/02-hooks.md",
-      "seen": "684b41af4b17a307a61ac9f2e4b6787097af0fac"
+      "seen": "5fcdcb58625b0b0378383a067d6a33cfe700ec16"
     },
     {
       "path": "docs/03-behaviors/04-infra/02-hooks.md",
-      "seen": "78c833cc48466952de417e62def57848a4535016"
+      "seen": "c9c53b14a1eb421f9f32381f93ffd90edba12f14"
     }
   ],
   "body": {
@@ -99,22 +101,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "the wiring"
+              "text": "the wiring",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-wiring"
             },
             {
               "textParts": [
@@ -122,15 +127,22 @@
                   "mtype": "CODE",
                   "text": "hooks.json"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the one file declaring which moments this plugin claims and what it runs at each"
+              "text": "the one file declaring which moments this plugin claims and what it runs at each",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a call about to run"
+              "text": "a call about to run",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-call-about-to-run"
             },
             {
               "textParts": [
@@ -138,15 +150,22 @@
                   "mtype": "CODE",
                   "text": "PreToolUse"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the moment before a tool call is performed, and the only moment that may refuse one"
+              "text": "the moment before a tool call is performed, and the only moment that may refuse one",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the matcher"
+              "text": "the matcher",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-matcher"
             },
             {
               "textParts": [
@@ -154,15 +173,22 @@
                   "mtype": "CODE",
                   "text": "Write|Edit"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the calls the moment is narrowed to, so nothing else pays for the hook at all"
+              "text": "the calls the moment is narrowed to, so nothing else pays for the hook at all",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the command"
+              "text": "the command",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-command"
             },
             {
               "textParts": [
@@ -170,15 +196,22 @@
                   "mtype": "CODE",
                   "text": "command"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what the harness runs, written against the plugin root rather than against any checkout"
+              "text": "what the harness runs, written against the plugin root rather than against any checkout",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the plugin root"
+              "text": "the plugin root",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-plugin-root"
             },
             {
               "textParts": [
@@ -186,15 +219,22 @@
                   "mtype": "CODE",
                   "text": "CLAUDE_PLUGIN_ROOT"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the installed folder a session reads, which is what makes the wired path portable"
+              "text": "the installed folder a session reads, which is what makes the wired path portable",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the timeout"
+              "text": "the timeout",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-timeout"
             },
             {
               "textParts": [
@@ -202,13 +242,18 @@
                   "mtype": "CODE",
                   "text": "timeout"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the seconds the harness allows the command before it gives up on it"
+              "text": "the seconds the harness allows the command before it gives up on it",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -265,7 +310,7 @@
             }
           ]
         },
-        "url": "assets/figures/infra_hooks/fig-1.svg"
+        "url": "assets/figures/98ac0903e73d5930.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -442,25 +487,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the one entry this plugin declares, its matcher, its command and its timeout"
+              "text": "the one entry this plugin declares, its matcher, its command and its timeout",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the moments, the payload shape, the verdict shape and the exit code rule"
+              "text": "the moments, the payload shape, the verdict shape and the exit code rule",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -469,7 +518,9 @@
                   "text": "Hooks",
                   "href": "page:DEVEX_HOOKS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -487,10 +538,14 @@
                   "mtype": "TEXT",
                   "text": " holds the wiring alone"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what the wired dispatcher runs, and what each rule refuses"
+              "text": "what the wired dispatcher runs, and what each rule refuses",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -499,15 +554,21 @@
                   "text": "Scripts",
                   "href": "page:INFRA_SCRIPTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that an edit to the wiring waits for a reinstall"
+              "text": "that an edit to the wiring waits for a reinstall",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what an installed copy is, and which repositories load this plugin"
+              "text": "what an installed copy is, and which repositories load this plugin",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -516,10 +577,13 @@
                   "text": "Plugin",
                   "href": "page:INFRA_PLUGIN"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -531,15 +595,15 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
@@ -559,7 +623,9 @@
                   "mtype": "TEXT",
                   "text": " § When an edit becomes behaviour"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -575,32 +641,58 @@
                   "mtype": "TEXT",
                   "text": " waits for a reinstall"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.UTILS.019"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the wiring names a script and carries no rule of its own"
+              "text": "the wiring names a script and carries no rule of its own",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.CLAUDE_MARKETPLACE.DEVEX.008"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a plugin carries its own libraries and never reaches into a sibling at runtime, which is why the wired path is under this plugin's own root"
+              "text": "a plugin carries its own libraries and never reaches into a sibling at runtime, which is why the wired path is under this plugin's own root",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -614,16 +706,23 @@
                   "mtype": "CODE",
                   "text": "04-plugins/02-shape.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a hook is the Event kind of script, run from a committed bundle a staleness test keeps current"
+              "text": "a hook is the Event kind of script, run from a committed bundle a staleness test keeps current",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -632,257 +731,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "node packages/plugin-spn-infra/tests/run.mjs"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 8 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-infra behaviours",
-            "href": "/infra/behaviours#hooks"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "DevSecOps / Security",
-              "facts": []
-            },
-            {
-              "text": "have every write and every edit read before it lands",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "One entry at the moment before a call runs, which is the only moment a call can still be refused",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "pay nothing for a call that is not a write",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The matcher narrows the moment before the command runs, so no process starts for a read or a search",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "run the same wiring wherever the plugin was installed",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The command is written against the plugin root rather than against any checkout",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "change what a rule refuses without reinstalling the plugin",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The wiring names a script, and an edit to that script is live on its next run",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "find when a refusal fires in one file and what it says in another",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "hooks/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " holds the wiring alone, and code sits under "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "scripts/"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevSecOps / Security",
-              "facts": []
-            },
-            {
-              "text": "be sure a slow first run is not quietly given up on",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The declared allowance covers a run that imports each cloud's validators before it answers",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "be refused an organization declaration whose names break the rule",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "organization-names"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses a declaration whose "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "org"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " is not a token or whose name repeats the token, and names the token form"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "be refused a published estate key that carries the reading module",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "published-keys"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " refuses a published estate key that carries the module of the code that reads it, and names the key without the module"
-                }
-              ],
-              "facts": []
-            }
-          ]
-        ]
+        "code": "node packages/plugin-spn-infra/tests/run.mjs",
+        "marks": []
       }
     ]
   }

@@ -2,12 +2,19 @@
   "code": "APPS_TESTS",
   "slug": "tests",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Tests",
   "mtype": "SEAT",
   "categoryCode": "APPS",
   "language": "en-US",
   "title": "Tests",
-  "description": "This plugin ships rules that other repositories are held to, so it owes proof of its own, carried in a Tests folder built the same way this domain asks every project it governs to build one.",
+  "description": "How this plugin proves the rules it holds every other repository to.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 7,
   "keywords": [
     "tests",
     "tier",
@@ -16,26 +23,21 @@
     "harness",
     "discovery"
   ],
-  "subtitle": "How this plugin proves the rules it holds every other repository to.",
-  "readers": [
-    "Quality engineer",
-    "Backend developer"
-  ],
+  "summary": "This plugin ships rules that other repositories are held to, so it owes proof of its own, carried in a Tests folder built the same way this domain asks every project it governs to build one.",
   "lenses": [
     "QA",
     "SERVER_DEV"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/07-tests.md",
-      "seen": "d4d363cf5e5fdc01bcb3dfc7075623b0105937b7"
+      "seen": "0696dea1da06c69939ac769eb702c395109680a4"
     },
     {
       "path": "docs/03-behaviors/03-apps/07-tests.md",
-      "seen": "b488aeb0df116b8c61b322c7e5f195570af76cfd"
+      "seen": "e6752ec9ca94f2ad0befcf3d185d0737b128f9d8"
     }
   ],
   "body": {
@@ -95,22 +97,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "the tier"
+              "text": "the tier",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-tier"
             },
             {
               "textParts": [
@@ -118,26 +123,40 @@
                   "mtype": "CODE",
                   "text": "unit/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what kind of proof this is, which is the first thing a folder name answers"
+              "text": "what kind of proof this is, which is the first thing a folder name answers",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the mirror"
+              "text": "the mirror",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-mirror"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the path under a tier, which is the source file's own path inside the plugin"
+              "text": "the path under a tier, which is the source file's own path inside the plugin",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a suite"
+              "text": "a suite",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-suite"
             },
             {
               "textParts": [
@@ -145,15 +164,22 @@
                   "mtype": "CODE",
                   "text": "t-<name>.mjs"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one file proving one thing, named for what it proves rather than for where it sits"
+              "text": "one file proving one thing, named for what it proves rather than for where it sits",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the runner"
+              "text": "the runner",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-runner"
             },
             {
               "textParts": [
@@ -161,15 +187,22 @@
                   "mtype": "CODE",
                   "text": "run.mjs"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the one command that finds every suite and reports the verdict of each"
+              "text": "the one command that finds every suite and reports the verdict of each",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the harness"
+              "text": "the harness",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-harness"
             },
             {
               "textParts": [
@@ -177,15 +210,22 @@
                   "mtype": "CODE",
                   "text": "harness.mjs"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what a suite is written against: a throwaway tree, one case, and the plugin root found once"
+              "text": "what a suite is written against: a throwaway tree, one case, and the plugin root found once",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "discovery"
+              "text": "discovery",
+              "facts": [],
+              "blocks": [],
+              "id": "term-discovery"
             },
             {
               "textParts": [
@@ -193,13 +233,18 @@
                   "mtype": "CODE",
                   "text": "checkPath"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "finding the file a case names by searching the provider folders, rather than typing its path"
+              "text": "finding the file a case names by searching the provider folders, rather than typing its path",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -287,7 +332,7 @@
             }
           ]
         },
-        "url": "assets/figures/apps_tests/fig-1.svg"
+        "url": "assets/figures/027918566c93a1a0.svg"
       },
       {
         "mtype": "HEADING",
@@ -326,7 +371,7 @@
             }
           ]
         },
-        "url": "assets/figures/apps_tests/fig-2.svg"
+        "url": "assets/figures/50c65fc0f6ff06dc.svg"
       },
       {
         "mtype": "HEADING",
@@ -466,25 +511,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the tier-before-mirror order, the exact mirror, and the rule that nothing counts its own depth"
+              "text": "the tier-before-mirror order, the exact mirror, and the rule that nothing counts its own depth",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "which tier proves which behaviour in a governed repository"
+              "text": "which tier proves which behaviour in a governed repository",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -497,15 +546,21 @@
                   "text": "Providers",
                   "href": "page:APPS_PROVIDERS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that the runner walks and judges on an exit code"
+              "text": "that the runner walks and judges on an exit code",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what each suite asserts, and the rule it is about"
+              "text": "what each suite asserts, and the rule it is about",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -523,15 +578,21 @@
                   "text": "Scripts",
                   "href": "page:APPS_SCRIPTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that the folders follow the stack's convention while the runner does not"
+              "text": "that the folders follow the stack's convention while the runner does not",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the stack's own test framework, and when a governed node must use it"
+              "text": "the stack's own test framework, and when a governed node must use it",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -540,10 +601,13 @@
                   "text": "Refs",
                   "href": "page:APPS_REFS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -555,39 +619,61 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.SUPPORT.APPS.035"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the tier ladder, and that a test title carries the behaviour id it proves"
+              "text": "the tier ladder, and that a test title carries the behaviour id it proves",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "DEC.DEVEX.FUNCTION.008"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a behaviour row's shape and its id grammar, which is what a suite's title joins to"
+              "text": "a behaviour row's shape and its id grammar, which is what a suite's title joins to",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -605,13 +691,19 @@
                   "mtype": "TEXT",
                   "text": " § When an edit becomes behaviour"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a suite is run from this checkout, so it proves the source rather than an installed copy"
+              "text": "a suite is run from this checkout, so it proves the source rather than an installed copy",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -625,16 +717,23 @@
                   "mtype": "CODE",
                   "text": "04-plugins/02-shape.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the staleness case, the parity case, the payload fixture, and the shared harness every plugin's tests owe once it builds"
+              "text": "the staleness case, the parity case, the payload fixture, and the shared harness every plugin's tests owe once it builds",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -643,239 +742,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "node packages/plugin-spn-apps/tests/run.mjs"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 9 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-apps behaviours",
-            "href": "/apps/behaviours#tests"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "add a suite and have it run without registering it anywhere",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The runner walks the folder rather than reading a list",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "trust the runner's verdict over a suite's own summary line",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each suite is judged on its exit code, and the summary only says how many cases there were",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "read a run without a fixture's own findings in it",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "What a suite writes to the error stream is discarded rather than inherited",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "find the proof of a rule from the rule's own path",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A suite sits under its tier at the path its subject sits at inside the plugin",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "add a second kind of proof for a file that already has one",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The tier is the first folder, so the second lands at the same path under its own tier",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "tell a tier this plugin proves nothing at from one that is unfinished",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "No folder exists for a tier with nothing in it, and the absence is the statement",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "move a rule between subjects or providers without breaking its suite",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The harness searches the provider folders for the file a case names rather than typing a path",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "move the suites without every one of them breaking at once",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Nothing counts its own depth: the plugin root is found once, and the runner and the search walk",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "prove what a session would actually get rather than what a function returns",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A case sends a real payload to the real script against a throwaway tree, and reads what came back",
-              "facts": []
-            }
-          ]
-        ]
+        "code": "node packages/plugin-spn-apps/tests/run.mjs",
+        "marks": []
       }
     ]
   }

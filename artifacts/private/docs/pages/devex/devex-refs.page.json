@@ -2,12 +2,19 @@
   "code": "DEVEX_REFS",
   "slug": "refs",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Refs",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Refs",
-  "description": "A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read.",
+  "description": "A copy of a rule that says the moment it has fallen behind.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 7,
   "keywords": [
     "ref",
     "spn:restates",
@@ -16,26 +23,21 @@
     "drift",
     "unstamped"
   ],
-  "subtitle": "A copy of a rule that says the moment it has fallen behind.",
-  "readers": [
-    "Editor",
-    "Architect"
-  ],
+  "summary": "A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read.",
   "lenses": [
     "VOICE",
     "ARCHITECT"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/06-refs.md",
-      "seen": "3da5f7fda8e349b938d8e1af906d3e551eb011d9"
+      "seen": "a482df00056d56f818def3a861fdab1c23d6c00a"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
-      "seen": "b11e88a9a92035d6d616c92948af2894d075df7a"
+      "seen": "59d8828ca834445b64d8b4282e19f2d1a57cfa95"
     }
   ],
   "body": {
@@ -103,25 +105,30 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "a ref"
+              "text": "a ref",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-ref"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -137,12 +144,17 @@
                   "mtype": "TEXT",
                   "text": ", restating part of the foundation book for a reader who cannot open it"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the block"
+              "text": "the block",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-block"
             },
             {
               "textParts": [
@@ -150,15 +162,22 @@
                   "mtype": "CODE",
                   "text": "spn:restates"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a comment at the top of that file, holding strict JSON, naming what the file restates"
+              "text": "a comment at the top of that file, holding strict JSON, naming what the file restates",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a stamp"
+              "text": "a stamp",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-stamp"
             },
             {
               "textParts": [
@@ -166,15 +185,22 @@
                   "mtype": "CODE",
                   "text": "Citation"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one entry of the block — a chapter's path, an optional section, and the hash last read there"
+              "text": "one entry of the block — a chapter's path, an optional section, and the hash last read there",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the hash"
+              "text": "the hash",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-hash"
             },
             {
               "textParts": [
@@ -182,35 +208,54 @@
                   "mtype": "CODE",
                   "text": "seen"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "eight characters over the cited text, with trailing spaces and surrounding blank lines removed"
+              "text": "eight characters over the cited text, with trailing spaces and surrounding blank lines removed",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "drift"
+              "text": "drift",
+              "facts": [],
+              "blocks": [],
+              "id": "term-drift"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a stamp whose hash no longer matches the chapter's text today"
+              "text": "a stamp whose hash no longer matches the chapter's text today",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a source line"
+              "text": "a source line",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-source-line"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a file's own prose naming what it restates; it is read beside the block, and an omission from the block is a finding"
+              "text": "a file's own prose naming what it restates; it is read beside the block, and an omission from the block is a finding",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -267,7 +312,7 @@
             }
           ]
         },
-        "url": "assets/figures/devex_refs/fig-1.svg"
+        "url": "assets/figures/038493e56d9e0393.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -382,18 +427,25 @@
       },
       {
         "mtype": "ITEMS",
+        "arrange": {
+          "mtype": "STACK",
+          "border": "ALL"
+        },
         "items": [
           {
             "title": "Undeclared",
-            "description": "prose naming a source the block leaves out, which no run can see"
+            "description": "prose naming a source the block leaves out, which no run can see",
+            "facts": []
           },
           {
             "title": "Unstamped",
-            "description": "a file saying what it restates and carrying no block at all, so nothing machine-readable exists to compare"
+            "description": "a file saying what it restates and carrying no block at all, so nothing machine-readable exists to compare",
+            "facts": []
           },
           {
             "title": "Unread",
-            "description": "a name no check can resolve to a file, which is an under-report rather than a hidden fault"
+            "description": "a name no check can resolve to a file, which is an under-report rather than a hidden fault",
+            "facts": []
           }
         ]
       },
@@ -488,7 +540,7 @@
             }
           ]
         },
-        "url": "assets/figures/devex_refs/fig-2.svg"
+        "url": "assets/figures/a8179714019a97ed.svg"
       },
       {
         "mtype": "HEADING",
@@ -514,36 +566,46 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the block, the stamp, what the hash covers, and the three ways a restatement stops being comparable"
+              "text": "the block, the stamp, what the hash covers, and the three ways a restatement stops being comparable",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "whether the rule being restated is correct"
+              "text": "whether the rule being restated is correct",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the foundation chapter the stamp names"
+              "text": "the foundation chapter the stamp names",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a bare source comment in code names a chapter and is not a stamp"
+              "text": "that a bare source comment in code names a chapter and is not a stamp",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "when a session reads a ref, and what names it"
+              "text": "when a session reads a ref, and what names it",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -561,15 +623,21 @@
                   "text": "Agents",
                   "href": "page:DEVEX_AGENTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a ref adds no rule of its own"
+              "text": "that a ref adds no rule of its own",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a restatement whose subject is one reviewing viewpoint, and the brief handed it"
+              "text": "a restatement whose subject is one reviewing viewpoint, and the brief handed it",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -578,7 +646,9 @@
                   "text": "Agents",
                   "href": "page:DEVEX_AGENTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -596,10 +666,14 @@
                   "mtype": "TEXT",
                   "text": " mirrors the book and holds nothing else"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "where material a skill loads for one realization lives instead"
+              "text": "where material a skill loads for one realization lives instead",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -608,10 +682,13 @@
                   "text": "Providers",
                   "href": "page:DEVEX_PROVIDERS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -623,22 +700,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.WORKSPACE.118"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -650,10 +734,14 @@
                   "mtype": "CODE",
                   "text": "restates"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -671,27 +759,40 @@
                   "mtype": "TEXT",
                   "text": " § Restatement discipline"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "repetition is allowed only as a declared restatement, carrying its source and never a new rule"
+              "text": "repetition is allowed only as a declared restatement, carrying its source and never a new rule",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "text": "DEC.CLAUDE_MARKETPLACE.DEVEX.003",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a ref that carries no block is unstamped, and a marker no tool reads is not a declaration"
+              "text": "a ref that carries no block is unstamped, and a marker no tool reads is not a declaration",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -700,239 +801,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "spn-devex restates check"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 9 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-devex behaviours",
-            "href": "/devex/behaviours#refs"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "read a standard in full with no book checkout",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The restatement carries the chapter's content, and the chapter is cited by name",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Editor",
-              "facts": []
-            },
-            {
-              "text": "be told when a chapter a copy depends on has moved",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The stamp is re-read against the chapter today, and a difference is reported per citation",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Editor",
-              "facts": []
-            },
-            {
-              "text": "cite one section without being re-flagged by the rest of a large file",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A stamp naming a section hashes that section alone",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Editor",
-              "facts": []
-            },
-            {
-              "text": "reformat a file's trailing space without tripping the comparison",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Trailing spaces and surrounding blank lines are removed before the hash is taken",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "reorder a list of rules and have the comparison notice",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A reordering changes the hash, because a reordered list may now be restated wrongly",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Editor",
-              "facts": []
-            },
-            {
-              "text": "be caught naming a source in prose and leaving it out of the block",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The file's own source line is read and compared against what the block declares",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "tell an unstamped file from one that fell behind",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Undeclared, unstamped and unread are reported as different findings",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "have both comparisons read a block the same way",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "One parser is a library file, and neither check owns it",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "have the work map stay true as plugins move files",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Every row of the work map names a skill, a ref and a path that exist",
-              "facts": []
-            }
-          ]
-        ]
+        "code": "spn-devex restates check",
+        "marks": []
       }
     ]
   }

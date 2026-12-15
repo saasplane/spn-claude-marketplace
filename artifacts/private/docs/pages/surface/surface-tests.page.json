@@ -2,12 +2,19 @@
   "code": "SURFACE_TESTS",
   "slug": "tests",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Tests",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
   "language": "en-US",
   "title": "Tests",
-  "description": "This plugin ships a rule that runs on a person's design file, so it owes proof of its own: one tier, mirrored on its source, behind a runner that walks and judges on an exit code.",
+  "description": "How this plugin proves the check and the scripts it ships.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 3,
   "keywords": [
     "tests",
     "tier",
@@ -16,26 +23,21 @@
     "harness",
     "bundle"
   ],
-  "subtitle": "How this plugin proves the check and the scripts it ships.",
-  "readers": [
-    "Quality engineer",
-    "Web developer"
-  ],
+  "summary": "This plugin ships a rule that runs on a person's design file, so it owes proof of its own: one tier, mirrored on its source, behind a runner that walks and judges on an exit code.",
   "lenses": [
     "QA",
     "WEB_DEV"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/06-tests.md",
-      "seen": "c48f1c0ed42bbb61d57ed74bd9ce259e392a4332"
+      "seen": "72d43a06a95d092126ce8517459bdd10907c621f"
     },
     {
       "path": "docs/03-behaviors/02-surface/06-tests.md",
-      "seen": "3e87081a3fd3aa2a77d45b587121b6669af07a27"
+      "seen": "783ee6eb1a359bfabdb87ac25bc87823216fb7de"
     }
   ],
   "body": {
@@ -115,22 +117,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "a suite"
+              "text": "a suite",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-suite"
             },
             {
               "textParts": [
@@ -138,15 +143,22 @@
                   "mtype": "CODE",
                   "text": "t-<name>.mjs"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one file proving one thing, named for what it proves rather than for where it sits"
+              "text": "one file proving one thing, named for what it proves rather than for where it sits",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the runner"
+              "text": "the runner",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-runner"
             },
             {
               "textParts": [
@@ -154,15 +166,22 @@
                   "mtype": "CODE",
                   "text": "run.mjs"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the one command that finds every suite and reports the verdict of each"
+              "text": "the one command that finds every suite and reports the verdict of each",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the harness"
+              "text": "the harness",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-harness"
             },
             {
               "textParts": [
@@ -170,26 +189,40 @@
                   "mtype": "CODE",
                   "text": "harness.mjs"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what a suite is written against: the plugin root, found once"
+              "text": "what a suite is written against: the plugin root, found once",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the mirror"
+              "text": "the mirror",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-mirror"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the path under a tier, which is the source file's own path inside the plugin"
+              "text": "the path under a tier, which is the source file's own path inside the plugin",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the tier"
+              "text": "the tier",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-tier"
             },
             {
               "textParts": [
@@ -197,13 +230,18 @@
                   "mtype": "CODE",
                   "text": "unit/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what kind of proof this is, which is the first thing a folder name answers"
+              "text": "what kind of proof this is, which is the first thing a folder name answers",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -262,7 +300,7 @@
             }
           ]
         },
-        "url": "assets/figures/surface_tests/fig-1.svg"
+        "url": "assets/figures/4920fa7e4d50329a.svg"
       },
       {
         "mtype": "HEADING",
@@ -359,36 +397,46 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the folder this plugin's suites sit in, the mirror and the runner"
+              "text": "the folder this plugin's suites sit in, the mirror and the runner",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the tiers a project owes"
+              "text": "the tiers a project owes",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the foundation's test chapter"
+              "text": "the foundation's test chapter",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the harness and the cases for the bundle"
+              "text": "the harness and the cases for the bundle",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "how a stack names its test folders"
+              "text": "how a stack names its test folders",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -397,10 +445,13 @@
                   "text": "Tests",
                   "href": "page:APPS_TESTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -412,15 +463,15 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
@@ -436,16 +487,23 @@
                   "mtype": "CODE",
                   "text": "04-plugins/02-shape.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a hook is run from a committed bundle a staleness test keeps current"
+              "text": "a hook is run from a committed bundle a staleness test keeps current",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -454,92 +512,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "node packages/plugin-spn-surface/tests/run.mjs"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 2 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-surface behaviours",
-            "href": "/surface/behaviours#tests"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "add a suite and have it run without registering it anywhere",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The runner walks the folder rather than reading a list, and judges each suite on its exit code",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "trust that a hook runs the rule that was last written",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A bundle older than its sources fails by name, and the bundle answers what the source answers over recorded calls",
-              "facts": []
-            }
-          ]
-        ]
+        "code": "node packages/plugin-spn-surface/tests/run.mjs",
+        "marks": []
       }
     ]
   }

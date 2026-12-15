@@ -2,12 +2,19 @@
   "code": "SURFACE_REFS",
   "slug": "refs",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Refs",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
   "language": "en-US",
   "title": "Refs",
-  "description": "Refs carries, inside this plugin, the Surface rules a partner needs but has no checkout to read: the standards, the patterns, the architecture of the design system, its library and its delivery, and the specs a page starts from.",
+  "description": "The foundation book's Surface rules, carried inside this plugin for a reader with no other copy.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 5,
   "keywords": [
     "ref",
     "restatement",
@@ -16,26 +23,21 @@
     "patterns",
     "specs"
   ],
-  "subtitle": "The foundation book's Surface rules, carried inside this plugin for a reader with no other copy.",
-  "readers": [
-    "UX designer",
-    "Architect"
-  ],
+  "summary": "Refs carries, inside this plugin, the Surface rules a partner needs but has no checkout to read: the standards, the patterns, the architecture of the design system, its library and its delivery, and the specs a page starts from.",
   "lenses": [
     "UX",
     "ARCHITECT"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/05-refs.md",
-      "seen": "79bcd602dbe2570cc841823d3d9193641be5e986"
+      "seen": "c0c040fc6a6aeed55cfba5c58536fb495b385ae7"
     },
     {
       "path": "docs/03-behaviors/02-surface/05-refs.md",
-      "seen": "fdb39e12bf2df69543d476c410bb55c47ce77b3c"
+      "seen": "4bfbd85bec747470ca728eaffb7c0996ab4ba9c5"
     }
   ],
   "body": {
@@ -123,22 +125,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "a ref"
+              "text": "a ref",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-ref"
             },
             {
               "textParts": [
@@ -146,15 +151,22 @@
                   "mtype": "CODE",
                   "text": "refs/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a self-contained markdown leaf restating a chapter of the book, written out rather than linked to"
+              "text": "a self-contained markdown leaf restating a chapter of the book, written out rather than linked to",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a domain folder"
+              "text": "a domain folder",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-domain-folder"
             },
             {
               "textParts": [
@@ -162,15 +174,22 @@
                   "mtype": "CODE",
                   "text": "support/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one folder per book domain, and the only kind of folder this tree holds at its top"
+              "text": "one folder per book domain, and the only kind of folder this tree holds at its top",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a group"
+              "text": "a group",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-group"
             },
             {
               "textParts": [
@@ -178,15 +197,22 @@
                   "mtype": "CODE",
                   "text": "surface/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a folder under a domain; a file under it is named for a construct the book states"
+              "text": "a folder under a domain; a file under it is named for a construct the book states",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the stamp"
+              "text": "the stamp",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-stamp"
             },
             {
               "textParts": [
@@ -194,15 +220,22 @@
                   "mtype": "CODE",
                   "text": "spn:restates"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the block at the top naming each chapter this file restates and the hash last read from it"
+              "text": "the block at the top naming each chapter this file restates and the hash last read from it",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a spec copy"
+              "text": "a spec copy",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-spec-copy"
             },
             {
               "textParts": [
@@ -218,15 +251,22 @@
                   "mtype": "CODE",
                   "text": "site-patterns/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a folder of skeleton specs, byte-identical to the book's, which a page starts from"
+              "text": "a folder of skeleton specs, byte-identical to the book's, which a page starts from",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the snapshot"
+              "text": "the snapshot",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-snapshot"
             },
             {
               "textParts": [
@@ -234,7 +274,9 @@
                   "mtype": "CODE",
                   "text": "construct.snapshot.json"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -250,21 +292,31 @@
                   "mtype": "TEXT",
                   "text": " reads"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "drift"
+              "text": "drift",
+              "facts": [],
+              "blocks": [],
+              "id": "term-drift"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the state where a stamped hash no longer matches the chapter, which is what a run reports"
+              "text": "the state where a stamped hash no longer matches the chapter, which is what a run reports",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -306,7 +358,7 @@
             }
           ]
         },
-        "url": "assets/figures/surface_refs/fig-1.svg"
+        "url": "assets/figures/041045ef72dbbe30.svg"
       },
       {
         "mtype": "HEADING",
@@ -477,25 +529,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "which Surface chapters this plugin restates, and the folder they sit in"
+              "text": "which Surface chapters this plugin restates, and the folder they sit in",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the stamp's grammar and the drift run"
+              "text": "the stamp's grammar and the drift run",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -504,15 +560,21 @@
                   "text": "Refs",
                   "href": "page:DEVEX_REFS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that the spec folders are copies the book owns"
+              "text": "that the spec folders are copies the book owns",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "how a stack builds a block"
+              "text": "how a stack builds a block",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -521,21 +583,30 @@
                   "text": "Refs",
                   "href": "page:APPS_REFS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the CONSTRUCT snapshot the plugin carries, beside the refs"
+              "text": "the CONSTRUCT snapshot the plugin carries, beside the refs",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what a snapshot holds, and how it is written"
+              "text": "what a snapshot holds, and how it is written",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the book's design library chapter"
+              "text": "the book's design library chapter",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -547,28 +618,39 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.WORKSPACE.118"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a ref that carries a rule it does not own is a restatement, and says so under a stamp"
+              "text": "a ref that carries a rule it does not own is a restatement, and says so under a stamp",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -582,7 +664,9 @@
                   "mtype": "CODE",
                   "text": "04-plugins/02-shape.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -594,13 +678,18 @@
                   "mtype": "TEXT",
                   "text": " holds one folder per book domain"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -609,113 +698,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "spn-devex restates check"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 3 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-surface behaviours",
-            "href": "/surface/behaviours#refs"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "read a Surface rule with no copy of the book beside them",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Every Surface ref is a self-contained leaf, written out rather than linked to",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "start a screen or a section from a spec that is the book's own",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The spec folders are byte-identical to the book's, and an index lists each with the hash of its contents",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "tell a Surface rule from a rule about a stack",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A ref about how a block is built in TypeScript sits in the apps plugin, and a Surface ref names it rather than linking to it",
-              "facts": []
-            }
-          ]
-        ]
+        "code": "spn-devex restates check",
+        "marks": []
       }
     ]
   }
