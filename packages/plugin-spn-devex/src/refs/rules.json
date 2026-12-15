@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "d3bcd650"
+    "commit": "a305be1b"
   },
   "rules": [
     {
@@ -2800,6 +2800,19 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.063",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/bootstrap"
+      },
+      "class": "stated in a skill",
+      "sentence": "Bootstrap is a stage of its own, it reads first, before ideate, and it is what `DEVEX_BOOTSTRAP` serves",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
+      "heading": "Overview",
+      "decision": null,
+      "restated": []
     },
     {
       "id": "RULE.DEVEX.FUNCTION.064",
