@@ -3,10 +3,10 @@
   "id": "stack-checks",
   "variant": "construct",
   "title": "Scripts",
-  "subtitle": "Every file this plugin runs, sorted by what calls it and what stack it serves.",
   "lenses": ["SERVER_DEV", "WEB_DEV"],
   "status": "PLANNING",
   "dependsOn": ["apps-hooks", "checks"],
+  "description": "Every file this plugin runs, sorted by what calls it and what stack it serves.",
   "summary": "Scripts holds everything this plugin executes, divided by what calls each file — the wiring, the gate the wiring asks, the tools a person or agent runs by typing their path, and the libraries the others read.",
   "keywords": ["gate", "subject", "dispatcher", "register", "action", "coverage"]
 }

@@ -4,7 +4,7 @@
   "title": "spn-infra — What It Promises",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
-  "summary": "The promises the estate plugin makes, one file of rows beside each construct that states them, at the same path and the same number.",
+  "description": "The promises the estate plugin makes, one file of rows beside each construct that states them, at the same path and the same number.",
   "keywords": ["behaviors", "promises", "spn-infra", "rows", "register", "tier"]
 }
 -->

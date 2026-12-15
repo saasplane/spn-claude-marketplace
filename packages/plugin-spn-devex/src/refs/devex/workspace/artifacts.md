@@ -49,7 +49,7 @@ A page opens with one head, the same form as the book's `spn:doc`, strict JSON i
 -->
 ```
 
-| `mtype` | Adds to `title`, `description`, `subtitle`, `keywords` | Used by |
+| `mtype` | Adds to `title`, `description`, `summary`, `keywords` | Used by |
 | --- | --- | --- |
 | `HOME` | nothing; no body | `pages/home.md` of every site |
 | `TOPIC` | `name`, `tagCodes`, `personaCodes`, `relatedCodes` | DOCS content pages, GUIDE, HELP; a report |

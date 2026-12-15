@@ -5,6 +5,7 @@
   "title": "Behaviors — Scripts",
   "lenses": ["SERVER_DEV", "ARCHITECT"],
   "status": "PLANNING",
+  "description": "What the scripts folder promises: an ordinary edit that pays almost nothing, a refusal that names its door, a bar taken from a rule rather than from the…",
   "summary": "What the scripts folder promises: an ordinary edit that pays almost nothing, a refusal that names its door, a bar taken from a rule rather than from the corpus, silence where an input is absent, an exit code carrying only refusals, a page that is produced rather than typed, one writer for every repository's rows, a proof read against the runs, and the tests measured tier by tier.",
   "keywords": ["script", "check", "tool", "silence", "exit code", "rows"]
 }

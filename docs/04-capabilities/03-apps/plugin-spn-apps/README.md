@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-apps-capabilities", "variant": "capability", "title": "Capabilities — spn-apps", "lenses": ["SERVER_DEV", "WEB_DEV"], "status": "DONE", "summary": "The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the five skills, and the single planning layer a stack-agnostic skill loads.", "keywords": ["spn-apps", "capabilities", "checks", "tools", "skills", "refs"]}
+{"id":"spn-apps-capabilities","variant":"capability","title":"Capabilities — spn-apps","lenses":["SERVER_DEV","WEB_DEV"],"status":"DONE","description":"The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the five skills, and the single planning…","summary":"The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the five skills, and the single planning layer a stack-agnostic skill loads.","keywords":["spn-apps","capabilities","checks","tools","skills","refs"]}
 -->
 
 # Capabilities — spn-apps

@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-devex-capabilities-hook-set", "variant": "capability", "title": "Hooks in spn-devex", "lenses": ["SERVER_DEV", "ARCHITECT"], "status": "DONE", "realizes": ["hook-set"], "summary": "The five moments this plugin wires and the shared shapes every hook in the workspace is built on: a verdict that is returned rather than printed, one process for the whole call chain, and an exit code that is always zero.", "keywords": ["hook", "moment", "verdict", "dispatcher", "hooks.json", "timing"]}
+{"id":"spn-devex-capabilities-hook-set","variant":"capability","title":"Hooks in spn-devex","lenses":["SERVER_DEV","ARCHITECT"],"status":"DONE","realizes":["hook-set"],"description":"The five moments this plugin wires and the shared shapes every hook in the workspace is built on: a verdict that is returned rather than printed, one process…","summary":"The five moments this plugin wires and the shared shapes every hook in the workspace is built on: a verdict that is returned rather than printed, one process for the whole call chain, and an exit code that is always zero.","keywords":["hook","moment","verdict","dispatcher","hooks.json","timing"]}
 -->
 
 # Hooks in spn-devex

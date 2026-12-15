@@ -5,6 +5,7 @@
   "title": "Behaviors — Skills",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
+  "description": "What a skill promises: an ask answered by the same steps every time, a large walk that costs nothing until it matches, a mode rather than a competing folder,…",
   "summary": "What a skill promises: an ask answered by the same steps every time, a large walk that costs nothing until it matches, a mode rather than a competing folder, and a rule that is never invented in a skill.",
   "keywords": ["skill", "match", "steps", "mode", "interactive", "rows"]
 }

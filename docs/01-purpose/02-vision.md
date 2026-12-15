@@ -4,7 +4,7 @@
   "title": "Vision",
   "lenses": ["LEAD", "PRODUCT", "ARCHITECT"],
   "status": "PLANNING",
-  "summary": "What is true once the problem is solved? For the marketplace this is read in the foundation's Vision page.",
+  "description": "What is true once the problem is solved? For the marketplace this is read in the foundation's Vision page.",
   "keywords": ["purpose", "vision"]
 }
 -->

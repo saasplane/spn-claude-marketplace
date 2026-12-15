@@ -5,6 +5,7 @@
   "title": "Behaviors — Hooks",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",
+  "description": "What this plugin's wiring promises: nothing paid for at a moment that cannot introduce a pattern, one interpreter start-up for the whole chain, a stated time…",
   "summary": "What this plugin's wiring promises: nothing paid for at a moment that cannot introduce a pattern, one interpreter start-up for the whole chain, a stated time budget, and what runs resolved from the repository's own declaration.",
   "keywords": ["hook", "moment", "matcher", "entry", "timeout", "rows"]
 }

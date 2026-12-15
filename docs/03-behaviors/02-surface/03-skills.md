@@ -5,6 +5,7 @@
   "title": "Behaviors — Skills",
   "lenses": ["UX", "WEB_DEV"],
   "status": "PLANNING",
+  "description": "What this domain's skill promises: a page designed before its code is written, the drawing steps loaded only where the window can draw, and one skill for the…",
   "summary": "What this domain's skill promises: a page designed before its code is written, the drawing steps loaded only where the window can draw, and one skill for the builder and a partner alike.",
   "keywords": ["skill", "design", "steps", "stage", "rows"]
 }

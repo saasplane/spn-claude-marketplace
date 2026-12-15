@@ -3,10 +3,10 @@
   "id": "surface-refs",
   "variant": "construct",
   "title": "Refs",
-  "subtitle": "The foundation book's Surface rules, carried inside this plugin for a reader with no other copy.",
   "lenses": ["UX", "ARCHITECT"],
   "status": "PLANNING",
   "dependsOn": ["ref-set"],
+  "description": "The foundation book's Surface rules, carried inside this plugin for a reader with no other copy.",
   "summary": "Refs carries, inside this plugin, the Surface rules a partner needs but has no checkout to read: the standards, the patterns, the architecture of the design system, its library and its delivery, and the specs a page starts from.",
   "keywords": ["ref", "restatement", "surface", "stamp", "patterns", "specs"]
 }

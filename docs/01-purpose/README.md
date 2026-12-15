@@ -4,6 +4,7 @@
   "title": "Purpose — spn-claude-marketplace",
   "lenses": ["ARCHITECT"],
   "status": "DONE",
+  "description": "The purpose seat of spn-claude-marketplace — the argument for a marketplace beside the book, what installing it gives you, and the developers and the CLI that…",
   "summary": "The purpose seat of spn-claude-marketplace — the argument for a marketplace beside the book, what installing it gives you, and the developers and the CLI that consume it."
 }
 -->

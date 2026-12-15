@@ -35,7 +35,7 @@ const block = (o) => `<!-- spn:doc\n${JSON.stringify(o, null, 2)}\n-->\n`;
 
 /** A seat file, written the way an author writes one: block, title, tag line, prose. */
 const doc = (o, body = "Some prose.\n", tag = null) =>
-  block({ summary: `What ${o.title} is.`, ...o }) +
+  block({ description: `What ${o.title} is.`, ...o }) +
   `\n# ${o.title}\n\n` + (tag === null ? "" : tag + "\n\n") + body;
 
 /** `args` is what follows the group — `["page", "write", "docs/…"]` — run through `cli.ts docs <args>`. A refusal's text is handed back with the rest. */
@@ -181,19 +181,19 @@ const lacks = (s) => (got) => !String(got).includes(s);
     one("the template's author note never reaches a produced page", footed, (g) => !/AUTHOR-NOTE/.test(g) && !/<footer>/.test(g));
     one("nor does the book template's own footer", page, (g) => !/A template from workstream/.test(g) && !/<footer>/.test(g));
 
-    // THE SUBTITLE IS THE SEAT BLOCK'S `subtitle` FIELD (RULE.DEVEX.WORKSPACE.187). A seat that moved its
+    // THE LINE UNDER THE TITLE IS THE SEAT BLOCK'S `description` FIELD (RULE.DEVEX.WORKSPACE.187). A seat that moved its
     // promise line into the field lost it from the page while the producer ignored the key, so the
     // case writes a seat with one and a seat without, and reads both pages.
     const seatSrc = readAt(ws, `docs/${SEAT.constructs}/01-core/thing.md`);
     const withSub = seatSrc
       .replace(/"id":\s*"([^"]+)"/, '"id": "$1-sub"')
-      .replace(/"title":/, '"subtitle": "One plain promise, under the title.",\n  "title":');
+      .replace(/"description": "[^"]*"/, '"description": "One plain promise, under the title."');
     writeFileSync(join(ws, `docs/${SEAT.constructs}/01-core/thing-sub.md`), withSub);
     run(ws, ["page", "write", `docs/${SEAT.constructs}/01-core/thing-sub.md`]);
     const subbed = readAt(ws, pageOf("01-core", "thing-sub"));
-    one("a seat's subtitle is rendered under the title", subbed,
+    one("a seat's description is rendered under the title", subbed,
       (g) => /<h1>[^<]*<\/h1>\s*<p class="sds-subtitle">One plain promise, under the title.<\/p>/.test(g));
-    one("a seat without one renders no subtitle line", page, (g) => !/<p class="sds-subtitle">/.test(g));
+    one("the line under the title is the block's own description", page, (g) => /<p class="sds-subtitle">What thing is\.<\/p>/.test(g));
 
     // A `\|` in a cell is a pipe the author wants shown. The splitter cut the cell in two and the
     // reader saw a five-column row in a three-column table (N13's sample, 2026-09-21). And a `####`
@@ -242,7 +242,7 @@ console.log("\n=== the rail names the page, and the way back opens the overview 
       status: "PLANNING", dependsOn: [] },
     "## Boundary\n\nx\n", "`For: Architect` · `Status: 🔮 PLANNING`");
   const overview = (id, title, body) =>
-    `<!-- spn:doc\n{"id":"${id}","variant":"overview","title":"${title}","lenses":["ARCHITECT"],"summary":"s"}\n-->\n${body}\n`;
+    `<!-- spn:doc\n{"id":"${id}","variant":"overview","title":"${title}","lenses":["ARCHITECT"],"description":"s"}\n-->\n${body}\n`;
   const read = (name) => `<p><a class="sds-more" href="constructs/${name}-construct.html">Read ${name} &rarr;</a></p>`;
 
   // A DOMAIN MAY HOLD SEVERAL OVERVIEWS, and the one whose own links name the construct is its way
@@ -291,7 +291,7 @@ console.log("\n=== the rail names the page, and the way back opens the overview 
   };
   const withHub = repo({ ...files,
     [`${POCKET_DOCS}/concept-overview.html`]:
-      '<!-- spn:doc\n{"id":"hub","variant":"overview","title":"The Hub","lenses":["ARCHITECT"],"summary":"s"}\n-->\n<h1>x</h1>\n' });
+      '<!-- spn:doc\n{"id":"hub","variant":"overview","title":"The Hub","lenses":["ARCHITECT"],"description":"s"}\n-->\n<h1>x</h1>\n' });
   run(withHub, ["page", "write", `docs/${SEAT.constructs}/01-core/thing.md`]);
   one("[MKT.SCRIPTS.110] a domain with no overview goes back to the hub page",
     readAt(withHub, pageOf("01-core", "thing")), has(`<a href="../../concept-overview.html">`));

@@ -970,7 +970,7 @@ plain questions at a time until you can say these back in one block.
 | What you need | What it becomes |
 | --- | --- |
 | **the subject**, in a few words | the folder's name |
-| **the goal**: what is true when it is done, for whom, and how we will know | the page's subtitle, and the proof of the last arc |
+| **the goal**: what is true when it is done, for whom, and how we will know | the page's description, and the proof of the last arc |
 | **why now**: what goes wrong if nothing changes | `Why` |
 | **what it reaches**, as far as is known: the domains, the apps, the sites | the domains, and whether a partner is affected |
 | **what they want to see first**, and in what form | the `ideate` arc and its preview |

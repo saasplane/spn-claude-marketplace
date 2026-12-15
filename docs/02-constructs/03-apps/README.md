@@ -4,6 +4,7 @@
   "title": "spn-apps",
   "lenses": ["SERVER_DEV", "WEB_DEV"],
   "status": "PLANNING",
+  "description": "The model behind the apps world made concrete for TypeScript — the write-time rules only this stack has, the tools that read its own registers, the skills…",
   "summary": "The model behind the apps world made concrete for TypeScript — the write-time rules only this stack has, the tools that read its own registers, the skills that build in it, and the planning layer it ships for a skill it does not own."
 }
 -->

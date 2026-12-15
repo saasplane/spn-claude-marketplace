@@ -5,6 +5,7 @@
   "title": "Behaviors — The Plugin",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
+  "description": "What delivery promises: a public marketplace anybody can read, a version that names the published bytes, and an installed copy a session can be told apart…",
   "summary": "What delivery promises: a public marketplace anybody can read, a version that names the published bytes, and an installed copy a session can be told apart from this checkout.",
   "keywords": ["plugin", "marketplace", "version", "install", "behaviors", "rows"]
 }

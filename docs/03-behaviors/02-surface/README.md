@@ -4,7 +4,7 @@
   "title": "spn-surface — What It Promises",
   "lenses": ["UX", "WEB_DEV"],
   "status": "PLANNING",
-  "summary": "The promises the Surface domain plugin makes, one file of rows beside each construct that states them, at the same path and the same number.",
+  "description": "The promises the Surface domain plugin makes, one file of rows beside each construct that states them, at the same path and the same number.",
   "keywords": ["behaviors", "promises", "spn-surface", "rows", "register", "tier"]
 }
 -->

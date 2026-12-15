@@ -3,10 +3,10 @@
   "id": "agent-set",
   "variant": "construct",
   "title": "Agents",
-  "subtitle": "A second reader, convened for just one turn, who holds only what its own file grants it.",
   "lenses": ["LEAD", "ARCHITECT"],
   "status": "PLANNING",
   "dependsOn": ["plugin-set", "ref-set"],
+  "description": "A second reader, convened for just one turn, who holds only what its own file grants it.",
   "summary": "An agent here is a named persona a session can call in the middle of a turn, for a second, independent read on a change.",
   "keywords": ["agent", "brief", "persona", "lens", "panel", "authority"]
 }

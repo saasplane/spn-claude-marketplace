@@ -257,9 +257,13 @@ export function checkBlock(file: string, src: string, block: any, err: string | 
   const add = (grade: Grade, message: string) => f.push({ check: "block", grade, file, message });
   if (err) { add("RULE", err); return f; }
 
-  for (const key of ["id", "title", "summary"]) {
+  for (const key of ["id", "title", "description"]) {
     if (typeof block[key] !== "string" || !block[key].trim()) add("RULE", `\`${key}\` is missing or empty`);
   }
+  // THE PAGE'S WORDS ARE NAME, TITLE, DESCRIPTION AND SUMMARY (Q156): `subtitle` is gone, and the description is one sentence of at most 160 characters.
+  if ("subtitle" in block) add("RULE", "`subtitle` is refused: a subtitle is the `description`, and the paragraph under the head is the `summary`");
+  if (typeof block.description === "string" && block.description.length > 160) add("RULE", `\`description\` is ${block.description.length} characters, and one sentence is at most 160: keep the first sentence and move the rest to \`summary\``);
+  if (block.summary !== undefined && block.summary !== null && typeof block.summary !== "string") add("RULE", "`summary` is a paragraph or left out");
   const variant: Variant | undefined = block.variant;
   // THE INDEX NAMES NO READER. It is a frame around the other pages, and each page it opens carries
   // its own lenses, so `lenses` is asked of every kind but the index.
@@ -1354,10 +1358,10 @@ export function checkOverviewSource(file: string, src: string, block: any, works
   // constructs are what it has sections for, in the reading order its face already computes.
   const domainDir = domainFaceFor(file, block, workspace);
   if (domainDir) {
-    const constructs: { id: string; title: string; summary: string; deps: string[]; file: string }[] = [];
+    const constructs: { id: string; title: string; description: string; deps: string[]; file: string }[] = [];
     for (const cf of walkFiles(domainDir, (x) => x.endsWith(".md") && basename(x) !== "README.md")) {
       const b = readBlock(readFileSync(cf, "utf8")).block;
-      if (b?.id) constructs.push({ id: b.id, title: b.title, summary: b.summary, deps: b.dependsOn ?? [], file: cf });
+      if (b?.id) constructs.push({ id: b.id, title: b.title, description: b.description, deps: b.dependsOn ?? [], file: cf });
     }
     const order = readingOrder(constructs).map((c) => sectionName(c.title));
     const borrowed = closing.slice(1);
@@ -1841,7 +1845,7 @@ export function buildMap(faceFile: string): { body: string; findings: Finding[] 
     if (!block) { findings.push({ check: "face", grade: "RULE", file: m, message: "a mirror with no `spn:doc` block cannot be put in the Map" }); continue; }
     // The mirror is named for the folder it governs, so the path is the derivation.
     const governs = `${root}/${rel.replace(/\.md$/, "")}/`;
-    lines.push(`| [${rel}](${rel}) | \`${governs}\` | ${block.summary} | ${glyph[block.status] ?? "🔮"} |`);
+    lines.push(`| [${rel}](${rel}) | \`${governs}\` | ${block.description} | ${glyph[block.status] ?? "🔮"} |`);
   }
   if (mirrors.length === 0) lines.push("| — | — | this layer carries no mirror yet | 🔮 |");
   return { body: lines.join("\n"), findings };
@@ -1864,7 +1868,7 @@ export function buildChapterMap(faceFile: string): { body: string; findings: Fin
     // The construct is declared, and the file name is the fallback — a chapter is numbered as its
     // construct is, so the stem after the number IS the construct wherever nothing says otherwise.
     const realizes = (block.realizes ?? [])[0] ?? name.replace(/\.md$/, "").replace(/^\d\d-/, "");
-    lines.push(`| [${name}](${name}) | \`${realizes}\` | ${block.summary} | ${glyph[block.status] ?? "🔮"} |`);
+    lines.push(`| [${name}](${name}) | \`${realizes}\` | ${block.description} | ${glyph[block.status] ?? "🔮"} |`);
   }
   if (!chapters.length) lines.push("| — | — | this package realizes no construct yet | 🔮 |");
   return { body: lines.join("\n"), findings };
@@ -1992,7 +1996,7 @@ export function folderKey(folder: string): string {
 }
 
 /** Constructs in an order no construct precedes one it depends on. */
-export function readingOrder(constructs: { id: string; title: string; summary: string; deps: string[]; file: string }[]) {
+export function readingOrder(constructs: { id: string; title: string; description: string; deps: string[]; file: string }[]) {
   const byId = new Map(constructs.map((c) => [c.id, c]));
   const done = new Set<string>(), out: typeof constructs = [];
   const visit = (c: (typeof constructs)[number], trail: Set<string>) => {
@@ -2081,13 +2085,13 @@ export function domainFaces(tree: string, concept: string | null): { faces: Map<
   const constructsSeat = constructsDir(tree);
   const folders = constructFolders(constructsSeat);
 
-  type Construct = { id: string; title: string; summary: string; deps: string[]; file: string };
+  type Construct = { id: string; title: string; description: string; deps: string[]; file: string };
   const constructsUnder = (dir: string): Construct[] => {
     const out: Construct[] = [];
     for (const f of walkFiles(dir, (p) => p.endsWith(".md") && basename(p) !== "README.md")) {
       const { block } = readBlock(readFileSync(f, "utf8"));
       if (!block) continue;
-      out.push({ id: block.id, title: block.title, summary: block.summary, deps: block.dependsOn ?? [], file: f });
+      out.push({ id: block.id, title: block.title, description: block.description, deps: block.dependsOn ?? [], file: f });
     }
     return out;
   };
@@ -2098,14 +2102,14 @@ export function domainFaces(tree: string, concept: string | null): { faces: Map<
     return [...sections.keys()].find((k) => k === key) ?? null;
   };
 
-  /** What a domain holds, in the concept's own card line, or the summary its README's block carries. */
+  /** What a domain holds, in the concept's own card line, or the description its README's block carries. */
   const cardLine = (dir: string): string => {
     const card = domains.folders.get(resolve(dir));
     if (card) return card;
     const readme = join(dir, "README.md");
     if (existsSync(readme)) {
       const { block } = readBlock(readFileSync(readme, "utf8"));
-      if (block?.summary) return block.summary;
+      if (block?.description) return block.description;
     }
     return "—";
   };
@@ -2136,7 +2140,7 @@ export function domainFaces(tree: string, concept: string | null): { faces: Map<
          ...readdirSync(dir).filter((e) => { try { return statSync(join(dir, e)).isDirectory(); } catch { return false; } }).sort()
            .map((e) => { const k = named(join(dir, e)); return `| [${k ?? folderKey(e)}](${e}/README.md) | ${k ? rebase(sections.get(k)!.bridge.split(". ")[0], conceptDir, dir) : cardLine(join(dir, e))} |`; })]
       : [bridge, "", "| Construct | What it is |", "| --- | --- |",
-         ...readingOrder(constructsUnder(dir)).map((c) => `| [${c.title}](${relative(dir, c.file)}) | ${c.summary} |`)];
+         ...readingOrder(constructsUnder(dir)).map((c) => `| [${c.title}](${relative(dir, c.file)}) | ${c.description} |`)];
 
     // AN OVERVIEW IS NOT A FACE (rule 631). Where the concept names this folder by a card, a `###` or a
     // link and holds no section of its own for it, the README is the overview, hand-written. The face
@@ -3205,7 +3209,7 @@ export function gapReport(repo: string, workspace: string, asJson: boolean): num
     `  "title": "Docs Audit — ${name}",`,
     '  "lenses": ["ARCHITECT", "VOICE"],',
     `  "generatedAt": "${at}",`,
-    `  "summary": "What this repository's corpus looks like on ${at}, measured against the landed standard — its seats, what each domain owes, the pages off the standard, and the paragraphs a language pass would read."`,
+    `  "description": "What this repository's corpus looks like on ${at}, measured against the landed standard — its seats, what each domain owes, the pages off the standard, and the paragraphs a language pass would read."`,
     "}",
     "-->",
     "",

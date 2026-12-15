@@ -1,17 +1,17 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The sources of a site — content, data and artifacts · § The docs site — drawn from the seats by one map · § The templates — the pages, and the two seat files behind them
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The docs site — drawn from the seats by one map · § The templates — the pages, and the two seat files behind them
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SITE'S HOME PAGE: content/<code>/pages/home.md, one to a site. `spnutils repo artifacts add`
-     writes it as a head and no body, and a home keeps no body: the site draws its picks, its feed and its
-     doors from `site.json` and the record files. Its head's `mtype` is HOME.
+<!-- A SITE'S HOME PAGE: pages/home.page.json, at the site's root, one to a site. `spnutils repo artifacts add`
+     writes it with an empty body; you fill the body from the part below for the site's type, and keep the
+     rest of the file as add wrote it. Its mtype is the type's HOME.
      Placeholders: {{SITE}} what the site is, in the reader's words · {{WHO}} who reads it. -->
 # Home page
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "HOME", … } -->`. A home page has no trail and no kind line: the site draws
-     the title and the description as the page's opening, and nothing else. Never write either as a block. -->
+<!-- Fields of the page file. A home page has no trail and no kind line: the site draws the title and the
+     description as the page's opening, and nothing else. Never write either as a block. -->
 
 | Field | Holds |
 | --- | --- |
@@ -24,19 +24,41 @@
 
 | Read | Gives |
 | --- | --- |
-| `content/<code>/site.json` | the site's type, its menu, its picks and feed, and its product's code |
-| `content/<code>/data/categories.data.json` | the doors, in the menu's order |
-| the pages under `content/<code>/pages/` | the first page of each category, and the newest pages |
+| `spn.devex.artifact.site.json` | the site's type, its menu, who it is for, and which pictures its records carry |
+| `data/categories.data.json` | the doors, in the menu's order |
+| the pages under `pages/` | the first page of each category, and the newest pages |
 
 ## Body
 
-<!-- A home page has no body. The file is its head and nothing after it; what the reader sees below the
-     opening comes from the site, by its type. -->
+<!-- The body's blocks, by the site's type. A home page has no heading blocks. -->
 
-| Site type | The home draws, from `site.json` and the record files |
-| --- | --- |
-| DOCS, GUIDE | a door for each category, in the menu's order |
-| HELP | the search bar, the categories and the `picks` |
-| CHANGELOG, BLOG | the newest pages, from the `feed` |
-| WORKSTREAMS | every workstream by status |
-| SURFACE | an area for each language |
+### Docs
+
+<!-- Blocks: PARAGRAPH, one or two sentences of what the site holds; a CALLOUT linking the hub as the page
+     to open first. -->
+
+### Guides
+
+<!-- Blocks: a FEATURE whose ITEMS are one door per category, its name and one sentence of the tasks in it,
+     in the order a newcomer meets them. -->
+
+### Help
+
+<!-- Blocks: PARAGRAPH, one sentence on what to search for; then ITEMS, one door per category. The site
+     draws the search bar itself. -->
+
+### Changelog
+
+<!-- Blocks: PARAGRAPH, one sentence of what the releases cover. The site lists the releases from its feed,
+     newest first, so no block lists them. -->
+
+### Blog
+
+<!-- Blocks: PARAGRAPH, one sentence of what the blog is about. The site lists the newest posts from its
+     feed, so no block lists them. -->
+
+### Workstreams
+
+<!-- Blocks: PARAGRAPH, one sentence of whose work this is; then the EXTENSION block DEVEX.WORKSTREAM_INDEX
+     (data.mtype WORKSTREAM_INDEX), which lists every workstream by status. It is the only page that holds
+     that block. -->

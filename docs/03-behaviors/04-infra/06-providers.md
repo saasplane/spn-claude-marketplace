@@ -5,6 +5,7 @@
   "title": "Behaviors — Providers",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
+  "description": "What a cloud folder promises: a cloud admitted by adding a folder, its own spellings kept inside it, a shared rule fed each cloud's patterns, no procedure to…",
   "summary": "What a cloud folder promises: a cloud admitted by adding a folder, its own spellings kept inside it, a shared rule fed each cloud's patterns, no procedure to learn per cloud, and an absent cloud that says so.",
   "keywords": ["provider", "cloud", "aws", "gcp", "discovery", "rows"]
 }

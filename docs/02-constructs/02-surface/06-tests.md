@@ -3,10 +3,10 @@
   "id": "surface-tests",
   "variant": "construct",
   "title": "Tests",
-  "subtitle": "How this plugin proves the check and the scripts it ships.",
   "lenses": ["QA", "WEB_DEV"],
   "status": "PLANNING",
   "dependsOn": ["surface-scripts"],
+  "description": "How this plugin proves the check and the scripts it ships.",
   "summary": "This plugin ships a rule that runs on a person's design file, so it owes proof of its own: one tier, mirrored on its source, behind a runner that walks and judges on an exit code.",
   "keywords": ["tests", "tier", "mirror", "runner", "harness", "bundle"]
 }

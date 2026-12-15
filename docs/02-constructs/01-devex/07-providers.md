@@ -3,10 +3,10 @@
   "id": "provider-set",
   "variant": "construct",
   "title": "Providers",
-  "subtitle": "Everything that changes with a stack or a cloud lives in one folder, and nowhere else.",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
   "dependsOn": ["plugin-set", "skill-set", "ref-set", "checks"],
+  "description": "Everything that changes with a stack or a cloud lives in one folder, and nowhere else.",
   "summary": "A provider is one folder per instance — one stack, or one cloud — holding everything about that instance that varies, inside a plugin that otherwise stays the same for every one of them.",
   "keywords": ["provider", "instance", "stack", "cloud", "gate", "plugin", "extension"]
 }

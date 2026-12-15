@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-infra-capabilities-estate-refs", "variant": "capability", "title": "Refs in spn-infra", "lenses": ["INFRA", "ARCHITECT"], "status": "DONE", "realizes": ["estate-refs"], "summary": "The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates, the laws a declaration must hold to, and what each cloud calls the things the model names.", "keywords": ["ref", "manifest", "layer", "naming", "laws", "coordinates"]}
+{"id":"spn-infra-capabilities-estate-refs","variant":"capability","title":"Refs in spn-infra","lenses":["INFRA","ARCHITECT"],"status":"DONE","realizes":["estate-refs"],"description":"The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates, the laws a…","summary":"The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates, the laws a declaration must hold to, and what each cloud calls the things the model names.","keywords":["ref","manifest","layer","naming","laws","coordinates"]}
 -->
 
 # Refs in spn-infra

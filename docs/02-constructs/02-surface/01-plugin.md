@@ -3,10 +3,10 @@
   "id": "surface-plugin",
   "variant": "construct",
   "title": "The Plugin",
-  "subtitle": "The one folder that makes spn-surface its own plugin, separate from every other.",
   "lenses": ["ARCHITECT", "UX"],
   "status": "PLANNING",
   "dependsOn": ["plugin-set"],
+  "description": "The one folder that makes spn-surface its own plugin, separate from every other.",
   "summary": "This plugin is the one folder everything in the Surface domain ships from, and the folder an install copies whole.",
   "keywords": ["plugin", "manifest", "identity", "description", "version", "surface"]
 }

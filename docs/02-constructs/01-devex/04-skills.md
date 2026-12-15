@@ -3,10 +3,10 @@
   "id": "skill-set",
   "variant": "construct",
   "title": "Skills",
-  "subtitle": "A skill only loads when the work in front of you actually matches it.",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
   "dependsOn": ["plugin-set"],
+  "description": "A skill only loads when the work in front of you actually matches it.",
   "summary": "A skill is a named unit of work a session can be asked for — a folder holding a description that is matched against the work at hand, and the instructions that load only once that description matches.",
   "keywords": ["skill", "SKILL.md", "description", "match", "steps", "stage"]
 }

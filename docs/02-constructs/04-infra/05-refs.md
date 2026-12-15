@@ -3,10 +3,10 @@
   "id": "estate-refs",
   "variant": "construct",
   "title": "Refs",
-  "subtitle": "This domain's own words, explained for a reader who has never opened the book.",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
   "dependsOn": ["ref-set"],
+  "description": "This domain's own words, explained for a reader who has never opened the book.",
   "summary": "Refs is where the estate's own vocabulary — the words for the infrastructure a product runs on — is restated in full, as cards, for a reader who may never open the foundation book.",
   "keywords": ["card", "manifest", "layer", "naming", "laws", "grammar"]
 }

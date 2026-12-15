@@ -5,6 +5,7 @@
   "title": "Behaviors — Tests",
   "lenses": ["INFRA", "QA"],
   "status": "PLANNING",
+  "description": "What the test tree promises: one command for every suite, a suite found where its source sits, a verdict read from the exit code, a refusal checked for what…",
   "summary": "What the test tree promises: one command for every suite, a suite found where its source sits, a verdict read from the exit code, a refusal checked for what it says, and a tier that stands empty nowhere.",
   "keywords": ["test", "runner", "tier", "mirror", "harness", "rows"]
 }

@@ -5,6 +5,7 @@
   "title": "Behaviors — Hooks",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",
+  "description": "What the hook frame promises: a first screen read from the ground, a refusal available only where a call can still be stopped, a verdict that cannot be lost…",
   "summary": "What the hook frame promises: a first screen read from the ground, a refusal available only where a call can still be stopped, a verdict that cannot be lost on the way back, one process for a whole chain, and an exit code that is always zero.",
   "keywords": ["hook", "moment", "verdict", "dispatcher", "exit code", "rows"]
 }

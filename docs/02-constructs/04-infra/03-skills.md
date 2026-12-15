@@ -3,10 +3,10 @@
   "id": "estate-skills",
   "variant": "construct",
   "title": "Skills",
-  "subtitle": "The commands that change what a piece of infrastructure declares itself to be.",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
   "dependsOn": ["skill-set"],
+  "description": "The commands that change what a piece of infrastructure declares itself to be.",
   "summary": "The skills here are how an estate — the infrastructure a product runs on — gets changed: by editing what it declares itself to be, then letting a tool render and apply that declaration.",
   "keywords": ["skill", "declare", "plan", "module", "release", "door"]
 }

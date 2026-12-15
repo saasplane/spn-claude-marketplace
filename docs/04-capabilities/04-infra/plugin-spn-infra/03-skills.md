@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-infra-capabilities-estate-skills", "variant": "capability", "title": "Skills in spn-infra", "lenses": ["INFRA", "ARCHITECT"], "status": "DONE", "realizes": ["estate-skills"], "summary": "The skills an estate repository answers to — standing a node up, declaring what the estate is, reading a plan before it is approved, running a layer, proving it, and publishing a package — none of which mutates a cloud", "keywords": ["skill", "declare", "plan-review", "module-author", "release", "estate"]}
+{"id":"spn-infra-capabilities-estate-skills","variant":"capability","title":"Skills in spn-infra","lenses":["INFRA","ARCHITECT"],"status":"DONE","realizes":["estate-skills"],"description":"The skills an estate repository answers to — standing a node up, declaring what the estate is, reading a plan before it is approved, running a layer, proving…","summary":"The skills an estate repository answers to — standing a node up, declaring what the estate is, reading a plan before it is approved, running a layer, proving it, and publishing a package — none of which mutates a cloud","keywords":["skill","declare","plan-review","module-author","release","estate"]}
 -->
 
 # Skills in spn-infra

@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-apps-capabilities-skills", "variant": "capability", "title": "Skills in spn-apps", "lenses": ["SERVER_DEV", "WEB_DEV"], "status": "DONE", "realizes": ["stack-skills"], "summary": "The skills an apps repository answers to — one folder each, one stage each, the build loop that classifies before it sequences and reads its steps from the provider for the declared stack, and the deliberate absence where deciding what a node is would be.", "keywords": ["skill", "implement", "steps", "mode", "stage", "stamp"]}
+{"id":"spn-apps-capabilities-skills","variant":"capability","title":"Skills in spn-apps","lenses":["SERVER_DEV","WEB_DEV"],"status":"DONE","realizes":["stack-skills"],"description":"The skills an apps repository answers to — one folder each, one stage each, the build loop that classifies before it sequences and reads its steps from the…","summary":"The skills an apps repository answers to — one folder each, one stage each, the build loop that classifies before it sequences and reads its steps from the provider for the declared stack, and the deliberate absence where deciding what a node is would be.","keywords":["skill","implement","steps","mode","stage","stamp"]}
 -->
 
 # Skills in spn-apps

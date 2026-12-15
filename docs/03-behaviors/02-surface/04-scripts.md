@@ -5,6 +5,7 @@
   "title": "Behaviors — Scripts",
   "lenses": ["WEB_DEV", "ARCHITECT"],
   "status": "PLANNING",
+  "description": "What this plugin's scripts promise: one process behind the wired entry, a check that can run alone and answers as it does in the chain, and helpers that live…",
   "summary": "What this plugin's scripts promise: one process behind the wired entry, a check that can run alone and answers as it does in the chain, and helpers that live once in the shared folder.",
   "keywords": ["dispatcher", "check", "mask", "bundle", "rows"]
 }

@@ -3,10 +3,10 @@
   "id": "ref-set",
   "variant": "construct",
   "title": "Refs",
-  "subtitle": "A copy of a rule that says the moment it has fallen behind.",
   "lenses": ["VOICE", "ARCHITECT"],
   "status": "PLANNING",
   "dependsOn": ["plugin-set"],
+  "description": "A copy of a rule that says the moment it has fallen behind.",
   "summary": "A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read.",
   "keywords": ["ref", "spn:restates", "seen", "hash", "drift", "unstamped"]
 }

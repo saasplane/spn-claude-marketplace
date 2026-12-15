@@ -51,7 +51,7 @@ const LINES = linesFor("1.0.0");
 
 /** A seat file, written the way an author writes one: block, title, tag line, prose. */
 const doc = (o, body = "Some prose.\n", tag = null) =>
-  block({ summary: `What ${o.title} is.`, ...o }) +
+  block({ description: `What ${o.title} is.`, ...o }) +
   `\n# ${o.title}\n\n` + (tag === null ? "" : tag + "\n\n") + body;
 
 /** `args` is what follows the group — `["audit", "check", "docs/a.md"]` — run through `cli.ts docs <args>`. */
@@ -227,7 +227,7 @@ console.log("\n=== an overview's source headings are read at any depth, not just
 const overview = (sections) =>
   `<meta charset="utf-8">\n<title>T</title>\n` +
   block({ id: "o", variant: "overview", parentId: "concept", title: "T",
-          lenses: ["ARCHITECT"], summary: "s." }) + `${LINES.stylesheet}\n` +
+          lenses: ["ARCHITECT"], description: "s." }) + `${LINES.stylesheet}\n` +
   sections.map((h) => `<h2>${h}</h2>\n<p>x</p>`).join("\n");
 
 const CONCEPT_TREE = "# c\n\n## SaaS Plane — Foundation\n\nstage.\n\n### DevEx\n\nhow it runs.\n\n### Docs\n\nhow it is written.\n\n## Adoption\n\nlast.\n";
@@ -335,7 +335,7 @@ console.log("\n=== a chapter that TEACHES the metadata block does not thereby de
 {
   const teaches = "<!-- spn:restates\n{}\n-->\n\n# How A Block Is Written\n\n" +
     "Every document opens with one:\n\n```markdown\n" +
-    block({ id: "an-example", title: "Human Title", lenses: ["ARCHITECT"], status: "DONE", summary: "s." }) +
+    block({ id: "an-example", title: "Human Title", lenses: ["ARCHITECT"], status: "DONE", description: "s." }) +
     "\n# Human Title\n```\n";
   const root = repo({ "CONCEPT.md": "# c\n", "docs/teaches.md": teaches });
   one("the example's block is not read as the document's own",
@@ -344,7 +344,7 @@ console.log("\n=== a chapter that TEACHES the metadata block does not thereby de
 {
   // The ordinary case must still work: a real block, and an example further down.
   const both = doc({ id: "real", title: "Real", lenses: ["QA"], status: "DONE" },
-    "Lead.\n\n```markdown\n" + block({ id: "an-example", title: "Other", lenses: ["ARCHITECT"], status: "DONE", summary: "s." }) + "```\n",
+    "Lead.\n\n```markdown\n" + block({ id: "an-example", title: "Other", lenses: ["ARCHITECT"], status: "DONE", description: "s." }) + "```\n",
     "`For: Quality engineer` · `Status: ✅ DONE`");
   const root = repo({ "CONCEPT.md": "# c\n", "docs/real.md": both });
   one("a real block above a fenced example is still read, and it is the real one",
@@ -553,9 +553,9 @@ console.log("\n=== the gap scan measures and never fixes");
   // not name. The finding says where the page belongs, so the move needs no second look at the book.
   {
     const overviewPage = `<meta charset="utf-8">\n<title>Core</title>\n` +
-      block({ id: "o", variant: "overview", parentId: "concept", title: "Core", lenses: ["ARCHITECT"], summary: "s." }) + `${LINES.stylesheet}\n<h2>Overview</h2>\n<p>x</p>`;
+      block({ id: "o", variant: "overview", parentId: "concept", title: "Core", lenses: ["ARCHITECT"], description: "s." }) + `${LINES.stylesheet}\n<h2>Overview</h2>\n<p>x</p>`;
     const constructPage = `<meta charset="utf-8">\n<title>Thing</title>\n` +
-      block({ id: "x", variant: "construct", parentId: "core", title: "Thing", lenses: ["ARCHITECT"], status: "DONE", summary: "s.", dependsOn: [] }) + `${LINES.stylesheet}\n<h2>Boundary</h2>\n<p>x</p>`;
+      block({ id: "x", variant: "construct", parentId: "core", title: "Thing", lenses: ["ARCHITECT"], status: "DONE", description: "s.", dependsOn: [] }) + `${LINES.stylesheet}\n<h2>Boundary</h2>\n<p>x</p>`;
     // A folder named `overviews`, which the pocket's set does not hold, and the pocket's own `constructs`.
     const LEFT_OVERVIEWS = `docs/${POCKET.artifacts}/overviews`;
     const LEFT_CONSTRUCTS = `docs/${POCKET.artifacts}/${CONSTRUCT_PAGES}`;
@@ -849,7 +849,7 @@ console.log("\n=== a domain overview borrows from its DOMAIN, not from the conce
     [`docs/${SEAT.constructs}/01-core/02-gamma.md`]: seat("gamma", "Gamma", []),
     [`${POCKET_DOCS}/01-core/core-overview.html`]:
       `<meta charset="utf-8">\n<title>Core</title>\n` +
-      block({ id: "o", variant: "overview", parentId: "concept", title: "Core", lenses: ["ARCHITECT"], summary: "s." }) +
+      block({ id: "o", variant: "overview", parentId: "concept", title: "Core", lenses: ["ARCHITECT"], description: "s." }) +
       `${LINES.stylesheet}\n` + sections.map((h) => `<h2>${h}</h2>\n<p>x</p>`).join("\n"),
   });
   const audit = (secs) => run(repo(tree(secs)), ["audit", "check", `${POCKET_DOCS}/01-core/core-overview.html`]);
@@ -882,7 +882,7 @@ console.log("\n=== an HTML page links the HTML page, never the markdown seat (Q2
 {
   const page = (href) =>
     `<meta charset="utf-8">\n<title>T</title>\n` +
-    block({ id: "o", variant: "overview", parentId: "concept", title: "T", lenses: ["ARCHITECT"], summary: "s." }) +
+    block({ id: "o", variant: "overview", parentId: "concept", title: "T", lenses: ["ARCHITECT"], description: "s." }) +
     `${LINES.stylesheet}\n<h2>Overview</h2>\n<p>See <a href="${href}">it</a>.</p>\n<h2>Glossary</h2>\n<p>x</p>\n<h2>Next — Where to go next</h2>\n<p>x</p>`;
   const mk = (href) => repo({
     "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n",
@@ -906,7 +906,7 @@ console.log("\n=== the back link and the previous and next doors open a page; th
 {
   const page = ({ home, next, inside, previous = "p-overview.html", door = "n-overview.html#top" }) =>
     `<meta charset="utf-8">\n<title>T</title>\n` +
-    block({ id: "o", variant: "overview", parentId: "concept", title: "T", lenses: ["ARCHITECT"], summary: "s." }) +
+    block({ id: "o", variant: "overview", parentId: "concept", title: "T", lenses: ["ARCHITECT"], description: "s." }) +
     `${LINES.stylesheet}\n<nav class="sds-rail" id="rail">\n  <a class="sds-home" href="${home}">&larr; Home</a>\n  <a href="#s1">Overview</a>\n</nav>\n` +
     `<section id="s1">\n  <div class="sds-section-head"><h2>Overview</h2></div>\n<p>See <a href="${inside}">a sample</a>.</p>\n</section>\n` +
     `<section id="s2">\n  <div class="sds-section-head"><h2>Glossary</h2></div>\n<p>x</p>\n</section>\n` +
@@ -942,7 +942,7 @@ console.log("\n=== every page walks up one step: the back link by kind of page, 
   // A page of any kind, with `home` as the link at the top of its rail, or none where `home` is null.
   const page = (variant, title, home, extra = "") =>
     `<meta charset="utf-8">\n<title>${title}</title>\n` +
-    block({ id: `${variant}-x`, variant, title, lenses: ["ARCHITECT"], summary: "s." }) +
+    block({ id: `${variant}-x`, variant, title, lenses: ["ARCHITECT"], description: "s." }) +
     `${LINES.stylesheet}\n<nav class="sds-rail" id="rail">\n${home === null ? "" : `  <a class="sds-home" href="${home}">&larr; Up</a>\n`}</nav>\n` +
     `<section id="s1">\n<p>x</p>${extra}\n</section>\n`;
   const HUB_AT = `${POCKET_DOCS}/concept-overview.html`;
@@ -977,7 +977,7 @@ console.log("\n=== every page walks up one step: the back link by kind of page, 
   }
   const indexAt = `docs/${POCKET.artifacts}/index.html`;
   const indexPage = (home) => `<meta charset="utf-8">\n<title>I</title>\n` +
-    block({ id: "i", variant: "index", title: "Artifacts", summary: "s." }) +
+    block({ id: "i", variant: "index", title: "Artifacts", description: "s." }) +
     `${LINES.stylesheet}\n<div class="sds-index"><aside class="sds-index-side">\n${home === null ? "" : `<a class="sds-home" href="${home}">&larr; The Hub</a>\n`}</aside></div>\n`;
   clean("an index that goes back to the hub is clean", repo({ ...base, [indexAt]: indexPage("artifacts/docs/concept-overview.html".replace("artifacts/", "")) }), indexAt);
   refused(repo({ ...base, [indexAt]: indexPage(null) }), indexAt, "no way back", "docs/concept-overview.html");
@@ -1098,7 +1098,7 @@ console.log("\n=== a generated column is read against its own heading (N37 step 
 console.log("\n=== a page's furniture is the shared files': a version that exists, and a style of its own is the page's to add");
 {
   const at = `${POCKET_DOCS}/01-core/core-overview.html`;
-  const o = { id: "o", variant: "overview", parentId: "concept", title: "Core", lenses: ["ARCHITECT"], summary: "s." };
+  const o = { id: "o", variant: "overview", parentId: "concept", title: "Core", lenses: ["ARCHITECT"], description: "s." };
   // AN OVERVIEW THAT AUDITS CLEAN, so each case below differs from it in one thing and a finding is
   // that thing's alone.
   const content = (type = "Overview") =>
@@ -1173,7 +1173,7 @@ console.log("\n=== a page's furniture is the shared files': a version that exist
   const at = `${POCKET_DOCS}/01-core/${CONSTRUCT_PAGES}/x-construct.html`;
   const root = repo({ "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n", [seat]: construct(SECTIONS),
     // The domain has no overview, so the way back of a produced page is the hub, a page.
-    [`${POCKET_DOCS}/concept-overview.html`]: block({ id: "hub", variant: "overview", title: "Hub", lenses: ["ARCHITECT"], summary: "s." }) + "<h1>x</h1>\n",
+    [`${POCKET_DOCS}/concept-overview.html`]: block({ id: "hub", variant: "overview", title: "Hub", lenses: ["ARCHITECT"], description: "s." }) + "<h1>x</h1>\n",
     [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }) });
   process.env.SPN_TEMPLATES = templates;
   run(root, ["page", "write", seat]);
@@ -1213,7 +1213,7 @@ console.log("\n=== a report is a snapshot: no status, and its header says Genera
 {
   const at = `docs/${POCKET.artifacts}/${ARTIFACT.reports}/coverage-report.html`;
   const good = { id: "t-coverage-report", variant: "report", reportType: "COVERAGE", title: "Coverage report",
-    lenses: ["QA"], generatedAt: "2026-09-30T12:57+05:30", summary: "What was counted.", keywords: ["report"] };
+    lenses: ["QA"], generatedAt: "2026-09-30T12:57+05:30", description: "What was counted.", keywords: ["report"] };
   const line2 = (datetime, cls = "sds-local") =>
     `<span class="sds-line"><span class="sds-label">Generated:</span> <span class="sds-badge sds-when"><time class="${cls}" datetime="${datetime}">${datetime}</time></span>` +
     `<span class="sds-separator">|</span><span class="sds-label">Commit:</span> <span class="sds-badge sds-when">e549cfaa</span></span>`;
@@ -1267,7 +1267,7 @@ console.log("\n=== the masthead: h1, an optional p.sds-subtitle, one p.sds-stand
     "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n",
     [`${POCKET_DOCS}/${file}`]:
       `<meta charset="utf-8">\n<title>Core</title>\n` +
-      block({ id: "o", variant: "overview", parentId: "concept", title: "Core", lenses: ["ARCHITECT"], summary: "s." }) +
+      block({ id: "o", variant: "overview", parentId: "concept", title: "Core", lenses: ["ARCHITECT"], description: "s." }) +
       `${LINES.stylesheet}\n<header class="sds-masthead">\n<!-- a comment <p>is not a paragraph</p> -->\n${inner}\n</header>\n<h2>Overview</h2>\n<p>x</p>`,
   });
   const audit = (inner, file) => run(page(inner, file), ["audit", "check", `${POCKET_DOCS}/${file ?? "01-core/core-overview.html"}`]);
@@ -1302,7 +1302,7 @@ console.log("\n=== the masthead: h1, an optional p.sds-subtitle, one p.sds-stand
     [`docs/${POCKET.registers}/decisions.md`]: "# Decisions\n\n| ID | Area | Decision | Why | When |\n| --- | --- | --- | --- | --- |\n" + row,
     [`${POCKET_DOCS}/concept-overview.html`]:
       `<meta charset="utf-8">\n<title>Concept</title>\n` +
-      block({ id: "o", variant: "overview", parentId: "concept", title: "Concept", lenses: ["ARCHITECT"], summary: "s." }) +
+      block({ id: "o", variant: "overview", parentId: "concept", title: "Concept", lenses: ["ARCHITECT"], description: "s." }) +
       `${LINES.stylesheet}\n<header class="sds-masthead">\n<h1>${h1}</h1>\n<p class="sds-subtitle">${sub}</p>\n<p class="sds-standfirst">This page is the start.</p>\n</header>\n<h2>Overview</h2>\n<p>x</p>`,
   }, { type: "FOUNDATION" });
   const audit = (...a) => run(hub(...a), ["audit", "check", `${POCKET_DOCS}/concept-overview.html`]);
@@ -1327,7 +1327,7 @@ console.log("\n=== a guide page and the index of artifacts are pages the audit k
   const guideAt = `docs/${POCKET.artifacts}/${ARTIFACT.guides}/getting-started-guide.html`;
   const indexAt = `docs/${POCKET.artifacts}/index.html`;
   const guideBlock = { id: "t-guide-getting-started", variant: "guide", title: "Getting Started", lenses: ["SERVER_DEV", "WEB_DEV"],
-    summary: "Clone to running.", keywords: ["getting started"], source: `content/guides/pages/build/01-getting-started.md` };
+    description: "Clone to running.", keywords: ["getting started"], source: `content/guides/pages/build/01-getting-started.md` };
   const guide = (o = guideBlock, { chip = "" } = {}) =>
     `<meta charset="utf-8">\n<title>${o.title}</title>\n<!-- spn:doc\n${JSON.stringify(o)}\n-->\n` +
     `<!-- Produced by \`docs guide\` from ${o.source}. Never edit this page: change the guide, and produce the page again. -->\n` +
@@ -1339,7 +1339,7 @@ console.log("\n=== a guide page and the index of artifacts are pages the audit k
     `  <h1>${o.title}</h1>\n  <p class="sds-standfirst">Clone to running.</p>\n</header>\n\n` +
     `<section id="s0">\n  <div class="sds-section-head"><h2>Overview</h2></div>\n  <p>x</p>\n</section>\n\n</div>\n</div>\n\n${LINES.script}\n`;
   const indexBlock = { id: "t-artifacts-index", variant: "index", title: "Artifacts",
-    summary: "Every page of this repository's docs/artifacts, in one tree, opened in tabs." };
+    description: "Every page of this repository's docs/artifacts, in one tree, opened in tabs." };
   const tree = { base: "", tabs: 8, groups: [{ label: "Guides", children: [{ label: "Getting Started", kind: "guide", path: `${ARTIFACT.guides}/getting-started-guide.html` }] }] };
   const index = (o = indexBlock, script = linesFor("1.0.0", INDEX_SCRIPT).script) =>
     `<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>t Artifacts</title>\n<!-- spn:doc\n${JSON.stringify(o)}\n-->\n` +
@@ -1416,7 +1416,7 @@ console.log("\n=== a preview page: variant `preview`, its own title, a Status ch
   const notes = `.spndevex/${WORKSTREAMS}/open/001-a/notes/N001`;
   const at = `${notes}/previews/layout-preview.html`;
   const good = { id: "ws-001-a-layout", variant: "preview", title: "Layout", lenses: ["ARCHITECT"], status: "PLANNING",
-    summary: "This page shows the layout.", keywords: ["preview"] };
+    description: "This page shows the layout.", keywords: ["preview"] };
   const state = (word) => `<span class="sds-state"><span class="sds-label">Status:</span> <a class="sds-badge sds-status sds-${word.toLowerCase()}">${word}</a></span>`;
   const page = (o, { chip = state("PROPOSED"), named = o.title, heading = o.title, own = "" } = {}) =>
     block(o) + `${linkLine}\n${own}<nav class="sds-rail" id="rail"></nav>\n<header class="sds-masthead">\n` +

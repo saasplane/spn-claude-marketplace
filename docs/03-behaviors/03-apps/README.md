@@ -4,7 +4,7 @@
   "title": "spn-apps — What It Promises",
   "lenses": ["SERVER_DEV", "WEB_DEV"],
   "status": "PLANNING",
-  "summary": "The promises the TypeScript domain plugin makes, one file of rows beside each construct that states them, at the same path and the same number.",
+  "description": "The promises the TypeScript domain plugin makes, one file of rows beside each construct that states them, at the same path and the same number.",
   "keywords": ["behaviors", "promises", "spn-apps", "rows", "register", "tier"]
 }
 -->

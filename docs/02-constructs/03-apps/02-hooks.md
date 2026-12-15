@@ -3,10 +3,10 @@
   "id": "apps-hooks",
   "variant": "construct",
   "title": "Hooks",
-  "subtitle": "One moment wired, because every rule here is about a file about to change.",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",
   "dependsOn": ["apps-plugin", "hook-set"],
+  "description": "One moment wired, because every rule here is about a file about to change.",
   "summary": "This plugin wires exactly one moment of a session — the point where a file is about to change — because every rule it holds is about what a file contains.",
   "keywords": ["hook", "hooks.json", "PreToolUse", "matcher", "entry", "dispatch"]
 }

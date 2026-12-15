@@ -1,5 +1,5 @@
 <!-- spn:doc
-{"id": "spn-infra-capabilities", "variant": "capability", "title": "Capabilities — spn-infra", "lenses": ["INFRA", "ARCHITECT"], "status": "DONE", "summary": "The three constructs of the estate domain, one chapter each: the single guard script wired to every write, the four estate skills, and the four cards that hold the estate's vocabulary.", "keywords": ["spn-infra", "capabilities", "guard", "skills", "refs", "estate"]}
+{"id":"spn-infra-capabilities","variant":"capability","title":"Capabilities — spn-infra","lenses":["INFRA","ARCHITECT"],"status":"DONE","description":"The three constructs of the estate domain, one chapter each: the single guard script wired to every write, the four estate skills, and the four cards that…","summary":"The three constructs of the estate domain, one chapter each: the single guard script wired to every write, the four estate skills, and the four cards that hold the estate's vocabulary.","keywords":["spn-infra","capabilities","guard","skills","refs","estate"]}
 -->
 
 # Capabilities — spn-infra

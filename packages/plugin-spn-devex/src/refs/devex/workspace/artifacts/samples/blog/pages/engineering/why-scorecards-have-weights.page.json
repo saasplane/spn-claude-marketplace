@@ -9,7 +9,8 @@
   "categoryCode": "ENGINEERING",
   "language": "en-US",
   "title": "Why scorecards have weights",
-  "description": "A scorecard that treats every rating alike hides the thing a team cares about most.",
+  "description": "How we taught scorecards what matters.",
+  "summary": "A scorecard that treats every rating alike hides the thing a team cares about most.",
   "image": {
     "mtype": "IMAGE",
     "name": "Cover",
@@ -31,7 +32,6 @@
   ],
   "hasRail": null,
   "keywords": [],
-  "subtitle": "How we taught scorecards what matters.",
   "fields": {},
   "restates": [],
   "body": {

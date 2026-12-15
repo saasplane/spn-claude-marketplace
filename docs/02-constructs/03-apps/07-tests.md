@@ -3,10 +3,10 @@
   "id": "apps-tests",
   "variant": "construct",
   "title": "Tests",
-  "subtitle": "How this plugin proves the rules it holds every other repository to.",
   "lenses": ["QA", "SERVER_DEV"],
   "status": "PLANNING",
   "dependsOn": ["stack-checks", "apps-providers"],
+  "description": "How this plugin proves the rules it holds every other repository to.",
   "summary": "This plugin ships rules that other repositories are held to, so it owes proof of its own, carried in a Tests folder built the same way this domain asks every project it governs to build one.",
   "keywords": ["tests", "tier", "mirror", "runner", "harness", "discovery"]
 }

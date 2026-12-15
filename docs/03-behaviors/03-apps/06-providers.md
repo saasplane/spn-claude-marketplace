@@ -5,6 +5,7 @@
   "title": "Behaviors — Providers",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",
+  "description": "What this domain's provider promises: a stack joining by a folder, a rule found beside the door that runs it, a file read once per write, a refusal that names…",
   "summary": "What this domain's provider promises: a stack joining by a folder, a rule found beside the door that runs it, a file read once per write, a refusal that names the card holding its reasoning, and a warning where the model behind a rule is still open.",
   "keywords": ["provider", "stack", "subject", "door", "private", "rows"]
 }

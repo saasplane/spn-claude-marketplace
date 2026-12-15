@@ -3,10 +3,10 @@
   "id": "checks",
   "variant": "construct",
   "title": "Scripts",
-  "subtitle": "Every file a plugin can run lives in one folder, sorted by what calls it.",
   "lenses": ["SERVER_DEV", "ARCHITECT"],
   "status": "IMPLEMENTING",
   "dependsOn": ["hook-set"],
+  "description": "Every file a plugin can run lives in one folder, sorted by what calls it.",
   "summary": "Scripts is the one folder that holds everything a plugin can execute — the checks a hook composes, the tools a person reaches by typing their path, and the library code both sides read.",
   "keywords": ["script", "check", "tool", "applies", "finding", "grade"]
 }

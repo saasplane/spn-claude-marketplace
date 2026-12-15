@@ -3,10 +3,10 @@
   "id": "surface-skills",
   "variant": "construct",
   "title": "Skills",
-  "subtitle": "The command a page, a flow or a mock is asked for, in one folder.",
   "lenses": ["UX", "WEB_DEV"],
   "status": "PLANNING",
   "dependsOn": ["skill-set"],
+  "description": "The command a page, a flow or a mock is asked for, in one folder.",
   "summary": "A skill belongs to this domain when it describes work on what a person sees and touches before any code is written, which today is one skill: design.",
   "keywords": ["skill", "design", "steps", "tree", "figma", "stage"]
 }

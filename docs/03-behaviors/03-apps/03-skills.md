@@ -5,6 +5,7 @@
   "title": "Behaviors — Skills",
   "lenses": ["SERVER_DEV", "WEB_DEV"],
   "status": "PLANNING",
+  "description": "What this domain's skills promise: the contract written before anything generated from it, only the steps an ask touches, a destructive mode announced before…",
   "summary": "What this domain's skills promise: the contract written before anything generated from it, only the steps an ask touches, a destructive mode announced before it is loaded, a step reached without a stack being typed, and a review the build hands its own work to.",
   "keywords": ["skill", "steps", "classification", "mode", "stage", "rows"]
 }

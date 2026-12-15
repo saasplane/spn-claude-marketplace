@@ -3,10 +3,10 @@
   "id": "estate-tests",
   "variant": "construct",
   "title": "Tests",
-  "subtitle": "How this plugin proves the rules it refuses a bad file on.",
   "lenses": ["INFRA", "QA"],
   "status": "PLANNING",
   "dependsOn": ["tests", "estate-guard", "estate-providers"],
+  "description": "How this plugin proves the rules it refuses a bad file on.",
   "summary": "This plugin proves its own gate — the rules that refuse a file — in a Tests folder arranged so moving a source file moves its test with it.",
   "keywords": ["test", "tier", "mirror", "runner", "harness", "suite"]
 }
