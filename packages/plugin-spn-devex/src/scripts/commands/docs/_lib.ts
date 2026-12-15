@@ -158,9 +158,10 @@ export const SOFT_OUTLINES = new Set<Variant>(["data_model", "surface_map"]);
 /** A fixed file name and the kind it must declare — the name is the location's claim, the block the file's. */
 export const NAMED_KIND: Record<string, Variant> = { "data-model.md": "data_model", "surface-map.md": "surface_map" };
 
-/** An overview's outline is borrowed, with one fixed opener and two fixed closers. */
+/** An overview's outline is borrowed, with one fixed opener and a fixed closer. A hub may also close on `Next`; a domain overview has none. */
 export const OVERVIEW_FIXED_FIRST = "Overview";
-export const OVERVIEW_FIXED_LAST = ["Glossary", "Next"];
+export const OVERVIEW_FIXED_LAST = ["Glossary"];
+export const OVERVIEW_OPTIONAL_AFTER = "Next";
 
 // ---------------------------------------------------------------------------- reading
 
@@ -1340,7 +1341,10 @@ export function checkOverviewSource(file: string, src: string, block: any, works
 
   if (got[0] !== OVERVIEW_FIXED_FIRST)
     f.push({ check: "overview", grade: "RULE", file, message: `an overview opens with \`${OVERVIEW_FIXED_FIRST}\`, not \`${got[0]}\`` });
-  const tail = got.slice(-2);
+  // A hub may keep a `Next` after its Glossary; a domain overview closes on the Glossary, and a missing `Next` is never a finding.
+  const closing = got[got.length - 1] === OVERVIEW_OPTIONAL_AFTER ? got.slice(0, -1) : got;
+  const tailLen = OVERVIEW_FIXED_LAST.length;
+  const tail = closing.slice(-tailLen);
   if (tail.join(" · ") !== OVERVIEW_FIXED_LAST.join(" · "))
     f.push({ check: "overview", grade: "RULE", file, message: `an overview closes with ${OVERVIEW_FIXED_LAST.join(" then ")}; it closes with ${tail.join(" then ")}` });
 
@@ -1357,7 +1361,7 @@ export function checkOverviewSource(file: string, src: string, block: any, works
       if (b?.id) constructs.push({ id: b.id, title: b.title, summary: b.summary, deps: b.dependsOn ?? [], file: cf });
     }
     const order = readingOrder(constructs).map((c) => sectionName(c.title));
-    const borrowed = got.slice(1, -2);
+    const borrowed = closing.slice(1, -tailLen);
     // AT MOST ONE SECTION NAMES NO CONSTRUCT (Q229). `overview-template.html` ships it as `s3` and
     // marks it *only when a rule is decided on one page and relied on by the others*; seven
     // foundation overviews carry exactly one. Two would mean the page has grown an argument its
@@ -1391,7 +1395,7 @@ export function checkOverviewSource(file: string, src: string, block: any, works
   const source = outsideFences(readFileSync(concept, "utf8"))
     .split("\n").filter((l) => /^#{2,4} /.test(l))
     .map((l) => sectionName(l.replace(/^#{2,4}\s*/, "").replace(/`[^`]*`/g, "").trim()));
-  const borrowed = got.slice(1, -2);
+  const borrowed = closing.slice(1, -tailLen);
   const unknown = borrowed.filter((b) => !source.includes(b));
   if (unknown.length)
     f.push({ check: "overview", grade: "RULE", file, message: `section${unknown.length > 1 ? "s" : ""} with no counterpart in ${relative(workspace, concept)}: ${unknown.join(" · ")} — an overview never invents a heading its source does not have` });

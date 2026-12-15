@@ -869,6 +869,10 @@ console.log("\n=== a domain overview borrows from its DOMAIN, not from the conce
   one("two are refused, because the second is an argument the domain does not account for",
     audit(["Overview", "Gamma", "Beta", "The rules", "Something else", "Glossary", "Next — Where to go next"]),
     has("name no construct of this domain"));
+  one("an overview that closes on its Glossary, with no Next, is accepted",
+    audit(["Overview", "Gamma", "Beta", "Glossary"]), lacks("an overview closes with"));
+  one("and one that does not close on its Glossary is refused",
+    audit(["Overview", "Gamma", "Beta"]), has("an overview closes with Glossary"));
   one("and the reading order is held, so the file order cannot be mistaken for it",
     audit(["Overview", "Beta", "Gamma", "Glossary", "Next — Where to go next"]),
     has("holds its face's reading order"));
