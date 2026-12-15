@@ -17,6 +17,7 @@ import { gateClose } from "../../checks/split-plan.ts";
 import { logFiles, telemetryFolder } from "../../../../../plugin-support-lib/src/lib/debug-store.ts";
 import { rowArcAddress, rowInWorkstream, stageOf } from "../../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 import { isTestCommand } from "../../checks/test-run.ts";
+import { closeValueRefusals } from "../../checks/workstream-state.ts";
 import { goFileOf } from "../../lib/go-plan.ts";
 import { USAGE_LOG } from "../../lib/usage.ts";
 import { approachOf, arcIdsOf, logFileOf, readJson, readJsonl, suggestionName, suggestionOpen, suggestionsFileOf, suggestionsOf, workspaceOf, writeJsonl, writeWhole } from "../../lib/workstream.ts";
@@ -312,6 +313,10 @@ export function run(args: string[]): number {
   // A SUGGESTION LEFT OPEN IS A CHOICE NOBODY MADE (RULE.DEVEX.WORKSPACE.489): the close names each one, before anything is stamped, raised or moved.
   const undecided = openRefusal(ws);
   if (undecided) return refuse(undecided);
+
+  // WHAT THE WORK WAS FOR IS SAID BEFORE IT CLOSES (RULE.DEVEX.WORKSPACE.624): no stream, a BUILD with no product or bet, and a retag with no words refuse.
+  const unsaid = closeValueRefusals(ws);
+  if (unsaid.length) return refuse(`${basename(ws)} ${unsaid.join(" · ")}`);
 
   const closingPage = approachOf(ws);
   if (closingPage) {

@@ -1,0 +1,11 @@
+{
+  "mtype": "DOCS",
+  "app": {
+    "layout": {
+      "toolActions": [
+        "SEARCH",
+        "THEME"
+      ]
+    }
+  }
+}

@@ -260,4 +260,6 @@ spn-devex workstream suggestion state <workstream> S<n> <state> [--words "…"] 
 
 spn-devex workstream suggestion edit <workstream> S<n> [--title …] [--preview …] — change its title or its preview, never its state
 
+spn-devex workstream value set <workstream> --stream BUILD|RUN|LEVERAGE --product <code>,… --bet <bet>,… --why "…" [--note "…"] — write the workstream's stream, products, bets and one line of why
+
 spn-devex workstream work write — rename altitude and pass to work in every open workstream, one log line for each arc

@@ -1,0 +1,12 @@
+{
+  "code": "DEVEX_OVERVIEW",
+  "status": "PUBLISHED",
+  "mtype": "OVERVIEW",
+  "title": "DEVEX_OVERVIEW",
+  "restates": [
+    {
+      "path": "docs/02-constructs/01-devex/README.md",
+      "seen": "0"
+    }
+  ]
+}

@@ -56,6 +56,7 @@ import { planScope, readGo, staleEntries, unheldEntries } from "../lib/go-plan.t
 import { logFiles, telemetryFolder } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
 import { telemetryDir } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { arcFromWire } from "../lib/workstream-wire.ts";
+import { closeValueFindings } from "../lib/workstream-value.ts";
 import { SPDevExAgentPanelVerdictType, SPDevExWorkspaceTelemetryRowType, rowArcAddress, rowInWorkstream } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 
 // The state a row reaches. `landed` is the only one that satisfies the documents pass; all three
@@ -1300,6 +1301,12 @@ export function gateClose(payload: Payload): Verdict {
           `It refuses work that is not on origin and names it, so push that work or carry it first.`,
       };
     }
+
+    // The rows pass here; what the work was for is the last thing the gate asks.
+    // WHAT THE WORK WAS FOR (RULE.DEVEX.WORKSPACE.624): a workstream kept as data closes only with its stream, and a BUILD with a product and a bet.
+    const unsaid = !empty.length && !stopped.length && !running.length && !held.length && source && isDir(join(source, ARCS)) ? closeValueFindings(source) : [];
+    if (unsaid.length)
+      return { note: `Close gate — \`${subject}\` ${unsaid.join(" · ")}.`, deny: `Denied: \`${subject}\` ${unsaid.join(" · ")}.` };
 
     if (!empty.length && !stopped.length && !running.length && !held.length) {
       // ACCOUNTED FOR IS THREE STATES, AND `accounted()` READS ALL THREE. It did not once: a row

@@ -65,6 +65,7 @@ import { stampFindings } from "../lib/overview-stamp.ts";
 import { findPartnerWords } from "./partner-words.ts";
 import { titleFindingsOnDisk } from "./page-title.ts";
 import { whereTreeFindings } from "./where-tree.ts";
+import { siteFindings, siteOf, sitesUnder } from "../lib/site-checks.ts";
 import { handDrawnFigures } from "../lib/figures.ts";
 import { bookClassFaults, inPluginSource, knownHolders, ownMarketplace, pluginNameFaults } from "./book-classes.ts";
 import { GUIDE_PAGE_SUFFIX, APPROACH_SUFFIX, ARTIFACT, CONSTRUCT_PAGES, CONSTRUCT_PAGE_SUFFIX, HUB, OVERVIEW_PAGE_SUFFIX, PLUGIN_TEMPLATES, POCKET, DOCS, TEMPLATES, VISIBILITY,
@@ -1986,7 +1987,11 @@ export function checkDoc(payload: Payload): Verdict {
   let plural = false;
   let fragment = false;
 
-  if (path) {
+  const site = path ? siteOf(path) : null;
+  if (path && site) {
+    // A BUILT SITE'S DATA FILE IS READ AS A SITE (RULES 622, 633 to 637): the file being written stands in for the one on disk.
+    found = siteFindings(site, typeof supplied.content === "string" ? { file: path, text: supplied.content } : null);
+  } else if (path) {
     const text = supplied.content || supplied.new_string || "";
     // A write into a plugin's source or tests is judged for a workstream's name, as the book is.
     const named: Finding[] = inPluginSource(path) ? pluginNameFaults(text, path).map((f) => ["RULE", f] as Finding) : [];
@@ -2119,6 +2124,17 @@ function sweep(roots: string[], summaryOnly: boolean): number {
       for (const [sev, msg] of found) console.log(`   [${sev}] ${msg}`);
     }
     perRoot.push([root, stats]);
+    // The built sites under the root: their search file and, for a DOCS site, their pages.
+    for (const site of sitesUnder(root)) {
+      const found = siteFindings(site);
+      files += 1;
+      if (!found.length) continue;
+      dirty += 1;
+      for (const [sev] of found) total[sev] += 1;
+      if (summaryOnly) continue;
+      console.log(relative(process.cwd(), site));
+      for (const [sev, msg] of found) console.log(`   [${sev}] ${msg}`);
+    }
   }
   if (!summaryOnly)
     console.log(`\n${files} documents scanned · ${dirty} with findings · ` +

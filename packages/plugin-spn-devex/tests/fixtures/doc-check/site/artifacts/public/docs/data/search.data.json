@@ -1,0 +1,80 @@
+{
+  "entries": [
+    {
+      "pageCode": "HOME",
+      "path": "/",
+      "title": "HOME",
+      "description": "A line.",
+      "keywords": [],
+      "anchor": null
+    },
+    {
+      "pageCode": "CONCEPT",
+      "path": "/concept",
+      "title": "CONCEPT",
+      "description": "A line.",
+      "keywords": [],
+      "anchor": null
+    },
+    {
+      "pageCode": "PURPOSE_WHY",
+      "path": "/purpose/why",
+      "title": "PURPOSE_WHY",
+      "description": "A line.",
+      "keywords": [],
+      "anchor": null
+    },
+    {
+      "pageCode": "DEVEX_OVERVIEW",
+      "path": "/devex/",
+      "title": "DEVEX_OVERVIEW",
+      "description": "A line.",
+      "keywords": [],
+      "anchor": null,
+      "kind": "AREA"
+    },
+    {
+      "pageCode": "DEVEX_LIFECYCLE",
+      "path": "/devex/lifecycle",
+      "title": "DEVEX_LIFECYCLE",
+      "description": "A line.",
+      "keywords": [],
+      "anchor": null
+    },
+    {
+      "pageCode": "DEVEX_BEHAVIOURS",
+      "path": "/devex/behaviours",
+      "title": "DEVEX_BEHAVIOURS",
+      "description": "A line.",
+      "keywords": [],
+      "anchor": null
+    },
+    {
+      "of": 2,
+      "title": "Why",
+      "description": "A line.",
+      "keywords": [],
+      "anchor": "why"
+    }
+  ],
+  "starts": [
+    {
+      "title": "Start here",
+      "items": [
+        {
+          "path": "/purpose/why",
+          "anchor": null
+        }
+      ]
+    },
+    {
+      "title": "Areas",
+      "items": [
+        {
+          "path": "/devex/",
+          "anchor": null
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 // `split-plan` read its status and its rows from `state.json`, `plan stale` its pinned facts, the
 // telemetry tags its folders, and the Stop hook refuses a turn while `state
 // check` fails for this window's workstream.
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { arcData, cli, dataWorkspace, put } from "../../../helpers/workstream-fixture.mjs";
 
@@ -34,11 +34,13 @@ console.log("=== arc-status and split-plan read state.json");
   held.rows[1].blockedBy = ["q4"];
   held.rows[0].state = "running";
   writeFileSync(join(arcs, "N001", "state.json"), JSON.stringify(held));
-  writeFileSync(join(arcs, "N001", "log.jsonl"), `${JSON.stringify({ at: "2026-10-24T14:32+05:30", kind: "running", row: "1", note: "waiting → running" })}\n`);
+  // The log keeps the line that says a command wrote the workstream's value file (RULE.DEVEX.WORKSPACE.623).
+  const valueLog = readFileSync(join(arcs, "N001", "log.jsonl"), "utf8");
+  writeFileSync(join(arcs, "N001", "log.jsonl"), `${valueLog}${JSON.stringify({ at: "2026-10-24T14:32+05:30", kind: "running", row: "1", note: "waiting → running" })}\n`);
   const read = split.dataRowsOf(ws).map((row) => `${split.stateOf(row)}:${row.state}`);
   ok("a running row carries its log line's time, and a row waiting on a card is held on it",
     read.join() === "in-progress:in progress 2026-10-24T14:32+05:30,held:held on Q4", read.join());
-  writeFileSync(join(arcs, "N001", "log.jsonl"), "");
+  writeFileSync(join(arcs, "N001", "log.jsonl"), valueLog);
   const data = arcData();
   data.rows[0].state = "landed";
   data.rows[1].state = "carried";
