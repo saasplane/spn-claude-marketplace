@@ -168,7 +168,7 @@ Note where this one lived. `HIR` is an **app-owned** module under `apps/…/src/
 
 ### 3 · A foundation module hardcodes a sample module's identifier
 
-`packages/module-server-ent-ts/src/migrations/1784000007000-ent-setup-authz.ts` seeded its selection like this:
+The record module's authz setup migration, written before the module took the record names, seeded its selection like this:
 
 ```ts
 const EXTENDABLE_ENTITY_TYPES = ['HIR_JOB'];
