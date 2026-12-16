@@ -41,6 +41,20 @@ export const kindOf = (folder: string): string | null => {
   try { return (JSON.parse(text) as { kind?: string }).kind ?? null; } catch { return null; }
 };
 
+/**
+ * What makes a folder under `apps/` or `packages/` a project in its world's own manifest: an application or
+ * a package by its `spkind.json`, an estate package by its `spinfrapkg.json`, a plugin by its
+ * `src/.claude-plugin/plugin.json` (05-pages.md § Findings in a report). A folder that declares nothing is none.
+ */
+const PROJECT_MANIFESTS = ["spkind.json", "spinfrapkg.json", "src/.claude-plugin/plugin.json"];
+
+/** The projects a repository's reports count, in folder order: `apps/`, then `packages/`. */
+export function levelsOf(root: string): string[] {
+  return ["apps", "packages"].flatMap((folder) => entriesOf(join(root, folder))
+    .map((entry) => join(root, folder, entry))
+    .filter((project) => isDir(project) && PROJECT_MANIFESTS.some((manifest) => isFile(join(project, manifest)))));
+}
+
 // ---------------------------------------------------------------------------- the seats
 
 /** One seat: a path relative to its node, and whether it is one file or a folder covering its tree. */

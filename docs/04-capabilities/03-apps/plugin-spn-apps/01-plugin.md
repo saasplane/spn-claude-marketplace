@@ -12,12 +12,12 @@
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The manifest | `packages/plugin-spn-apps/src/.claude-plugin/plugin.json` | the name, the version, the description and the author |
+| The manifest | `src/.claude-plugin/plugin.json` | the name, the version, the description and the author |
 | The description | the `description` field of that manifest | the apps domain stated before any language is chosen, matched against the work at hand |
 | The version | the `version` field of that manifest | the number saying which bytes are published, shared with the other plugins |
 | The marketplace entry | `.claude-plugin/marketplace.json` | the name, the source folder, and a description a listing can show without opening the folder |
-| What the folder holds | `packages/plugin-spn-apps/src/` | wiring, skills, scripts, refs, providers and tests — and no agents |
-| What a wired path names | `packages/plugin-spn-apps/src/hooks/hooks.json` | a command written against `CLAUDE_PLUGIN_ROOT`, so it resolves inside the installed copy rather than in this checkout |
+| What the folder holds | `src/` | wiring, skills, scripts, refs, providers and tests — and no agents |
+| What a wired path names | `src/hooks/hooks.json` | a command written against `CLAUDE_PLUGIN_ROOT`, so it resolves inside the installed copy rather than in this checkout |
 
 ## Follows the pattern
 

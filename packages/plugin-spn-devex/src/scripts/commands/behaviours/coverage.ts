@@ -27,7 +27,7 @@ import { DOCS, reportsDir, slashes } from "../../../../../plugin-support-lib/src
 import { declaredIds, declaredRows, idsIn } from "../../../../../plugin-support-lib/src/lib/register.ts";
 import { owedBy, TIERS } from "../../../../../plugin-support-lib/src/lib/kinds.ts";
 import { cited, read } from "../../../../../plugin-support-lib/src/lib/runs.ts";
-import { constructKeyOf, domainName, domainOf, domainsOf, readChapters } from "../coverage/_join.ts";
+import { constructKeyOf, domainName, domainOf, domainsOf, levelsOf, readChapters } from "../coverage/_join.ts";
 
 const isDir = (path: string): boolean => { try { return statSync(path).isDirectory(); } catch { return false; } };
 const isFile = (path: string): boolean => { try { return statSync(path).isFile(); } catch { return false; } };
@@ -277,7 +277,7 @@ export function measure(root: string, scope: string[] | null = null): Record<str
   // Built is the coverage report's own: a behaviour whose design topic is built, read from the same
   // capability chapters by the same join, so the two reports can never disagree on it. A behaviour
   // about the whole repository has no design topic and is never built.
-  const levels = nodes.filter((node) => /^(apps|packages)\/[^/]+$/.test(nameOf(node)));
+  const levels = levelsOf(root);
   const builtKeys = new Set(readChapters(root, rows.map((row) => constructKeyOf(row.file)).filter((key): key is string => key !== null), levels).built);
   const tally = (all: typeof rows) => {
     const group = all.filter((row) => !isManual(row));

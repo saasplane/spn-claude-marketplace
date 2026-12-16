@@ -12,12 +12,12 @@
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The runner | `packages/plugin-spn-infra/tests/run.mjs` | walks the tree, runs every suite it finds, and judges each on its exit code |
-| The harness | `packages/plugin-spn-infra/tests/helpers/harness.mjs` | drives a real process per case, reads the decision back, and exports the plugin root |
-| The estate laws proven | `packages/plugin-spn-infra/tests/unit/scripts/lib/laws/t-estate.mjs` | each rule against what it refuses and what it allows, both sides of the credential boundary |
-| The subject resolution proven | `packages/plugin-spn-infra/tests/unit/providers/t-subjects.mjs` | each cloud's spellings refused, each cloud's sanctioned homes allowed, the other cloud's caught too |
-| The tier-folder shape proven | `packages/plugin-spn-infra/tests/unit/scripts/lib/t-test-tree-shape.mjs` | a case filed under the wrong tier folder refused, one filed correctly let through |
-| What is under proof | `packages/plugin-spn-infra/src/scripts/` · `packages/plugin-spn-infra/src/providers/` | the paths the suites mirror beneath the tier |
+| The runner | `tests/run.mjs` | walks the tree, runs every suite it finds, and judges each on its exit code |
+| The harness | `tests/helpers/harness.mjs` | drives a real process per case, reads the decision back, and exports the plugin root |
+| The estate laws proven | `tests/unit/scripts/lib/laws/t-estate.mjs` | each rule against what it refuses and what it allows, both sides of the credential boundary |
+| The subject resolution proven | `tests/unit/providers/t-subjects.mjs` | each cloud's spellings refused, each cloud's sanctioned homes allowed, the other cloud's caught too |
+| The tier-folder shape proven | `tests/unit/scripts/lib/t-test-tree-shape.mjs` | a case filed under the wrong tier folder refused, one filed correctly let through |
+| What is under proof | `src/scripts/` · `src/providers/` | the paths the suites mirror beneath the tier |
 
 ## Follows the pattern
 

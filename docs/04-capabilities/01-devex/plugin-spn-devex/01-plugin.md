@@ -12,10 +12,10 @@
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The manifest | `packages/plugin-spn-devex/src/.claude-plugin/plugin.json` | `name`, `version`, `description`, `author` |
+| The manifest | `src/.claude-plugin/plugin.json` | `name`, `version`, `description`, `author` |
 | The marketplace entry | `.claude-plugin/marketplace.json` | the repository's own list; the `spn-devex` row names `./packages/plugin-spn-devex` |
-| What the folder delivers | `packages/plugin-spn-devex/src/` | `bin/spn-devex` · `tiers.json` · `hooks/` · `agents/` · `skills/` · `scripts/` · `refs/`, with `tests/` beside them at the plugin's root |
-| What a wired path names | `packages/plugin-spn-devex/src/hooks/hooks.json` | a command written against `CLAUDE_PLUGIN_ROOT`, so it resolves inside the installed copy rather than in this checkout |
+| What the folder delivers | `src/` | `bin/spn-devex` · `tiers.json` · `hooks/` · `agents/` · `skills/` · `scripts/` · `refs/`, with `tests/` beside them at the plugin's root |
+| What a wired path names | `src/hooks/hooks.json` | a command written against `CLAUDE_PLUGIN_ROOT`, so it resolves inside the installed copy rather than in this checkout |
 
 ## Follows the pattern
 

@@ -12,15 +12,15 @@ Each folder under this plugin's `skills/` is named for a command of the `apps` g
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| Scaffolding | `packages/plugin-spn-apps/src/skills/new/SKILL.md` | a workspace root, a project of a supported kind, or an app-owned module |
-| The build loop | `packages/plugin-spn-apps/src/skills/implement/SKILL.md` | classifies the requirement, then sequences the steps in contract-first order |
-| Review | `packages/plugin-spn-apps/src/skills/review/SKILL.md` | two modes: the code standards, and the contract gate |
-| Running | `packages/plugin-spn-apps/src/skills/run/SKILL.md` | start the stack locally, or run its suites |
-| Proving | `packages/plugin-spn-apps/src/skills/verify/SKILL.md` | three modes: package, app, and a destructive reset |
-| Publishing | `packages/plugin-spn-apps/src/skills/release/SKILL.md` | the repository's releasable projects, in lockstep, scoped to the repository and never one package |
-| The steps the build loop names | `packages/plugin-spn-apps/src/providers/ts/skills/implement/steps/` | one file per layer, held by the provider for the declared stack |
+| Scaffolding | `src/skills/new/SKILL.md` | a workspace root, a project of a supported kind, or an app-owned module |
+| The build loop | `src/skills/implement/SKILL.md` | classifies the requirement, then sequences the steps in contract-first order |
+| Review | `src/skills/review/SKILL.md` | two modes: the code standards, and the contract gate |
+| Running | `src/skills/run/SKILL.md` | start the stack locally, or run its suites |
+| Proving | `src/skills/verify/SKILL.md` | three modes: package, app, and a destructive reset |
+| Publishing | `src/skills/release/SKILL.md` | the repository's releasable projects, in lockstep, scoped to the repository and never one package |
+| The steps the build loop names | `src/providers/ts/skills/implement/steps/` | one file per layer, held by the provider for the declared stack |
 | What each one restates | the `spn:restates` block right after the frontmatter of each `SKILL.md` | the skills chapter, and the chapter of the one stage that skill serves |
-| The absent planning skill's material | `packages/plugin-spn-apps/src/providers/ts/skills/ideate/plan.md` | the part of the core `ideate` walk only this stack can answer, held by the provider rather than under `skills/` |
+| The absent planning skill's material | `src/providers/ts/skills/ideate/plan.md` | the part of the core `ideate` walk only this stack can answer, held by the provider rather than under `skills/` |
 
 ## Follows the pattern
 

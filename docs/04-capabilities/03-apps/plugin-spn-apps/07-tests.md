@@ -12,11 +12,11 @@ This plugin holds other people's repositories to rules, so it owes proof of its 
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The runner | `packages/plugin-spn-apps/tests/run.mjs` | walks the folder, runs each suite, and reports the verdict of each |
-| The harness | `packages/plugin-spn-apps/tests/helpers/harness.mjs` | the plugin root found once, a throwaway tree, one case, and the search for a rule |
-| The unit tier | `packages/plugin-spn-apps/tests/unit/` | the one tier this plugin proves anything at |
-| The provider rules | `packages/plugin-spn-apps/tests/unit/providers/ts/checks/_src/` · `_tests/` | one suite per private rule, at the path that rule sits at |
-| The plugin's own code | `packages/plugin-spn-apps/tests/unit/scripts/` | the gate's parse-once behaviour, the dispatcher, the hash, and each tool |
+| The runner | `tests/run.mjs` | walks the folder, runs each suite, and reports the verdict of each |
+| The harness | `tests/helpers/harness.mjs` | the plugin root found once, a throwaway tree, one case, and the search for a rule |
+| The unit tier | `tests/unit/` | the one tier this plugin proves anything at |
+| The provider rules | `tests/unit/providers/ts/checks/_src/` · `_tests/` | one suite per private rule, at the path that rule sits at |
+| The plugin's own code | `tests/unit/scripts/` | the gate's parse-once behaviour, the dispatcher, the hash, and each tool |
 
 ## Follows the pattern
 

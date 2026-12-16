@@ -12,22 +12,22 @@ One folder sits under `packages/plugin-spn-apps/src/providers/`, named for the s
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The build steps | `packages/plugin-spn-apps/src/providers/ts/skills/implement/steps/` | one file per layer: `contract` · `service` · `entry` · `queue` · `ui` · `test` · `env` |
-| A core skill's own half | `packages/plugin-spn-apps/src/providers/ts/skills/ideate/plan.md` | how ownership is read from what a repository composes, and where markdown may not go |
-| The source door | `packages/plugin-spn-apps/src/providers/ts/scripts/checks/src.ts` | parses once, orders the verdicts, isolates a rule that throws |
-| The tests door | `packages/plugin-spn-apps/src/providers/ts/scripts/checks/tests.ts` | the same, for the subject that reads a test file |
-| The enablement grammar | `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_src/enablement-grammar.ts` | prefix, verb, noun, and no hardcoded organization types; a ceiling names the three org types (`PLATFORM`, `ENTERPRISE`, `CONSUMER`), and a category code in it is refused by name |
-| The SQL grammar | `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_src/sql-grammar.ts` | reads a module's `**/migrations/*.ts` beside the enablement grammar and refuses four things by name: a table not `{prefix}_{entity}`, snake_case and singular, or naming no schema; a table outside the schema its owner's flavour holds; an enum type not ending `_type`, an index not starting `idx_{table}_`, a unique constraint not `uq_{table}_` or a JSON column not ending `_json`; a business table whose audit tail is not `created_at`, `updated_at`, `created_by`, `updated_by`, less the pairs its shape drops; the four rules live once in the support library and the check in spn-devex calls the same ones |
-| The naming rule | `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_src/read-verb-naming.ts` | reads the naming chapter on every `.ts` file under `src/` (`RULE.SUPPORT.APPS.232`, MUST): a method opens with a verb, a boolean reads yes or no, an enum type ends in `_type`, a reference column is `<table>_id`; it also keeps the read-method name, a read returning a list type under a plural name |
-| The app-style note | `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_src/app-style.ts` | notes a forced `!` utility, or a colour or spacing set by hand, on a design-system unit in an app, and names the app's stylesheet and the surface context |
-| The sequencing rule | `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_src/await-sequencing.ts` | a chained continuation in a server node's source |
-| The contract cycle | `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_src/contract-cycle.ts` | a contract state write that would close a dependency cycle |
-| The host assertion | `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_tests/host-assertion.ts` | an unanchored host pattern in a navigation assertion |
-| The assertion message | `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_tests/assertion-message.ts` | a journey assertion with nothing explaining an absence |
-| The coverage warnings | `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_tests/coverage.ts` | a route nothing exercises, a mutation nothing undoes, a doubled seam |
-| The coverage exclude check | `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_tests/coverage-excludes.ts` | refuses a new exclude with no comment giving its reason |
-| How an exclude is read | `packages/plugin-spn-apps/src/providers/ts/scripts/lib/coverage-excludes.ts` | one parse of a Jest or Vitest configuration's exclude list, and whether each entry carries a reason |
-| Where a case lives, and its title | `packages/plugin-spn-apps/src/providers/ts/scripts/lib/cases.ts` | each tier's folder and file pattern, and the ids a case title cites, for the join |
+| The build steps | `src/providers/ts/skills/implement/steps/` | one file per layer: `contract` · `service` · `entry` · `queue` · `ui` · `test` · `env` |
+| A core skill's own half | `src/providers/ts/skills/ideate/plan.md` | how ownership is read from what a repository composes, and where markdown may not go |
+| The source door | `src/providers/ts/scripts/checks/src.ts` | parses once, orders the verdicts, isolates a rule that throws |
+| The tests door | `src/providers/ts/scripts/checks/tests.ts` | the same, for the subject that reads a test file |
+| The enablement grammar | `src/providers/ts/scripts/checks/_src/enablement-grammar.ts` | prefix, verb, noun, and no hardcoded organization types; a ceiling names the three org types (`PLATFORM`, `ENTERPRISE`, `CONSUMER`), and a category code in it is refused by name |
+| The SQL grammar | `src/providers/ts/scripts/checks/_src/sql-grammar.ts` | reads a module's `**/migrations/*.ts` beside the enablement grammar and refuses four things by name: a table not `{prefix}_{entity}`, snake_case and singular, or naming no schema; a table outside the schema its owner's flavour holds; an enum type not ending `_type`, an index not starting `idx_{table}_`, a unique constraint not `uq_{table}_` or a JSON column not ending `_json`; a business table whose audit tail is not `created_at`, `updated_at`, `created_by`, `updated_by`, less the pairs its shape drops; the four rules live once in the support library and the check in spn-devex calls the same ones |
+| The naming rule | `src/providers/ts/scripts/checks/_src/read-verb-naming.ts` | reads the naming chapter on every `.ts` file under `src/` (`RULE.SUPPORT.APPS.232`, MUST): a method opens with a verb, a boolean reads yes or no, an enum type ends in `_type`, a reference column is `<table>_id`; it also keeps the read-method name, a read returning a list type under a plural name |
+| The app-style note | `src/providers/ts/scripts/checks/_src/app-style.ts` | notes a forced `!` utility, or a colour or spacing set by hand, on a design-system unit in an app, and names the app's stylesheet and the surface context |
+| The sequencing rule | `src/providers/ts/scripts/checks/_src/await-sequencing.ts` | a chained continuation in a server node's source |
+| The contract cycle | `src/providers/ts/scripts/checks/_src/contract-cycle.ts` | a contract state write that would close a dependency cycle |
+| The host assertion | `src/providers/ts/scripts/checks/_tests/host-assertion.ts` | an unanchored host pattern in a navigation assertion |
+| The assertion message | `src/providers/ts/scripts/checks/_tests/assertion-message.ts` | a journey assertion with nothing explaining an absence |
+| The coverage warnings | `src/providers/ts/scripts/checks/_tests/coverage.ts` | a route nothing exercises, a mutation nothing undoes, a doubled seam |
+| The coverage exclude check | `src/providers/ts/scripts/checks/_tests/coverage-excludes.ts` | refuses a new exclude with no comment giving its reason |
+| How an exclude is read | `src/providers/ts/scripts/lib/coverage-excludes.ts` | one parse of a Jest or Vitest configuration's exclude list, and whether each entry carries a reason |
+| Where a case lives, and its title | `src/providers/ts/scripts/lib/cases.ts` | each tier's folder and file pattern, and the ids a case title cites, for the join |
 
 ## Follows the pattern
 
