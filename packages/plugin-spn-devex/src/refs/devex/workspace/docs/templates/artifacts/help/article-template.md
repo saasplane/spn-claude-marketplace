@@ -1,25 +1,25 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The docs site — drawn from the seats by one map · § The templates — the pages, and the two seat files behind them
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The sources of a site — content, data and artifacts · § The docs site — drawn from the seats by one map · § The templates — the pages, and the two seat files behind them
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A HELP ARTICLE: one question a person who uses the product asks, answered in their words. Read this
-     outline, collect, then write artifacts/public/help/pages/<category>/<slug>.page.json, an ARTICLE page,
-     in the product's platform repository. The finished example is the plugin's sample,
-     artifacts/samples/help/pages/candidates/move-a-candidate.page.json.
+     outline, collect, then write content/help/pages/<category>/<slug>.md, a TOPIC page, in the product's
+     platform repository; `repo artifacts gen help` builds it.
      Placeholders: {{QUESTION}} the task as the reader names it, such as "Move a candidate to another
      stage" · {{ANSWER}} the one sentence that answers it. -->
 # Help article
 
 ## Head
 
-<!-- Fields of the page file. The site's page unit draws them: the trail of categories, the title and the
-     tags. Never write any of them as a block. -->
+<!-- Keys of the head, `<!-- spn:page { "mtype": "TOPIC", … } -->`. The site's page unit draws them: the trail of
+     categories, the title and the tags. Never write any of them as a block. The category is the folder the
+     file sits in, and the slug is the file's name. -->
 
 | Field | Holds |
 | --- | --- |
 | `title` | {{QUESTION}} |
 | `description` | {{ANSWER}}, which search and the category page show |
-| `categoryCode`, `tagCodes` | where it is filed, from `data/categories.data.json` and `data/tags.data.json` |
+| `tagCodes`, `relatedCodes` | the tags it carries, from `content/help/data/tags.data.json`, and the articles it points to |
 
 ## Collect
 
@@ -39,17 +39,17 @@
 
 ### Answer
 
-<!-- Heading: none. From: the behaviour and the screen. Blocks: PARAGRAPH, the answer in a sentence or
+<!-- Heading: none. From: the behaviour and the screen. Blocks: a paragraph, the answer in a sentence or
      two. Reader gets: the answer before the steps. -->
 
 ### Steps
 
-<!-- Heading: none. From: the screen, as the reader sees it. Blocks: a numbered LIST, one step an item,
-     using the screen's own names; an IMAGE or a VIDEO where a step is easier seen than read. Reader gets:
-     the task done. -->
+<!-- Heading: none. From: the screen, as the reader sees it. Blocks: a numbered list, one step an item,
+     using the screen's own names; an image (`![caption](assets/images/<slug>.png)`) or a `::video[Title]{src=…}` line
+     where a step is easier seen than read. Reader gets: the task done. -->
 
 ### When it does not work
 
-<!-- Heading: none. From: what the behaviour refuses. Blocks: an ACCORDION, one item per thing that stops
-     the task, each saying why and what to do; a CALLOUT where a plan or a role decides it. Reader gets:
-     unstuck without writing to support. -->
+<!-- Heading: none. From: what the behaviour refuses. Blocks: a `<details>` block, one item per thing
+     that stops the task, each saying why and what to do; a callout (`> [!NOTE] Title`) where a plan or a role decides it.
+     Reader gets: unstuck without writing to support. -->

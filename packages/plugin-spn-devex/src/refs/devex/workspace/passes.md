@@ -15,5 +15,5 @@ Read by table header, never by position. FOUNDATION: the book, then the docs che
 | full | CLAUDE_MARKETPLACE | source · tests | the full run, once | commit | — | — |
 | release | CLAUDE_MARKETPLACE | source · tests · generated | the release lands | full | — | — |
 | install | CLAUDE_MARKETPLACE | source · tests | the plugin is installed | release | — | — |
-| pages | WORKSPACE | book | read back | — | — | — |
-| docs-check | WORKSPACE | book | the docs checks, once | pages | — | — |
+| docs | WORKSPACE | book | its pages read back | — | — | — |
+| docs-check | WORKSPACE | book | the docs checks, once | docs | — | — |
