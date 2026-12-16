@@ -6,8 +6,8 @@
   "lenses": ["{{LENS}}"],
   "status": "PLANNING",
   "dependsOn": ["{{id}}"],
-  "description": "{{One plain sentence of at most 160 characters: the promise, what is true for you once this thing exists.}}",
-  "summary": "{{A paragraph only the page draws, under its head; leave the key out for none.}}"
+  "subtitle": "{{THE SUBTITLE, one plain sentence: the promise, what is true for you once this thing exists — \"Your work stays together in one folder, even after you close the window you started it in.\"}}",
+  "summary": "{{The Description's first sentence, word for word.}}"
 }
 -->
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The four page kinds · § The masthead, and the opening · § A construct's status is derived, never typed · 03-tree.md § What — constructs: the model, read in order
@@ -46,7 +46,7 @@
      ONE DECLARATION PER TERM, PER REPOSITORY (Q249): this table declares only what THIS construct introduces, which
      is the construct whose own contract declares the symbol. A word another domain's contract owns is linked from
      Boundary and declared here by nobody.
-     The site's Glossary is built from this table, so it is three columns, and a row that points somewhere else
+     The glossary is generated from this table, so it is three columns, and a row that points somewhere else
      instead of explaining is not a definition. Rows are in the order a newcomer meets the words. -->
 | Term | Contract term | What it means |
 | --- | --- | --- |

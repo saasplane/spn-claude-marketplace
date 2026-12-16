@@ -2,15 +2,17 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- AN ARC PAGE: one arc of a workstream, at workstreams/<workstream folder>/arcs/<arc>/arc.md,
-     an ARC page. The site draws its rows and its questions from the arc's records.
+<!-- AN ARC PAGE: one arc of a workstream, at areas/<workstream folder>/pages/arcs/<arc>.page.json, an ARC page,
+     with `arcType` and, for a build arc, `arc`. The site draws its rows and its questions from the
+     generated data/workstream.data.json. The finished example is the plugin's sample,
+     artifacts/samples/workstreams/areas/001-structured-scorecards/pages/arcs/n001.page.json.
      Placeholders: {{NAME}} the arc's name, such as "N001 · Scorecard weights" · {{OUTCOME}} what the arc
      leaves done, in one sentence. -->
 # Arc page
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "ARC", "code": … } -->`. The site's page unit draws them: the trail, the arc's kind above the title,
+<!-- Fields of the page file. The site's page unit draws them: the trail, the arc's kind above the title,
      the title, and its status and rows landed under it, read from the arc's state. Never write any of them
      as a block, and never type a status or a count. -->
 
@@ -18,7 +20,7 @@
 | --- | --- |
 | `title` | {{NAME}} |
 | `description` | {{OUTCOME}} |
-| `code` | the arc's number such as `N001`, or `ideate` or `follow-ups` |
+| `arcType`, `arc` | BUILD and its number, or IDEATE or FOLLOW_UPS with `arc` null |
 
 ## Collect
 
@@ -39,8 +41,7 @@
      block DEVEX.WORKSTREAM_PROGRESS with this arc's `arcType` and `arc`. Reader gets: what the arc does,
      and where it stands. -->
 
-### Open questions
+### Questions
 
-<!-- Heading: "Open questions", level 2. Blocks: the EXTENSION block DEVEX.WORKSTREAM_QUESTIONS with this arc's
-     `arcType` and `arc` and `status` OPEN. Reader gets: what in this arc still waits for them. An answer takes
-     the card off the page; it is kept in the workstream's records. Leave the part out when nothing is open. -->
+<!-- Heading: "Questions", level 2. Blocks: the EXTENSION block DEVEX.WORKSTREAM_QUESTIONS with this arc's
+     `arcType` and `arc` and `status` ALL. Reader gets: what was asked in this arc, and what is still open. -->

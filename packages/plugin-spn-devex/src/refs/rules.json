@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "a305be1b"
+    "commit": "7b575b8b"
   },
   "rules": [
     {
@@ -924,7 +924,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A lens names, by number, the principles of [the SaaS Plane way](../../../../01-purpose/05-how.md) it carries",
+      "sentence": "A lens names, by number, the principles of [the SaaS Plane way](../../../../01-purpose/03-way.md) it carries",
       "chapter": "04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "heading": "Every lens file takes one shape",
       "decision": null,
@@ -2717,6 +2717,19 @@
       "restated": []
     },
     {
+      "id": "RULE.DEVEX.FUNCTION.043",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/bootstrap"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "05-guides/01-getting-started.md",
+      "heading": "1. Install the tools",
+      "decision": null,
+      "restated": []
+    },
+    {
       "id": "RULE.DEVEX.FUNCTION.051",
       "level": "MUST",
       "params": {
@@ -2803,22 +2816,14 @@
     },
     {
       "id": "RULE.DEVEX.FUNCTION.063",
-      "level": "MUST",
-      "params": {
-        "skill": "spn-devex/bootstrap"
-      },
-      "class": "stated in a skill",
-      "sentence": "Bootstrap is a stage of its own, it reads first, before ideate, and it is what `DEVEX_BOOTSTRAP` serves",
-      "chapter": "02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
-      "heading": "Overview",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": null,
+      "chapter": "02-constructs/01-devex/01-lifecycle/README.md",
+      "heading": "Declaration",
       "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "skills/bootstrap/SKILL.md",
-          "heading": "The rules this step holds"
-        }
-      ]
+      "restated": []
     },
     {
       "id": "RULE.DEVEX.FUNCTION.064",
@@ -3870,7 +3875,7 @@
         "skill": "spn-devex/report"
       },
       "class": "stated in a skill",
-      "sentence": "After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one card for each miss, a miss being a reading past a target or past a bet's wrong-if",
+      "sentence": "After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one card for each miss",
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "The read-back after a change ships",
       "decision": null,
@@ -5254,7 +5259,7 @@
       "class": "guidance",
       "sentence": null,
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "The four seats",
+      "heading": "The five seats",
       "decision": null,
       "restated": []
     },
@@ -5360,7 +5365,7 @@
       "class": "guidance",
       "sentence": null,
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "The four seats",
+      "heading": "The five seats",
       "decision": null,
       "restated": []
     },
@@ -5384,9 +5389,9 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "A concept links to its pockets and to the outside world, and to nothing below a pocket",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-      "heading": "What a concept is made of",
+      "sentence": "The concept belongs to the repository, however many nodes it grows",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "Concept, overview, construct — one progression",
       "decision": null,
       "restated": [
         {
@@ -5486,7 +5491,7 @@
       "class": "guidance",
       "sentence": "You never meet an absent seat",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "The four seats",
+      "heading": "The five seats",
       "decision": null,
       "restated": [
         {
@@ -6165,7 +6170,7 @@
         "check": "corpus"
       },
       "class": "checked",
-      "sentence": "Constructs are the second seat, and the Glossary is built from their `Terms` tables, never typed",
+      "sentence": "Constructs are the second seat, and the glossary is generated from them and from each domain's `data-model.md`, never typed",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Terms table, and what is not a Term",
       "decision": "DEC.DEVEX.WORKSPACE.120",
@@ -6411,9 +6416,9 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "An agent reads the markdown form, and a person looks at the rendered one",
+      "sentence": "The block vocabulary ships in a rendered form and a markdown form, and an agent reads the markdown one",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "One dialect, and one reader that holds it",
+      "heading": "The blocks are an HTML vocabulary; markdown keeps its own",
       "decision": "DEC.DEVEX.WORKSPACE.136",
       "restated": []
     },
@@ -7006,7 +7011,7 @@
       "class": "stated in a skill",
       "sentence": null,
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "Guides — the site beside the tree",
+      "heading": "How — guides: steps, and nothing proven",
       "decision": null,
       "restated": [
         {
@@ -13966,7 +13971,7 @@
       "class": "guidance",
       "sentence": "An app's design language guide is a page in that app's own docs",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "Guides — the site beside the tree",
+      "heading": "How — guides: steps, and nothing proven",
       "decision": null,
       "restated": [
         {
@@ -14088,9 +14093,9 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "Every block below has one purpose, one moment to pick it, and one spelling",
+      "sentence": "`CATALOG`, `CARDS`, `NEXT` and `FILE` are written as a fenced block, and `docs page write` draws each as the blocks template shows it",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "Each block, once",
+      "heading": "Four blocks have a spelling in markdown",
       "decision": null,
       "restated": [
         {
@@ -14526,10 +14531,10 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "Content that has a shape takes the block that shape names, read down these questions to the first yes",
+      "sentence": "Content that has a shape takes the block that shape names, from this table, read down to the first row that fits",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "Which block a content takes, and how its fence is written",
-      "decision": "DEC.DEVEX.WORKSPACE.549",
+      "decision": null,
       "restated": []
     },
     {
@@ -14542,7 +14547,7 @@
       "sentence": "A page whose sidebar lists other pages is the index page, built from `templates/docs/pages/index-template.html`, and it never has a sidebar of its own",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The index of artifacts — one page that opens every other",
-      "decision": "DEC.DEVEX.WORKSPACE.550",
+      "decision": null,
       "restated": [
         {
           "plugin": "spn-devex",
@@ -14571,7 +14576,7 @@
       "sentence": "A design-language construct page holds its spec in a fold",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The surface preview",
-      "decision": "DEC.DEVEX.WORKSPACE.551",
+      "decision": null,
       "restated": [
         {
           "plugin": "spn-devex",
@@ -14679,7 +14684,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "A command a page shows is a form the command line accepts today",
+      "sentence": "A command a page shows, in a `sh` block or after \"Try it:\", is a form the command line accepts today",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "Which block a content takes, and how its fence is written",
       "decision": null,
@@ -14794,7 +14799,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A fact is a sub-bullet, `  - Key: value`, and records name where facts stand",
+      "sentence": "A catalog list names where its facts stand, `facts=END` or `facts=AFTER_DESCRIPTION`, and the page writer never guesses it",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "Which block a content takes, and how its fence is written",
       "decision": null,
@@ -14828,9 +14833,9 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A panel is one box with its title, its description and its count in its head, holding one `tabs` or one `records`",
+      "sentence": "A named set that needs a head is a group panel: one panel with its title, its description and its count in its head, holding one `tabs` or one `catalog` fence",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "Records, panels and tabs in full",
+      "heading": "Group panels, and the rows and folds inside them",
       "decision": null,
       "restated": [
         {
@@ -14845,9 +14850,9 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A row inside a panel draws the title, its description, one line of facts, and one closed-set fact as a badge at its end",
+      "sentence": "A list inside a group draws Plan-style rows: the title, its description, one line of facts, and one closed-set fact as a badge at the row's end",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "Records, panels and tabs in full",
+      "heading": "Group panels, and the rows and folds inside them",
       "decision": null,
       "restated": [
         {
@@ -14864,7 +14869,7 @@
       "class": "guidance",
       "sentence": "An item's guidance is a closed fold under its row",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "Records, panels and tabs in full",
+      "heading": "Group panels, and the rows and folds inside them",
       "decision": null,
       "restated": [
         {
@@ -14881,7 +14886,7 @@
       "class": "guidance",
       "sentence": "A fact drawn with its item has one look",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "Records, panels and tabs in full",
+      "heading": "Group panels, and the rows and folds inside them",
       "decision": null,
       "restated": [
         {
@@ -14898,7 +14903,7 @@
       "class": "guidance",
       "sentence": "A numbered table reads its number and its title on one line",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "Records, panels and tabs in full",
+      "heading": "Group panels, and the rows and folds inside them",
       "decision": null,
       "restated": [
         {
@@ -14913,9 +14918,9 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A panel's name, description and count are the construct's own words",
+      "sentence": "A group's name, description and count are the construct's own words",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "Records, panels and tabs in full",
+      "heading": "Group panels, and the rows and folds inside them",
       "decision": null,
       "restated": [
         {
@@ -15012,7 +15017,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A long table folds, and detail is an accordion",
+      "sentence": "A long table folds, and a fold of blocks is written `~~~fold <summary>`",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "Code on a page is read from a file",
       "decision": null,
@@ -15029,7 +15034,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "The page writer holds a list to what it can draw",
+      "sentence": "The page writer holds a list to what it can draw, and `docs look` reads what it drew",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "Which block a content takes, and how its fence is written",
       "decision": null,
@@ -15046,7 +15051,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A glossary, a Terms table and a Binds table stay tables",
+      "sentence": "A domain's glossary, a Terms table and a Binds table stay tables, and the catalog check passes over them",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "Which block a content takes, and how its fence is written",
       "decision": null,
@@ -15082,9 +15087,9 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "A box closes once, and the block vocabulary ships in a rendered form and a markdown form",
+      "sentence": "Every box on an HTML page opens and closes once",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "One dialect, and one reader that holds it",
+      "heading": "The blocks are an HTML vocabulary; markdown keeps its own",
       "decision": null,
       "restated": []
     },
@@ -15093,9 +15098,9 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A fact whose value is a JSON object or list draws as a chip that opens its JSON",
+      "sentence": "A fact whose value is a JSON object or list draws as a chip that opens its JSON, beside the chip or in a sheet",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "Records, panels and tabs in full",
+      "heading": "Group panels, and the rows and folds inside them",
       "decision": null,
       "restated": [
         {
@@ -15136,7 +15141,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A domain overview may group its topics into reading paths, and the rail nests them",
+      "sentence": "A domain with several reading paths names, in its face's block, the one overview that carries its generated glossary",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The overview set is fixed, and a name says its source",
       "decision": null,
@@ -15162,7 +15167,7 @@
       "class": "stated in a skill",
       "sentence": "A construct declares the contract it names, as code copied from the contract",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "The four seats",
+      "heading": "The five seats",
       "decision": null,
       "restated": [
         {
@@ -15437,9 +15442,9 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "An organization keeps one workspace repository, and each of its products is a construct in the workspace's one Products domain, never a domain and never an area",
+      "sentence": "An organization keeps one workspace repository, and each of its products is an area in it",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "Products as constructs",
+      "heading": "Products as areas",
       "decision": null,
       "restated": [
         {
@@ -15776,257 +15781,6 @@
           "heading": "The rules this step holds"
         }
       ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.622",
-      "level": "MUST",
-      "params": {
-        "check": "doc-check"
-      },
-      "class": "checked",
-      "sentence": "A DOCS site gives each file of the book one page, by the kind in its own header",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The sources of a site — content, data and artifacts",
-      "decision": null,
-      "restated": []
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.623",
-      "level": "MUST",
-      "params": {
-        "check": "workstream-state"
-      },
-      "class": "checked",
-      "sentence": "Each workstream carries a `value.json`, written only by `spn-devex workstream value set`, that names its stream, its products, its bets and one line of why",
-      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "A workstream says what it is for",
-      "decision": null,
-      "restated": []
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.624",
-      "level": "MUST",
-      "params": {
-        "check": "workstream-state"
-      },
-      "class": "checked",
-      "sentence": "The close gate refuses a workstream with no stream, a BUILD workstream with no product or bet, and a retag after DECIDED that carries no note in the developer's words",
-      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "A workstream says what it is for",
-      "decision": null,
-      "restated": []
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.625",
-      "level": "MUST",
-      "params": {
-        "skill": "spn-devex/build"
-      },
-      "class": "stated in a skill",
-      "sentence": "A figure is its `dg` block, and the drawing is an asset a site places",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
-      "heading": "A connector is a claim that two things touch",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "skills/build/SKILL.md",
-          "heading": "The rules this step holds"
-        }
-      ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.626",
-      "level": "MUST",
-      "params": {
-        "check": "doc-check"
-      },
-      "class": "checked",
-      "sentence": "A page of the book, a page of an artifact site and a workstream page are written in one Markdown dialect, and one reader reads it",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "One dialect, and one reader that holds it",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/blocks.md",
-          "heading": "One dialect, one reader"
-        }
-      ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.627",
-      "level": "MUST",
-      "params": {
-        "check": "doc-check"
-      },
-      "class": "checked",
-      "sentence": "A spelling the reader does not read is refused with its file and line, and no raw fence reaches a built site",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "One dialect, and one reader that holds it",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/blocks.md",
-          "heading": "One dialect, one reader"
-        }
-      ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.628",
-      "level": "MUST",
-      "params": {
-        "check": "doc-check"
-      },
-      "class": "checked",
-      "sentence": "A mermaid fence is refused, and the refusal names `dg`",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "One dialect, and one reader that holds it",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/blocks.md",
-          "heading": "One dialect, one reader"
-        }
-      ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.629",
-      "level": "MUST",
-      "params": {
-        "check": "doc-check"
-      },
-      "class": "checked",
-      "sentence": "Every figure is a `dg` block of one of the drawer's kinds, or an authored asset",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "Figures, and when a section earns one",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/blocks.md",
-          "heading": "One dialect, one reader"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/blocks.md",
-          "heading": "Figures, and when a section earns one"
-        }
-      ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.630",
-      "level": "GUIDE",
-      "params": {},
-      "class": "guidance",
-      "sentence": "A section earns a figure where its words walk through a shape",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "heading": "Figures, and when a section earns one",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/blocks.md",
-          "heading": "Figures, and when a section earns one"
-        }
-      ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.631",
-      "level": "GUIDE",
-      "params": {},
-      "class": "guidance",
-      "sentence": null,
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-      "heading": "The book pattern",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/blocks.md",
-          "heading": "A domain README is the overview"
-        }
-      ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.632",
-      "level": "MUST",
-      "params": {
-        "check": "doc-check"
-      },
-      "class": "checked",
-      "sentence": null,
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "What an overview and a hub hold, section by section",
-      "decision": null,
-      "restated": []
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.633",
-      "level": "MUST",
-      "params": {
-        "check": "doc-check"
-      },
-      "class": "checked",
-      "sentence": "A site has one search file, `data/search.data.json`, and gen builds it in the same pass as the site's address list",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "What a site's search holds",
-      "decision": null,
-      "restated": []
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.634",
-      "level": "MUST",
-      "params": {
-        "check": "doc-check"
-      },
-      "class": "checked",
-      "sentence": "Every address is indexed, or left out for a reason gen states",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "What a site's search holds",
-      "decision": null,
-      "restated": []
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.635",
-      "level": "MUST",
-      "params": {
-        "check": "doc-check"
-      },
-      "class": "checked",
-      "sentence": "A row carries the address of its page by number, and carries no path of its own where a page holds it",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "What a site's search holds",
-      "decision": null,
-      "restated": []
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.636",
-      "level": "MUST",
-      "params": {
-        "check": "doc-check"
-      },
-      "class": "checked",
-      "sentence": "Before a word is typed the box shows `starts`, and `starts` is generated, never written",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "What a site's search holds",
-      "decision": null,
-      "restated": []
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.637",
-      "level": "MUST",
-      "params": {
-        "check": "doc-check"
-      },
-      "class": "checked",
-      "sentence": "One search unit serves the top bar and the page",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "What a site's search holds",
-      "decision": null,
-      "restated": []
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
@@ -17458,7 +17212,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A module registers its own record types in its MDM contribution, and a registered type may opt only into capabilities the closed set names.",
+      "sentence": "A module registers its own entity types in its MDM contribution, and a registered type may opt only into capabilities the closed set names.",
       "chapter": "04-capabilities/03-platform/02-modules/01-reference-data/01-reference-data.md",
       "heading": "The registry is open, and its capability set is closed",
       "decision": null,
@@ -17781,8 +17535,8 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A record type says which cross-cutting patterns it accepts, in the record-type registry, and never per pattern here.",
-      "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
+      "sentence": "A record type says which cross-cutting patterns it accepts, in the entity-type registry, and never per pattern here.",
+      "chapter": "04-capabilities/03-platform/02-modules/05-entities/01-entities.md",
       "heading": "Opting in is declared once, in the registry",
       "decision": null,
       "restated": [
@@ -17801,7 +17555,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A custom field definition and a value written against it are separate.",
-      "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
+      "chapter": "04-capabilities/03-platform/02-modules/05-entities/01-entities.md",
       "heading": "A definition and a value are different things",
       "decision": null,
       "restated": [
@@ -17819,8 +17573,8 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "An AUTOCOMPLETE custom field's source is the code of a registered record type that opted into `LOOKUP`.",
-      "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
+      "sentence": "An AUTOCOMPLETE custom field's source is the code of a registered entity type that opted into `LOOKUP`.",
+      "chapter": "04-capabilities/03-platform/02-modules/05-entities/01-entities.md",
       "heading": "A field that picks from a list names a registered type",
       "decision": null,
       "restated": [
@@ -17839,7 +17593,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An attachment is a link between a record and a file, carrying a description and an order.",
-      "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
+      "chapter": "04-capabilities/03-platform/02-modules/05-entities/01-entities.md",
       "heading": "Attachments link, they do not store",
       "decision": null,
       "restated": [
@@ -17858,7 +17612,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An activity entry says one thing happened to a record, and the kinds are a closed vocabulary.",
-      "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
+      "chapter": "04-capabilities/03-platform/02-modules/05-entities/01-entities.md",
       "heading": "Activity is a closed list, and it is not the audit trail",
       "decision": null,
       "restated": [
@@ -17877,7 +17631,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A record grant gives one subject a named relation to one record, and it may expire on its own.",
-      "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
+      "chapter": "04-capabilities/03-platform/02-modules/05-entities/01-entities.md",
       "heading": "Sharing is a named relation, not a permission",
       "decision": null,
       "restated": [
@@ -18051,6 +17805,23 @@
       ]
     },
     {
+      "id": "RULE.PLATFORM.MODULES.034",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A module powers a platform feature and makes it filterable, and gets no copy of a platform screen",
+      "chapter": "02-constructs/03-platform/02-modules/README.md",
+      "heading": "Glossary",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/platform/modules/README.md",
+          "heading": "The seven that ship"
+        }
+      ]
+    },
+    {
       "id": "RULE.SUPPORT.ANALYTICS.001",
       "level": "MUST",
       "params": {
@@ -18201,7 +17972,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "One event is about one record: it carries that record's record type, id and fields, relations are fields, and a child with a life of its own is its own record type",
+      "sentence": "One event is about one record: it carries that record's entity type, id and fields, relations are fields, and a child with a life of its own is its own record type",
       "chapter": "04-capabilities/02-support/05-analytics/02-events/01-events.md",
       "heading": "One event is about one record",
       "decision": null,
@@ -18407,7 +18178,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A record handler names its own `recordType` and `capabilities`, writes `getSchemaView`, `searchRecords`, `getEventFields` and `getOptions`, and a method for a capability the type does not declare answers with the not-implemented error naming the record type",
+      "sentence": "A record handler names its own `entityType` and `capabilities`, writes `getSchemaView`, `searchRecords`, `getEventFields` and `getOptions`, and a method for a capability the type does not declare answers with the not-implemented error naming the entity type",
       "chapter": "04-capabilities/02-support/05-analytics/04-sources/01-sources.md",
       "heading": "A record handler writes every method",
       "decision": null,
@@ -18655,7 +18426,7 @@
         "skill": "spn-apps/verify"
       },
       "class": "stated in a skill",
-      "sentence": "Every write and read names its organization first, a write is idempotent by event id, and an erase removes a record's facts and state by owner module, record type and record id",
+      "sentence": "Every write and read names its organization first, a write is idempotent by event id, and an erase removes a record's facts and state by owner module, entity type and entity id",
       "chapter": "04-capabilities/02-support/05-analytics/07-providers/01-providers.md",
       "heading": "Organization first, writes idempotent",
       "decision": null,
@@ -27494,7 +27265,7 @@
         "skill": "spn-product/shape"
       },
       "class": "stated in a skill",
-      "sentence": "A product's purpose lives in its lead repository, and the org's workspace repository holds the organization's purpose and a map of its products.",
+      "sentence": "A product's pages live in the org's workspace repository, and a code repository holds none of the product's purpose.",
       "chapter": "04-capabilities/02-support/01-product/01-shape/01-shape.md",
       "heading": "The workspace repository holds the pages",
       "decision": null,
@@ -28016,9 +27787,9 @@
         "skill": "spn-product/brief"
       },
       "class": "stated in a skill",
-      "sentence": "A goal is a bet that names the measures that read it, which way each is better, and the reading that proves it wrong; it holds a target where a number is held.",
+      "sentence": "A goal names the measure that says whether it is met and the target that measure should reach.",
       "chapter": "04-capabilities/02-support/01-product/08-goals/01-goals.md",
-      "heading": "A goal is a bet that names its measures and a wrong-if reading",
+      "heading": "A goal names a measure and a target",
       "decision": null,
       "restated": [
         {
@@ -28270,7 +28041,7 @@
         "skill": "spn-product/shape"
       },
       "class": "stated in a skill",
-      "sentence": "Each kind of product page has one seat in the product's lead repository, and the workspace holds one Products domain with a construct page for each product.",
+      "sentence": "Each kind of product page has one seat in the workspace repository, and a product is an area in every seat.",
       "chapter": "04-capabilities/02-support/01-product/01-shape/01-shape.md",
       "heading": "A product's pages sit in the workspace seats",
       "decision": null,
@@ -28289,7 +28060,7 @@
         "skill": "spn-product/shape"
       },
       "class": "stated in a skill",
-      "sentence": "The workspace repository keeps one list of people, in `01-purpose/03-people.md`, and a code repository names only people from that list.",
+      "sentence": "The workspace repository keeps one list of people, in `01-purpose/05-people.md`, and a code repository names only people from that list.",
       "chapter": "04-capabilities/02-support/01-product/03-people/01-people.md",
       "heading": "The people are one list for the organization",
       "decision": null,
@@ -28338,6 +28109,19 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.001",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "02-constructs/02-support/README.md",
+      "heading": "Support — What You Build With, What You Stand On, And What A Person Sees",
+      "decision": "DEC.SUPPORT.SURFACE.001",
+      "restated": []
     },
     {
       "id": "RULE.SUPPORT.SURFACE.002",
@@ -32282,7 +32066,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The Heading scale starts at `HEADING_XXS`, 14px, with `HEADING_XS` at 18px and `HEADING_SM` at 20px",
+      "sentence": "The Heading scale starts at `HEADING_XXS`, 14px, with `HEADING_XS` at 18px and `HEADING_SM` at 22px",
       "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/01-tokens.md",
       "heading": "The type steps",
       "decision": null,
@@ -34285,7 +34069,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The main page of `DSApp` keeps one sample app, the Dashboard, under its Usage and links to one page for each sample app, Marketing, Marketplace, Resources, Dashboard, Portal and Identity, each page holding one tab for each screen of the sample with its code under it, and keeps the app's theme settings in a sheet",
+      "sentence": "The main page of `DSApp` embeds one sample app for each job of a layout under its Usage, one tab each: an admin app in Rail, a profile in Dock, a website in Top nav and a sign-in on Canvas, with the app's theme settings in a sheet",
       "chapter": "04-capabilities/02-support/02-surface/15-delivery-showcase/01-common/01-showcase.md",
       "heading": "The container, and the units of App",
       "decision": null,
@@ -41313,7 +41097,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "Two or more features stacked in one section stand the section's stack apart, two thirds of its room on the 8 grid, and at `MD` the whole of it",
+      "sentence": "Two or more features stacked in one section stand the section's stack apart, two thirds of its room on the 8 grid",
       "chapter": "04-capabilities/02-support/02-surface/09-architecture-containers/01-common/01-container.md",
       "heading": "DSSectionContainer",
       "decision": null,
@@ -42708,9 +42492,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": null,
-      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
-      "heading": "The groups",
+      "sentence": "`DSPage*` names the units that work across a page's content, and a `DSPageFrame*` unit places a page's parts in slots and draws no box and no navigation",
+      "chapter": "04-capabilities/02-support/02-surface/05-standards-names/01-common/01-names.md",
+      "heading": "A name says its layer",
       "decision": null,
       "restated": [
         {
@@ -42722,6 +42506,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "Page — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -43106,7 +42895,7 @@
         "skill": "spn-surface/language"
       },
       "class": "stated in a skill",
-      "sentence": "A design language is one folder, `content/surface/<name>/`, holding `spdl.json`, `types.json`, `samples.json`, `data/` and `assets/`",
+      "sentence": "A design language is one folder, `docs/specs/surface/languages/<name>/`, holding `spdl.json`, `types.json`, `samples.json`, `data/` and `assets/`",
       "chapter": "04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
       "heading": "The parts",
       "decision": null,
@@ -43187,7 +42976,7 @@
         "skill": "spn-surface/language"
       },
       "class": "stated in a skill",
-      "sentence": "Specs sit under the domain that states them: `content/<domain>/`, and Surface's are `content/surface/catalogue/` and `content/surface/<name>/`",
+      "sentence": "Specs sit under the domain that states them: `docs/specs/<domain>/`, and Surface's are `docs/specs/surface/catalogue/` and `docs/specs/surface/languages/<name>/`",
       "chapter": "04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
       "heading": "The parts",
       "decision": null,
@@ -43690,7 +43479,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The book holds one file that lists every token, `content/surface/tokens/sptokens.json`, beside the catalogue and the design languages",
+      "sentence": "The book holds one file that lists every token, `docs/specs/surface/tokens/sptokens.json`, beside the catalogue and the design languages",
       "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/02-token-spec.md",
       "heading": "The spec file",
       "decision": null,
@@ -43982,8 +43771,8 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
-      "heading": "The groups",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "Analytics",
       "decision": null,
       "restated": [
         {
@@ -44055,15 +43844,20 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": null,
+      "sentence": "The level sizes a sign, and the place sizes a picture",
       "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
-      "heading": "The groups",
+      "heading": "DSFeature",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "The groups — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/steps/mock.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -44075,8 +43869,8 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/02-support/02-surface/07-architecture-components.md",
-      "heading": "The groups",
+      "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
+      "heading": "Content",
       "decision": null,
       "restated": [
         {
@@ -44298,25 +44092,6 @@
         {
           "plugin": "spn-surface",
           "path": "skills/design/steps/mock.md",
-          "heading": "The rules this step holds"
-        }
-      ]
-    },
-    {
-      "id": "RULE.SUPPORT.SURFACE.697",
-      "level": "MUST",
-      "params": {
-        "skill": "spn-surface/design"
-      },
-      "class": "stated in a skill",
-      "sentence": "One size sets the density of every content block, and each block stands a fixed number of steps from it by its role",
-      "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/01-tokens.md",
-      "heading": "The density of the content blocks",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]

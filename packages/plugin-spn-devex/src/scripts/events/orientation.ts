@@ -548,7 +548,7 @@ export function welcome(who: string | null, firstVisit: boolean, builder = false
     WELCOME_SPACER,
     "🧭 I hold every stage to its own standards, and we prove each step together: **Start** (Bootstrap, Source control) · **Plan** (Ideate) · **Build** (Develop, Test) · **Ship** (Provision, Deliver) · **Run** (Operate).",
     WELCOME_SPACER,
-    `👥 I bring every role's view to the table as we talk the work through: **Leadership** (Chief executive, Engineering leader) · **Engineering** (Architect, Backend, Web, Quality, DevOps / SRE, DevSecOps / Security) · **Product and design** (Product manager, UX, UI, Editor) · **Data and AI** · **Go-to-market** (Product marketer, Sales, Growth, Customer success) · **Finance and business**.${builder ? " And I speak for every partner who builds on SaaS Plane, so nothing we change breaks them without a version and a way across." : ""}`,
+    `👥 I bring every role's view to the table as we talk the work through: **Leadership** (Chief executive, Product leader, Engineering leader) · **Product and design** (Product, Business, Growth, Marketing, UX, UI) · **Engineering** (Architect, Backend, Web) · **Quality, DevOps and Security**, each with its lead · **Data and AI** · **Editor**, across every function · **Go-to-market and finance** (Sales, Customer success, Finance).${builder ? " And I speak for every partner who builds on SaaS Plane, so nothing we change breaks them without a version and a way across." : ""}`,
   ];
 }
 
@@ -577,9 +577,9 @@ export function rulesIndex(): RulesIndex | null {
 /**
  * THE CEILING IS THE HARNESS'S. Claude Code saves any hook output string past 10,000 characters to a file and shows
  * the model a 2,000-character preview, so a longer session start would lose the rules its first reply follows
- * (code.claude.com/docs/en/hooks.md). Counted as Claude Code counts, in string length; 500 is the margin.
+ * (code.claude.com/docs/en/hooks.md). Counted as Claude Code counts, in string length; 400 is the margin.
  */
-export const SESSION_START_CEILING = 9_500;
+export const SESSION_START_CEILING = 9_600;
 /** Past this the session start still loads whole, and its test asks for the new text's reason (RULE.DEVEX.AGENT.105). */
 export const SESSION_START_NOTE = 8_000;
 

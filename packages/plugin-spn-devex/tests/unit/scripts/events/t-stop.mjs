@@ -899,7 +899,7 @@ console.log("\n=== welcome — a session's first turn opens with the welcome, wo
   const { welcome } = await import("../../../../src/scripts/events/orientation.ts");
   const whole = welcome("Dhruv", false).join("\n");
   const firstVisit = welcome("Dhruv", true).join("\n");
-  const cut = whole.replace(" · **Finance and business**.", "");
+  const cut = whole.replace(" · **Go-to-market and finance** (Sales, Customer success, Finance).", "");
   const headingOnly = whole.split("\n")[0] + "\n\nLooking into how ports are picked.";
   const plainText = whole.replace(/\*\*/g, "").replace(/^\*|\*$/gm, "").replace(/^# /, "");
   for (const [what, got, expected] of [
@@ -2097,7 +2097,7 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
   if (telemetryWas === undefined) delete process.env.SPN_TELEMETRY; else process.env.SPN_TELEMETRY = telemetryWas;
 
   // THE WELCOME IS HELD TO THE WHOLE ONLY WHERE THE SESSION START SENT IT (s47).
-  const cut = welcome("Dhruv", false).join("\n").replace(" · **Finance and business**.", "");
+  const cut = welcome("Dhruv", false).join("\n").replace(" · **Go-to-market and finance** (Sales, Customer success, Finance).", "");
   check("[MKT.HOOKS.342] checkWelcome judges a cut welcome where the note says whole", stopModule.checkWelcome(cut, "whole").length === 1);
   check("[MKT.HOOKS.342] and is silent where the note says short", stopModule.checkWelcome(cut, "short").length === 0);
   check("[MKT.HOOKS.342] and where the note holds no welcome", stopModule.checkWelcome(cut, undefined).length === 0);
