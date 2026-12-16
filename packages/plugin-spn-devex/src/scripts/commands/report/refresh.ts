@@ -25,6 +25,7 @@ import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readd
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { type Action, VALUE, readWords, repositoryOf, UsageFault } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { constructsDir, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { withOffset } from "../../lib/clock.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
 import { foundationAbsence as coverageAbsence, levelRows, measure as measureCoverage } from "../coverage/measure.ts";
@@ -240,7 +241,7 @@ function atDefaultHead<T>(root: string, use: (folder: string, commit: string, br
 
 /** How a run tells the lead repo from the others: the product map, read from each product page. */
 function productRepos(workspace: string): string[] {
-  const base = join(workspace, "docs", "02-constructs", "01-products");
+  const base = join(constructsDir(docsOf(workspace)), "01-products");
   if (!existsSync(base)) return [];
   const repos: string[] = [];
   for (const name of readdirSync(base).sort()) {

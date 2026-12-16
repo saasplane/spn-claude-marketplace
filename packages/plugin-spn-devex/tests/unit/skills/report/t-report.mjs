@@ -68,7 +68,7 @@ check("[MKT.SCRIPTS.82] a tests report with no stamped run leaves `measuredAt` o
   /Where no row cites a run, the block leaves `measuredAt` out/.test(SKILL) && /leave the key out of the block and say so in Measured/.test(section("Tests — ")));
 check("[MKT.SCRIPTS.81] the skill names the refresh command, what it appends and what it leaves to the agent",
   /`spn-devex report refresh check\|write \[--repo <repo>\]` measures the repos of the workspace's products and appends the run/.test(SKILL)
-    && /content\/docs\/data\/devex\/runs\/<repo>\/DVX\.<FAMILY>\.jsonl/.test(SKILL) && /\*\*What it leaves to you\*\*: every sentence/.test(SKILL)
+    && /content\/reports\/data\/devex\/runs\/<repo>\/DVX\.<FAMILY>\.jsonl/.test(SKILL) && /\*\*What it leaves to you\*\*: every sentence/.test(SKILL)
     && /\*\*What it never does\*\*: edit a page file, or write a number into one/.test(SKILL));
 check("item 22: a self-dependency is no finding where the package's own source imports the package by its name",
   /\| Audit \| a self-dependency, which is no finding where the package's own source imports the package by its name;/.test(SKILL));
