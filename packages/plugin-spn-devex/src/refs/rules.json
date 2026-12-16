@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "bd1d688b"
+    "commit": "0874f8b9"
   },
   "rules": [
     {
@@ -4232,9 +4232,9 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "The workspace repository's `sprepo.json` holds `deciders`, a list of an area and the people who decide it, and the person who ran `init` is the first decider of every area",
+      "sentence": "The workspace repository's `data/company/functions.data.json` seats the people who decide each function, by the `login` listed in `people.data.json`, and the person who ran `init` is seated on LEADERSHIP, PRODUCT and ENGINEERING",
       "chapter": "04-capabilities/01-devex/02-team/02-roles.md",
-      "heading": "The deciders are data in the workspace",
+      "heading": "The deciders are data in the organization model",
       "decision": null,
       "restated": [
         {
@@ -4251,7 +4251,7 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A card names its area, and the agent reads that area's decider from the workspace before it asks, where [RULE.DEVEX.TEAM.008](../../../02-constructs/01-devex/02-team/02-roles.md) says deciders are read",
+      "sentence": "A card names its area, and the agent reads that area's decider from the model before it asks, climbing the function tree toward LEADERSHIP, the product's seat first and then the organization's, where [RULE.DEVEX.TEAM.008](../../../02-constructs/01-devex/02-team/02-roles.md) says deciders are read",
       "chapter": "04-capabilities/01-devex/02-team/02-roles.md",
       "heading": "A card is routed by its area",
       "decision": null,
@@ -4319,9 +4319,9 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "Teams are declared once, in the workspace config beside the deciders, and each node has one owner",
+      "sentence": "Teams are declared once, in `data/company/teams.data.json`, and each repository has one owning team for a product",
       "chapter": "02-constructs/01-devex/02-team/02-roles.md",
-      "heading": "Teams own nodes",
+      "heading": "Teams own repositories",
       "decision": null,
       "restated": [
         {
@@ -15203,7 +15203,7 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "A repository's world is one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA or CLAUDE_MARKETPLACE, and a workspace repository's config holds its organization and its deciders",
+      "sentence": "A repository's world is one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA or CLAUDE_MARKETPLACE, and a workspace repository's config holds its organization alone",
       "chapter": "04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
       "heading": "There are six worlds, and no catch-all",
       "decision": null,
@@ -27710,9 +27710,9 @@
         "skill": "spn-product/brief"
       },
       "class": "stated in a skill",
-      "sentence": "Deciders are read as [RULE.DEVEX.TEAM.008](../../../../02-constructs/01-devex/02-team/02-roles.md) says: the workspace repository names them, each by GitHub login, for each area.",
+      "sentence": "Deciders are read as [RULE.DEVEX.TEAM.008](../../../../02-constructs/01-devex/02-team/02-roles.md) says: the workspace repository's organization model seats them, each by GitHub login, on the function each area belongs to, found by climbing the function tree toward LEADERSHIP.",
       "chapter": "04-capabilities/02-support/01-product/03-people/01-people.md",
-      "heading": "Deciders are named per area in the workspace repository",
+      "heading": "Deciders are seated per function in the workspace repository",
       "decision": null,
       "restated": [
         {
@@ -28196,9 +28196,9 @@
         "skill": "spn-product/review"
       },
       "class": "stated in a skill",
-      "sentence": "A page is reviewed in the workspace repository by the deciders its area names.",
+      "sentence": "A page is reviewed in the workspace repository by the deciders the organization model seats for its area.",
       "chapter": "04-capabilities/02-support/01-product/09-ships/01-ships.md",
-      "heading": "Pages are reviewed in the workspace repository by named deciders",
+      "heading": "Pages are reviewed in the workspace repository by its seated deciders",
       "decision": null,
       "restated": [
         {
