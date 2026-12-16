@@ -78,5 +78,18 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.629 — a figure is a `dg` block of one 
   ok("[RULE.DEVEX.WORKSPACE.629] red: a `dg` fence that is not strict JSON is a RULE finding", /^RULE .*strict JSON/.test(say("```dg\n{ kind: map }\n```").join()));
 }
 
+console.log("\n=== RULE.DEVEX.WORKSPACE.638 — a code fence holds its code, and its view is one of four");
+{
+  const body = "export interface AtelierOrder {\n  code: CDTString;\n}";
+  for (const view of ["model", "service", "seam", "keys"])
+    ok(`[RULE.DEVEX.WORKSPACE.638] green: view=${view} over a body is silent`, say(`\`\`\`ts view=${view} file=a/b.ts\n${body}\n\`\`\``).length === 0);
+  const wrong = say(`\`\`\`ts view=graph\n${body}\n\`\`\``);
+  ok("[RULE.DEVEX.WORKSPACE.638] red: a view that is none of the four is a RULE finding naming the four", wrong.length === 1 && /^RULE /.test(wrong[0]) && /model, service, seam, keys/.test(wrong[0]), wrong.join(" | "));
+  const mixed = say(`\`\`\`ts view=model view=service\n${body}\n\`\`\``);
+  ok("[RULE.DEVEX.WORKSPACE.638] red: a fence that mixes views is a RULE finding", mixed.length === 1 && /never mixes views/.test(mixed[0]), mixed.join(" | "));
+  const empty = say("```ts view=model file=a/b.ts\n```");
+  ok("[RULE.DEVEX.WORKSPACE.638] red: a view over an empty body is a RULE finding", empty.length === 1 && /body is empty/.test(empty[0]), empty.join(" | "));
+}
+
 console.log(failed ? `\n  ${failed} of ${total} FAILED — block spellings` : `\n  all ${total} passed — block spellings`);
 process.exit(failed ? 1 : 0);

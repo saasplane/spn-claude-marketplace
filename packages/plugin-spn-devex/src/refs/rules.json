@@ -2812,7 +2812,13 @@
       "chapter": "02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
       "heading": "Overview",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.064",
@@ -4317,7 +4323,13 @@
       "chapter": "02-constructs/01-devex/02-team/02-roles.md",
       "heading": "Teams own nodes",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.004",
@@ -15834,7 +15846,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
       "heading": "A connector is a claim that two things touch",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.626",
@@ -42736,11 +42754,6 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "Page — 🔮"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/SKILL.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -44083,11 +44096,6 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "The groups — 🔮"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/design/steps/mock.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -44337,7 +44345,13 @@
       "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/01-tokens.md",
       "heading": "The density of the content blocks",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.698",
@@ -44350,7 +44364,13 @@
       "chapter": "02-constructs/02-support/02-surface/06-architecture-core.md",
       "heading": "The colour families",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.699",
@@ -44363,7 +44383,13 @@
       "chapter": "02-constructs/02-support/02-surface/06-architecture-core.md",
       "heading": "The colour families",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.700",
@@ -44376,7 +44402,13 @@
       "chapter": "02-constructs/02-support/02-surface/06-architecture-core.md",
       "heading": "The colour families",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.701",
@@ -44389,7 +44421,13 @@
       "chapter": "02-constructs/02-support/02-surface/06-architecture-core.md",
       "heading": "The colour families",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.702",
@@ -44402,7 +44440,13 @@
       "chapter": "02-constructs/02-support/02-surface/06-architecture-core.md",
       "heading": "The colour families",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     }
   ]
 }
