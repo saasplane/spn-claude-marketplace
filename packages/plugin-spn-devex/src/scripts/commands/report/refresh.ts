@@ -313,10 +313,16 @@ function run(args: string[], write: boolean): number {
   const words = readWords(args, { repo: VALUE });
   if (words.paths.length > 0) throw new UsageFault("takes no path; it runs from the workspace and reads the product map.");
   const workspace = workspaceOf();
-  const config = readJSON(join(workspace, "sprepo.json"))?.config ?? {};
-  const org = String(config.org ?? "").toUpperCase();
-  const catalogue = readJSON(join(workspace, "content", "reports", "data", "analytics", `${org}.catalogue.data.json`));
-  const teamsDigest = digestOf(config.teams ?? []);
+  // The organization model (S181): the catalogue, the teams and each product's repositories sit in data/company/.
+  const company = join(workspace, "data", "company");
+  const catalogue = readJSON(join(company, "catalogue.data.json"));
+  const productsDir = join(company, "products");
+  const products = existsSync(productsDir)
+    ? readdirSync(productsDir).filter((name) => name.endsWith(".data.json") && !name.endsWith(".catalogue.data.json")).sort()
+        .map((name) => { const product = readJSON(join(productsDir, name)); return { code: product?.code ?? null, repos: product?.repos ?? [] }; })
+    : [];
+  // A run line is read for the teams and products as they stood when it was measured; the digest says which.
+  const teamsDigest = digestOf({ teams: readJSON(join(company, "teams.data.json"))?.teams ?? [], products });
   const map = productRepos(workspace);
   const named = words.value("repo");
   if (named !== null && !map.includes(named)) { console.error(`${named}: no product page names this repo in its \`## Realized by\` table`); return 1; }
