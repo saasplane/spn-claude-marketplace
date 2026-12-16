@@ -2,7 +2,7 @@
 // lines. Every case builds a workspace (a git repo whose `sprepo.json` is a WORKSPACE, a product page with a
 // `## Realized by` table, an org catalogue) and a sibling repo with a commit on `develop`, runs the real
 // command through `cli.ts` from the workspace, and reads the appended `SPDevExReportRun` lines back from
-// `content/docs/data/devex/runs/<repo>/DVX.<FAMILY>.jsonl`. It proves: the product map is read from the page,
+// `content/reports/data/devex/runs/<repo>/DVX.<FAMILY>.jsonl`. It proves: the product map is read from the page,
 // the measure is taken at the default-branch head through a detached worktree that is removed, one line
 // per family and one audit line are appended, `check` writes nothing, no page is edited, a metric the catalogue
 // lacks is skipped, and the command refuses outside the workspace.
@@ -92,7 +92,7 @@ const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sampl
   mkdirSync(workspace);
   write(workspace, {
     "sprepo.json": JSON.stringify({ type: type, config: { mtype: type, org: "sample" } }),
-    "content/docs/data/analytics/SAMPLE.catalogue.data.json": JSON.stringify(catalogue),
+    "content/reports/data/analytics/SAMPLE.catalogue.data.json": JSON.stringify(catalogue),
     ...(product === null ? { "docs/02-constructs/01-products/01-sample.md": PRODUCT(listed) } : product),
   });
   GIT(workspace, "init", "-q", "-b", "develop");
@@ -103,7 +103,7 @@ const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sampl
   for (const [name, files] of Object.entries(siblings)) roots[name] = checkout(parent, name, files);
   return { parent, workspace, roots, run: (...args) => commandIn(workspace, "report", "refresh", ...args) };
 };
-const runs = (workspace) => join(workspace, "content", "docs", "data", "devex", "runs");
+const runs = (workspace) => join(workspace, "content", "reports", "data", "devex", "runs");
 const linesOf = (workspace, repo, family) => {
   const file = join(runs(workspace), repo, `DVX.${family}.jsonl`);
   return existsSync(file) ? readFileSync(file, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)) : [];

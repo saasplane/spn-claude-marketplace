@@ -15,7 +15,7 @@
 // a family it cannot measure is never guessed.
 //
 // `write` appends one `SPDevExReportRun` JSON line per family to
-// `content/docs/data/devex/runs/<repo>/DVX.<FAMILY>.jsonl` and one audit line to `.../runs/audit.jsonl`.
+// `content/reports/data/devex/runs/<repo>/DVX.<FAMILY>.jsonl` and one audit line to `.../runs/audit.jsonl`.
 // Data is append-only and private: the developer's commit puts the lines in the workspace repo, never this
 // command. It never edits a page file and never writes a number into one.
 
@@ -314,7 +314,7 @@ function run(args: string[], write: boolean): number {
   const workspace = workspaceOf();
   const config = readJSON(join(workspace, "sprepo.json"))?.config ?? {};
   const org = String(config.org ?? "").toUpperCase();
-  const catalogue = readJSON(join(workspace, "content", "docs", "data", "analytics", `${org}.catalogue.data.json`));
+  const catalogue = readJSON(join(workspace, "content", "reports", "data", "analytics", `${org}.catalogue.data.json`));
   const teamsDigest = digestOf(config.teams ?? []);
   const map = productRepos(workspace);
   const named = words.value("repo");
@@ -323,7 +323,7 @@ function run(args: string[], write: boolean): number {
   const at = withOffset(new Date());
   const caller = git(workspace, "config", "user.name") || process.env.USER || "unknown";
   const lines: Array<{ file: string; line: unknown }> = [];
-  const runs = join(workspace, "content", "docs", "data", "devex", "runs");
+  const runs = join(workspace, "content", "reports", "data", "devex", "runs");
   const measured: string[] = [];
   for (const repo of repos) {
     const root = resolve(dirname(workspace), repo);
