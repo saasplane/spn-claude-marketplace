@@ -169,6 +169,24 @@ function repoAt(root: string, dir: string): string | null {
   return named && existsSync(join(root, named, "sprepo.json")) ? named : repo;
 }
 
+/**
+ * The member a command's folder names: the folder itself where it holds `sprepo.json` at the root, else the repository a workstream's
+ * worktree of that name checks out, by its remote, so `cd .worktrees/<ws>/spn-x-h104 && …` is judged as `spn-x`.
+ */
+function memberNamed(root: string, folder: string): string {
+  if (existsSync(join(root, folder, "sprepo.json"))) return folder;
+  const trees = join(root, ".worktrees");
+  let lanes: string[] = [];
+  try { lanes = readdirSync(trees); } catch { return folder; }
+  for (const ws of lanes) {
+    const dir = join(trees, ws, folder);
+    if (!existsSync(dir)) continue;
+    const named = remoteNameOf(dir);
+    if (named && existsSync(join(root, named, "sprepo.json"))) return named;
+  }
+  return folder;
+}
+
 /** The workstream's number, `036`, as a refusal names its go. */
 const numberOf = (ws: string): string => /^\d+/.exec(basename(ws))?.[0] ?? basename(ws);
 
@@ -185,7 +203,8 @@ export function checkWholeSuite(payload: Payload): Verdict {
   const whole = readCommand(command, cwd, loadPrograms(root), root).filter(isWholeSuite);
   if (!whole.length) return null;
   if (whole.every((found) => afterCloseRun(root, runNameOfCommand(found)))) return null;
-  const repo = whole.map((found) => found.repo).find(Boolean) ?? repoAt(root, cwd);
+  const folder = whole.map((found) => found.repo).find(Boolean);
+  const repo = (folder ? memberNamed(root, folder) : null) ?? repoAt(root, cwd);
   const plans = openPlans(root);
   const forRepo = (part: GoPart): boolean => isSuitePart(part) && (!repo || part.repo === repo);
   if (plans.some(({ plan }) => plan.parts.some((part) => forRepo(part) && part.state === "running"))) return null;
