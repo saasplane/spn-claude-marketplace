@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "b7d65e1e"
+    "commit": "f18945e3"
   },
   "rules": [
     {
@@ -15456,7 +15456,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A reader never meets a rule id in running text",
+      "sentence": "A reader never meets a rule id in running text, in a fact, in a table column or in a list",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "heading": "Structure rules",
       "decision": null,

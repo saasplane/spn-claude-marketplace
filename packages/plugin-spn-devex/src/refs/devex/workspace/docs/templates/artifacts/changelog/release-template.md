@@ -2,6 +2,86 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "CHANGELOG_TOPIC"
+  ],
+  "head": "RELEASE",
+  "rail": true,
+  "sections": [
+    {
+      "heading": null,
+      "required": false,
+      "blocks": [
+        "PARAGRAPH",
+        "ITEMS"
+      ],
+      "note": "The opening: a paragraph before the first heading, saying who the release reaches and whether anything breaks; a records block of the release's details may follow it."
+    },
+    {
+      "heading": "Breaking",
+      "required": false,
+      "blocks": [
+        "LIST"
+      ]
+    },
+    {
+      "heading": "Added",
+      "required": false,
+      "blocks": [
+        "LIST",
+        "IMAGE"
+      ]
+    },
+    {
+      "heading": "Changed",
+      "required": false,
+      "blocks": [
+        "LIST"
+      ]
+    },
+    {
+      "heading": "Deprecated",
+      "required": false,
+      "blocks": [
+        "LIST"
+      ]
+    },
+    {
+      "heading": "Removed",
+      "required": false,
+      "blocks": [
+        "LIST"
+      ]
+    },
+    {
+      "heading": "Fixed",
+      "required": false,
+      "blocks": [
+        "LIST"
+      ]
+    },
+    {
+      "heading": "Security",
+      "required": false,
+      "blocks": [
+        "LIST"
+      ]
+    },
+    {
+      "heading": "For developers",
+      "required": false
+    },
+    {
+      "heading": null,
+      "required": false,
+      "blocks": [
+        "CALLOUT"
+      ],
+      "note": "The Upgrading callout; leave it out when nothing breaks."
+    }
+  ]
+} -->
 <!-- A RELEASE: one version, what changed, for whom, and what to do. Read this outline, collect, then write
      the record docs/releases/versions/<version>.md and its page
      content/changelog/pages/releases/<version>.md, a RELEASE page. `repo artifacts gen changelog` builds it
@@ -36,8 +116,15 @@
 
 ## Body
 
-<!-- The body's blocks, in order. Each part is a level-2 heading of its name and its blocks. Leave out a
-     part with nothing in it. -->
+<!-- The body's blocks, in order, as Keep a Changelog orders them: an opening, then Breaking, Added, Changed, Deprecated, Removed, Fixed and Security, then For developers and Upgrading. Every part is optional; leave out a part with nothing in it, and never reorder the ones that stand. The change parts are lists because a reader scans changes a line at a time, and Upgrading is a callout because it must not be skimmed; For developers is free. Each part but the opening is a level-2 heading of its name and its blocks. -->
+
+### Opening
+
+<!-- Heading: none. From: the release's pull request. Blocks: a paragraph before the first heading, who the release reaches and whether anything breaks; the `For:` line may stand with it, and a records block (`:::records`) of the release's details after it. Leave it out when the head's description says it. -->
+
+### Breaking
+
+<!-- Heading: "Breaking". From: a breaking change and its move. Blocks: a list, one change a line. Reader gets: what stops working, first. -->
 
 ### Added
 
@@ -49,10 +136,22 @@
 <!-- Heading: "Changed". From: changed behaviours. Blocks: a list, one line each. Reader gets: what works
      differently now. -->
 
+### Deprecated
+
+<!-- Heading: "Deprecated". From: behaviours that still work and will go. Blocks: a list, each saying what replaces it. -->
+
+### Removed
+
+<!-- Heading: "Removed". From: behaviours that are gone. Blocks: a list, one line each. -->
+
 ### Fixed
 
 <!-- Heading: "Fixed". From: fixes a person would notice. Blocks: a list. Leave out fixes no reader can
      see. -->
+
+### Security
+
+<!-- Heading: "Security". From: a vulnerability closed. Blocks: a list, saying who was exposed and what to do. -->
 
 ### For developers
 
