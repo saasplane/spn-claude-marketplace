@@ -2,6 +2,35 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "SURFACE_PAGE"
+  ],
+  "head": "SAMPLE",
+  "rail": false,
+  "sections": [
+    {
+      "repeat": {
+        "min": 1,
+        "max": null
+      },
+      "heading": {
+        "pattern": null,
+        "from": "one case of the kind, by its code"
+      },
+      "blocks": [
+        "SURFACE_PREVIEW",
+        "FILE"
+      ],
+      "divide": {
+        "one": "one case of the kind, drawn once, with its download",
+        "split": "never; two cases are two sections",
+        "merge": "never; a case stays its own section even when it looks like its neighbour",
+        "order": "the order the language's samples.json lists the cases"
+      }
+    }
+  ]
+} -->
 <!-- A SAMPLE PAGE: one page of a design language's samples, in a workstream arc's sample set,
      at workstreams/<workstream folder>/arcs/<arc>/samples/<set>/pages/NN-<page>.md, a SAMPLE head naming siteType SURFACE,
      pageType PAGE and the fields {"pageKind", "tree"}, the tree a file under the set's assets/trees/. It is built as a
@@ -37,4 +66,5 @@
 ### Each case
 
 <!-- Heading: {{CASE}}, level 2. Blocks: a SURFACE_PREVIEW of the case's tree, from the set's assets/trees/ (`url`, with `tree` null);
-     a `::file[Title]{src=…}` line where the reader downloads the case. Reader gets: the case as it will look, with its notes. -->
+     a `::file[Title]{src=…}` line where the reader downloads the case. Divide: one case is one section and never splits or merges; the cases run in the order the language's samples.json lists them.
+     Reader gets: the case as it will look, with its notes. -->

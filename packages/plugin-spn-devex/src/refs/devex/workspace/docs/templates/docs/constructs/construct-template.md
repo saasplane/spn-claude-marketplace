@@ -14,6 +14,66 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "DOCS_TOPIC"
+  ],
+  "head": "TOPIC",
+  "rail": true,
+  "sections": [
+    {
+      "heading": null,
+      "required": true,
+      "note": "The For line and the one description paragraph above Overview."
+    },
+    {
+      "heading": "Overview",
+      "required": true
+    },
+    {
+      "heading": "Terms",
+      "required": true,
+      "blocks": [
+        "TABLE"
+      ]
+    },
+    {
+      "heading": "Model",
+      "required": true
+    },
+    {
+      "heading": "Parts",
+      "required": true,
+      "blocks": [],
+      "subsections": [
+        {
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "heading": {
+            "pattern": null,
+            "from": "a part, named exactly as the Model named it"
+          },
+          "divide": {
+            "one": "one part the Model named, explained in full",
+            "split": "when a part holds two ideas a reader meets apart",
+            "merge": "a part of one sentence joins the part before it",
+            "order": "the order the Model named them"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Boundary",
+      "required": true
+    },
+    {
+      "heading": "Binds",
+      "required": true
+    }
+  ]
+} -->
 <!-- THE ONLY FILE AN AGENT AUTHORS for a construct. `docs page write` produces the HTML page from it — one block per
      `##`, no block is forced and none is numbered. The block keeps eight keys: `id`, `variant`, `title`, `lenses`,
      `status`, `dependsOn`, `subtitle`, `summary`. `subtitle` is the page's Subtitle, the construct's one-line promise; `docs page`

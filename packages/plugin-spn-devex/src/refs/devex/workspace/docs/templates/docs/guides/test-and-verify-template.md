@@ -2,6 +2,47 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "GUIDE_TOPIC"
+  ],
+  "head": "TOPIC",
+  "rail": true,
+  "sections": [
+    {
+      "heading": null,
+      "required": true
+    },
+    {
+      "heading": "Before you start",
+      "required": true
+    },
+    {
+      "repeat": {
+        "min": 1,
+        "max": null
+      },
+      "heading": {
+        "pattern": "Step {n} — {task}",
+        "from": "the steps of the repository's full run"
+      },
+      "divide": {
+        "one": "one thing the reader does and can then check",
+        "split": "when it holds two actions, or runs past about five blocks",
+        "merge": "a step of one sentence joins the step before it",
+        "order": "the order the reader works"
+      }
+    },
+    {
+      "heading": "Clean reset and verify",
+      "required": true
+    },
+    {
+      "heading": "If something fails",
+      "required": true
+    }
+  ]
+} -->
 <!-- The one guide every repository that can run owes
      (RULE.DEVEX.WORKSPACE.181), at content/guides/pages/<category>/test-and-verify.md.
      Write it for a person at a terminal. Every step is the same three things: a sentence or two
@@ -9,6 +50,7 @@
      written, and what they should see when it worked. Name the folder to run from when it is not
      this repository. A placeholder stands only for a value the reader chooses, never for a secret.
      Write only commands you have run, and put each server's flags in the command that starts it.
+     Divide: one step is one thing the reader does and can then check; split a step that holds two actions; join a one-sentence step to the step before; run them in the order the reader works.
      Keep the four headings that are not steps: Before you start, the steps, Clean reset and
      verify, and If something fails. A link never leaves the repository, so the guide cites no
      other repository's guide: an apps repository runs its own reset from its own pin. -->

@@ -2,6 +2,76 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "DOCS_HOME",
+    "GUIDE_HOME",
+    "HELP_HOME",
+    "CHANGELOG_HOME",
+    "BLOG_HOME",
+    "SURFACE_HOME",
+    "REPORTS_HOME",
+    "WORKSTREAMS_HOME"
+  ],
+  "head": "HOME",
+  "rail": false,
+  "drawn": {
+    "DOCS": [
+      "intro with search",
+      "categories, up to six cards, then View all",
+      "popular pages",
+      "latest pages"
+    ],
+    "GUIDE": [
+      "intro",
+      "categories, up to six cards, then View all",
+      "popular guides",
+      "latest guides"
+    ],
+    "HELP": [
+      "intro with the search bar",
+      "categories",
+      "picks"
+    ],
+    "CHANGELOG": [
+      "intro",
+      "newest releases, from the feed"
+    ],
+    "BLOG": [
+      "intro",
+      "latest posts, from the feed",
+      "categories",
+      "authors"
+    ],
+    "SURFACE": [
+      "an area for each language, with where to start in it"
+    ],
+    "REPORTS": [
+      "where the organization stands, from its goals",
+      "the five reports, with a card for each",
+      "products",
+      "leads",
+      "teams",
+      "repositories, each with its reports"
+    ],
+    "WORKSTREAMS": [
+      "every workstream by status"
+    ]
+  },
+  "sections": [
+    {
+      "free": true,
+      "min": 0,
+      "note": "A home keeps no body: the site draws it, a REPORTS home too, from the workspace's data.",
+      "divide": {
+        "one": "one door or one short passage that sends the reader on, with a link",
+        "split": "when a passage holds two doors",
+        "merge": "when a passage is one sentence, it joins the one before",
+        "order": "the order the reader should visit the pages"
+      }
+    }
+  ]
+} -->
 <!-- A SITE'S HOME PAGE: content/<code>/pages/home.md, one to a site. `spnutils repo artifacts add`
      writes it as a head and no body, and a home keeps no body: the site draws its picks, its feed and its
      doors from `site.json` and the record files. Its head's `mtype` is HOME.
@@ -31,7 +101,9 @@
 ## Body
 
 <!-- A home page has no body. The file is its head and nothing after it; what the reader sees below the
-     opening comes from the site, by its type. -->
+     opening comes from the site, by its type. Only a REPORTS home, the workspace's docs/05-reports/README.md,
+     carries a body of its own; there, one door or passage is one section, a passage of one sentence joins the one
+     before it, and the passages run in the order the reader should visit the pages. -->
 
 | Site type | The home draws, from `site.json` and the record files |
 | --- | --- |

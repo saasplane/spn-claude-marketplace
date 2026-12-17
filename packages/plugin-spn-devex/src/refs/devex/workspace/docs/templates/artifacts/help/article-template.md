@@ -2,6 +2,38 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "HELP_TOPIC"
+  ],
+  "head": "TOPIC",
+  "rail": true,
+  "sections": [
+    {
+      "heading": null,
+      "required": true
+    },
+    {
+      "heading": null,
+      "required": true
+    },
+    {
+      "heading": null,
+      "required": false
+    },
+    {
+      "free": true,
+      "min": 0,
+      "note": "Any further sections the body needs, each a level-2 heading with its blocks; the three parts above may stand under such headings instead of in the opening.",
+      "divide": {
+        "one": "one idea the reader needs, under one heading",
+        "split": "when a section holds two ideas or runs past about six blocks",
+        "merge": "a section of one sentence joins its neighbour",
+        "order": "the order the reader needs the ideas"
+      }
+    }
+  ]
+} -->
 <!-- A HELP ARTICLE: one question a person who uses the product asks, answered in their words. Read this
      outline, collect, then write content/help/pages/<category>/<slug>.md, a TOPIC page, in the product's
      platform repository; `repo artifacts gen help` builds it.
@@ -35,7 +67,7 @@
 
 ## Body
 
-<!-- The body's blocks, in order. An article has no heading blocks: it reads top to bottom. -->
+<!-- The body's parts, in order. A short article reads top to bottom with no heading at all: the answer, the steps, then what to try when it fails. A longer one may put any of them, or further sections, under level-2 headings (`## Steps`, `## Before you start`); a heading splits the body into sections, and each section is one idea the reader needs. The three parts stand in the opening, before the first heading, and each `##` heading after it starts one free section. -->
 
 ### Answer
 
@@ -53,3 +85,7 @@
 <!-- Heading: none. From: what the behaviour refuses. Blocks: a `<details>` block, one item per thing
      that stops the task, each saying why and what to do; a callout (`> [!NOTE] Title`) where a plan or a role decides it.
      Reader gets: unstuck without writing to support. -->
+
+### Further sections
+
+<!-- Heading: free, level 2. From: what the task needs beyond the three parts above, such as what to have ready or what happens next. Blocks: any content block. Divide: one section is one idea the reader needs; split a section of two ideas or of more than about six blocks; join a one-sentence section to its neighbour; run them in the order the reader needs them. Leave out when the three parts say it all. -->
