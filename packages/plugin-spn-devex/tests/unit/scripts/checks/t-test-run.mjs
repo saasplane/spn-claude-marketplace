@@ -278,6 +278,10 @@ console.log("\n=== a whole suite in a lane's worktree is read by its checkout's 
   const told = checkTestRun(run(ready, "node scripts/test-all.mjs"), NOW)?.deny ?? "";
   ok("[MKT.HOOKS.301] the repository is the checkout's remote name, so the refusal offers a part that exists, never the folder's name",
     told.includes("`workstream go start 036/N004 proof-spn-x`") && !told.includes("spn-x-proof\"") && !told.includes("full-spn-x-proof"), told);
+  const named = lane("test-run-lane-cd", [part("full-spn-x", "running")]);
+  const fromRoot = { tool_name: "Bash", cwd: named.root, tool_input: { command: `cd ${named.cwd} && node scripts/test-all.mjs r1` } };
+  ok("[MKT.HOOKS.301] a whole suite started by `cd` into a suffixed worktree is judged as the checkout's repository, and passes while its full run runs",
+    checkTestRun(fromRoot, NOW) === null, JSON.stringify(checkTestRun(fromRoot, NOW)));
   const other = lane("test-run-lane-other", [part("proof-spn-x", "running")], "git@github.com:saasplane/spn-y.git");
   ok("[MKT.HOOKS.301] a checkout whose remote names another repository is judged as that one, and refused",
     verdictOf(checkTestRun(run(other, "node scripts/test-all.mjs"), NOW)) === "deny");

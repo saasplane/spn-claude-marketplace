@@ -24,9 +24,9 @@ import { withOffset } from "../../lib/clock.ts";
 import { FLAG, OPTIONAL, onePath, readWords, repositoryOf, scopeOf, under } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { DOCS, behaviorsDir, reportsDir, slashes } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { read } from "../../../../../plugin-support-lib/src/lib/runs.ts";
-import { measure as measureTests, nodesOf, testsReportOf } from "../behaviours/coverage.ts";
+import { measure as measureTests, testsReportOf } from "../behaviours/coverage.ts";
 import {
-  NEVER_READ, builtAmong, constructKeyOf, domainName, domainOf, domainOfKey, domainsOf, entriesOf, isDir, kindOf,
+  NEVER_READ, builtAmong, levelsOf, constructKeyOf, domainName, domainOf, domainOfKey, domainsOf, entriesOf, isDir, kindOf,
   readChapters, whereRoot, whyNotBuilt, type Chapter, type Seat, type StatedNotBuilt,
 } from "./_join.ts";
 
@@ -127,9 +127,6 @@ export function ownedBy(node: string, chapters: Chapter[]): { constructChapters:
   return { constructChapters, owned, built: builtAmong(constructChapters, owned) };
 }
 
-/** The projects a repository's reports count: each folder under `apps/` and `packages/` that declares a kind. */
-const levelsOf = (root: string): string[] =>
-  nodesOf(root).filter((node) => /^(apps|packages)\/[^/]+$/.test(slashes(relative(root, node))));
 
 /**
  * The behaviour rows each package and app counts, and the ones among them under a built construct.
@@ -203,7 +200,7 @@ export function measure(root: string): Record<string, unknown> {
     else rowsOf.set(key, [...(rowsOf.get(key) ?? []), row]);
   }
 
-  // The levels: each project under `apps/` and `packages/` that declares a kind.
+  // The levels: each project under `apps/` and `packages/` that declares itself in its world's manifest.
   const levels = levelsOf(root);
   const { constructs, chapters, seatsByNode, stated, declaresNothing, findings: chapterFindings, built: repoBuilt } =
     readChapters(root, new Set([...rowsOf.keys(), ...manualRowsOf.keys()]), levels);

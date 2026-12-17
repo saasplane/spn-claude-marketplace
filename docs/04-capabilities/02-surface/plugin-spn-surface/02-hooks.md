@@ -12,16 +12,16 @@ The wiring of this plugin is one file declaring one entry. It claims the moment 
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The wiring | `packages/plugin-spn-surface/src/hooks/hooks.json` | one `PreToolUse` entry, its matcher, its command and its time budget |
+| The wiring | `src/hooks/hooks.json` | one `PreToolUse` entry, its matcher, its command and its time budget |
 | The matcher | the `matcher` field of that entry | `mcp__figma__use_figma`, `Write`, `Edit` and `Read`, and nothing else |
 | The command | the `command` field of that entry | the one process, addressed through the plugin root rather than through this checkout |
-| The dispatcher | `packages/plugin-spn-surface/src/scripts/events/pretooluse.ts` | hands a connector call to the connector check and a `.tsx` write to the Surface check, keeps the verdict, and never lets a check that throws take the chain down |
-| The connector check | `packages/plugin-spn-surface/src/scripts/checks/figma-connector.ts` | refuses a `use_figma` script that calls an API the connector does not support or one that throws there, and notes a second page switch and a missing `skillNames` |
-| The Surface check's gate | `packages/plugin-spn-surface/src/scripts/checks/subjects.ts` | decides that a write is a `.tsx` file in a web node's `src/`, reads the stack the node's `sprepo.json` declares, and loads that stack's reader; a stack with no reader answers nothing |
-| The Surface reader | `packages/plugin-spn-surface/src/providers/ts/scripts/checks/surface.ts` | reads the file as the write would leave it, and gives back only the notes the write added, so an edit beside an old slip says nothing about it |
-| The tag reader | `packages/plugin-spn-surface/src/providers/ts/scripts/checks/_surface/jsx.ts` | finds the JSX tags of a file and their attributes, in code, strings, template literals and JSX, and keeps the branches of a condition each tag stands in |
-| The notes | `packages/plugin-spn-surface/src/providers/ts/scripts/checks/_surface/notes.ts` | the ten notes on a `.tsx` file below, each naming its book row and the fix |
-| The design-guidance note | `packages/plugin-spn-surface/src/scripts/checks/design-guidance.ts` | the eleventh note: reads a Surface ref, a design-system page or a check source, and notes a MUST, a "never" or a refusal attached to how a prop is used |
+| The dispatcher | `src/scripts/events/pretooluse.ts` | hands a connector call to the connector check and a `.tsx` write to the Surface check, keeps the verdict, and never lets a check that throws take the chain down |
+| The connector check | `src/scripts/checks/figma-connector.ts` | refuses a `use_figma` script that calls an API the connector does not support or one that throws there, and notes a second page switch and a missing `skillNames` |
+| The Surface check's gate | `src/scripts/checks/subjects.ts` | decides that a write is a `.tsx` file in a web node's `src/`, reads the stack the node's `sprepo.json` declares, and loads that stack's reader; a stack with no reader answers nothing |
+| The Surface reader | `src/providers/ts/scripts/checks/surface.ts` | reads the file as the write would leave it, and gives back only the notes the write added, so an edit beside an old slip says nothing about it |
+| The tag reader | `src/providers/ts/scripts/checks/_surface/jsx.ts` | finds the JSX tags of a file and their attributes, in code, strings, template literals and JSX, and keeps the branches of a condition each tag stands in |
+| The notes | `src/providers/ts/scripts/checks/_surface/notes.ts` | the ten notes on a `.tsx` file below, each naming its book row and the fix |
+| The design-guidance note | `src/scripts/checks/design-guidance.ts` | the eleventh note: reads a Surface ref, a design-system page or a check source, and notes a MUST, a "never" or a refusal attached to how a prop is used |
 
 ## The Surface notes
 

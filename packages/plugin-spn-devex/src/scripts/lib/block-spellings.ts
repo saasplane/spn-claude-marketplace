@@ -7,6 +7,8 @@
 //
 //   a mermaid fence                                     refused (RULE), naming `dg` and its seven kinds
 //   a `dg` fence whose kind the drawer does not draw    a finding (RULE)
+//   a code fence's `view=` that is not model, service, seam or keys, two views in one fence, or a view over an empty body
+//                                                       a finding (RULE, RULE.DEVEX.WORKSPACE.638)
 //   a container never closed, or closed twice           a finding (RULE)
 //   a retired spelling: `catalog`, `next`, a tilde `tabs`, `group` or `fold`, an uppercase `:::KIND {json}`
 //                                                       a SOFT finding that names its replacement
@@ -29,6 +31,9 @@ export const LEAVES = ["video", "audio", "file", "preview", "markdown"] as const
 /** `records` takes one of these views, a `panel` one of these frames. */
 export const VIEWS = ["rows", "grid", "table", "facts", "pager"] as const;
 export const FRAMES = ["plain", "card", "widget"] as const;
+/** The views a code fence takes (RULE.DEVEX.WORKSPACE.638). */
+export const FENCE_VIEWS = ["model", "service", "seam", "keys"] as const;
+
 /** One name for each tone the design system has. */
 export const CALLOUTS = ["NOTE", "TIP", "IMPORTANT", "WARNING", "CAUTION"] as const;
 /** A retired callout name, and the one that replaces it. */
@@ -79,6 +84,12 @@ export function spellingFindings(text: string, strict = true): Finding[] {
       if (!closed) out.push(["RULE", `${where}: a ${mark[0] === "~" ? "tilde" : "code"} fence is never closed`]);
       if (mark[0] === "`") {
         if (tag in RETIRED_FENCES && !/^\s*$/.test(body.join("")) ) out.push(["SOFT", `${where}: the \`${tag}\` fence is a retired spelling (RULE.DEVEX.WORKSPACE.627): write ${RETIRED_FENCES[tag]}`]);
+        const views = [...info.matchAll(/(?:^|\s)view=([\w-]*)/g)].map((found) => found[1]);
+        if (views.length > 1) out.push(["RULE", `${where}: a code fence takes one view, and this names ${views.length} (${views.join(", ")}) — a fence never mixes views (RULE.DEVEX.WORKSPACE.638)`]);
+        else if (views.length === 1 && !(FENCE_VIEWS as readonly string[]).includes(views[0]))
+          out.push(["RULE", `${where}: \`view=${views[0]}\` is no view of a code fence — the views are ${FENCE_VIEWS.join(", ")} (RULE.DEVEX.WORKSPACE.638)`]);
+        if (views.length === 1 && closed && /^\s*$/.test(body.join("")))
+          out.push(["RULE", `${where}: a code fence with a view holds its code in its body, and this body is empty — write the code from \`file=\` into it (RULE.DEVEX.WORKSPACE.638)`]);
         if (tag === "dg") {
           let kind: unknown;
           try { kind = (JSON.parse(body.join("\n")) as { kind?: unknown }).kind; }

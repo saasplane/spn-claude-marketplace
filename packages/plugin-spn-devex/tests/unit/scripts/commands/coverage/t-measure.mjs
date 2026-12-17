@@ -467,5 +467,31 @@ console.log("=== coverage measure — the path, and what the command refuses");
   ok("a second path is refused with exit 2", two.code === 2 && two.out.includes("takes one path."), two.out);
 }
 
+console.log("=== coverage measure — packages each world declares");
+
+{
+  const root = repo({
+    "sprepo.json": '{"type":"INFRA"}',
+    "packages/infra-organization/spinfrapkg.json": '{"type":"ORGANIZATION"}',
+    "packages/infra-organization/modules/network/main.tf": "# network\n",
+    "packages/plugin-spn-x/src/.claude-plugin/plugin.json": '{"name":"spn-x"}',
+    ...code("packages/plugin-spn-x/src/scripts/run.ts"),
+    ...code("packages/loose/src/index.ts"),
+    ...construct("01-store", ["COR.STORE.01", "SUCCESS"]),
+    ...chapter("infra-organization", "01-store", "modules/network/main.tf"),
+    ...construct("02-shelf", ["COR.SHELF.01", "PLANNED"]),
+    ...chapter("plugin-spn-x", "02-shelf", "src/scripts/run.ts"),
+  });
+  const result = json(root);
+  const estate = levelOf(result, "packages/infra-organization");
+  const plugin = levelOf(result, "packages/plugin-spn-x");
+  ok("[MKT.SCRIPTS.744] an estate package that declares itself in its spinfrapkg.json is a package, and its built construct counts",
+    estate?.written.rows === 1 && estate?.built.constructs === 1 && estate?.proved.rows === 1, JSON.stringify(estate ?? result.packages));
+  ok("[MKT.SCRIPTS.744] a plugin that declares itself in src/.claude-plugin/plugin.json is a package, and its built construct counts",
+    plugin?.written.rows === 1 && plugin?.built.constructs === 1, JSON.stringify(plugin ?? result.packages));
+  ok("[MKT.SCRIPTS.744] a folder under packages/ that declares nothing is no package",
+    levelOf(result, "packages/loose") === undefined, JSON.stringify(result.packages.map((one) => one.path)));
+}
+
 console.log(`\n${total - failed} of ${total} passed`);
 process.exit(failed ? 1 : 0);

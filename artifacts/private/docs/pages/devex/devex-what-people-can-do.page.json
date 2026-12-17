@@ -43,7 +43,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "seen": "ddf45150290a2e1ea5fe60b0a59530b2adbfead9"
+      "seen": "6b1892980c5a16fe2c3042e9de3eaa28b6164f3c"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
@@ -33016,9 +33016,9 @@
                   ],
                   [
                     {
-                      "text": "Bring a coverage or a tests report current without rewriting its numbers by hand",
+                      "text": "Bring the measured numbers of a repository current without editing a page",
                       "id": "MKT.SCRIPTS.81",
-                      "description": "Report refresh write  measures again and writes the numbers and the digest into the page. An audit, code or docs report is refused by name",
+                      "description": "Report refresh write [--repo] runs from the workspace only. It reads the product map from each product page's ## Realized by table. It measures each repository at its default-branch head through a detached temporary git worktree, then removes it. It appends one run line (SPDevExReportRun) for each family to content/docs/data/devex/runs//DVX..jsonl, and one audit line to audit.jsonl. Files are append-only, and no page is edited. A metric the catalogue lacks goes to skipped and is never written as a row",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -33564,9 +33564,9 @@
                   ],
                   [
                     {
-                      "text": "See what a refresh would change before it writes",
+                      "text": "See what a refresh would append before it writes",
                       "id": "MKT.SCRIPTS.169",
-                      "description": "Report refresh check  prints each number it would write beside the number the page holds, with the digest, and writes nothing",
+                      "description": "Report refresh check [--repo] prints each line it would append, under the file it would go to, and says would append. It writes nothing, leaves no worktree behind and edits no page",
                       "titleFacts": [
                         {
                           "mtype": "CODE",

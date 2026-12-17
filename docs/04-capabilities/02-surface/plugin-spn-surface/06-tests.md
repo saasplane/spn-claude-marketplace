@@ -12,12 +12,12 @@ This plugin ships a rule that runs on a person's design file and a skill whose s
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The runner | `packages/plugin-spn-surface/tests/run.mjs` | finds every `t-*.mjs` under the folder and judges each on its exit code |
-| The harness | `packages/plugin-spn-surface/tests/helpers/harness.mjs` | the plugin root, found once |
-| The connector check | `packages/plugin-spn-surface/tests/unit/scripts/checks/t-figma-connector.mjs` | each refusal with its sentence, each note, and the calls that are left alone |
-| The design skill's scripts | `packages/plugin-spn-surface/tests/unit/skills/design/` | the scripts that read, align, lay out and update a Figma page |
-| The bundle | `packages/plugin-spn-surface/tests/unit/t-bundle-parity.mjs` and `t-dist-current.mjs` | the bundle answers what the source answers, and is not older than its sources |
-| The launcher | `packages/plugin-spn-surface/tests/unit/t-launcher.mjs` | the launcher and the tiers file held to the code |
+| The runner | `tests/run.mjs` | finds every `t-*.mjs` under the folder and judges each on its exit code |
+| The harness | `tests/helpers/harness.mjs` | the plugin root, found once |
+| The connector check | `tests/unit/scripts/checks/t-figma-connector.mjs` | each refusal with its sentence, each note, and the calls that are left alone |
+| The design skill's scripts | `tests/unit/skills/design/` | the scripts that read, align, lay out and update a Figma page |
+| The bundle | `tests/unit/t-bundle-parity.mjs` and `t-dist-current.mjs` | the bundle answers what the source answers, and is not older than its sources |
+| The launcher | `tests/unit/t-launcher.mjs` | the launcher and the tiers file held to the code |
 
 ## Follows the pattern
 

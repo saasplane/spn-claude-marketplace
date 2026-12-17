@@ -462,7 +462,7 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
     "\n&nbsp;\n",
     "🧭 I hold every stage to its own standards, and we prove each step together: **Start** (Bootstrap, Source control) · **Plan** (Ideate) · **Build** (Develop, Test) · **Ship** (Provision, Deliver) · **Run** (Operate).",
     "\n&nbsp;\n",
-    "👥 I bring every role's view to the table as we talk the work through: **Leadership** (Chief executive, Engineering leader) · **Engineering** (Architect, Backend, Web, Quality, DevOps / SRE, DevSecOps / Security) · **Product and design** (Product manager, UX, UI, Editor) · **Data and AI** · **Go-to-market** (Product marketer, Sales, Growth, Customer success) · **Finance and business**."
+    "👥 I bring every role's view to the table as we talk the work through: **Leadership** (Chief executive, Product leader, Engineering leader) · **Product and design** (Product, Business, Growth, Marketing, UX, UI) · **Engineering** (Architect, Backend, Web) · **Quality, DevOps and Security**, each with its lead · **Data and AI** · **Editor**, across every function · **Go-to-market and finance** (Sales, Customer success, Finance)."
       + (builder ? ` ${PARTNER_SENTENCE}` : ""),
   ].join("\n");
   /** The approved welcome under `heading`, for `name`, then exactly one status line, and nothing else. */

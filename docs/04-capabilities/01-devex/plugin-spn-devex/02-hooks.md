@@ -12,17 +12,17 @@
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The event wiring | `packages/plugin-spn-devex/src/hooks/hooks.json` | seven entries, one per moment plus `PostToolUseFailure` for Bash and `SubagentStop`, each naming a script and a timeout |
-| The window opening | `packages/plugin-spn-devex/src/scripts/events/orientation.ts` | `SessionStart`, on `startup`, `resume` or `clear` |
-| A prompt that was sent | `packages/plugin-spn-devex/src/scripts/events/prompt.ts` | `UserPromptSubmit`, with no matcher |
-| A call about to run | `packages/plugin-spn-devex/src/scripts/events/pretooluse.ts` | `PreToolUse`, matching `Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, `NotebookRead`, `Artifact`, `Skill`, `Agent` and `Task`, and the dispatcher behind it |
-| A shell command that finished | `packages/plugin-spn-devex/src/scripts/events/closed.ts` | `PostToolUse` and `PostToolUseFailure`, matching `Bash` |
-| A branch that took `develop` in | `packages/plugin-spn-devex/src/scripts/events/rebased.ts` | `PostToolUse`, matching `Bash`, beside `closed.ts` in the same entry |
-| A turn about to end | `packages/plugin-spn-devex/src/scripts/events/stop.ts` | `Stop`, with no matcher |
-| A child agent that stopped | `packages/plugin-spn-devex/src/scripts/events/subagentstop.ts` | `SubagentStop`, with no matcher |
-| The verdict and the payload | `packages/plugin-spn-devex/src/scripts/lib/payload.ts` | the `Payload` and `Verdict` types, `readPayload`, `emit`, `runAlone` |
+| The event wiring | `src/hooks/hooks.json` | seven entries, one per moment plus `PostToolUseFailure` for Bash and `SubagentStop`, each naming a script and a timeout |
+| The window opening | `src/scripts/events/orientation.ts` | `SessionStart`, on `startup`, `resume` or `clear` |
+| A prompt that was sent | `src/scripts/events/prompt.ts` | `UserPromptSubmit`, with no matcher |
+| A call about to run | `src/scripts/events/pretooluse.ts` | `PreToolUse`, matching `Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, `NotebookRead`, `Artifact`, `Skill`, `Agent` and `Task`, and the dispatcher behind it |
+| A shell command that finished | `src/scripts/events/closed.ts` | `PostToolUse` and `PostToolUseFailure`, matching `Bash` |
+| A branch that took `develop` in | `src/scripts/events/rebased.ts` | `PostToolUse`, matching `Bash`, beside `closed.ts` in the same entry |
+| A turn about to end | `src/scripts/events/stop.ts` | `Stop`, with no matcher |
+| A child agent that stopped | `src/scripts/events/subagentstop.ts` | `SubagentStop`, with no matcher |
+| The verdict and the payload | `src/scripts/lib/payload.ts` | the `Payload` and `Verdict` types, `readPayload`, `emit`, `runAlone` |
 | What a run cost | `packages/plugin-support-lib/src/lib/timing.ts` | one row for each check, in the one row shape every plugin writes, only when the developer asked for it, with the ids each row takes from what was launched; the telemetry values are copied beside it in `lib/telemetry-values.ts` |
-| What a Bash command cost | `packages/plugin-spn-devex/src/scripts/lib/command-reader.ts` · `lib/bash-timing.ts` | the command read into the programs it runs, and the start file the hooks before and after the call pair on, which holds no arguments |
+| What a Bash command cost | `src/scripts/lib/command-reader.ts` · `lib/bash-timing.ts` | the command read into the programs it runs, and the start file the hooks before and after the call pair on, which holds no arguments |
 
 ## Follows the pattern
 

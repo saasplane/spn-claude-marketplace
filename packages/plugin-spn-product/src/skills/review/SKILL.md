@@ -53,4 +53,4 @@ A reading that must be able to block is a fresh `spn-panel` convened with the PR
 - **A decision is added to its register in the workspace repository by pull request.** (`RULE.SUPPORT.PRODUCT.009` · MUST · skill:spn-product/review)
 - **Only a design tree that has been approved enters the build.** (`RULE.SUPPORT.PRODUCT.019` · MUST · skill:spn-product/review)
 - **Build starts from approved pages, as [RULE.DEVEX.FUNCTION.114](../../../01-devex/01-lifecycle/02-ideate.md#the-products-whole-shape) says.** (`RULE.SUPPORT.PRODUCT.024` · MUST · skill:spn-product/review)
-- **A page is reviewed in the workspace repository by the deciders its area names.** (`RULE.SUPPORT.PRODUCT.025` · MUST · skill:spn-product/review)
+- **A page is reviewed in the workspace repository by the deciders the organization model seats for its area.** (`RULE.SUPPORT.PRODUCT.025` · MUST · skill:spn-product/review)

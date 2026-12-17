@@ -3,9 +3,9 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A REPORT PAGE: one repository, one question, one moment. Read this outline, collect, then write
-     content/reports/pages/reports/<type>.md, a TOPIC page of the private reports site. Each run of a type
-     writes its page again, and `repo artifacts gen reports` builds it. The numbers a run measured sit in
-     content/reports/data/.
+     docs/05-reports/04-repos/<repo>/<family>.md in the workspace repository, a REPORT page of the workspace's
+     private reports site (artifacts/private/reports/). Each run of a family writes its page again, and
+     `repo artifacts gen` builds it. The numbers a run measured sit in content/reports/data/.
      Placeholders: {{VERDICT}} the finding in one plain sentence, with the headline number and its unit ·
      {{SUBJECT}} what was measured and on which repository · {{AXIS}} one of the type's axes · {{CAUSE}}
      one cause of records. -->

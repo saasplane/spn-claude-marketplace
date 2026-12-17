@@ -50,4 +50,6 @@ that shifts, information nobody can read or measure, or a choice that is people'
 
 **The DevEx Agent is not one of them.** It wears each; it is not an actor.
 
+**Four lenses speak as leads.** `PRODUCT` is the Head of Product, `UX` the Design lead, `QA` the QA lead and `INFRA` the DevOps lead, and the product manager, UX designer, quality engineer and DevOps engineer share each file. A lead keeps the whole craft checklist and adds what a lead answers for: the area's priorities, the decision of the area, and the sign-off its stage owes: a journey's acceptance for `PRODUCT`, a page's look for `UX`, a release's proof for `QA` and a promotion for `INFRA`. `DATA`, `FINANCE`, `TRUST`, `AI` and `BUSINESS` are titled for their seat: Data lead, Finance lead, Security lead, AI lead and Business manager.
+
 **Actors build; personas use.** A lens is an actor's view, and a persona belongs to the behaviour rows rather than to the lenses.

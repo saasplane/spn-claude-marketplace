@@ -227,7 +227,7 @@ console.log("\n=== check: a whole sheet exits 0");
 console.log("\n=== check: the budgets a sheet can move, before and projected after");
 {
   const budgets = sheet("check", "N001");
-  ok("[MKT.HOOKS.324] check prints the session start's size against its ceiling, as measured now", /session start +[\d,]+ of 9,500 characters now/.test(budgets.out), budgets.out);
+  ok("[MKT.HOOKS.324] check prints the session start's size against its ceiling, as measured now", /session start +[\d,]+ of 9,600 characters now/.test(budgets.out), budgets.out);
   ok("[MKT.HOOKS.324] and the tool-call hook's added time, as measured now", /tool-call hook +[\d.]+ ms added now/.test(budgets.out), budgets.out);
   ok("[MKT.HOOKS.324] with no figure on the sheet the projection says it is unchanged", (budgets.out.match(/unchanged/g) ?? []).length === 2, budgets.out);
   const data = json(sheetFile);
@@ -238,7 +238,7 @@ console.log("\n=== check: the budgets a sheet can move, before and projected aft
   data.budgets = { sessionStart: 12000 };
   writeFileSync(sheetFile, JSON.stringify(data, null, 2));
   const over = sheet("check", "N001");
-  ok("[MKT.HOOKS.324] a projection past the ceiling is a finding and exits 1", over.code === 1 && over.out.includes("12,000") && /past the 9,500 ceiling/.test(over.out), over.out);
+  ok("[MKT.HOOKS.324] a projection past the ceiling is a finding and exits 1", over.code === 1 && over.out.includes("12,000") && /past the 9,600 ceiling/.test(over.out), over.out);
   delete data.budgets;
   writeFileSync(sheetFile, JSON.stringify(data, null, 2));
 }

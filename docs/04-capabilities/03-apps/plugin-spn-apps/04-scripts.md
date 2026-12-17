@@ -12,18 +12,18 @@ The folder divides by what calls each file. `events/` holds the one process the 
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The gate | `packages/plugin-spn-apps/src/scripts/checks/subjects.ts` | names the subjects and their order, resolves the stack, imports the provider's half |
+| The gate | `src/scripts/checks/subjects.ts` | names the subjects and their order, resolves the stack, imports the provider's half |
 | The stack read | `packages/plugin-support-lib/src/lib/stack.ts` | walks to the nearest `sprepo.json` and returns the declared stack, or nothing; one copy in the shared support folder, which spn-surface imports as well |
-| The dispatcher | `packages/plugin-spn-apps/src/scripts/events/pretooluse.ts` | one process behind the entry: keeps the first refusal, joins the advice |
-| How a source file is read | `packages/plugin-spn-apps/src/scripts/lib/source.ts` and `packages/plugin-support-lib/src/lib/source.ts` | the folders to skip, the node a file sits in and whether this write introduced a finding here; masking and the source as the pending write would leave it in the shared support folder, which spn-surface imports as well |
+| The dispatcher | `src/scripts/events/pretooluse.ts` | one process behind the entry: keeps the first refusal, joins the advice |
+| How a source file is read | `src/scripts/lib/source.ts` and `packages/plugin-support-lib/src/lib/source.ts` | the folders to skip, the node a file sits in and whether this write introduced a finding here; masking and the source as the pending write would leave it in the shared support folder, which spn-surface imports as well |
 | The payload and verdict shapes | `packages/plugin-support-lib/src/lib/payload.ts` | one copy in the shared support folder, bundled into every plugin that reads a hook payload |
 | What a run cost | `packages/plugin-support-lib/src/lib/timing.ts` | written only while the developer has asked for it, and never able to fail a gate |
-| The restatement hash | `packages/plugin-spn-apps/src/scripts/lib/stamp.ts` | the `seen` value, spelled once per plugin and required to agree with the other copy |
+| The restatement hash | `src/scripts/lib/stamp.ts` | the `seen` value, spelled once per plugin and required to agree with the other copy |
 | What a register is | `packages/plugin-support-lib/src/lib/register.ts` | the headings a register carries, each column found by its heading, one copy in the shared support folder that every plugin reading a register imports |
 | The tiers each kind owes | `packages/plugin-support-lib/src/lib/kinds.ts` | the book's table of kind and owed tier; a contract case is told from an integration one by its folder, `tests/contract/`, and by an `APP_SERVER`'s `tests/integration/` reporting under the tier its kind owes |
 | What a run left behind | `packages/plugin-support-lib/src/lib/runs.ts` | the walk the case reader uses, one copy in the shared support folder |
-| The join check | `packages/plugin-spn-apps/src/scripts/checks/behaviour-join.ts` | every row against every case title, in both directions |
-| The package table | `packages/plugin-spn-apps/src/scripts/commands/library/catalogue.ts` | writes the list of published packages a node may depend on |
+| The join check | `src/scripts/checks/behaviour-join.ts` | every row against every case title, in both directions |
+| The package table | `src/scripts/commands/library/catalogue.ts` | writes the list of published packages a node may depend on |
 
 ## Follows the pattern
 
