@@ -2,6 +2,38 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "BLOG_TOPIC"
+  ],
+  "head": "POST",
+  "rail": true,
+  "sections": [
+    {
+      "heading": null,
+      "required": true
+    },
+    {
+      "heading": null,
+      "required": true
+    },
+    {
+      "heading": null,
+      "required": true
+    },
+    {
+      "free": true,
+      "min": 0,
+      "note": "Any further sections the body needs, each a level-2 heading with its blocks; the three parts above may stand under such headings instead of in the opening.",
+      "divide": {
+        "one": "one idea the reader needs, under one heading",
+        "split": "when a section holds two ideas or runs past about six blocks",
+        "merge": "a section of one sentence joins its neighbour",
+        "order": "the order the reader needs the ideas"
+      }
+    }
+  ]
+} -->
 <!-- A BLOG POST: what the organization shipped or learned, and why, for anyone. Read this outline, collect,
      then write content/blog/pages/<category>/<slug>.md, a POST page, in the repository that owns the blog;
      `repo artifacts gen blog` builds it.
@@ -37,7 +69,7 @@
 
 ## Body
 
-<!-- The body's blocks, in order. A post has no heading blocks: it reads as one piece. -->
+<!-- The body's parts, in order. A short post reads as one piece with no heading at all: the problem, what changed, then where to start. A longer one may put any of them, or further sections, under level-2 headings; a heading splits the body into sections, and each section is one idea the reader needs. The three parts stand in the opening, before the first heading, and each `##` heading after it starts one free section. -->
 
 ### The problem
 
@@ -55,3 +87,7 @@
 
 <!-- Heading: none. From: the release note. Blocks: a callout titled "Try it" (`> [!TIP] Try it`), the one thing to do next.
      Reader gets: where to start. -->
+
+### Further sections
+
+<!-- Heading: free, level 2. From: the approach's decisions and the release. Blocks: any content block. Divide: one section is one idea the reader needs; split a section of two ideas or of more than about six blocks; join a one-sentence section to its neighbour; run them in the order the reader needs them. Leave out when the three parts say it all. -->

@@ -236,7 +236,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **Several organizations on one machine are kept apart by the workspace each command runs in** (`RULE.DEVEX.WORKSPACE.587` · MUST · skill:spn-devex/build)
 - **A workstream is one goal with its done-when and one owner, and what ships together is `go.json`** (`RULE.DEVEX.WORKSPACE.589` · MUST · skill:spn-devex/build)
 - **Every page has one reader: a builder of any lens** (`RULE.DEVEX.WORKSPACE.597` · MUST · skill:spn-devex/build)
-- **A reader never meets a rule id in running text** (`RULE.DEVEX.WORKSPACE.598` · MUST · skill:spn-devex/build)
+- **A reader never meets a rule id in running text, in a fact, in a table column or in a list** (`RULE.DEVEX.WORKSPACE.598` · MUST · skill:spn-devex/build)
 - **A page speaks to you, never about "the developer"** (`RULE.DEVEX.WORKSPACE.599` · MUST · skill:spn-devex/build)
 - **A house word is explained where a page first uses it, and the list of house words is data** (`RULE.DEVEX.WORKSPACE.600` · MUST · skill:spn-devex/build)
 - **The seats are the same in every repository, and what a kind of repository puts in them differs** (`RULE.DEVEX.WORKSPACE.601` · MUST · skill:spn-devex/build)

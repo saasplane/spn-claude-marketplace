@@ -2,6 +2,33 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "DOCS_TOPIC"
+  ],
+  "head": "TOPIC",
+  "rail": true,
+  "sections": [
+    {
+      "heading": null,
+      "required": true
+    },
+    {
+      "heading": "Where each part lives",
+      "required": true,
+      "blocks": [
+        "ITEMS"
+      ]
+    },
+    {
+      "heading": null,
+      "required": true,
+      "blocks": [
+        "FACTS"
+      ]
+    }
+  ]
+} -->
 <!-- A HUB PAGE: the page a reader opens first, one to a repository. Read this outline, collect, then write
      content/<code>/pages/hub.md, a TOPIC page, in a DOCS site that has pages of its own.
      Placeholders: {{REPOSITORY}} the repository's name · {{FIRST_READ}} the page a newcomer opens first ·
@@ -34,7 +61,7 @@
 
 ## Body
 
-<!-- The body's blocks, in order. -->
+<!-- The body's blocks, in order. Where each part lives is a grid of doors and Who reads it is facts, because their form is the point; the opening is free. -->
 
 ### Opening
 

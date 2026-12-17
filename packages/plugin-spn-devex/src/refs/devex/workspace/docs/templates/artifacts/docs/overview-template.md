@@ -2,6 +2,35 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "DOCS_TOPIC"
+  ],
+  "head": "TOPIC",
+  "rail": true,
+  "sections": [
+    {
+      "heading": null,
+      "required": true
+    },
+    {
+      "repeat": {
+        "min": 1,
+        "max": null
+      },
+      "heading": {
+        "pattern": null,
+        "from": "one construct of the path, in reading order"
+      },
+      "divide": {
+        "one": "one construct: what it is in one or two sentences, linking its page",
+        "split": "never; a construct that needs more than two sentences has its own page, which the section links",
+        "merge": "when two constructs are one idea to a newcomer, they share one heading",
+        "order": "the order a newcomer needs them, which the concept's How to read it gives"
+      }
+    }
+  ]
+} -->
 <!-- AN OVERVIEW PAGE: one reading path, a domain's or a journey's, in reading order, at its category's
      address. One overview to a category folder. Read this outline, collect, then write
      content/<code>/pages/<category>/overview.md, a TOPIC page; gen builds it as the category's OVERVIEW.
@@ -48,4 +77,5 @@
 <!-- Heading: one level-2 heading (`##`) per {{TOPIC}}, its name, in reading order. From: each construct. Blocks:
      under each, a paragraph of one or two sentences of what it is, linking its page; a `dg` fence
      where the constructs form a shape; a `<details>` block where a topic has parts a reader opens
-     one at a time. Reader gets: the whole path in one read. -->
+     one at a time. Divide: one heading is one construct and never splits, because a longer account is the construct's own page; two constructs a newcomer takes as one idea share a heading; the order is the concept's reading order.
+     Reader gets: the whole path in one read. -->
