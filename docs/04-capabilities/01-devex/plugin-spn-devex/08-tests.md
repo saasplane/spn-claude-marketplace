@@ -12,15 +12,15 @@ Twenty suites drive the real scripts as processes, feeding each one an event on 
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The runner | `packages/plugin-spn-devex/tests/run.mjs` | walks the tree for `t-*.mjs`, runs each, and reports per suite |
-| The shared harness | `packages/plugin-spn-devex/tests/helpers/harness.mjs` | the plugin root, the fixture builder, and the one-case assertion |
-| The fixture builder | `packages/plugin-spn-devex/tests/helpers/fixture.mjs` | a repository shaped on disk for a case to run against |
-| Checks | `packages/plugin-spn-devex/tests/unit/scripts/checks/` | one suite per file under `src/scripts/checks/` |
-| Loop events | `packages/plugin-spn-devex/tests/unit/scripts/events/` | the dispatcher, the orientation screen, the close, the stop |
-| Commands | `packages/plugin-spn-devex/tests/unit/scripts/commands/` | one folder per `<group>`, one suite per action, plus `t-cli.mjs` for the dispatcher itself |
-| Libraries | `packages/plugin-spn-devex/tests/unit/scripts/lib/` | the shared computations a command and a check both read |
-| The corpus-shape suite | `packages/plugin-spn-devex/tests/unit/scripts/t-seats.mjs` | a whole-tree property rather than one file's behaviour |
-| What fills a row from a run | `packages/plugin-spn-devex/src/scripts/commands/behaviours/stamp.ts` | reads the file of the run it is told to read, `tests/.output/unit/runs/<run>.json`, and writes the two cells a run owns into each row a case's title names |
+| The runner | `tests/run.mjs` | walks the tree for `t-*.mjs`, runs each, and reports per suite |
+| The shared harness | `tests/helpers/harness.mjs` | the plugin root, the fixture builder, and the one-case assertion |
+| The fixture builder | `tests/helpers/fixture.mjs` | a repository shaped on disk for a case to run against |
+| Checks | `tests/unit/scripts/checks/` | one suite per file under `src/scripts/checks/` |
+| Loop events | `tests/unit/scripts/events/` | the dispatcher, the orientation screen, the close, the stop |
+| Commands | `tests/unit/scripts/commands/` | one folder per `<group>`, one suite per action, plus `t-cli.mjs` for the dispatcher itself |
+| Libraries | `tests/unit/scripts/lib/` | the shared computations a command and a check both read |
+| The corpus-shape suite | `tests/unit/scripts/t-seats.mjs` | a whole-tree property rather than one file's behaviour |
+| What fills a row from a run | `src/scripts/commands/behaviours/stamp.ts` | reads the file of the run it is told to read, `tests/.output/unit/runs/<run>.json`, and writes the two cells a run owns into each row a case's title names |
 
 ## Follows the pattern
 

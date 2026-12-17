@@ -1,88 +1,55 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § Reports and templates
-//           docs/02-constructs/01-devex/05-workspace/05-docs-pages.md
+// RESTATES: spn-foundation docs/02-constructs/01-devex/01-lifecycle/06-measure.md
+//           docs/02-constructs/02-support/05-analytics/05-measures.md
 // The chapters are the source of truth; a rule change is edited there first, then here, in the same change.
+// Decided shape: workstream 042-restructure N025, work/s173-final.md § Measuring and storing and § Contracts.
 //
-// Measure a report again and write its numbers into its page file.
+// Measure every repo of the workspace's products and append the run to the workspace's data.
 //
-//     spn-devex report refresh check <page>     print each number a write would put on the page, beside the one the page holds
-//     spn-devex report refresh write <page>     write them
+//     spn-devex report refresh check [--repo <repo>]     print the lines a write would append
+//     spn-devex report refresh write [--repo <repo>]     append them
 //
-// A SUBJECT WITH TWO ACTIONS, EACH TAKING ONE PAGE FILE. The page is a REPORT page of a reports site,
-// `<site>/pages/reports/<type>.page.json`. Both actions measure the repository the page sits in and
-// work out the same page; `write` is the one that saves it.
+// RUN FROM THE WORKSPACE REPO, and nowhere else. It reads the product map from each product page under
+// `docs/02-constructs/01-products/` (a file, or a folder's `README.md`): the Repository column of its
+// `## Realized by` table, the first row being the lead repo. Each repo is a sibling folder of the workspace.
+// For each repo it measures the families it can reach (coverage, tests) and lists the rest in `skipped`;
+// a family it cannot measure is never guessed.
 //
-// WHERE A NUMBER LIVES. A number in a FACTS block (`x / y (z%)`, or a bare count) and in a TABLE (a
-// cell, and the cell of the `foot`) is written in the page file. A measure an ANALYTICS block draws is
-// written in the site's answers file, `<site>/data/analytics/<type>.answers.json`; the block is the
-// arrangement and the answers file is the data. The digest is the LIST item `Digest: sha256:<hex>`
-// under `### Measure again`; a page without one reads as not current, and the item is added.
-// `measuredAt` and the sentence `Measured <Month D, YYYY>.` that ends `description` are the only
-// other things written.
-//
-// It writes numbers and never a sentence, and it names each row it could not place; the capability
-// chapter "Scripts in spn-devex", § A report's numbers are measured again by a command, says what it
-// refreshes and what it refuses.
+// `write` appends one `SPDevExReportRun` JSON line per family to
+// `content/reports/data/devex/runs/<repo>/DVX.<FAMILY>.jsonl` and one audit line to `.../runs/audit.jsonl`.
+// Data is append-only and private: the developer's commit puts the lines in the workspace repo, never this
+// command. It never edits a page file and never writes a number into one.
 
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, relative } from "node:path";
-import { type Action, REQUIRED, onePath, readWords, repositoryOf, scopeOf } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { type Action, VALUE, readWords, repositoryOf, UsageFault } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { constructsDir, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { withOffset } from "../../lib/clock.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
 import { foundationAbsence as coverageAbsence, levelRows, measure as measureCoverage } from "../coverage/measure.ts";
 
-export const describe = "measure a coverage or a tests report again and write the numbers into its page file";
+export const describe = "measure the repos of the workspace's products and append the run lines to the workspace's data";
 
-/** The report types one measuring command covers, and the ones several commands and a reading cover. */
-const REFRESHED = ["COVERAGE", "TESTS"];
-const READ_BY_HAND = ["AUDIT", "CODE", "DOCS"];
+/** The five families of a run, and the ones this command can measure today. */
+const FAMILIES = ["COVERAGE", "TESTS", "AUDIT", "CODE", "DOCS"] as const;
+type Family = (typeof FAMILIES)[number];
+const MEASURED: Family[] = ["COVERAGE", "TESTS"];
 
-/** The statuses a tests report counts, in the order its tiles and its legend carry them. */
+/** The statuses a tests report counts. */
 const STATUSES = ["SUCCESS", "FAILED", "PENDING", "PLANNED"] as const;
 
-/** A column whose number above 0 is a gap, and the one whose number above 0 is a failure. */
-const GAP_COLUMNS = new Set(["PENDING", "PLANNED", "Not written", "Not built", "Not proved"]);
-const FAIL_COLUMNS = new Set(["FAILED"]);
-
-/** The counts of one table row, by column heading. `null` is a column that does not apply to the row. */
 type Counts = Record<string, number | null>;
-
-/** One measured row of a Findings table: what the output calls it, how a page row is known to be it, and its counts. */
 type MeasuredRow = { label: string; matches: (name: string, second: string) => boolean; counts: Counts };
-
-/** Everything a measurement gives the page, in the page's own terms. */
 type Numbers = {
   digest: string;
-  /** `undefined` where the report type carries no `measuredAt`; `null` where no run is stamped. */
   measuredAt: string | null | undefined;
   tiles: Array<{ label: string; count: number; of: number | null }>;
   states: Array<{ label: string; count: number }>;
   tables: Array<{ heading: string; rows: MeasuredRow[]; total: Counts }>;
-  /** The metrics of the site's answers file, by metric code. */
   answers: Record<string, number>;
 };
-
-/** A block of a page file, as far as this command reads it. */
-type Block = Record<string, any>;
-
-// ---------------------------------------------------------------------------- reading the page
-
-/** The text a reader sees in a cell: its words without the code marks. */
-const shown = (text: string): string => text.replace(/`/g, "").replace(/\s+/g, " ").trim();
-
-/** A count as a report writes it: `1,084`. */
-const written = (count: number): string => count.toLocaleString("en-US");
-
-/** The blocks of a heading's section: from the block after it to the next heading of its level or above. */
-function sectionBlocks(blocks: Block[], title: string, level: number): Block[] {
-  const at = blocks.findIndex((block) => block.mtype === "HEADING" && block.level === level && shown(block.text) === title);
-  if (at < 0) return [];
-  const out: Block[] = [];
-  for (const block of blocks.slice(at + 1)) {
-    if (block.mtype === "HEADING" && block.level <= level) break;
-    out.push(block);
-  }
-  return out;
-}
 
 // ---------------------------------------------------------------------------- the measurements
 
@@ -213,292 +180,187 @@ function totalOf(rows: MeasuredRow[]): Counts {
   }
   return total;
 }
-// ---------------------------------------------------------------------------- writing the page
+// ---------------------------------------------------------------------------- the run line
 
-/** One number a pass puts on the page: where it sits, what the page holds there, and what the measurement gives. */
-type Change = { where: string; holds: string; writes: string };
-
-/** What one pass over the page wrote, each number it placed, and what it could not place. */
-type Written = { placed: number; unplaced: string[]; changes: Change[] };
-
-/** A share as a tile writes it: whole, never `100%` short of the whole and never `0%` above nothing. */
-const shareOf = (count: number, of: number): string => {
-  if (of === 0 || count === 0) return "0%";
-  if (count === of) return "100%";
-  const share = (count / of) * 100;
-  return share < 1 ? "<1%" : `${Math.min(99, Math.round(share))}%`;
+type Row = { metricCode: string; value: number; dimensions: Record<string, string> };
+type Rec = { id: string; groupCode: string; severity: string; decider: string; dimensions: Record<string, string>; item: unknown };
+/** SPDataItem: id and title, every other field null (support-contract-ts data/item.ts). */
+type Item = { id: string; title: string; description: null; media: null; eyebrow: null; titleParts: null; descriptionParts: null; titleFacts: []; facts: []; factsPlacement: null; mediaPlacement: null; mediaAlign: null; factsDisplay: null };
+const item = (id: string, title: string): Item => ({ id, title, description: null, media: null, eyebrow: null, titleParts: null, descriptionParts: null, titleFacts: [], facts: [], factsPlacement: null, mediaPlacement: null, mediaAlign: null, factsDisplay: null });
+type Run = {
+  reportType: Family; repo: string; commit: string; branch: string; measuredAt: string; teamsDigest: string;
+  counting: Record<string, string>; caller: string; partial: boolean; rows: Row[]; records: Rec[];
+  commands: string[]; scope: string; skipped: Item[];
 };
 
-/** The metric of the answers file that carries each tile's count. */
-const TILE_METRICS: Record<string, string> = { Written: "written", Built: "built", Proved: "proved", "Not written": "builtNotStated" };
+/** A record holds a rule, a location and a severity, never a value: anything else is refused. */
+const RECORD_KEYS = new Set(["id", "groupCode", "severity", "decider", "dimensions", "item"]);
+function refuseValues(records: Rec[]): void {
+  for (const record of records) {
+    const extra = Object.keys(record).filter((key) => !RECORD_KEYS.has(key));
+    if (extra.length > 0) throw new UsageFault(`refuses a record carrying ${extra.join(", ")}: a record holds a rule, a location and a severity, never a value.`);
+  }
+}
 
-/**
- * The FACTS blocks: a fact whose words hold `x / y (z%)` is a tile, and one that holds a bare count
- * is a state of the breakdown. A tile takes its count, its total and its share; a state its count.
- */
-function writeFacts(blocks: Block[], numbers: Numbers): Written & { seen: Set<string> } {
-  const unplaced: string[] = [];
-  const changes: Change[] = [];
-  const seen = new Set<string>();
-  let placed = 0;
-  for (const block of blocks) {
-    if (block.mtype !== "FACTS") continue;
-    for (const fact of block.facts as Block[]) {
-      const label = shown(String(fact.label ?? ""));
-      const asTile = /\//.test(String(fact.text));
-      const tile = numbers.tiles.find((one) => one.label === label);
-      const state = numbers.states.find((one) => one.label === label);
-      const measured = asTile ? tile : (state ?? tile);
-      if (measured === undefined) {
-        unplaced.push(`the ${asTile ? "tile" : "count"} \`${label}\` is on the page, and the measurement returns no such count`);
-        continue;
-      }
-      const count = measured.count;
-      const of: number | null = "of" in measured ? (measured.of as number | null) : null;
-      const text = asTile && of !== null ? `${written(count)} / ${written(of)} (${shareOf(count, of)})` : written(count);
-      const where = `${asTile ? "tile" : "breakdown"} ${label}`;
-      changes.push({ where: where, holds: String(fact.text), writes: text });
-      seen.add(where);
-      fact.text = text;
-      placed += 1;
+const digestOf = (value: unknown): string => `sha256:${createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 16)}`;
+const readJSON = (path: string): any => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } };
+const git = (root: string, ...args: string[]): string => { try { return execFileSync("git", ["-C", root, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
+
+/** The catalogue's metric whose field code is the code, or null. */
+const metricOf = (catalogue: any, code: string): any => (catalogue?.metrics ?? []).find((metric: any) => metric?.field?.code === code) ?? null;
+
+/** How one metric is counted: a short digest of its type, field code, aggregation, filter and unitCode. */
+const countingOf = (metric: any): string =>
+  digestOf({ type: metric.type ?? null, code: metric.field?.code ?? null, aggregation: metric.aggregation ?? null, filter: metric.filter ?? null, unitCode: metric.unitCode ?? null });
+
+/** The default branch of a repo: the remote's when it has one, the local one otherwise. Returns the ref to check out and its name. */
+function defaultBranch(root: string): { ref: string; name: string } | null {
+  if (git(root, "remote") !== "") {
+    let name = git(root, "symbolic-ref", "--short", "refs/remotes/origin/HEAD").replace(/^origin\//, "");
+    if (name === "") name = /ref: refs\/heads\/(\S+)\s+HEAD/.exec(git(root, "ls-remote", "--symref", "origin", "HEAD"))?.[1] ?? "";
+    if (name !== "" && git(root, "rev-parse", "--verify", `refs/remotes/origin/${name}`) !== "") return { ref: `refs/remotes/origin/${name}`, name };
+  }
+  for (const name of ["develop", "main", "master"]) if (git(root, "rev-parse", "--verify", `refs/heads/${name}`) !== "") return { ref: `refs/heads/${name}`, name };
+  return null;
+}
+
+/** Runs `use` in a detached worktree of the default branch's head, and removes the worktree even on failure. */
+function atDefaultHead<T>(root: string, use: (folder: string, commit: string, branch: string) => T): T | null {
+  const head = defaultBranch(root);
+  if (head === null) return null;
+  const folder = join(mkdtempSync(join(tmpdir(), "spn-refresh-")), "head");
+  execFileSync("git", ["-C", root, "worktree", "add", "--detach", folder, head.ref], { stdio: "ignore" });
+  try {
+    return use(folder, git(folder, "rev-parse", "HEAD"), head.name);
+  } finally {
+    try { execFileSync("git", ["-C", root, "worktree", "remove", "--force", folder], { stdio: "ignore" }); } catch { /* fall through */ }
+    rmSync(dirname(folder), { recursive: true, force: true });
+    try { execFileSync("git", ["-C", root, "worktree", "prune"], { stdio: "ignore" }); } catch { /* nothing to prune */ }
+  }
+}
+
+/** How a run tells the lead repo from the others: the product map, read from each product page. */
+function productRepos(workspace: string): string[] {
+  const base = join(constructsDir(docsOf(workspace)), "01-products");
+  if (!existsSync(base)) return [];
+  const repos: string[] = [];
+  for (const name of readdirSync(base).sort()) {
+    const full = join(base, name);
+    const page = statSync(full).isDirectory() ? join(full, "README.md") : full;
+    if (!/\.md$/.test(page) || name === "README.md" || !existsSync(page)) continue;
+    const lines = readFileSync(page, "utf8").split("\n");
+    const at = lines.findIndex((line) => /^## Realized by\s*$/.test(line));
+    if (at < 0) continue;
+    let column = -1;
+    for (const line of lines.slice(at + 1)) {
+      if (/^## /.test(line)) break;
+      if (!line.trim().startsWith("|")) continue;
+      const cells = line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
+      if (column < 0) { column = cells.findIndex((cell) => /^Repository$/i.test(cell)); continue; }
+      if (column < 0 || /^[-: ]+$/.test(cells[0])) continue;
+      const repo = /^\[([^\]]+)\]/.exec(cells[column] ?? "")?.[1] ?? (cells[column] ?? "").replace(/`/g, "");
+      if (repo && !repos.includes(repo)) repos.push(repo);
     }
   }
-  return { placed: placed, unplaced: unplaced, changes: changes, seen: seen };
+  return repos;
 }
 
-/** The mark a cell carries for a gap or a failure: one BADGE fact, in the warning or the error colour. */
-const MARKS = { Gap: "WARNING", Failure: "ERROR" } as const;
-const markOf = (label: keyof typeof MARKS): Block => ({
-  mtype: "BADGE", labelDisplay: "TOOLTIP", label: label, text: label, startIcon: null, endIcon: null,
-  color: MARKS[label], customColor: null, variant: null, shape: null, count: null, countLook: null,
-});
-
-/** One row with its count cells rewritten. A cell that holds a dash, and a column the counts do not name, stay as they are. */
-function writeRow(row: Block[], columns: string[], counts: Counts, where: string): { cells: number; changes: Change[] } {
-  let cells = 0;
-  const changes: Change[] = [];
-  row.forEach((cell, at) => {
-    const column = columns[at];
-    const count = column === undefined ? undefined : counts[column];
-    if (at === 0 || count === undefined || count === null || /^(?:—|–|-)$/.test(String(cell.text).trim())) return;
-    cells += 1;
-    changes.push({ where: `${where} · ${column}`, holds: String(cell.text), writes: written(count) });
-    cell.text = written(count);
-    // A gap above 0 and a failure above 0 are marked; a count that fell back to 0 loses its mark.
-    cell.facts = ((cell.facts ?? []) as Block[]).filter((fact) => !(fact.mtype === "BADGE" && (fact.label === "Gap" || fact.label === "Failure")));
-    if (FAIL_COLUMNS.has(column) && count > 0) cell.facts.push(markOf("Failure"));
-    else if (GAP_COLUMNS.has(column) && count > 0) cell.facts.push(markOf("Gap"));
-  });
-  return { cells: cells, changes: changes };
+/** The workspace a command was run from, or the refusal naming the workspace. */
+function workspaceOf(): string {
+  const here = repositoryOf(process.cwd());
+  if (here !== null && readJSON(join(here, "sprepo.json"))?.type === "WORKSPACE") return here;
+  let named = "the workspace repo (its `sprepo.json` declares the type `WORKSPACE`)";
+  if (here !== null) {
+    const sibling = readdirSync(dirname(here)).find((name) => readJSON(join(dirname(here), name, "sprepo.json"))?.type === "WORKSPACE");
+    if (sibling) named = `the workspace repo \`${sibling}\``;
+  }
+  throw new UsageFault(`runs from ${named} and nowhere else. Run it from there.`);
 }
 
-/** One Findings table, found by its heading: each row the measurement returns is written, and each row on one side alone is named. */
-function writeTable(blocks: Block[], table: Numbers["tables"][number]): Written {
-  // A table the page leaves out is missing only where the measurement has a row for it: a
-  // repository with no package carries a sentence under Packages, and no table.
-  const absent: Written = { placed: 0, unplaced: table.rows.length === 0 ? [] : [`the page has no \`${table.heading}\` table`], changes: [] };
-  const found = sectionBlocks(blocks, table.heading, 3).find((block) => block.mtype === "TABLE");
-  if (found === undefined) return absent;
-
-  const columns = (found.columns as Block[]).map((column) => shown(String(column.title)));
-  const unplaced: string[] = [];
-  const changes: Change[] = [];
-  const seen = new Set<MeasuredRow>();
-  let placed = 0;
-  for (const row of found.rows as Block[][]) {
-    const name = shown(String(row[0]?.text ?? ""));
-    const second = shown(String(row[0]?.description ?? ""));
-    const measured = table.rows.find((one) => !seen.has(one) && one.matches(name, second));
-    if (measured === undefined) {
-      unplaced.push(`${table.heading}: the row \`${name}\` is on the page, and the measurement returns no such row`);
-      continue;
+function measureRepo(root: string, repo: string, family: Family, catalogue: any, at: string, commit: string, branch: string, teamsDigest: string, caller: string, scope: string): Run {
+  const run: Run = { reportType: family, repo, commit, branch, measuredAt: at, teamsDigest, counting: {}, caller, partial: false, rows: [], records: [],
+    commands: [`spn-devex report refresh write --repo ${repo}`], scope, skipped: [] };
+  if (!MEASURED.includes(family)) { run.skipped.push(item(family, `the ${family.toLowerCase()} measure is not reachable by this command yet`)); return run; }
+  const absence = (family === "TESTS" ? testsAbsence(root) : coverageAbsence(root)) as { absence?: string } | null;
+  if (absence !== null) { run.skipped.push(item(family, String(absence.absence ?? "nothing to measure here"))); return run; }
+  try {
+    const numbers = family === "TESTS" ? testsNumbers(root) : coverageNumbers(root);
+    const code = (label: string) => `DVX.${family}.${label.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}`;
+    const missing = new Set<string>();
+    const put = (label: string, value: number, dimensions: Record<string, string>) => {
+      const metric = metricOf(catalogue, code(label));
+      if (metric === null) { missing.add(code(label)); return; }
+      run.rows.push({ metricCode: metric.field.code, value, dimensions });
+      run.counting[metric.field.code] = countingOf(metric);
+    };
+    for (const tile of numbers.tiles) put(tile.label, tile.count, { REPO: repo });
+    for (const table of numbers.tables) {
+      if (table.heading !== "Apps" && table.heading !== "Packages") continue;
+      for (const row of table.rows)
+        for (const [column, count] of Object.entries(row.counts))
+          if (count !== null) put(column, count, { REPO: repo, NODE: `${table.heading.toLowerCase()}/${row.label}` });
     }
-    seen.add(measured);
-    const wrote = writeRow(row, columns, measured.counts, `${table.heading} · ${name}`);
-    placed += wrote.cells;
-    changes.push(...wrote.changes);
+    for (const code of missing) run.skipped.push(item(code, `the catalogue holds no metric ${code}, so it is not written`));
+  } catch (error) {
+    run.partial = true;
+    run.skipped.push(item(family, `the measure stopped: ${(error as Error).message}`));
   }
-  // The total is the table's foot, and each of its rows takes the table's total.
-  for (const row of (found.foot ?? []) as Block[][]) {
-    const wrote = writeRow(row, columns, table.total, `${table.heading} · ${shown(String(row[0]?.text ?? ""))}`);
-    placed += wrote.cells;
-    changes.push(...wrote.changes);
-  }
-  for (const row of table.rows) {
-    if (seen.has(row)) continue;
-    const counts = Object.entries(row.counts).filter(([, count]) => count !== null).map(([column, count]) => `${column} ${written(count as number)}`).join(" · ");
-    unplaced.push(`${table.heading}: the page has no row for ${/\s/.test(row.label) ? row.label : `\`${row.label}\``} — ${counts}`);
-  }
-  return { placed: placed, unplaced: unplaced, changes: changes };
+  refuseValues(run.records);
+  return run;
 }
 
-/** The site's answers file: each scalar metric the measurement gives is written, and each one it does not give is named. */
-function writeAnswers(file: Block, values: Record<string, number>): Written & { codes: Set<string> } {
-  const unplaced: string[] = [];
-  const changes: Change[] = [];
-  const codes = new Set<string>();
-  const charts = new Set<string>();
-  let placed = 0;
-  for (const entry of (file.answers ?? []) as Block[]) {
-    for (const metric of (entry.answer?.metrics ?? []) as Block[]) {
-      const code = String(metric.metricCode ?? metric.code);
-      const held = metric.values?.values as number[] | undefined;
-      if (held === undefined || held.length !== 1) { charts.add(code); continue; }
-      if (!(code in values)) { unplaced.push(`the answers file holds \`${code}\`, and the measurement returns no such count`); continue; }
-      changes.push({ where: `answers ${code}`, holds: written(held[0]), writes: written(values[code]) });
-      metric.values.values = [values[code]];
-      codes.add(code);
-      placed += 1;
-    }
-  }
-  if (charts.size > 0) unplaced.push(`the answers file draws ${[...charts].map((code) => `\`${code}\``).join(", ")} as a chart or a list, which this command leaves as written`);
-  return { placed: placed, unplaced: unplaced, changes: changes, codes: codes };
-}
-
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-
-/** A date as the sentence that ends a description writes it: `December 9, 2026`. */
-function longDate(date: string): string {
-  const [year, month, day] = date.split("-").map(Number);
-  return `${MONTHS[month - 1]} ${day}, ${year}`;
-}
-
-const DIGEST_ITEM = /^Digest: (sha256:[0-9a-f]{16})$/;
-
-/** The list under `### Measure again`, and the item of it that holds the digest. */
-function digestOf(blocks: Block[]): { list: Block | null; item: Block | null; value: string | null } {
-  const list = sectionBlocks(blocks, "Measure again", 3).find((block) => block.mtype === "LIST") ?? null;
-  const item = list === null ? null : ((list.items as Block[]).find((one) => DIGEST_ITEM.test(String(one.text))) ?? null);
-  return { list: list, item: item, value: item === null ? null : DIGEST_ITEM.exec(String(item.text))![1] };
-}
-
-// ---------------------------------------------------------------------------- the command
-
-/** Prints why a page is not refreshed, and answers the exit code for a refusal. */
-const refused = (reason: string): number => { console.error(reason); return 1; };
-
-const readJSON = (path: string): Block | null => { try { return JSON.parse(readFileSync(path, "utf8")) as Block; } catch { return null; } };
-
-/** Both actions measure again and work out the page a write would save; `write` is the one that saves it. */
 function run(args: string[], write: boolean): number {
-  const words = readWords(args);
-  const path = onePath(scopeOf(words.paths, REQUIRED));
-  const named = words.paths[0];
-  if (!existsSync(path)) return refused(`${named}: no such page`);
-
-  const page = readJSON(path);
-  if (page === null || page.mtype !== "REPORT" || typeof page.body !== "object" || !Array.isArray(page.body?.blocks))
-    return refused(`${named}: not a report page — it must be a page file of the type \`REPORT\` with a body of blocks`);
-  const blocks = page.body.blocks as Block[];
-  const type = String(page.reportType ?? "");
-  if (READ_BY_HAND.includes(type)) {
-    const name = type.toLowerCase();
-    return refused(`${named}: ${name === "audit" ? "an" : "a"} \`${name}\` report is not refreshed by a command. It is measured by several commands and a reading, ` +
-      `so the \`report\` skill writes it again. This command refreshes a \`coverage\` report and a \`tests\` report.`);
+  const words = readWords(args, { repo: VALUE });
+  if (words.paths.length > 0) throw new UsageFault("takes no path; it runs from the workspace and reads the product map.");
+  const workspace = workspaceOf();
+  // The organization model (S181): the catalogue, the teams and each product's repositories sit in data/company/.
+  const company = join(workspace, "data", "company");
+  const catalogue = readJSON(join(company, "catalogue.data.json"));
+  const productsDir = join(company, "products");
+  const products = existsSync(productsDir)
+    ? readdirSync(productsDir).filter((name) => name.endsWith(".data.json") && !name.endsWith(".catalogue.data.json")).sort()
+        .map((name) => { const product = readJSON(join(productsDir, name)); return { code: product?.code ?? null, repos: product?.repos ?? [] }; })
+    : [];
+  // A run line is read for the teams and products as they stood when it was measured; the digest says which.
+  const teamsDigest = digestOf({ teams: readJSON(join(company, "teams.data.json"))?.teams ?? [], products });
+  const map = productRepos(workspace);
+  const named = words.value("repo");
+  if (named !== null && !map.includes(named)) { console.error(`${named}: no product page names this repo in its \`## Realized by\` table`); return 1; }
+  const repos = named === null ? map : [named];
+  const at = withOffset(new Date());
+  const caller = git(workspace, "config", "user.name") || process.env.USER || "unknown";
+  const lines: Array<{ file: string; line: unknown }> = [];
+  const runs = join(workspace, "content", "reports", "data", "devex", "runs");
+  const measured: string[] = [];
+  for (const repo of repos) {
+    const root = resolve(dirname(workspace), repo);
+    if (!existsSync(join(root, "sprepo.json"))) { console.log(`! ${repo}: no sibling checkout at ${root}, so it is not measured`); continue; }
+    const made = atDefaultHead(root, (folder, commit, branch) =>
+      FAMILIES.map((family) => ({ file: join(runs, repo, `DVX.${family}.jsonl`), line: measureRepo(folder, repo, family, catalogue, at, commit, branch, teamsDigest, caller, repo) })));
+    if (made === null) { console.log(`! ${repo}: no default branch found, so it is not measured`); continue; }
+    measured.push(repo);
+    lines.push(...made);
   }
-  if (!REFRESHED.includes(type))
-    return refused(`${named}: the page's \`reportType\` reads \`${type}\`, and this command refreshes ${REFRESHED.map((one) => `\`${one}\``).join(" and ")}`);
-
-  const root = repositoryOf(path);
-  if (root === null) return refused(`${named}: no \`sprepo.json\` at or above the page, so there is no repository to measure`);
-  const absence = (type === "TESTS" ? testsAbsence(root) : coverageAbsence(root)) as { absence?: string } | null;
-  if (absence !== null) return refused(`${named}: ${absence.absence}`);
-
-  const held = digestOf(blocks);
-  if (held.list === null)
-    return refused(`${named}: the page has no list under \`### Measure again\`, so the digest has nowhere to go. Write that list from the \`report\` skill first.`);
-
-  const numbers = type === "TESTS" ? testsNumbers(root) : coverageNumbers(root);
-  const where = relative(process.cwd(), path) || named;
-  if (held.value === numbers.digest) {
-    console.log(`current  ${where} — its digest ${numbers.digest} is the measurement's, so ${write ? "nothing is written" : "a write would change nothing"}`);
-    return 0;
+  if (measured.length === 0) { console.error("no repo was measured"); return 1; }
+  lines.push({ file: join(runs, "audit.jsonl"), line: { caller, at, repos: measured, command: `report refresh ${write ? "write" : "check"}` } });
+  console.log(`${write ? "appending" : "would append"} ${lines.length} line(s) under ${runs}`);
+  for (const one of lines) {
+    console.log(`  ${one.file.slice(runs.length + 1)}: ${JSON.stringify(one.line)}`);
+    if (write) { mkdirSync(dirname(one.file), { recursive: true }); appendFileSync(one.file, `${JSON.stringify(one.line)}\n`, "utf8"); }
   }
-
-  // The numbers, one kind of place at a time.
-  const unplaced: string[] = [];
-  const facts = writeFacts(blocks, numbers);
-  unplaced.push(...facts.unplaced);
-  const changes: Change[] = [...facts.changes];
-  let cells = 0;
-  let tables = 0;
-  for (const table of numbers.tables) {
-    const wrote = writeTable(blocks, table);
-    cells += wrote.placed;
-    if (wrote.placed > 0) tables += 1;
-    unplaced.push(...wrote.unplaced);
-    changes.push(...wrote.changes);
-  }
-
-  // The measure an ANALYTICS block draws is in the site's answers file, which is data apart from the page.
-  const answersPath = join(dirname(dirname(dirname(path))), "data", "analytics", `${type.toLowerCase()}.answers.json`);
-  const drawn = blocks.some((block) => block.mtype === "ANALYTICS");
-  let answers: Block | null = null;
-  let answered: ReturnType<typeof writeAnswers> | null = null;
-  if (drawn) {
-    answers = readJSON(answersPath);
-    if (answers === null) unplaced.push(`the page draws a measure from \`${relative(process.cwd(), answersPath)}\`, and that file could not be read`);
-    else { answered = writeAnswers(answers, numbers.answers); unplaced.push(...answered.unplaced); changes.push(...answered.changes); }
-  }
-  const placedTiles = new Set<string>(facts.seen);
-  for (const [label, code] of Object.entries(TILE_METRICS)) if (answered?.codes.has(code)) placedTiles.add(`tile ${label}`);
-  for (const tile of numbers.tiles) {
-    if (!placedTiles.has(`tile ${tile.label}`) && !placedTiles.has(`breakdown ${tile.label}`))
-      unplaced.push(`the page has no tile \`${tile.label}\` — ${written(tile.count)}${tile.of === null ? "" : ` of ${written(tile.of)}`}`);
-  }
-  if (type === "TESTS") {
-    for (const state of numbers.states)
-      if (!placedTiles.has(`breakdown ${state.label}`)) unplaced.push(`the page has no count for the state \`${state.label}\` — ${written(state.count)}`);
-  }
-
-  // The digest, `measuredAt` and the sentence that ends the description.
-  const today = withOffset(new Date()).slice(0, 10);
-  const oldMeasuredAt = typeof page.measuredAt === "string" ? page.measuredAt : null;
-  const measuredAt = numbers.measuredAt === undefined ? today : numbers.measuredAt === null ? null : numbers.measuredAt.slice(0, 10);
-  if (numbers.measuredAt === null) unplaced.push("no run is stamped, so `measuredAt` is null — Measured says so in its Scope sentence");
-
-  if (!write) {
-    // Each number a write would put on the page, beside the number the page holds there.
-    const differ = changes.filter((one) => one.holds !== one.writes).length;
-    console.log(`would write  ${where} — the ${type.toLowerCase()} report of ${basename(root)}, measured again and not written`);
-    for (const one of changes) console.log(`  ${one.where}: ${one.writes}${one.holds === one.writes ? ", as the page holds" : ` — the page holds ${one.holds}`}`);
-    console.log(`  digest: ${numbers.digest} — the page holds ${held.value ?? "none"}`);
-    console.log(`  measuredAt: ${measuredAt ?? "null, because no run is stamped"} — the page holds ${oldMeasuredAt ?? "none"}`);
-    console.log(`  ${changes.length} number(s), and ${differ} of them differ from the page`);
-    for (const line of unplaced) console.log(`  ! ${line}`);
-    return 0;
-  }
-
-  const text = `Digest: ${numbers.digest}`;
-  if (held.item !== null) held.item.text = text;
-  else (held.list.items as Block[]).splice((held.list.items as Block[]).length > 0 ? 1 : 0, 0, { text: text, textParts: null, title: null, marker: null, blocks: [] });
-  page.measuredAt = measuredAt;
-  const sentence = `Measured ${longDate(measuredAt ?? today)}.`;
-  const description = String(page.description ?? "");
-  page.description = /\s*Measured [A-Za-z]+ \d{1,2}, \d{4}\.\s*$/.test(description)
-    ? description.replace(/\s*Measured [A-Za-z]+ \d{1,2}, \d{4}\.\s*$/, ` ${sentence}`).trimStart()
-    : `${description.trimEnd()} ${sentence}`.trimStart();
-
-  writeFileSync(path, `${JSON.stringify(page, null, 2)}\n`, "utf8");
-  if (answers !== null && answered !== null && answered.placed > 0) writeFileSync(answersPath, `${JSON.stringify(answers, null, 2)}\n`, "utf8");
-  console.log(`wrote    ${where} — the ${type.toLowerCase()} report of ${basename(root)}, measured again`);
-  console.log(`  ${facts.placed} fact(s) · ${answered?.placed ?? 0} answer(s) · ${cells} cell(s) in ${tables} table(s) · digest ${numbers.digest}`);
-  console.log(`  measuredAt ${measuredAt ?? "null: no run is stamped"}`);
-  for (const line of unplaced) console.log(`  ! ${line}`);
-  console.log("  left to the agent: the verdict, the terms line, the breakdown's title, Top gaps, Records and Recommendations, " +
-    "each read against the new numbers.");
+  if (write) console.log("  appended; the developer's commit puts the lines in the workspace repo");
   return 0;
 }
 
 export const actions: Record<string, Action> = {
   check: {
-    describe: "measure a coverage or a tests report again and print each number a write would put on its page file, beside the one the page holds",
-    usage: "<page>",
+    describe: "print the run lines a write would append for the repos of the workspace's products",
+    usage: "[--repo <repo>]",
     run: (args) => run(args, false),
   },
   write: {
-    describe: "measure a coverage or a tests report again and write the numbers into its page file",
-    usage: "<page>",
+    describe: "measure the repos of the workspace's products and append one run line per family, and one audit line",
+    usage: "[--repo <repo>]",
     run: (args) => run(args, true),
   },
 };

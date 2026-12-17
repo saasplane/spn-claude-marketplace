@@ -12,15 +12,15 @@ A partner holding this plugin has no checkout of the foundation book beside it, 
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| How the folder is arranged | `packages/plugin-spn-apps/src/refs/README.md` | one folder per book domain, and what a group and a file under it mean |
-| What a node is | `packages/plugin-spn-apps/src/refs/support/apps/` | shape, packages, modules, resources, apps, tests, comments, the agent surface and what it ships |
-| The platform a partner adopts | `packages/plugin-spn-apps/src/refs/platform/core/` | tenancy, identity, surfaces, data and trust, lifecycle |
-| The modules that ship | `packages/plugin-spn-apps/src/refs/platform/modules/` | one entry per module, so the folder listing is the list |
-| What a stack is allowed to be | `packages/plugin-spn-apps/src/refs/support/apps/providers/README.md` | read before adding a second stack, and before assuming a tool can work out which one it is in |
-| What this stack does | `packages/plugin-spn-apps/src/refs/support/apps/providers/ts/` | a face plus the numbered entries, from kinds through conformance |
-| The generated table | `packages/plugin-spn-apps/src/refs/support/apps/providers/ts/14-libraries.md` | the published packages a node may depend on, written by a command |
-| The command that writes it | `packages/plugin-spn-apps/src/scripts/commands/library/catalogue.ts` | produces the generated table; re-running it is how a reader checks the file |
-| A stamp | the `spn:restates` block at the top of `packages/plugin-spn-apps/src/refs/support/apps/shape.md` | each chapter restated, and the hash last read from it |
+| How the folder is arranged | `src/refs/README.md` | one folder per book domain, and what a group and a file under it mean |
+| What a node is | `src/refs/support/apps/` | shape, packages, modules, resources, apps, tests, comments, the agent surface and what it ships |
+| The platform a partner adopts | `src/refs/platform/core/` | tenancy, identity, surfaces, data and trust, lifecycle |
+| The modules that ship | `src/refs/platform/modules/` | one entry per module, so the folder listing is the list |
+| What a stack is allowed to be | `src/refs/support/apps/providers/README.md` | read before adding a second stack, and before assuming a tool can work out which one it is in |
+| What this stack does | `src/refs/support/apps/providers/ts/` | a face plus the numbered entries, from kinds through conformance |
+| The generated table | `src/refs/support/apps/providers/ts/14-libraries.md` | the published packages a node may depend on, written by a command |
+| The command that writes it | `src/scripts/commands/library/catalogue.ts` | produces the generated table; re-running it is how a reader checks the file |
+| A stamp | the `spn:restates` block at the top of `src/refs/support/apps/shape.md` | each chapter restated, and the hash last read from it |
 
 ## Follows the pattern
 

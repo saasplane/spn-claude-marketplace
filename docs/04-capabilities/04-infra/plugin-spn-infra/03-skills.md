@@ -12,14 +12,14 @@ The folders under `packages/plugin-spn-infra/src/skills/` are `new`, `implement`
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| Standing a node up | `packages/plugin-spn-infra/src/skills/new/SKILL.md` | which node type, where it goes, and what its manifest must carry |
-| What the estate is | `packages/plugin-spn-infra/src/skills/implement/SKILL.md` | locating the node, then an environment, a grant row, a module row, a region, a schema, a size, a hosting, a trigger |
-| Reading a plan | `packages/plugin-spn-infra/src/skills/review/SKILL.md` | what a plan must name and what it must never contain, before any approval, and a declaration read as one line per choice |
-| Running a layer | `packages/plugin-spn-infra/src/skills/run/SKILL.md` | bringing a layer up or down, and reading what is standing |
-| Proving it | `packages/plugin-spn-infra/src/skills/verify/SKILL.md` | what the validate and test commands prove, and what a green run does not |
-| Authoring a module | `packages/plugin-spn-infra/src/skills/implement/SKILL.md` | scaffold, renderings, the path locator, proving, releasing, the pin flip |
-| Publishing | `packages/plugin-spn-infra/src/skills/release/SKILL.md` | the version edit, the release command, the registry pair or the machine store |
-| The vocabulary they use | `packages/plugin-spn-infra/src/refs/support/infra/` | the manifests, the layers and doors, the naming grammar, and the laws |
+| Standing a node up | `src/skills/new/SKILL.md` | which node type, where it goes, and what its manifest must carry |
+| What the estate is | `src/skills/implement/SKILL.md` | locating the node, then an environment, a grant row, a module row, a region, a schema, a size, a hosting, a trigger |
+| Reading a plan | `src/skills/review/SKILL.md` | what a plan must name and what it must never contain, before any approval, and a declaration read as one line per choice |
+| Running a layer | `src/skills/run/SKILL.md` | bringing a layer up or down, and reading what is standing |
+| Proving it | `src/skills/verify/SKILL.md` | what the validate and test commands prove, and what a green run does not |
+| Authoring a module | `src/skills/implement/SKILL.md` | scaffold, renderings, the path locator, proving, releasing, the pin flip |
+| Publishing | `src/skills/release/SKILL.md` | the version edit, the release command, the registry pair or the machine store |
+| The vocabulary they use | `src/refs/support/infra/` | the manifests, the layers and doors, the naming grammar, and the laws |
 
 ## Follows the pattern
 

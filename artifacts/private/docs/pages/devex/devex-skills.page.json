@@ -2,12 +2,19 @@
   "code": "DEVEX_SKILLS",
   "slug": "skills",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Skills",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Skills",
-  "description": "A skill is a named unit of work a session can be asked for — a folder holding a description that is matched against the work at hand, and the instructions that load only once that description matches.",
+  "description": "A skill only loads when the work in front of you actually matches it.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 7,
   "keywords": [
     "skill",
     "SKILL.md",
@@ -16,26 +23,21 @@
     "steps",
     "stage"
   ],
-  "subtitle": "A skill only loads when the work in front of you actually matches it.",
-  "readers": [
-    "Architect",
-    "Engineering leader"
-  ],
+  "summary": "A skill is a named unit of work a session can be asked for — a folder holding a description that is matched against the work at hand, and the instructions that load only once that description matches.",
   "lenses": [
     "ARCHITECT",
     "LEAD"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/04-skills.md",
-      "seen": "fe883fcd6bde93a1e170658362250510ea0e1416"
+      "seen": "0f09378f6dffd82720f7c03f6a53db80c68a489f"
     },
     {
       "path": "docs/03-behaviors/01-devex/04-skills.md",
-      "seen": "d91914da511651252e0496f0d6a4e842cfd3b2b9"
+      "seen": "a2205b16da896bea8c206795be60eb30781e0261"
     }
   ],
   "body": {
@@ -85,22 +87,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "a skill"
+              "text": "a skill",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-skill"
             },
             {
               "textParts": [
@@ -108,7 +113,9 @@
                   "mtype": "CODE",
                   "text": "SKILL.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -124,12 +131,17 @@
                   "mtype": "TEXT",
                   "text": ", named for its stage, holding the file a session loads"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the name"
+              "text": "the name",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-name"
             },
             {
               "textParts": [
@@ -137,15 +149,22 @@
                   "mtype": "CODE",
                   "text": "name"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the value a person types to ask for the skill directly, and the folder's own bare name"
+              "text": "the value a person types to ask for the skill directly, and the folder's own bare name",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the trigger"
+              "text": "the trigger",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-trigger"
             },
             {
               "textParts": [
@@ -153,26 +172,40 @@
                   "mtype": "CODE",
                   "text": "description"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the sentence matched against the work at hand, which decides whether the file is loaded at all"
+              "text": "the sentence matched against the work at hand, which decides whether the file is loaded at all",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the listing"
+              "text": "the listing",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-listing"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "every installed skill's name and description, one line each; this is what a session holds in full"
+              "text": "every installed skill's name and description, one line each; this is what a session holds in full",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a step"
+              "text": "a step",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-step"
             },
             {
               "textParts": [
@@ -180,24 +213,36 @@
                   "mtype": "CODE",
                   "text": "steps/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one file a skill's own instructions sequence, read only when they name it"
+              "text": "one file a skill's own instructions sequence, read only when they name it",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a mode"
+              "text": "a mode",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-mode"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "an argument a skill's description names, so one folder answers several close asks rather than two folders competing"
+              "text": "an argument a skill's description names, so one folder answers several close asks rather than two folders competing",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -267,7 +312,7 @@
             }
           ]
         },
-        "url": "assets/figures/devex_skills/fig-1.svg"
+        "url": "assets/figures/1c2e3f1644eaecf9.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -426,25 +471,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the frontmatter a skill declares, the matching, the step folder, and the mode argument"
+              "text": "the frontmatter a skill declares, the matching, the step folder, and the mode argument",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the list of skills a given world offers, and what each one does"
+              "text": "the list of skills a given world offers, and what each one does",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -475,15 +524,21 @@
                   "text": "the infra domain",
                   "href": "page:INFRA_OVERVIEW"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a skill carries steps and never a rule of its own"
+              "text": "that a skill carries steps and never a rule of its own",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "where the rule a skill carries actually lives"
+              "text": "where the rule a skill carries actually lives",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -492,15 +547,21 @@
                   "text": "Refs",
                   "href": "page:DEVEX_REFS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a skill is loaded and followed rather than executed"
+              "text": "that a skill is loaded and followed rather than executed",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a persona convened by name, which is selected the same way and is a different thing"
+              "text": "a persona convened by name, which is selected the same way and is a different thing",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -509,15 +570,21 @@
                   "text": "Agents",
                   "href": "page:DEVEX_AGENTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a concrete step belongs to the realization that changes it"
+              "text": "that a concrete step belongs to the realization that changes it",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the folder shape a realization contributes, and how a gate resolves into it"
+              "text": "the folder shape a realization contributes, and how a gate resolves into it",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -526,10 +593,13 @@
                   "text": "Providers",
                   "href": "page:DEVEX_PROVIDERS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -541,28 +611,34 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "the foundation's DevEx Skills construct"
+              "text": "the foundation's DevEx Skills construct",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a skill is a named unit of work, and its value spells the domain of the plugin that ships it"
+              "text": "a skill is a named unit of work, and its value spells the domain of the plugin that ships it",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -580,38 +656,67 @@
                   "mtype": "TEXT",
                   "text": " § When an edit becomes behaviour"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a skill edit is loadable only after an install and a fresh window"
+              "text": "a skill edit is loadable only after an install and a fresh window",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.UTILS.019"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a skill restates a chapter's steps and adds no rule of its own"
+              "text": "a skill restates a chapter's steps and adds no rule of its own",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.AGENT.025"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a folder per skill value and a value per folder, so the set a gate dispatches over is closed"
+              "text": "a folder per skill value and a value per folder, so the set a gate dispatches over is closed",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -620,457 +725,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "spn-devex restates check"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 17 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-devex behaviours",
-            "href": "/devex/behaviours#skills"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "ask for the same thing twice and get the same steps both times",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The ask matches one named walk rather than an improvisation invented fresh each time",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "pay nothing for a large skill on a turn that never needed it",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Only the listing is held in full; the file is read once a description matches",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "reach an instance-concrete step from a skill that is instance-free",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The skill resolves the repository's own claim and reads that realization's step file",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "ask a close variant and land in one folder rather than between two",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A mode is an argument the description names, and the description says which neighbour takes an adjacent ask",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "decide what something IS one agreed block at a time",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "An interactive skill asks, and runs no act on an answer nobody gave",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "never receive a report nobody asked for",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The reporting skill says in its own description that it is never run unasked",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "find the rule a skill carries stated somewhere a check can read",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A skill names the chapter or card holding the rule and states none of its own",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "ask in plain words and reach the skill written for it, without typing its name",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Every skill of the four plugins opens with its frontmatter, so the session is offered it; one that opens with anything else fails the suite",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "follow the ideate skill without a pointer that lands on nothing",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The ideate skill holds no pointer to a section its refs do not have, and no rule line that shows only its id",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "have patches start only when I ask for an arc or a preview",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The ideate skill writes no patch while a shape is discussed in chat, and writes the stack in order once an arc or a preview is asked for",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Web developer",
-              "facts": []
-            },
-            {
-              "text": "ask my agent to set up tests and get a setup written from the plugin's steps alone, with one wiring journey that goes green",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The setup names the version of the steps it came from, sits beside the app's "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "playwright.config.ts"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", and carries no case on a module's own rows; the steps name no "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "DMO_"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " setting and no platform host"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "be asked at most three shape questions with their reasons and have the repositories recommended from the answers before any is made",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The bootstrap skill asks how many teams will build, whether any team keeps its own repository, and whether infra material sits beside the estate, one at a time with the reason, and reads the recommendation back before any repository is made",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Developer",
-              "facts": []
-            },
-            {
-              "text": "have my agent show a worktree's app running beside the demo, with both links",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The run skill names "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "--override KEY=VALUE"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " over the one default env and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "--name <name>"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " for a second server, no longer forbids a worktree, never sets "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "APP_ENV"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " or passes a secret, runs a named service only after its three checks, never migrates, and hands over both addresses"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Developer",
-              "facts": []
-            },
-            {
-              "text": "be told by the scm and deliver skills that the agent reads a pull request's failed checks",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The scm and deliver skills say the agent reads a pull request's failed checks and proposes the fix",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Developer",
-              "facts": []
-            },
-            {
-              "text": "be told by the scm and deliver skills that the pipeline stays agent-free",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The scm and deliver skills say the pipeline stays agent-free",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Developer",
-              "facts": []
-            },
-            {
-              "text": "be told by the operate skill that declaring on-call in the estate is proposed",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The operate skill says declaring on-call in the estate is proposed, not done",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Developer",
-              "facts": []
-            },
-            {
-              "text": "be told by the operate skill what an alert names",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The operate skill says an alert names its dashboard, its runbook and the version it concerns",
-              "facts": []
-            }
-          ]
-        ]
+        "code": "spn-devex restates check",
+        "marks": []
       }
     ]
   }

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-spec-hash="530ca56613f25ec1" class="dl-svg" viewBox="0 0 928 364" role="img" aria-label="The tree is complete without Figma: the drawing steps are read only where the window can draw.">
+<style data-figure-style="docs">
+.dl-svg{--dlf-draw-accent:var(--draw-accent,#084a75);--dlf-draw-dash:var(--draw-dash,4 4);--dlf-draw-dash-color:var(--draw-dash-color,#5b6675);--dlf-draw-dot:var(--draw-dot,1 3);--dlf-draw-dot-color:var(--draw-dot-color,#c4d4de);--dlf-draw-dot-strong-color:var(--draw-dot-strong-color,#90aec1);--dlf-draw-edge:var(--draw-edge,#dfe0e2);--dlf-draw-font-mono:var(--draw-font-mono,ui-monospace, SFMono-Regular, Menlo, monospace);--dlf-draw-font-name:var(--draw-font-name,system-ui, -apple-system, 'Segoe UI', sans-serif);--dlf-draw-ground:var(--draw-ground,#ffffff);--dlf-draw-ink:var(--draw-ink,#1b2430);--dlf-draw-muted:var(--draw-muted,#5b6675);--dlf-draw-plate:var(--draw-plate,#f4f7f9);--dlf-draw-plate-edge:var(--draw-plate-edge,#c4d4de);--dlf-draw-plate-on:var(--draw-plate-on,#e1e9ee);--dlf-draw-rule:var(--draw-rule,#d5dae1);--dlf-draw-shadow:var(--draw-shadow,drop-shadow(0 1px 1px #1b24301f));--dlf-draw-stroke-detail:var(--draw-stroke-detail,0.75);--dlf-draw-stroke-focus:var(--draw-stroke-focus,1.25);--dlf-draw-stroke-line:var(--draw-stroke-line,1);--dlf-draw-text-detail:var(--draw-text-detail,10px);--dlf-draw-text-label:var(--draw-text-label,9.5px);--dlf-draw-text-name:var(--draw-text-name,12px);--dlf-draw-track-label:var(--draw-track-label,0.08em);--dlf-draw-warn:var(--draw-warn,#b42318);--dlf-draw-weight-detail:var(--draw-weight-detail,400);--dlf-draw-weight-label:var(--draw-weight-label,600);--dlf-draw-weight-name:var(--draw-weight-name,500);--dlf-draw-wire:var(--draw-wire,#bbbdc1);--sds-dash:var(--dlf-draw-dash);--sds-dash-color:var(--dlf-draw-dash-color);--sds-dot:var(--dlf-draw-dot);--sds-dot-color:var(--dlf-draw-dot-color);--sds-dot-strong:var(--dlf-draw-dot-strong-color);--sds-focus:var(--dlf-draw-accent);--sds-font-mono:var(--dlf-draw-font-mono);--sds-font-name:var(--dlf-draw-font-name);--sds-ground:var(--dlf-draw-ground);--sds-hair:var(--dlf-draw-plate-edge);--sds-ink:var(--dlf-draw-ink);--sds-muted:var(--dlf-draw-muted);--sds-plate:var(--dlf-draw-plate);--sds-plate-on:var(--dlf-draw-plate-on);--sds-rule:var(--dlf-draw-rule);--sds-shadow:var(--dlf-draw-shadow);--sds-stroke-detail:var(--dlf-draw-stroke-detail);--sds-stroke-focus:var(--dlf-draw-stroke-focus);--sds-stroke-line:var(--dlf-draw-stroke-line);--sds-text-detail:var(--dlf-draw-text-detail);--sds-text-label:var(--dlf-draw-text-label);--sds-text-name:var(--dlf-draw-text-name);--sds-tile-edge:var(--dlf-draw-edge);--sds-track-label:var(--dlf-draw-track-label);--sds-warn:var(--dlf-draw-warn);--sds-weight-detail:var(--dlf-draw-weight-detail);--sds-weight-label:var(--dlf-draw-weight-label);--sds-weight-name:var(--dlf-draw-weight-name);--sds-wire:var(--dlf-draw-wire);display:block;width:100%;height:auto;margin:0}
+@media (prefers-color-scheme:dark){.dl-svg{--dlf-draw-accent:var(--draw-accent,#7cc0ee);--dlf-draw-dash-color:var(--draw-dash-color,#a2abba);--dlf-draw-dot-color:var(--draw-dot-color,#3b586e);--dlf-draw-dot-strong-color:var(--draw-dot-strong-color,#4b728e);--dlf-draw-edge:var(--draw-edge,#2d3137);--dlf-draw-ground:var(--draw-ground,#151a22);--dlf-draw-ink:var(--draw-ink,#e8ecf2);--dlf-draw-muted:var(--draw-muted,#a2abba);--dlf-draw-plate:var(--draw-plate,#121922);--dlf-draw-plate-edge:var(--draw-plate-edge,#1d3547);--dlf-draw-plate-on:var(--draw-plate-on,#212e3a);--dlf-draw-rule:var(--draw-rule,#2c3441);--dlf-draw-shadow:var(--draw-shadow,none);--dlf-draw-warn:var(--draw-warn,#f08a80);--dlf-draw-wire:var(--draw-wire,#50545a)}}
+.dl-tile { fill: var(--sds-ground); stroke: var(--sds-tile-edge); stroke-width: var(--sds-stroke-line); }
+.dl-svg[data-motion='focus-steps'] [data-dl-step] { transition: opacity 0.2s ease; }
+.dl-wire { fill: none; stroke: var(--sds-wire); stroke-width: var(--sds-stroke-line); stroke-linecap: round; stroke-linejoin: round; }
+.dl-name { font-family: var(--sds-font-name); font-weight: var(--sds-weight-name); font-size: var(--sds-text-name); fill: var(--sds-ink); }
+.dl-detail, .dl-tag, .dl-legend-note { font-family: var(--sds-font-mono); font-weight: var(--sds-weight-detail); font-size: var(--sds-text-detail); fill: var(--sds-muted); }
+.dl-wlabel { font-family: var(--sds-font-mono); font-weight: var(--sds-weight-detail); font-size: var(--sds-text-detail); fill: var(--sds-muted); paint-order: stroke; stroke: var(--sds-ground); stroke-width: 5px; stroke-linejoin: round; }
+.dl-svg [data-dl-step] { transition: opacity 0.2s; }
+.dl-tile, .dl-tile-on, .dl-tile-warn, .dl-tile-st { filter: var(--sds-shadow); }
+.dl-svg * { --foreground: var(--sds-ink); --s-ink: var(--sds-ink); --card: var(--sds-ground); --primary: var(--sds-focus); --s-accent: var(--sds-focus); --muted-foreground: var(--sds-muted); --color-error-400: var(--sds-warn); --color-info-300: var(--sds-hair); }
+</style>
+  <rect class="dl-tile" x="332" y="16" width="264" height="64" rx="10"/>
+  <text class="dl-name" x="344" y="37">the ask</text>
+  <text class="dl-detail" x="344" y="52">design, lay out or draw a page, a screen</text>
+  <text class="dl-detail" x="344" y="67">or a flow</text>
+  <rect class="dl-tile" x="332" y="136" width="264" height="64" rx="10"/>
+  <text class="dl-name" x="344" y="157">the skill</text>
+  <text class="dl-detail" x="344" y="172">design — the order of decisions and the</text>
+  <text class="dl-detail" x="344" y="187">form of the result</text>
+  <rect class="dl-tile" x="172" y="284" width="264" height="64" rx="10"/>
+  <text class="dl-name" x="184" y="305">the refs</text>
+  <text class="dl-detail" x="184" y="320">standards, patterns and names, read</text>
+  <text class="dl-detail" x="184" y="335">where each decision needs them</text>
+  <rect class="dl-tile" x="492" y="284" width="264" height="64" rx="10"/>
+  <text class="dl-name" x="504" y="305">the steps</text>
+  <text class="dl-detail" x="504" y="320">draw and change-library, read only with</text>
+  <text class="dl-detail" x="504" y="335">the Figma connector</text>
+  <path class="dl-wire" d="M464 80 L464 136"/>
+  <path class="dl-wire" d="M464 200 L464 216 Q464 224 456 224 L312 224 Q304 224 304 232 L304 284"/>
+  <path class="dl-wire" d="M464 200 L464 216 Q464 224 472 224 L616 224 Q624 224 624 232 L624 284"/>
+  <text class="dl-wlabel" x="472" y="116">matched to</text>
+  <text class="dl-wlabel" x="312" y="260">reads</text>
+  <text class="dl-wlabel" x="632" y="260">reaches</text>
+</svg>

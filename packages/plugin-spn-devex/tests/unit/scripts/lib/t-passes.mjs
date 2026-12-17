@@ -11,12 +11,17 @@ const same = (label, got, expected) => {
   console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok ? "" : `\n        got ${JSON.stringify(got)}\n        expected ${JSON.stringify(expected)}`}`);
 };
 
-// The plugins' refs are read from this repository itself, wherever it is cloned: the place is the folder that holds the
-// repository (refRoots joins `spn-claude-marketplace/packages/...` under it), and no installed copy is read.
-const { dirname, resolve } = await import("node:path");
+// The plugins' refs are read from this repository itself, wherever it is cloned. `refRoots` looks for `<checkout>/spn-claude-marketplace/packages/...`,
+// so the test makes a checkout folder of its own holding a link of that name to this repository, whatever the repository's folder is called.
+// No installed copy is read.
+const { dirname, resolve, join } = await import("node:path");
 const { fileURLToPath } = await import("node:url");
+const { mkdtempSync, symlinkSync } = await import("node:fs");
+const { tmpdir } = await import("node:os");
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../../../../..");
-const places = { installed: null, checkout: dirname(repoRoot) };
+const checkout = mkdtempSync(join(tmpdir(), "t-passes-"));
+symlinkSync(repoRoot, join(checkout, "spn-claude-marketplace"));
+const places = { installed: null, checkout };
 const idsOf = (passes) => passes.map((pass) => pass.id);
 
 console.log("=== the APPS TS passes, in the preview's order");

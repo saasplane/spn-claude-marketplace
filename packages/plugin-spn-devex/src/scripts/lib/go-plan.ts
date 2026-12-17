@@ -35,13 +35,13 @@ export type ScopeSheet = { arc: string; sheet: Sheet; landed?: readonly string[]
 export const BOOK_REPO = "spn-foundation";
 /** One member repository of the workspace, read from its own files: its world, its stack, its nodes and the repositories it consumes. */
 export type WorkspaceRepo = {
-  repo: string; world: "FOUNDATION" | "APPS" | "INFRA" | "CLAUDE_MARKETPLACE" | "GENERAL" | null; stack: string | null;
+  repo: string; world: "FOUNDATION" | "APPS" | "INFRA" | "CLAUDE_MARKETPLACE" | "GENERAL" | "WORKSPACE" | null; stack: string | null;
   nodes: Array<{ folder: string; kind: string }>; consumes: Array<{ repo: string; because: string }>; unread: string | null;
 };
 /** The workspace map: the members, the order a repository follows every repository it consumes, and the members that cannot be placed. */
 export type WorkspaceMap = { repos: WorkspaceRepo[]; order: string[]; unplaced: string[] };
 
-const WORLDS = ["FOUNDATION", "APPS", "INFRA", "CLAUDE_MARKETPLACE", "GENERAL"] as const;
+const WORLDS = ["FOUNDATION", "APPS", "INFRA", "CLAUDE_MARKETPLACE", "GENERAL", "WORKSPACE"] as const;
 const jsonAt = (file: string): Record<string, any> | null => { try { return JSON.parse(readFileSync(file, "utf8")); } catch { return null; } };
 const foldersOf = (dir: string): string[] => { try { return readdirSync(dir, { withFileTypes: true }).filter((one) => one.isDirectory() && !one.name.startsWith(".") && one.name !== "node_modules").map((one) => one.name).sort(); } catch { return []; } };
 

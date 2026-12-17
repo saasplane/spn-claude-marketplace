@@ -177,7 +177,7 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 | `02-constructs/…/NN-x.md` | the construct page, with no Behaviors section: the domain's Behaviors entry in the menu holds its promises | Area › Domain › x |
 | `03-behaviors/<area>/<domain>/` | one *Behaviors* page for each domain, last in its menu: a section for each construct, and each promise drawn as an item | Area › Domain |
 | `releases/<version>.md` | one changelog page, built by `repo artifacts gen` | Changelog site |
-| `04-capabilities/`, `registers/` | not on a docs site: capabilities and registers are for building | none |
+| `04-capabilities/`, `registers/` | capability pages are on no docs site, they are for building; the Rules and Decisions pages are drawn from them, under Reference, by `repo artifacts gen`: the Rules page lists every rule id the book states with its weight and one line, grouped by area and domain, and the Decisions page lists every resolved row of `registers/decisions.md` | Reference › Rules, Decisions |
 
 **A promise is drawn as an item, and the item carries only what a reader needs.** The person is the item's eyebrow, the outcome is its title, and what the person sees is its description. A badge appears only when the promise is proved or refused. The promise's id is an anchor and never shows as text.
 

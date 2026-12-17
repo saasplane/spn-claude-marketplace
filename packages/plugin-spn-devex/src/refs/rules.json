@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "a305be1b"
+    "commit": "b7d65e1e"
   },
   "rules": [
     {
@@ -3998,6 +3998,63 @@
       ]
     },
     {
+      "id": "RULE.DEVEX.FUNCTION.118",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "`report refresh` runs from the workspace and appends one run line for each report type of each repository",
+      "chapter": "02-constructs/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Measuring from the workspace",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.119",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A run line is committed in the private workspace repository, append-only, and each run adds an audit line",
+      "chapter": "02-constructs/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Measuring from the workspace",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.120",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Freshness is by commit",
+      "chapter": "02-constructs/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Measuring from the workspace",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
       "id": "RULE.DEVEX.TEAM.001",
       "level": "MUST",
       "params": {
@@ -4232,9 +4289,9 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "The workspace repository's `sprepo.json` holds `deciders`, a list of an area and the people who decide it, and the person who ran `init` is the first decider of every area",
+      "sentence": "The workspace repository's `data/company/functions.data.json` seats the people who decide each function, by the `login` listed in `people.data.json`, and the person who ran `init` is seated on LEADERSHIP, PRODUCT and ENGINEERING",
       "chapter": "04-capabilities/01-devex/02-team/02-roles.md",
-      "heading": "The deciders are data in the workspace",
+      "heading": "The deciders are data in the organization model",
       "decision": null,
       "restated": [
         {
@@ -4251,7 +4308,7 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A card names its area, and the agent reads that area's decider from the workspace before it asks, where [RULE.DEVEX.TEAM.008](../../../02-constructs/01-devex/02-team/02-roles.md) says deciders are read",
+      "sentence": "A card names its area, and the agent reads that area's decider from the model before it asks, climbing the function tree toward LEADERSHIP, the product's seat first and then the organization's, where [RULE.DEVEX.TEAM.008](../../../02-constructs/01-devex/02-team/02-roles.md) says deciders are read",
       "chapter": "04-capabilities/01-devex/02-team/02-roles.md",
       "heading": "A card is routed by its area",
       "decision": null,
@@ -4311,6 +4368,44 @@
       "heading": "What a leader reads",
       "decision": null,
       "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.TEAM.021",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "Teams are declared once, in `data/company/teams.data.json`, and each repository has one owning team for a product",
+      "chapter": "02-constructs/01-devex/02-team/02-roles.md",
+      "heading": "Teams own repositories",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.TEAM.022",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A team answers who owns a repository, and GitHub access answers who may change it, and the two stay apart",
+      "chapter": "02-constructs/01-devex/02-team/02-roles.md",
+      "heading": "Teams own repositories",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.004",
@@ -5254,7 +5349,7 @@
       "class": "guidance",
       "sentence": null,
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "The four seats",
+      "heading": "The five seats",
       "decision": null,
       "restated": []
     },
@@ -5360,7 +5455,7 @@
       "class": "guidance",
       "sentence": null,
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "The four seats",
+      "heading": "The five seats",
       "decision": null,
       "restated": []
     },
@@ -5486,7 +5581,7 @@
       "class": "guidance",
       "sentence": "You never meet an absent seat",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "The four seats",
+      "heading": "The five seats",
       "decision": null,
       "restated": [
         {
@@ -15162,7 +15257,7 @@
       "class": "stated in a skill",
       "sentence": "A construct declares the contract it names, as code copied from the contract",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "The four seats",
+      "heading": "The five seats",
       "decision": null,
       "restated": [
         {
@@ -15184,7 +15279,7 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "A repository's world is one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA or CLAUDE_MARKETPLACE, and a workspace repository's config holds its organization and its deciders",
+      "sentence": "A repository's world is one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA or CLAUDE_MARKETPLACE, and a workspace repository's config holds its organization alone",
       "chapter": "04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
       "heading": "There are six worlds, and no catch-all",
       "decision": null,
@@ -16027,6 +16122,81 @@
       "heading": "What a site's search holds",
       "decision": null,
       "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.638",
+      "level": "MUST",
+      "params": {
+        "check": "doc-check"
+      },
+      "class": "checked",
+      "sentence": "A code fence holds its code in its body, and its view reads only that body",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+      "heading": "A code fence holds its code, and a view reads only that",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.639",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every report of every repository is a page of the workspace's reports site, and no repository keeps its own reports site",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "The workspace holds the reports and dashboards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.640",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A page is answered from raw rows, and a repository whose head has moved shows it",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "The workspace holds the reports and dashboards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.641",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A report page and a dashboard page are analytics pages",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "The workspace holds the reports and dashboards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "Where it lands, and how it is handed over"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
@@ -18815,6 +18985,63 @@
           "plugin": "spn-product",
           "path": "refs/support/analytics/shape.md",
           "heading": "The rules"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.037",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "An organisation defines every KPI once, in one catalogue file",
+      "chapter": "02-constructs/02-support/05-analytics/05-measures.md",
+      "heading": "The organisation's catalogue",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.038",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A reading is graded against the current bands, and a change of counting shows as a break",
+      "chapter": "02-constructs/02-support/05-analytics/05-measures.md",
+      "heading": "The organisation's catalogue",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.039",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A source code names its family, and REPO, NODE and TEAM are dimensions",
+      "chapter": "02-constructs/02-support/05-analytics/05-measures.md",
+      "heading": "The organisation's catalogue",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -27678,9 +27905,9 @@
         "skill": "spn-product/brief"
       },
       "class": "stated in a skill",
-      "sentence": "Deciders are read as [RULE.DEVEX.TEAM.008](../../../../02-constructs/01-devex/02-team/02-roles.md) says: the workspace repository names them, each by GitHub login, for each area.",
+      "sentence": "Deciders are read as [RULE.DEVEX.TEAM.008](../../../../02-constructs/01-devex/02-team/02-roles.md) says: the workspace repository's organization model seats them, each by GitHub login, on the function each area belongs to, found by climbing the function tree toward LEADERSHIP.",
       "chapter": "04-capabilities/02-support/01-product/03-people/01-people.md",
-      "heading": "Deciders are named per area in the workspace repository",
+      "heading": "Deciders are seated per function in the workspace repository",
       "decision": null,
       "restated": [
         {
@@ -28164,9 +28391,9 @@
         "skill": "spn-product/review"
       },
       "class": "stated in a skill",
-      "sentence": "A page is reviewed in the workspace repository by the deciders its area names.",
+      "sentence": "A page is reviewed in the workspace repository by the deciders the organization model seats for its area.",
       "chapter": "04-capabilities/02-support/01-product/09-ships/01-ships.md",
-      "heading": "Pages are reviewed in the workspace repository by named deciders",
+      "heading": "Pages are reviewed in the workspace repository by its seated deciders",
       "decision": null,
       "restated": [
         {
@@ -28338,6 +28565,57 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.033",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A product's bets live only in its Goals page, as one `:::records` block",
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "A bet",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.034",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A bet is not graded, and a page holds no number in its prose",
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "A bet",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.035",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "The organisation's Goals page",
+      "decision": null,
+      "restated": []
     },
     {
       "id": "RULE.SUPPORT.SURFACE.002",
@@ -44312,6 +44590,101 @@
       "sentence": "One size sets the density of every content block, and each block stands a fixed number of steps from it by its role",
       "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/01-tokens.md",
       "heading": "The density of the content blocks",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.698",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "The families keep their jobs apart.",
+      "chapter": "02-constructs/02-support/02-surface/06-architecture-core.md",
+      "heading": "The colour families",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.699",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A hue role holds a contrast, and a block never mixes its own.",
+      "chapter": "02-constructs/02-support/02-surface/06-architecture-core.md",
+      "heading": "The colour families",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.700",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "An app may retune the seed of a hue by overriding its token in its own stylesheet, and never sets a role; the theme carries no hue.",
+      "chapter": "02-constructs/02-support/02-surface/06-architecture-core.md",
+      "heading": "The colour families",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.701",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "The edge of a box is neutral unless it is told otherwise.",
+      "chapter": "02-constructs/02-support/02-surface/06-architecture-core.md",
+      "heading": "The colour families",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.702",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A colour is picked by what it means, and the meaning is fixed in the unit.",
+      "chapter": "02-constructs/02-support/02-surface/06-architecture-core.md",
+      "heading": "The colour families",
       "decision": null,
       "restated": [
         {

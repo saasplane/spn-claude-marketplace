@@ -19,7 +19,9 @@
       "socials": []
     },
     "policies": {
-      "privacyUrl": "https://www.saasplane.ai/privacy"
+      "privacyUrl": "https://www.saasplane.ai/privacy",
+      "termsUrl": "https://www.saasplane.ai/terms",
+      "cookiesUrl": "https://www.saasplane.ai/cookies"
     }
   },
   "product": {

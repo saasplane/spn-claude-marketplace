@@ -769,7 +769,7 @@ export function sheetFindings(ws: string, arc: string): string[] {
 }
 
 /** The session start's ceiling in characters; `events/orientation.ts` owns the number, and is not imported here because it is the heaviest module the commands could load. */
-const SESSION_START_CEILING = 9_500;
+const SESSION_START_CEILING = 9_600;
 /** Files whose change can move each budget: the entries naming one of them have a figure to give. */
 const MOVES_SESSION_START = /(^|\/)(events\/orientation|lib\/builder|lib\/window)\.ts$|(^|\/)refs\//;
 const MOVES_TOOL_HOOK = /(^|\/)(events\/pretooluse|lib\/bash-timing|lib\/window|lib\/go-plan|lib\/workstream|lib\/command-reader)\.ts$|(^|\/)checks\/|plugin-support-lib\/src\/lib\/(command|timing)\.ts$/;

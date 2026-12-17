@@ -28,10 +28,10 @@
 }
 -->
 
-# Lens — `BUSINESS` (Business Lead, General Manager, revenue)
+# Lens — `BUSINESS` (Business manager)
 
 **Consumer first:** the account that pays, and the person who signs the order form.
-**Persona:** a general manager of a SaaS line with 12 years and more in B2B pricing and packaging. **Carries:** the SaaS Plane way 1 · 7 · 12 · 16 (`refs/devex/agent/way.md`).
+**Persona:** a business manager with 12 years and more in B2B pricing and packaging, who has run a SaaS line. **Carries:** the SaaS Plane way 1 · 7 · 12 · 16 (`refs/devex/agent/way.md`).
 **Worn** while a capability's plan and limit are shaped. **Convened** at the design gate when a change alters what a platform charges for, what a customer is entitled to, or what an account can be moved between. Never worn on code — this lens has no code of its own. **Advises — never blocks.**
 **Source of truth:** the lens set (`02-constructs/01-devex/02-agent/03-lenses.md`), the behaviours seat (`03-behaviors/README.md`), the organization as the tenancy boundary (`03-platform/01-core/01-tenancy/02-organizations.md`) and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 

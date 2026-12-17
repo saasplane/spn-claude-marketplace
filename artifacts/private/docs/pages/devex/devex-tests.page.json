@@ -2,12 +2,19 @@
   "code": "DEVEX_TESTS",
   "slug": "tests",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Tests",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Tests",
-  "description": "Tests is the folder a plugin proves itself from, arranged so a reader can find the suite that covers a script just by following that script's own path.",
+  "description": "A suite sits at the same path as the file it proves, so nothing has to be searched for.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 8,
   "keywords": [
     "test",
     "suite",
@@ -16,26 +23,21 @@
     "runner",
     "harness"
   ],
-  "subtitle": "A suite sits at the same path as the file it proves, so nothing has to be searched for.",
-  "readers": [
-    "Quality engineer",
-    "Backend developer"
-  ],
+  "summary": "Tests is the folder a plugin proves itself from, arranged so a reader can find the suite that covers a script just by following that script's own path.",
   "lenses": [
     "QA",
     "SERVER_DEV"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/08-tests.md",
-      "seen": "b8eea42be0e7b6b0ef4b4ba2df71c5ff48e7cd88"
+      "seen": "ee5b940abcac1098515fcee4f5c8786a8cb309e0"
     },
     {
       "path": "docs/03-behaviors/01-devex/08-tests.md",
-      "seen": "e5974d31afa74dff2fc216d513e6272c17a9112f"
+      "seen": "092acce0ea5fc8a2d05e7e02141165bf19706081"
     }
   ],
   "body": {
@@ -147,22 +149,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "a suite"
+              "text": "a suite",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-suite"
             },
             {
               "textParts": [
@@ -170,15 +175,22 @@
                   "mtype": "CODE",
                   "text": "t-<name>.mjs"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one file proving one source file, named for what it proves"
+              "text": "one file proving one source file, named for what it proves",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the tier"
+              "text": "the tier",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-tier"
             },
             {
               "textParts": [
@@ -194,7 +206,9 @@
                   "mtype": "CODE",
                   "text": "integration/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -210,23 +224,35 @@
                   "mtype": "TEXT",
                   "text": ", saying what kind of proof the suites below it are"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the mirror"
+              "text": "the mirror",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-mirror"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the path under a tier that repeats the source file's own path inside the plugin"
+              "text": "the path under a tier that repeats the source file's own path inside the plugin",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the runner"
+              "text": "the runner",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-runner"
             },
             {
               "textParts": [
@@ -234,15 +260,22 @@
                   "mtype": "CODE",
                   "text": "run.mjs"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the file that finds every suite by walking the tree, runs each, and reports"
+              "text": "the file that finds every suite by walking the tree, runs each, and reports",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the harness"
+              "text": "the harness",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-harness"
             },
             {
               "textParts": [
@@ -250,24 +283,36 @@
                   "mtype": "CODE",
                   "text": "helpers/harness.mjs"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what every suite imports instead of computing: the plugin root, a temporary tree, one case, a script's path"
+              "text": "what every suite imports instead of computing: the plugin root, a temporary tree, one case, a script's path",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a case"
+              "text": "a case",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-case"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one named assertion inside a suite; a title carrying a behaviour row's id becomes that row's result"
+              "text": "one named assertion inside a suite; a title carrying a behaviour row's id becomes that row's result",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -324,7 +369,7 @@
             }
           ]
         },
-        "url": "assets/figures/devex_tests/fig-1.svg"
+        "url": "assets/figures/33101798b4aecd85.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -431,11 +476,11 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "source",
             "title": "Source"
           },
           {
-            "code": "c2",
+            "code": "proven-under",
             "title": "Proven under"
           }
         ],
@@ -451,7 +496,9 @@
                   "mtype": "CODE",
                   "text": "src/scripts/checks/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -459,7 +506,9 @@
                   "mtype": "CODE",
                   "text": "unit/scripts/checks/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -473,7 +522,9 @@
                   "mtype": "CODE",
                   "text": "src/providers/<instance>/scripts/checks/_<subject>/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -493,10 +544,13 @@
                   "mtype": "TEXT",
                   "text": " segment"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -547,20 +601,7 @@
         "mtype": "HEADING",
         "id": "hop-counting-nothing-counts-a-hop",
         "level": 3,
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "Hop counting — Nothing counts a "
-          },
-          {
-            "mtype": "CODE",
-            "text": ".."
-          },
-          {
-            "mtype": "TEXT",
-            "text": " hop"
-          }
-        ]
+        "text": "Hop counting — Nothing counts a .. hop"
       },
       {
         "mtype": "PARAGRAPH",
@@ -654,7 +695,7 @@
             }
           ]
         },
-        "url": "assets/figures/devex_tests/fig-2.svg"
+        "url": "assets/figures/d1285d837e4f21ce.svg"
       },
       {
         "mtype": "HEADING",
@@ -784,36 +825,46 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the folder shape, the tier-then-mirror order, the walk, and the rule that no suite computes a depth"
+              "text": "the folder shape, the tier-then-mirror order, the walk, and the rule that no suite computes a depth",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "which tier a behaviour belongs to, and what a green suite does and does not prove"
+              "text": "which tier a behaviour belongs to, and what a green suite does and does not prove",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the foundation's test construct"
+              "text": "the foundation's test construct",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a suite drives the script as a process rather than importing it"
+              "text": "that a suite drives the script as a process rather than importing it",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what any one script decides, and the rule it restates"
+              "text": "what any one script decides, and the rule it restates",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -822,15 +873,21 @@
                   "text": "Scripts",
                   "href": "page:DEVEX_SCRIPTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that an absent tier states an absence rather than hiding a gap"
+              "text": "that an absent tier states an absence rather than hiding a gap",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the same rule applied to a realization's own folders"
+              "text": "the same rule applied to a realization's own folders",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -839,21 +896,30 @@
                   "text": "Providers",
                   "href": "page:DEVEX_PROVIDERS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a case's title can carry a behaviour row's id"
+              "text": "that a case's title can carry a behaviour row's id",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "where that row lives, and who writes its status"
+              "text": "where that row lives, and who writes its status",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the behaviours register beside each construct"
+              "text": "the behaviours register beside each construct",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -865,28 +931,34 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "the foundation's test construct § The test tree"
+              "text": "the foundation's test construct § The test tree",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the tier names, and what a passing suite may be read as saying"
+              "text": "the tier names, and what a passing suite may be read as saying",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -904,7 +976,9 @@
                   "mtype": "TEXT",
                   "text": " step"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -916,32 +990,58 @@
                   "mtype": "TEXT",
                   "text": " sits at a project's root and never beside the source it proves"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.WORKSPACE.176"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "this repository is served with docs commands alone, which is why the plugins' own suites are its runner"
+              "text": "this repository is served with docs commands alone, which is why the plugins' own suites are its runner",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.UTILS.019"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a suite proves a restatement fires; it states no rule of its own"
+              "text": "a suite proves a restatement fires; it states no rule of its own",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -955,16 +1055,23 @@
                   "mtype": "CODE",
                   "text": "04-plugins/02-shape.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the staleness case, the parity case, the payload fixture, and the shared harness every plugin's tests owe once it builds"
+              "text": "the staleness case, the parity case, the payload fixture, and the shared harness every plugin's tests owe once it builds",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -973,269 +1080,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "node packages/plugin-spn-devex/tests/run.mjs"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 9 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-devex behaviours",
-            "href": "/devex/behaviours#tests"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "find the suite covering a script from the script's own path",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The suite sits under the tier at the path its source sits at inside the plugin",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "add a second tier for a file that already has a suite",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The tier is the first folder, so the new suite lands at the same mirror under a different tier",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "move the tree and have every suite still resolve",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The plugin root is resolved once in the harness, and no suite computes a depth of its own",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "add a suite and have it run without editing anything else",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The runner walks the tier and runs what it finds, so no list can leave a suite out",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "run the suites in a repository holding only the plugins, with nothing installed",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The runner is a plain script with no dependency, and the partner proof runs it",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "tell a tier nothing runs at from a tier somebody forgot",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "An absent tier has no folder at all, so no empty folder claims to be proof",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "have a behaviour row's status written by a run rather than typed",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "A case whose title carries a row's id writes that row's result into "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "tests/.output/unit/runs/<run>.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", under the name the caller gave"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "prove a gate in the shape it actually ships in",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A suite spawns the script as a process and reads what comes back, rather than importing a function",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "have the launcher's groups be the folders under the commands",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The keys of "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "groups"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " are exactly the folders under "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "src/scripts/commands/"
-                }
-              ],
-              "facts": []
-            }
-          ]
-        ]
+        "code": "node packages/plugin-spn-devex/tests/run.mjs",
+        "marks": []
       }
     ]
   }

@@ -2,12 +2,19 @@
   "code": "DEVEX_AGENTS",
   "slug": "agents",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Agents",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Agents",
-  "description": "An agent here is a named persona a session can call in the middle of a turn, for a second, independent read on a change.",
+  "description": "A second reader, convened for just one turn, who holds only what its own file grants it.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 8,
   "keywords": [
     "agent",
     "brief",
@@ -16,26 +23,21 @@
     "panel",
     "authority"
   ],
-  "subtitle": "A second reader, convened for just one turn, who holds only what its own file grants it.",
-  "readers": [
-    "Engineering leader",
-    "Architect"
-  ],
+  "summary": "An agent here is a named persona a session can call in the middle of a turn, for a second, independent read on a change.",
   "lenses": [
     "LEAD",
     "ARCHITECT"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/03-agents.md",
-      "seen": "49bb0949a51845dab8aaf30f06742440e6671242"
+      "seen": "b1eb3a599fe7388c4864eb2e51bdbcd9908c75c7"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
-      "seen": "66fa1677237e02dc223bef4f1868d19b9618edfd"
+      "seen": "fd9874d724a10509f9cce4323056db3dd8e473b7"
     }
   ],
   "body": {
@@ -107,22 +109,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "a brief"
+              "text": "a brief",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-brief"
             },
             {
               "textParts": [
@@ -130,15 +135,22 @@
                   "mtype": "CODE",
                   "text": "agents/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a markdown file naming a persona a session can convene by name"
+              "text": "a markdown file naming a persona a session can convene by name",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the bound model"
+              "text": "the bound model",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-bound-model"
             },
             {
               "textParts": [
@@ -146,15 +158,22 @@
                   "mtype": "CODE",
                   "text": "model"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "an optional field choosing which model runs the persona"
+              "text": "an optional field choosing which model runs the persona",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the bound tools"
+              "text": "the bound tools",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-bound-tools"
             },
             {
               "textParts": [
@@ -162,26 +181,40 @@
                   "mtype": "CODE",
                   "text": "tools"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "an optional field narrowing what the persona may call; leaving it out grants everything the session has"
+              "text": "an optional field narrowing what the persona may call; leaving it out grants everything the session has",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a parameterized brief"
+              "text": "a parameterized brief",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-parameterized-brief"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a brief holding a procedure and no subject matter, handed a viewpoint name at the moment it is convened"
+              "text": "a brief holding a procedure and no subject matter, handed a viewpoint name at the moment it is convened",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a lens"
+              "text": "a lens",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-lens"
             },
             {
               "textParts": [
@@ -189,48 +222,76 @@
                   "mtype": "CODE",
                   "text": "lenses/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one file naming what a single engineering function checks when it reads work"
+              "text": "one file naming what a single engineering function checks when it reads work",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "worn"
+              "text": "worn",
+              "facts": [],
+              "blocks": [],
+              "id": "term-worn"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the agent loading a lens for itself while it writes, so the work is right the first time"
+              "text": "the agent loading a lens for itself while it writes, so the work is right the first time",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "convened"
+              "text": "convened",
+              "facts": [],
+              "blocks": [],
+              "id": "term-convened"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a context that did not write the work reading it through one lens and reporting what it found"
+              "text": "a context that did not write the work reading it through one lens and reporting what it found",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the block condition"
+              "text": "the block condition",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-block-condition"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the one thing a lens may refuse on; everything the file finds below that is advice and says so"
+              "text": "the one thing a lens may refuse on; everything the file finds below that is advice and says so",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the lens register"
+              "text": "the lens register",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-lens-register"
             },
             {
               "textParts": [
@@ -238,15 +299,22 @@
                   "mtype": "CODE",
                   "text": "LENS_LABEL"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the closed set of viewpoint values, and the reader label each one renders as on a document's own header"
+              "text": "the closed set of viewpoint values, and the reader label each one renders as on a document's own header",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the audience"
+              "text": "the audience",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-audience"
             },
             {
               "textParts": [
@@ -254,13 +322,18 @@
                   "mtype": "CODE",
                   "text": "lenses"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the field in a document's metadata block, drawn from that same closed set"
+              "text": "the field in a document's metadata block, drawn from that same closed set",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -317,7 +390,7 @@
             }
           ]
         },
-        "url": "assets/figures/devex_agents/fig-1.svg"
+        "url": "assets/figures/e582dd519d458f6b.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -550,25 +623,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the frontmatter a brief declares, and the difference between an authority bound by a field and one stated in prose"
+              "text": "the frontmatter a brief declares, and the difference between an authority bound by a field and one stated in prose",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the block, the stamp and the drift comparison every lens file carries"
+              "text": "the block, the stamp and the drift comparison every lens file carries",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -577,26 +654,38 @@
                   "text": "Refs",
                   "href": "page:DEVEX_REFS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "what a viewpoint file states, and the line between blocking and advising"
+              "text": "what a viewpoint file states, and the line between blocking and advising",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "whether the rule being restated is correct"
+              "text": "whether the rule being restated is correct",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the foundation chapter the stamp names"
+              "text": "the foundation chapter the stamp names",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a reviewing persona reports and one rewriting persona writes"
+              "text": "that a reviewing persona reports and one rewriting persona writes",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the matching rule the description is read by, and which gate in a walk convenes which viewpoint"
+              "text": "the matching rule the description is read by, and which gate in a walk convenes which viewpoint",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -605,10 +694,13 @@
                   "text": "Skills",
                   "href": "page:DEVEX_SKILLS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -620,39 +712,51 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "the foundation's DevEx Agent construct"
+              "text": "the foundation's DevEx Agent construct",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one agent, equipped by the book, and a reviewer that reads what it did not write"
+              "text": "one agent, equipped by the book, and a reviewer that reads what it did not write",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the foundation's Actors, Lenses and Panels construct"
+              "text": "the foundation's Actors, Lenses and Panels construct",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the viewpoint set is closed by a rule, and a reviewer blocks only where its own file says it may"
+              "text": "the viewpoint set is closed by a rule, and a reviewer blocks only where its own file says it may",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -670,29 +774,48 @@
                   "mtype": "TEXT",
                   "text": " § When an edit becomes behaviour"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a brief edit needs an install and a fresh window before a convening can read it"
+              "text": "a brief edit needs an install and a fresh window before a convening can read it",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.WORKSPACE.118"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a lens is a restatement, and the book wins wherever the two disagree"
+              "text": "a lens is a restatement, and the book wins wherever the two disagree",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "text": "RULE.CLAUDE_MARKETPLACE.DEVEX.004",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -708,13 +831,18 @@
                   "mtype": "TEXT",
                   "text": "; elsewhere it is prose"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -723,302 +851,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "spn-devex restates check"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 12 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-devex behaviours",
-            "href": "/devex/behaviours#agents"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "get a read from a context that did not write the work",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A persona is convened mid-turn by name, without a second window being opened",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "check a persona's authority before trusting its finding",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The brief states what it may decide, and its frontmatter states what it may call",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevSecOps / Security",
-              "facts": []
-            },
-            {
-              "text": "tell a bound permission from a stated intention",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A brief declaring tools is bound by that list; a brief declaring none inherits the session's own",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "receive a review that reports rather than one that edits as it reads",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Exactly one brief may write, and only over the paragraphs it was handed",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "review from any viewpoint without a brief per viewpoint",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "One brief takes a viewpoint name, and its own description lists the names a caller may pass",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "tell a finding from a suggestion",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each brief names where its standard lives, and states no rule of its own",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "convene one engineering function's judgment over a change",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The viewpoint is named at the call, and its file is read before anything is said",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "know in advance what a reviewer can refuse on",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each viewpoint file states its one block condition, and marks everything below it as advice",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "have work stopped on a stated threshold rather than on taste",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A finding below the threshold is advice, and the file says so in its own words",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "change the review procedure once rather than once per viewpoint",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The procedure lives in one brief, and the viewpoint files hold only subject matter",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Editor",
-              "facts": []
-            },
-            {
-              "text": "declare a document's audience from the same list reviewers are drawn from",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A value outside the closed set is refused, and each value renders as its reader label",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "be told when a viewpoint file has fallen behind the book",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each file carries a stamp, and the drift run re-reads what it names",
-              "facts": []
-            }
-          ]
-        ]
+        "code": "spn-devex restates check",
+        "marks": []
       }
     ]
   }

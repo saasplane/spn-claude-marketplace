@@ -12,12 +12,12 @@ The wiring of this plugin is one file declaring one entry. It claims the moment 
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The wiring | `packages/plugin-spn-apps/src/hooks/hooks.json` | one `PreToolUse` entry, its matcher, its command and its time budget |
+| The wiring | `src/hooks/hooks.json` | one `PreToolUse` entry, its matcher, its command and its time budget |
 | The moment | the `PreToolUse` key of that file | the only moment that may refuse a call, and the only one this plugin claims |
 | The matcher | the `matcher` field of that entry | the two tool names that change a file, and nothing else |
 | The command | the `command` field of that entry | the one process, addressed through the plugin root rather than through this checkout |
-| The dispatcher | `packages/plugin-spn-apps/src/scripts/events/pretooluse.ts` | runs everything behind the entry, keeps the first refusal, joins the advice |
-| What it resolves | `packages/plugin-spn-apps/src/scripts/checks/subjects.ts` | the subjects for the stack the nearest manifest declares |
+| The dispatcher | `src/scripts/events/pretooluse.ts` | runs everything behind the entry, keeps the first refusal, joins the advice |
+| What it resolves | `src/scripts/checks/subjects.ts` | the subjects for the stack the nearest manifest declares |
 
 ## Follows the pattern
 

@@ -706,3 +706,8 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A name from code in a fact is a `CODE` fact, set in the code face, as a `CODE` text part is in running words** (`RULE.SUPPORT.SURFACE.692` · MUST · skill:spn-surface/design)
 - **An `OVERLAY` stands each cell over its first child, which is the base and sets the size** (`RULE.SUPPORT.SURFACE.693` · MUST · skill:spn-surface/design)
 - **One size sets the density of every content block, and each block stands a fixed number of steps from it by its role** (`RULE.SUPPORT.SURFACE.697` · MUST · skill:spn-surface/design)
+- **The families keep their jobs apart.** (`RULE.SUPPORT.SURFACE.698` · MUST · skill:spn-surface/design)
+- **A hue role holds a contrast, and a block never mixes its own.** (`RULE.SUPPORT.SURFACE.699` · MUST · skill:spn-surface/design)
+- **An app may retune the seed of a hue by overriding its token in its own stylesheet, and never sets a role; the theme carries no hue.** (`RULE.SUPPORT.SURFACE.700` · MUST · skill:spn-surface/design)
+- **The edge of a box is neutral unless it is told otherwise.** (`RULE.SUPPORT.SURFACE.701` · MUST · skill:spn-surface/design)
+- **A colour is picked by what it means, and the meaning is fixed in the unit.** (`RULE.SUPPORT.SURFACE.702` · MUST · skill:spn-surface/design)

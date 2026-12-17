@@ -13,16 +13,10 @@
       "file": "pages/apps/apps-overview.page.json"
     },
     {
-      "path": "/apps/behaviours",
+      "path": "/apps/behaviors",
       "mtype": "PAGE",
-      "code": "APPS_BEHAVIOURS",
-      "file": "pages/apps/apps-behaviours.page.json"
-    },
-    {
-      "path": "/apps/glossary",
-      "mtype": "PAGE",
-      "code": "APPS_GLOSSARY",
-      "file": "pages/apps/apps-glossary.page.json"
+      "code": "APPS_WHAT_PEOPLE_CAN_DO",
+      "file": "pages/apps/apps-what-people-can-do.page.json"
     },
     {
       "path": "/apps/hooks",
@@ -67,6 +61,12 @@
       "file": "pages/apps/apps-tests.page.json"
     },
     {
+      "path": "/concept",
+      "mtype": "PAGE",
+      "code": "CONCEPT",
+      "file": "pages/concept.page.json"
+    },
+    {
       "path": "/devex/",
       "mtype": "PAGE",
       "code": "DEVEX_OVERVIEW",
@@ -79,16 +79,10 @@
       "file": "pages/devex/devex-agents.page.json"
     },
     {
-      "path": "/devex/behaviours",
+      "path": "/devex/behaviors",
       "mtype": "PAGE",
-      "code": "DEVEX_BEHAVIOURS",
-      "file": "pages/devex/devex-behaviours.page.json"
-    },
-    {
-      "path": "/devex/glossary",
-      "mtype": "PAGE",
-      "code": "DEVEX_GLOSSARY",
-      "file": "pages/devex/devex-glossary.page.json"
+      "code": "DEVEX_WHAT_PEOPLE_CAN_DO",
+      "file": "pages/devex/devex-what-people-can-do.page.json"
     },
     {
       "path": "/devex/hooks",
@@ -133,22 +127,22 @@
       "file": "pages/devex/devex-tests.page.json"
     },
     {
+      "path": "/glossary",
+      "mtype": "PAGE",
+      "code": "GLOSSARY",
+      "file": "pages/glossary.page.json"
+    },
+    {
       "path": "/infra/",
       "mtype": "PAGE",
       "code": "INFRA_OVERVIEW",
       "file": "pages/infra/infra-overview.page.json"
     },
     {
-      "path": "/infra/behaviours",
+      "path": "/infra/behaviors",
       "mtype": "PAGE",
-      "code": "INFRA_BEHAVIOURS",
-      "file": "pages/infra/infra-behaviours.page.json"
-    },
-    {
-      "path": "/infra/glossary",
-      "mtype": "PAGE",
-      "code": "INFRA_GLOSSARY",
-      "file": "pages/infra/infra-glossary.page.json"
+      "code": "INFRA_WHAT_PEOPLE_CAN_DO",
+      "file": "pages/infra/infra-what-people-can-do.page.json"
     },
     {
       "path": "/infra/hooks",
@@ -193,10 +187,16 @@
       "file": "pages/infra/infra-tests.page.json"
     },
     {
-      "path": "/purpose",
-      "mtype": "PAGE",
+      "path": "/purpose/",
+      "mtype": "CATEGORY",
       "code": "PURPOSE",
-      "file": "pages/purpose.page.json"
+      "file": "pages/purpose/purpose-people.page.json"
+    },
+    {
+      "path": "/purpose/people",
+      "mtype": "PAGE",
+      "code": "PURPOSE_PEOPLE",
+      "file": "pages/purpose/purpose-people.page.json"
     },
     {
       "path": "/search",
@@ -209,16 +209,10 @@
       "file": "pages/surface/surface-overview.page.json"
     },
     {
-      "path": "/surface/behaviours",
+      "path": "/surface/behaviors",
       "mtype": "PAGE",
-      "code": "SURFACE_BEHAVIOURS",
-      "file": "pages/surface/surface-behaviours.page.json"
-    },
-    {
-      "path": "/surface/glossary",
-      "mtype": "PAGE",
-      "code": "SURFACE_GLOSSARY",
-      "file": "pages/surface/surface-glossary.page.json"
+      "code": "SURFACE_WHAT_PEOPLE_CAN_DO",
+      "file": "pages/surface/surface-what-people-can-do.page.json"
     },
     {
       "path": "/surface/hooks",

@@ -37,7 +37,7 @@ function readTable(ref: { plugin: string; path: string }, places?: Places, world
 
 /** The ref a world's passes are declared in, or null for a world or stack no plugin serves. */
 function refOfWorld(world: string | null, stack: string | null): { plugin: string; path: string } | null {
-  if (world === "FOUNDATION" || world === "CLAUDE_MARKETPLACE" || world === "GENERAL") return WORLD_REF;
+  if (world === "FOUNDATION" || world === "CLAUDE_MARKETPLACE" || world === "GENERAL" || world === "WORKSPACE") return WORLD_REF;
   if (world === "INFRA") return INFRA_REF;
   if (world === "APPS" && stack) return { plugin: "apps", path: `support/apps/providers/${stack.toLowerCase()}/03-structure.md` };
   return null;

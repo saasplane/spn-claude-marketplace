@@ -115,8 +115,8 @@ great*, and any other as a return. In a builder's workspace, the one
 `SPN_DEVEX_AGENT_WORKSPACE` names, it also names the partner view by what it guards, because that view
 speaks for the people who build on what the builders publish and is no seat on a partner's team. The
 plugin types it, so a partner's workspace shows the same words with no book in it. The roles line
-groups the team by function: Leadership, Engineering, Product and design, Data and AI, Go-to-market,
-and Finance and business, each naming the roles inside it that its own name does not already say (`RULE.DEVEX.WORKSPACE.283` · MUST · check:stop).
+groups the team by function: Leadership, Product and design, Engineering, Quality, DevOps and Security (each
+with its lead), Data and AI, the Editor across every function, and Go-to-market and finance, each naming the roles inside it that its own name does not already say (`RULE.DEVEX.WORKSPACE.283` · MUST · check:stop).
 **One clock line goes under the status line, and the welcome's heading and fixed lines stay as they are.** The plugin reads the hour in the timezone of the state file's `developer` node and leaves the line out when there is none: late between 00:00 and 04:59 (*It's 2 a.m. for you, a late one.*), then *Morning*, *Afternoon* or *Evening* with the developer's name. After a gap of 6 hours or more since the developer's last message it says *Welcome back. You've been away since 05:40.* and adds the catch-up: what landed, what needs them and what is next.
 
 **The welcome's words are in the construct.** The DevEx agent construct gives the welcome word for word in one

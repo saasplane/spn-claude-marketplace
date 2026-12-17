@@ -2,12 +2,19 @@
   "code": "INFRA_SKILLS",
   "slug": "skills",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Skills",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
   "language": "en-US",
   "title": "Skills",
-  "description": "The skills here are how an estate — the infrastructure a product runs on — gets changed: by editing what it declares itself to be, then letting a tool render and apply that declaration.",
+  "description": "The commands that change what a piece of infrastructure declares itself to be.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 6,
   "keywords": [
     "skill",
     "declare",
@@ -16,26 +23,21 @@
     "release",
     "door"
   ],
-  "subtitle": "The commands that change what a piece of infrastructure declares itself to be.",
-  "readers": [
-    "DevOps / SRE",
-    "Architect"
-  ],
+  "summary": "The skills here are how an estate — the infrastructure a product runs on — gets changed: by editing what it declares itself to be, then letting a tool render and apply that declaration.",
   "lenses": [
     "INFRA",
     "ARCHITECT"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/03-skills.md",
-      "seen": "deb6968d95288ba7d291acb884075ab44688475f"
+      "seen": "24c0f259f30daccdfad67513f92f9bc9164c940b"
     },
     {
       "path": "docs/03-behaviors/04-infra/03-skills.md",
-      "seen": "d1705887e93e6d3f327ed98336ca6da39f9586a6"
+      "seen": "8255a36032af252ffde566e84f460cc1ae025b0a"
     }
   ],
   "body": {
@@ -99,22 +101,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "an estate skill"
+              "text": "an estate skill",
+              "facts": [],
+              "blocks": [],
+              "id": "term-an-estate-skill"
             },
             {
               "textParts": [
@@ -122,7 +127,9 @@
                   "mtype": "CODE",
                   "text": "SKILL.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -199,45 +206,71 @@
                   "mtype": "TEXT",
                   "text": " — so a partner working in both domains learns one set of names"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "declaring"
+              "text": "declaring",
+              "facts": [],
+              "blocks": [],
+              "id": "term-declaring"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "changing what the estate says it is, as an edit to a manifest rather than to a rendering"
+              "text": "changing what the estate says it is, as an edit to a manifest rather than to a rendering",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a rendering"
+              "text": "a rendering",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-rendering"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what a declaration would produce if applied, read while changing it is still cheap"
+              "text": "what a declaration would produce if applied, read while changing it is still cheap",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "an approval"
+              "text": "an approval",
+              "facts": [],
+              "blocks": [],
+              "id": "term-an-approval"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the moment after which the estate has changed and the question becomes a repair"
+              "text": "the moment after which the estate has changed and the question becomes a repair",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a module"
+              "text": "a module",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-module"
             },
             {
               "textParts": [
@@ -245,24 +278,36 @@
                   "mtype": "CODE",
                   "text": "spinfrapkg.json"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a piece the platform actually runs, attached at a step of the estate's own lifecycle"
+              "text": "a piece the platform actually runs, attached at a step of the estate's own lifecycle",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a pin flip"
+              "text": "a pin flip",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-pin-flip"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "pointing a consumer at a published version, which is the last act of authoring a module"
+              "text": "pointing a consumer at a published version, which is the last act of authoring a module",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -319,7 +364,7 @@
             }
           ]
         },
-        "url": "assets/figures/infra_skills/fig-1.svg"
+        "url": "assets/figures/d33bf82b698e5650.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -412,7 +457,7 @@
             }
           ]
         },
-        "url": "assets/figures/infra_skills/fig-2.svg"
+        "url": "assets/figures/8e11c4cd35f3a4c5.svg"
       },
       {
         "mtype": "HEADING",
@@ -512,25 +557,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the skills an estate answers to, and that none of them changes a cloud itself"
+              "text": "the skills an estate answers to, and that none of them changes a cloud itself",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the frontmatter, the listing and the matching every skill shares"
+              "text": "the frontmatter, the listing and the matching every skill shares",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -539,15 +588,21 @@
                   "text": "The Skill",
                   "href": "page:DEVEX_SKILLS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a declaration change is read as one line per choice, before any approval"
+              "text": "that a declaration change is read as one line per choice, before any approval",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the manifest, layer, naming and law vocabulary each skill uses"
+              "text": "the manifest, layer, naming and law vocabulary each skill uses",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -556,15 +611,21 @@
                   "text": "Refs",
                   "href": "page:INFRA_REFS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that publishing is a reviewed version edit followed by the release command"
+              "text": "that publishing is a reviewed version edit followed by the release command",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what is refused at the moment an estate file is written"
+              "text": "what is refused at the moment an estate file is written",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -573,10 +634,13 @@
                   "text": "Scripts",
                   "href": "page:INFRA_SCRIPTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -588,53 +652,82 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "the foundation's DevEx Skills construct"
+              "text": "the foundation's DevEx Skills construct",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the skill set is closed, and a skill's value spells the domain of the plugin that ships it"
+              "text": "the skill set is closed, and a skill's value spells the domain of the plugin that ships it",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.WORKSPACE.020"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a cloud is changed only through the tool's own doors, and never by hand"
+              "text": "a cloud is changed only through the tool's own doors, and never by hand",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.UTILS.019"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "every skill here restates a chapter and adds no rule of its own"
+              "text": "every skill here restates a chapter and adds no rule of its own",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -643,218 +736,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "spn-devex restates check"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 8 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-infra behaviours",
-            "href": "/infra/behaviours#skills"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "change what the estate is and read it as one line per choice",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The manifest is edited and validated, and the difference is shown in that shape",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "send an authoring ask to the authoring skill rather than the declaring one",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each description names its neighbours, so a wrong ask lands in the right folder",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "read what a change would render before anybody approves it",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The review states what a rendering must name and what it must never contain",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "learn that a networked vendor is not a module before building one",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The authoring skill rules the networked case out in the sentence a session matches against",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "author a module from the first scaffold to the pin flip in one walk",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "One file covers scaffolding, rendering, proving, releasing and repointing the consumer",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "keep a package version in one place",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The version is a reviewed edit to the package manifest, and the release command does the rest",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevSecOps / Security",
-              "facts": []
-            },
-            {
-              "text": "be sure no skill here changes a cloud on its own",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each skill names the tool's command that does, and restates the caution rather than working around it",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "read one walk whichever cloud the estate runs on",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "No skill here loads a per-cloud procedure, because the cloud does not change what an author writes",
-              "facts": []
-            }
-          ]
-        ]
+        "code": "spn-devex restates check",
+        "marks": []
       }
     ]
   }

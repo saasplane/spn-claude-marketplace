@@ -12,15 +12,15 @@ The files under `packages/plugin-spn-devex/src/refs/devex/` each restate part of
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The restatements | `packages/plugin-spn-devex/src/refs/devex/` | one folder per part of the book restated: `agent` — plugins, skills and the lenses · `function` — the stages · `utils` — the CLI · `workspace` — the workspace, the workstream, what a repository declares, and the doc rules |
-| The workstream loop | `packages/plugin-spn-devex/src/refs/devex/workspace/workstream.md` | how a session opens, reads a prompt, moves an arc through its states, and closes a reply — cited by every skill before it acts |
-| How the folder is arranged | `packages/plugin-spn-devex/src/refs/README.md` | only domain folders at the top, and which files are authored, generated or copied |
-| The CLI restated | `packages/plugin-spn-devex/src/refs/devex/utils/spnutils.md` | one file, merging what used to be a `README.md` and a separate `commands.md` — restated from the book's `01-spnutils.md` chapters through a `docs` citation, in its own words |
-| The copied templates | `packages/plugin-spn-devex/src/refs/devex/workspace/docs/templates/` | copied byte for byte, because a template is copied rather than restated |
-| The rules index | `packages/plugin-spn-devex/src/refs/rules.json` | written by the plugins build from the book: every rule's level, holder and class, where the book states it, and each plugin file that restates it; the session start and the skill steps read it |
-| The block and its hash | `packages/plugin-spn-devex/src/scripts/lib/restates.ts` | parsing, the hash, and the undeclared, unstamped and unread classification |
-| The comparison | `packages/plugin-spn-devex/src/scripts/commands/restates/check.ts` | every stamp re-read against a book handed to it, run as `spn-devex restates check` |
-| A stamped block, as written | the first lines of `packages/plugin-spn-devex/src/refs/devex/workspace/workspace.md` | the `spn:restates` comment: each chapter's path, an optional section, and its hash |
+| The restatements | `src/refs/devex/` | one folder per part of the book restated: `agent` — plugins, skills and the lenses · `function` — the stages · `utils` — the CLI · `workspace` — the workspace, the workstream, what a repository declares, and the doc rules |
+| The workstream loop | `src/refs/devex/workspace/workstream.md` | how a session opens, reads a prompt, moves an arc through its states, and closes a reply — cited by every skill before it acts |
+| How the folder is arranged | `src/refs/README.md` | only domain folders at the top, and which files are authored, generated or copied |
+| The CLI restated | `src/refs/devex/utils/spnutils.md` | one file, merging what used to be a `README.md` and a separate `commands.md` — restated from the book's `01-spnutils.md` chapters through a `docs` citation, in its own words |
+| The copied templates | `src/refs/devex/workspace/docs/templates/` | copied byte for byte, because a template is copied rather than restated |
+| The rules index | `src/refs/rules.json` | written by the plugins build from the book: every rule's level, holder and class, where the book states it, and each plugin file that restates it; the session start and the skill steps read it |
+| The block and its hash | `src/scripts/lib/restates.ts` | parsing, the hash, and the undeclared, unstamped and unread classification |
+| The comparison | `src/scripts/commands/restates/check.ts` | every stamp re-read against a book handed to it, run as `spn-devex restates check` |
+| A stamped block, as written | the first lines of `src/refs/devex/workspace/workspace.md` | the `spn:restates` comment: each chapter's path, an optional section, and its hash |
 
 ## Follows the pattern
 

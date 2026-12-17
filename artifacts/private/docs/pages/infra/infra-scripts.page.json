@@ -2,12 +2,19 @@
   "code": "INFRA_SCRIPTS",
   "slug": "scripts",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Scripts",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
   "language": "en-US",
   "title": "Scripts",
-  "description": "Scripts holds the gate that catches what must never appear in an estate declaration — a credential, an identifier a tool should discover for itself, a cloud provider's own string outside the one entry allowed to hold it — before it is written.",
+  "description": "The gate that catches what should never be written into an infrastructure declaration.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 9,
   "keywords": [
     "scripts",
     "dispatcher",
@@ -16,26 +23,21 @@
     "secret",
     "allow"
   ],
-  "subtitle": "The gate that catches what should never be written into an infrastructure declaration.",
-  "readers": [
-    "DevOps / SRE",
-    "DevSecOps / Security"
-  ],
+  "summary": "Scripts holds the gate that catches what must never appear in an estate declaration — a credential, an identifier a tool should discover for itself, a cloud provider's own string outside the one entry allowed to hold it — before it is written.",
   "lenses": [
     "INFRA",
     "TRUST"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/04-scripts.md",
-      "seen": "447ce189067e6539c0c47f60f5bc13012109e63e"
+      "seen": "389a57cbd1d36b27c7d8c6c39b9b3269ec772bdd"
     },
     {
       "path": "docs/03-behaviors/04-infra/04-scripts.md",
-      "seen": "e5f0da969e0c97b545e675c4ba6da6c7f565179e"
+      "seen": "c5365b798f59c331ba81909c7a82369d4f4ea1ed"
     }
   ],
   "body": {
@@ -103,22 +105,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "the dispatcher"
+              "text": "the dispatcher",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-dispatcher"
             },
             {
               "textParts": [
@@ -126,15 +131,22 @@
                   "mtype": "CODE",
                   "text": "scripts/events/pretooluse.ts"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "this plugin's hook entry point: one process, run for every write and every edit"
+              "text": "this plugin's hook entry point: one process, run for every write and every edit",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the gate"
+              "text": "the gate",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-gate"
             },
             {
               "textParts": [
@@ -142,15 +154,22 @@
                   "mtype": "CODE",
                   "text": "scripts/checks/subjects.ts"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what resolves which subjects judge this call, and the one file that knows a provider folder exists"
+              "text": "what resolves which subjects judge this call, and the one file that knows a provider folder exists",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a subject"
+              "text": "a subject",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-subject"
             },
             {
               "textParts": [
@@ -166,15 +185,22 @@
                   "mtype": "CODE",
                   "text": "manifest"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one kind of file with one parse — built output, or a declaration somebody edits"
+              "text": "one kind of file with one parse — built output, or a declaration somebody edits",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a rule"
+              "text": "a rule",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-rule"
             },
             {
               "textParts": [
@@ -182,15 +208,22 @@
                   "mtype": "CODE",
                   "text": "scripts/lib/<name>.ts"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one thing the gate knows how to recognise, carrying its own name and its own refusal message"
+              "text": "one thing the gate knows how to recognise, carrying its own name and its own refusal message",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the new text"
+              "text": "the new text",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-new-text"
             },
             {
               "textParts": [
@@ -206,15 +239,22 @@
                   "mtype": "CODE",
                   "text": "new_string"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what this call would add — a write's content, or an edit's replacement — which is what the rules read"
+              "text": "what this call would add — a write's content, or an edit's replacement — which is what the rules read",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the estate manifest"
+              "text": "the estate manifest",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-estate-manifest"
             },
             {
               "textParts": [
@@ -222,15 +262,22 @@
                   "mtype": "CODE",
                   "text": "spestate.json"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the declaration file where one rule applies and nowhere else"
+              "text": "the declaration file where one rule applies and nowhere else",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a sanctioned home"
+              "text": "a sanctioned home",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-sanctioned-home"
             },
             {
               "textParts": [
@@ -238,24 +285,36 @@
                   "mtype": "CODE",
                   "text": "region"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the place a provider's own string is legitimate, which is removed from the text before that rule searches"
+              "text": "the place a provider's own string is legitimate, which is removed from the text before that rule searches",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "allowing"
+              "text": "allowing",
+              "facts": [],
+              "blocks": [],
+              "id": "term-allowing"
             },
             {
-              "text": "—"
+              "text": "—",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the answer to anything the gate cannot read: no decision, and the ordinary permission flow continues"
+              "text": "the answer to anything the gate cannot read: no decision, and the ordinary permission flow continues",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -369,7 +428,7 @@
             }
           ]
         },
-        "url": "assets/figures/infra_scripts/fig-1.svg"
+        "url": "assets/figures/b74398b6005b71d7.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -520,7 +579,7 @@
             }
           ]
         },
-        "url": "assets/figures/infra_scripts/fig-2.svg"
+        "url": "assets/figures/776963664bd66693.svg"
       },
       {
         "mtype": "HEADING",
@@ -536,36 +595,25 @@
       },
       {
         "mtype": "ITEMS",
+        "arrange": {
+          "mtype": "STACK",
+          "border": "ALL"
+        },
         "items": [
           {
             "title": "events/",
-            "titleParts": [
-              {
-                "mtype": "CODE",
-                "text": "events/"
-              }
-            ],
-            "description": "what the wiring calls, and there is one such file because there is one wired moment"
+            "description": "what the wiring calls, and there is one such file because there is one wired moment",
+            "facts": []
           },
           {
             "title": "checks/",
-            "titleParts": [
-              {
-                "mtype": "CODE",
-                "text": "checks/"
-              }
-            ],
-            "description": "the gate, which knows which subjects exist and how to reach a provider's parse of each"
+            "description": "the gate, which knows which subjects exist and how to reach a provider's parse of each",
+            "facts": []
           },
           {
             "title": "lib/",
-            "titleParts": [
-              {
-                "mtype": "CODE",
-                "text": "lib/"
-              }
-            ],
-            "description": "everything more than one of them needs: the rule bodies, the event shape, the timing recorder"
+            "description": "everything more than one of them needs: the rule bodies, the event shape, the timing recorder",
+            "facts": []
           }
         ]
       },
@@ -791,25 +839,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the three folders, the subjects, the rule bodies, and that anything unrecognised is allowed"
+              "text": "the three folders, the subjects, the rule bodies, and that anything unrecognised is allowed",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the moment this is wired to, the matcher and the timeout"
+              "text": "the moment this is wired to, the matcher and the timeout",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -818,15 +870,21 @@
                   "text": "Hooks",
                   "href": "page:INFRA_HOOKS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that the gate names no cloud and discovers them instead"
+              "text": "that the gate names no cloud and discovers them instead",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what one cloud's regions and instance classes actually look like"
+              "text": "what one cloud's regions and instance classes actually look like",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -835,15 +893,21 @@
                   "text": "Providers",
                   "href": "page:INFRA_PROVIDERS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a refusal names the card carrying its reasoning"
+              "text": "that a refusal names the card carrying its reasoning",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what the estate laws actually say, and which one a rule is catching"
+              "text": "what the estate laws actually say, and which one a rule is catching",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -852,15 +916,21 @@
                   "text": "Refs",
                   "href": "page:INFRA_REFS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that an estate leak is caught at write time"
+              "text": "that an estate leak is caught at write time",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "how an estate is changed on purpose, and through which door"
+              "text": "how an estate is changed on purpose, and through which door",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -869,10 +939,13 @@
                   "text": "Skills",
                   "href": "page:INFRA_SKILLS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -884,39 +957,61 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.UTILS.019"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the scripts restate the estate laws and add no rule of their own"
+              "text": "the scripts restate the estate laws and add no rule of their own",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.SUPPORT.INFRA.026"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "which manifest declares an estate node, and therefore which file the manifest rule applies to"
+              "text": "which manifest declares an estate node, and therefore which file the manifest rule applies to",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -934,24 +1029,41 @@
                   "mtype": "TEXT",
                   "text": " § When an edit becomes behaviour"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a script is a hook's body, so an edit to it is live on its next run"
+              "text": "a script is a hook's body, so an edit to it is live on its next run",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.CLAUDE_MARKETPLACE.DEVEX.008"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a plugin carries its own libraries and never reaches into a sibling at runtime"
+              "text": "a plugin carries its own libraries and never reaches into a sibling at runtime",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -965,16 +1077,23 @@
                   "mtype": "CODE",
                   "text": "04-plugins/02-shape.md"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the four kinds of script, one command entry, a shared folder never installed on its own"
+              "text": "the four kinds of script, one command entry, a shared folder never installed on its own",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -983,378 +1102,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "node packages/plugin-spn-infra/tests/run.mjs"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 14 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-infra behaviours",
-            "href": "/infra/behaviours#scripts"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "DevSecOps / Security",
-              "facts": []
-            },
-            {
-              "text": "have an estate leak caught before the file exists",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The write is refused at the moment it would land, with the law named in the message",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "keep working when the gate cannot read its input",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "No parser, unreadable input or no file path all end in silence with the call allowed",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "edit a file that already carries a fault without being refused for it",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The text this call would add is judged, rather than the file on disk",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "be refused a hand edit under a build output folder",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The path alone decides, before any text is read, and the message names the source folder",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "write a plain number without it being read as an account",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A key spelled as an account identifier is needed; a loose number is left alone",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "reference a credential by variable rather than pinning one",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A quoted literal of real length on a credential-named key is refused; a reference is not",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "spell a provider region in the entry that sanctions it",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The sanctioned homes are removed from the text first, and only the remainder is searched",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevSecOps / Security",
-              "facts": []
-            },
-            {
-              "text": "see the run end cleanly whatever it decided",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A refusal is the printed decision, and every path exits zero",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "keep the remaining rules when one of them throws",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each rule is asked on its own and a fault is skipped, so a single fault cannot take the chain down",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "add a cloud without editing the gate",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The gate reads which provider folders exist rather than naming any cloud",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevSecOps / Security",
-              "facts": []
-            },
-            {
-              "text": "be caught spelling one cloud's region while the declaration names another",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Every cloud's validators run rather than only the declared one's",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "install this plugin on its own and still have the gate work",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The event and timing helpers are this plugin's own copies, so nothing is resolved out of a sibling",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Quality engineer",
-              "facts": []
-            },
-            {
-              "text": "be refused at write time for filing a test under the wrong tier folder",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "A case-like file outside the tier folder its extension belongs to is denied, naming the tier it should sit under — proven in "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "tests/unit/scripts/lib/t-test-tree-shape.mjs"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "write the one sanctioned test ARN without being denied",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "An ARN naming the placeholder account "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "000000000000"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " is allowed only inside a "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "*.tftest.hcl"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " file; the same ARN elsewhere, or any other account inside a test file, is denied — proven in "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "tests/unit/scripts/lib/laws/t-estate.mjs"
-                }
-              ],
-              "facts": []
-            }
-          ]
-        ]
+        "code": "node packages/plugin-spn-infra/tests/run.mjs",
+        "marks": []
       }
     ]
   }

@@ -1,7 +1,7 @@
-<!-- This file declares the passes of the two worlds the devex plugin serves and states no rule: the book's passes chapter, restated, is the rule. -->
-# Passes of FOUNDATION and CLAUDE_MARKETPLACE repositories
+<!-- This file declares the passes of the three worlds the devex plugin serves and states no rule: the book's passes chapter, restated, is the rule. -->
+# Passes of FOUNDATION, CLAUDE_MARKETPLACE and WORKSPACE repositories
 
-Read by table header, never by position. FOUNDATION: the book, then the docs checks once, then the release. CLAUDE_MARKETPLACE: plugin text restated from the book, then plugin source, then plugin tests, then the commit, the full run, the release and the install.
+Read by table header, never by position. FOUNDATION: the book, then the docs checks once, then the release. CLAUDE_MARKETPLACE: plugin text restated from the book, then plugin source, then plugin tests, then the commit, the full run, the release and the install. WORKSPACE: its pages, then the docs checks once; a workspace repository ships no release.
 
 | Pass | World | Holds | Proof | After | Runs with | Waits on |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,3 +15,5 @@ Read by table header, never by position. FOUNDATION: the book, then the docs che
 | full | CLAUDE_MARKETPLACE | source · tests | the full run, once | commit | — | — |
 | release | CLAUDE_MARKETPLACE | source · tests · generated | the release lands | full | — | — |
 | install | CLAUDE_MARKETPLACE | source · tests | the plugin is installed | release | — | — |
+| docs | WORKSPACE | book | its pages read back | — | — | — |
+| docs-check | WORKSPACE | book | the docs checks, once | docs | — | — |

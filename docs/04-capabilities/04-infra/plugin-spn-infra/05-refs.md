@@ -14,13 +14,13 @@ The cards sit under `packages/plugin-spn-infra/src/refs/support/infra/`. Each re
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| What must never happen | `packages/plugin-spn-infra/src/refs/support/infra/README.md` | the estate laws, written as a refusal card and cited by every denial |
-| Which file declares what | `packages/plugin-spn-infra/src/refs/support/infra/packages.md` | the files per node, and how a node is found from where you stand |
-| Which layer owns which act | `packages/plugin-spn-infra/src/refs/support/infra/shape/README.md` | the layer nouns, their commands, and the order they start in |
-| How a name is composed | `packages/plugin-spn-infra/src/refs/support/infra/shape/naming.md` | the resource name grammar and the published vocabulary |
-| What the estate is made of | `packages/plugin-spn-infra/src/refs/support/infra/blueprints.md` · `resources.md` · `modules.md` · `apps.md` · `ships.md` | the model's own nouns, one card per subject |
-| How it is watched and trusted | `packages/plugin-spn-infra/src/refs/support/infra/operate.md` · `trust.md` | what a running estate owes back, and what may never be done to one by hand |
-| What each cloud calls things | `packages/plugin-spn-infra/src/refs/support/infra/providers/` | one card per cloud, numbered subject by subject under its own README |
+| What must never happen | `src/refs/support/infra/README.md` | the estate laws, written as a refusal card and cited by every denial |
+| Which file declares what | `src/refs/support/infra/packages.md` | the files per node, and how a node is found from where you stand |
+| Which layer owns which act | `src/refs/support/infra/shape/README.md` | the layer nouns, their commands, and the order they start in |
+| How a name is composed | `src/refs/support/infra/shape/naming.md` | the resource name grammar and the published vocabulary |
+| What the estate is made of | `src/refs/support/infra/blueprints.md` · `resources.md` · `modules.md` · `apps.md` · `ships.md` | the model's own nouns, one card per subject |
+| How it is watched and trusted | `src/refs/support/infra/operate.md` · `trust.md` | what a running estate owes back, and what may never be done to one by hand |
+| What each cloud calls things | `src/refs/support/infra/providers/` | one card per cloud, numbered subject by subject under its own README |
 
 ## Follows the pattern
 

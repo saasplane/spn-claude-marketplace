@@ -12,11 +12,11 @@
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The skill folders | `packages/plugin-spn-devex/src/skills/` | one folder per stack-agnostic stage skill |
-| The skill that carries out a go | `packages/plugin-spn-devex/src/skills/execute/SKILL.md` | fires the moment the developer gives the go on one arc or several, and walks eight steps: the scope, the drift, the plan, the baselines, the parts, the full runs, the generated files and the release chain, and the close |
-| The file a session loads | `packages/plugin-spn-devex/src/skills/ideate/SKILL.md` | frontmatter with `name` and `description`, then the instructions |
-| The vocabulary and the command surface | `packages/plugin-spn-devex/src/refs/devex/utils/spnutils.md` | the command groups and the stage skills, restated in one file from the book |
-| What each stage is for | `packages/plugin-spn-devex/src/refs/devex/function/` | one restatement per function: `bootstrap` · `deliver` · `develop` · `ideate` · `operate` · `provision` · `scm` · `test` |
+| The skill folders | `src/skills/` | one folder per stack-agnostic stage skill |
+| The skill that carries out a go | `src/skills/execute/SKILL.md` | fires the moment the developer gives the go on one arc or several, and walks eight steps: the scope, the drift, the plan, the baselines, the parts, the full runs, the generated files and the release chain, and the close |
+| The file a session loads | `src/skills/ideate/SKILL.md` | frontmatter with `name` and `description`, then the instructions |
+| The vocabulary and the command surface | `src/refs/devex/utils/spnutils.md` | the command groups and the stage skills, restated in one file from the book |
+| What each stage is for | `src/refs/devex/function/` | one restatement per function: `bootstrap` · `deliver` · `develop` · `ideate` · `operate` · `provision` · `scm` · `test` |
 | The layer a realization supplies | `packages/plugin-spn-apps/src/providers/ts/skills/ideate/plan.md` | read by `ideate`, rather than copied into it |
 
 ## Follows the pattern

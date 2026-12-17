@@ -12,12 +12,12 @@
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The manifest | `packages/plugin-spn-surface/src/.claude-plugin/plugin.json` | the name, the version, the description and the author |
+| The manifest | `src/.claude-plugin/plugin.json` | the name, the version, the description and the author |
 | The description | the `description` field of that manifest | the Surface domain stated before any stack is chosen, matched against the work at hand |
 | The version | the `version` field of that manifest | `0.1.0`, the number the first release publishes |
 | The marketplace entry | .claude-plugin/marketplace.json | the name, the source folder, and a description a listing can show without opening the folder; it sits second, in domain order |
-| What the folder holds | `packages/plugin-spn-surface/src/` | wiring, one skill, scripts, refs and tests — and no agents |
-| What a wired path names | `packages/plugin-spn-surface/src/hooks/hooks.json` | a command written against `CLAUDE_PLUGIN_ROOT`, so it resolves inside the installed copy rather than in this checkout |
+| What the folder holds | `src/` | wiring, one skill, scripts, refs and tests — and no agents |
+| What a wired path names | `src/hooks/hooks.json` | a command written against `CLAUDE_PLUGIN_ROOT`, so it resolves inside the installed copy rather than in this checkout |
 
 ## Follows the pattern
 

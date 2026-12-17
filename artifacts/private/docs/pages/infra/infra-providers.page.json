@@ -2,12 +2,19 @@
   "code": "INFRA_PROVIDERS",
   "slug": "providers",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Providers",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
   "language": "en-US",
   "title": "Providers",
-  "description": "This plugin serves every cloud an estate can run on, and everything that varies between clouds sits in one folder per cloud under Providers.",
+  "description": "One folder per cloud, holding only what changes between them.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 6,
   "keywords": [
     "provider",
     "cloud",
@@ -16,26 +23,21 @@
     "scripts half",
     "discovery"
   ],
-  "subtitle": "One folder per cloud, holding only what changes between them.",
-  "readers": [
-    "DevOps / SRE",
-    "Architect"
-  ],
+  "summary": "This plugin serves every cloud an estate can run on, and everything that varies between clouds sits in one folder per cloud under Providers.",
   "lenses": [
     "INFRA",
     "ARCHITECT"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/06-providers.md",
-      "seen": "ea73c5133ece3082975938736d7746a2ea1d1b8f"
+      "seen": "40fe88d1461bcbdf08ff16dcfb382d76b5dfcc76"
     },
     {
       "path": "docs/03-behaviors/04-infra/06-providers.md",
-      "seen": "415a27b5c214666f9681a2b4c5ab1878929db85f"
+      "seen": "52bed05de16951f16740e41ab1e092b20521182c"
     }
   ],
   "body": {
@@ -134,22 +136,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "a cloud"
+              "text": "a cloud",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-cloud"
             },
             {
               "textParts": [
@@ -157,15 +162,22 @@
                   "mtype": "CODE",
                   "text": "providers/<cloud>/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one realization this plugin serves — the folder is the whole registration"
+              "text": "one realization this plugin serves — the folder is the whole registration",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the scripts half"
+              "text": "the scripts half",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-scripts-half"
             },
             {
               "textParts": [
@@ -173,15 +185,22 @@
                   "mtype": "CODE",
                   "text": "providers/<cloud>/scripts/checks/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what the gate runs for this cloud: one validator per subject"
+              "text": "what the gate runs for this cloud: one validator per subject",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a subject"
+              "text": "a subject",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-subject"
             },
             {
               "textParts": [
@@ -197,15 +216,22 @@
                   "mtype": "CODE",
                   "text": "rendering"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "one kind of file with one parse, named the same way in every cloud's folder"
+              "text": "one kind of file with one parse, named the same way in every cloud's folder",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a skills half"
+              "text": "a skills half",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-skills-half"
             },
             {
               "textParts": [
@@ -213,15 +239,22 @@
                   "mtype": "CODE",
                   "text": "providers/<instance>/skills/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what a skill loads when working in this instance — a procedure, which no cloud here has"
+              "text": "what a skill loads when working in this instance — a procedure, which no cloud here has",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the vocabulary"
+              "text": "the vocabulary",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-vocabulary"
             },
             {
               "textParts": [
@@ -229,15 +262,22 @@
                   "mtype": "CODE",
                   "text": "refs/support/infra/providers/<cloud>/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what this cloud calls things, restated as a fact rather than run as code"
+              "text": "what this cloud calls things, restated as a fact rather than run as code",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "discovery"
+              "text": "discovery",
+              "facts": [],
+              "blocks": [],
+              "id": "term-discovery"
             },
             {
               "textParts": [
@@ -245,13 +285,18 @@
                   "mtype": "CODE",
                   "text": "instances()"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the gate reading which folders exist, rather than a list of clouds written anywhere"
+              "text": "the gate reading which folders exist, rather than a list of clouds written anywhere",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -321,7 +366,7 @@
             }
           ]
         },
-        "url": "assets/figures/infra_providers/fig-1.svg"
+        "url": "assets/figures/da6f32f1815da43e.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -582,25 +627,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "that a cloud carries a scripts half alone, and why the authoring stack decides it"
+              "text": "that a cloud carries a scripts half alone, and why the authoring stack decides it",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the two halves, the dispatch rule, and what a provider may never hold"
+              "text": "the two halves, the dispatch rule, and what a provider may never hold",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -609,15 +658,21 @@
                   "text": "Providers",
                   "href": "page:DEVEX_PROVIDERS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a cloud's parse and its own spellings sit in its own folder"
+              "text": "that a cloud's parse and its own spellings sit in its own folder",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the gate that discovers the folders, and the shared rule bodies it runs"
+              "text": "the gate that discovers the folders, and the shared rule bodies it runs",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -626,15 +681,21 @@
                   "text": "Scripts",
                   "href": "page:INFRA_SCRIPTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a cloud with no validator says so by having no folder"
+              "text": "that a cloud with no validator says so by having no folder",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "that cloud's vocabulary, which is restated whether or not code reads it"
+              "text": "that cloud's vocabulary, which is restated whether or not code reads it",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -643,10 +704,13 @@
                   "text": "Refs",
                   "href": "page:INFRA_REFS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -658,22 +722,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.WORKSPACE.176"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -689,26 +760,43 @@
                   "mtype": "TEXT",
                   "text": " the one place an instance is read from"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.UTILS.019"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a provider folder restates nothing and states no rule the domain owns"
+              "text": "a provider folder restates nothing and states no rule the domain owns",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the apps plugin's subject registry"
+              "text": "the apps plugin's subject registry",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -725,13 +813,18 @@
                   "mtype": "TEXT",
                   "text": " — a realization that is absent says so, and a stub that answers teaches you it works"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -740,218 +833,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "node packages/plugin-spn-infra/tests/run.mjs"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 8 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-infra behaviours",
-            "href": "/infra/behaviours#providers"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "admit a cloud by adding a folder",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The folder is the whole registration, and no gate, import list or manifest is edited",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "find one cloud's own spellings only inside that cloud's folder",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "Each validator carries its own region and instance-class patterns and nothing else does",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "read a rule once rather than once per cloud",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The judgement is shared and written as a factory each cloud feeds its own patterns to",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "learn one walk rather than one per cloud",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "No cloud here carries a skills half, because the cloud does not change the authoring stack",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "tell a cloud with no write-time check from one that has one",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A cloud with no validator has no folder, and nothing stands in its place",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Partner / integrator",
-              "facts": []
-            },
-            {
-              "text": "look up a cloud's words even where no code reads them",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "The vocabulary is restated in the refs tree, because a name is a fact rather than a parse",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevOps / SRE",
-              "facts": []
-            },
-            {
-              "text": "ship a validator for one subject and not another",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A subject a cloud has no file for simply does not run for that cloud",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "find no skill discovered inside a provider folder",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A provider folder holds the material a gate runs and never a skill of its own",
-              "facts": []
-            }
-          ]
-        ]
+        "code": "node packages/plugin-spn-infra/tests/run.mjs",
+        "marks": []
       }
     ]
   }

@@ -99,14 +99,15 @@ async function restatesModule(root) {
 }
 
 /**
- * The faults of the book beside this checkout, read through the restates module; none where there is none or no book. Reading the
- * book writes its rules index, so where the book has a fault the files that write changed are put back, and a refusal leaves
- * the tree as it found it.
+ * The faults of the book the build reads, read through the restates module; none where there is none or no book. SPN_BOOK names
+ * that book when it is not the sibling `spn-foundation`, exactly as the build finds it, so the check and the rules index read one
+ * book. Reading the book writes its rules index, so where the book has a fault the files that write changed are put back, and a
+ * refusal leaves the tree as it found it.
  */
 async function bookFaults(root) {
   const restates = await restatesModule(root);
   if (restates === null) return [];
-  const book = restates.findBook(undefined, root);
+  const book = restates.findBook(process.env.SPN_BOOK || undefined, root);
   if (book === null) return [];
   const { faults, written = [] } = restates.writeRulesIndex(book, root);
   if (faults.length > 0 && written.length > 0) git(root, ["checkout", "--", ...written]);

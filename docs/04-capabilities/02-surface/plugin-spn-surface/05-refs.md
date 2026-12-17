@@ -12,15 +12,15 @@ A partner holding this plugin has no checkout of the foundation book beside it, 
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| How the folder is arranged | `packages/plugin-spn-surface/src/refs/README.md` | one folder per book domain, and what a group and a file under it mean |
-| The standards | `packages/plugin-spn-surface/src/refs/support/surface/standards-core.md`, `standards-interaction.md`, `standards-patterns.md` | content, interaction and the patterns, by level |
-| The patterns | `packages/plugin-spn-surface/src/refs/support/surface/site-patterns.md` and `flow-patterns.md` | the site sections and the flows a page follows |
-| The architecture | `packages/plugin-spn-surface/src/refs/support/surface/architecture-*.md` | the design system's core, app, names, layouts, widgets, components and containers |
-| The delivery | `packages/plugin-spn-surface/src/refs/support/surface/delivery-library.md`, `delivery-showcase.md`, `providers.md` | the Figma library, the showcase, and what a provider owes |
-| A guide for a partner | `packages/plugin-spn-surface/src/refs/support/surface/guide-bring-a-feature.md` | bringing a feature in words, with a design, or with a page to follow, in plain words |
-| The specs | `packages/plugin-spn-surface/src/refs/support/surface/app-patterns/` and `site-patterns/` | skeleton specs, byte-identical to the book's, with an index each |
+| How the folder is arranged | `src/refs/README.md` | one folder per book domain, and what a group and a file under it mean |
+| The standards | `src/refs/support/surface/standards-core.md`, `standards-interaction.md`, `standards-patterns.md` | content, interaction and the patterns, by level |
+| The patterns | `src/refs/support/surface/site-patterns.md` and `flow-patterns.md` | the site sections and the flows a page follows |
+| The architecture | `src/refs/support/surface/architecture-*.md` | the design system's core, app, names, layouts, widgets, components and containers |
+| The delivery | `src/refs/support/surface/delivery-library.md`, `delivery-showcase.md`, `providers.md` | the Figma library, the showcase, and what a provider owes |
+| A guide for a partner | `src/refs/support/surface/guide-bring-a-feature.md` | bringing a feature in words, with a design, or with a page to follow, in plain words |
+| The specs | `src/refs/support/surface/app-patterns/` and `site-patterns/` | skeleton specs, byte-identical to the book's, with an index each |
 | A stamp | the `spn:restates` block at the top of each ref | each chapter restated, and the hash last read from it |
-| The snapshot | `packages/plugin-spn-surface/src/refs/support/surface/construct.snapshot.json` | the CONSTRUCT snapshot of the book each release is cut from, written by `spnutils apps surface construct --out`; `source.readFrom` names the book's commit, and `unit show` reads it |
+| The snapshot | `src/refs/support/surface/construct.snapshot.json` | the CONSTRUCT snapshot of the book each release is cut from, written by `spnutils apps surface construct --out`; `source.readFrom` names the book's commit, and `unit show` reads it |
 
 ## Follows the pattern
 

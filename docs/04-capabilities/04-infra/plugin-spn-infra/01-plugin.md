@@ -12,14 +12,14 @@
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The manifest | `packages/plugin-spn-infra/src/.claude-plugin/plugin.json` | the name, the version, the description a session matches against, and the author |
+| The manifest | `src/.claude-plugin/plugin.json` | the name, the version, the description a session matches against, and the author |
 | The marketplace entry | `.claude-plugin/marketplace.json` | this plugin's entry: its name, the folder holding it, and a description a listing can show |
-| The wiring it ships | `packages/plugin-spn-infra/src/hooks/hooks.json` | the one moment it claims, named against the plugin root |
-| The skills it ships | `packages/plugin-spn-infra/src/skills/` | one folder per skill, each holding one `SKILL.md` |
-| The scripts it ships | `packages/plugin-spn-infra/src/scripts/` | the dispatcher, the gate and the rule bodies |
-| The refs it ships | `packages/plugin-spn-infra/src/refs/support/infra/` | the cards restating the estate's vocabulary, including each cloud's own words |
-| The providers it ships | `packages/plugin-spn-infra/src/providers/` | one folder per cloud it carries a write-time parse for |
-| The tests it ships | `packages/plugin-spn-infra/tests/` | its own proofs, run by one command |
+| The wiring it ships | `src/hooks/hooks.json` | the one moment it claims, named against the plugin root |
+| The skills it ships | `src/skills/` | one folder per skill, each holding one `SKILL.md` |
+| The scripts it ships | `src/scripts/` | the dispatcher, the gate and the rule bodies |
+| The refs it ships | `src/refs/support/infra/` | the cards restating the estate's vocabulary, including each cloud's own words |
+| The providers it ships | `src/providers/` | one folder per cloud it carries a write-time parse for |
+| The tests it ships | `tests/` | its own proofs, run by one command |
 
 ## Follows the pattern
 

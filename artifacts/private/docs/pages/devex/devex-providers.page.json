@@ -2,12 +2,19 @@
   "code": "DEVEX_PROVIDERS",
   "slug": "providers",
   "status": "PUBLISHED",
+  "publishedAt": "2026-12-15T11:00:01.000Z",
+  "updatedAt": "2026-12-15T11:00:01.000Z",
   "name": "Providers",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Providers",
-  "description": "A provider is one folder per instance — one stack, or one cloud — holding everything about that instance that varies, inside a plugin that otherwise stays the same for every one of them.",
+  "description": "Everything that changes with a stack or a cloud lives in one folder, and nowhere else.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 7,
   "keywords": [
     "provider",
     "instance",
@@ -17,26 +24,21 @@
     "plugin",
     "extension"
   ],
-  "subtitle": "Everything that changes with a stack or a cloud lives in one folder, and nowhere else.",
-  "readers": [
-    "Architect",
-    "Engineering leader"
-  ],
+  "summary": "A provider is one folder per instance — one stack, or one cloud — holding everything about that instance that varies, inside a plugin that otherwise stays the same for every one of them.",
   "lenses": [
     "ARCHITECT",
     "LEAD"
   ],
   "variant": "CONSTRUCT",
   "docStatus": "PLANNING",
-  "fields": {},
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/07-providers.md",
-      "seen": "3fd165e72d3fd6da74517b50149025a81d65f8b0"
+      "seen": "c3fe0ced0813ac9993154e0e122bdf1c9f025984"
     },
     {
       "path": "docs/03-behaviors/01-devex/07-providers.md",
-      "seen": "c8043e758d9c8c56dbbb5804c2b4a59acf3759b4"
+      "seen": "723fb6f30451129e419d0173e96c6379c299126b"
     }
   ],
   "body": {
@@ -116,22 +118,25 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "term",
             "title": "Term"
           },
           {
-            "code": "c2",
+            "code": "contract-term",
             "title": "Contract term"
           },
           {
-            "code": "c3",
+            "code": "what-it-means",
             "title": "What it means"
           }
         ],
         "rows": [
           [
             {
-              "text": "an instance"
+              "text": "an instance",
+              "facts": [],
+              "blocks": [],
+              "id": "term-an-instance"
             },
             {
               "textParts": [
@@ -139,7 +144,9 @@
                   "mtype": "CODE",
                   "text": "providers/<instance>/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -179,12 +186,17 @@
                   "mtype": "TEXT",
                   "text": ")"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "a gate"
+              "text": "a gate",
+              "facts": [],
+              "blocks": [],
+              "id": "term-a-gate"
             },
             {
               "textParts": [
@@ -200,15 +212,22 @@
                   "mtype": "CODE",
                   "text": "scripts/checks/<subject>.ts"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the instance-free half: it resolves the instance and dispatches, and states no rule about any one of them"
+              "text": "the instance-free half: it resolves the instance and dispatches, and states no rule about any one of them",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the skills half"
+              "text": "the skills half",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-skills-half"
             },
             {
               "textParts": [
@@ -216,15 +235,22 @@
                   "mtype": "CODE",
                   "text": "providers/<instance>/skills/<skill>/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what a skill loads when it is working in this instance — a procedure"
+              "text": "what a skill loads when it is working in this instance — a procedure",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the scripts half"
+              "text": "the scripts half",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-scripts-half"
             },
             {
               "textParts": [
@@ -232,15 +258,22 @@
                   "mtype": "CODE",
                   "text": "providers/<instance>/scripts/checks/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what a gate runs for this instance — the parse and the rules it carries"
+              "text": "what a gate runs for this instance — the parse and the rules it carries",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the contract"
+              "text": "the contract",
+              "facts": [],
+              "blocks": [],
+              "id": "term-the-contract"
             },
             {
               "textParts": [
@@ -248,7 +281,9 @@
                   "mtype": "CODE",
                   "text": "refs/<domain>/…/providers/<instance>/"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -269,10 +304,13 @@
                   "mtype": "TEXT",
                   "text": " of this instance, restating a construct for a reader"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -367,7 +405,7 @@
             }
           ]
         },
-        "url": "assets/figures/devex_providers/fig-1.svg"
+        "url": "assets/figures/7566a32a08c6303a.svg"
       },
       {
         "mtype": "PARAGRAPH",
@@ -736,25 +774,29 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "owns",
             "title": "Owns"
           },
           {
-            "code": "c2",
+            "code": "refuses",
             "title": "Refuses"
           },
           {
-            "code": "c3",
+            "code": "who-owns-that-instead",
             "title": "Who owns that instead"
           }
         ],
         "rows": [
           [
             {
-              "text": "the folder a realization contributes, the two halves, and the rule that decides whether a skills half exists"
+              "text": "the folder a realization contributes, the two halves, and the rule that decides whether a skills half exists",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "what a skill is, how it is matched, and what its frontmatter declares"
+              "text": "what a skill is, how it is matched, and what its frontmatter declares",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -763,15 +805,21 @@
                   "text": "Skills",
                   "href": "page:DEVEX_SKILLS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a gate resolves the instance and states no rule about any one of them"
+              "text": "that a gate resolves the instance and states no rule about any one of them",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "how a check is composed into a moment, and the verdict it returns"
+              "text": "how a check is composed into a moment, and the verdict it returns",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -789,7 +837,9 @@
                   "text": "Scripts",
                   "href": "page:DEVEX_SCRIPTS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
@@ -820,10 +870,14 @@
                   "mtype": "TEXT",
                   "text": " rather than executed"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the block a restatement carries, and the drift run that re-reads it"
+              "text": "the block a restatement carries, and the drift run that re-reads it",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -832,15 +886,21 @@
                   "text": "Refs",
                   "href": "page:DEVEX_REFS"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "that a provider ships inside its plugin at the plugin's version"
+              "text": "that a provider ships inside its plugin at the plugin's version",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "the manifest, the marketplace entry and the installed copy"
+              "text": "the manifest, the marketplace entry and the installed copy",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -849,10 +909,13 @@
                   "text": "The Plugin",
                   "href": "page:DEVEX_PLUGIN"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "HEADING",
@@ -864,33 +927,51 @@
         "mtype": "TABLE",
         "columns": [
           {
-            "code": "c1",
+            "code": "rule",
             "title": "Rule"
           },
           {
-            "code": "c2",
+            "code": "what-it-decides",
             "title": "What it decides"
           },
           {
-            "code": "c3",
+            "code": "weight",
             "title": "Weight"
           }
         ],
         "rows": [
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.AGENT.025"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "a folder per skill value and a value per folder, so a gate's own folder set is closed and a provider cannot add to it"
+              "text": "a folder per skill value and a value per folder, so a gate's own folder set is closed and a provider cannot add to it",
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "—"
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "RULE.DEVEX.WORKSPACE.176"
+                }
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -906,15 +987,21 @@
                   "mtype": "TEXT",
                   "text": " the one place an instance is read from"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ],
           [
             {
-              "text": "the apps plugin's subject registry"
+              "text": "the apps plugin's subject registry",
+              "facts": [],
+              "blocks": []
             },
             {
               "textParts": [
@@ -931,13 +1018,18 @@
                   "mtype": "TEXT",
                   "text": " — a realization that is absent says so, and a stub that answers teaches you it works"
                 }
-              ]
+              ],
+              "facts": [],
+              "blocks": []
             },
             {
-              "text": "MUST"
+              "text": "MUST",
+              "facts": [],
+              "blocks": []
             }
           ]
-        ]
+        ],
+        "foot": []
       },
       {
         "mtype": "PARAGRAPH",
@@ -946,278 +1038,8 @@
       {
         "mtype": "CODE",
         "language": "sh",
-        "code": "spn-devex docs coherence check"
-      },
-      {
-        "mtype": "HEADING",
-        "id": "what-people-can-do",
-        "level": 2,
-        "text": "What people can do"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "textParts": [
-          {
-            "mtype": "TEXT",
-            "text": "0 proven, 7 planned. Every row with its id, kind and tier is on the "
-          },
-          {
-            "mtype": "LINK",
-            "text": "spn-devex behaviours",
-            "href": "/devex/behaviours#providers"
-          },
-          {
-            "mtype": "TEXT",
-            "text": " page."
-          }
-        ]
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "c1",
-            "title": "Who"
-          },
-          {
-            "code": "c2",
-            "title": "Can do"
-          },
-          {
-            "code": "c3",
-            "title": "And sees"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "add a second stack or cloud without editing a gate",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The new realization is a folder under "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "providers/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", and every gate resolves into it unchanged"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "tell which instance a session is working in without being told",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "Each gate reads it from the nearest "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "sprepo.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", so no command carries it and no extension implies it"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Engineering leader",
-              "facts": []
-            },
-            {
-              "text": "read a provider folder and know what kind of thing each part is",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The halves carry the plugin's own folder names, so "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "skills/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " is what a skill loads and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "scripts/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " is what a gate runs"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "tell a realization that is absent from one that is unfinished",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A provider contributes only the halves it has something to put in, and the missing folder is the statement",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Backend developer",
-              "facts": []
-            },
-            {
-              "text": "find the rule a refusal came from without leaving the provider",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "text": "A rule lives inside the check that runs it, so the parse and its rules are read together",
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "Architect",
-              "facts": []
-            },
-            {
-              "text": "keep a domain folder a mirror of the constructs it restates",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "Material a skill loads is refused a place in "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "refs/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", because it restates no construct"
-                }
-              ],
-              "facts": []
-            }
-          ],
-          [
-            {
-              "text": "DevSecOps / Security",
-              "facts": []
-            },
-            {
-              "text": "be sure a provider folder cannot register a skill of its own",
-              "facts": [
-                {
-                  "mtype": "BADGE",
-                  "label": "Status",
-                  "text": "Planned",
-                  "labelDisplay": null
-                }
-              ]
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "No "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "SKILL.md"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " sits under "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "providers/"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": ", and discovery keys on that filename"
-                }
-              ],
-              "facts": []
-            }
-          ]
-        ]
+        "code": "spn-devex docs coherence check",
+        "marks": []
       }
     ]
   }
