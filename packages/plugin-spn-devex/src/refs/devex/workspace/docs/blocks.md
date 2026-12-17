@@ -186,7 +186,7 @@ A container opens on a line of three or more colons and closes on a line of the 
 | Figure | a shape: parts, a path, participants, data | a `dg` fence, or an authored SVG |
 | Video, audio, file | media and downloads | `::video[Title]{src=… poster=…}`, `::audio[Title]{src=…}`, `::file[Title]{src=…}` |
 | Gallery | pictures to browse | `:::gallery{type=grid}` over image lines |
-| Surface preview | a screen drawn from its tree | `::preview[Title]{src=assets/trees/file.tree.json case=default}` |
+| Surface preview | a screen drawn from its tree | `::surface-preview[Title]{src=assets/trees/file.tree.json case=default}` |
 | Actions | the call at the end of a section | `:::actions` over `- [**Primary**](/path)`, `- [Secondary](/path)` |
 | HTML | a rare embed | the HTML as written |
 | Markdown embed | text shared by several pages | `::markdown{src=content/shared/file.md}` |

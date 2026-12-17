@@ -14,7 +14,7 @@
 // For each repo it measures the families it can reach (coverage, tests) and lists the rest in `skipped`;
 // a family it cannot measure is never guessed.
 //
-// `write` appends one `SPDevExReportRun` JSON line per family to
+// `write` appends one `SPArtifactReportRun` JSON line per family to
 // `content/reports/data/devex/runs/<repo>/DVX.<FAMILY>.jsonl` and one audit line to `.../runs/audit.jsonl`.
 // Data is append-only and private: the developer's commit puts the lines in the workspace repo, never this
 // command. It never edits a page file and never writes a number into one.
