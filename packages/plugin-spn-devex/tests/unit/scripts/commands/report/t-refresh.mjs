@@ -267,5 +267,22 @@ console.log("\n=== report refresh — refused by name, and nothing written");
   ok("no refused run wrote", !existsSync(runs(w.workspace)));
 }
 
+console.log("\n=== report refresh — a design topic that names no path is recorded by its topic");
+{
+  const files = {
+    ...sample(),
+    [`docs/${SEAT.constructs}/01-core/02-cache.md`]: "# 02-cache\n",
+    [`docs/${SEAT.capabilities}/01-core/store/02-cache.md`]: "# 02-cache in store\n\nNo Where section yet.\n",
+  };
+  const w = world({ siblings: { "spn-sample-ts": files } });
+  w.run("write");
+  const coverage = linesOf(w.workspace, "spn-sample-ts", "COVERAGE")[0];
+  const topic = (coverage?.records ?? []).find((one) => one.gap === "Not built: a design topic states no code");
+  ok("[MKT.SCRIPTS.745] a topic with no Where section is a record named by its topic, never by an undefined path",
+    topic !== undefined && typeof topic.where?.path === "string" && /02-cache/.test(topic.where.path)
+      && /has no Where section/.test(topic.item.title) && !(coverage?.records ?? []).some((one) => /undefined/.test(one.item.title) || one.where?.path === undefined),
+    JSON.stringify(coverage?.records));
+}
+
 console.log(failed ? `\n  ${failed} of ${total} FAILED — report refresh` : `\n  all ${total} passed — report refresh`);
 process.exit(failed ? 1 : 0);
