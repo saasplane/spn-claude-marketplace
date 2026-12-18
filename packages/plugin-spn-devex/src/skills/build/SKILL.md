@@ -21,7 +21,7 @@ description: The contract-first build loop and the repository standard it is bui
 
 **Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
 
-**When the work writes or refreshes a docs site's pages, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** It holds the six site types, the page kinds and blocks each takes, `repo artifacts add`, `gen` and `check`, and how a page that restates a doc is kept current.
+**When the work writes or refreshes a docs site's pages, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** It holds the six site types, the page kinds and blocks each takes, `repo artifacts add`, `gen` and `check`, and how a page that restates a doc is kept current. A page of any kind starts from its template: the Pick table of [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names it.
 
 **Write the contract before the code implementing it.** Not as ceremony: the contract is what generates the validators, the specification, the client, and the tool definitions, so writing it first is what makes those derivations possible at all. Code written before its contract has to be retrofitted into one, and the retrofit is where shapes go wrong.
 

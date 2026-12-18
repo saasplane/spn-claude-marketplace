@@ -1393,7 +1393,7 @@ export function renderPage(opts: {
    * face stands, which is what every produced page carried before.
    */
   home?: { href: string; label: string };
-  /** The address of the hub, which the eyebrow's first level (the organization) links. Omitted where the repository has no hub. */
+  /** The address of the Concept page, which the eyebrow's first level (the organization) links. Omitted where the repository has no Concept page. */
   hub?: string | null;
   /** The folder holding `docs/`: where a folded fence with no body reads its `file=` path from (`docsRoot(seat)`). */
   root?: string | null;
@@ -1477,7 +1477,7 @@ function renderPageBody(opts: Parameters<typeof renderPage>[0]): { html: string;
   const name = typeof block.name === "string" && block.name.trim() ? block.name.trim() : String(block.title ?? "");
   if (typeof block.name === "string" && nameWords(block.name) > 3)
     findings.push({ message: `\`name\` is ${nameWords(block.name)} words, and a short name is at most three (RULE.DEVEX.WORKSPACE.517): ${block.name.trim()}`, stops: true });
-  // THE EYEBROW'S FIRST LINE IS THE BREADCRUMB: the organization links the hub, the location links the page above (the overview, or
+  // THE EYEBROW'S FIRST LINE IS THE BREADCRUMB: the organization links the Concept page, the location links the page above (the overview, or
   // the constructs seat's own face where there is none), and the page's own name is plain.
   const workspaceLevel = opts.hub ? `<a href="${opts.hub}">${opts.workspace}</a>` : opts.workspace;
   const upHref = opts.home ? opts.home.href : rewriteHref("../README.md");

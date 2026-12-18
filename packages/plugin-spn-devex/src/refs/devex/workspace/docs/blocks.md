@@ -78,7 +78,7 @@ first heading.** In a construct seat you type them in three places:
 words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same
 sentence does not explain. The block's `summary` is the Description's first sentence, word for word.
 **Show a new Title or Subtitle to the developer before you write it.** The only exemption is the
-foundation hub's Title and Subtitle, fixed by `DEC.DEVEX.WORKSPACE.143`. What each level holds on the
+foundation Concept page's Title and Subtitle, fixed by `DEC.DEVEX.WORKSPACE.143`. What each level holds on the
 other page kinds is [`doc-sets.md`](doc-sets.md) § Every page opens on a masthead of three levels.
 
 ## Most of a page is not a block
@@ -89,7 +89,7 @@ declares *the* block of a section.
 
 **Every page kind bounds its prose, and a paragraph that does a block's job is flagged.** A preview and an approach
 page hold a paragraph to 60 words beside another block and 120 as a part's only content, a list to seven items each
-under 25 words, and a callout to one sentence. A hub, an overview, a guide, a report and a construct seat file explain,
+under 25 words, and a callout to one sentence. A Concept page, an overview, a guide, a report and a construct seat file explain,
 so they hold 120 and 200 words, ten items each under 60 words, and three sentences (rules 522 and 531). `doc-check`
 names, as a SOFT finding, a paragraph that lists items, sets today against after, gives steps, or crowds code names
 (rule 530; the table below).

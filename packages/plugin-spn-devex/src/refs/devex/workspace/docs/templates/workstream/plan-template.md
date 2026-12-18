@@ -3,6 +3,33 @@
      This file carries rules it does not own. The chapters above are the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "WORKSTREAM_PLAN"
+  ],
+  "head": null,
+  "rail": false,
+  "sections": [
+    {
+      "heading": "Traps — read before any row",
+      "required": true,
+      "note": "One line for each kind of work, naming its precedent, then each trap with what to do instead.",
+      "depth": {
+        "items": 1,
+        "block": "list"
+      }
+    },
+    {
+      "heading": "Commands, and what green looks like",
+      "required": false,
+      "note": "Only where a row's acceptance needs more than its own line: one row for each check.",
+      "depth": {
+        "items": 1,
+        "block": "table"
+      }
+    }
+  ]
+} -->
 <!-- A PLAN IS OPTIONAL, AND WRITTEN AT THE GO. It keeps the traps and the commands only: the specification, the sets and
      moves, and what a change reaches live in the arc's change sheet, which `workstream sheet show` prints. An arc keeps a plan
      only when it has traps or commands to hold, and never while it is PROPOSED; the rows are the steps,

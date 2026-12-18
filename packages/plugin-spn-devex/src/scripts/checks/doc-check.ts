@@ -4,7 +4,7 @@
 // reader), 04-discipline.md § Voice discipline, 05-pages.md (the masthead, the approach document,
 // and the Plan section after How, RULE.DEVEX.WORKSPACE.487), 01-workstream.md § A step row says where, what work, and how
 // (RULE.DEVEX.WORKSPACE.183), 08-stylesheet.md § One stylesheet, served in versions (RULE.DEVEX.WORKSPACE.214),
-// § The header (a short name of at most three words, RULE.DEVEX.WORKSPACE.517) and § What an overview and a hub hold
+// § The header (a short name of at most three words, RULE.DEVEX.WORKSPACE.517) and § What an overview and the Concept page hold
 // (a rail entry of at most three words, RULE.DEVEX.WORKSPACE.518), § Prose and lists have limits (a figure comes from a
 // spec and never by hand, RULE.DEVEX.WORKSPACE.523)
 // and 09-registers.md § Writing a row. The chapters are the source of truth: a rule change is edited
@@ -619,10 +619,10 @@ const MASTHEAD_WHERE = "(05-pages.md § The masthead, and the opening; RULE.DEVE
  * no masthead, no Subtitle and no Description, and a guide page's file name names no kind of this
  * set, so the rule reads neither.
  */
-export type MastheadKind = "hub" | "overview" | "construct" | "report" | "approach" | "preview";
+export type MastheadKind = "concept" | "overview" | "construct" | "report" | "approach" | "preview";
 export function mastheadKind(path: string): MastheadKind | null {
   const base = basename(path);
-  if (base === HUB) return "hub";
+  if (base === HUB) return "concept";
   const suffix = /-(overview|construct|report|approach|preview)\.html$/.exec(base);
   return suffix ? suffix[1] as MastheadKind : null;
 }
@@ -631,7 +631,7 @@ export function mastheadKind(path: string): MastheadKind | null {
 const spoken = (html: string): string => flat(html).replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
 
 /**
- * The foundation hub's Title and Subtitle, read from `DEC.DEVEX.WORKSPACE.143` in the register that
+ * The foundation Concept page's Title and Subtitle, read from `DEC.DEVEX.WORKSPACE.143` in the register that
  * sits beside the page. Null, and the pair is not checked, where that register carries no such row
  * (every other repository) or where no register is found at all (a partner's workspace).
  * The row writes the Title in backticks and the Subtitle in italics after *reads*; the Subtitle
@@ -702,7 +702,7 @@ export function masthead(path: string, text: string, kind: MastheadKind | null =
       out.push([MASTHEAD, `the Subtitle runs to ${count} sentences — it is one sentence, in plain language ${MASTHEAD_WHERE}`]);
   }
 
-  if (kind === "hub") {
+  if (kind === "concept") {
     const pair = hubPair(path);
     if (pair === "unreadable")
       out.push([MASTHEAD, "DEC.DEVEX.WORKSPACE.143 is in the register and its Title or Subtitle could not be read from the row — " +
@@ -710,9 +710,9 @@ export function masthead(path: string, text: string, kind: MastheadKind | null =
     else if (pair) {
       const h1 = parts.find((p) => p.role === "h1");
       if (!h1 || spoken(h1.html) !== pair.title)
-        out.push([MASTHEAD, `the foundation hub's Title is not DEC.DEVEX.WORKSPACE.143's, word for word — "${pair.title}" ${MASTHEAD_WHERE}`]);
+        out.push([MASTHEAD, `the foundation Concept page's Title is not DEC.DEVEX.WORKSPACE.143's, word for word — "${pair.title}" ${MASTHEAD_WHERE}`]);
       if (!subtitles.length || spoken(subtitles[0].html) !== pair.subtitle)
-        out.push([MASTHEAD, `the foundation hub's Subtitle is not DEC.DEVEX.WORKSPACE.143's, word for word — "${pair.subtitle}" ${MASTHEAD_WHERE}`]);
+        out.push([MASTHEAD, `the foundation Concept page's Subtitle is not DEC.DEVEX.WORKSPACE.143's, word for word — "${pair.subtitle}" ${MASTHEAD_WHERE}`]);
     }
   }
   return out;
@@ -1705,7 +1705,7 @@ const counted = (name: string): number => name.split(/\s+/).filter((one) => /[\p
 const NAME_LIMIT = 3;
 
 /**
- * 05-pages.md § The header and § What an overview and a hub hold: a page's short name, the block's `title`, is
+ * 05-pages.md § The header and § What an overview and the Concept page hold: a page's short name, the block's `title`, is
  * at most three words and never a sentence (RULE.DEVEX.WORKSPACE.517), and each heading the page's rail shows, a
  * section's `h2` and every `h3` with an id, reads as a name of at most three words before its dash
  * (RULE.DEVEX.WORKSPACE.518). Both are read in a list, where a sentence cannot be told from its neighbours.

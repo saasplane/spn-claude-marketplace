@@ -105,7 +105,7 @@ export function groupsOf(artifacts: string, half?: Visibility): { groups: TreeNo
 
   const docsRoot = half ? join(artifacts, ARTIFACT.docs) : artifactDocsDir(docs);
   const hub = files.find((file) => file === join(docsRoot, basename(hubPage(docs)))) ?? null;
-  /** The overviews directly in one folder. The hub is not one of them. */
+  /** The overviews directly in one folder. The Concept page is not one of them. */
   const overviewsIn = (folder: string): string[] => direct(folder).filter((file) => file !== hub && isOverview(file));
   /** The construct pages of one folder: every page directly in its `constructs` folder. */
   const constructsIn = (folder: string): string[] => direct(domainConstructsDir(folder));
@@ -155,7 +155,7 @@ export function groupsOf(artifacts: string, half?: Visibility): { groups: TreeNo
   for (const file of beside) {
     const reached = new Set(linked.get(file)!.map((construct) => dirname(construct))).size;
     notes.push({ grade: "SOFT", check: "index", file, message:
-      `this overview sits beside the hub, in no domain's folder, and it links constructs of ${reached} folder(s), so it is listed under Docs after the hub and holds nothing` });
+      `this overview sits beside the Concept page, in no domain's folder, and it links constructs of ${reached} folder(s), so it is listed under Docs after the Concept page and holds nothing` });
   }
 
   /**
@@ -204,7 +204,7 @@ export function groupsOf(artifacts: string, half?: Visibility): { groups: TreeNo
       ...foldersIn(folder).filter(inTree).map(folderNode)] };
   };
 
-  // DOCS: the hub by its own name, then each overview beside it, then the folders in their order.
+  // DOCS: the Concept page by its own name, then each overview beside it, then the folders in their order.
   const docsGroup: TreeNode[] = [...(hub ? [entry(hub)] : []), ...beside.map(entry),
     ...(existsSync(docsRoot) ? foldersIn(docsRoot) : []).filter(inTree).map(folderNode)];
   // GUIDES stand in the order of the guides they were produced from, and REPORTS in the order of their paths.
@@ -249,7 +249,7 @@ function indexPage(template: string, tree: Tree, where: { organisation: string; 
   let around = `${shell.slice(0, data.index)}\u0000${shell.slice(data.index + data[0].length)}`;
   around = swap(around, /\{\{WORKSPACE\}\}/, escaped(where.organisation), "slot `{{WORKSPACE}}`");
   around = swap(around, /\{\{REPOSITORY\}\}/, escaped(where.location), "slot `{{REPOSITORY}}`");
-  // THE HEAD CARD names the repository and opens the index itself, at its first page. The hub is the way back, in the note a page with no script shows.
+  // THE HEAD CARD names the repository and opens the index itself, at its first page. The Concept page is the way back, in the note a page with no script shows.
   around = swap(around, /\{\{UP-HREF\}\}/g, attribute(where.hub), "slot `{{UP-HREF}}`");
   around = swap(around, /\{\{NAME OF THE REPOSITORY\}\}/g, escaped(basename(where.repository)), "slot `{{NAME OF THE REPOSITORY}}`");
   refuseSlots(around, TEMPLATE);
@@ -395,8 +395,8 @@ function run(args: string[], write: boolean): number {
       if (half === VISIBILITY.private && !pages.length) { console.log(`nothing to ${write ? "write" : "check"} — ${slashes(relative(repository, root))} holds no page`); return 0; }
       // The path to the pages is kept once, as `base`. It is empty where the index sits in the folder itself.
       const base = dirname(out) === root ? "" : `${slashes(relative(dirname(out), root))}/`;
-      // The way back is the repository's hub, the one the audit reads (`hubPage`), so the private index goes back across to
-      // `public/`. Where a repository has no hub, the first page of the tree stands for it.
+      // The way back is the repository's Concept page, the one the audit reads (`hubPage`), so the private index goes back across to
+      // `public/`. Where a repository has no Concept page, the first page of the tree stands for it.
       const first = groups.flatMap(entriesOf)[0]?.path ?? "";
       const hubBack = existsSync(hubPage(docs)) ? slashes(relative(dirname(out), hubPage(docs))) : base + first;
       const headed = half ? { tab: `${named === "—" ? basename(repository) : named} ${half === VISIBILITY.public ? "Public" : "Private"}`, id: `${basename(repository)}-artifacts-${half}-index`,

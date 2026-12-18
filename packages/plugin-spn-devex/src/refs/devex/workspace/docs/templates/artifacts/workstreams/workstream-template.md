@@ -44,9 +44,15 @@
                 "order": "the detail the reader meets first in daily work first"
               }
             }
-          ]
+          ],
+          "depth": {
+            "lines": 1
+          }
         }
-      ]
+      ],
+      "depth": {
+        "lines": 1
+      }
     },
     {
       "heading": "What",
@@ -82,11 +88,20 @@
                 "split": "when the construct changes in two unrelated ways, each with its own reason",
                 "merge": "two constructs that change together for one reason, under the one that owns the change",
                 "order": "the construct the others depend on first"
+              },
+              "depth": {
+                "lines": 1
               }
             }
-          ]
+          ],
+          "depth": {
+            "lines": 1
+          }
         }
-      ]
+      ],
+      "depth": {
+        "lines": 1
+      }
     },
     {
       "heading": "Arcs",
@@ -94,7 +109,10 @@
       "blocks": [
         "EXTENSION:DEVEX.WORKSTREAM_ARCS",
         "EXTENSION:DEVEX.WORKSTREAM_PROGRESS"
-      ]
+      ],
+      "depth": {
+        "lines": 1
+      }
     },
     {
       "heading": "How",
@@ -114,16 +132,25 @@
             "split": "when a repository holds two apps that release apart",
             "merge": "a repository with a docs-only change joins the one that releases it",
             "order": "the order the releases run, the book first and the apps that read it last"
+          },
+          "depth": {
+            "lines": 1
           }
         }
-      ]
+      ],
+      "depth": {
+        "lines": 1
+      }
     },
     {
       "heading": "Open questions",
       "required": false,
       "blocks": [
         "EXTENSION:DEVEX.WORKSTREAM_QUESTIONS"
-      ]
+      ],
+      "depth": {
+        "lines": 1
+      }
     },
     {
       "heading": "Deferred",
@@ -143,10 +170,19 @@
             "split": "when two things in a group come back on different events",
             "merge": "a group of one thing joins the group nearest it",
             "order": "the group that comes back soonest first"
+          },
+          "depth": {
+            "lines": 1
           }
         }
-      ]
+      ],
+      "depth": {
+        "lines": 1
+      }
     }
+  ],
+  "exemplars": [
+    ".spndevex/workstreams/backlog/041-improvements/approach.html (its Why, What, How, Open and Deferred)"
   ]
 } -->
 <!-- A WORKSTREAM PAGE: a workstream's home on the workstreams site, at workstreams/<workstream folder>/approach.md,

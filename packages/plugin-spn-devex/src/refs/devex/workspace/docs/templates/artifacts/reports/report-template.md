@@ -45,19 +45,16 @@
           },
           "heading": {
             "pattern": null,
-            "from": "one axis of the report's type, as the type's list names them"
+            "from": "one axis of the report's type, in order: coverage - Repository, Apps, Packages (Name | Written | Built | Proved | Not written | Not built | Not proved); tests - By tier (Tier | Runs | Written | Built | SUCCESS | FAILED | PENDING | PLANNED), then Repository, Apps, Packages (Name | Written | Built | SUCCESS | FAILED | PENDING | PLANNED); audit - By area (Area | Checks | PASS | WARN | FAIL), Plugins (Plugin | Declared | Installed | Source | State), Repository, Apps, Packages (Name | Checks | PASS | WARN | FAIL); code - By layer (Layer | Checks | PASS | WARN | FAIL), By rule group (Group | ...), Repository, Apps, Packages; docs - Standards (Docs folder | Pages | PASS | WARN | FAIL), Status (Docs folder | Pages | DONE | IMPLEMENTING | PLANNING | No status), Rules (Rule | State | Pages)"
           },
-          "blocks": [
-            "TABLE",
-            "ANALYTICS",
-            "DIAGRAM",
-            "PARAGRAPH"
-          ],
           "divide": {
             "one": "one axis: one table, its caption under it, and a chart above it where one draws it",
             "split": "when a table runs past about twenty rows, or mixes two kinds of row",
             "merge": "an axis with one row joins the axis nearest it",
             "order": "the order the type's axes are listed in the Findings comment"
+          },
+          "depth": {
+            "lines": 1
           }
         }
       ]
@@ -163,6 +160,13 @@
         }
       ]
     }
+  ],
+  "exemplars": [
+    "docs/05-reports/04-repos/<repo>/coverage.md",
+    "tests.md",
+    "audit.md",
+    "code.md",
+    "docs.md (each family of a repository)"
   ]
 } -->
 <!-- A REPORT PAGE: one repository, one question, one moment. Read this outline, collect, then write
