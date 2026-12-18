@@ -241,6 +241,15 @@ function coverageNumbers(root: string, repo: string): Numbers {
   const notBuilt = "Not built: a Where path resolves to nothing";
   for (const level of levels) {
     for (const missing of level.statedNotBuilt?.items ?? []) {
+      // A topic with no Where section, or one that declares no code, names no path: the record is the topic itself.
+      if (missing.path === undefined) {
+        writer.add("Not built: a design topic states no code", {
+          title: `The design topic \`${missing.construct}\` ${missing.reason === "the chapter has no `## Where` section" ? "has no Where section" : "declares no code in its Where section"}, so nothing in \`${level.name}/\` is built for it.`,
+          dimensions: { NODE: level.name, CHECK: "Where table" }, where: { path: missing.chapter ?? missing.construct, line: null, count: null }, state: "WARN",
+          facts: ["Not built", level.name, missing.construct],
+        });
+        continue;
+      }
       writer.add(notBuilt, {
         title: `The design topic \`${missing.construct}\` names \`${missing.path}\` in its Where table, and it does not exist in \`${level.name}/\`.`,
         dimensions: { NODE: level.name, CHECK: "Where table" }, where: { path: missing.path, line: null, count: null }, state: "WARN",
