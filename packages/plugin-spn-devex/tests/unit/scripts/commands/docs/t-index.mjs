@@ -41,7 +41,7 @@ const index = (args, extra = {}) => {
 };
 
 const ARTIFACTS = `${DOCS}/${POCKET.artifacts}`;
-// The pocket's `docs` folder holds the hub and one folder for each domain. A page's path in the tree
+// The pocket's `docs` folder holds the Concept page and one folder for each domain. A page's path in the tree
 // of the index starts at the pocket, so it starts with this folder's name.
 const POCKET_DOCS = `${ARTIFACTS}/${ARTIFACT.docs}`;
 /** A construct page of one domain, by its path under the pocket's `docs` folder. */
@@ -87,7 +87,7 @@ const guide = (title, source) => page({ id: title, variant: "guide", title, lens
 
 const AGENT = "01-devex/02-agent", APPS = "02-support/02-apps";
 const withAreas = () => repo({
-  // The hub links every construct, and holds none: a construct sits under an overview of its own domain.
+  // The Concept page links every construct, and holds none: a construct sits under an overview of its own domain.
   [`${POCKET_DOCS}/${HUB}`]: overview("hub", "Concept",
     to("", constructOf(AGENT, "01-lens"), constructOf(APPS, "01-kind"))),
   [`${POCKET_DOCS}/${AGENT}/devex-agent-overview.html`]: overview("agent", "DevEx Agent",
@@ -127,7 +127,7 @@ const withAreas = () => repo({
     tree.groups.flatMap(entries).map((node) => node.path).sort(), pagesOnDisk.sort());
 
   const at = (path) => ({ kind: path.includes("overview") ? "overview" : "construct", path: `${ARTIFACT.docs}/${path}` });
-  same("[MKT.SCRIPTS.104] Docs: the hub by its name, an area as a folder, a domain with one overview as the link to it, a domain with two as a folder",
+  same("[MKT.SCRIPTS.104] Docs: the Concept page by its name, an area as a folder, a domain with one overview as the link to it, a domain with two as a folder",
     tree.groups[0].children, [
       { label: "Concept", ...at(HUB) },
       { label: "DevEx", children: [
@@ -159,7 +159,7 @@ const withAreas = () => repo({
   ok("the page holds no slot, no footer and no note to an author of the template",
     !text.includes("{{") && !text.includes("<footer>") && !text.includes("RESTATES") && text.startsWith('<meta charset="utf-8">'), text.slice(0, 200));
   ok("the head card says the workspace and the repository's declared name", text.includes('<span class="sds-rail-place">SaaS Plane · Sample</span>'));
-  ok("the line shown with scripts off points at the hub", text.includes(`<a href="${ARTIFACT.docs}/${HUB}">the hub</a>`));
+  ok("the line shown with scripts off points at the Concept page", text.includes(`<a href="${ARTIFACT.docs}/${HUB}">the Concept page</a>`));
   ok("the page's own block says it is the index, and a line says the page is produced",
     text.includes('"variant":"index"') && text.includes("<!-- Produced by `docs index`"));
 
@@ -305,7 +305,7 @@ const withAreas = () => repo({
     [`${POCKET_DOCS}/04-server/server-overview.html`]: overview("server", "Server",
       to("04-server", constructOf("04-server", "01-boot"), constructOf("04-server", "02-entry"))),
     [`${POCKET_DOCS}/04-server/framework-overview.html`]: overview("framework", "Framework", to("04-server", constructOf("04-server", "02-entry"))),
-    // This one links constructs of two domains, so it sits beside the hub and is listed after it.
+    // This one links constructs of two domains, so it sits beside the Concept page and is listed after it.
     [`${POCKET_DOCS}/sample-overview.html`]: overview("sample", "Sample",
       to("", constructOf("02-core", "01-runtime"), constructOf("04-server", "01-boot"))),
     [`${POCKET_DOCS}/${constructOf("02-core", "01-runtime")}`]: construct("runtime", "Runtime"),
@@ -330,8 +330,8 @@ const withAreas = () => repo({
       "Odd"]);
   same("[MKT.SCRIPTS.104] the reports stand in the order of their paths", tree.groups[1]?.children.map((node) => node.label), ["Audit report", "Tests report"]);
   ok("[MKT.SCRIPTS.104] no entry of the tree reads Overview", !tree.groups.flatMap(entries).some((node) => node.label === "Overview"));
-  ok("the run says which overview sits beside the hub, and which page the tree has no place for",
-    /sample-overview\.html\n[^\n]*beside the hub[^\n]*links constructs of 2 folder/.test(ran.out) && /odd-page\.html\n[^\n]*listed last under Docs/.test(ran.out), ran.out);
+  ok("the run says which overview sits beside the Concept page, and which page the tree has no place for",
+    /sample-overview\.html\n[^\n]*beside the Concept page[^\n]*links constructs of 2 folder/.test(ran.out) && /odd-page\.html\n[^\n]*listed last under Docs/.test(ran.out), ran.out);
 
   const docsGroup = tree.groups[0]?.children ?? [];
   const pathsOf = (node) => [node.path ?? null, ...(node.children ?? []).map((child) => child.path)];
@@ -341,7 +341,7 @@ const withAreas = () => repo({
     [docsGroup[3]?.path ?? null, ...(docsGroup[3]?.children ?? []).map(pathsOf)],
     [null, [`${ARTIFACT.docs}/04-server/server-overview.html`, `${ARTIFACT.docs}/${constructOf("04-server", "01-boot")}`],
       [`${ARTIFACT.docs}/04-server/framework-overview.html`, `${ARTIFACT.docs}/${constructOf("04-server", "02-entry")}`]]);
-  same("[MKT.SCRIPTS.110] an overview beside the hub is listed after the hub, and it holds nothing",
+  same("[MKT.SCRIPTS.110] an overview beside the Concept page is listed after the Concept page, and it holds nothing",
     docsGroup.slice(0, 2), [{ label: "Concept", kind: "overview", path: `${ARTIFACT.docs}/${HUB}` },
       { label: "Sample", kind: "overview", path: `${ARTIFACT.docs}/sample-overview.html` }]);
 }
@@ -420,12 +420,12 @@ console.log("\n=== the head card opens the index itself, at its default page");
   const away = join(BASE, "elsewhere-back", ARTIFACT_INDEX);
   mkdirSync(dirname(away));
   index(["write", root, "--out", away]);
-  ok("written elsewhere, the hub is the link in the note of a page whose script does not run, by its path from where the page sits",
-    readFileSync(away, "utf8").includes(`Start at <a href="${relative(dirname(away), join(root, POCKET_DOCS, HUB))}">the hub</a>`));
+  ok("written elsewhere, the Concept page is the link in the note of a page whose script does not run, by its path from where the page sits",
+    readFileSync(away, "utf8").includes(`Start at <a href="${relative(dirname(away), join(root, POCKET_DOCS, HUB))}">the Concept page</a>`));
   const bare = repo({ [`${POCKET_DOCS}/${AGENT}/devex-agent-overview.html`]: overview("agent", "DevEx Agent"), [`${ARTIFACTS}/README.md`]: "# Artifacts\n" });
   index(["write", bare]);
-  ok("a repository with no hub: the note names the first page of the tree, and no other way back is drawn",
-    !read(bare, INDEX).includes("sds-home") && read(bare, INDEX).includes(`Start at <a href="${ARTIFACT.docs}/${AGENT}/devex-agent-overview.html">the hub</a>`));
+  ok("a repository with no Concept page: the note names the first page of the tree, and no other way back is drawn",
+    !read(bare, INDEX).includes("sds-home") && read(bare, INDEX).includes(`Start at <a href="${ARTIFACT.docs}/${AGENT}/devex-agent-overview.html">the Concept page</a>`));
 }
 
 console.log("\n=== an arc's samples index (RULE.DEVEX.WORKSPACE.520)");

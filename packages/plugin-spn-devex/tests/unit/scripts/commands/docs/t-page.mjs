@@ -46,7 +46,7 @@ function run(root, args) {
   } catch (e) { return String(e.stdout ?? "") + String(e.stderr ?? ""); }
 }
 const readAt = (root, p) => readFileSync(join(root, p), "utf8");
-/** The pocket's `docs` folder, which holds the hub and one folder for each domain. */
+/** The pocket's `docs` folder, which holds the Concept page and one folder for each domain. */
 const POCKET_DOCS = `docs/${POCKET.artifacts}/public/${ARTIFACT.docs}`;
 /** Where a construct's page sits: the `constructs` folder of its domain's folder in the pocket. */
 const pageOf = (domain, name) => `${POCKET_DOCS}/${domain}/${CONSTRUCT_PAGES}/${name}-construct.html`;
@@ -278,7 +278,7 @@ console.log("\n=== the rail names the page, and the way back opens the overview 
 }
 
 {
-  // NO OVERVIEW IN THE DOMAIN: the repository's hub. With no hub either, no guess is written.
+  // NO OVERVIEW IN THE DOMAIN: the repository's hub. With no Concept page either, no guess is written.
   const templates = TEMPLATES_DIR;
   process.env.SPN_TEMPLATES = templates;
   const files = {
@@ -293,11 +293,11 @@ console.log("\n=== the rail names the page, and the way back opens the overview 
     [`${POCKET_DOCS}/concept-overview.html`]:
       '<!-- spn:doc\n{"id":"hub","variant":"overview","title":"The Hub","lenses":["ARCHITECT"],"description":"s"}\n-->\n<h1>x</h1>\n' });
   run(withHub, ["page", "write", `docs/${SEAT.constructs}/01-core/thing.md`]);
-  one("[MKT.SCRIPTS.110] a domain with no overview goes back to the hub page",
+  one("[MKT.SCRIPTS.110] a domain with no overview goes back to the Concept page page",
     readAt(withHub, pageOf("01-core", "thing")), has(`<a href="../../concept-overview.html">`));
   const bare = repo(files);
   run(bare, ["page", "write", `docs/${SEAT.constructs}/01-core/thing.md`]);
-  one("with no overview and no hub the constructs face stands, rather than a link to nothing",
+  one("with no overview and no Concept page the constructs face stands, rather than a link to nothing",
     readAt(bare, pageOf("01-core", "thing")), has("README.md\">"));
 }
 

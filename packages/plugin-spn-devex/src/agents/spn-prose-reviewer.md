@@ -67,7 +67,7 @@ masthead, answer three more questions:
    read it, then at most two short sentences on how it is laid out? Did each claim it lost move
    into the first section rather than disappear?
 3. **Approval.** Is every new or changed Title and Subtitle one the developer approved, as the order
-   records? One that was not is a **block**. The foundation hub's pair, fixed by
+   records? One that was not is a **block**. The foundation Concept page's pair, fixed by
    DEC.DEVEX.WORKSPACE.143, never changes at all.
 
 **A shorter Description is not a finding by itself**, and a plain Description above a technical body

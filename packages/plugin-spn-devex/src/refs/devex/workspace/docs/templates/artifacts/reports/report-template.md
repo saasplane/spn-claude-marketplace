@@ -45,19 +45,16 @@
           },
           "heading": {
             "pattern": null,
-            "from": "one axis of the report's type, as the type's list names them"
+            "from": "one axis of the report's type, in order: coverage - Repository, Apps, Packages (Name | Written | Built | Proved | Not written | Not built | Not proved); tests - By tier (Tier | Runs | Written | Built | SUCCESS | FAILED | PENDING | PLANNED), then Repository, Apps, Packages (Name | Written | Built | SUCCESS | FAILED | PENDING | PLANNED); audit - By area (Area | Checks | PASS | WARN | FAIL), Plugins (Plugin | Declared | Installed | Source | State), Repository, Apps, Packages (Name | Checks | PASS | WARN | FAIL); code - By layer (Layer | Checks | PASS | WARN | FAIL), By rule group (Group | ...), Repository, Apps, Packages; docs - Standards (Docs folder | Pages | PASS | WARN | FAIL), Status (Docs folder | Pages | DONE | IMPLEMENTING | PLANNING | No status), Rules (Rule | State | Pages)"
           },
-          "blocks": [
-            "TABLE",
-            "ANALYTICS",
-            "DIAGRAM",
-            "PARAGRAPH"
-          ],
           "divide": {
             "one": "one axis: one table, its caption under it, and a chart above it where one draws it",
             "split": "when a table runs past about twenty rows, or mixes two kinds of row",
             "merge": "an axis with one row joins the axis nearest it",
             "order": "the order the type's axes are listed in the Findings comment"
+          },
+          "depth": {
+            "lines": 1
           }
         }
       ]
@@ -101,6 +98,7 @@
         {
           "heading": "Scope",
           "required": true,
+          "note": "Carries the run stamp, every field of it.",
           "blocks": [
             "LIST",
             "PARAGRAPH",
@@ -163,6 +161,13 @@
         }
       ]
     }
+  ],
+  "exemplars": [
+    "docs/05-reports/04-repos/<repo>/coverage.md",
+    "tests.md",
+    "audit.md",
+    "code.md",
+    "docs.md (each family of a repository)"
   ]
 } -->
 <!-- A REPORT PAGE: one repository, one question, one moment. Read this outline, collect, then write
@@ -186,6 +191,8 @@
 | `reportType` | the report's type: `COVERAGE`, `TESTS`, `AUDIT`, `CODE` or `DOCS` |
 | `repo` | the repository the report reads, by its folder name |
 | `name` | the report's type, such as `Tests report` |
+| `measured` | the run stamp the report reads, set by the build from the run line and never typed |
+| `isStale` | whether the run is stale, set by the build |
 | `keywords`, `personaCodes` | empty |
 
 ## Collect
@@ -246,7 +253,10 @@
 
 <!-- Heading: "Measured", level 2, then level 3 "Scope", "Measure again" and "Not looked at".
      Scope: a PARAGRAPH or a LIST of what was read, and whether the working tree was clean, with a TABLE of
-     the run each level comes from where the type has levels. Measure again: the Collect commands as CODE,
+     the run each level comes from where the type has levels. Scope also carries the run stamp, every field of it:
+     repository, branch, main checkout or worktree, commit, release and commits ahead, clean or changed, taken
+     on, taken by, the versions of spnutils and the plugins, and the commit of the company data the run was
+     measured against. A run that does not feed dashboards says so here and why. Measure again: the Collect commands as CODE,
      one PARAGRAPH on the digest to compare, then the Method table (Step · Read from · Command · Result)
      folded under `How each number was produced`, with who decides and how each owner was attributed under
      it. Not looked at: a LIST of what this report did not read. Reader gets: how to trust the numbers, and

@@ -158,7 +158,7 @@ export const SOFT_OUTLINES = new Set<Variant>(["data_model", "surface_map"]);
 /** A fixed file name and the kind it must declare — the name is the location's claim, the block the file's. */
 export const NAMED_KIND: Record<string, Variant> = { "data-model.md": "data_model", "surface-map.md": "surface_map" };
 
-/** An overview's outline is borrowed, with one fixed opener. A hub may close on `Next`; a domain overview has none, and it carries no Glossary either: the site builds one from the `Terms` tables. */
+/** An overview's outline is borrowed, with one fixed opener. A Concept page may close on `Next`; a domain overview has none, and it carries no Glossary either: the site builds one from the `Terms` tables. */
 export const OVERVIEW_FIXED_FIRST = "Overview";
 export const OVERVIEW_BARRED = "Glossary";
 export const OVERVIEW_OPTIONAL_AFTER = "Next";
@@ -776,13 +776,13 @@ export function checkHeader(file: string, src: string, block: any): Finding[] {
 
   // The masthead's three levels, from the one check the doc-check hook runs too, so the page an
   // author saves and the page `docs audit` reads are judged by the same rule. The kind is the
-  // block's variant; a hub is the overview named `concept-overview.html`.
-  const kind: MastheadKind | null = basename(file) === HUB ? "hub"
+  // block's variant; a Concept page is the overview named `concept-overview.html`.
+  const kind: MastheadKind | null = basename(file) === HUB ? "concept"
     : ["overview", "construct", "report", "approach", "preview", "arc"].includes(block.variant) ? (block.variant === "arc" ? "preview" : block.variant) : null;
   for (const [grade, message] of masthead(file, src, kind))
     f.push({ check: "masthead", grade: grade as Grade, file, message });
   // Where a paragraph, a list or a callout should have been a block, from the same reading the doc-check hook makes.
-  const fit: FitKind | null = basename(file) === HUB ? "hub" : ["overview", "report", "guide", "approach", "preview", "arc"].includes(block.variant) ? (block.variant === "arc" ? "preview" : block.variant) : null;
+  const fit: FitKind | null = basename(file) === HUB ? "concept" : ["overview", "report", "guide", "approach", "preview", "arc"].includes(block.variant) ? (block.variant === "arc" ? "preview" : block.variant) : null;
   if (fit && file.endsWith(".html") && !/-template\.html$|\.bundled\.html$/.test(file))
     for (const [grade, message] of blockFit(src, true, fit)) f.push({ check: "fit", grade: grade as Grade, file, message });
   return f;
@@ -1316,11 +1316,11 @@ export function checkBinds(file: string, src: string, block: any): Finding[] {
 
 /** An overview's sections are borrowed from its source, in the source's order. */
 /**
- * The domain a domain overview is the face of, or null where it is a hub (Q228).
+ * The domain a domain overview is the face of, or null where it is a Concept page (Q228).
  *
  * THE JOIN IS THE TITLE, exactly as it is for the way back: a domain's `README.md` and its overview
  * carry the same name, and the overview's file name carries the area in one repository and not in
- * another. Null means this page is not a domain's overview — a repository hub, or a reading path
+ * another. Null means this page is not a domain's overview — a repository Concept page, or a reading path
  * beneath a face — and its source stays `CONCEPT.md`.
  */
 export function domainFaceFor(file: string, block: any, workspace: string): string | null {
@@ -1345,7 +1345,7 @@ export function checkOverviewSource(file: string, src: string, block: any, works
 
   if (got[0] !== OVERVIEW_FIXED_FIRST)
     f.push({ check: "overview", grade: "RULE", file, message: `an overview opens with \`${OVERVIEW_FIXED_FIRST}\`, not \`${got[0]}\`` });
-  // A hub may close on `Next`; a domain overview closes on its last section, and a missing `Next` is never a finding. It carries no Glossary:
+  // A Concept page may close on `Next`; a domain overview closes on its last section, and a missing `Next` is never a finding. It carries no Glossary:
   // the site builds one Glossary from the `Terms` tables of every topic.
   const closing = got[got.length - 1] === OVERVIEW_OPTIONAL_AFTER ? got.slice(0, -1) : got;
   if (closing.includes(OVERVIEW_BARRED))
@@ -1382,7 +1382,7 @@ export function checkOverviewSource(file: string, src: string, block: any, works
     return f;
   }
 
-  // The source is what parentId names. For a hub that is the repository's CONCEPT.md.
+  // The source is what parentId names. For a Concept page that is the repository's CONCEPT.md.
   if (block.parentId !== "concept") return f;
   const concept = findConcept(workspace, file);
   if (!concept) {
@@ -1390,7 +1390,7 @@ export function checkOverviewSource(file: string, src: string, block: any, works
     return f;
   }
   // A HEADING AT ANY DEPTH IS STILL THE SOURCE'S HEADING. This read `^## ` alone, which is the
-  // level the repository's own hub borrows from — and **a domain sits one level down**. The
+  // level the repository's own Concept page borrows from — and **a domain sits one level down**. The
   // concept names a group at `##` and a domain inside it at `###`, so a domain overview could
   // never pass: every section it borrowed was reported as invented. The rule is *an overview never
   // invents a heading its source does not have*, and that rule says nothing about depth.
@@ -1801,7 +1801,7 @@ export function pageForSeat(seat: string): string {
 
 
 /**
- * Every overview of a docs tree, in the order of its path: the hub and each overview beside it, and
+ * Every overview of a docs tree, in the order of its path: the Concept page and each overview beside it, and
  * the overviews of each domain's folder. A bundled copy ends in another suffix, so it is not one.
  */
 export function overviewPages(docs: string): string[] {
@@ -2565,7 +2565,7 @@ export function behaviourRows(file: string): BehaviourRow[] {
  * overview of each domain of each repository is read as it stands.
  *
  * WHERE NO OVERVIEW NAMES THE CONSTRUCT, the domain's first overview, in the order of its path.
- * WHERE THE DOMAIN HAS NONE, the repository's hub. NULL ONLY WHERE THERE IS NO HUB EITHER, and the
+ * WHERE THE DOMAIN HAS NONE, the repository's Concept page. NULL ONLY WHERE THERE IS NO HUB EITHER, and the
  * caller then keeps the constructs seat's face: a guess would name a page that is not there, and a
  * link is a promise a reader can follow.
  */
@@ -2595,7 +2595,7 @@ export function overviewAbove(seat: string, out: string): { href: string; label:
   return existsSync(hub) ? target(hub) : null;
 }
 
-/** The address of the hub as the page at `out` links it, for a construct seat; null where the repository has no hub. */
+/** The address of the Concept page as the page at `out` links it, for a construct seat; null where the repository has no Concept page. */
 export function hubOf(seat: string, out: string): string | null {
   const split = splitAtSeat(resolve(seat).replace(/\\/g, "/"), "constructs", "last");
   return split ? hubAbove(split.docs, out)?.href ?? null : null;
@@ -3388,20 +3388,20 @@ export function checkRailLinks(file: string, src: string): Finding[] {
 }
 
 /**
- * The hub of a repository as the page at `out` links it: the way back of an overview, a guide, a
- * report and an index. Null where the repository has no hub, because a link is a promise a reader can
- * follow and a hub that is not there cannot be followed to.
+ * The Concept page of a repository as the page at `out` links it: the way back of an overview, a guide, a
+ * report and an index. Null where the repository has no Concept page, because a link is a promise a reader can
+ * follow and a Concept page that is not there cannot be followed to.
  */
 export function hubAbove(docs: string, out: string): { href: string; label: string } | null {
   const hub = hubPage(docs);
   if (!existsSync(hub)) return null;
-  // THE BACK LINK NAMES THE REPOSITORY, as the book's templates do: `← spn-foundation`. The hub's own
+  // THE BACK LINK NAMES THE REPOSITORY, as the book's templates do: `← spn-foundation`. The Concept page's own
   // title is the same word in every repository, so it would tell a reader nothing about where they land.
   return { href: relative(dirname(out), hub), label: basename(repoOf(hub) ?? dirname(resolve(docs))) };
 }
 
-/** The pages that walk up one step, by kind. The hub and an approach page are the tops of a chain. */
-export type WalkKind = "hub" | "approach" | "preview" | "construct" | "overview" | "guide" | "index" | "report";
+/** The pages that walk up one step, by kind. The Concept page and an approach page are the tops of a chain. */
+export type WalkKind = "concept" | "approach" | "preview" | "construct" | "overview" | "guide" | "index" | "report";
 
 /**
  * A page's kind for the walk up, read as the rest of the audit reads it: the suffix of its file name
@@ -3410,7 +3410,7 @@ export type WalkKind = "hub" | "approach" | "preview" | "construct" | "overview"
 export function walkKindOf(file: string, block: any): WalkKind | null {
   const name = basename(file);
   const variant = block?.variant;
-  if (name === HUB) return "hub";
+  if (name === HUB) return "concept";
   if (isApproachPage(file) || variant === "approach") return "approach";
   if (name.endsWith("-preview.html") || variant === "preview" || variant === "arc") return "preview";
   if (name.endsWith("-construct.html") || variant === "construct") return "construct";
@@ -3425,8 +3425,8 @@ export function walkKindOf(file: string, block: any): WalkKind | null {
  * Every page walks up one step, by the back link at the top of its rail; the top of a chain has none.
  *
  * A construct page goes back to the overview that links forward to it, an overview, a guide, a report
- * and an index to the hub (an index by the link in its noscript note), a preview to the approach page of its workstream. The hub and an approach
- * page carry none. Where the page a link should open is not there (a repository with no hub, a preview
+ * and an index to the Concept page (an index by the link in its noscript note), a preview to the approach page of its workstream. The Concept page and an approach
+ * page carry none. Where the page a link should open is not there (a repository with no Concept page, a preview
  * outside a workstream), the page owes no link: a link is a promise a reader can follow. A back link
  * that opens a markdown file is the rail check's to refuse, so it is not said twice.
  */
@@ -3434,12 +3434,12 @@ export function checkWayBack(file: string, src: string, block: any): Finding[] {
   if (!file.endsWith(".html") || inTemplates(file) || holdsOwnCopy(file, src)) return [];
   const kind = walkKindOf(file, block);
   if (!kind) return [];
-  // The index's way back is the link to the hub in its noscript note (its head card opens the index itself); every other page's is the back link.
+  // The index's way back is the link to the Concept page in its noscript note (its head card opens the index itself); every other page's is the back link.
   const found = backLinkOf(src) ?? (kind === "index" ? src.match(/<noscript>[\s\S]*?<a href="([^"]*)"/)?.[1] ?? null : null);
   const back = found === null ? null : [found, found];
   const rule = (message: string): Finding[] => [{ check: "rail", grade: "RULE", file, message }];
-  if (kind === "hub" || kind === "approach")
-    return back ? rule(`the way back opens \`${back[1]}\` — ${kind === "hub" ? "the hub is the top of a repository's chain" : "an approach page is the top of a workstream's chain"}, so it carries no way back`) : [];
+  if (kind === "concept" || kind === "approach")
+    return back ? rule(`the way back opens \`${back[1]}\` — ${kind === "concept" ? "the Concept page is the top of a repository's chain" : "an approach page is the top of a workstream's chain"}, so it carries no way back`) : [];
 
   const norm = slashes(resolve(file));
   let want: string | null = null;
@@ -3457,7 +3457,7 @@ export function checkWayBack(file: string, src: string, block: any): Finding[] {
   } else {
     const docs = docsRootOf(norm);
     want = docs && existsSync(hubPage(docs)) ? hubPage(docs) : null;
-    wantName = "the hub of its repository";
+    wantName = "the Concept page of its repository";
   }
   if (!want) {
     // No page to open. A preview must still open an approach page, wherever it sits.

@@ -2,6 +2,36 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "SEAT_BEHAVIORS"
+  ],
+  "head": "TOPIC",
+  "rail": false,
+  "sections": [
+    {
+      "heading": null,
+      "required": true,
+      "note": "The For line, one sentence naming the construct, and the one table of promises: Id, Who, Does, Sees, Type, Tier, Status, Updated at.",
+      "depth": {
+        "lines": 3,
+        "items": 1,
+        "block": "table"
+      }
+    },
+    {
+      "free": true,
+      "min": 0,
+      "note": "Sections after the table, such as the retired ids.",
+      "divide": {
+        "one": "one thing the page needs",
+        "split": "when it holds two",
+        "merge": "a section of one sentence joins its neighbour",
+        "order": "after the sections the template fixes"
+      }
+    }
+  ]
+} -->
 <!-- ONE BEHAVIOURS FILE: the rows of one topic, in `docs/03-behaviors/<domain>/<name>.md`, beside the construct of the same
      number. An author writes it by hand. In a foundation a row is a promise: `Type` reads `PROMISE` and there is no
      status. Every behaviour table takes the same eight columns; in a foundation `Tier`, `Status` and `Updated at` read `—`, and a built

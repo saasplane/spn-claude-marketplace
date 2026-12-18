@@ -55,7 +55,7 @@ same("the decisions register sits in the registers pocket",
 same("the pocket holds the folders docs, guides, reports and surface, and the index sits in its public half",
   [ARTIFACT_FOLDERS, tree.artifactIndex(DOCS_TREE)],
   [[ARTIFACT.docs, ARTIFACT.guides, ARTIFACT.reports, ARTIFACT.surface], join(PUBLIC, tree.ARTIFACT_INDEX)]);
-same("the hub sits directly in the docs folder of the artifacts pocket", tree.hubPage(DOCS_TREE), join(POCKET_DOCS, tree.HUB));
+same("the Concept page sits directly in the docs folder of the artifacts pocket", tree.hubPage(DOCS_TREE), join(POCKET_DOCS, tree.HUB));
 same("a domain's folder in the pocket is named as its seat folder, and the seat itself gives the pocket's docs folder",
   [join(tree.constructsDir(DOCS_TREE), "01-area", "02-domain"), `${tree.constructsDir(DOCS_TREE)}/`, tree.behaviorsDir(DOCS_TREE)].map(tree.domainDirOf),
   [join(POCKET_DOCS, "01-area", "02-domain"), POCKET_DOCS, null]);
@@ -87,17 +87,17 @@ same("[MKT.SCRIPTS.110] a page in its place belongs nowhere else, and neither do
 const POCKET_DOCS_NAMED = [DOCS, POCKET.artifacts, ARTIFACT.docs].join("/");
 // A page already in the pocket's public half is told the place in that half; a stray outside both halves, the earlier place.
 const PUBLIC_DOCS_NAMED = [DOCS, POCKET.artifacts, tree.VISIBILITY.public, ARTIFACT.docs].join("/");
-const overviewPlace = (named) => `${named}/domain${tree.OVERVIEW_PAGE_SUFFIX} beside the hub, or ${named}/<domain>/domain${tree.OVERVIEW_PAGE_SUFFIX}`;
+const overviewPlace = (named) => `${named}/domain${tree.OVERVIEW_PAGE_SUFFIX} beside the Concept page, or ${named}/<domain>/domain${tree.OVERVIEW_PAGE_SUFFIX}`;
 same("[MKT.SCRIPTS.110] a construct page out of its place is told its domain's constructs folder",
   [CONSTRUCT_BESIDE_OVERVIEWS, join(DOCS_TREE, POCKET.artifacts, CONSTRUCT_PAGES, "01-area", "02-domain", `03-thing${tree.CONSTRUCT_PAGE_SUFFIX}`),
    STRAY_PAGES[1]].map(tree.pagePlaceOf),
   [`${PUBLIC_DOCS_NAMED}/01-domain/${CONSTRUCT_PAGES}/02-thing${tree.CONSTRUCT_PAGE_SUFFIX}`,
    `${POCKET_DOCS_NAMED}/01-area/02-domain/${CONSTRUCT_PAGES}/03-thing${tree.CONSTRUCT_PAGE_SUFFIX}`,
    `${POCKET_DOCS_NAMED}/<domain>/${CONSTRUCT_PAGES}/02-thing${tree.CONSTRUCT_PAGE_SUFFIX}`]);
-same("[MKT.SCRIPTS.110] an overview out of its place is told the hub's folder and a domain's folder",
+same("[MKT.SCRIPTS.110] an overview out of its place is told the Concept page's folder and a domain's folder",
   [OVERVIEW_IN_CONSTRUCTS, STRAY_PAGES[0]].map(tree.pagePlaceOf),
   [overviewPlace(PUBLIC_DOCS_NAMED), overviewPlace(POCKET_DOCS_NAMED)]);
-same("[MKT.SCRIPTS.110] the hub out of its place is told the one place a hub sits in",
+same("[MKT.SCRIPTS.110] the Concept page out of its place is told the one place a Concept page sits in",
   tree.pagePlaceOf(join(STRAY, tree.HUB)), `${POCKET_DOCS_NAMED}/${tree.HUB}`);
 same("the path under the pocket's docs folder is one part for each folder, and null outside it",
   [PAGE, tree.hubPage(DOCS_TREE), STRAY_PAGES[0], SEAT_FILE].map(tree.artifactDocsPathOf),

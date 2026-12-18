@@ -74,7 +74,7 @@ console.log("\n=== the templates are laid out by where the made file lives, and 
       && /"variant": "page"/.test(frame) && /<h1>\{\{TITLE\}\}<\/h1>/.test(frame) && /<title>\{\{NAME\}\}<\/title>/.test(frame) && (frame.match(/<section\b/g) ?? []).length >= 2);
   const withRail = ["construct", "overview", "guide"].map((name) => text(join("docs", "pages", `${name}-template.html`)));
   ok("[MKT.SCRIPTS.407] a template with a rail has its back link as the links of the eyebrow's first line, the breadcrumb, never a line above the masthead and never in the rail, and its name and its heading are two placeholders",
-    withRail.every((page) => /<span class="sds-line1">[^<]*<a href="\{\{(?:HUB|UP)-HREF\}\}">/.test(page) && !/sds-crumb/.test(page) && !/\{\{UP\}\}/.test(page) && !/sds-home/.test(page) && /<title>\{\{NAME\}\}<\/title>/.test(page) && /<h1>\{\{TITLE\}\}<\/h1>/.test(page) && /class="sds-rail-title">\{\{NAME\}\}</.test(page)));
+    withRail.every((page) => /<span class="sds-line1">[^<]*<a href="\{\{(?:CONCEPT|UP)-HREF\}\}">/.test(page) && !/sds-crumb/.test(page) && !/\{\{UP\}\}/.test(page) && !/sds-home/.test(page) && /<title>\{\{NAME\}\}<\/title>/.test(page) && /<h1>\{\{TITLE\}\}<\/h1>/.test(page) && /class="sds-rail-title">\{\{NAME\}\}</.test(page)));
   const surface = text(join("surface", "surface-page-template.html"));
   const frameOnly = surface.replace(/<!--[\s\S]*?-->/g, "");
   const sampleNotes = (() => { try { return JSON.parse(/<script type="application\/json" id="sample-notes">([\s\S]*?)<\/script>/.exec(frameOnly)?.[1] ?? "null"); } catch { return null; } })();

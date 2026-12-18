@@ -66,6 +66,7 @@ import { applies as noHistoryApplies, checkNoHistory } from "../checks/no-histor
 import { checkFigureSpacing } from "../checks/figure-spacing.ts";
 import { applies as guideCommandsApply, checkGuideCommands } from "../checks/guide-commands.ts";
 import { applies as pageTitleApplies, checkPageTitle } from "../checks/page-title.ts";
+import { applies as pageTemplateApplies, checkPageTemplate } from "../checks/page-template.ts";
 import { applies as shellPageApplies, checkShellPage } from "../checks/shell-page.ts";
 import { applies as sqlSampleApplies, checkSqlSample } from "../checks/sql-sample.ts";
 import { checkRestatesFirst } from "../checks/restates-first.ts";
@@ -167,6 +168,7 @@ const CHECKS: Check[] = [
   { name: { group: "restates-first", action: "restates-first" }, run: checkRestatesFirst, needs: ["file_path"], applies: () => true },
   { name: { group: "no-history", action: "no-history" }, run: checkNoHistory, needs: ["file_path"], applies: (path) => noHistoryApplies(path) },
   { name: { group: "guide-commands", action: "guide-commands" }, run: checkGuideCommands, needs: ["file_path"], applies: (path) => guideCommandsApply(path) },
+  { name: { group: "page-template", action: "page-template" }, run: checkPageTemplate, needs: ["file_path"], applies: (path) => pageTemplateApplies(path) },
   { name: { group: "page-title", action: "page-title" }, run: checkPageTitle, needs: ["file_path"], applies: (path) => pageTitleApplies(path) },
   { name: { group: "sql-sample", action: "sql-sample" }, run: checkSqlSample, needs: ["file_path"], applies: (path) => sqlSampleApplies(path) },
   { name: { group: "report-asked", action: "report-asked" }, run: checkReportAsked, needs: ["file_path"], applies: () => true },
@@ -352,13 +354,13 @@ export function bindingPaths(payload: Payload): string[] {
  * (RULE.DEVEX.AGENT.092). The same finding about one file is said once; a changed finding is said again.
  * A call that names no file, or a window with no session id, is never silenced.
  */
-function docFindingHeard(payload: Payload, path: string, finding: string): boolean {
+function docFindingHeard(payload: Payload, path: string, finding: string, source = "doc-check"): boolean {
   if (!path || !payload.session_id) return false;
   try {
     const cwd = payload.cwd ?? process.cwd();
     const root = eventWorkspace(cwd);
     if (!root) return false;
-    return alreadyTold(root, payload.session_id, `doc-check|${fromWorkspace(root, resolve(cwd, path))}`, finding);
+    return alreadyTold(root, payload.session_id, `${source}|${fromWorkspace(root, resolve(cwd, path))}`, finding);
   } catch { return false; }
 }
 
@@ -636,6 +638,8 @@ export function dispatch(payload: Payload): Verdict {
     if (verdict.deny) return refusedBy(check.name, verdict);   // the first refusal is the answer
     if (verdict.ask && !asked) asked = verdict.ask;            // the first ask is kept; a later refusal still wins
     if (verdict.note && check.run === checkDoc && docFindingHeard(payload, path, verdict.note)) continue;
+    // The template advice on a page is said once for a file in a window, as a doc finding is.
+    if (verdict.note && check.run === checkPageTemplate && docFindingHeard(payload, path, verdict.note, "page-template")) continue;
     if (verdict.note) notes.push(verdict.note);
   }
   // THE WORK NOTE only advises: it is added after every check has passed and never refuses.

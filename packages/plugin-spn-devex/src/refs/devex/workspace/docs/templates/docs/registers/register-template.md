@@ -2,6 +2,40 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "SEAT_REGISTER"
+  ],
+  "head": "TOPIC",
+  "rail": false,
+  "sections": [
+    {
+      "heading": null,
+      "required": true,
+      "note": "The For line and one paragraph: which node this register governs and what lands in it.",
+      "depth": {
+        "lines": 2
+      }
+    },
+    {
+      "repeat": {
+        "min": 0,
+        "max": null
+      },
+      "heading": {
+        "pattern": null,
+        "from": "place: open cards, then one section for each place in the construct tree, then parked items"
+      },
+      "note": "A table of rows (Decision, Why, Date) for a place; a card holds its context, options and recommendation.",
+      "divide": {
+        "one": "one place: open cards, then one section for each place in the construct tree, then parked items",
+        "split": "when it holds two things a reader looks up separately",
+        "merge": "a part of one sentence joins its neighbour",
+        "order": "the order the reader works"
+      }
+    }
+  ]
+} -->
 <!-- ONE DECISIONS REGISTER: `docs/registers/decisions.md` on a governing node. It keeps only what a chapter cannot hold: a
      choice weighed against another, a reversal, and a conflict between the book and the code. A person decides a row; the
      agent drafts it. Naming and conformance registers are not covered here.
