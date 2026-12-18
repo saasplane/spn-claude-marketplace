@@ -98,6 +98,7 @@
         {
           "heading": "Scope",
           "required": true,
+          "note": "Carries the run stamp, every field of it.",
           "blocks": [
             "LIST",
             "PARAGRAPH",
@@ -190,6 +191,8 @@
 | `reportType` | the report's type: `COVERAGE`, `TESTS`, `AUDIT`, `CODE` or `DOCS` |
 | `repo` | the repository the report reads, by its folder name |
 | `name` | the report's type, such as `Tests report` |
+| `measured` | the run stamp the report reads, set by the build from the run line and never typed |
+| `isStale` | whether the run is stale, set by the build |
 | `keywords`, `personaCodes` | empty |
 
 ## Collect
@@ -250,7 +253,10 @@
 
 <!-- Heading: "Measured", level 2, then level 3 "Scope", "Measure again" and "Not looked at".
      Scope: a PARAGRAPH or a LIST of what was read, and whether the working tree was clean, with a TABLE of
-     the run each level comes from where the type has levels. Measure again: the Collect commands as CODE,
+     the run each level comes from where the type has levels. Scope also carries the run stamp, every field of it:
+     repository, branch, main checkout or worktree, commit, release and commits ahead, clean or changed, taken
+     on, taken by, the versions of spnutils and the plugins, and the commit of the company data the run was
+     measured against. A run that does not feed dashboards says so here and why. Measure again: the Collect commands as CODE,
      one PARAGRAPH on the digest to compare, then the Method table (Step · Read from · Command · Result)
      folded under `How each number was produced`, with who decides and how each owner was attributed under
      it. Not looked at: a LIST of what this report did not read. Reader gets: how to trust the numbers, and

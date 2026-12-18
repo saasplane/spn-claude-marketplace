@@ -75,3 +75,5 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 - **A requirement is a story of who can do what and sees what, and it is written as planned behaviour rows in `03-behaviors/<domain>/`, with Sees as its acceptance.** (`RULE.SUPPORT.PRODUCT.032` · MUST · skill:spn-product/shape)
 - **A product's bets live only in its Goals page, as one `:::records` block** (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape)
 - **A bet is not graded, and a page holds no number in its prose** (`RULE.SUPPORT.PRODUCT.034` · MUST · skill:spn-product/shape)
+- **A repository belongs to the product that builds it, and any other product uses it by installing it** (`RULE.SUPPORT.PRODUCT.036` · MUST · skill:spn-product/shape)
+- **A team, a function and a domain are separate things, and none stands in for another** (`RULE.SUPPORT.PRODUCT.037` · MUST · skill:spn-product/shape)
