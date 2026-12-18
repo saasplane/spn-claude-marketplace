@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "17d104ba"
+    "commit": "09389388"
   },
   "rules": [
     {
@@ -16199,6 +16199,63 @@
       ]
     },
     {
+      "id": "RULE.DEVEX.WORKSPACE.642",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A report runs when somebody asks for it, and each run is stamped. Only a run from the default branch or a release, taken from a clean tree, feeds a dashboard, and every page shows its stamp",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "A run is stamped, and only some runs feed dashboards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.643",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A reading is derived, and the record kept is the run",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "A run is stamped, and only some runs feed dashboards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.644",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A home holds doors only",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "A run is stamped, and only some runs feed dashboards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
       "level": "MUST",
       "params": {
@@ -28616,6 +28673,82 @@
       "heading": "The organisation's Goals page",
       "decision": null,
       "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.036",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A repository belongs to the product that builds it, and any other product uses it by installing it",
+      "chapter": "04-capabilities/02-support/01-product/03-people/01-people.md",
+      "heading": "A repository belongs to the product that builds it",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.037",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A team, a function and a domain are separate things, and none stands in for another",
+      "chapter": "04-capabilities/02-support/01-product/03-people/01-people.md",
+      "heading": "Teams, functions and domains are three things",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.038",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/review"
+      },
+      "class": "stated in a skill",
+      "sentence": "No measure, tile or dashboard is split by person",
+      "chapter": "04-capabilities/02-support/01-product/03-people/01-people.md",
+      "heading": "No measure is split by person",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.039",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/check"
+      },
+      "class": "stated in a skill",
+      "sentence": "A code is never renamed and never reused, and a reading counts toward the structure as it stood on the reading's day",
+      "chapter": "04-capabilities/02-support/01-product/03-people/01-people.md",
+      "heading": "Codes are never renamed or reused",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/check/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.002",

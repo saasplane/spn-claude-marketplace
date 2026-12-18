@@ -47,12 +47,13 @@
       "an area for each language, with where to start in it"
     ],
     "REPORTS": [
-      "where the organization stands, from its goals",
-      "the five reports, with a card for each",
-      "products",
-      "leads",
-      "teams",
-      "repositories, each with its reports"
+      "search",
+      "a door to the organization; with one product it opens the product's page",
+      "a door to products",
+      "a door to functions",
+      "a door to teams",
+      "a door to repositories",
+      "a door to measures"
     ],
     "WORKSTREAMS": [
       "every workstream by status"
@@ -102,8 +103,11 @@
 
 <!-- A home page has no body. The file is its head and nothing after it; what the reader sees below the
      opening comes from the site, by its type. Only a REPORTS home, the workspace's docs/05-reports/README.md,
-     carries a body of its own; there, one door or passage is one section, a passage of one sentence joins the one
-     before it, and the passages run in the order the reader should visit the pages. -->
+     carries a body of its own, and it holds doors only: Search, Organization, Products, Functions, Teams,
+     Repositories and Measures, in that order, one section for each, a sentence and a link. With one product the
+     Organization door opens the product's page. A figure, a flag or a finding is never on a home; it is on the page
+     a door opens. A home with nothing yet to open says the next step: "Run your first report" or "Write your first
+     goals". See RULE.DEVEX.WORKSPACE.644 in the docs pages chapter. -->
 
 | Site type | The home draws, from `site.json` and the record files |
 | --- | --- |
@@ -111,4 +115,5 @@
 | HELP | the search bar, the categories and the `picks` |
 | CHANGELOG, BLOG | the newest pages, from the `feed` |
 | WORKSTREAMS | every workstream by status |
+| REPORTS | the doors above, from the workspace's data |
 | SURFACE | an area for each language |
