@@ -67,8 +67,8 @@
   ]
 } -->
 <!-- A DASHBOARD PAGE: a product, a function lead or a team at one glance, the five report types side by side.
-     Read this outline, collect, then write the page in the WORKSPACE repository as docs/05-reports/01-leadership/<product>.md,
-     02-leads/<function>.md or 03-teams/<team>.md (a team page only when teams are declared in `sprepo.json`), a
+     Read this outline, collect, then write the page in the WORKSPACE repository as docs/05-reports/01-products/<product>/overview.md,
+     01-products/<product>/<function>.md or 02-teams/<team>.md (a team page only for a team data/company/ declares), a
      DASHBOARD page of the workspace's reports site. Words and blocks only: never a number, a unit or a band. A block
      names a source and a query; the build fills the number from the run lines, and shows "not measured yet" where
      there is none. The page has no rail: tiles, charts and tables are read as one screen.

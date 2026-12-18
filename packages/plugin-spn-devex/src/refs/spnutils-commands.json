@@ -306,6 +306,14 @@
       "signature": "spnutils workspace init [options] <code>"
     },
     {
+      "command": "workspace local off",
+      "signature": "spnutils workspace local off [options]"
+    },
+    {
+      "command": "workspace local on",
+      "signature": "spnutils workspace local on [options] <repo>"
+    },
+    {
       "command": "workspace scaffold devex",
       "signature": "spnutils workspace scaffold devex [options]"
     },

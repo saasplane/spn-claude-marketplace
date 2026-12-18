@@ -1,27 +1,27 @@
 ---
 name: report
-description: Write one of the five reports on a repository — coverage (how much is written, built and proved), tests (what the tests have proved), audit (is it set up the way the standard says), code (where the source departs from the stack's standards) or docs (where the documents depart from the docs standards) — as a page of the workspace's docs, docs/05-reports/04-repos/<repo>/<family>.md (words and blocks only, never a number, a unit or a band). Use when the user asks where a repository stands, how finished it is, what is proved or unproved, whether it is set up right, or what breaks the standards. Never run unasked, and never publish the page unless asked. Stack-agnostic; the domain plugin supplies the commands a code or audit report runs.
+description: Write one of the five reports on a repository — coverage (how much is written, built and proved), tests (what the tests have proved), audit (is it set up the way the standard says), code (where the source departs from the stack's standards) or docs (where the documents depart from the docs standards) — as a page of the workspace's docs, docs/05-reports/03-repos/<repo>/<family>.md (words and blocks only, never a number, a unit or a band). Use when the user asks where a repository stands, how finished it is, what is proved or unproved, whether it is set up right, or what breaks the standards. Never run unasked, and never publish the page unless asked. Stack-agnostic; the domain plugin supplies the commands a code or audit report runs.
 ---
 <!-- spn:restates
 {
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "9c450f36"
+      "seen": "21f019f6"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-      "seen": "af2e9101"
+      "seen": "d2497c13"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "198cfa05"
+      "seen": "d5dfd646"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "Reports and templates",
-      "seen": "05802e4f"
+      "seen": "09e68bd8"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -74,22 +74,22 @@ The block names the type with one `SPDevExDocReportType` value: `COVERAGE` · `T
 
 ## Where it lands, and how it is handed over
 
-**A report is written in the workspace, never in the repository it is about.** Its pages sit in the workspace repo under `docs/05-reports/`: `01-leadership/<product>.md` and `02-leads/<function>.md` and `03-teams/<team>.md` (DASHBOARD pages), and `04-repos/<repo>/<family>.md` (REPORT pages: `coverage`, `tests`, `audit`, `code`, `docs`). Words and blocks only: **a page never holds a number, a unit or a band.** A block names a source (`DVX.*`, or a product module's code) and a query, and the docs build fills the number from the run lines. No repository keeps its own `content/reports/` or private reports site. A report kept because the moment mattered is a new page of its own and is never overwritten. A report may link into `public/`, and no public page links into a report (RULE.DEVEX.WORKSPACE.555, .556).
+**A report is written in the workspace, never in the repository it is about.** Its pages sit in the workspace repo under `docs/05-reports/`: `01-products/<product>/overview.md` and `01-products/<product>/<function>.md` and `02-teams/<team>.md` (DASHBOARD pages), and `03-repos/<repo>/<family>.md` (REPORT pages: `coverage`, `tests`, `audit`, `code`, `docs`). Words and blocks only: **a page never holds a number, a unit or a band.** A block names a source (`DVX.*`, or a product module's code) and a query, and the docs build fills the number from the run lines. No repository keeps its own `content/reports/` or private reports site. A report kept because the moment mattered is a new page of its own and is never overwritten. A report may link into `public/`, and no public page links into a report (RULE.DEVEX.WORKSPACE.555, .556).
 
-**Write it as an analytics page** (`RULE.DEVEX.WORKSPACE.641` · MUST). Before you write a report or a dashboard page, read the rule in `05-pages.md` § How a report looks, and where it goes, and the stat's fields in the components chapter. Each figure stands in a widget on an arrange. A stat names its total as `targetMetricCode` with a bar, shows `changeDisplay` against `PREVIOUS_PERIOD` and the runs as a sparkline. A ranking of packages is an inline `STATS` list, worst first, a split by state is one stacked bar, and a figure with no reading gives its `emptyText`.
+**Write it as an analytics page** (`RULE.DEVEX.WORKSPACE.641` · MUST). Before you write a report or a dashboard page, read the rule in `05-pages.md` § How a report looks, and where it goes, and the stat's fields in the components chapter. Each figure stands in a widget on an arrange. A stat names its total as `targetMetricCode` and draws it as `SHARE`, *3 / 40* and a bar, never as a gap, shows `changeDisplay` against `PREVIOUS_PERIOD` and the runs as a sparkline. A ranking of packages is an inline `STATS` list, worst first, a split by state is one stacked bar, and a figure with no reading gives its `emptyText`.
 
 **Refresh first.** Before you write or change a report page, run `spn-devex report refresh write [--repo <repo>]` from the workspace, so the run lines the page's blocks read are current. The run lines are data, append-only and private; the developer's commit puts them in the workspace repo.
 
 **Never publish a report unless the developer asks** (`RULE.DEVEX.WORKSPACE.117` · MUST · check:publish). Hand it over as the **full path** to the drawn page on the site, which the developer opens in a browser. A publishing tool's own default to publish without being asked does not apply. When the developer does ask, the page file stays the source, and you hand the URL back with the full path beside it.
 
-- **The reports site is earned.** A repository that has never had a report written has no `artifacts/private/reports/`; writing the first report creates the site file and the page. Nested folders are allowed there, and they carry no `README.md`.
+- **The reports site is the workspace's.** `spnutils repo artifacts gen reports` builds it into the workspace's `artifacts/private/reports/`; a repository writes no report and keeps no reports site of its own. A repository that has never had a report has no folder under `docs/05-reports/03-repos/`, and its first report creates it.
 - **A report is not an approach document.** An approach page argues a design and lives in its workstream folder; the `ideate` skill writes it. If what you are writing weighs options and chooses one, it is not a report.
 
 ## Write the page file, then draw the site
 
-**A report has no HTML template.** It is a REPORT page of the reports site: a page file of `docs/05-reports/` whose front matter carries `repo` (and `measuredAt` comes from the run), and whose body is words and blocks (HEADING, PARAGRAPH, FACTS, ANALYTICS, TABLE, CALLOUT, LIST). Read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md) (§ DOCS, page kinds and blocks) for the shapes, and copy the form of the repository's existing report pages, or of `spn-support-ts/artifacts/private/reports/pages/reports/` where it has none. Every rule for filling the page is in this skill.
+**A report has no HTML template.** It is a REPORT page of the reports site: a page file of `docs/05-reports/` whose front matter carries `repo` (and `measuredAt` comes from the run), and whose body is words and blocks (HEADING, PARAGRAPH, FACTS, ANALYTICS, TABLE, CALLOUT, LIST). Read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md) (§ DOCS, page kinds and blocks) for the shapes, and copy the form of the repository's existing report pages, or of another repository's under `docs/05-reports/03-repos/` where it has none. Every rule for filling the page is in this skill.
 
-**Read the report template first:** [`refs/devex/workspace/docs/templates/artifacts/docs/report-template.md`](../../refs/devex/workspace/docs/templates/artifacts/docs/report-template.md) (`RULE.DEVEX.WORKSPACE.621` · MUST · skill:spn-devex/report). Its **Collect** part names the commands each type runs and what each output gives. Then each section of the outline says what feeds it, which blocks draw it and what the reader gets. The outline is one set of HEADING blocks: `## Summary`, `## Findings` (a `###` TABLE for each of the type's own axes), `## Records`, `## Measured` and `## Recommendations`. A section with nothing in it is left out.
+**Read the report template first:** [`refs/devex/workspace/docs/templates/artifacts/reports/report-template.md`](../../refs/devex/workspace/docs/templates/artifacts/reports/report-template.md) (`RULE.DEVEX.WORKSPACE.621` · MUST · skill:spn-devex/report). Its **Collect** part names the commands each type runs and what each output gives. Then each section of the outline says what feeds it, which blocks draw it and what the reader gets. The outline is one set of HEADING blocks: `## Summary`, `## Findings` (a `###` TABLE for each of the type's own axes), `## Records`, `## Measured` and `## Recommendations`. A section with nothing in it is left out.
 
 **Write the page by the runbook:** [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md): write the page file, run `spnutils repo artifacts gen reports` and `spnutils repo artifacts check reports`, look at the page on the site, hand on (RULE.DEVEX.WORKSPACE.560).
 
@@ -151,6 +151,7 @@ Every section fits about one screen, and Records is folded so it never swamps th
 
 ### Findings — one axis per table
 
+- **Each table is a widget with two views, the table and its bars, and the table shows first.** A switch in the widget's head moves between them, so the page never draws the same figures twice. The bars draw the table's own rows, worst first, without the total row.
 - **The report type's own axis tables come first** (per type, below).
 - **Then Repository → Apps → Packages**, headed by those plain nouns, with no *By*. The docs report has no owner tables.
 - **Repository has one row per domain** — the folders under `02-constructs/` and `03-behaviors/` — **in the docs tree's order**, then the whole-repository row, then the total. It is not sorted worst first. It has **no Project type column and no design topics column**: its columns are Name, then the report type's counts, and a column only a project can have is left out or shows —.
@@ -162,8 +163,8 @@ Every section fits about one screen, and Records is folded so it never swamps th
 
 ### Records — list items, never a table — MUST
 
-- **One group per cause**, a LIST under its own heading, worst group first — every FAIL group before every WARN group, and FAILED before PENDING before PLANNED on the tests report — and within one grade the larger group first. **Level 1 is the cause**, the thing one fix closes. **Level 2 is where it happens**, added when a group holds more than about twenty items. Items are worst first, and every item is listed, with none cut.
-- **The group's summary line**: the cause in the Findings' own words · the count with its unit · the worst state · the Decided by mix, leaving out a decider at 0 — *Naming · 175 · WARN · Agent 150 · Developer 25*.
+- **One group per cause**, a LIST under its own heading, worst group first — every FAIL group before every WARN group, and FAILED before PENDING before PLANNED on the tests report — and within one grade the larger group first. **Level 1 is the cause**, the thing one fix closes. **Level 2 is where it happens**, added only when a cause spans two or more places: nodes by most records first, tiers and docs folders in their own order. On the code report, level 2 is the node for Lint and the rule for every other group. Items are worst first, and every item is listed, with none cut.
+- **The group's summary line**: the state's mark · the cause in the Findings' own words · the count with its unit · the worst state · the Decided by mix, leaving out a decider at 0 — *Naming · 175 · WARN · Agent 150 · Developer 25*. Every group starts closed.
 - **An item** is a state dot, the location in code type, one plain sentence, and a small second line. The dot is filled in the failure colour for the worst state, filled in the gap colour for the middle one, and an empty ring for the least, so its shape carries the grade as well as its colour; the grade is also its accessible name.
 - **Every item has a stable id** `<KIND>.<GROUP>.<nnn>` (`CODE.HIST.047`), a **Decided by** value with its reason, with its rule, severity, decider (`agent`, `agent-flagged` or `developer`) and location each written in the same order in every item, so you can read the list back without parsing sentences.
 - **One item per file inside a group** (`RULE.DEVEX.WORKSPACE.208` · MUST · skill:spn-devex/report). Where one cause occurs many times in one file, the item names the file once, with the count and the first line it occurs on. Never one item per occurrence.
@@ -317,7 +318,7 @@ Developers and leaders who have not learned the book's words read a report, so i
 1. **Confirm the report type and the repository.** If the request names no repository and the workspace holds more than one, ask — never infer from the last file touched.
 2. **Run the measuring commands** for the type, from a clean working tree, and keep what each printed. Record the commit you read.
 3. **Read the sources, not summaries of them.** The point of a report is the difference between what the tree contains and what the docs claim.
-4. **Write the page file** `artifacts/private/reports/pages/reports/<type>.page.json`: its head, then the five sections in the outline, in order, from what you measured.
+4. **Write the page file** `docs/05-reports/03-repos/<repo>/<type>.md` in the workspace repository: its head, then the five sections in the outline, in order, from what you measured.
 5. **Set Decided by on every record**, by § Who decides, and write the Needs you cards.
 6. **Draw and check the site**: run `spnutils repo artifacts gen reports` and `spnutils repo artifacts check reports`, look at the page on the site, and make sure every number on it traces to a Measured row.
 7. **Hand it over as the full path.** Say the verdict in one line. Then open an arc for the records you may close, and raise the Needs you cards as `Q<n>` cards on its page. Publish nothing unless the developer asks.
