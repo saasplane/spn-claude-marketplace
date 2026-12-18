@@ -154,7 +154,30 @@ console.log("\n=== report refresh — write appends one run line per family and 
   ok("[MKT.SCRIPTS.81] a coverage line holds the coverage rows", (coverage?.rows ?? []).some((row) => row.metricCode === "DVX.COVERAGE.WRITTEN" && row.value === 4), JSON.stringify(coverage?.rows));
   ok("[MKT.SCRIPTS.81] a family this command cannot measure yet is skipped, never guessed",
     ["AUDIT", "CODE", "DOCS"].every((family) => { const line = linesOf(w.workspace, "spn-sample-ts", family)[0]; return line.rows.length === 0 && line.skipped[0]?.id === family && /not reachable/.test(line.skipped[0].title); }));
-  ok("every run line carries no record: records stay empty", FAMILIES.every((family) => linesOf(w.workspace, "spn-sample-ts", family)[0].records.length === 0));
+  ok("[MKT.SCRIPTS.745] a family this command cannot measure carries no record", ["AUDIT", "CODE", "DOCS"].every((family) => linesOf(w.workspace, "spn-sample-ts", family)[0].records.length === 0));
+  ok("[MKT.SCRIPTS.745] a tests line names its source, and a coverage line its own",
+    tests?.source?.code === "TESTS" && tests.source.tool === "spn-devex" && coverage?.source?.code === "COVERAGE", JSON.stringify([tests?.source, coverage?.source]));
+  const tierRow = (tests?.rows ?? []).find((row) => row.dimensions.TIER === "UNIT" && row.metricCode === "DVX.TESTS.WRITTEN");
+  ok("[MKT.SCRIPTS.745] a tests line holds a row for each tier, named by its labels",
+    tierRow?.value === 3 && tierRow.labels?.NAME === "UNIT" && tierRow.labels?.TIER === "one piece on its own", JSON.stringify(tierRow));
+  const domainRow = (coverage?.rows ?? []).find((row) => row.dimensions.DOMAIN === "01-core" && row.metricCode === "DVX.COVERAGE.WRITTEN");
+  const wholeRow = (coverage?.rows ?? []).find((row) => row.dimensions.DOMAIN === "REPOSITORY" && row.metricCode === "DVX.COVERAGE.WRITTEN");
+  ok("[MKT.SCRIPTS.745] a coverage line holds a row for each domain and the whole repository as REPOSITORY",
+    domainRow?.value === 3 && domainRow.labels?.DOMAIN === "01-core/" && wholeRow?.value === 1 && wholeRow.labels?.NAME === "Whole repository"
+      && !(coverage?.rows ?? []).some((row) => row.dimensions.DOMAIN && row.dimensions.DOMAIN !== "TOTAL" && row.metricCode === "DVX.COVERAGE.NOT_WRITTEN"), JSON.stringify([domainRow, wholeRow]));
+  const nodeRow = (tests?.rows ?? []).find((row) => row.dimensions.NODE === "packages/store" && row.metricCode === "DVX.TESTS.WRITTEN");
+  ok("[MKT.SCRIPTS.745] a node row is named by its folder, and its kind and tiers",
+    nodeRow?.labels?.NAME === "store" && /^MODULE_SERVER/.test(nodeRow.labels?.NODE ?? ""), JSON.stringify(nodeRow));
+  ok("[MKT.SCRIPTS.745] each table carries its own total row",
+    (tests?.rows ?? []).some((row) => row.dimensions.TIER === "TOTAL" && row.labels?.NAME === "All tiers")
+      && (tests?.rows ?? []).some((row) => row.dimensions.NODE === "TOTAL.PACKAGES" && /^All 1 packages$/.test(row.labels?.NAME ?? "")), JSON.stringify(tests?.rows?.filter((row) => /^TOTAL/.test(Object.values(row.dimensions).join(" ")))));
+  const testRecords = tests?.records ?? [];
+  ok("[MKT.SCRIPTS.745] a tests line holds a record for each behaviour a test has not proved, FAILED first and graded POOR",
+    testRecords.length === 3 && testRecords[0].dimensions.CHECK === "COR.STORE.03" && testRecords[0].severity === "POOR" && testRecords[0].state === "FAILED"
+      && testRecords.every((one) => one.gap && one.where?.path === one.dimensions.CHECK && one.decider === "AGENT" && Array.isArray(one.facts))
+      && Object.keys(tests.groups ?? {}).length === 3 && Object.keys(tests.reasons ?? {}).length === 3, JSON.stringify(testRecords));
+  ok("[MKT.SCRIPTS.745] a record carries no number outside where.count",
+    [...testRecords, ...(coverage?.records ?? [])].every((one) => (one.facts ?? []).every((fact) => typeof fact === "string") && typeof one.item?.title === "string"), JSON.stringify(coverage?.records));
   const audit = readFileSync(join(runs(w.workspace), "audit.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
   ok("[MKT.SCRIPTS.81] the audit line says who ran it, when, which repos and which command",
     audit.length === 1 && audit[0].caller === "Test Caller" && JSON.stringify(audit[0].repos) === '["spn-sample-ts"]' && audit[0].command === "report refresh write" && typeof audit[0].at === "string", JSON.stringify(audit));
