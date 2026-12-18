@@ -83,13 +83,15 @@ const CAUSES: Record<string, { short: string; group: Group; reason: string }> = 
     reason: "writing the missing test or running the skipped one is local, and a rule states the level it owes" },
   "Not built: a Where path resolves to nothing": { short: "BUILT", group: { count: "{n} path(s), behind {behind} behaviour(s)", count2: "{n} path(s)", facts: null },
     reason: "a Where row whose path resolves to nothing is closed by correcting the row or building the seat; no consumer changes" },
-  "Not proved: no passing test at its own level": { short: "PROVED", group: { count: "{n} behaviour(s)", count2: "{n} behaviour(s)", facts: null },
+  "Not proved: no passing test at its own level": { short: "PROV", group: { count: "{n} behaviour(s)", count2: "{n} behaviour(s)", facts: null },
     reason: "writing the missing test, or running the one that was skipped, is local and a rule states it" },
-  "Not proved: whole repository": { short: "WHOLE", group: { count: "{n} behaviour(s)", count2: null, facts: null },
+  "Not proved: whole repository": { short: "WHOL", group: { count: "{n} behaviour(s)", count2: null, facts: null },
     reason: "a behaviour about the whole repository is proved by a test of the whole, which a rule states" },
-  "Not written: a file or folder in `src/` that no design topic names": { short: "WRITTEN", group: { count: "{n} file(s) and folder(s)", count2: "{n} seat(s)", facts: null },
+  "Not written: a file or folder in `src/` that no design topic names": { short: "WRIT", group: { count: "{n} file(s) and folder(s)", count2: "{n} seat(s)", facts: null },
     reason: "a Where row for a built seat is closed by the agent; no code changes" },
-  "Ids used twice": { short: "IDS", group: { count: "{n} id(s)", count2: null, facts: null },
+  "Where rows that name a whole folder": { short: "WHER", group: { count: "{n} row(s)", count2: null, facts: null },
+    reason: "a Where row that names a layer folder is closed by naming the files in it; no code changes" },
+  "Ids used twice": { short: "DUPL", group: { count: "{n} id(s)", count2: null, facts: null },
     reason: "giving a row an id of its own is local and the book states it" },
 };
 const TEST_CAUSE: Record<string, string> = {
@@ -270,6 +272,15 @@ function coverageNumbers(root: string, repo: string): Numbers {
         title: `\`${seat.seat}\` is built in \`${level.name}/\`, and no design topic names it in a Where table.`,
         dimensions: { NODE: level.name, CHECK: "Where table" }, where: { path: seat.seat, line: null, count: null }, state: "WARN",
         facts: ["Not written", level.name, seat.proved ? "proved" : "not proved"],
+      });
+    }
+  }
+  for (const level of levels) {
+    for (const folder of level.declaresNothing ?? []) {
+      writer.add("Where rows that name a whole folder", {
+        title: `The design topic \`${folder.chapter}\` names \`${folder.path}\`, a whole folder, in its Where table, so it states no seat in \`${level.name}/\`.`,
+        dimensions: { NODE: level.name, CHECK: "Where table" }, where: { path: folder.path, line: null, count: null }, state: "WARN",
+        facts: ["Where row", level.name, folder.chapter],
       });
     }
   }
