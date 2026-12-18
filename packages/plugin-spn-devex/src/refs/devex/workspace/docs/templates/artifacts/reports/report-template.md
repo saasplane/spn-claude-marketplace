@@ -17,6 +17,15 @@
         "ANALYTICS",
         "FACTS",
         "CALLOUT"
+      ],
+      "subsections": [
+        {
+          "heading": "Top gaps",
+          "required": false,
+          "blocks": [
+            "LIST"
+          ]
+        }
       ]
     },
     {
@@ -56,8 +65,12 @@
     {
       "heading": "Records",
       "required": false,
-      "blocks": [],
-      "note": "Leave it out when no finding, gap or manual row is open.",
+      "blocks": [
+        "PARAGRAPH",
+        "LIST",
+        "ACCORDION"
+      ],
+      "note": "Leave it out when no finding, gap or manual row is open. The build folds the run line's records under its words, one closed fold for each cause.",
       "subsections": [
         {
           "repeat": {
@@ -89,14 +102,19 @@
           "heading": "Scope",
           "required": true,
           "blocks": [
-            "LIST"
+            "LIST",
+            "PARAGRAPH",
+            "TABLE"
           ]
         },
         {
           "heading": "Measure again",
           "required": true,
           "blocks": [
-            "LIST"
+            "LIST",
+            "CODE",
+            "PARAGRAPH",
+            "ACCORDION"
           ]
         },
         {
@@ -111,29 +129,37 @@
     {
       "heading": "Recommendations",
       "required": true,
-      "blocks": [],
+      "blocks": [
+        "PARAGRAPH"
+      ],
       "subsections": [
         {
           "heading": "Agent closes",
           "required": false,
           "blocks": [
-            "LIST"
+            "TABLE",
+            "LIST",
+            "PARAGRAPH"
           ]
         },
         {
           "heading": "Closes and flags",
           "required": false,
           "blocks": [
-            "LIST"
+            "TABLE",
+            "LIST",
+            "PARAGRAPH"
           ]
         },
         {
           "heading": "Needs you",
           "required": false,
           "blocks": [
+            "HEADING",
+            "PARAGRAPH",
             "LIST"
           ],
-          "note": "The heading carries its count after the words, such as `Needs you — 4 records, in 2 decisions`."
+          "note": "One card for each decision: a level-4 heading naming it as a question, then Why it needs you, What and Options, and the option the agent would take. The heading carries its count after the words, such as `Needs you — 4 records, in 2 decisions`, a figure of the run where it is one."
         }
       ]
     }
@@ -164,10 +190,12 @@
 
 ## Collect
 
-<!-- Run the type's commands from the workspace root and keep their output. A number on the page is one a
-     command printed, or one worked out in a Method step that says how; never an estimate. For coverage and
-     tests, `spn-devex report refresh write <page>` then puts every number in the page file and the chart
-     data in data/analytics/<type>.answers.json; you write the words. Audit, code and docs are read by hand. -->
+<!-- Run the type's commands from the workspace root and keep their output. A number is one a command
+     printed, or one worked out in a Method step that says how; never an estimate, and never typed into the
+     page. For coverage and tests, `spn-devex report refresh write --repo <repo>` appends the run line the
+     page's blocks read; you write the words, naming a total as `{WRITTEN}`. Audit, code and docs are read by
+     hand, and their figures go into a run line of the report's own source, a figure no row holds as a
+     `{name}` in the line's facts. -->
 
 | Type | Run | Gives |
 | --- | --- | --- |
@@ -185,8 +213,9 @@
 ### Summary
 
 <!-- Heading: "Summary", level 2. From: the headline numbers. Blocks: PARAGRAPH, the verdict, then at most
-     one short paragraph of terms; three or four tiles, ANALYTICS where an answers file feeds the measure
-     and FACTS otherwise; a callout (`> [!NOTE] Three largest gaps`) of the three largest gaps. Reader gets: where the repository stands,
+     one short paragraph of terms; three or four tiles, ANALYTICS where the run lines feed the measure
+     and FACTS otherwise; one breakdown bar; then level 3 "Top gaps", a numbered LIST of the three largest
+     gaps. Reader gets: where the repository stands,
      on the first screen, alone. -->
 
 ### Findings
@@ -206,24 +235,30 @@
 
 ### Records
 
-<!-- Heading: "Records", level 2, then one level-3 HEADING per cause. From: each FAIL, gap or `manual`
-     row. Blocks: a LIST under each cause, one item per file: where it is, one plain sentence, its id, and
-     who decides. Never a table. Divide: one cause is one list, split by the rule broken past about ten items, merged into the nearest cause only when the same person decides both, the longest list first.
-     Reader gets: the work list. -->
+<!-- Heading: "Records", level 2, then a PARAGRAPH or a short LIST saying what a record is. From: the run
+     line's records, each FAIL, gap or `manual` row. The build folds them under these words, one closed
+     ACCORDION per cause, worst first, with a second level only where a cause spans two places; you write
+     none of the folds. Never a table. Reader gets: the work list. -->
 
 {{CAUSE}}
 
 ### Measured
 
-<!-- Heading: "Measured", level 2, then level 3 "Scope", "Measure again" and "Not looked at", each a LIST.
-     Scope: what was read, and whether the working tree was clean. Measure again: the Collect commands you
-     ran, then `Digest: sha256:<hex>`, or one item saying why there is none. Not looked at: what this
-     report did not read. Reader gets: how to trust the numbers, and how to get them again. -->
+<!-- Heading: "Measured", level 2, then level 3 "Scope", "Measure again" and "Not looked at".
+     Scope: a PARAGRAPH or a LIST of what was read, and whether the working tree was clean, with a TABLE of
+     the run each level comes from where the type has levels. Measure again: the Collect commands as CODE,
+     one PARAGRAPH on the digest to compare, then the Method table (Step · Read from · Command · Result)
+     folded under `How each number was produced`, with who decides and how each owner was attributed under
+     it. Not looked at: a LIST of what this report did not read. Reader gets: how to trust the numbers, and
+     how to get them again. -->
 
 ### Recommendations
 
-<!-- Heading: "Recommendations", level 2, then level 3 "Agent closes", "Closes and flags" and "Needs you",
-     the last with its count, such as "Needs you — 4 records, in 2 decisions". Blocks: a LIST under each;
-     an item opens with a verb, names the command or the file, and says which rule allows it. Under Needs
-     you, one item per decision: the question, then its options as a nested numbered LIST. Reader gets:
+<!-- Heading: "Recommendations", level 2, with at most one PARAGRAPH, then level 3 "Agent closes",
+     "Closes and flags" and "Needs you", the last with its count, such as "Needs you — 4 records, in 2
+     decisions". Agent closes and Closes and flags: a TABLE of # · Recommendation · Closes · Done when, a
+     Recommendation opening with a verb, naming the command or the file, then a Why: line with the rule
+     that allows it; a group with nothing in it is one PARAGRAPH saying so. Needs you: one card per
+     decision, a level-4 heading naming it as a question, then level 5 "Why it needs you", "What" and
+     "Options" (a numbered LIST), and a closing PARAGRAPH with the option the agent would take. Reader gets:
      what happens next, and what waits for them. -->
