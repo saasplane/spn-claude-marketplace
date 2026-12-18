@@ -140,7 +140,7 @@
   ]
 } -->
 <!-- A REPORT PAGE: one repository, one question, one moment. Read this outline, collect, then write
-     docs/05-reports/04-repos/<repo>/<family>.md in the workspace repository, a REPORT page of the workspace's
+     docs/05-reports/03-repos/<repo>/<family>.md in the workspace repository, a REPORT page of the workspace's
      private reports site (artifacts/private/reports/). Each run of a family writes its page again, and
      `repo artifacts gen` builds it. The numbers a run measured sit in content/reports/data/.
      Placeholders: {{VERDICT}} the finding in one plain sentence, with the headline number and its unit ·
