@@ -1,28 +1,28 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A workstream says what it is for
-//           RULE.DEVEX.WORKSPACE.623, each workstream carries a value record, written only by `workstream value set`, naming its stream, its products, its bets and one line of why
-//           RULE.DEVEX.WORKSPACE.624, the close gate refuses a workstream with no stream, a BUILD with no product or bet, and a retag after DECIDED with no note
+//           RULE.DEVEX.WORKSPACE.623, each workstream carries a `value.json`, written only by `workstream value set`, naming the KPIs it expects to move (or why it moves none) and one line of why
+//           RULE.DEVEX.WORKSPACE.624, the close gate refuses a workstream with no KPI and no `noKpi`, a KPI the catalogue no longer has, an arc KPI the workstream does not hold, and a KPI change after DECIDED with no words
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // A workstream's value file and the reads of it. The file is
 //
-//   { "stream": "BUILD", "products": ["platform"], "bets": ["platform/activation-first-week"], "why": "…",
-//     "arcs": { "N003": { "stream": "LEVERAGE", "reason": "…" } } }
+//   { "kpis": ["KPI.ACTIVATION"], "noKpi": null, "why": "…", "arcs": { "N003": { "kpis": ["KPI.ACTIVATION"] } } }
+//
+// A workstream names its KPIs, or `noKpi` says in words why it moves none; never both. An arc's KPIs are a subset of the workstream's. The codes come from the
+// workspace's KPI catalogue (`lib/kpis.ts`).
 //
 // WHO WROTE IT IS READ BACK FROM THE LOG, NOT FROM THE FILE. Each write of the file logs a `value` line on the workstream's first arc, holding
-// the hash of the file as written; a file whose hash no `value` line holds was edited by hand (RULE.DEVEX.WORKSPACE.623). A retag of one arc
-// also logs a `retag` line on that arc, with the developer's words where the arc had been decided (RULE.DEVEX.WORKSPACE.624).
+// the hash of the file as written; a file whose hash no `value` line holds was edited by hand (RULE.DEVEX.WORKSPACE.623). A change of one arc's KPIs
+// also logs a `kpis` line on that arc, with the developer's words where the arc had been decided (RULE.DEVEX.WORKSPACE.624).
 
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { codeFaults, kpiCatalogue } from "./kpis.ts";
 import { arcIdsOf, everDecided, logEvent, logFileOf, readArc, readJsonl, writeWhole } from "./workstream.ts";
 
 export const VALUE_FILE = "value.json";
-/** The one list of streams: BUILD a customer can experience, RUN keeps it running, LEVERAGE makes the work faster or cheaper. No other bucket. */
-export const STREAMS = ["BUILD", "RUN", "LEVERAGE"] as const;
-export type Stream = (typeof STREAMS)[number];
-export type ArcStream = { stream: Stream; reason: string };
-export type Value = { stream: Stream; products: string[]; bets: string[]; why: string; arcs: Record<string, ArcStream> };
+export type ArcKpis = { kpis: string[] };
+export type Value = { kpis: string[]; noKpi: string | null; why: string; arcs: Record<string, ArcKpis> };
 
 export const valueFileOf = (ws: string): string => join(ws, VALUE_FILE);
 const hashOf = (text: string): string => createHash("sha256").update(text).digest("hex");
@@ -35,19 +35,24 @@ export const valueText = (ws: string): string | null => {
   try { return readFileSync(valueFileOf(ws), "utf8"); } catch { return null; }
 };
 
-/** What is wrong with a value, each fault as a line; none where it names its stream, products, bets and why. */
+/** What is wrong with a value, each fault as a line; none where it names its KPIs or a `noKpi`, and its why. */
 export function valueFaults(value: unknown): string[] {
   if (!isObject(value)) return ["is not a JSON object"];
   const out: string[] = [];
-  if (!(STREAMS as readonly string[]).includes(String(value.stream))) out.push(`names no stream: \`stream\` is ${STREAMS.join(", ")}, and no other bucket`);
-  if (!listOfWords(value.products)) out.push("names no `products` list (a list of product codes, empty where none)");
-  if (!listOfWords(value.bets)) out.push("names no `bets` list (a list of bets from a product's Goals page, empty where none)");
+  if (!listOfWords(value.kpis)) out.push("names no `kpis` list (a list of KPI codes, empty where `noKpi` says why none)");
+  const noKpi = value.noKpi === undefined ? null : value.noKpi;
+  if (noKpi !== null && !words(noKpi)) out.push("has a `noKpi` that is not words or null");
+  else if (listOfWords(value.kpis) && !value.kpis.length && noKpi === null) out.push("names no KPI and has no `noKpi`: a workstream moves a KPI, or says in words why it moves none");
+  else if (listOfWords(value.kpis) && value.kpis.length && noKpi !== null) out.push("names KPIs and a `noKpi` both: it is one or the other");
   if (!words(value.why)) out.push("carries no one line of `why`");
   if (value.arcs !== undefined) {
-    if (!isObject(value.arcs)) out.push("has `arcs` that is not a map of an arc to its stream and reason");
+    if (!isObject(value.arcs)) out.push("has `arcs` that is not a map of an arc to its KPIs");
     else for (const [arc, held] of Object.entries(value.arcs)) {
-      if (!isObject(held) || !(STREAMS as readonly string[]).includes(String(held.stream)) || !words(held.reason))
-        out.push(`has an override for ${arc} that names no stream or no reason`);
+      if (!isObject(held) || !listOfWords(held.kpis)) out.push(`has an entry for ${arc} that names no \`kpis\` list`);
+      else if (listOfWords(value.kpis)) {
+        const outside = held.kpis.filter((code) => !(value.kpis as string[]).includes(code));
+        if (outside.length) out.push(`has ${arc} naming ${outside.join(", ")}, which the workstream's \`kpis\` does not hold`);
+      }
     }
   }
   return out;
@@ -59,7 +64,7 @@ export function readValue(ws: string): Value | null {
   if (text === null) return null;
   try {
     const read = JSON.parse(text) as unknown;
-    return isObject(read) ? ({ arcs: {}, ...read } as unknown as Value) : null;
+    return isObject(read) ? ({ arcs: {}, noKpi: null, ...read } as unknown as Value) : null;
   } catch { return null; }
 }
 
@@ -89,7 +94,7 @@ export function writeValue(ws: string, value: Value, note: string | null): void 
   if (faults.length) throw new Error(`the value ${faults.join("; ")}`);
   const arc = logArcOf(ws);
   if (!arc) throw new Error("the workstream holds no arc to log the value on");
-  const ordered = { stream: value.stream, products: value.products, bets: value.bets, why: value.why, arcs: value.arcs ?? {} };
+  const ordered = { kpis: value.kpis, noKpi: value.noKpi ?? null, why: value.why, arcs: value.arcs ?? {} };
   const text = `${JSON.stringify(ordered, null, 2)}\n`;
   writeWhole(valueFileOf(ws), text);
   logEvent(ws, arc, "value", null, note, { sha: hashOf(text) });
@@ -110,40 +115,62 @@ export function valueFindings(ws: string): string[] {
   return [];
 }
 
-/** The refusals of rule 624, as the close gate reads them: no stream, a BUILD with no product or bet, and a retag after DECIDED with no note in the developer's words. */
+/** The workspace a workstream folder sits in: `<root>/.spndevex/workstreams/<state>/<folder>`. */
+const rootOfWs = (ws: string): string => dirname(dirname(dirname(dirname(ws))));
+
+/** The refusals of rule 624, as the close gate reads them. */
 export function closeValueFindings(ws: string): string[] {
   const value = readValue(ws);
-  if (!value) return ["carries no stream: it has no readable `value.json`, and the close gate refuses a workstream with no stream (RULE.DEVEX.WORKSPACE.624)"];
+  if (!value) return ["names no KPI: it has no readable `value.json`, and the close gate refuses a workstream with no KPI and no `noKpi` (RULE.DEVEX.WORKSPACE.624)"];
   const out: string[] = [];
-  if (!(STREAMS as readonly string[]).includes(String(value.stream))) out.push("carries no stream (BUILD, RUN or LEVERAGE) (RULE.DEVEX.WORKSPACE.624)");
-  if (value.stream === "BUILD" && (!Array.isArray(value.products) || !value.products.length || !Array.isArray(value.bets) || !value.bets.length))
-    out.push("is BUILD and names no product or no bet: a BUILD workstream says which product it serves and which bet it moves (RULE.DEVEX.WORKSPACE.624)");
+  const kpis = Array.isArray(value.kpis) ? value.kpis : [];
+  const noKpi = value.noKpi ?? null;
+  if (!kpis.length && !words(noKpi)) out.push("names no KPI and has no `noKpi` (RULE.DEVEX.WORKSPACE.624)");
+  const catalogue = kpiCatalogue(rootOfWs(ws));
+  if (catalogue) for (const fault of codeFaults(kpis, catalogue)) out.push(`${fault}, and the close gate refuses a code the catalogue no longer has (RULE.DEVEX.WORKSPACE.624)`);
   for (const [arc, held] of Object.entries(value.arcs ?? {})) {
-    const lines = readJsonl(logFileOf(ws, arc)) as Array<{ kind?: string; note?: unknown; to?: unknown; afterDecided?: unknown } | null>;
-    const retags = lines.filter((line) => line?.kind === "retag" && line.to === held.stream);
-    if (!retags.length) { out.push(`${arc} is tagged ${held.stream} with no retag on its log: \`workstream arc edit ${arc} --stream ${held.stream} --reason "…"\` writes it (RULE.DEVEX.WORKSPACE.624)`); continue; }
-    if (retags.some((line) => line?.afterDecided === true && !words(line.note)) && !retags.some((line) => words(line?.note)))
-      out.push(`${arc} was retagged after DECIDED with no note in the developer's words (RULE.DEVEX.WORKSPACE.624)`);
+    const own = Array.isArray(held?.kpis) ? held.kpis : [];
+    const outside = own.filter((code) => !kpis.includes(code));
+    if (outside.length) out.push(`${arc} names ${outside.join(", ")}, which the workstream does not (RULE.DEVEX.WORKSPACE.624)`);
+    const lines = readJsonl(logFileOf(ws, arc)) as Array<{ kind?: string; note?: unknown; afterDecided?: unknown } | null>;
+    const changes = lines.filter((line) => line?.kind === "kpis");
+    if (own.length && !changes.length) { out.push(`${arc} names KPIs with no \`kpis\` line on its log: \`workstream arc edit ${arc} --kpis <CODE,CODE>\` writes it (RULE.DEVEX.WORKSPACE.624)`); continue; }
+    if (changes.some((line) => line?.afterDecided === true && !words(line.note)) && !changes.some((line) => words(line?.note)))
+      out.push(`${arc} had its KPIs changed after DECIDED with no words from the developer (RULE.DEVEX.WORKSPACE.624)`);
   }
   return out;
 }
 
+/** Throws where a code is unknown or retired, naming it and the nearest live code. With no catalogue in the workspace it throws too: a KPI can be named only from one. */
+export function assertKpis(root: string, codes: readonly string[]): void {
+  const catalogue = kpiCatalogue(root);
+  if (!catalogue) throw new Error("finds no KPI catalogue in the workspace (`data/company/catalogue.data.json` of the workspace repository)");
+  const faults = codeFaults(codes, catalogue);
+  if (faults.length) throw new Error(faults.join("; "));
+}
+
 /**
- * Retags one arc: its stream and the one line of why, in the value file and on the arc's log. Throws a message where it cannot: no value file yet, no such arc,
- * a stream that is none of the three, no reason, or an arc already decided with no note in the developer's words.
+ * Sets one arc's KPIs, in the value file and on the arc's log. `add` also adds them to the workstream's own list (and clears its `noKpi`). Throws a message where it
+ * cannot: no value file, no such arc, a code the catalogue lacks or has retired, a code outside the workstream's list without `add`, or a change to an arc
+ * that was decided (or, with `add`, to a workstream any arc of which was decided) with no words from the developer.
  */
-export function retagArc(ws: string, arc: string, stream: string, reason: string, note: string | null): void {
-  if (!(STREAMS as readonly string[]).includes(stream)) throw new Error(`takes \`--stream\` from ${STREAMS.join(" · ")}, and \`${stream}\` is none of them`);
-  if (!reason.trim()) throw new Error("takes the one line of reason for the retag: `--reason \"…\"`");
+export function setArcKpis(ws: string, arc: string, kpis: string[], add: boolean, wordsGiven: string | null): void {
   const data = readArc(ws, arc);
   if (!data) throw new Error(`finds no arc ${arc}`);
   const value = readValue(ws);
-  if (!value) throw new Error("finds no `value.json` to retag against: `workstream value set` writes the workstream's stream first");
+  if (!value) throw new Error("finds no `value.json` to name KPIs against: `workstream value set` writes the workstream's KPIs first");
+  assertKpis(rootOfWs(ws), kpis);
+  const held = Array.isArray(value.kpis) ? value.kpis : [];
+  const outside = kpis.filter((code) => !held.includes(code));
+  if (outside.length && !add) throw new Error(`keeps ${arc}: ${outside.join(", ")} ${outside.length > 1 ? "are" : "is"} not among the workstream's KPIs, so an arc's KPIs are a subset of them — add \`--add\` to put ${outside.length > 1 ? "them" : "it"} on the workstream too`);
   const decided = everDecided(data, readJsonl(logFileOf(ws, arc)));
-  if (decided && !words(note)) throw new Error(`keeps ${arc}: it was decided, so a retag carries the developer's words — add \`--note "<the developer's words>"\` (RULE.DEVEX.WORKSPACE.624)`);
-  const was = value.arcs?.[arc]?.stream ?? value.stream;
-  writeValue(ws, { ...value, arcs: { ...(value.arcs ?? {}), [arc]: { stream: stream as Stream, reason: reason.trim() } } }, note);
-  logEvent(ws, arc, "retag", null, note, { from: was, to: stream, reason: reason.trim(), afterDecided: decided });
+  const anyDecided = arcIdsOf(ws).some((one) => { const other = readArc(ws, one); return other ? everDecided(other, readJsonl(logFileOf(ws, one))) : false; });
+  if ((decided || (outside.length > 0 && anyDecided)) && !words(wordsGiven))
+    throw new Error(`keeps ${arc}: its KPIs change after DECIDED, so the change carries the developer's words — add \`--words "<the developer's words>"\` (RULE.DEVEX.WORKSPACE.624)`);
+  const was = value.arcs?.[arc]?.kpis ?? [];
+  writeValue(ws, { ...value, kpis: outside.length ? [...held, ...outside] : held, noKpi: outside.length ? null : value.noKpi ?? null,
+    arcs: { ...(value.arcs ?? {}), [arc]: { kpis } } }, wordsGiven);
+  logEvent(ws, arc, "kpis", null, wordsGiven, { from: was, to: kpis, added: outside, afterDecided: decided });
 }
 
 export const hasValueFile = (ws: string): boolean => existsSync(valueFileOf(ws));

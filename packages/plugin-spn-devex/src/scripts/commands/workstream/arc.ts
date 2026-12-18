@@ -22,7 +22,7 @@ import {
   previewPathFault, proposedLines, readArc, readJsonl, restamped, sheetFileOf, stampsOn, suggestionsFileOf, whatEntryOf, whatId, holdsArcEntries, withEntryLink, withWhatEntry, workspaceOf, writeArc, writeJsonl, writeWhole,
 } from "../../lib/workstream.ts";
 import { isFile } from "../../lib/payload.ts";
-import { STREAMS, retagArc } from "../../lib/workstream-value.ts";
+import { setArcKpis } from "../../lib/workstream-value.ts";
 import { candidatesAt, precedentFor, wordsOf } from "../../lib/precedent.ts";
 import { refreshViews } from "../docs/cycles.ts";
 import { ARC_ID, ROW_KINDS, SHEET_SCHEMA_VERSION, cardId, cardName, subjectFault, type ArcData } from "../../lib/workstream-schema.ts";
@@ -35,7 +35,7 @@ const HEADER_TEXT = ["title", "subject", "goal", "reason", "decides", "cycle", "
 
 const OPTIONS = {
   title: VALUE, subject: VALUE, goal: VALUE, status: STORED_STATUSES, reason: VALUE, wait: VALUE, start: FLAG, "review-fixes": FLAG, decides: VALUE, repos: VALUE, cycle: VALUE, follows: VALUE,
-  model: VALUE, preview: VALUE, under: VALUE, note: VALUE, carries: VALUE, proposes: VALUE, stream: STREAMS,
+  model: VALUE, preview: VALUE, under: VALUE, note: VALUE, carries: VALUE, proposes: VALUE, kpis: VALUE, add: FLAG, words: VALUE,
 } as const;
 
 const TITLE_WORDS = 5;
@@ -265,12 +265,13 @@ function edit(args: string[]): number {
   if (more.length) throw new UsageFault("takes one arc; a row is `row edit <workstream>/<arc> <row>`.");
   const { ws, arc } = arcNamed(ref, true);
   const note = words.value("note");
-  // A RETAG IS ITS OWN WRITE (RULE.DEVEX.WORKSPACE.624): `--stream` takes `--reason`, and after DECIDED the developer's words in `--note`.
-  if (words.given("stream")) {
-    try { retagArc(ws, arc, words.value("stream")!, words.value("reason") ?? "", note); } catch (thrown) { throw new UsageFault(`${(thrown as Error).message}.`); }
-    console.log(`ok · ${arc} · retagged ${words.value("stream")}`);
+  // A CHANGE OF AN ARC'S KPIS IS ITS OWN WRITE (RULE.DEVEX.WORKSPACE.624): `--kpis` is a subset of the workstream's, `--add` also adds them to it, and after DECIDED the developer's words in `--words`.
+  if (words.given("kpis")) {
+    try { setArcKpis(ws, arc, listOf(words, "kpis") ?? [], words.given("add"), words.value("words")); } catch (thrown) { throw new UsageFault(`${(thrown as Error).message}.`); }
+    console.log(`ok · ${arc} · KPIs ${words.value("kpis")}`);
     return 0;
   }
+  if (words.given("add") || words.given("words")) throw new UsageFault("takes `--add` and `--words` only with `--kpis`.");
   const subject = words.value("subject");
   const short = subject === null ? null : subjectFault(subject);
   if (short) throw new UsageFault(`takes a short subject: \`${subject}\` ${short}, such as \`layout-model\` (RULE.DEVEX.WORKSPACE.265).`);
@@ -435,7 +436,7 @@ function remove(args: string[]): number {
 export const actions: Record<string, Action> = {
   edit: {
     describe: "open an arc, or change any field of its header and its status; --note writes a log line",
-    usage: "<workstream>/<arc> [--proposes <arc>,…] [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] [--decides …] [--repos …] [--cycle …] [--follows …] [--model …] [--note …]",
+    usage: "<workstream>/<arc> [--proposes <arc>,…] [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] [--decides …] [--repos …] [--cycle …] [--follows …] [--model …] [--note …] | <workstream>/<arc> --kpis <CODE>,… [--add] [--words \"<the developer's words>\"]",
     run: edit,
   },
   stamp: { describe: "write: restamp an arc's Plan row once its part of the page is current", usage: "write <workstream>/<arc>", run: stamp },

@@ -105,6 +105,7 @@ import { sessionDir } from "../../../../plugin-support-lib/src/lib/debug-store.t
 import { cacheState, goStandings, welcome } from "./orientation.ts";
 import { begin, span, end, settle, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { recordUsage, windowSize } from "../lib/usage.ts";
+import { outsideStageNote } from "../lib/person.ts";
 import { arcsWrittenSince, fromWorkspace, named, noteCompactOffered, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
 import { type PresenceState, readPresence } from "../lib/presence.ts";
 
@@ -2314,5 +2315,8 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     console.error(said.map((w) => `[${w.check}] ${w.message}`).join("\n\n"));
     process.exit(2);   // a Stop hook's non-zero is how the message reaches the turn
   }
+  // A WINDOW IN AN OPEN WORKSTREAM WITH NO ACTIVE ARC says once that its hours count as Outside a stage; a note, never a block.
+  const outside = inWorkspace && session && !event.agent_id ? outsideStageNote(root, session) : "";
+  if (outside) console.log(JSON.stringify({ systemMessage: outside }));
   process.exit(0);
 }

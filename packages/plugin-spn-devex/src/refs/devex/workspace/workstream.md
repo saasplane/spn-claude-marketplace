@@ -976,6 +976,10 @@ plain questions at a time until you can say these back in one block.
 | **what they want to see first**, and in what form | the `ideate` arc and its preview |
 | **the limits**: what must not change, and what a release may be | the traps, and the steps that are never written |
 
+Before it opens, propose the KPIs the work expects to move, taken from the active goals' KPI lists, and ask the developer which stand; a
+workstream that moves none says why in words (`--no-kpi`). You never pick them quietly: `workstream open` takes `--kpis <CODE>,…` or `--no-kpi "<why>"`,
+and refuses neither, both, or a code the workspace's catalogue lacks or has retired.
+
 You do not need the arcs, the steps or the sizes: shaping finds those. At the yes, run `workstream open`, which takes
 the six things as one block and refuses a block with one missing. A new workstream stays the developer's call, so
 the command carries their words and logs them. It takes the next free number and records it, writes the approach

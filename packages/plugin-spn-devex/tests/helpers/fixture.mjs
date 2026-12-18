@@ -27,12 +27,12 @@ process.on("exit", () => rmSync(BASE, { recursive: true, force: true }));
  * @param migrated  false leaves the migrations ledger out, for a case about a migration
  */
 /**
- * EVERY FIXTURE WORKSTREAM SAYS WHAT IT IS FOR (RULE.DEVEX.WORKSPACE.623): one that keeps arcs as data gets a RUN `value.json`, and the `value` line on its first arc's
+ * EVERY FIXTURE WORKSTREAM SAYS WHAT IT IS FOR (RULE.DEVEX.WORKSPACE.623): one that keeps arcs as data gets a `noKpi` `value.json`, and the `value` line on its first arc's
  * log that says a command wrote it, unless the fixture brings its own file.
  */
 function withValue(files) {
   const held = { ...files };
-  const text = `${JSON.stringify({ stream: "RUN", products: [], bets: [], why: "the probe", arcs: {} }, null, 2)}\n`;
+  const text = `${JSON.stringify({ kpis: [], noKpi: "the probe", why: "the probe", arcs: {} }, null, 2)}\n`;
   const sha = createHash("sha256").update(text).digest("hex");
   const seen = new Set();
   for (const key of Object.keys(files)) {

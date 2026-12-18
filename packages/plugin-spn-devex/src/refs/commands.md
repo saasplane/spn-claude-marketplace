@@ -202,7 +202,7 @@ spn-devex workstream layout check <workstream> — refuse the go while a section
 
 spn-devex workstream layout show <workstream> [--json] — print each section's state, Known or Needed, and the decisions
 
-spn-devex workstream open --file <block.json> --note "<the developer's words>" [--backlog "<the blocker>"] — open a workstream from the six-things block: the next number, its folder, its approach page, its ideate arc and its follow-up arc
+spn-devex workstream open --file <block.json> --note "<the developer's words>" (--kpis <CODE>,… | --no-kpi "<why none>") [--backlog "<the blocker>"] — open a workstream from the six-things block: the next number, its folder, its approach page, its ideate arc and its follow-up arc
 
 spn-devex workstream progress write <workstream> — regenerate the progress block in the approach page's Plan
 
@@ -260,6 +260,7 @@ spn-devex workstream suggestion state <workstream> S<n> <state> [--words "…"] 
 
 spn-devex workstream suggestion edit <workstream> S<n> [--title …] [--preview …] — change its title or its preview, never its state
 
-spn-devex workstream value set <workstream> --stream BUILD|RUN|LEVERAGE --product <code>,… --bet <bet>,… --why "…" [--note "…"] — write the workstream's stream, products, bets and one line of why
+spn-devex workstream value set <workstream> (--kpis <CODE>,… | --no-kpi "…") --why "…" [--words "…"] — write the workstream's KPIs (or why none) and one line of why
+spn-devex workstream usage roll <workstream> — roll this machine's usage into the devex repository's day rows for the Git user, leaving every other person's rows
 
 spn-devex workstream work write — rename altitude and pass to work in every open workstream, one log line for each arc
