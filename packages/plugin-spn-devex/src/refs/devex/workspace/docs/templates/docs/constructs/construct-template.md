@@ -28,14 +28,21 @@
     },
     {
       "heading": "Overview",
-      "required": true
+      "required": true,
+      "depth": {
+        "lines": 2
+      }
     },
     {
       "heading": "Terms",
       "required": true,
       "blocks": [
         "TABLE"
-      ]
+      ],
+      "depth": {
+        "items": 3,
+        "block": "table"
+      }
     },
     {
       "heading": "Model",
@@ -60,18 +67,30 @@
             "split": "when a part holds two ideas a reader meets apart",
             "merge": "a part of one sentence joins the part before it",
             "order": "the order the Model named them"
+          },
+          "depth": {
+            "lines": 3
           }
         }
       ]
     },
     {
       "heading": "Boundary",
-      "required": true
+      "required": true,
+      "depth": {
+        "lines": 3
+      }
     },
     {
       "heading": "Binds",
-      "required": true
+      "required": true,
+      "depth": {
+        "items": 1
+      }
     }
+  ],
+  "exemplars": [
+    "docs/02-constructs/01-devex/05-workspace/04-docs.md"
   ]
 } -->
 <!-- THE ONLY FILE AN AGENT AUTHORS for a construct. `docs page write` produces the HTML page from it — one block per

@@ -19,7 +19,7 @@ const EVENTS = resolve(HOOKS, "src", "scripts", "events");
 // EVERY PROBE SITS IN A TEMPORARY WORKSPACE. A probe path is the target of a simulated Write — the
 // check reads the content from the payload and the path only for where it sits — so a neutral
 // repository, `probe-repo`, stands in for any repository, and its paths are built through the same
-// layout module the check uses. Only a rule that holds for the foundation alone (the hub's `.143`
+// layout module the check uses. Only a rule that holds for the foundation alone (the Concept page's `.143`
 // pair) names `spn-foundation`.
 const WORKSPACE = realpathSync(mkdtempSync(join(tmpdir(), "doc-check-probe-")));
 process.on("exit", () => rmSync(WORKSPACE, { recursive: true, force: true }));
@@ -243,7 +243,7 @@ one("a register row citing another document's phrase in italics",
 
 one("a register row quoting a string in double quotes",
   write(REGISTER, "# A register\n\n| id | ruling |\n| --- | --- |\n| DEC.SUPPORT.EVENTS.099 | " +
-    "The hub shows a neutral \"taking you to your provider\" state until the redirect leaves |\n"),
+    "The Concept page shows a neutral \"taking you to your provider\" state until the redirect leaves |\n"),
   "silent");
 
 // The other half, and the one that matters: the exemption must not swallow a real breach. Bold is in
@@ -363,14 +363,14 @@ one("a Subtitle under the Description is out of place",
   write(CONSTRUCT, page(`  <h1>Probe</h1>\n  <p class="sds-standfirst">This page covers the probe. Read it before you change it.</p>\n  <p class="sds-subtitle">You keep one place for the model.</p>`)),
   "reports", "[SOFT] the Subtitle is out of place");
 // THE PLACE OF A PAGE UNDER THE POCKET'S `docs` FOLDER NAMES ITS KIND. A page in a `constructs` folder
-// is a construct page, and every other page is an overview: beside the hub, or in a domain's folder.
+// is a construct page, and every other page is an overview: beside the Concept page, or in a domain's folder.
 {
   const OVERVIEW = `<!doctype html>\n${STYLES.stylesheet}\n<div class="sds-page"><div class="sds-wrap"><div class="sds-masthead"><div class="sds-eyebrow">Who this is for &middot; a reader</div></div>\n` +
     `<section><h2>Overview</h2><p>You read it once and you know it.</p></section></div></div>`;
   const strayConstruct = join(PROBE_DOMAIN, "probe-construct.html");
   one("[MKT.SCRIPTS.110] an overview in its domain's folder is held to its suffix, and draws no finding about its place",
     write(join(PROBE_DOMAIN, "probe-overview.html"), OVERVIEW), "silent");
-  one("[MKT.SCRIPTS.110] an overview beside the hub draws none either",
+  one("[MKT.SCRIPTS.110] an overview beside the Concept page draws none either",
     write(join(artifactDocsDir(PROBE_DOCS), "probe-overview.html"), OVERVIEW), "silent");
   one("[MKT.SCRIPTS.110] a construct page beside its domain's overviews is refused: outside a constructs folder a page is an overview",
     write(strayConstruct, page(MAST)), "reports", "in no constructs/ folder, but does not end -overview.html");
@@ -378,7 +378,7 @@ one("a Subtitle under the Description is out of place",
     write(strayConstruct, page(MAST)), "reports", `this page belongs at ${relative(PROBE_REPO, CONSTRUCT)}`);
   one("[MKT.SCRIPTS.110] an overview in a constructs folder is refused: a page there is a construct page",
     write(join(domainConstructsDir(PROBE_DOMAIN), "probe-overview.html"), OVERVIEW), "reports", "sits in constructs/ but does not end -construct.html");
-  one("[MKT.SCRIPTS.110] a page of another name beside the hub is held to the overview's suffix",
+  one("[MKT.SCRIPTS.110] a page of another name beside the Concept page is held to the overview's suffix",
     write(join(artifactDocsDir(PROBE_DOCS), "probe-notes.html"), OVERVIEW), "reports", "does not end -overview.html");
 }
 
@@ -406,18 +406,18 @@ one("a Subtitle under the Description is out of place",
     one("a register still holding the retired RD form of the row is not read as the pair",
       write(hubIn("spn-retired", STUB.replace("DEC.DEVEX", "RD.DEVEX")), mast("Ship it faster.", "You build on one base.")),
       "silent");
-    one("the foundation hub with the stub row's pair, word for word",
+    one("the foundation Concept page with the stub row's pair, word for word",
       write(foundationHub, mast("A stub title for the probe.", "The stub subtitle, read from the row.")), "silent");
-    one("the foundation hub with a Title of its own",
+    one("the foundation Concept page with a Title of its own",
       write(foundationHub, mast("Ship it faster.", "The stub subtitle, read from the row.")),
-      "reports", "[SOFT] the foundation hub's Title is not DEC.DEVEX.WORKSPACE.143's, word for word — \"A stub title for the probe.\"");
-    one("the foundation hub with a Subtitle of its own",
+      "reports", "[SOFT] the foundation Concept page's Title is not DEC.DEVEX.WORKSPACE.143's, word for word — \"A stub title for the probe.\"");
+    one("the foundation Concept page with a Subtitle of its own",
       write(foundationHub, mast("A stub title for the probe.", "You build on one base.")),
-      "reports", "[SOFT] the foundation hub's Subtitle is not DEC.DEVEX.WORKSPACE.143's");
+      "reports", "[SOFT] the foundation Concept page's Subtitle is not DEC.DEVEX.WORKSPACE.143's");
     one("a .143 row the check cannot read is said, never passed",
       write(hubIn("spn-unreadable", "| DEC.DEVEX.WORKSPACE.143 | a | no pair here | b | c |\n"), mast("x y z", "You build on one base.")),
       "reports", "could not be read from the row");
-    one("another repository's hub, whose register has no .143 row, is not held to the pair",
+    one("another repository's Concept page, whose register has no .143 row, is not held to the pair",
       write(hubIn("spn-support-ts", "| RULE.SUPPORT.APPS.001 | a | b | c | d |\n"), mast("Ship it faster.", "You build on one base.")),
       "silent");
     one("a partner's workspace with no register at all skips the pair silently",
@@ -806,7 +806,7 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.259 — a column whose cells hold senten
     <tr><td>Placing</td><td>Six tables place new work, each with its own test to apply.</td><td>Small changes become new arcs, and fixes land in the wrong workstream.</td></tr>
   </tbody></table>`;
   const preview = join(WORKSPACE, ".spndevex", "workstreams", "open", "040-probe", "notes", "N002", "preview.html");
-  say("an arc's preview, a construct, an overview, an approach page and the hub are read; a report is not",
+  say("an arc's preview, a construct, an overview, an approach page and the Concept page are read; a report is not",
     itemCellPage(preview) && itemCellPage("/d/x-construct.html") && itemCellPage("/d/x-overview.html") && itemCellPage("/w/open/040-probe/approach.html") && !itemCellPage("/d/x-report.html"));
   const red = notes(columnRule(sentences));
   say("red: a three-column table of sentences draws a note for each column after the first, naming it",
@@ -824,12 +824,12 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.259 — a column whose cells hold senten
   const counts = `<table><thead><tr><th>Domain</th><th>Rows</th><th>Proved</th></tr></thead><tbody>
     <tr><td>Surface</td><td>42</td><td>40 of 42</td></tr><tr><td>Apps</td><td>17</td><td>17 of 17</td></tr></tbody></table>`;
   say("green: columns of counts draw none", notes(columnRule(counts)).length === 0);
-  // MEASURED on the hub, 2026-10-26: a Values column lists code, however many values it holds, and is compared down.
+  // MEASURED on the Concept page, 2026-10-26: a Values column lists code, however many values it holds, and is compared down.
   const values = `<table><thead><tr><th>Vocabulary</th><th>Values</th></tr></thead><tbody>
     <tr><td>Task state</td><td><code>IDLE</code> · <code>WORKING</code> · <code>DONE</code> · <code>FAILED</code> · <code>EMPTY</code> · <code>DENIED</code> · <code>SKIPPED</code></td></tr>
     <tr><td>Layer</td><td><code>CORE</code> · <code>COMPONENTS</code> · <code>WIDGETS</code> · <code>CONTAINERS</code> · <code>LAYOUTS</code> · <code>APP</code> · <code>PAGE</code></td></tr></tbody></table>`;
   say("green: a column of code values, however long the list, draws none", notes(columnRule(values)).length === 0, JSON.stringify(notes(columnRule(values))));
-  // A construct's Terms: Term · Contract term · Description, and the hub's glossary stays one column.
+  // A construct's Terms: Term · Contract term · Description, and the Concept page's glossary stays one column.
   const termsOf = (head, rows) => `<section id="s1">\n  <div class="sds-section-head"><h2>Terms</h2></div>\n  <div class="sds-scroll"><table>\n    <thead><tr>${head}</tr></thead>\n    <tbody>\n${rows}\n    </tbody>\n  </table></div>\n</section>`;
   const meaning = "the one membership accountable for a node, from the moment the node exists, and the only one who may hand it on";
   const threeColumns = termsOf("<th>Term</th><th>Contract term</th><th>Description</th>",
@@ -841,7 +841,7 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.259 — a column whose cells hold senten
   const refused = columnRule(oneCell).filter(([grade, text]) => grade === "SOFT" && text.includes("Terms table is one column"));
   say("red: the old one-cell Terms shape is named as a note", refused.length === 1 && refused[0][1].includes("`Term` · `Contract term` · `Description`"), JSON.stringify(columnRule(oneCell)));
   const hubGlossary = oneCell.replace("<h2>Terms</h2>", "<h2>Glossary</h2>");
-  say("green: a hub's one-column glossary is untouched", columnRule(hubGlossary).length === 0, JSON.stringify(columnRule(hubGlossary)));
+  say("green: a Concept page's one-column glossary is untouched", columnRule(hubGlossary).length === 0, JSON.stringify(columnRule(hubGlossary)));
   say("green: a report's tables are its own, and the same sentences there draw none", notes(checkPage("/d/artifacts/reports/docs-report.html", `<meta charset="utf-8">\n${shared}\n${sentences}\n`)).length === 0);
 }
 

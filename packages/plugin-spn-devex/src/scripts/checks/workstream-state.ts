@@ -69,7 +69,7 @@ export function previewFindings(ws: string, arc: string): string[] {
 }
 
 /** The kinds of page the book has. A sample whose masthead names one is a page of the book the work produces. */
-export const BOOK_PAGE_KINDS: readonly string[] = ["approach", "preview", "arc", "construct", "overview", "report", "guide", "index", "hub", "page"];
+export const BOOK_PAGE_KINDS: readonly string[] = ["approach", "preview", "arc", "construct", "overview", "report", "guide", "index", "concept", "page"];
 
 /** A review copy of one of the book's templates, named for it: `blocks-template.html`, `approach-template-v2.html`. */
 const TEMPLATE_COPY = /-template(?:-[^/.]+)?\.html?$/i;

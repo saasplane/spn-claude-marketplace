@@ -3,6 +3,49 @@
      This file carries rules it does not own. The chapters above are the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "WORKSTREAM_ARC_RECORD"
+  ],
+  "head": null,
+  "rail": false,
+  "sections": [
+    {
+      "heading": "Open it — the commands write `arcs/{{arc}}/`",
+      "required": true,
+      "note": "The commands that open the arc, one for each fact it needs.",
+      "depth": {
+        "lines": 3,
+        "block": "code"
+      }
+    },
+    {
+      "heading": "What the commands keep — `arcs/{{arc}}/state.json`",
+      "required": true,
+      "note": "The file's shape, with a sample.",
+      "depth": {
+        "lines": 3,
+        "block": "code"
+      }
+    },
+    {
+      "heading": "What the agent writes — `notes/{{arc}}/`",
+      "required": true,
+      "note": "The agent's own files for the arc, one line each.",
+      "depth": {
+        "lines": 3
+      }
+    },
+    {
+      "heading": "Before the steps work out LANDED",
+      "required": false,
+      "note": "What must hold before a step's state reads LANDED.",
+      "depth": {
+        "lines": 2
+      }
+    }
+  ]
+} -->
 <!-- AN ARC IS KEPT AS DATA, IN TWO FOLDERS NAMED BY ONE ADDRESS. A numbered build arc is `N<nnn>`; the other two arcs, `ideate` and `follow-ups`, are named by their role and written by `workstream open`. `{{arc}}` stands for the arc's address, `N<nnn>`, `ideate` or `follow-ups`, and takes the place of `N{{nnn}}`; the state.json sample keeps `N{{nnn}}` as a build arc's id. `arcs/<arc>/` holds what the commands write:
      `state.json`, `log.jsonl`, `facts.jsonl` and `<subject>.md`, the arc's name file. Nobody types in it, and the
      PreToolUse hook refuses an edit there. The arc's address is its row on the approach page, `approach.html#<arc>`,

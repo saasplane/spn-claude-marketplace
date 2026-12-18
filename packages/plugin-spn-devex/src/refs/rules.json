@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "a77cadfb"
+    "commit": "17d104ba"
   },
   "rules": [
     {
@@ -6751,7 +6751,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         }
       ]
     },
@@ -6782,7 +6782,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "The set is the hub, one page per domain, and one more for every further reading path",
+      "sentence": "The set is the Concept page, one page per domain, and one more for every further reading path",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The overview set is fixed, and a name says its source",
       "decision": null,
@@ -8080,7 +8080,7 @@
         "check": "corpus"
       },
       "class": "checked",
-      "sentence": "A hub has no link in the masthead's first line",
+      "sentence": "The Concept page has no link in the masthead's first line",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The templates — the pages, and the two seat files behind them",
       "decision": null,
@@ -8360,7 +8360,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         },
         {
           "plugin": "spn-devex",
@@ -8384,7 +8384,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         },
         {
           "plugin": "spn-devex",
@@ -8413,7 +8413,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         },
         {
           "plugin": "spn-devex",
@@ -8424,7 +8424,7 @@
       "line": {
         "text": "Code shown on a page follows its stack's own standards.",
         "ref": "refs/devex/workspace/docs/doc-sets.md",
-        "heading": "What an overview and a hub hold, section by section"
+        "heading": "What an overview and the Concept page hold, section by section"
       }
     },
     {
@@ -8494,7 +8494,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         },
         {
           "plugin": "spn-devex",
@@ -8518,7 +8518,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         },
         {
           "plugin": "spn-devex",
@@ -8870,7 +8870,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         },
         {
           "plugin": "spn-devex",
@@ -8894,7 +8894,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         },
         {
           "plugin": "spn-devex",
@@ -8940,7 +8940,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         }
       ]
     },
@@ -8990,7 +8990,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "A table cell that holds an item reads in three levels, on a hub, an overview, a construct, an approach page and a preview. A table keeps a column only where a reader compares down it.",
+      "sentence": "A table cell that holds an item reads in three levels, on the Concept page, an overview, a construct, an approach page and a preview. A table keeps a column only where a reader compares down it.",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The shape of a section, on every page kind",
       "decision": "DEC.DEVEX.WORKSPACE.259",
@@ -9156,7 +9156,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         },
         {
           "plugin": "spn-devex",
@@ -9190,7 +9190,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         },
         {
           "plugin": "spn-devex",
@@ -11816,9 +11816,9 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "Every construct the pocket holds is linked from the hub",
+      "sentence": "Every construct the pocket holds is linked from the Concept page",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
-      "heading": "The overview is the hub, and the constructs are its spokes",
+      "heading": "The overview is the Concept page, and the constructs are its spokes",
       "decision": null,
       "restated": []
     },
@@ -12552,7 +12552,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "The opening of a hub, overview, construct, approach or report page is its Description, one plain paragraph",
+      "sentence": "The opening of a Concept page, overview, construct, approach or report page is its Description, one plain paragraph",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The masthead, and the opening",
       "decision": null,
@@ -13638,7 +13638,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         },
         {
           "plugin": "spn-devex",
@@ -13667,7 +13667,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         },
         {
           "plugin": "spn-devex",
@@ -13999,7 +13999,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         }
       ]
     },
@@ -14855,7 +14855,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "On a hub and an overview, the words after a heading's dash are a plain phrase a newcomer reads in one pass",
+      "sentence": "On the Concept page and an overview, the words after a heading's dash are a plain phrase a newcomer reads in one pass",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The level rule — an overview covers one level",
       "decision": null,
@@ -14863,7 +14863,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         }
       ]
     },
@@ -14880,7 +14880,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "What an overview and a hub hold, section by section"
+          "heading": "What an overview and the Concept page hold, section by section"
         }
       ]
     },
@@ -16054,7 +16054,7 @@
       "class": "checked",
       "sentence": null,
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "What an overview and a hub hold, section by section",
+      "heading": "What an overview and the Concept page hold, section by section",
       "decision": null,
       "restated": []
     },

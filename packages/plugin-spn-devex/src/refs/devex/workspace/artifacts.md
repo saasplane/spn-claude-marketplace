@@ -35,6 +35,55 @@ artifacts/<expose>/<code>/                built by gen; never edited
 
 1. Write the entry. 2. `spnutils repo artifacts add <code> --type <type>` writes `content/<code>/` from the type's defaults and, where there is none, `data/product/product.data.json`. 3. Write the categories, then each page into its category's folder. 4. `spnutils repo artifacts gen <code>` builds the site and refuses, naming the file to edit, what it cannot build. 5. `spnutils repo artifacts check [<code>]` says everything gen refuses, and each built file a hand edit changed. Run `gen` and `check` in the same change as any edit to a site. `--workspace <dir>` names the workspace repository whose company file is read when it is not the sibling.
 
+## Writing a page: start from its kind's template
+
+**A page is started from the template of its kind and never from an empty file or a copied neighbour.** The command is `spnutils repo artifacts add <site> --page <path> --kind <KIND>` (add `--template <name>` where a kind has more than one, and `--title`). It writes the head and each required section as a heading saying what goes there. `spnutils repo artifacts add --help` lists the kinds.
+
+1. **Start it.** Run `add` with the kind the table below gives for the site's type.
+2. **Read the template's `spn:template` block** before writing a word: its sections in order, each run's heading pattern and `min`, and each `divide` note. The `divide` note is how the page is cut into sections: `one` says what one section holds, `split` when to make two, `merge` when a small one joins its neighbour, `order` how they are ordered. A section's `depth`, where it has one, says how much it holds: lines, items or a block, and whether a figure is expected.
+3. **Fill each heading and keep the order.** Text the template does not declare goes inside a free run, or inside the section it belongs to; it never opens a section of its own.
+4. **A refit of an existing page reads the same template** and moves its text into the sections, and drops none.
+5. **Close with `gen` and `check`,** as the loop above says. While you write, the write-time check reads a source page against its template and tells you, as advice and never a refusal, which section is missing, which run is short and which section is thin, so `gen` finds nothing new at the end.
+
+| Site type | Page kinds | Template, under `docs/templates/artifacts/` unless marked |
+| --- | --- | --- |
+| DOCS | `DOCS_HOME` | `home-template.md` |
+| | `DOCS_CATEGORY_INDEX` | `category-template.md` (a record in `categories.data.json`) |
+| | `DOCS_TOPIC` | `docs/overview-template.md`; the first page of every docs site is the Concept page, drawn from `CONCEPT.md` through `docs/concept/concept-template.md`; a construct seat is `docs/constructs/construct-template.md` (from `docs/templates/`) |
+| | `DOCS_SEARCH` | none: the viewer draws it |
+| GUIDE | `GUIDE_HOME` | `home-template.md` |
+| | `GUIDE_CATEGORY_INDEX`, `GUIDE_CATEGORY` | `category-template.md` |
+| | `GUIDE_TOPIC` | `docs/guides/guide-template.md`, `docs/guides/move-template.md` (a page under `moves/`), `docs/guides/test-and-verify-template.md` (from `docs/templates/`) |
+| | `GUIDE_SEARCH` | none: the viewer draws it |
+| HELP | `HELP_HOME` | `home-template.md` |
+| | `HELP_CATEGORY_INDEX`, `HELP_CATEGORY` | `category-template.md` |
+| | `HELP_TOPIC` | `help/article-template.md` |
+| | `HELP_SEARCH` | none: the viewer draws it |
+| CHANGELOG | `CHANGELOG_HOME` | `home-template.md` |
+| | `CHANGELOG_TOPIC` | `changelog/release-template.md` |
+| BLOG | `BLOG_HOME` | `home-template.md` |
+| | `BLOG_CATEGORY_INDEX`, `BLOG_CATEGORY` | `category-template.md` |
+| | `BLOG_AUTHOR_INDEX`, `BLOG_AUTHOR` | `blog/author-template.md` (a record in `authors.data.json`) |
+| | `BLOG_TOPIC` | `blog/post-template.md` |
+| | `BLOG_SEARCH` | none: the viewer draws it |
+| SURFACE | `SURFACE_HOME` | `surface/home-template.md` |
+| | `SURFACE_RULES`, `SURFACE_WORLD` | `surface/rules-template.md`, `surface/world-template.md` |
+| | `SURFACE_PAGE` | `surface/page-template.md`; a sample page of an arc is `workstreams/sample-template.md` |
+| | `SURFACE_SEARCH` | none: the viewer draws it |
+| REPORTS | `REPORTS_HOME` | `home-template.md` |
+| | `REPORTS_DASHBOARD`, `REPORTS_REPORT` | `reports/dashboard-template.md`, `reports/report-template.md` |
+| | `REPORTS_SEARCH` | none: the viewer draws it |
+| WORKSTREAMS | `WORKSTREAMS_HOME` | `home-template.md` |
+| | `WORKSTREAMS_WORKSTREAM` | `workstreams/workstream-template.md` |
+| | `WORKSTREAMS_ARC` | `workstreams/arc-template.md` |
+| | `WORKSTREAMS_SEARCH` | none: the viewer draws it |
+| any | `COMMON_CUSTOM` | `common/custom-template.md` |
+| | `COMMON_NOT_FOUND`, `COMMON_POLICY`, `COMMON_SUPPORT` | none: the viewer draws them from the site and the company's records |
+
+Every template of the table is in this plugin's `refs/devex/workspace/docs/templates/`, a copy of the book's, so no kind has a gap. The pages that are not a site's (`CONCEPT.md`, a README, a seat chapter, a register, a workstream's plan, handover and order) have their templates in the same folder, and `writing-a-page.md` has a row for each.
+
+After a major change to a page, read it once as its reader does, section by section and subsection by subsection: whether each holds the detail its template's `depth` asks for, and whether each figure and table earns its place. The write-time check finds a missing, short or thin section; only a read finds one that is present and says little.
+
 ## A page: the head and the body
 
 A page opens with one head, the same form as the book's `spn:doc`, strict JSON in an HTML comment, keyed by `mtype`. A key left out takes its empty value (`null`, `[]`), so write only what you decide.

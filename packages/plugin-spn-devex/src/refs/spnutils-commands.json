@@ -294,6 +294,10 @@
       "signature": "spnutils workspace clock set [options]"
     },
     {
+      "command": "workspace env rename",
+      "signature": "spnutils workspace env rename [options] <old> <new>"
+    },
+    {
       "command": "workspace env set",
       "signature": "spnutils workspace env set [options] <key>"
     },

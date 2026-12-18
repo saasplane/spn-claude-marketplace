@@ -62,7 +62,7 @@ function run(root, args) {
   } catch (e) { return String(e.stdout ?? "") + String(e.stderr ?? ""); }
 }
 const readAt = (root, p) => readFileSync(join(root, p), "utf8");
-/** The pocket's `docs` folder: the hub, each overview beside it, and one folder for each domain. */
+/** The pocket's `docs` folder: the Concept page, each overview beside it, and one folder for each domain. */
 const POCKET_DOCS = `docs/${POCKET.artifacts}/${ARTIFACT.docs}`;
 const absent = (root, p) => !existsSync(join(root, p));
 
@@ -221,7 +221,7 @@ const construct = (sections) =>
 
 console.log("\n=== an overview's source headings are read at any depth, not just `##`");
 // A DOMAIN SITS ONE LEVEL DOWN FROM A GROUP. The concept names a group at `##` and a domain inside
-// it at `###`, and this check read `^## ` alone — so the hub could pass and **no domain overview
+// it at `###`, and this check read `^## ` alone — so the Concept page could pass and **no domain overview
 // ever could**: every heading it correctly borrowed was reported as invented. The rule is *an
 // overview never invents a heading its source does not have*, and that says nothing about depth.
 const overview = (sections) =>
@@ -570,8 +570,8 @@ console.log("\n=== the gap scan measures and never fixes");
     const leftOverview = at(`${LEFT_OVERVIEWS}/core-overview.html`, overviewPage);
     one("[MKT.SCRIPTS.110] an overview left under `overviews/` is a finding of the audit, and it names the folder the pocket does not hold",
       leftOverview, (g) => g.includes("✗ RULE block") && g.includes("the pocket holds `docs/`, `guides/`, `reports/` and `surface/`, and no `overviews/`"));
-    one("[MKT.SCRIPTS.110] and it names where the overview belongs: beside the hub, or in its domain's folder",
-      leftOverview, has(`this page belongs at ${placed.beside} beside the hub, or ${POCKET_DOCS}/<domain>/core-overview.html`));
+    one("[MKT.SCRIPTS.110] and it names where the overview belongs: beside the Concept page, or in its domain's folder",
+      leftOverview, has(`this page belongs at ${placed.beside} beside the Concept page, or ${POCKET_DOCS}/<domain>/core-overview.html`));
     const leftConstruct = at(`${LEFT_CONSTRUCTS}/01-core/01-thing-construct.html`, constructPage);
     one("[MKT.SCRIPTS.110] a construct page left under the pocket's own `constructs/` is a finding of the audit",
       leftConstruct, (g) => g.includes("✗ RULE block") && g.includes(`and no \`${CONSTRUCT_PAGES}/\``));
@@ -582,9 +582,9 @@ console.log("\n=== the gap scan measures and never fixes");
       at(`${POCKET_DOCS}/01-core/01-thing-construct.html`, constructPage),
       (g) => g.includes(`out of its place in \`${ARTIFACT.docs}/\``) && g.includes(`it belongs at ${placed.construct}`));
     one("[MKT.SCRIPTS.110] an overview in a constructs folder is out of its place, and is told the two places an overview sits in",
-      at(`${POCKET_DOCS}/01-core/${CONSTRUCT_PAGES}/core-overview.html`, overviewPage), has(`it belongs at ${placed.beside} beside the hub, or`));
+      at(`${POCKET_DOCS}/01-core/${CONSTRUCT_PAGES}/core-overview.html`, overviewPage), has(`it belongs at ${placed.beside} beside the Concept page, or`));
     for (const [name, path, text] of [["an overview in its domain's folder", placed.overview, overviewPage],
-      ["an overview beside the hub", placed.beside, overviewPage], ["a construct page in its domain's constructs folder", placed.construct, constructPage]])
+      ["an overview beside the Concept page", placed.beside, overviewPage], ["a construct page in its domain's constructs folder", placed.construct, constructPage]])
       one(`[MKT.SCRIPTS.110] ${name} draws no finding about its place`, at(path, text),
         (g) => !g.includes("the pocket holds") && !g.includes("belongs at") && !g.includes("out of its place"));
     one("[MKT.SCRIPTS.110] a construct page with no seat file at the path its own path gives is said to have none",
@@ -953,8 +953,8 @@ console.log("\n=== every page walks up one step: the back link by kind of page, 
   const clean = (name, root, file) => one(name, rail(root, file), has("clean"));
   const base = { "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n", [HUB_AT]: hubFile };
 
-  // THE TOPS OF A CHAIN: the hub and an approach page carry none.
-  clean("a hub with no back link is clean", repo(base), HUB_AT);
+  // THE TOPS OF A CHAIN: the Concept page and an approach page carry none.
+  clean("a Concept page with no back link is clean", repo(base), HUB_AT);
   refused(repo({ ...base, [HUB_AT]: page("overview", "The Hub", "../../README.md") }), HUB_AT, "the top of a repository's chain");
   const approachAt = ".spndevex/workstreams/open/001-x/approach.html";
   clean("an approach page with no back link is clean", repo({ ...base, [approachAt]: page("approach", "X", null) }), approachAt);
@@ -969,24 +969,24 @@ console.log("\n=== every page walks up one step: the back link by kind of page, 
     report: [`docs/${POCKET.artifacts}/${ARTIFACT.reports}/2026/audit-report.html`, "../../docs/concept-overview.html"],
   };
   for (const [variant, [file, up]] of Object.entries(kinds)) {
-    clean(`a ${variant} that goes back to the hub is clean`, repo({ ...base, [file]: page(variant, "T", up) }), file);
+    clean(`a ${variant} that goes back to the Concept page is clean`, repo({ ...base, [file]: page(variant, "T", up) }), file);
     const none = repo({ ...base, [file]: page(variant, "T", null) });
-    refused(none, file, `no way back`, "the hub of its repository", "concept-overview.html");
+    refused(none, file, `no way back`, "the Concept page of its repository", "concept-overview.html");
     const wrong = repo({ ...base, [file]: page(variant, "T", "../other-overview.html"), [`${POCKET_DOCS}/other-overview.html`]: page("overview", "O", "concept-overview.html") });
-    refused(wrong, file, `${variant === "overview" ? "an" : "a"} ${variant} goes back to the hub of its repository`, "concept-overview.html");
+    refused(wrong, file, `${variant === "overview" ? "an" : "a"} ${variant} goes back to the Concept page of its repository`, "concept-overview.html");
   }
   const indexAt = `docs/${POCKET.artifacts}/index.html`;
   const indexPage = (home) => `<meta charset="utf-8">\n<title>I</title>\n` +
     block({ id: "i", variant: "index", title: "Artifacts", description: "s." }) +
     `${LINES.stylesheet}\n<div class="sds-index"><aside class="sds-index-side">\n${home === null ? "" : `<a class="sds-home" href="${home}">&larr; The Hub</a>\n`}</aside></div>\n`;
-  clean("an index that goes back to the hub is clean", repo({ ...base, [indexAt]: indexPage("artifacts/docs/concept-overview.html".replace("artifacts/", "")) }), indexAt);
+  clean("an index that goes back to the Concept page is clean", repo({ ...base, [indexAt]: indexPage("artifacts/docs/concept-overview.html".replace("artifacts/", "")) }), indexAt);
   refused(repo({ ...base, [indexAt]: indexPage(null) }), indexAt, "no way back", "docs/concept-overview.html");
   refused(repo({ ...base, [indexAt]: indexPage("docs/01-core/core-overview.html"), [`${POCKET_DOCS}/01-core/core-overview.html`]: page("overview", "C", "../concept-overview.html") }),
-    indexAt, "an index goes back to the hub");
-  clean("a repository with no hub owes its overview no way back, because there is nothing to open",
+    indexAt, "an index goes back to the Concept page");
+  clean("a repository with no Concept page owes its overview no way back, because there is nothing to open",
     repo({ "CONCEPT.md": base["CONCEPT.md"], [kinds.overview[0]]: page("overview", "T", null) }), kinds.overview[0]);
 
-  // A CONSTRUCT PAGE GOES BACK TO THE OVERVIEW THAT LINKS FORWARD TO IT, never to the hub while one does.
+  // A CONSTRUCT PAGE GOES BACK TO THE OVERVIEW THAT LINKS FORWARD TO IT, never to the Concept page while one does.
   const seats = {
     [`docs/${SEAT.constructs}/01-core/README.md`]: doc({ id: "core", title: "Core", lenses: ["ARCHITECT"], status: "PLANNING" }),
     [`docs/${SEAT.constructs}/01-core/thing.md`]: doc({ id: "thing", variant: "construct", parentId: "core", title: "Thing", lenses: ["ARCHITECT"], status: "PLANNING", dependsOn: [] }, "x\n"),
@@ -1172,7 +1172,7 @@ console.log("\n=== a page's furniture is the shared files': a version that exist
   const seat = `docs/${SEAT.constructs}/01-core/x.md`;
   const at = `${POCKET_DOCS}/01-core/${CONSTRUCT_PAGES}/x-construct.html`;
   const root = repo({ "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n", [seat]: construct(SECTIONS),
-    // The domain has no overview, so the way back of a produced page is the hub, a page.
+    // The domain has no overview, so the way back of a produced page is the Concept page, a page.
     [`${POCKET_DOCS}/concept-overview.html`]: block({ id: "hub", variant: "overview", title: "Hub", lenses: ["ARCHITECT"], description: "s." }) + "<h1>x</h1>\n",
     [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }) });
   process.env.SPN_TEMPLATES = templates;
@@ -1289,9 +1289,9 @@ console.log("\n=== the masthead: h1, an optional p.sds-subtitle, one p.sds-stand
   one("a Subtitle below the Description is out of place",
     audit(`<h1>Know where you are.</h1>\n<p class="sds-standfirst">This page covers the core.</p>\n<p class="sds-subtitle">The core is the part every other part reads.</p>`),
     has("the Subtitle is out of place"));
-  // The foundation hub's pair is read from DEC.DEVEX.WORKSPACE.143 in the register beside the page;
-  // a register without that row (every other repository) leaves the hub's lines to the author.
-  one("a hub in a repository whose register has no .143 row is not held to the pair",
+  // The foundation Concept page's pair is read from DEC.DEVEX.WORKSPACE.143 in the register beside the page;
+  // a register without that row (every other repository) leaves the Concept page's lines to the author.
+  one("a Concept page in a repository whose register has no .143 row is not held to the pair",
     audit(GOOD, "concept-overview.html"), lacks("DEC.DEVEX.WORKSPACE.143"));
 }
 {
@@ -1306,12 +1306,12 @@ console.log("\n=== the masthead: h1, an optional p.sds-subtitle, one p.sds-stand
       `${LINES.stylesheet}\n<header class="sds-masthead">\n<h1>${h1}</h1>\n<p class="sds-subtitle">${sub}</p>\n<p class="sds-standfirst">This page is the start.</p>\n</header>\n<h2>Overview</h2>\n<p>x</p>`,
   }, { type: "FOUNDATION" });
   const audit = (...a) => run(hub(...a), ["audit", "check", `${POCKET_DOCS}/concept-overview.html`]);
-  one("the hub's pair, word for word from the register's row, is silent",
+  one("the Concept page's pair, word for word from the register's row, is silent",
     audit("Only this probe&rsquo;s own title.", "The probe's own subtitle, read from the row."), lacks("DEC.DEVEX.WORKSPACE.143"));
-  one("a hub Title that is not the row's is SOFT, and quotes the row",
+  one("a Concept page Title that is not the row's is SOFT, and quotes the row",
     audit("Your team's time belongs to your product.", "The probe's own subtitle, read from the row."),
     (g) => g.includes("! SOFT masthead") && g.includes("Title is not DEC.DEVEX.WORKSPACE.143's") && g.includes("Only this probe's own title."));
-  one("a hub Subtitle that is not the row's is SOFT",
+  one("a Concept page Subtitle that is not the row's is SOFT",
     audit("Only this probe's own title.", "A subtitle somebody typed."), has("Subtitle is not DEC.DEVEX.WORKSPACE.143's"));
   one("a .143 row the check cannot read is said, never passed",
     audit("x", "y", "| DEC.DEVEX.WORKSPACE.143 | a | no pair here | b | c |\n"), has("could not be read from the row"));
@@ -1647,9 +1647,9 @@ console.log("\n=== the set `--finding` takes is the names the audit's own findin
 console.log("\n=== the back link — the last link of the eyebrow's first line");
 {
   const eyebrow = (line) => `<header class="sds-masthead">\n  <div class="sds-eyebrow"><span class="sds-line1">${line}</span></div>\n</header>`;
-  one("[MKT.SCRIPTS.130] a page whose first line links the hub and the page above goes back to the page above, the last link",
+  one("[MKT.SCRIPTS.130] a page whose first line links the Concept page and the page above goes back to the page above, the last link",
     backLinkOf(eyebrow('<a href="../hub.html">SaaS Plane</a> &middot; <a href="../up.html">Loc</a> &middot; Name')), "../up.html");
-  one("[MKT.SCRIPTS.130] a page whose first line holds no link has no back link, and the hub and an approach page are such", backLinkOf(eyebrow("SaaS Plane &middot; 041 Improvements")), null);
+  one("[MKT.SCRIPTS.130] a page whose first line holds no link has no back link, and the Concept page and an approach page are such", backLinkOf(eyebrow("SaaS Plane &middot; 041 Improvements")), null);
   one("[MKT.SCRIPTS.130] a page written before the breadcrumb still reads its crumb line, and the first link of its rail after that",
     backLinkOf('<p class="sds-crumb"><a href="../old.html">&larr; Old</a></p>' + eyebrow("A | B | C")), "../old.html");
   one("[MKT.SCRIPTS.130] and the rail's link where there is neither", backLinkOf('<a class="sds-home" href="../rail.html">&larr; Home</a>' + eyebrow("A | B | C")), "../rail.html");

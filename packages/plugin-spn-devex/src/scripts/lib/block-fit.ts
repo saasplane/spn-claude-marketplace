@@ -19,7 +19,7 @@ import { spellingFindings } from "./block-spellings.ts";
 export type Finding = [severity: string, message: string];
 
 /** The page kinds whose prose is bounded, and the bound each holds. */
-export type FitKind = "preview" | "approach" | "hub" | "overview" | "construct" | "report" | "guide" | "seat";
+export type FitKind = "preview" | "approach" | "concept" | "overview" | "construct" | "report" | "guide" | "seat";
 
 /** The bounds of a page kind: a paragraph in words (beside another block, and as its part's only content), a list's items and each item's words, a callout's sentences. */
 export type Bound = { beside: number; alone: number; items: number; itemWords: number; callout: number };
@@ -30,7 +30,7 @@ export const BOUNDS: Record<FitKind, Bound> = {
   preview: SHORT,
   approach: SHORT,
   // A page that explains a thing carries a claim with its grounds, so a paragraph runs to twice that and a list or a callout a little past it.
-  hub: EXPLAINING,
+  concept: EXPLAINING,
   overview: EXPLAINING,
   construct: EXPLAINING,
   report: EXPLAINING,
@@ -51,7 +51,7 @@ export function fitKind(path: string): FitKind | null {
   // A construct page is produced from its seat file, which is read in its place.
   if (base.endsWith("-report.html") || /^report-/.test(base)) return "report";
   if (base.endsWith("-guide.html")) return "guide";
-  if (/(?:^|[\\/])hub\.html$|-hub\.html$/.test(path) || base === "index.html" && /[\\/]artifacts[\\/](?:public[\\/])?docs[\\/]index\.html$/.test(path)) return "hub";
+  if (base === "index.html" && /[\\/]artifacts[\\/](?:public[\\/])?docs[\\/]index\.html$/.test(path)) return "concept";
   return null;
 }
 

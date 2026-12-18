@@ -30,7 +30,7 @@ ok("[RULE.DEVEX.WORKSPACE.522] red: a part with no other block stops at 120 on a
 ok("[RULE.DEVEX.WORKSPACE.531] red: a seat paragraph of 130 words beside a table is over its 120", say(`| a | b |\n| - | - |\n| 1 | 2 |\n\n${words(130)}`).some((m) => m.includes("130 words") && m.includes("120 words")));
 ok("[RULE.DEVEX.WORKSPACE.531] green: a seat part with no other block holds to 200", say(words(130)).length === 0);
 ok("[RULE.DEVEX.WORKSPACE.531] green: a small-type fact is no paragraph of the page", sayHtml(`<p class="sds-small">${words(90)}</p>`).length === 0);
-ok("[RULE.DEVEX.WORKSPACE.531] every page kind has a bound, an explaining kind twice a preview's", Object.keys(BOUNDS).length === 8 && BOUNDS.hub.beside === 2 * BOUNDS.preview.beside);
+ok("[RULE.DEVEX.WORKSPACE.531] every page kind has a bound, an explaining kind twice a preview's", Object.keys(BOUNDS).length === 8 && BOUNDS.concept.beside === 2 * BOUNDS.preview.beside);
 
 console.log("=== a list, and a callout (RULE.DEVEX.WORKSPACE.522 on a preview, 530 and 531 elsewhere)");
 const items = (n, w = 5) => Array.from({ length: n }, () => `<li>${words(w)}</li>`).join("");
@@ -144,7 +144,7 @@ console.log("=== a list of links to other pages is a `cards` block (rule 549)");
 {
   const DOORS = "these items are doors to other pages: a `cards` block (rule 549)";
   ok("red: a list of two links to other pages is a SOFT hint to use cards", sayHtml('<ul><li><a href="a.html">The first path</a></li><li><a href="b.html">The second path</a></li></ul>', "overview").includes(DOORS));
-  ok("red: an item that names the link after a label is still a door", sayHtml('<ul><li>New here <a href="a.html">the day-zero walk</a></li><li>Building <a href="b.html">the path</a></li></ul>', "hub").includes(DOORS));
+  ok("red: an item that names the link after a label is still a door", sayHtml('<ul><li>New here <a href="a.html">the day-zero walk</a></li><li>Building <a href="b.html">the path</a></li></ul>', "concept").includes(DOORS));
   ok("green: links to anchors of the same page are a list of contents, silent", !sayHtml('<ul><li><a href="#one">One</a></li><li><a href="#two">Two</a></li></ul>').includes(DOORS));
   ok("green: a list with one door among plain items is silent", !sayHtml('<ul><li>a plain item with several words in it</li><li><a href="b.html">The second path</a></li></ul>').includes(DOORS));
   ok("green: a link that is a small part of a long item is silent", !sayHtml('<ul><li>This item says a good deal more than it links, in many words, <a href="a.html">see</a></li><li>And so does this item, in as many words as the first, <a href="b.html">here</a></li></ul>').includes(DOORS));

@@ -76,7 +76,9 @@ function one(label, payload, expect, { says, cwd = `${WORKSPACE}`, parity = true
   const [ts, tsWhy] = run("node", [`${HOOKS}/src/scripts/events/pretooluse.ts`], payload, cwd);
   const [py] = hasPython("pretooluse.py") ? run("python3", [`${SCRIPTS}/pretooluse.py`], payload, cwd) : [null];
   const saysOk = !says || tsWhy.toLowerCase().includes(says.toLowerCase());
-  const ok = ts === expect && saysOk && (py === null || !parity || ts === py);
+  // The page-template check advises on any source page it reads, and advice is not what a case that expects silence is about.
+  const adviceOnly = expect === "silent" && ts === "note" && tsWhy.startsWith("This page departs from its template");
+  const ok = (ts === expect || adviceOnly) && saysOk && (py === null || !parity || ts === py || adviceOnly);
   if (!ok) failed += 1;
   console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}\n        expect ${expect} · ts ${ts} · py ${py}${says ? ` · names "${says}" ${saysOk}` : ""}${parity ? "" : ` (parity waived: ${why})`}`);
   if (!ok) console.log(`        ts said: ${tsWhy.slice(0, 340)}`);

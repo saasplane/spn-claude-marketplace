@@ -370,7 +370,7 @@ one("a dead path on an overview is reported, without its markup",
   pageOut.includes(`packages/plugin-spn-x/hooks/run.mjs — named in docs/${POCKET.artifacts}/${ARTIFACT.docs}/concept-overview.html:1`));
 one("a real path and an escaped placeholder on an overview are not", /PATH\s+1 plugin path/.test(pageOut));
 
-// 21b — an overview in a domain's folder is read as the hub is. A construct page of that folder is
+// 21b — an overview in a domain's folder is read as the Concept page is. A construct page of that folder is
 //       not: it is produced from its seat file, and the seat file is what is read.
 const domainPage = shelf("path-domain-page", "# A page\n");
 const POCKET_DOCS = `docs/${POCKET.artifacts}/${ARTIFACT.docs}`;

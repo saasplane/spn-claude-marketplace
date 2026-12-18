@@ -2,6 +2,24 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- spn:template {
+  "kinds": [
+    "WORKSTREAM_HANDOVER"
+  ],
+  "head": null,
+  "rail": false,
+  "sections": [
+    {
+      "heading": null,
+      "required": true,
+      "note": "The nine labels in a fenced text block, in order, each with its value.",
+      "depth": {
+        "lines": 9,
+        "block": "code"
+      }
+    }
+  ]
+} -->
 <!-- The reply that hands over is `## ✈️ Handing over <arc> (<title>)`, a literal `&nbsp;` line, this block in a fence, a literal
      `&nbsp;` line, then one short paragraph that says where the next window picks up, says thanks, and says this window can be
      retired. The nine labels, their order (`open:` last), the column and the fenced block stay as they are. On `continue:`, a row

@@ -666,7 +666,7 @@ console.log("\n=== the page renderer — the page's name and its title are two t
   ok("[MKT.SCRIPTS.614] where no page is named above it the constructs face stands as the location's link", /<span class="sds-line1">[^<]*&middot; <a href="[^"]*README\.md">[^<]*<\/a> &middot; Probe/.test(plain.html) && !/sds-crumb/.test(plain.html));
   const hubbed = renderPage({ block: block({ title: "Probe" }), markdown: "# Probe\n\nThe lead.\n\n## What it is\n\nText.\n", workspace: "SaaS Plane", location: "spn-probe",
     furniture: { stylesheet: "", script: "", footer: "" }, home: { href: "../up.html", label: "Up" }, hub: "../../hub.html" });
-  ok("[MKT.SCRIPTS.614] where the repository has a hub the organization links it, and the location links the page above",
+  ok("[MKT.SCRIPTS.614] where the repository has a Concept page the organization links it, and the location links the page above",
     hubbed.html.includes('<span class="sds-line1"><a href="../../hub.html">SaaS Plane</a> &middot; <a href="../up.html">spn-probe</a> &middot; Probe</span>'), hubbed.html.slice(0, 900));
 }
 

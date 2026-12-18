@@ -13,7 +13,7 @@
 //     registers/decisions.md                         the pocket holding the repository's own rules
 //     artifacts/                                     the pocket holding what a node produced
 //       public/index.html · private/index.html       the two index pages, one over each half
-//       public/docs/concept-overview.html            the hub, and each overview that belongs to no one domain
+//       public/docs/concept-overview.html            the Concept page, and each overview that belongs to no one domain
 //       public/docs/<domain>/<name>-overview.html    a domain's overviews, in the folder named as its seat folder
 //       public/docs/<domain>/constructs/<x>-construct.html  the domain's construct pages
 //       public/guides/ · public/surface/             the guide pages, and each design language's samples home
@@ -135,7 +135,7 @@ export const OVERVIEW_PAGE_SUFFIX = "-overview.html";
 export const GUIDE_PAGE_SUFFIX = "-guide.html";
 /** The index of artifacts: one per repository, directly in the pocket. */
 export const ARTIFACT_INDEX = "index.html";
-/** The hub: one per repository, the entry point of the overviews, directly in the pocket's `docs` folder. */
+/** The Concept page: one per repository, the entry point of the overviews, directly in the pocket's `docs` folder. */
 export const HUB = "concept-overview.html";
 
 /** Forward slashes, whatever the platform wrote. */
@@ -178,7 +178,7 @@ export function artifactFolderDir(docs: string, folder: string): string {
   const earlier = artifactsLayout(docs) === "today" && EARLIER_FOLDERS.includes(folder);
   return join(artifactsDir(docs), ...(earlier ? [folder] : [VISIBILITY_OF[folder] ?? VISIBILITY.public, folder]));
 }
-/** The pocket's `docs` folder: the hub, and one folder for each domain or subdomain. */
+/** The pocket's `docs` folder: the Concept page, and one folder for each domain or subdomain. */
 export function artifactDocsDir(docs: string): string { return artifactFolderDir(docs, ARTIFACT.docs); }
 /** Where a domain's construct pages sit, from the domain's folder in the pocket. */
 export function domainConstructsDir(domainFolder: string): string { return join(domainFolder, CONSTRUCT_PAGES); }
@@ -193,7 +193,7 @@ export function artifactIndex(docs: string): string {
 }
 /** The index of the private half of the pocket, which holds the reports. */
 export function privateIndex(docs: string): string { return join(artifactsDir(docs), VISIBILITY.private, ARTIFACT_INDEX); }
-/** The hub page of a docs tree. */
+/** The Concept page page of a docs tree. */
 export function hubPage(docs: string): string { return join(artifactDocsDir(docs), HUB); }
 /**
  * The folder a file sits in directly under a docs tree's artifacts pocket — `reports` for
@@ -317,7 +317,7 @@ export function seatOf(producedPage: string): string {
 
 /**
  * An overview page: an `…-overview.html` under the pocket's `docs` folder, in no folder named
- * `constructs`. The hub is one.
+ * `constructs`. The Concept page is one.
  */
 export function isOverview(path: string): boolean {
   const inside = artifactDocsPathOf(path);
@@ -338,7 +338,7 @@ export function pagePlaceOf(path: string): string | null {
   const name = norm.slice(norm.lastIndexOf("/") + 1);
   if (name.endsWith(OVERVIEW_PAGE_SUFFIX)) {
     if (isOverview(norm)) return null;
-    return name === HUB ? `${pocketDocs}/${name}` : `${pocketDocs}/${name} beside the hub, or ${pocketDocs}/<domain>/${name}`;
+    return name === HUB ? `${pocketDocs}/${name}` : `${pocketDocs}/${name} beside the Concept page, or ${pocketDocs}/<domain>/${name}`;
   }
   if (!name.endsWith(CONSTRUCT_PAGE_SUFFIX) || isProducedPage(norm)) return null;
   // The folders between the pocket's folder and the page name the domain in two places: directly in the
