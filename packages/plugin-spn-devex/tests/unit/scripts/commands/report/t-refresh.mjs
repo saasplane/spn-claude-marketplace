@@ -1,6 +1,6 @@
 // `report refresh check|write [--repo]` — measures the repos of the workspace's products and appends run
 // lines. Every case builds a workspace (a git repo whose `sprepo.json` is a WORKSPACE, a product page with a
-// `## Realized by` table, the organization's catalogue in data/company/) and a sibling repo with a commit on `develop`, runs the real
+// `## Realized by` table, the organization's catalogue in data/sample-workspace/records/) and a sibling repo with a commit on `develop`, runs the real
 // command through `cli.ts` from the workspace, and reads the appended `SPDevExReportRun` lines back from
 // `content/reports/data/devex/runs/<repo>/DVX.<FAMILY>.jsonl`. It proves: the product map is read from the page,
 // the measure is taken at the default-branch head through a detached worktree that is removed, one line
@@ -92,7 +92,7 @@ const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sampl
   mkdirSync(workspace);
   write(workspace, {
     "sprepo.json": JSON.stringify({ type: type, config: { mtype: type, org: "sample" } }),
-    "data/company/catalogue.data.json": JSON.stringify(catalogue),
+    "data/sample-workspace/records/catalogue.json": JSON.stringify(catalogue),
     ...(product === null ? { "docs/02-constructs/01-products/01-sample.md": PRODUCT(listed) } : product),
   });
   GIT(workspace, "init", "-q", "-b", "develop");

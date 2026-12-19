@@ -21,7 +21,16 @@
         "min": 1,
         "max": null
       },
-      "heading": "a step",
+      "heading": {
+        "pattern": null,
+        "from": "one step of the flow, named as what the person does"
+      },
+      "divide": {
+        "one": "one step: one screen the person reaches, with its preview",
+        "split": "when a step shows two screens",
+        "merge": "a step that shows the screen of its neighbour joins it",
+        "order": "the order the person walks"
+      },
       "blocks": [
         "PARAGRAPH",
         "SURFACE_PREVIEW"

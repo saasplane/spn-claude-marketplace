@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "5b5a4c70"
+      "seen": "e4e2e4e2"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/03-blueprints/01-layers.md",

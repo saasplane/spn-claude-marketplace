@@ -10,8 +10,8 @@ description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create
       "seen": "21f019f6"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-scm.md",
-      "seen": "4b2c61f5"
+      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
+      "seen": "52cc4b44"
     }
   ]
 }

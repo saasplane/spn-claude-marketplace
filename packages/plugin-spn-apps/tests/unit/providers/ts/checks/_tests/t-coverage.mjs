@@ -7,7 +7,7 @@ const MODULE = (dir) => ({ [dir + "/spkind.json"]: '{"kind":"MODULE_SERVER","con
 
 const CTRL = "apps/api/src/controllers/UserController.ts";
 const controller = (route) =>
-  "export class UserController {\n  @SPAPIRouteCommand('GET', '" + route + "')\n" +
+  "export class UserController {\n  @SPAPIRoute('GET', '" + route + "')\n" +
   "  async list() { return []; }\n}\n";
 
 console.log("=== route-e2e — known-bad");
@@ -27,7 +27,25 @@ one("a route named only outside its own node", {
   expect: "note", says: "outside its own node",
 });
 
+const SVC = "contract/src/services/UserService.ts";
+const tagged = "export interface IUserService {\n  /** Reads one user.\n   * @route GET /users/{id}\n   */\n  read(): void;\n}\n";
+
+one("a route written as a `@route` tag that no case names", {
+  script: "coverage", args: ["--check", "route-e2e"],
+  root: tree({ ...REPO, ...APP("contract") }),
+  input: { file_path: SVC, content: tagged },
+  expect: "note", says: "no case naming it",
+});
+
 console.log("\n=== route-e2e — untouched");
+
+one("a `@route` tag whose literal path a case in its node names", {
+  script: "coverage", args: ["--check", "route-e2e"],
+  root: tree({ ...REPO, ...APP("contract"),
+               "contract/tests/journeys/a.spec.ts": "test('x', () => fetch('/users/7'));\n" }),
+  input: { file_path: SVC, content: tagged },
+  expect: "",
+});
 
 one("a route its own node's tests name", {
   script: "coverage", args: ["--check", "route-e2e"],

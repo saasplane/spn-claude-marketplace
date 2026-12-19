@@ -331,6 +331,8 @@ const BOOK_FILES = ["CONCEPT.md", "docs/README.md"];
 const BOOK_FOLDERS = [SEAT.purpose, SEAT.constructs, SEAT.behaviors].map((seat) => `${DOCS}/${seat}`);
 /** Where a workstreams site reads its pages from, at the repository root. */
 const WORKSTREAMS_FOLDER = WORKSTREAMS;
+/** The folder of a repository's sites: one `content/<code>/` for each. */
+const CONTENT_FOLDER = "content";
 
 function markdownIn(dir: string): string[] {
   if (!existsSync(dir)) return [];
@@ -351,8 +353,16 @@ function markdownIn(dir: string): string[] {
  */
 function drawBook(args: string[], dry: boolean): number {
   const root = scopeOf(args, OPTIONAL)[0];
-  let sites: { code: string; type: string; expose: string }[] = [];
-  try { sites = JSON.parse(readFileSync(join(root, "sprepo.json"), "utf8"))?.artifacts?.sites ?? []; } catch { /* no manifest: no site */ }
+  // A site is a `content/<code>/` folder holding a `site.json`, its kind in `mtype`; its drawings are its own assets, in that folder.
+  const contentDir = join(root, CONTENT_FOLDER);
+  const sites: { code: string; type: string }[] = [];
+  if (existsSync(contentDir)) for (const entry of readdirSync(contentDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (!entry.isDirectory()) continue;
+    try {
+      const raw = JSON.parse(readFileSync(join(contentDir, entry.name, "site.json"), "utf8"));
+      if (typeof raw?.mtype === "string") sites.push({ code: entry.name, type: raw.mtype });
+    } catch { /* no site.json: not a site */ }
+  }
   let findings = 0, wrote = 0, kept = 0, removed = 0;
   let sitesDrawn = 0;
   for (const site of sites) {
@@ -363,7 +373,7 @@ function drawBook(args: string[], dry: boolean): number {
         : [];
     if (!files.length) continue;
     sitesDrawn += 1;
-    const folder = join(root, POCKET.artifacts, site.expose.toLowerCase(), site.code, ...FIGURE_ASSET_DIR.split("/"));
+    const folder = join(contentDir, site.code, ...FIGURE_ASSET_DIR.split("/"));
     const wanted = new Map<string, string>();
     for (const file of files) {
       const texts = [...readFileSync(file, "utf8").matchAll(/```dg\n([\s\S]*?)```/g)].map((m) => m[1]);
