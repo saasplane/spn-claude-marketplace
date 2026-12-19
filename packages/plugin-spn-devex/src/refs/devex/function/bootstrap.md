@@ -3,15 +3,15 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
-      "seen": "8ebca29b"
+      "seen": "5c2cffa3"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
-      "seen": "239aba5e"
+      "seen": "3301f739"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "74fef39c"
+      "seen": "e4e2e4e2"
     }
   ]
 }
@@ -19,7 +19,7 @@
 
 # Bootstrap — Empty Folder to First Feature
 
-**Source of truth:** the foundation's `02-constructs/01-devex/01-function/01-bootstrap.md` and `04-capabilities/01-devex/01-function/01-bootstrap.md` for the stage, the foundation's guide site (`content/guides/`) for the walk itself, and `04-capabilities/01-devex/03-utils/01-spnutils/01-utils.md` for `workspace init <name>`. This file restates them for use inside a wired workspace and adds nothing; where the two disagree, the book wins and this file is regenerated.
+**Source of truth:** the foundation's `02-constructs/01-devex/01-lifecycle/01-bootstrap.md` and `04-capabilities/01-devex/01-lifecycle/01-bootstrap.md` for the stage, the foundation's guide site (`content/guides/`) for the walk itself, and `04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md` for `workspace init <name>`. This file restates them for use inside a wired workspace and adds nothing; where the two disagree, the book wins and this file is regenerated.
 
 Follow this walk from an empty folder to one sample platform answering on the laptop, then a first feature in flight. Every step names the command or skill that carries it; statuses are honest — ✅ runs today, 🚧 the step works but by hand, or with the agent improvising more than it should. No cloud account is needed: AWS is only for standing environments in the cloud, and that walk comes later.
 
@@ -151,7 +151,7 @@ one.** Say so, and it gets restated — the book owns the rule, and this ref set
 
 **An unimplemented layer is absent, never stubbed.** A stub answers, so you learn what you were relying on only when the real run refuses you.
 
-**The local stack keeps one domain for each app and one database, and a workstream resets and migrates it rather than registering a second host or database** (`RULE.DEVEX.FUNCTION.080` · MUST · skill:spn-devex/provision). A second host or database is a shape no declaration describes, so a test that passes against it proves nothing about the estate.
+**The local stack keeps one domain for each app and one database, and a workstream resets and migrates it rather than registering a second host or database** (`RULE.DEVEX.FUNCTION.080` · MUST · skill:spn-devex/bootstrap). A second host or database is a shape no declaration describes, so a test that passes against it proves nothing about the estate.
 
 **Diagnose down the layers, never across the symptoms.** A higher layer failing usually means a lower one is not up. Chasing the symptom where it appeared is how an afternoon disappears.
 

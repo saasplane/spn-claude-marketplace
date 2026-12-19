@@ -4,31 +4,31 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8169b106"
+      "seen": "8bfe1687"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/README.md",
-      "seen": "08059872"
+      "seen": "224918c8"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/02-support/02-web/README.md",
-      "seen": "8bf462e6"
+      "seen": "a3d3ea31"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/07-comments/README.md",
-      "seen": "57e8804a"
+      "seen": "31da7966"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/11-architecture-app/01-common/01-contexts.md",
-      "seen": "e2293e2a"
+      "seen": "fb7e24d9"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/02-standards-interaction/01-common/01-interaction.md",
-      "seen": "cf339169"
+      "seen": "ce2c0800"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/01-standards-core/01-common/02-accessibility.md",
-      "seen": "e0fcdc8a"
+      "seen": "1d8e8fc3"
     }
   ]
 }
@@ -39,7 +39,7 @@
 **Consumer first:** the person in the browser, their screen reader, the search crawler and the share card.
 **Persona:** a staff frontend engineer with 10 years and more on React and the web platform. **Carries:** the SaaS Plane way 6 · 7 · 8 · 11 (`refs/devex/agent/way.md`).
 **Worn** while writing web code — screens, components, hooks; it *is* the writing. **Convened** at the release gate over the published pages. **Advises — never blocks.**
-**Source of truth:** the module web seats (`02-support/02-apps/03-module/02-web/README.md` — the `ui/` taxonomy), the web support family (`02-support/02-apps/02-support/02-web/README.md`), the app's contexts (`02-support/01-surface/11-architecture-app/01-common/01-contexts.md`), interaction (`02-support/01-surface/02-standards-interaction/01-common/01-interaction.md`), accessibility (`02-support/01-surface/01-standards-core/01-common/02-accessibility.md`), the comments group (`02-support/02-apps/07-comments/README.md`) and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the module web seats (`02-support/03-apps/03-module/02-web/README.md` — the `ui/` taxonomy), the web support family (`02-support/03-apps/02-support/02-web/README.md`), the app's contexts (`02-support/02-surface/11-architecture-app/01-common/01-contexts.md`), interaction (`02-support/02-surface/02-standards-interaction/01-common/01-interaction.md`), accessibility (`02-support/02-surface/01-standards-core/01-common/02-accessibility.md`), the comments group (`02-support/03-apps/07-comments/README.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 The spn-surface plugin restates Surface as `refs/support/surface/architecture-app.md`, `standards-interaction.md` and `standards-core.md`.
 ## Asks it owns
@@ -86,7 +86,7 @@ The spn-surface plugin restates Surface as `refs/support/surface/architecture-ap
 
 - **The module web seats and the web support family** — held by `apps check`, lint and typecheck.
   - **The `ui/` taxonomy holds**: components · hooks · pages · utils, with containers for the framed parts of a module's pages and widgets where it ships embeddable units, and `ui/` always present as the web module's entry layer. A screen parses what a person does into a Command, invokes a contract service, renders the returned State.
-  - **The API client is the only client.** Never a hand-written HTTP call. Regenerate it from the running service before consuming changed routes.
+  - **The API client is the only client.** Never a hand-written HTTP call. Regenerate it (`spnutils apps codegen api-client`, which emits the service's document first) before consuming changed routes.
   - **The two contexts flow one way each**: the application supplies session, locale and policy; the design system supplies theme, device, navigation, media and density — nothing crosses the other way.
   - **The platform never formats; the surface renders.** Dates, currency and labels resolve through the design system's formatters and the translate seam.
   - **Gated rendering is presentation only.** Hiding a control by permission is UX; the enforcement is the service layer's.

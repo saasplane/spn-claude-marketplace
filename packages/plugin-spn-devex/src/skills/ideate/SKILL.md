@@ -7,11 +7,11 @@ description: Decide what a node IS, and design a requirement inside that shape -
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "00d468e8"
+      "seen": "21f019f6"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "96d9c685"
+      "seen": "294f676d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
@@ -21,7 +21,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "198cfa05"
+      "seen": "5f7fff24"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
@@ -31,7 +31,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "A page is written in two passes",
-      "seen": "57e9989f"
+      "seen": "74415945"
     }
   ]
 }
@@ -201,6 +201,8 @@ Every unanswered question is a card with **real options and a recommendation**. 
 
 - **A decision that sets a shape, a name, a member, a check or the direction of a dependency goes to the developer before it is built** (`RULE.DEVEX.WORKSPACE.239` · MUST · check:stop). Put it with what was weighed and the views that spoke, because other work is built on a decision of this kind and a correction undoes that work too. Decide it alone where a rule settles it, or where the purpose the book states for the construct settles it and no option shifts a boundary, adds cost or is a matter of taste; name the rule or the purpose and log it. Where a rule gives a result its own purpose would not, say the rule is wrong and propose its change in the arc in hand.
 - **The arcs inside a workstream are yours to manage, and a new workstream is always the developer's decision** (`RULE.DEVEX.WORKSPACE.243` · MUST · check:workstream-open). Open, split, order, pause or close an arc and say so in one line; the developer may guide you at any moment. Suggest a workstream with the trigger you saw, and ask.
+
+**Before `workstream open`, propose the KPIs and ask.** A workstream is worth what it moves, so read the active goals' KPI lists, put the KPIs the work expects to move to the developer as a proposal, and open with the ones they confirm (`--kpis <CODE>,…`); where the work moves none, the developer says why and that goes in `--no-kpi "<why>"`. You never pick them quietly.
 - **Needs you opens a reply in two cases only** (`RULE.DEVEX.WORKSPACE.189` · MUST · check:orientation): the reply raises a card, shown there in full once, or the work is done or blocked and you now wait. A progress reply carries none, because a heading that opens every reply is one the developer stops reading.
 
 The full text of all three is in [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md).
@@ -315,7 +317,7 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **A view from one of those lenses, in a card or a review, names the measure it moves and which way, or says it moves none** (`RULE.DEVEX.TEAM.013` · MUST · skill:spn-devex/ideate)
 - **When the agent covers a function the team lacks, the work it touches names the lens it wore** (`RULE.DEVEX.TEAM.015` · MUST · skill:spn-devex/ideate)
 - **A card names its area, and the agent reads that area's decider from the model before it asks, climbing the function tree toward LEADERSHIP, the product's seat first and then the organization's, where [RULE.DEVEX.TEAM.008](../../../02-constructs/01-devex/02-team/02-roles.md) says deciders are read** (`RULE.DEVEX.TEAM.017` · MUST · skill:spn-devex/ideate)
-- **Teams are declared once, in `data/company/teams.data.json`, and each repository has one owning team for a product** (`RULE.DEVEX.TEAM.021` · MUST · skill:spn-devex/ideate)
+- **Teams are declared once, in `data/<org>-workspace/records/teams.json`, and each repository has one owning team for a product** (`RULE.DEVEX.TEAM.021` · MUST · skill:spn-devex/ideate)
 - **A step acting on a set carries that set** (`RULE.DEVEX.WORKSPACE.064` · MUST · skill:spn-devex/ideate)
 - **`migrations/` earns you none either** (`RULE.DEVEX.WORKSPACE.086` · MUST · skill:spn-devex/ideate)
 - **The agent picks the form of a preview, and your word overrides it** (`RULE.DEVEX.WORKSPACE.201` · MUST · skill:spn-devex/ideate)

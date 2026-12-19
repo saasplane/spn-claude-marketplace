@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-      "seen": "98c39c23"
+      "seen": "a86aba57"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-      "seen": "f022b100"
+      "seen": "367935f3"
     }
   ]
 }
@@ -32,7 +32,7 @@
 | `app` | hold the logic — authorization, transactions, the repository | be reached from outside its module |
 | `entry` | adapt one way in — `api` · `queue` · `cli` on the server, `ui` on the web | hold logic of its own |
 
-**Documents come first, because documents lead code (`RULE.DEVEX.WORKSPACE.081` · MUST · skill:spn-devex/develop).** The seat says what will be true before any source is written, so the code is written against a page.
+**Documents come first, because documents lead code (`RULE.DEVEX.WORKSPACE.081` · MUST · skill:spn-devex/build).** The seat says what will be true before any source is written, so the code is written against a page.
 
 **Steps two to four — contract, regenerate, implementation — are ordered by dependency and cannot be reordered.** Not a preference — the later steps read what the earlier ones generated.
 

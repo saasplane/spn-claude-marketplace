@@ -3,18 +3,18 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "00d468e8"
+      "seen": "21f019f6"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
-      "seen": "79a9deb4"
+      "seen": "09d2ef94"
     }
   ]
 }
 -->
 # Skills — the closed vocabulary, and why a value spells its owner
 
-**Source of truth:** the foundation's `02-constructs/01-devex/02-agent/02-skills.md` and `04-capabilities/01-devex/02-agent/02-skills/01-skills.md`. Read this as the restatement; the book governs.
+**Source of truth:** the foundation's `02-constructs/01-devex/03-agent/02-skills.md` and `04-capabilities/01-devex/03-agent/02-skills/01-skills.md`. Read this as the restatement; the book governs.
 
 **Read this before writing or renaming a skill.** The value, the folder and the shipping plugin have to agree, and only one of the three is something you type.
 
@@ -24,7 +24,7 @@
 
 **So two skills with nearly the same description compete**, and the matching gets worse as the pair grows. A skill answering several close asks keeps one description and routes inside itself.
 
-**A match needs the description in front of the session, so a `SKILL.md` opens with its frontmatter** (`RULE.DEVEX.AGENT.108` · MUST · skill:spn-devex/develop). Its first line is `---`, then `name` and `description`; the `spn:restates` stamp and anything else come after it. The runtime reads frontmatter only at the start of the file, and a skill that opens with anything else is still a command you can type, but the session is never offered it, so no ask in plain words reaches it. A check in the marketplace refuses one of its own plugins' `SKILL.md` files whose first line is not `---`, and reads no partner's file.
+**A match needs the description in front of the session, so a `SKILL.md` opens with its frontmatter** (`RULE.DEVEX.AGENT.108` · MUST · skill:spn-devex/build). Its first line is `---`, then `name` and `description`; the `spn:restates` stamp and anything else come after it. The runtime reads frontmatter only at the start of the file, and a skill that opens with anything else is still a command you can type, but the session is never offered it, so no ask in plain words reaches it. A check in the marketplace refuses one of its own plugins' `SKILL.md` files whose first line is not `---`, and reads no partner's file.
 
 **A skill's description names every job the skill walks** (`RULE.DEVEX.AGENT.150` · GUIDE). The session chooses a skill by its description before it reads a single step, and a job the description leaves out is one it does without the skill.
 
@@ -34,24 +34,31 @@
 
 ## A value spells its owner, and a folder never does
 
-**A skill's value is `{DOMAIN}_{SKILL}`.** The domain is taken from the claim of the plugin that ships it and is never authored a second time. **The folder name stays bare.**
+**A skill's value is `{DOMAIN}_{SKILL}`, and the domain comes from the claim of the plugin that ships it** (`RULE.DEVEX.AGENT.025` · GUIDE). The skill values are one enum, `SPDevExAgentSkillType`, read in domain order: devex, product, surface, apps and infra. Within devex the values read in stage order with the three stage-less ones last, and apps and infra share the same six words.
 
 ```text
-packages/plugin-spn-devex/src/skills/bootstrap/   →  DEVEX_BOOTSTRAP
-packages/plugin-spn-surface/src/skills/design/    →  SURFACE_DESIGN
-packages/plugin-spn-apps/src/skills/implement/    →  APPS_IMPLEMENT
-packages/plugin-spn-infra/src/skills/implement/   →  INFRA_IMPLEMENT
+packages/plugin-spn-devex/src/skills/bootstrap/     →  DEVEX_BOOTSTRAP
+packages/plugin-spn-product/src/skills/shape/       →  PRODUCT_SHAPE
+packages/plugin-spn-surface/src/skills/design/      →  SURFACE_DESIGN
+packages/plugin-spn-apps/src/skills/implement/      →  APPS_IMPLEMENT
+packages/plugin-spn-infra/src/skills/implement/     →  INFRA_IMPLEMENT
 ```
 
-**Four plugins shipping into one flat vocabulary would collide**, and nothing in a bare value would say who answers for it. Deriving the prefix keeps the fact in one place; bare folders keep each plugin's tree readable on its own terms.
+**The folder name stays bare.** A plugin shipping into a shared vocabulary needs the prefix so nothing collides and so every value says who answers for it, but writing the prefix into the folder too would put one fact in two places, and the copy is the one that drifts.
 
-**Conformance is a three-way check: the folder, the value derived from it, and the plugin that ships it must agree.** A value with no folder, or a folder with no value, is a defect a listing finds — and it has been found in a plugin every repository installs. The check runs across every plugin together, never one plugin at a time (`RULE.DEVEX.AGENT.055` · GUIDE).
+**So conformance here is a three-way check: the folder, the value derived from it, and the plugin that ships it must agree.** A value with no folder, or a folder with no value, is a defect a listing finds. The prefix names the owning domain, never a stage.
 
-## The vocabulary is the inventory
+## The mappings are many-to-one
 
-**The values are one fixed list, and the set is closed.** Devex reads in stage order with the three stage-less ones last: `DEVEX_CHECK`, `DEVEX_REPORT` and `DEVEX_EXECUTE`. Apps and infra share six words, so a reader who has learned one domain's surface has learned the other's. The surface plugin ships one more, `SURFACE_DESIGN` (folder `design`), because what a person sees and touches is the same for every stack: it designs a page or a flow from the blocks of the design system and draws it in Figma or as skeletons, so it serves `IDEATE`.
+**A skill is mapped to a stage, never named after one** (`RULE.DEVEX.AGENT.014` · GUIDE). Proving a claim against the code is something every phase does, so a skill for it belongs to no single phase, and naming every skill after a phase would leave that one nowhere to sit. Each list changes on its own clock: adding a phase no longer implies adding a skill, and adding a skill no longer argues with the phase list.
 
-**A skill is mapped to a stage, never named after one.** Proving a claim against the code is something every phase does, so `DEVEX_CHECK` belongs to no single phase, and neither do `DEVEX_REPORT` and `DEVEX_EXECUTE`: the first renders a report from a named template, the second crosses the build, the proof and the release of whatever the go covers — and naming every skill after a phase leaves that one nowhere to sit. Each provider skill serves one stage: `NEW` serves `SCM`, `VERIFY` serves `TEST`, and `IMPLEMENT`, `REVIEW` and `RUN` serve `DEVELOP`, and `RELEASE` serves `DELIVER`, which is what makes the standards for a request derivable from the skill invoked (`RULE.DEVEX.AGENT.017` · GUIDE). A row's stage is worked out when the row is written, by one mapping from its skill and its work, and stored in the row's `stage`; a row written before this reads by the same mapping. The three stage-less skills take theirs from the row's work (`DOCS`, `CODE` and `GENERATED` are `DEVELOP`; `TEST` and `PROOF` are `TEST`; `RELEASE` is `DELIVER`). A row with no skill, or a skill the mapping does not list, takes its stage from its work by the same reading, and a row with neither takes the stage its window last carried, none before the window has had one. The gain is that each list changes on its own clock.
+**The same holds where a skill reaches the deterministic tool.** A skill drives a command group, and the two vocabularies are mapped rather than matched: one skill may span two groups, and one group may serve several skills.
+
+## The set is 28, and the product skills are Ideate's
+
+**The skill set is 28 across five plugins, and the ideate skill hands the product's parts to the product skills and its pages to the surface skills** (`RULE.DEVEX.AGENT.183` · MUST · skill:spn-devex/ideate). Nine are DEVEX, three PRODUCT, four SURFACE, six APPS and six INFRA. The product skills brief the industry, write the product's shape and read it back before Build takes the approved pages. The ideate skill runs the shaping and stays the one door: it never writes the product's parts or draws its pages itself.
+
+**Growth and a content skill are not skills yet** (`RULE.DEVEX.AGENT.188` · GUIDE). They are parked, and the analytics module's workstream triggers them. A request for either is answered by the lenses, and the set stays 28 until that workstream decides their shape.
 
 ## What a skill may never do
 

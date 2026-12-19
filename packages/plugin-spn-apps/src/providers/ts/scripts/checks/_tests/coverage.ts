@@ -46,9 +46,23 @@ import { readdirSync } from "node:fs";
 const CODE = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"];
 const TEST_DIRS = new Set(["tests", "test", "e2e", "__tests__", "spec"]);
 
-// The entry layer declares a route with this decorator, and the path literal is its second
-// argument. One shape, because one support package owns every controller in the stack.
-const ROUTE = /@SPAPIRouteCommand\s*\(\s*["']([A-Z]+)["']\s*,\s*["']([^"']+)["']/g;
+// A route is written once in one of two places. A method's route is the `@route METHOD /path/{field}`
+// tag on a contract service interface's method; the controller then says `@SPAPIRoute(methodData)`
+// and holds no path. A route that is not one command in and one state out keeps the plain form,
+// `@SPAPIRoute(METHOD, path, options?)`, whose path literal is its second argument. The command
+// form of the controller has no path of its own, so the tag is what this check reads for it.
+const ROUTE = /@SPAPIRoute\s*\(\s*["']([A-Z]+)["']\s*,\s*["']([^"']+)["']|@route\s+([A-Z]+)\s+(\S+)/g;
+
+/** Every `[method, path]` a source declares, by either form. */
+function routesIn(text: string): Array<[string, string]> {
+  return [...text.matchAll(ROUTE)].map((m): [string, string] => [m[1] ?? m[3], m[2] ?? m[4]]);
+}
+
+/** The literal part of a path: a `{field}` or a `:field` is a value a case supplies, so it ends the literal. */
+function literalOf(route: string): string {
+  const cut = route.search(/[{:]/);
+  return (cut < 0 ? route : route.slice(0, cut)).replace(/\/$/, "") || route;
+}
 
 // A mutation, as this estate's own suites write one. Every member was read off a real spec.
 const MUTATION: Array<[RegExp, string]> = [
@@ -217,13 +231,12 @@ export function checkRouteE2e(path: string, source: string, added: string | null
   if (!root) return [];
   let onDisk = "";
   if (added !== null) onDisk = read(path) ?? "";   // a write — judge only what it adds
-  const existing = new Set([...onDisk.matchAll(ROUTE)].map((match) => match[2]));
+  const existing = new Set(routesIn(onDisk).map(([, route]) => route));
   const found: string[] = [];
-  for (const match of source.matchAll(ROUTE)) {
-    const [, method, route] = match;
+  for (const [method, route] of routesIn(source)) {
     if (existing.has(route)) continue;             // already there — this write did not add it
     if (added !== null && !added.includes(route)) continue;
-    const why = covered(root, route, path);
+    const why = covered(root, literalOf(route), path);
     if (why) found.push(`${method} ${route} — ${why}`);
   }
   return found;

@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/03-repos.md",
-      "seen": "dc9c7665"
+      "seen": "e70bf1f2"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
-      "seen": "d686e31c"
+      "seen": "18c3c1cb"
     }
   ]
 }
@@ -15,7 +15,7 @@
 
 # Repositories — What One Declares, and What Each World Grants
 
-What a repository declares about itself, which manifests carry identity, how a package reference resolves, and what shape each world's root carries. Apply this in any stack and in any repository. Source of truth: the foundation's `02-constructs/01-devex/04-workspace/03-repos.md` and `04-capabilities/01-devex/04-workspace/03-repos/01-repos.md`. Where this restatement and those disagree, the sources win and this file is regenerated.
+What a repository declares about itself, which manifests carry identity, how a package reference resolves, and what shape each world's root carries. Apply this in any stack and in any repository. Source of truth: the foundation's `02-constructs/01-devex/05-workspace/03-repos.md` and `04-capabilities/01-devex/05-workspace/03-repos/01-repos.md`. Where this restatement and those disagree, the sources win and this file is regenerated.
 
 ## One declaration decides everything that follows
 
@@ -134,7 +134,7 @@ You change a pin by editing this one file, and the one-line difference is the wh
 
 ## One workspace
 
-An organization has one workspace repository, however many products and platforms it builds. Each product is a construct page in the workspace's one Products domain, and the product's own purpose, domains and promises live in its lead repository, the one that realizes most of it (`docs/doc-sets.md` § *Products as constructs* shows the folders). The workspace repository keeps its artifacts at its root, in `artifacts/`, like every other repository. It also keeps the one company file every site in every repository reads, `data/company/org.data.json`, and its own product files in `data/product/`; a product is what a site speaks for, and the company is the organization behind all of them.
+An organization has one workspace repository, however many products and platforms it builds. Each product is a construct page in the workspace's one Products domain, and the product's own purpose, domains and promises live in its lead repository, the one that realizes most of it (`docs/doc-sets.md` § *Products as constructs* shows the folders). The workspace repository keeps its artifacts at its root, in `artifacts/`, like every other repository. It also keeps the organization's two datasets, the public `data/<org>/` that every site in every repository reads (`records/org.json`) and the private `data/<org>-workspace/` that holds the organization model, and its own products in `data/product/`; a product is what a site speaks for, and the company is the organization behind all of them.
 
 Each product page carries a **Realized by** table: one row for each kind of thing that realizes the product, and each row names where that thing lives, never its detail. A row says where to look, so a reader and the agent can reach the thing. It never restates a value that lives there, such as a region, a port, a grant, a colour or a key.
 
@@ -143,7 +143,7 @@ Each product page carries a **Realized by** table: one row for each kind of thin
 | apps | the platform repository, with its modules and apps | the code repository |
 | estate | the estate repository, with its platform and environments | the estate declaration, where grants stay in the app rows |
 | design | the design language and its Figma files | the language folder and its `spdl.json` |
-| sites | the product docs site, the guide site and the changelog site | each repository's `content/<site>/` and `data/product/`, built into its `artifacts/` |
+| sites | the product docs site, the guide site and the changelog site | each repository's `content/<code>/` and `data/product/`, built into its `artifacts/` |
 | work | the DevEx repository: the workstreams | the workstream records |
 
 The check reads each locator and refuses one that does not resolve. Each workspace domain's face also carries one line for each repository that realizes it, naming the repository and the module or node in it, and a product's page lists its repositories from those lines.

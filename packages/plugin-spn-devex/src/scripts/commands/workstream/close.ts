@@ -314,7 +314,7 @@ export function run(args: string[]): number {
   const undecided = openRefusal(ws);
   if (undecided) return refuse(undecided);
 
-  // WHAT THE WORK WAS FOR IS SAID BEFORE IT CLOSES (RULE.DEVEX.WORKSPACE.624): no stream, a BUILD with no product or bet, and a retag with no words refuse.
+  // WHAT THE WORK WAS FOR IS SAID BEFORE IT CLOSES (RULE.DEVEX.WORKSPACE.624): no KPI and no `noKpi`, a code the catalogue lacks, an arc KPI the workstream lacks, and a KPI change after DECIDED with no words refuse.
   const unsaid = closeValueRefusals(ws);
   if (unsaid.length) return refuse(`${basename(ws)} ${unsaid.join(" · ")}`);
 

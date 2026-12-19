@@ -3,18 +3,18 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "bcf1ada3"
+      "seen": "2fa04a86"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/04-test.md",
-      "seen": "24d801fe"
+      "seen": "101af673"
     }
   ]
 }
 -->
 # Test — the proof half of a contract the documents already made
 
-**Source of truth:** the foundation's `02-constructs/01-devex/01-function/05-test.md` and `04-capabilities/01-devex/01-function/05-test.md`. Read this as the restatement; the book governs.
+**Source of truth:** the foundation's `02-constructs/01-devex/01-lifecycle/04-test.md` and `04-capabilities/01-devex/01-lifecycle/04-test.md`. Read this as the restatement; the book governs.
 
 ## Testing is not a quality check added after the build
 

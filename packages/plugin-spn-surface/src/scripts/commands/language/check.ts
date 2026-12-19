@@ -3,9 +3,9 @@
 //     spn-surface language check <language> [--book <folder>] [--spec <file>] [--catalogue <folder>] [--icons <file>]
 //
 // It reads the language the way the agent will draw from it, and refuses what would not draw: the chain `extends` names, each
-// language of it found the way `language resolve` finds it; `spdl.json`, `types.json`, `samples.json`, each data file and
+// language of it found the way `language resolve` finds it; `spdl.json`, `types.json`, each data file and
 // `assets/sources.json` against their states in support-contract-ts, whose validators this plugin bundles; the data's links, roles,
-// derived numbers and tenancy; each sample page against the page kinds of its category in the catalogue; and each type named after a
+// derived numbers and tenancy; and each type named after a
 // module's state, such as `IAM.Principal`, against the symbols of the installed module (`spnutils apps installed`), awaiting
 // contract where no installed module holds it. It notes when the repository's Support is newer than the one this plugin bundles,
 // and the design system spnutils draws the samples with. It changes nothing. The theme check of an app stays spnutils'.
@@ -17,7 +17,7 @@ import { bookFrom, checkData, checkTypesAgainstStates, findLanguage, iconsFrom, 
 import { runTables } from "./_tables.ts";
 import { installedNodes, resolveLanguage } from "./resolve.ts";
 
-export const describe = "Check a design language's whole folder against the contract: its chain, its files, its data, its samples and its module types";
+export const describe = "Check a design language's whole folder against the contract: its chain, its files, its data and its module types";
 export const usage = "<language> [--book <folder>] [--spec <file>] [--catalogue <folder>] [--icons <file>] | <app> --construct <construct.md>";
 
 export async function run(args: string[]): Promise<number> {

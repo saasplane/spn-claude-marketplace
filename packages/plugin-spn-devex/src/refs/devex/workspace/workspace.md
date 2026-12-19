@@ -3,15 +3,15 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-      "seen": "a85800f0"
+      "seen": "ac9e3a35"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "13f5158a"
+      "seen": "03803429"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "21d5f0db"
+      "seen": "e4e2e4e2"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -61,12 +61,12 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "section": "DevEx Workspace — One Window, Laws by Declaration",
-      "seen": "ce26465b"
+      "seen": "e2ac65d2"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "section": "Five regions, one writer each",
-      "seen": "9febe2e6"
+      "seen": "43bebbaf"
     }
   ]
 }
@@ -74,7 +74,7 @@
 
 # Cross-Repo Work — Stack-Agnostic
 
-How an agent works across more than one repository on a SaaS Plane estate, and where a rule belongs so every agent sees it. Apply it in any stack and to any repo pair. Source of truth: the foundation's `02-constructs/01-devex/04-workspace/01-workspace.md` and `02-constructs/01-devex/04-workspace/02-workstream.md` — the workspace itself, and the scope of work inside it. The saasplane env is `04-capabilities/01-devex/03-utils/01-spnutils/01-utils.md` **§ The machine's own layout** and **§ The saasplane env**, and `04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md` **§ The agent is updated first, and reloaded before anything runs**. The state file is `04-capabilities/01-devex/04-workspace/01-workspace/01-workspace.md` **§ The state file has a node for each owner**. Then `04-capabilities/01-devex/03-utils/01-spnutils/02-delivery.md` **§ When an edit becomes behaviour**, and `04-capabilities/01-devex/04-workspace/04-docs/04-discipline.md` **§ Restatement discipline**. The decisions are RULE.DEVEX.WORKSPACE.020, RULE.DEVEX.UTILS.044, RULE.DEVEX.UTILS.048, RULE.DEVEX.UTILS.088, RULE.DEVEX.AGENT.049, RULE.DEVEX.WORKSPACE.118 and RULE.DEVEX.WORKSPACE.324. Where this restatement and those disagree, the sources win and this file is regenerated.
+How an agent works across more than one repository on a SaaS Plane estate, and where a rule belongs so every agent sees it. Apply it in any stack and to any repo pair. Source of truth: the foundation's `02-constructs/01-devex/05-workspace/01-workspace.md` and `02-constructs/01-devex/05-workspace/02-workstream.md` — the workspace itself, and the scope of work inside it. The saasplane env is `04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md` **§ The machine's own layout** and **§ The saasplane env**, and `04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md` **§ The agent is updated first, and reloaded before anything runs**. The state file is `04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md` **§ The state file has a node for each owner**. Then `04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md` **§ When an edit becomes behaviour**, and `04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md` **§ Restatement discipline**. The decisions are RULE.DEVEX.WORKSPACE.020, RULE.DEVEX.UTILS.044, RULE.DEVEX.UTILS.048, RULE.DEVEX.UTILS.088, RULE.DEVEX.AGENT.049, RULE.DEVEX.WORKSPACE.118 and RULE.DEVEX.WORKSPACE.324. Where this restatement and those disagree, the sources win and this file is regenerated.
 
 ## One window, laws by declaration
 
@@ -206,7 +206,7 @@ A run writes what it can see, and it stops there. **It never deletes a key becau
 
 The workspace folder carries two dot-homes: `.claude/` (settings — the marketplace, the plugin union, the permission floor) and `.spndevex/` — the agent's working state. **State and settings, never rules**: a rule filed there has two homes, and the copy nobody updates is the one an agent reads.
 
-**While a workstream is open, the folder also carries its worktree set, which is no home and no member (`RULE.DEVEX.WORKSPACE.315` · MUST · skill:spn-devex/develop).** A workstream works in a folder of its own, so two workstreams never share a checkout and a main checkout never holds work. The set is the folder `.worktrees/<NNN>-<subject>/` in the workspace root — MUST. `spnutils workspace worktree add <NNN>` fetches every member and makes it, and a `--repo` option adds one repository more. A fix that production or one environment needs is cut from that branch: `--from <branch>` cuts the workstream's branch from `main`, `uat` or `qa` in place of `develop`, and writes `branch.<name>.spnBase` for it.
+**While a workstream is open, the folder also carries its worktree set, which is no home and no member (`RULE.DEVEX.WORKSPACE.315` · MUST · skill:spn-devex/build).** A workstream works in a folder of its own, so two workstreams never share a checkout and a main checkout never holds work. The set is the folder `.worktrees/<NNN>-<subject>/` in the workspace root — MUST. `spnutils workspace worktree add <NNN>` fetches every member and makes it, and a `--repo` option adds one repository more. A fix that production or one environment needs is cut from that branch: `--from <branch>` cuts the workstream's branch from `main`, `uat` or `qa` in place of `develop`, and writes `branch.<name>.spnBase` for it.
 
 | In the set | What it is |
 | --- | --- |
@@ -215,7 +215,7 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 | `.spndevex` | a link to the workspace's one store, so every window reads the same workstreams |
 | `.claude/settings.json` | written by the writer `workspace init` uses |
 
-**Once a command has written a file for you to handle, the folder also carries the desk, `spndesk/`, which is no home and no member (`RULE.DEVEX.WORKSPACE.506` · MUST · skill:spn-devex/develop).** A file a person picks up in another app needs a place they can see: an app's file dialog hides a dot-folder, and an allowed reset can empty the machine home. The desk has one folder for each app that takes a file, and the first command that writes into it makes it. `spndesk/<app>/plugin/` is written by the command that owns it, in place, so the path the app remembers keeps working; `spndesk/<app>/import/` holds what the agent prepares for a person to take into the app, never a value that belongs in the book; `spndesk/<app>/export/` holds what a person saves out of the app, and no command rewrites it. Today one app has a folder, `spndesk/figma/`, which holds the library plugin. The desk is not the front desk: that is the agent's role, and this is a folder.
+**Once a command has written a file for you to handle, the folder also carries the desk, `spndesk/`, which is no home and no member (`RULE.DEVEX.WORKSPACE.506` · MUST · skill:spn-devex/build).** A file a person picks up in another app needs a place they can see: an app's file dialog hides a dot-folder, and an allowed reset can empty the machine home. The desk has one folder for each app that takes a file, and the first command that writes into it makes it. `spndesk/<app>/plugin/` is written by the command that owns it, in place, so the path the app remembers keeps working; `spndesk/<app>/import/` holds what the agent prepares for a person to take into the app, never a value that belongs in the book; `spndesk/<app>/export/` holds what a person saves out of the app, and no command rewrites it. Today one app has a folder, `spndesk/figma/`, which holds the library plugin. The desk is not the front desk: that is the agent's role, and this is a folder.
 
 - **The set holds no `CLAUDE.md` — MUST NOT.** A window in the set reads the workspace's own as an ancestor, and a second copy would load the same text twice on every turn.
 - **The set is not a member — MUST.** A member is a folder directly under the root holding `sprepo.json` or `.git`, and `.worktrees/` holds neither. So `workspace status` and the plugin list the same members with or without a set, and the leading dot keeps the folder out of every reader that skips one.
@@ -266,11 +266,11 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 
 **`workstreams/` and `.debug/` are the only two containers, and `state.json` sits beside them.** `workstreams/` holds one folder per scope of work, `.debug/` holds what the machinery keeps and costs: its notes about each window and its logs, and `state.json` holds what the commands record that the tree cannot show. A leading dot hides `.debug/` from every reader of the workstreams, by a rule the corpus already carries. **`.debug/` holds three containers, and each has one lifetime rule — MUST.** `sessions/<session-id>/` is one folder for each Claude Code window, holding its notes (`name.json`, `window.json` for its bound workstreams, `stop.json` for the Stop baseline and `stop.<agent>.json` for each child's own, so a child and its window never write one file, `confirmed.json`, `mirror` for the mirrors already named to this window, one per line, `tags.json`, `usage-offsets.json` and `pending/`); it is swept whole, 14 days after the folder's newest write, at session start and by `debug window sweep`, and no store prunes on its own. `workspace/` is kept and holds what spans windows, `filter.json`. `telemetry/` holds `hooks.jsonl` and `usage.jsonl`; a log past 20 MB is renamed `<name>.1.jsonl`, replacing the previous one, and starts anew, a reader reads both, and `debug cost show` says the earliest time it covers. **The plugin is the only writer of `.debug/`.** The switch that starts the recording is not there: it is the `debug` node of `state.json`. Read it with `spn-devex debug cost show`, `debug hooks show`, `debug window show`, `debug window sweep`, `debug switch show|on|off` and `debug store show`. Beside them sits one file, `migrations.jsonl`: the ledger of the plugin migrations applied here, appended to only by `spn-devex plugin migration write` (`refs/devex/agent/plugins.md` § A release carries its migration, and a window applies what is pending first).
 
-**A telemetry row holds ids, times, counts and the names of things, never what was typed, and a field off its pattern is written as null** (`RULE.DEVEX.WORKSPACE.185` · MUST · skill:spn-devex/develop). Every line of `hooks.jsonl` and `usage.jsonl` is one `SPDevExWorkspaceTelemetryRow`, in the variant its `mtype` names: `TURN` (a model turn, in `usage.jsonl`, with its `model` and `tokens`), `CHECK` (a hook check's run, with `check`, `verdict`, `out` and `pluginVersion`), `COMMAND` (`call`, `exit` and `refusal`, the first line a non-zero exit printed, `null` on a zero exit), `FILE` (a file read or edited, with its `tool`, its `file` as `<repo>:<path>` and the `entry` of the change sheet it serves, never what was read or written), `TEST` (a test run, in place of its command's row, with `call`, `test` and `status`) or `PANEL` (`lens` and `verdict`). Every row holds the fourteen fields of the base: `v` (the one value `1`), `mtype`, `id`, `at`, `ms`, `session`, `agent`, then the tags `workstream`, `arc`, `part`, `skill`, `stage`, `work` and `retryOf`; the variant adds its `event`. `arc` holds `N<nnn>`, `ideate` or `follow-ups` and nothing else, and `stage` is a value of `SPDevExStageType` or `null`. A command is written as its program, group and action and its exit, never its arguments. A reader skips a row whose `v` is not `1`, and the writer moves a log whose first line has no `v` to `<name>.1.jsonl` before it appends. A send-back is a `CHECK` row whose verdict is `DENY`, and no log of its own holds it.
+**A telemetry row holds ids, times, counts and the names of things, never what was typed, and a field off its pattern is written as null** (`RULE.DEVEX.WORKSPACE.185` · MUST · skill:spn-devex/build). Every line of `hooks.jsonl` and `usage.jsonl` is one `SPDevExWorkspaceTelemetryRow`, in the variant its `mtype` names: `TURN` (a model turn, in `usage.jsonl`, with its `model` and `tokens`), `CHECK` (a hook check's run, with `check`, `verdict`, `out` and `pluginVersion`), `COMMAND` (`call`, `exit` and `refusal`, the first line a non-zero exit printed, `null` on a zero exit), `FILE` (a file read or edited, with its `tool`, its `file` as `<repo>:<path>` and the `entry` of the change sheet it serves, never what was read or written), `TEST` (a test run, in place of its command's row, with `call`, `test` and `status`) or `PANEL` (`lens` and `verdict`). Every row holds the fourteen fields of the base: `v` (the one value `1`), `mtype`, `id`, `at`, `ms`, `session`, `agent`, then the tags `workstream`, `arc`, `part`, `skill`, `stage`, `work` and `retryOf`; the variant adds its `event`. `arc` holds `N<nnn>`, `ideate` or `follow-ups` and nothing else, and `stage` is a value of `SPDevExStageType` or `null`. A command is written as its program, group and action and its exit, never its arguments. A reader skips a row whose `v` is not `1`, and the writer moves a log whose first line has no `v` to `<name>.1.jsonl` before it appends. A send-back is a `CHECK` row whose verdict is `DENY`, and no log of its own holds it.
 
 **Workspace plumbing is the agent's own to resolve, and never a card** (`RULE.DEVEX.WORKSPACE.481` · MUST · skill:spn-devex/ideate). A stale checkout, tool output left uncommitted and a stash the agent names are the agent's to fix, and it says in one line what it did. A helper never stashes: the window that coordinates does.
 
-**`.spndevex/state.json` is the one file where the workspace's commands record what they need to remember, with one node for each owner** (`RULE.DEVEX.WORKSPACE.324` · MUST · skill:spn-devex/develop). Only commands write it, and nobody edits it by hand:
+**`.spndevex/state.json` is the one file where the workspace's commands record what they need to remember, with one node for each owner** (`RULE.DEVEX.WORKSPACE.324` · MUST · skill:spn-devex/build). Only commands write it, and nobody edits it by hand:
 
 ```json
 {
@@ -356,7 +356,7 @@ When a window opens, surface what is stale — a subject untouched across sittin
 
 **A new workstream takes the next free number across all three states.** Read `backlog/`, `open/` and `closed/` together, and `lastNumber` in the `workstreams` node of `.spndevex/state.json` beside them. Take the number after the higher of the two, and never reuse one. That record is what lets a closed workstream be deleted without its number being given out again.
 
-**The `workstreams` node holds only what the folder tree cannot show** (`RULE.DEVEX.WORKSPACE.190` · MUST · skill:spn-devex/develop). Today that is one key, `lastNumber`: once a closed folder is deleted, no folder carries the highest number any more. A value the tree already shows, such as which state a workstream is in or how many arcs it has, never goes in the node, and a new key is added only with the reason the tree cannot hold it. `spnutils workspace init` and `workspace agent-sync` fold an older `workstreams/state.json` and `workstreams/.last-number` into the node, the higher number winning, and delete the old files.
+**The `workstreams` node holds only what the folder tree cannot show** (`RULE.DEVEX.WORKSPACE.190` · MUST · skill:spn-devex/build). Today that is one key, `lastNumber`: once a closed folder is deleted, no folder carries the highest number any more. A value the tree already shows, such as which state a workstream is in or how many arcs it has, never goes in the node, and a new key is added only with the reason the tree cannot hold it. `spnutils workspace init` and `workspace agent-sync` fold an older `workstreams/state.json` and `workstreams/.last-number` into the node, the higher number winning, and delete the old files.
 
 ### Which state a new workstream starts in
 
@@ -422,7 +422,7 @@ When a window opens, surface what is stale — a subject untouched across sittin
 
 **A restatement citing a chapter carries a stamp, and that stamp moves when the chapter moves.** Restatement discipline makes a rule change N declared edits: the owning document, plus every registered restatement, in one change. **The owning document changes first, and every restatement follows it** (`RULE.DEVEX.WORKSPACE.229` · MUST · check:doc-check): every reference a plugin ships restates the book, whatever it holds, so a builder edits the book, then runs `restates docs write` for a prose reference or `restates files write` for a folder restated as files. A restatement edited ahead of its source is undone by the next write from that source. Run `spn-devex restates check` to see which stamps your edit moved: it reads the path it is given, else `spn-foundation` in the workspace it runs in, and names that book on its first line. **It reports and writes nothing for a `docs` or `files` citation**, so you correct each of those `seen` values yourself once you have re-read the source and corrected any disagreement; `restates decisions write <ref>` restamps a `decisions` citation the same way, after the same re-read.
 
-**A citation names a file, a section of a file, or a whole folder** (`RULE.DEVEX.AGENT.072` · MUST · skill:spn-devex/develop). The first two answer *did this rule move*. A folder answers the one they cannot — *did the set change* — because a stamp per file reports every edit and says nothing about a file nobody cited. Use it wherever what is restated is **all of them**: the clearest case is what the plugins carry for a partner, who never gets the book, where *the book grew a shape a partner does not have* is the failure the copy exists to prevent.
+**A citation names a file, a section of a file, or a whole folder** (`RULE.DEVEX.AGENT.072` · MUST · skill:spn-devex/build). The first two answer *did this rule move*. A folder answers the one they cannot — *did the set change* — because a stamp per file reports every edit and says nothing about a file nobody cited. Use it wherever what is restated is **all of them**: the clearest case is what the plugins carry for a partner, who never gets the book, where *the book grew a shape a partner does not have* is the failure the copy exists to prevent.
 
 **Book text never cites a workstream, an arc or a card of a workspace, because work history is not a standard** (`RULE.DEVEX.WORKSPACE.484` · MUST · check:doc-check). `doc-check` flags it in the book's own pages, matching only the ids of the workspace's own workstreams.
 
@@ -609,7 +609,7 @@ One constraint decides where every common rule lives. **A product repo built on 
 
 **Common rules are carried by the plugin, never by a link into a peer repo.** Cite by name any document that must be cited across repos, and let the plugin carry the substance.
 
-**The rule reaches every file that ships inside a repository, agent instruments included** (`RULE.DEVEX.WORKSPACE.099` · MUST · skill:spn-devex/develop). A `CLAUDE.md` is walked by no validator, but it travels with its repo and is read where the siblings may be absent — so it cites by name too. The workspace's `CLAUDE.md` is generated too and names no checkout, so it needs no exception. And a repository's instruction file states what is true of that repository, never what other repositories may do.
+**The rule reaches every file that ships inside a repository, agent instruments included** (`RULE.DEVEX.WORKSPACE.099` · MUST · skill:spn-devex/build). A `CLAUDE.md` is walked by no validator, but it travels with its repo and is read where the siblings may be absent — so it cites by name too. The workspace's `CLAUDE.md` is generated too and names no checkout, so it needs no exception. And a repository's instruction file states what is true of that repository, never what other repositories may do.
 
 ## Skills are what a consumer acts on; the book is why
 

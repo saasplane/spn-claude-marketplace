@@ -7,11 +7,11 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "32ed2d95"
+      "seen": "21f019f6"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/",
-      "seen": "63ed65d6"
+      "seen": "05f28dfc"
     }
   ]
 }
@@ -28,12 +28,12 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 **You do not draft every page and present them.** Each page is a gate: you write one, the person reviews it, and only then do you go on. Read the industry brief first (`brief`); if none exists, run `brief` before the first page.
 
 1. **Purpose** — the words, the vision, the goals named, the outcomes (`purpose.md`; `brief` owns the research, you write what the partner agrees).
-2. **People** — the industry, each audience and its jobs, the deciders of each area (`people.md`).
+2. **People** — the industry, each audience and its jobs, the deciders seated per function in the organization model (`people.md`).
 3. **Domains** — the domain map: each domain, the records it owns and the doors between (`RULE.SUPPORT.PRODUCT.010`). Start it from an idea, a reference read whole or a migration (`RULE.SUPPORT.PRODUCT.011`); each record has one owning domain (`RULE.SUPPORT.PRODUCT.012`).
 4. **Journeys** — one journey for one audience naming its surfaces (`RULE.SUPPORT.PRODUCT.013`); each step reaches a behaviour row (`RULE.SUPPORT.PRODUCT.014`).
 5. **Requirements** — the original words kept beside the planned rows they became (`RULE.SUPPORT.PRODUCT.015`), and what counts as accepted, stated by the product (`RULE.SUPPORT.PRODUCT.016`).
 6. **Design** — a screen new or changed is designed first (`RULE.SUPPORT.PRODUCT.017`, `RULE.SUPPORT.PRODUCT.018`); the drawing itself is the surface plugin's `design` skill.
-7. **Goals** — each names a measure by Analytics' word and a target (`RULE.SUPPORT.PRODUCT.020`).
+7. **Goals** — each a bet that names its measures by Analytics' word and a wrong-if, with a target only where a number is held (`RULE.SUPPORT.PRODUCT.020`, `RULE.SUPPORT.PRODUCT.033`).
 
 ## Where it is written
 
@@ -46,7 +46,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 - **Never decide for the partner.** Propose with the reason; a choice the book does not make is asked, and written as not decided yet until answered.
 - **Never retype brand, legal or contact facts** (`RULE.SUPPORT.PRODUCT.006`); read them from the org's node.
 - **Never define a measure inside a goal** (`RULE.SUPPORT.PRODUCT.021`).
-- **Never call a page approved.** Approval is `review`'s, by the deciders the area names.
+- **Never call a page approved.** Approval is `review`'s, by the deciders the organization model seats for the area.
 - **Never name a past organization or product**; describe its shape.
 
 ## The rules this step holds
@@ -77,3 +77,5 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 - **A bet is not graded, and a page holds no number in its prose** (`RULE.SUPPORT.PRODUCT.034` · MUST · skill:spn-product/shape)
 - **A repository belongs to the product that builds it, and any other product uses it by installing it** (`RULE.SUPPORT.PRODUCT.036` · MUST · skill:spn-product/shape)
 - **A team, a function and a domain are separate things, and none stands in for another** (`RULE.SUPPORT.PRODUCT.037` · MUST · skill:spn-product/shape)
+- **An app is designed whole before any of its pages is built: its menus, the page each entry opens, and the links it answers. The team reviews that design on the app's Surface content site before the build.** (`RULE.SUPPORT.PRODUCT.040` · MUST · skill:spn-product/shape)
+- **Each step of a journey names the page key it lands on, such as `IAM_WEB_PAGES.PRINCIPAL_LIST`.** (`RULE.SUPPORT.PRODUCT.041` · MUST · skill:spn-product/shape)

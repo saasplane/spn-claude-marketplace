@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/03-apps/01-shape.md",
-      "seen": "5cc14549"
+      "seen": "73a76f30"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/01-shape/",
-      "seen": "c2ed0974"
+      "seen": "faf0f9db"
     }
   ]
 }
@@ -34,9 +34,9 @@ Before you touch a node's folders, find its kind. A node declares one fact about
 | Util | — | a function that takes input and gives output, needing only its input and the app's global object in order to run |
 | App-owned module | — | a module living inside an application's own folder instead of as its own project, carrying the same kind, layers and documents as the packaged form |
 
-## The ten kinds
+## The eleven kinds
 
-When you scaffold or classify a node, you pick exactly one of ten kinds — one family paired with one runtime. The set is closed: you never add, rename or drop one from inside a stack, and you grow it only by writing a decision-register entry that names a genuine new combination. If the stack you are working in covers fewer runtimes, expect fewer kinds available to you there — that is coverage, never a second vocabulary you have to reconcile.
+When you scaffold or classify a node, you pick exactly one of eleven kinds — one family paired with one runtime. The set is closed: you never add, rename or drop one from inside a stack, and you grow it only by writing a decision-register entry that names a genuine new combination. If the stack you are working in covers fewer runtimes, expect fewer kinds available to you there — that is coverage, never a second vocabulary you have to reconcile.
 
 | Kind | Family · runtime | What it is for | Name pattern |
 | --- | --- | --- | --- |
@@ -44,6 +44,7 @@ When you scaffold or classify a node, you pick exactly one of ten kinds — one 
 | `SUPPORT_UNIVERSAL` | SUPPORT · universal | a domain-free capability that needs nothing a single runtime alone provides | `support{-usecase}-{stack}` |
 | `SUPPORT_SERVER` | SUPPORT · server | a domain-free capability, server-only | `support-server{-usecase}-{stack}` |
 | `SUPPORT_WEB` | SUPPORT · web | a domain-free capability, browser-only | `support-web{-usecase}-{stack}` |
+| `MODULE_UNIVERSAL` | MODULE · universal | one business domain's contract, packaged on its own so a service, a web app and a client load it without any implementation | `module-contract-{mnemonic}-{stack}` |
 | `MODULE_SERVER` | MODULE · server | one business domain, packaged so more than one application can reuse it | `module-server-{mnemonic}-{stack}` |
 | `MODULE_WEB` | MODULE · web | the same domain's UI, packaged the same way | `module-web-{mnemonic}-{stack}` |
 | `APP_SERVER` | APP · server | a deployable backend service | `service-{usecase}-{stack}` |
@@ -147,7 +148,7 @@ Check each level on its own — folders are what is standardized, never the file
 
 ### Kind-fixed skeletons versus a library's own groups
 
-Kinds divide in two by how you decide their `src/` interior. Where the **layer model fixes the folder set** (`MODULE_SERVER`, `MODULE_WEB`, `APP_SERVER`, `APP_WEB`, `APP_UTILITY`, `CLIENT_API`), every node of the kind gets the same folders — start a new node from the scaffold's own tree, and treat a scaffold asset as bound by its kind's rules exactly as a built node is. Scaffold a `MODULE_SERVER` with `contract/{states,validators,services,methods}`, `app/{entities,repositories,services,support,utils}`, `entry/api/controllers`, `migrations/` with a `support/` folder beside its migration files, its second door, and a `tests/` folder per tier it owes. The second door is two folders: `src/remote/`, which holds what another service takes to call the module's contract, and `remote/` at the root, which is the door's own entry. Scaffold a `MODULE_WEB` with only `entry/ui/{components,hooks,pages,utils}` — **the browser is a transport, so you put a web module's surface under an entry** (`RULE.SUPPORT.APPS.031` · MUST · skill:spn-apps/implement). Give `APP_SERVER` and `APP_WEB` the same `modules/` folder at the source root, and add `public/`, `src/assets/styles/` for its stylesheets, and a component harness for the web kind. Build `APP_UTILITY` like a module, entering it only through `entry/cli/`. Scaffold `CLIENT_API` like any package, and leave its `src/` empty until you generate the client into it.
+Kinds divide in two by how you decide their `src/` interior. Where the **layer model fixes the folder set** (`MODULE_UNIVERSAL`, `MODULE_SERVER`, `MODULE_WEB`, `APP_SERVER`, `APP_WEB`, `APP_UTILITY`, `CLIENT_API`), every node of the kind gets the same folders — start a new node from the scaffold's own tree, and treat a scaffold asset as bound by its kind's rules exactly as a built node is. Scaffold a `MODULE_SERVER` with `contract/{states,validators,services,methods}`, `app/{entities,repositories,services,support,utils}`, `entry/api/controllers`, `migrations/` with a `support/` folder beside its migration files, its second door, and a `tests/` folder per tier it owes. The second door is two folders: `src/remote/`, which holds what another service takes to call the module's contract, and `remote/` at the root, which is the door's own entry. Scaffold a `MODULE_WEB` with only `entry/ui/{components,hooks,pages,utils}` — **the browser is a transport, so you put a web module's surface under an entry** (`RULE.SUPPORT.APPS.031` · MUST · skill:spn-apps/implement). Give `APP_SERVER` and `APP_WEB` the same `modules/` folder at the source root, and add `public/`, `src/assets/styles/` for its stylesheets, and a component harness for the web kind. Build `APP_UTILITY` like a module, entering it only through `entry/cli/`. Scaffold `CLIENT_API` like any package, and leave its `src/` empty until you generate the client into it.
 
 Where the rule is instead **one folder per group** (`TOOLCHAIN`, `SUPPORT_*`), the groups belong to the package and you grow them as it grows — a `TOOLCHAIN` publishes one folder per configuration area (`eslint/`, `jest/`, `vite/`, …) and no barrel at all; a `SUPPORT_*` library publishes one folder per capability it offers (`cache/`, `queue/`, `auth/`, …). Read each tree you find here as an example rather than a standard — the groups are the library's own to name.
 
@@ -208,8 +209,9 @@ Hold a web module to these rules when you write or review one. A rule marked pro
 | A partner places a SaaS Plane container by mounting one small provider beside the design system's context. It has no router, no layout and no sign-in screen | `RULE.SUPPORT.APPS.199` | decided |
 | The provider finds the signed-in person itself, keeps the answer fresh, and tells its containers when nobody is signed in | `RULE.SUPPORT.APPS.200` | decided |
 | A page, a container and a hook reach a service through that service's client. A second service means a second client | `RULE.SUPPORT.APPS.201` | decided |
-| A web module declares one route name beside its code, and each route says whether it is a page of work or a page of setup. A page of work is at `/<name>/<rest>`, and a page of setup is at `/settings/<name>/<rest>` | `RULE.SUPPORT.APPS.204` | decided |
-| A route names the surface category its page serves, an app may replace it by its key, and the app's router wraps each category's group once in `DSPageCategory` | `RULE.SUPPORT.APPS.270` | decided |
+| An app picks one base for each module it mounts, and every page of the module stands under it | `RULE.SUPPORT.APPS.204` | decided |
+| The app's router wraps each category's group of rows once in `DSPageCategory`, and no page or module names a category | `RULE.SUPPORT.APPS.270` | decided |
+| A module's contract is a package of its own, of the kind `MODULE_UNIVERSAL`, and holds no function | `RULE.SUPPORT.APPS.304` · `RULE.SUPPORT.APPS.305` | decided |
 
 Four choices beside the provider are proposed: it stands outside the design system's app root, it is not handed the service's client, a container shows its denied state when nobody is signed in, and the provider tells the app once that a sign-in is needed. On a page of groups and their items, the swap of the items for the groups changes the address (`RULE.SUPPORT.SURFACE.079` · MUST · skill:spn-surface/design).
 

@@ -25,7 +25,7 @@ const ok = (label, condition, detail = "") => {
 
 console.log("=== the tiers each kind owes");
 
-ok("the ladder is the book's five, in its order", JSON.stringify(TIERS) === JSON.stringify(["UNIT", "INTEGRATION", "CONTRACT", "COMPONENT", "JOURNEY"]));
+ok("the ladder is the book's six, in its order", JSON.stringify(TIERS) === JSON.stringify(["UNIT", "INTEGRATION", "CONTRACT", "COMPONENT", "JOURNEY", "PACKAGE"]));
 ok("every owed tier is a rung of the ladder", Object.values(OWED_TIERS).flat().every((tier) => TIERS.includes(tier)));
 
 // The four cells RULE.SUPPORT.APPS.135 settled, held to the book's table whether or not a toolchain sits beside this checkout.

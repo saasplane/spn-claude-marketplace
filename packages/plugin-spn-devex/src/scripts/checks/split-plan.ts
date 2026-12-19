@@ -1303,7 +1303,7 @@ export function gateClose(payload: Payload): Verdict {
     }
 
     // The rows pass here; what the work was for is the last thing the gate asks.
-    // WHAT THE WORK WAS FOR (RULE.DEVEX.WORKSPACE.624): a workstream kept as data closes only with its stream, and a BUILD with a product and a bet.
+    // WHAT THE WORK WAS FOR (RULE.DEVEX.WORKSPACE.624): a workstream kept as data closes only with its KPIs or a `noKpi`, a catalogue code, and the developer's words for a change after DECIDED.
     const unsaid = !empty.length && !stopped.length && !running.length && !held.length && source && isDir(join(source, ARCS)) ? closeValueFindings(source) : [];
     if (unsaid.length)
       return { note: `Close gate — \`${subject}\` ${unsaid.join(" · ")}.`, deny: `Denied: \`${subject}\` ${unsaid.join(" · ")}.` };

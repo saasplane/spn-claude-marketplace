@@ -7,8 +7,10 @@
 
 /** The tiers each kind owes — a floor, never a ceiling. A kind absent here owes nothing this tool can name. */
 export const OWED_TIERS: Readonly<Record<string, readonly string[]>> = Object.freeze({
-  TOOLCHAIN: ["UNIT"],
+  // PACKAGE is the release-only tier: a node made the way a consumer makes one, built against the packages as released.
+  TOOLCHAIN: ["UNIT", "PACKAGE"],
   SUPPORT_UNIVERSAL: ["UNIT"],
+  MODULE_UNIVERSAL: ["UNIT"],
   // INTEGRATION is carried where the package fronts a resource, and the kind does not owe it.
   SUPPORT_SERVER: ["UNIT"],
   SUPPORT_WEB: ["UNIT", "COMPONENT"],
@@ -17,13 +19,13 @@ export const OWED_TIERS: Readonly<Record<string, readonly string[]>> = Object.fr
   // No JOURNEY: a journey is a person at a screen, and an APP_SERVER deploys none.
   APP_SERVER: ["CONTRACT"],
   APP_WEB: ["JOURNEY", "COMPONENT"],
-  APP_UTILITY: ["UNIT", "INTEGRATION"],
+  APP_UTILITY: ["UNIT", "INTEGRATION", "PACKAGE"],
   // Its live-service suite is its service's contract tier, in `tests/contract/`, and reports under that name.
   CLIENT_API: ["CONTRACT"],
 });
 
 /** The tier ladder, in the book's order. A measurement lists tiers in this order. */
-export const TIERS = Object.freeze(["UNIT", "INTEGRATION", "CONTRACT", "COMPONENT", "JOURNEY"]);
+export const TIERS = Object.freeze(["UNIT", "INTEGRATION", "CONTRACT", "COMPONENT", "JOURNEY", "PACKAGE"]);
 
 /** What a kind owes, or nothing for a kind this table does not name. */
 export const owedBy = (kind: string | null): readonly string[] => (kind === null ? [] : OWED_TIERS[kind] ?? []);

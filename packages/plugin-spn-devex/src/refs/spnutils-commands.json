@@ -294,6 +294,26 @@
       "signature": "spnutils workspace clock set [options]"
     },
     {
+      "command": "workspace env comment",
+      "signature": "spnutils workspace env comment [options] <key>"
+    },
+    {
+      "command": "workspace env copy",
+      "signature": "spnutils workspace env copy [options] <from> <to>"
+    },
+    {
+      "command": "workspace env delete",
+      "signature": "spnutils workspace env delete [options] <key>"
+    },
+    {
+      "command": "workspace env layout",
+      "signature": "spnutils workspace env layout [options]"
+    },
+    {
+      "command": "workspace env order",
+      "signature": "spnutils workspace env order [options]"
+    },
+    {
       "command": "workspace env rename",
       "signature": "spnutils workspace env rename [options] <old> <new>"
     },
@@ -304,6 +324,10 @@
     {
       "command": "workspace env show",
       "signature": "spnutils workspace env show [options]"
+    },
+    {
+      "command": "workspace env uncomment",
+      "signature": "spnutils workspace env uncomment [options] <key>"
     },
     {
       "command": "workspace init",

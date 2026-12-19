@@ -7,11 +7,11 @@ description: Ideate stage - read a product's shape back against the book before 
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "32ed2d95"
+      "seen": "21f019f6"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/09-ships/",
-      "seen": "80f54f53"
+      "seen": "32ddea38"
     }
   ]
 }
@@ -21,7 +21,7 @@ description: Ideate stage - read a product's shape back against the book before 
 
 **Read `refs/devex/workspace/workstream.md` (spn-devex) before acting,** then `refs/support/product/ships.md` and the ref of each page you read back. The review is the last part of Ideate.
 
-**Build starts from approved pages, and never from a page still being written** (`RULE.SUPPORT.PRODUCT.024` · MUST · skill:spn-product/review). **A page is reviewed in the workspace repository by the deciders its area names** (`RULE.SUPPORT.PRODUCT.025`), and **a decision reaches its register by pull request** (`RULE.SUPPORT.PRODUCT.009`). **Only an approved design tree enters the build** (`RULE.SUPPORT.PRODUCT.019`).
+**Build starts from approved pages, and never from a page still being written** (`RULE.SUPPORT.PRODUCT.024` · MUST · skill:spn-product/review). **A page is reviewed in the workspace repository by the deciders the organization model seats for its area** (`RULE.SUPPORT.PRODUCT.025`), and **a decision reaches its register by pull request** (`RULE.SUPPORT.PRODUCT.009`). **Only an approved design tree enters the build** (`RULE.SUPPORT.PRODUCT.019`).
 
 ## What you read, page by page
 
@@ -30,12 +30,12 @@ Read each page against the ref that states it, and report a finding only where a
 | Page | Check |
 | --- | --- |
 | purpose | title, description and statement in the owners' words; vision, goals, outcomes; brand, legal and contact facts read, not retyped; industry facts carry a source and a date |
-| people | industry, each audience and its jobs; deciders by GitHub login per area |
+| people | industry, each audience and its jobs; deciders by GitHub login, seated per function in the organization model |
 | domains | each record has one owning domain; others reach it through a door |
 | journeys | one audience each; surfaces named; each step reaches a behaviour row |
 | requirements | original words beside the planned rows; acceptance stated by the product |
 | design | each new or changed screen has an approved tree |
-| goals | each names a measure by Analytics' word and a target; none defines a measure |
+| goals | each is a bet naming its measures by Analytics' word, which way each is better and a wrong-if; a target only where a number is held; none defines a measure |
 | repository | the starting files are there; the pages sit in the workspace repository and no code repository holds a purpose |
 
 Every decision is written at one page and cited elsewhere: a decision repeated on two pages is a finding (`RULE.SUPPORT.PRODUCT.003`).

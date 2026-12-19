@@ -3,16 +3,16 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-      "seen": "49daacf1"
+      "seen": "917a307c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "21d5f0db"
+      "seen": "e4e2e4e2"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "section": "`infra` — the estate",
-      "seen": "b01d41d0"
+      "seen": "3391afe5"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -37,8 +37,8 @@
 
 # spnutils — What the Command Surface Gives You
 
-**Source of truth:** the foundation's `02-constructs/01-devex/03-utils/01-spnutils.md` for why the
-CLI exists and what it may never be asked to do, and `04-capabilities/01-devex/03-utils/01-spnutils/01-utils.md`
+**Source of truth:** the foundation's `02-constructs/01-devex/04-utils/01-spnutils.md` for why the
+CLI exists and what it may never be asked to do, and `04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md`
 for every command's own signature. Where this ref and those disagree, the book wins and this file is
 rewritten.
 
@@ -118,7 +118,7 @@ zone or a malformed hour with nothing written. The plugin's hooks read the node 
 an afternoon, and the time of your last message is never kept there.
 
 **`spnutils workspace init [name]` takes the workspace's name as its one argument, and a name is given
-once** (`RULE.DEVEX.WORKSPACE.324` · MUST · skill:spn-devex/develop). The name is positional, written to the `workspace` node, and is
+once** (`RULE.DEVEX.WORKSPACE.324` · MUST · skill:spn-devex/build). The name is positional, written to the `workspace` node, and is
 lower-case letters, digits and hyphens, starting with a letter, at most 40 characters. A partner runs
 init before opening a window, so they type it themselves. Init meets four cases:
 
@@ -150,7 +150,7 @@ plugin, not `spnutils`, writes the rows: the recording switch, the row's shape, 
 forward are `RULE.DEVEX.WORKSPACE.185`, in the workspace construct. `spn-devex debug hooks show` prints the
 time per check and per event, and `spn-devex debug cost show` prints the tokens spent per workstream, per
 arc and per part from the usage rows, which count each reply once, keyed by the message id. A window's cost
-is read from this telemetry and never from a transcript (`RULE.DEVEX.AGENT.082` · MUST · skill:spn-devex/develop).
+is read from this telemetry and never from a transcript (`RULE.DEVEX.AGENT.082` · MUST · skill:spn-devex/build).
 
 **Workspace plumbing is the agent's own to resolve, and never a card** (`RULE.DEVEX.WORKSPACE.481` · MUST ·
 skill:spn-devex/ideate). A stale checkout, tool output left uncommitted and a stash the agent names are the
@@ -223,7 +223,7 @@ Layer nouns are the vocabulary: `organization` · `platform` · `environment` ·
 whole-estate command**, because *all layers* of an unstated subject is a context nothing can resolve.
 
 **A command names its platform as an argument, always and first — never through the environment**
-(`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/develop). Every platform-scoped command takes `<spc>` straight after its verb:
+(`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build). Every platform-scoped command takes `<spc>` straight after its verb:
 `infra platform <verb> <spc>`, `infra environment <verb> <spc> <env>`, and the same for `config`,
 `show`, `logs`, `web` and `domain register`. The organization layer takes none, because a repository
 has at most one organization. In an apps repository the `<spc>` is checked against the
@@ -258,7 +258,7 @@ never exists.
 **A mutation is reviewable or it does not exist.** Pins bump by editing a manifest — the one-line
 diff is the whole review. A second stack changes no command: the groups are the platform's
 vocabulary, stack adapters are its realizations. Only `apps` dispatches through a stack's adapter;
-`workspace`, `repo` and `infra` are the same commands in every stack (`RULE.DEVEX.UTILS.004` · MUST · skill:spn-devex/develop).
+`workspace`, `repo` and `infra` are the same commands in every stack (`RULE.DEVEX.UTILS.004` · MUST · skill:spn-devex/build).
 
 ## The saasplane env — `~/.spnenv`
 
@@ -338,7 +338,7 @@ line that names the `spnutils` command that makes it, and a hook says nothing: t
 `spnutils workspace init`; `docs look` does not stop, prints that the browser profile is missing and names
 `spnutils infra organization up --apply`; the stop event stays silent.
 
-**The tool's home folder is the tool's own** (`RULE.DEVEX.UTILS.075` · MUST · skill:spn-devex/develop). A developer and an agent are
+**The tool's home folder is the tool's own** (`RULE.DEVEX.UTILS.075` · MUST · skill:spn-devex/build). A developer and an agent are
 never asked to add or change a file in `~/.saasplane`. What the tool needs from outside is taken in by a
 command, which checks the file and copies it into place, so a file is prepared elsewhere and never left
 in the folder by hand. A file written for a person to pick up goes the other way, into the desk,

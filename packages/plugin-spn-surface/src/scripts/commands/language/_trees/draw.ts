@@ -23,7 +23,7 @@ export type Catalogue = { version: string; outline: { groups?: Array<{ code: str
 export type PartKinds = { isPickAll?: boolean; pick?: Array<string | { code: string }>; customize?: unknown[]; add?: unknown[]; notUsed?: Array<string | { code: string }> };
 export type PartSetting = { source?: string; why?: string; values?: unknown; kinds?: PartKinds | null };
 export type Spec = { name: string; shared?: Record<string, Record<string, unknown>>; categories: Record<string, Record<string, PartSetting>> };
-export type Options = { indexShell: string; language: string; catalogue: Catalogue; spec: Spec; out: string; template: string; ds: string; theme: ThemeChoice; assets: string | null; place: string; only: string | null; log: (line: string) => void; samples: unknown; languageFolder: string | null; assetFile?: AssetFile; data?: LanguageData | null };
+export type Options = { indexShell: string; language: string; catalogue: Catalogue; spec: Spec; out: string; template: string; ds: string; theme: ThemeChoice; assets: string | null; place: string; only: string | null; log: (line: string) => void; words?: unknown; languageFolder: string | null; assetFile?: AssetFile; data?: LanguageData | null };
 
 const PARTS = ["LAYOUTS", "PAGES", "CONTAINERS", "WIDGETS"] as const;
 const ALL_PARTS = ["OVERVIEW", ...PARTS, "THEME", "MEDIA", "MOTION", "WORDS", "BRAND", "DRAWING", "VOICE", "DATA"];
@@ -72,11 +72,11 @@ export function pagesOf(options: Options): Array<Page & { family: string }> {
   return options.only ? out.filter((page) => page.file.includes(options.only as string)) : out;
 }
 
-const wrapperOf = (page: Page & { family: string }, children: Tree[], layout = page.layout): Tree =>
+export const wrapperOf = (page: Page & { family: string }, children: Tree[], layout = page.layout): Tree =>
   page.family === "site" ? wrapSite(BRIEFS[page.category] ?? BRIEFS.MARKETING, { ...page, layout }, children) : appLayout(APP_WORDS[page.category] ?? APP_WORDS.DASHBOARD, layout, children);
 
 /** The whole screens a page draws: its cases, or the page itself as its one screen. */
-const screensOf = (page: Page): PageCase[] => page.cases ?? [{ code: "DEFAULT", title: page.title, entries: page.entries, layout: page.layout }];
+export const screensOf = (page: Page): PageCase[] => page.cases ?? [{ code: "DEFAULT", title: page.title, entries: page.entries, layout: page.layout }];
 
 /** The surface category a page is drawn in: its own, and Marketing for the Shared pages, which every category takes. */
 const drawnIn = (page: Page): string => (page.category === "SHARED" ? "MARKETING" : page.category);
@@ -125,7 +125,7 @@ export const titleOf = (segment: string): string => {
 };
 
 /** The words an app sample was written with, said again in the language's own: the product's name and the person who is signed in. */
-function localize<T>(node: T, from: Array<[string, string]>): T {
+export function localize<T>(node: T, from: Array<[string, string]>): T {
   if (typeof node === "string") return from.reduce((text, [a, b]) => (b ? text.split(a).join(b) : text), node as string) as T;
   if (Array.isArray(node)) return node.map((one) => localize(one, from)) as T;
   if (node && typeof node === "object") return Object.fromEntries(Object.entries(node as Record<string, unknown>).map(([key, value]) => [key, localize(value, from)])) as T;
@@ -135,7 +135,7 @@ function localize<T>(node: T, from: Array<[string, string]>): T {
 export function run(options: Options): { pages: number; entries: number; planned: number; byCategory: Record<string, Record<string, number>>; files: string[] } {
   setDs(options.ds);
   setMedia(options.language, options.languageFolder, options.data ?? null);
-  useWords(options.samples);
+  useWords(options.words ?? null);
   const pages = pagesOf(options);
   const name = options.spec.name.charAt(0).toUpperCase() + options.spec.name.slice(1);
   if (!pages.length) throw new Error("the language serves no page the catalogue draws.");

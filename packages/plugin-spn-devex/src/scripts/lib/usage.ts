@@ -27,6 +27,7 @@ import {
   SPDevExWorkspaceTelemetryVersionType, SPDevExStageType, SPDevExWorkstreamWorkType, held, known, stageOf, workHead,
 } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 import { workstreamPrefixSource } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { windowSet } from "./window.ts";
 
 export const USAGE_LOG = "usage.jsonl";
 const OFFSETS = "usage-offsets.json";
@@ -133,6 +134,14 @@ export function recordUsage(root: string | null, facts: Facts, transcript: strin
     let tags: { workstream: string | null; arc: string | null; part: string | null; skill: string | null; stage?: string | null } =
       { workstream: facts.workstream ?? null, arc: facts.arc ?? null, part: facts.part ?? null, skill: facts.skill ?? null };
     try { tags = carryTags(root, facts); } catch { /* the call's own tags stand */ }
+    // A HELPER'S TURN BELONGS TO THE WINDOW THAT LAUNCHED IT: a helper shares its window's session id, so with no workstream of its own it takes the
+    // workstream and arc the window carries (its `main` tags), else the one workstream the window is bound to, the way a STOP line does.
+    if (facts.agent && !tags.workstream) {
+      let main: { workstream?: string | null; arc?: string | null; stage?: string | null } | undefined;
+      try { main = (JSON.parse(readFileSync(join(sessionDir(root, session), "tags.json"), "utf8")) ?? {}).main; } catch { main = undefined; }
+      if (main?.workstream) tags = { ...tags, workstream: main.workstream, arc: tags.arc ?? main.arc ?? null, stage: tags.stage ?? main.stage ?? null };
+      else { const bound = [...windowSet(root, session)]; if (bound.length === 1) tags = { ...tags, workstream: bound[0] }; }
+    }
     const part = held(tags.part, PART_PATTERN);
     const event = facts.agent ? SPDevExWorkspaceTelemetryEventType.SUBAGENT_STOP : SPDevExWorkspaceTelemetryEventType.STOP;
     const skill = known(SPDevExAgentSkillType, tags.skill);

@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/05-standards-names.md",
-      "seen": "cffa5627"
+      "seen": "0dc8eeee"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/05-standards-names/",
-      "seen": "ae78e069"
+      "seen": "ae543006"
     }
   ]
 }
@@ -17,7 +17,7 @@
 
 Source of truth: the foundation's Names construct (`docs/02-constructs/02-support/02-surface/05-standards-names.md`) and its capability chapters (`docs/04-capabilities/02-support/02-surface/05-standards-names/`). Names is the fifth of sixteen Surface constructs, and the last of the Standards group — what every surface owes, and the catalogue of what can exist.
 
-> **Built.** `@saasplane/support-web-ds-ts` carries the names `DSFeatureGridSectionContainer`, `DSDataTablePanelContainer`, `IDSGrid`, `IDSFrameSurface`, `DSBoxPartType` and the props `surface`, `section`, `panel`, `heading` and `grid` from support 5.22.0, and the library is owed.
+> **Built.** `@saasplane/support-web-ds-ts` carries the names `DSFeatureGridSectionContainer`, `DSDataTablePanelContainer`, `IDSGrid`, `IDSBoxLook`, `SPSurfaceBoxPartType` and the props `look`, `section`, `panel`, `heading` and `grid` from support 5.22.0, and the library is owed.
 
 Read this before you name a new block, a new prop or a new layer of the design system, or before you change a block of the design system. It runs from the rule that keeps a name from drifting, to the three shared prop names, to the two sizes, to the six layers and the suffix that says where a unit is placed, to the names the surface domain sets for itself, to the kinds of prop and the states a design and its code share.
 
@@ -44,11 +44,11 @@ One name is used in the book, in the design library and in every stack. The book
 
 | Name | Means | Values | Vocabulary |
 | --- | --- | --- | --- |
-| `variant` | the surface treatment, by its strength | `SOLID` · `QUIET` · `SUBTLE` · `SUBTLE_OUTLINE` · `OUTLINE` · `OUTLINE_DASHED` · `GHOST` · `LINK` | `DSVariantType` |
-| `color` | the hue | `DEFAULT` · `CUSTOM` · `PRIMARY` · `INFO` · `SUCCESS` · `WARNING` · `ERROR` | `DSColorType` |
-| `size` | the density step, read smallest to largest | `XS` · `SM` · `MD` · `LG` · `XL` | `DSSizeType` |
+| `variant` | the surface treatment, by its strength | `SOLID` · `QUIET` · `SUBTLE` · `SUBTLE_OUTLINE` · `OUTLINE` · `OUTLINE_DASHED` · `GHOST` · `LINK` | `SPSurfaceLookVariantType` |
+| `color` | the hue | `DEFAULT` · `CUSTOM` · `PRIMARY` · `INFO` · `SUCCESS` · `WARNING` · `ERROR` | `SPSurfaceColorType` |
+| `size` | the density step, read smallest to largest | `XS` · `SM` · `MD` · `LG` · `XL` | `SPSurfaceSizeType` |
 
-The density step is the one of these lists a theme also names, so the contract states it once, for the theme, as `SPSurfaceSizeType`; a theme sets the app's default size and the depth of a raised surface from it, a block's own `size` still wins, and the design system re-exports the list as `DSSizeType`, so the two lists are one.
+The density step is the one of these lists a theme also names, so the contract states it once, for the theme, as `SPSurfaceSizeType`; a theme sets the app's default size and the depth of a raised surface from it, a block's own `size` still wins, and the design system re-exports the list as `SPSurfaceSizeType`, so the two lists are one.
 
 **The five values of `size` are read smallest to largest, `XS` to `XL`, wherever they are listed** — in the book, in the design library and in every stack — **and `SM` is the default size a theme sets**; a block told no size takes it. `color` has no order, because a hue is no scale. **The values of `variant` are named by their strength, as the tones are, and read from the strongest to the faintest** (`RULE.SUPPORT.SURFACE.154` · MUST · skill:spn-surface/design): `SOLID` the hue's full colour, `QUIET` a medium tint, `SUBTLE` a light tint with no edge, `SUBTLE_OUTLINE` the light tint with a line, `OUTLINE` a line and no fill, `GHOST` no fill until the pointer, `LINK` text alone. Every variant of every hue keeps its text at 4.5 to 1, at rest and under the pointer; the line of an outline is a decoration, not held to 3 to 1. `architecture-core.md` gives the shades.
 
@@ -60,7 +60,7 @@ Keep each of the three names for its one meaning, on every block — a block tak
 
 The design system has two sizes, and each means one thing (`RULE.SUPPORT.SURFACE.100` · MUST · skill:spn-surface/design). A person operates a control, so its height follows the density of the place it stands in. A picture is only shown, so a page chooses how large it is drawn.
 
-| What is compared | `size` | `scaleSize`, with the vocabulary `DSScaleSizeType` |
+| What is compared | `size` | `scaleSize`, with the vocabulary `SPSurfaceSizeScaleType` |
 | --- | --- | --- |
 | What it says | how dense a control is | how large a thing that is shown is drawn |
 | Its steps | `XS` to `XL` | `XXS` · `XS` · `SM` · `MD` · `LG` · `XL` · `XXL` · `XXL2` · `XXL3` · `XXL4` · `XXL5` |
@@ -76,7 +76,7 @@ The design system has two sizes, and each means one thing (`RULE.SUPPORT.SURFACE
 
 ### Names with a rule of their own
 
-A few names carry their own rule rather than the shared three: use `bordered` for a border a block draws around itself, and `rounded` for the corners of its frame. `raised` stays with the container, the card, the feature and the row of tabs (`DSTabs`, with no default): a key of `surface` on the first three, and a prop on the tabs. A container and a card take `raised`, `bordered` and `rounded` as the keys of their `surface`, and a table and a code view take `bordered` and `rounded` as props of their own. `rounded` is a key of `surface` on `DSCard` and a prop on `DSTable` and `DSCodeBlockView`; `RULE.SUPPORT.SURFACE.215` still gives the tabs no default and no card look. An unset `bordered` reads the frame setting of a `flush` part above it, and only on a block that frames a part of a page — the table, the code block, the accordions and the empty state. The data table and the list take no `bordered`, because neither draws a border on any page. A field, a menubar and an avatar read their own default, because their border is the control's own chrome. Use `flush` on a part of a container for a part that draws no inset — it is yes or no, and no when it is not set. Use `sticky` on the footer of a container for a footer that stays at the bottom of the screen while its panel is on screen — it is yes or no, and no when it is not set. A part of a card takes `flush` too, for a part that draws no padding of its own, so that its content reaches the edge of the card. `DSTable` takes `hoverable`, yes or no, for whether a body row takes the table's row-hover fill under the pointer. A selected row, and a row that holds an open menu, keep their fill whichever way it is set. `DSTable`, and the table layout config of `DSDataTable`, take `striped`, yes or no, for whether the rows take alternating fills. Where `hoverable` or `striped` is not given, it takes the value of the theme's `table`: stripes and no hover by default. A prop that is a trait that is on or off takes an adjective, so the name is `hoverable`.
+A few names carry their own rule rather than the shared three: use `bordered` for a border a block draws around itself, and `rounded` for the corners of its frame. `raised` stays with the container, the card, the feature and the row of tabs (`DSTabs`, with no default): a key of `look` on the first three, and a prop on the tabs. A container and a card take `raised`, `bordered` and `rounded` as the keys of their `look`, and a table and a code view take `bordered` and `rounded` as props of their own. `rounded` is a key of `look` on `DSCard` and a prop on `DSTable` and `DSCodeBlockView`; `RULE.SUPPORT.SURFACE.215` still gives the tabs no default and no card look. An unset `bordered` reads the frame setting of a `flush` part above it, and only on a block that frames a part of a page — the table, the code block, the accordions and the empty state. The data table and the list take no `bordered`, because neither draws a border on any page. A field, a menubar and an avatar read their own default, because their border is the control's own chrome. Use `flush` on a part of a container for a part that draws no inset — it is yes or no, and no when it is not set. Use `sticky` on the footer of a container for a footer that stays at the bottom of the screen while its panel is on screen — it is yes or no, and no when it is not set. A part of a card takes `flush` too, for a part that draws no padding of its own, so that its content reaches the edge of the card. `DSTable` takes `hoverable`, yes or no, for whether a body row takes the table's row-hover fill under the pointer. A selected row, and a row that holds an open menu, keep their fill whichever way it is set. `DSTable`, and the table layout config of `DSDataTable`, take `striped`, yes or no, for whether the rows take alternating fills. Where `hoverable` or `striped` is not given, it takes the value of the theme's `table`: stripes and no hover by default. A prop that is a trait that is on or off takes an adjective, so the name is `hoverable`.
 
 A word keeps one meaning in the whole design system. So `shape` always means an outline: the one a picture is cut to, or the one a mark stands on. The word `overlay` always means drawn over the content.
 
@@ -103,8 +103,8 @@ A design and its code agree on a prop only when they agree on what it takes. Wit
 
 - **A prop whose values are a vocabulary is stated with its values.** A long code list may be stated by the vocabulary's name and the place its values are stated, as the icons are. The first table below holds the vocabularies of the design system, and the second holds the shared ones.
 - **The design library carries such a prop under the same name and the same values, and every stack takes it under the same name and the same values.** This is the rule that a name is the contract, applied to the values of a prop.
-- **A vocabulary is either the design system's own or a shared one of the platform.** The design system's own is `DS<Component><Word>Type`, and it drops the component where several blocks take it, as `DSOrientationType` does. A shared one is `SP…Type`. It is realized once, in the Support contract, so that a service and a surface use the same values, and a design system never defines a shared one again.
-- **An alignment takes the core's vocabulary of its axis, on any unit** (`RULE.SUPPORT.SURFACE.249` · MUST · skill:spn-surface/design). There is one for each axis: `DSHorizontalAlignType`, `START` · `CENTER` · `END` in the reading direction, and `DSVerticalAlignType`, `TOP` · `CENTER` · `BOTTOM`. They are the design system's own and drop the component, as `DSOrientationType` does, because any unit takes them. The prop keeps the unit's word, such as `mediaAlign`, `afterAlign`, `verticalAlignment` or `textAlign`, and no unit defines an alignment vocabulary of its own (`architecture-core.md`).
+- **A vocabulary is either the design system's own or a shared one of the platform.** The design system's own is `DS<Component><Word>Type`, and it drops the component where several blocks take it, as `SPSurfaceAlignOrientationType` does. A shared one is `SP…Type`. It is realized once, in the Support contract, so that a service and a surface use the same values, and a design system never defines a shared one again.
+- **An alignment takes the core's vocabulary of its axis, on any unit** (`RULE.SUPPORT.SURFACE.249` · MUST · skill:spn-surface/design). There is one for each axis: `SPSurfaceAlignHorizontalType`, `START` · `CENTER` · `END` in the reading direction, and `SPSurfaceAlignVerticalType`, `TOP` · `CENTER` · `BOTTOM`. They are the design system's own and drop the component, as `SPSurfaceAlignOrientationType` does, because any unit takes them. The prop keeps the unit's word, such as `mediaAlign`, `afterAlign`, `verticalAlignment` or `textAlign`, and no unit defines an alignment vocabulary of its own (`architecture-core.md`).
 - **A unit or a prop of the design library follows one order: the construct in the book, then the library in Figma as its visual proof, then each stack, then the showcase.** Each step follows the one before it. A component that belongs to one app does not follow this order.
 - **The order binds a core unit and its props, which are the ones the book names. It does not bind a unit that a stack provides on its own** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design). The foundation does not drive such a unit, as `architecture-components.md` states. The stack builds it and states it in its own docs, and the showcase shows it marked as the stack's own. A stack's own unit that is to join the core units takes the order from its first step.
 
@@ -112,86 +112,86 @@ A design and its code agree on a prop only when they agree on what it takes. Wit
 
 | Block | Prop | Values | Vocabulary |
 | --- | --- | --- | --- |
-| `DSAlert` · `DSToast` | `color` | `INFO` · `SUCCESS` · `WARNING` · `ERROR` | `DSColorType`, limited to these four |
-| `DSText` | `typography` | `HEADING_XXL5` to `HEADING_XXS` · `TITLE_XXL5` to `TITLE_XXS` · `CONTENT_XXL5` to `CONTENT_XXS` | `DSTypographyType` |
+| `DSAlert` · `DSToast` | `color` | `INFO` · `SUCCESS` · `WARNING` · `ERROR` | `SPSurfaceColorType`, limited to these four |
+| `DSText` | `typography` | `HEADING_XXL5` to `HEADING_XXS` · `TITLE_XXL5` to `TITLE_XXS` · `CONTENT_XXL5` to `CONTENT_XXS` | `SPSurfaceTextTypographyType` |
 | `DSLink` · `DSText` | `underline` | `SOLID` · `DOTTED` · `DASHED` | `DSTextUnderlineType` |
-| `DSText` | `format` | `UPPERCASE` · `LOWERCASE` · `CAPITALIZE` | `DSTextFormatType` |
-| `DSText` | `family` | `TEXT` · `DISPLAY` · `CODE` | `DSFontFamilyType` |
-| `DSLink` · `DSText` · `DSIcon` | `tone` | `DEFAULT` · `QUIET` · `MUTED` · `SUBTLE` · `INVERSE` | `DSToneType` |
-| `DSImage`, `DSImagePicker`'s `image` | `shape` | `NONE` · `FILM` · `WIDE` · `SQUARE` · `CIRCLE` | `DSImageShapeType` |
-| `DSMark` · `DSAvatar` | `shape` (the outline of the background the icon, the symbol or the picture stands on; one type for both units) | `CIRCLE` · `ROUNDED` · `SQUARE`, `CIRCLE` when unset | `DSMarkShapeType` |
-| `DSImage`, `DSImagePicker`'s `image` | `widthStep` | `NONE`, and `WIDTH_80` to `WIDTH_1280` | `DSImageWidthStepType` |
+| `DSText` | `format` | `UPPERCASE` · `LOWERCASE` · `CAPITALIZE` | `SPSurfaceTextCaseType` |
+| `DSText` | `family` | `TEXT` · `DISPLAY` · `CODE` | `SPSurfaceTextFamilyType` |
+| `DSLink` · `DSText` · `DSIcon` | `tone` | `DEFAULT` · `QUIET` · `MUTED` · `SUBTLE` · `INVERSE` | `SPSurfaceLookToneType` |
+| `DSImage`, `DSImagePicker`'s `image` | `shape` | `NONE` · `FILM` · `WIDE` · `SQUARE` · `CIRCLE` | `SPSurfaceMediaRatioType` |
+| `DSMark` · `DSAvatar` | `shape` (the outline of the background the icon, the symbol or the picture stands on; one type for both units) | `CIRCLE` · `ROUNDED` · `SQUARE`, `CIRCLE` when unset | `SPSurfaceMarkShapeType` |
+| `DSImage`, `DSImagePicker`'s `image` | `widthStep` | `NONE`, and `WIDTH_80` to `WIDTH_1280` | `SPSurfaceSizeLengthType` |
 | `DSNavBarSide` | `placement` (where the bar stands: at the edge of the screen, where it folds to icons, or inline in the page as a column) | `EDGE` · `INLINE`, `EDGE` when unset | `DSNavBarSidePlacementType` |
-| `DSInputOTP` | `digits` | `FOUR` · `SIX` | `DSInputOTPDigitsType` |
-| `DSIcon` · `DSMark` · `DSAvatar` · `DSAvatarGroup` | `scaleSize` (how large the block is drawn; an icon is 10 to 56 px, and a mark or an avatar is 24 to 96 px) | `XXS` · `XS` · `SM` · `MD` · `LG` · `XL` · `XXL` · `XXL2` to `XXL5`. Unset, the step that fits the block's `size`, and `MD` on `DSIcon` | `DSScaleSizeType` |
-| `DSDrawer` · `DSSheet` | `extent` | `XS` · `SM` · `MD` · `LG` · `XL` · `FIT`, `MD` when unset | `DSOverlayExtentType` |
-| `DSIcon` · `DSMark` · `DSButton` · `DSList.Item` | `motion` · `iconMotion` · `startIconMotion` · `endIconMotion` (how an icon moves when what holds it is hovered, pressed or open; it never moves on its own, and `architecture-components.md` says what each motion means) | `NUDGE_UP` · `NUDGE_DOWN` · `NUDGE_START` · `NUDGE_END` · `NUDGE_UP_START` · `NUDGE_UP_END` · `NUDGE_DOWN_START` · `NUDGE_DOWN_END` · `ZOOM_IN` · `ZOOM_OUT` · `FADE_IN` · `FADE_OUT` · `TURN_90` · `TURN_180` · `SPIN_ONCE` · `WIGGLE` · `LIFT`. Unset, the icon does not move | `DSIconMotionType` |
+| `DSInputOTP` | `digits` | `FOUR` · `SIX` | `SPSurfaceInputOTPDigitsType` |
+| `DSIcon` · `DSMark` · `DSAvatar` · `DSAvatarGroup` | `scaleSize` (how large the block is drawn; an icon is 10 to 56 px, and a mark or an avatar is 24 to 96 px) | `XXS` · `XS` · `SM` · `MD` · `LG` · `XL` · `XXL` · `XXL2` to `XXL5`. Unset, the step that fits the block's `size`, and `MD` on `DSIcon` | `SPSurfaceSizeScaleType` |
+| `DSDrawer` · `DSSheet` | `extent` | `XS` · `SM` · `MD` · `LG` · `XL` · `FIT`, `MD` when unset | `SPSurfaceOverlayExtentType` |
+| `DSIcon` · `DSMark` · `DSButton` · `DSList.Item` | `motion` · `iconMotion` · `startIconMotion` · `endIconMotion` (how an icon moves when what holds it is hovered, pressed or open; it never moves on its own, and `architecture-components.md` says what each motion means) | `NUDGE_UP` · `NUDGE_DOWN` · `NUDGE_START` · `NUDGE_END` · `NUDGE_UP_START` · `NUDGE_UP_END` · `NUDGE_DOWN_START` · `NUDGE_DOWN_END` · `ZOOM_IN` · `ZOOM_OUT` · `FADE_IN` · `FADE_OUT` · `TURN_90` · `TURN_180` · `SPIN_ONCE` · `WIGGLE` · `LIFT`. Unset, the icon does not move | `SPSurfaceMediaIconMotionType` |
 | `DSDialog` | `role` (what a screen reader is told the dialog is; it is not drawn) | `'dialog'` · `'alertdialog'`, `'dialog'` when unset | none |
-| `DSItem` · `DSItemFacts` · `DSTabs` · `DSStepper` · `DSFeature` | `pageLevel` (the level of a page the block stands at: the page, a container, a widget, an inner part of a widget, a row, or a value inside another unit. On the item line it alone decides the type of the text, the size of a badge among the facts and the size of the picture. On the tabs it decides the look. On the stepper it decides the size: the indicator and the words. On the feature it decides the size of the title, the gaps, the box of a small picture and the buttons) | `PAGE` · `CONTAINER` · `WIDGET` · `GROUP` · `CONTENT` · `INLINE`. Unset, the level the header of a box gives, else `CONTENT` | `DSPageLevelType` |
-| `DSItem` · `DSFeature` | `eyebrow` (the line over the title: one fact, drawn at the facts step of the level) | an `IDSItemFact`, in any of its forms, a `CUSTOM` fact included | `DSItemFactType` is the vocabulary of its form |
-| `DSItem` · `DSFeature` | `factsPlacement` (where the line of facts stands against the words) | `AFTER_DESCRIPTION` · `AFTER_TITLE`, `AFTER_DESCRIPTION` when unset | `DSItemFactsPlacementType` |
-| `DSItem`, on a fact whose `mtype` is `TEXT` | `color` (the hue of the words of the fact; unset, the muted tone) | `DEFAULT` · `CUSTOM` · `PRIMARY` · `INFO` · `SUCCESS` · `WARNING` · `ERROR` | `DSColorType` |
-| `DSFeature` | `verticalAlign` (where the two columns of a split stand against each other when one is taller: the shorter one at the top, in the middle or at the foot of the row) | `TOP` · `CENTER` · `BOTTOM`, `CENTER` when unset | `DSVerticalAlignType` |
+| `DSItem` · `DSItemFacts` · `DSTabs` · `DSStepper` · `DSFeature` | `pageLevel` (the level of a page the block stands at: the page, a container, a widget, an inner part of a widget, a row, or a value inside another unit. On the item line it alone decides the type of the text, the size of a badge among the facts and the size of the picture. On the tabs it decides the look. On the stepper it decides the size: the indicator and the words. On the feature it decides the size of the title, the gaps, the box of a small picture and the buttons) | `PAGE` · `CONTAINER` · `WIDGET` · `GROUP` · `CONTENT` · `INLINE`. Unset, the level the header of a box gives, else `CONTENT` | `SPSurfacePageLevelType` |
+| `DSItem` · `DSFeature` | `eyebrow` (the line over the title: one fact, drawn at the facts step of the level) | an `IDSItemFact`, in any of its forms, a `CUSTOM` fact included | `SPDataFactType` is the vocabulary of its form |
+| `DSItem` · `DSFeature` | `factsPlacement` (where the line of facts stands against the words) | `AFTER_DESCRIPTION` · `AFTER_TITLE`, `AFTER_DESCRIPTION` when unset | `SPSurfaceFactPlacementType` |
+| `DSItem`, on a fact whose `mtype` is `TEXT` | `color` (the hue of the words of the fact; unset, the muted tone) | `DEFAULT` · `CUSTOM` · `PRIMARY` · `INFO` · `SUCCESS` · `WARNING` · `ERROR` | `SPSurfaceColorType` |
+| `DSFeature` | `verticalAlign` (where the two columns of a split stand against each other when one is taller: the shorter one at the top, in the middle or at the foot of the row) | `TOP` · `CENTER` · `BOTTOM`, `CENTER` when unset | `SPSurfaceAlignVerticalType` |
 | `DSFeature` | `type` (where the media stands against the words) | `SPLIT_END` · `SPLIT_START` · `MEDIA_TOP` · `MEDIA_BOTTOM` · `BACKDROP` · `ITEMS_SPLIT_END` · `ITEMS_SPLIT_START`. Unset, the default of the level | `DSFeatureType` |
-| `DSFeature` | `textAlign` (how the text part lines up inside the place its type gives it: the words, the actions and a small picture, in the reading direction) | `START` · `CENTER` · `END`, `START` when unset | `DSHorizontalAlignType` |
-| `DSFeature` | `actionsPlacement` (where the actions stand against the items: after them, closing the feature, or before them, under the words) | `BEFORE_ITEMS` · `AFTER_ITEMS`, `AFTER_ITEMS` when unset | `DSFeatureActionsPlacementType` |
-| `IDSFeatureItemsProps`, on `DSFeature`'s `items` | `type` (how the items are drawn) | `GRID` · `LIST` · `STATS`, `GRID` when unset | `DSFeatureItemsType` |
+| `DSFeature` | `textAlign` (how the text part lines up inside the place its type gives it: the words, the actions and a small picture, in the reading direction) | `START` · `CENTER` · `END`, `START` when unset | `SPSurfaceAlignHorizontalType` |
+| `DSFeature` | `actionsPlacement` (where the actions stand against the items: after them, closing the feature, or before them, under the words) | `BEFORE_ITEMS` · `AFTER_ITEMS`, `AFTER_ITEMS` when unset | `SPSurfaceFeatureActionsPlacementType` |
+| `IDSFeatureItemsProps`, on `DSFeature`'s `items` | `type` (how the items are drawn) | `GRID` · `LIST` · `STATS`, `GRID` when unset | `SPSurfaceFeatureItemsType` |
 | `IDSFeatureItemsProps`, on `DSFeature`'s `items` | `numbered` (whether the numbers 1 to n stand before the titles of the items) | yes or no, no by default | none |
-| `IDSFeatureItemsProps`, on `DSFeature`'s `items` | `orientation` (how every item stands; an item sets none of its own) | `HORIZONTAL` · `VERTICAL`. Unset, `VERTICAL` for `GRID` and `HORIZONTAL` for `LIST` | `DSOrientationType` |
+| `IDSFeatureItemsProps`, on `DSFeature`'s `items` | `orientation` (how every item stands; an item sets none of its own) | `HORIZONTAL` · `VERTICAL`. Unset, `VERTICAL` for `GRID` and `HORIZONTAL` for `LIST` | `SPSurfaceAlignOrientationType` |
 | `IDSGridColumns`, in `IDSGrid` on `DSFeatureGridSectionContainer` and `DSList`, and as `gridColumns` on every other unit that draws a grid | `desktop` · `tablet` · `mobile` (how many columns a grid stands in at each screen class; the live device picks one and nothing measures a width; all three required) | a whole number, 1 to 4 on the grid section, the feature's items and the data unit group, 1 to 6 elsewhere | none |
 | `IDSGrid`, on `DSFeatureGridSectionContainer` and `DSList` · `IDSFeatureItemsProps`, on `DSFeature`'s `items` | `borderType` (the lines of a grid: none, lines between the cells, or lines between them and around the outside) | `NONE` · `GRID` · `EDGE`, `NONE` when unset, and `GRID` for a list of items | `DSGridBorderType` |
 | `DSFeatureGridSectionContainer` · `DSDataTablePanelContainer` | `section` · `panel` (the props of the box the unit draws, a section or a panel, whole but what the unit decides: one attribute named after the box) | a named interface of the owner's props, `IDSFeatureGridSectionContainerSectionProps` · `IDSDataTablePanelContainerPanelProps` | none |
 | `DSFeatureGridSectionContainer` | `heading` (the heading over the grid: the eyebrow, title, description, facts, actions and alignment of a feature) | a named interface of `IDSFeatureProps`' props, `IDSFeatureGridSectionContainerHeadingProps` | none |
-| `DSPanelContainer` · `DSCard` · `DSFeature` · `DSCardWidget` · `IDSFeatureItemsProps`, on `DSFeature`'s `items` | `surface` (the paint of the frame in one prop: its fill, how strong the fill is, whether it is lifted, its border and its corners) | `IDSFrameSurface`: `color` · `strength` · `raised` · `bordered` · `rounded`, each optional, a key left out taking the theme's | none |
-| `DSFeature` | `frames` (the parts of the feature the frame holds) | a list of `TEXT` · `MEDIA`. None when unset | `DSFeaturePartType` |
-| `DSPanelContainer` · `DSCard` · `DSCardWidget` | `frames` (the parts of the box the frame holds) | a list of `HEADER` · `CONTENT` · `FOOTER`. A panel's, from the theme's `container.panel` when unset; a card's and a card widget's, all three | `DSBoxPartType` |
+| `DSPanelContainer` · `DSCard` · `DSFeature` · `DSCardWidget` · `IDSFeatureItemsProps`, on `DSFeature`'s `items` | `look` (the paint of the frame in one prop: its fill, how strong the fill is, whether it is lifted, its border and its corners) | `IDSBoxLook`: `color` · `strength` · `raised` · `bordered` · `rounded`, each optional, a key left out taking the theme's | none |
+| `DSFeature` | `lookParts` (the parts of the feature the frame holds) | a list of `TEXT` · `MEDIA`. None when unset | `DSFeaturePartType` |
+| `DSPanelContainer` · `DSCard` · `DSCardWidget` | `lookParts` (the parts of the box the frame holds) | a list of `HEADER` · `CONTENT` · `FOOTER`. A panel's, from the theme's `container.panel` when unset; a card's and a card widget's, all three | `SPSurfaceBoxPartType` |
 | `DSItem` · `DSFeature` | `afterNode` (the record's own extra after the words; art is `media` of the `CUSTOM` kind, data as on `DSItem`) | a node | none |
 | `DSItem` · `DSFeature` | `afterPlacement` (where `afterNode` stands: under the words, or at the end of their line) | `BOTTOM` · `END`. An item's default is `END`, a feature's `BOTTOM` | `SPSurfaceItemAfterPlacementType` |
-| `DSItem` | `mediaAlign` (where the picture stands against the text) | `TOP` · `CENTER` · `BOTTOM`, `CENTER` when unset | `DSVerticalAlignType` |
+| `DSItem` | `mediaAlign` (where the picture stands against the text) | `TOP` · `CENTER` · `BOTTOM`, `CENTER` when unset | `SPSurfaceAlignVerticalType` |
 | `DSItem` · `DSFeature` | `afterAlign` (where `afterNode` stands against the text at `END`: at the title's first line, in the middle of the text, or at the last line of the text) | `TOP` · `CENTER` · `BOTTOM`. Unset, a line keeps its node centred and a vertical item keeps it at the top end | `SPSurfaceAlignVerticalType` |
-| A cell of `DSTable`, head or data | `verticalAlignment` (where the content of a cell sits when the row is taller than the content) | `TOP` · `CENTER` · `BOTTOM`, `CENTER` when unset | `DSVerticalAlignType` |
+| A cell of `DSTable`, head or data | `verticalAlignment` (where the content of a cell sits when the row is taller than the content) | `TOP` · `CENTER` · `BOTTOM`, `CENTER` when unset | `SPSurfaceAlignVerticalType` |
 | `DSFormatDateTime` · `DSFormatDate` | `type` (the form the date is written in: the date as it is, or how long ago in words) | `DEFAULT` · `AGO`, `DEFAULT` when unset | `DSFormatDateType` |
-| `DSItem` | `mtype`, on the picture given to `media` (the kind of picture: a bare icon, a mark, an avatar, a group of avatars, or a block of the page's own) | `ICON` · `MARK` · `AVATAR` · `AVATAR_GROUP` · `CUSTOM` | `DSItemMediaType` |
-| `DSItem` | `mtype`, on a fact of `facts` (the form the fact is given in) | `TEXT` · `BADGE` · `CUSTOM` | `DSItemFactType` |
-| `DSRadio` · `DSRadioGroup` | `type` | `DEFAULT` · `BADGE` | `DSRadioType` |
-| `DSSkeleton` | `type` | `LINE` · `TEXT` · `LIST` · `CARD` · `FORM` · `TABLE` | `DSSkeletonType` |
-| `DSButton` | `type` | `SUBMIT` · `BUTTON`, `BUTTON` when unset | `DSButtonType` |
-| `DSButtonGroup` · `DSToolbar` · `DSTabs` · `DSSeparator` · `DSStepper` | `orientation` | `HORIZONTAL` · `VERTICAL`, `HORIZONTAL` when unset | `DSOrientationType` |
-| `DSButton` · `DSLink` · `DSMenubar` · `DSDropdownMenu` | `authzDenied` | `HIDE` · `DISABLE`, `HIDE` when unset | `DSAuthzDeniedType` |
-| `DSAccordion` · `DSAccordionGroup` · `DSCollapsible` | `indicatorPlacement` | `LEFT` · `RIGHT`, `LEFT` when unset | `DSPlacementHorizontalType` |
+| `DSItem` | `mtype`, on the picture given to `media` (the kind of picture: a bare icon, a mark, an avatar, a group of avatars, or a block of the page's own) | `ICON` · `MARK` · `AVATAR` · `AVATAR_GROUP` · `CUSTOM` | `SPDataMediaType` |
+| `DSItem` | `mtype`, on a fact of `facts` (the form the fact is given in) | `TEXT` · `BADGE` · `CUSTOM` | `SPDataFactType` |
+| `DSRadio` · `DSRadioGroup` | `type` | `DEFAULT` · `BADGE` | `SPSurfaceRadioType` |
+| `DSSkeleton` | `type` | `LINE` · `TEXT` · `LIST` · `CARD` · `FORM` · `TABLE` | `SPSurfaceFeedbackSkeletonType` |
+| `DSButton` | `type` | `SUBMIT` · `BUTTON`, `BUTTON` when unset | `SPSurfaceButtonType` |
+| `DSButtonGroup` · `DSToolbar` · `DSTabs` · `DSSeparator` · `DSStepper` | `orientation` | `HORIZONTAL` · `VERTICAL`, `HORIZONTAL` when unset | `SPSurfaceAlignOrientationType` |
+| `DSButton` · `DSLink` · `DSMenubar` · `DSDropdownMenu` | `authzDenied` | `HIDE` · `DISABLE`, `HIDE` when unset | `SPSurfaceInteractionDeniedType` |
+| `DSAccordion` · `DSAccordionGroup` · `DSCollapsible` | `indicatorPlacement` | `LEFT` · `RIGHT`, `LEFT` when unset | `SPSurfacePlacementHorizontalType` |
 | `DSAccordion` · `DSAccordionGroup` · `DSCollapsible` | `indicatorExpandedIcon` · `indicatorCollapsedIcon` | an icon of the core's icons, `CHEVRON_UP` open and `CHEVRON_DOWN` closed when unset | `DSIconType` |
-| `DSAddressView` | `layout` | `BLOCK` · `INLINE`, `BLOCK` when unset | `DSAddressViewLayoutType` |
+| `DSAddressView` | `layout` | `BLOCK` · `INLINE`, `BLOCK` when unset | `SPSurfaceAddressViewLayoutType` |
 | `DSCodeBlockView` | `language` | `PLAIN` · `JSON` · `JAVASCRIPT` · `TYPESCRIPT` · `JSX` · `TSX` · `HTML` · `CSS` · `SHELL`; unset or `PLAIN` draws no highlighting | `DSCodeLanguageType` |
-| `DSCodeBlockView` · `DSJSONView` · `DSJSONControl` | `mode` | `LIGHT` · `DARK`; unset, it follows the app theme | `DSThemeModeType` |
-| `DSInput` | `type` | `TEXT` · `NUMBER` · `PASSWORD` · `EMAIL` · `TEL` · `COLOR`, `TEXT` when unset | `DSInputType` |
-| `DSInput` | `mode` (the keyboard a touch device offers) | `NONE` · `TEXT` · `DECIMAL` · `NUMERIC` · `TEL` · `SEARCH` · `EMAIL` · `URL`, `TEXT` when unset | `DSInputModeType` |
-| `DSTimePicker` | `type` (the clock; required) | `TWENTY_FOUR_HOUR` · `TWELVE_HOUR` | `DSTimePickerType` |
-| `DSDateTimePicker` | `timeFormat` (the clock of the time part) | `TWENTY_FOUR_HOUR` · `TWELVE_HOUR`, the clock of the app's time format when unset | `DSTimePickerType` |
-| `DSTimePicker` | `intervalMinutes` | `MIN_15` · `MIN_30` · `MIN_60`, `MIN_15` when unset | `DSTimePickerIntervalType` |
+| `DSCodeBlockView` · `DSJSONView` · `DSJSONControl` | `mode` | `LIGHT` · `DARK`; unset, it follows the app theme | `SPSurfaceColorModeType` |
+| `DSInput` | `type` | `TEXT` · `NUMBER` · `PASSWORD` · `EMAIL` · `TEL` · `COLOR`, `TEXT` when unset | `SPSurfaceInputType` |
+| `DSInput` | `mode` (the keyboard a touch device offers) | `NONE` · `TEXT` · `DECIMAL` · `NUMERIC` · `TEL` · `SEARCH` · `EMAIL` · `URL`, `TEXT` when unset | `SPSurfaceInputModeType` |
+| `DSTimePicker` | `type` (the clock; required) | `TWENTY_FOUR_HOUR` · `TWELVE_HOUR` | `SPSurfaceTimePickerType` |
+| `DSDateTimePicker` | `timeFormat` (the clock of the time part) | `TWENTY_FOUR_HOUR` · `TWELVE_HOUR`, the clock of the app's time format when unset | `SPSurfaceTimePickerType` |
+| `DSTimePicker` | `intervalMinutes` | `MIN_15` · `MIN_30` · `MIN_60`, `MIN_15` when unset | `SPSurfaceTimePickerIntervalType` |
 | `DSDateTimePicker` | `minuteStep` (the values are numbers) | `15` · `30` · `60`, `15` when unset | `DSDateTimeMinuteStepType` |
-| `DSImagePicker` | `mode` (required) | `VIEW` · `EDIT` | `DSImagePickerModeType` |
+| `DSImagePicker` | `mode` (required) | `VIEW` · `EDIT` | `SPSurfaceImagePickerModeType` |
 | `DSAttachment` · `DSAttachmentMulti` | `acceptedFileTypes` (a list of these) | `TEXT` · `DOC` · `EXCEL` · `CSV` · `IMAGES` · `PDF` · `ZIP` | `IDSAttachmentType` |
-| Every entry control | `validationType` | `ERROR`; unset, no error is drawn | `DSEntryControlValidationType` |
-| `DSToast` | `placement` | `TOP` · `BOTTOM` · `TOP_LEFT` · `TOP_RIGHT` · `BOTTOM_LEFT` · `BOTTOM_RIGHT`, `TOP_RIGHT` when unset | `DSToastPlacementType` |
-| `DSHScroll` | `arrowType` | `DEFAULT` · `OVERLAY`, `DEFAULT` when unset | `DSHScrollArrowType` |
-| `DSTabs` | `type` | `LINE` · `SWITCH` · `PILL`, the look the `pageLevel` picks when unset | `DSTabsType` |
-| `DSTabs` | `color` | `BASE` · `DEFAULT` · `PRIMARY`, the theme's `layout.navigation.color` when unset | `DSSurfaceColorType` |
-| `DSTabs` | `entry` | `SOLID` · `QUIET` · `SUBTLE` · `LINE` · `PLAIN`, the theme's `layout.navigation.entry` when unset | `DSNavEntryType` |
+| Every entry control | `validationType` | `ERROR`; unset, no error is drawn | `SPSurfaceEntryControlValidationType` |
+| `DSToast` | `placement` | `TOP` · `BOTTOM` · `TOP_LEFT` · `TOP_RIGHT` · `BOTTOM_LEFT` · `BOTTOM_RIGHT`, `TOP_RIGHT` when unset | `SPSurfaceToastPlacementType` |
+| `DSHScroll` | `arrowType` | `DEFAULT` · `OVERLAY`, `DEFAULT` when unset | `SPSurfaceScrollArrowType` |
+| `DSTabs` | `type` | `LINE` · `SWITCH` · `PILL`, the look the `pageLevel` picks when unset | `SPSurfaceTabsType` |
+| `DSTabs` | `color` | `BASE` · `DEFAULT` · `PRIMARY`, the theme's `layout.navigation.color` when unset | `SPSurfaceColorType` |
+| `DSTabs` | `entry` | `SOLID` · `QUIET` · `SUBTLE` · `LINE` · `PLAIN`, the theme's `layout.navigation.entry` when unset | `SPSurfaceNavEntryLookType` |
 | `DSTabs` | `raised` | yes or no, no by default: a soft shadow and no colour, on the switch's open tab, on the pill's bar, or on the open tab of either where it stands without a bar; the line ignores it | none |
-| `DSStepper` | `type` | `NUMBER` · `ICON` · `DOT`, `NUMBER` when unset: the form of a step's indicator. `DOT` and not `BULLET`, because the `bulleted` of `DSList` already means a list's marker | `DSStepperType` |
-| `IDSStepperItem`, on `DSStepper`'s `items` | `taskState` | `IDLE` · `WORKING` · `DONE` · `FAILED`, four of the six values of the task state; unset, it follows from the step's place against the active step | `DSTaskStateType` |
-| `DSScrollArea` | `direction` | `VERTICAL` · `HORIZONTAL` · `BOTH`, `VERTICAL` when unset | `DSScrollDirectionType` |
+| `DSStepper` | `type` | `NUMBER` · `ICON` · `DOT`, `NUMBER` when unset: the form of a step's indicator. `DOT` and not `BULLET`, because the `bulleted` of `DSList` already means a list's marker | `SPSurfaceStepperType` |
+| `IDSStepperItem`, on `DSStepper`'s `items` | `taskState` | `IDLE` · `WORKING` · `DONE` · `FAILED`, four of the six values of the task state; unset, it follows from the step's place against the active step | `SPSurfaceFeedbackTaskStateType` |
+| `DSScrollArea` | `direction` | `VERTICAL` · `HORIZONTAL` · `BOTH`, `VERTICAL` when unset | `SPSurfaceScrollDirectionType` |
 | `DSDrawer` | `placement` | `LEFT` · `RIGHT` · `TOP` · `BOTTOM`, `BOTTOM` when unset | `DSDrawerPlacementType` |
 | `DSSheet` | `placement` | `LEFT` · `RIGHT` · `TOP` · `BOTTOM`, `RIGHT` when unset | `DSSheetPlacementType` |
-| `DSEntryOverlay` | `entrySize` (how much room the entry asks for: a dialog at `MD` for `SMALL`, a sheet at the right at `MD` for `MEDIUM`) | `SMALL` · `MEDIUM`. Required | `DSEntrySizeType` |
+| `DSEntryOverlay` | `entrySize` (how much room the entry asks for: a dialog at `MD` for `SMALL`, a sheet at the right at `MD` for `MEDIUM`) | `SMALL` · `MEDIUM`. Required | `SPSurfaceEntrySizeType` |
 | `DSPageFrameListDetail` · `DSPageFrameGroups` · `DSPageFrameAside` | `listWidth`, `groupsWidth`, `asideWidth` (how wide a column is at a desktop) | `COMPACT` · `NARROW` · `WIDE`, `WIDE` when unset but `groupsWidth`, `COMPACT` | `DSListDetailListWidthType` |
 | A unit of `units`, on `DSDataUnitGroup` | `span` (how many columns of the group the unit takes. A span wider than the columns of the device is cut to them) | a whole number, 1 to 4. 1 when unset | none |
-| `DSPopover` · `DSHoverCard` · `DSTooltip` · `DSDropdownMenu` · `DSConfirmPopover` | `placement` (`DSPopover` requires it; the others open at `BOTTOM`, `TOP`, `BOTTOM_LEFT` and `BOTTOM_RIGHT` when unset, in that order) | `LEFT` · `RIGHT` · `TOP` · `BOTTOM` · `TOP_LEFT` · `TOP_RIGHT` · `BOTTOM_LEFT` · `BOTTOM_RIGHT` · `RIGHT_TOP` · `RIGHT_BOTTOM` · `LEFT_TOP` · `LEFT_BOTTOM` | `DSPlacementType` |
-| `DSContextMenu` | `placement` | `LEFT` · `RIGHT`, `LEFT` when unset | `DSPlacementHorizontalType` |
-| `DSPopover` | `trigger` | `HOVER` · `CLICK`, `HOVER` when unset | `DSTriggerType` |
-| `DSSticky` | `mode` (required) | `TOP` · `BOTTOM` | `DSPlacementVerticalType` |
+| `DSPopover` · `DSHoverCard` · `DSTooltip` · `DSDropdownMenu` · `DSConfirmPopover` | `placement` (`DSPopover` requires it; the others open at `BOTTOM`, `TOP`, `BOTTOM_LEFT` and `BOTTOM_RIGHT` when unset, in that order) | `LEFT` · `RIGHT` · `TOP` · `BOTTOM` · `TOP_LEFT` · `TOP_RIGHT` · `BOTTOM_LEFT` · `BOTTOM_RIGHT` · `RIGHT_TOP` · `RIGHT_BOTTOM` · `LEFT_TOP` · `LEFT_BOTTOM` | `SPSurfacePlacementType` |
+| `DSContextMenu` | `placement` | `LEFT` · `RIGHT`, `LEFT` when unset | `SPSurfacePlacementHorizontalType` |
+| `DSPopover` | `trigger` | `HOVER` · `CLICK`, `HOVER` when unset | `SPSurfaceInteractionTriggerType` |
+| `DSSticky` | `mode` (required) | `TOP` · `BOTTOM` | `SPSurfacePlacementVerticalType` |
 
-**A block that draws itself by its place on a page takes `pageLevel` for that place, with the vocabulary `DSPageLevelType`** (`RULE.SUPPORT.SURFACE.113` · MUST · skill:spn-surface/design). The values are read from the top of the page down: `PAGE`, `CONTAINER`, `WIDGET`, `GROUP`, `CONTENT`, `INLINE`. `DSItem`, `DSItemFacts`, `DSTabs`, `DSStepper` and `DSFeature` take it, and a block takes no vocabulary of its own for its place on a page. `architecture-components.md` states what each level draws.
+**A block that draws itself by its place on a page takes `pageLevel` for that place, with the vocabulary `SPSurfacePageLevelType`** (`RULE.SUPPORT.SURFACE.113` · MUST · skill:spn-surface/design). The values are read from the top of the page down: `PAGE`, `CONTAINER`, `WIDGET`, `GROUP`, `CONTENT`, `INLINE`. `DSItem`, `DSItemFacts`, `DSTabs`, `DSStepper` and `DSFeature` take it, and a block takes no vocabulary of its own for its place on a page. `architecture-components.md` states what each level draws.
 
 **The shared vocabularies of the platform.** The Support contract realizes them for code, and the book states the values for a designer.
 
@@ -227,7 +227,7 @@ A suffix names where a unit is placed: `App`, `Layout`, `Page`, `Container` and 
 
 | Where the unit is placed | Its name ends in | Example |
 | --- | --- | --- |
-| Nowhere in particular: a component, a composite included | no word | `DSButton` · `DSTable` · `DSDataTable` · `DSFilterBar` · `DSFeature` |
+| Nowhere in particular: a component, a composite included | no word | `DSButton` · `DSTable` · `DSDataTable` · `DSDataFilters` · `DSFeature` |
 | Beside others, or in a sidebar, inside a container or not | `Widget` | `DSCardWidget` |
 | Around a part of a page | `Container`, with the box it draws before it when it draws one | `DSPanelContainer` · `DSDataTablePanelContainer` · `DSSectionContainer` · `DSFeatureGridSectionContainer` |
 | Around a page, with its navigation | `Layout` | `DSLayout` |
@@ -244,16 +244,14 @@ A suffix names where a unit is placed: `App`, `Layout`, `Page`, `Container` and 
 | Belongs to | What it is | Its name |
 | --- | --- | --- |
 | `DSDataTable` | its settings | `IDSDataTableConfig` |
-| `DSDataTable` | the vocabulary of its layouts | `DSDataTableConfigLayoutType` |
+| `DSDataTable` | the vocabulary of its layouts | `SPSurfaceDataTableLayoutType` |
 | `DSDataTable` | its private part for the empty state, in the design library | `.DSDataTableEmpty` |
-| `DSFilterBar` | its item, one field | `DSFilterBarField`, with its shape `IDSFilterBarField` |
-| `DSFilterBar` | the vocabulary of the kinds of field | `DSFilterBarFieldType` |
 | `DSCardWidget` | its settings | `IDSCardWidgetProps` |
-| `DSCardWidget` | the vocabulary of the kinds of part | `DSCardWidgetPartType` |
+| `DSCardWidget` | the vocabulary of the kinds of part | `SPSurfaceCardWidgetGroupType` |
 | `DSCardWidget` | the shape every part shares, and the shape of each kind of part | `IDSCardWidgetPartBase`, with `IDSCardWidgetPartItems`, `IDSCardWidgetPartList` and `IDSCardWidgetPartFree` |
 | `DSCardWidget` | an item of an `ITEMS` part, and a row of a `LIST` part | `IDSCardWidgetItem` and `IDSCardWidgetRow` |
 | `DSFeature` | its props | `IDSFeatureProps` |
-| `DSFeature` | the vocabulary of its forms, of the ways it draws its items, of where its actions stand, and of the parts its frame holds | `DSFeatureType`, `DSFeatureItemsType`, `DSFeatureActionsPlacementType` and `DSFeaturePartType` |
+| `DSFeature` | the vocabulary of its forms, of the ways it draws its items, of where its actions stand, and of the parts its frame holds | `DSFeatureType`, `SPSurfaceFeatureItemsType`, `SPSurfaceFeatureActionsPlacementType` and `DSFeaturePartType` |
 | `DSFeature` | an action, and an item | `IDSFeatureAction` and `IDSFeatureItem` |
 | `DSFeatureGridSectionContainer` | its props, and the interface of each group | `IDSFeatureGridSectionContainerProps`, with `IDSFeatureGridSectionContainerSectionProps` and `IDSFeatureGridSectionContainerHeadingProps` |
 | `DSDataTablePanelContainer` | its props, its metadata, and the panel it draws | `IDSDataTablePanelContainerProps`, `IDSDataTablePanelContainerMetadata` and `IDSDataTablePanelContainerPanelProps` |
@@ -316,7 +314,7 @@ This ref states which three props mean one thing everywhere, which of the two si
 | `RULE.SUPPORT.SURFACE.668` | the data and content units are named by family: `DSData*`, `DSChart*`, `DSAnalytics*`, `DSContent*`, `DSSurfaceTree`, `DSLogoBadge` and `DSFormat*` |
 | `RULE.SUPPORT.SURFACE.100` | `size` says how dense a control is and `scaleSize` how large a thing that is shown is drawn; the icon, the mark, the avatar and the avatar group take `scaleSize` |
 | `RULE.SUPPORT.SURFACE.267` | the word before `Container` names the box a unit draws and is written in place of, so a `…PanelContainer` stands where a panel may and a `…SectionContainer` where a section may |
-| `RULE.SUPPORT.SURFACE.113` | the item line and the tabs take `pageLevel`, with the one vocabulary `DSPageLevelType`, and the item line has no size |
+| `RULE.SUPPORT.SURFACE.113` | the item line and the tabs take `pageLevel`, with the one vocabulary `SPSurfacePageLevelType`, and the item line has no size |
 | `RULE.SUPPORT.SURFACE.154` | the values of `variant` are named by their strength and read from the strongest to the faintest, and every variant of every hue, and of a colour the page chooses, keeps its text readable |
 | `RULE.SUPPORT.SURFACE.007` | the five values of `size` are read smallest to largest, `XS` to `XL`, wherever they are listed, and `SM` is the default size a theme sets |
 | `RULE.SUPPORT.SURFACE.298` | a token has one name, the book's, in small letters with dashes, and each stack spells it by one fixed rule of its language |
@@ -324,7 +322,7 @@ This ref states which three props mean one thing everywhere, which of the two si
 | `RULE.SUPPORT.SURFACE.040` | a prop whose values are a vocabulary is stated in the book with its values |
 | `RULE.SUPPORT.SURFACE.041` | the design library carries such a prop, and every stack takes it, under the same name and the same values |
 | `RULE.SUPPORT.SURFACE.042` | a vocabulary is the design system's own or a shared one of the platform, and a shared one is realized once in the Support contract |
-| `RULE.SUPPORT.SURFACE.249` | an alignment takes `DSHorizontalAlignType` or `DSVerticalAlignType` on any unit, and no unit defines an alignment vocabulary of its own |
+| `RULE.SUPPORT.SURFACE.249` | an alignment takes `SPSurfaceAlignHorizontalType` or `SPSurfaceAlignVerticalType` on any unit, and no unit defines an alignment vocabulary of its own |
 | `RULE.SUPPORT.SURFACE.043` | a unit or a prop of the design library follows the order construct, Figma, stack, showcase |
 | `RULE.SUPPORT.SURFACE.082` | that order binds the core units, and not a unit that a stack provides on its own |
 | `RULE.SUPPORT.SURFACE.098` | a block's name says its layer by its last word, and no block carries a letter for its layer before its name |

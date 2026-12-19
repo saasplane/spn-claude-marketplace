@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/01-shape.md",
-      "seen": "c55a7fb2"
+      "seen": "4f8cb655"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-analytics/01-shape/",
-      "seen": "d5cd2039"
+      "seen": "d60cd72f"
     }
   ]
 }
@@ -62,7 +62,7 @@ A metric names what it is counted in (a unit, a currency or a duration unit), wh
 
 ## Charts and stats
 
-A **stat** is one metric's figure with its change against the comparison, a target, bands and an optional sparkline, under a slim head; with no head it is the figure alone, so it can stand in a table cell. A chart is a PLOT (LINE, AREA, BAR, POINT, BAND and CANDLE marks), DONUT, FUNNEL, BREAKDOWN, LIST, PIVOT or CUSTOM. A plot layer says whether its line joins across a gap or breaks there (`isGapJoined`).
+A **stat** is one metric's figure with its change against the comparison, a target, bands and an optional sparkline, under a slim head; with no head it is the figure alone, so it can stand in a table cell. A chart is a PLOT (LINE, AREA, BAR, POINT, BAND and CANDLE marks), PIE, FUNNEL, HEATMAP, TREEMAP, SUNBURST, BREAKDOWN, LIST, PIVOT or CUSTOM. A plot layer says whether its line joins across a gap or breaks there (`isGapJoined`).
 
 ## Blocks, from small to large
 

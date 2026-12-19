@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/06-architecture-core.md",
-      "seen": "045e26f1"
+      "seen": "f00e4703"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/06-architecture-core/",
-      "seen": "eb8c1fad"
+      "seen": "94a08d9f"
     }
   ]
 }
@@ -26,16 +26,19 @@ Read this before you ask what a block may read, or before you add a role, a step
 | Token | a named value a block is drawn with. A token is not a block |
 | Role token | a token named for its job, such as the raised surface. It changes with light and dark |
 | Ramp | the raw palette a role points at. A block never reads a ramp step directly |
+| Colour family | one of the four groups of colour tokens, each with one job: brand and neutral, alert, grade and hue |
+| Hue | `SPSurfaceHueType` — which of the 14 named hues tells a thing apart from its neighbours: an entity, a series, a person, a tag or a drawing. A hue is never a state and never a grade |
+| Grade | how good a figure is, from `CRITICAL` to `EXCELLENT`, and its direction, up or down |
 | Scale | the token group that holds the height, the padding, the gap between blocks, the gap between the parts of a control, the radius and the icon size of each size step |
-| Scale size | `DSScaleSizeType` — a step that says how large a thing that is shown is drawn. Each unit that takes it holds its own pixels for the step |
-| Horizontal align | `DSHorizontalAlignType` — where a part stands on the horizontal axis: `START` · `CENTER` · `END`, in the reading direction |
-| Vertical align | `DSVerticalAlignType` — where a part stands on the vertical axis of its box: `TOP` · `CENTER` · `BOTTOM` |
-| Type step | `DSTypographyType` — one size, one weight and one line height of the type scale |
+| Scale size | `SPSurfaceSizeScaleType` — a step that says how large a thing that is shown is drawn. Each unit that takes it holds its own pixels for the step |
+| Horizontal align | `SPSurfaceAlignHorizontalType` — where a part stands on the horizontal axis: `START` · `CENTER` · `END`, in the reading direction |
+| Vertical align | `SPSurfaceAlignVerticalType` — where a part stands on the vertical axis of its box: `TOP` · `CENTER` · `BOTTOM` |
+| Type step | `SPSurfaceTextTypographyType` — one size, one weight and one line height of the type scale |
 | Icon | `DSIconType` — one of the named pictures a block may draw in place of its label, from a closed set |
-| Part of a box | `DSBoxPartType` — the header, the content or the footer of any box |
-| Motion | `DSMotionType` — how a unit moves into place the first time it scrolls into view |
+| Part of a box | `SPSurfaceBoxPartType` — the header, the content or the footer of any box |
+| Motion | `SPSurfaceMotionType` — how a unit moves into place the first time it scrolls into view |
 | Grid | `IDSGrid` — how the cells of a grid stand |
-| Frame surface | `IDSFrameSurface` — the paint of a frame |
+| Box look | `IDSBoxLook` — the paint of a box |
 
 ## The token groups — ✅
 
@@ -43,15 +46,36 @@ Read this before you ask what a block may read, or before you add a role, a step
 | --- | --- | --- |
 | The seed | the one brand color of a theme, and the temperature of its greys | never |
 | The ramps | the raw palettes. Primary is worked out from the seed. Neutral's lightness is fixed and its hue and chroma are the theme's temperature. Success, warning, error and info are fixed. The library holds them in the collection Ramps, one `COLOR` variable for each cell that holds a value, named by the ramp, `/` and the step, such as `primary/500` | never |
+| The hue seeds and ramps | one seed and one ramp for each of the 14 hues. An app may retune a seed by overriding its token in its own stylesheet; the theme carries no hue. Only the design system's own units read a ramp | never |
 | The roles | tokens named for a job: surface, foreground, border and accent. Each one points at a ramp step, and dark points it at another | yes |
+| The hue roles and the grade values | six roles for each hue, and the fixed values of a grade | yes |
 | The type steps | a size and a line height for each step of text | yes |
 | The scale | the height, the padding, the gap between blocks, the gap between the parts of a control, the radius and the icon size of each size step | yes |
 
 A block reads a role token and the scale, never a ramp step, and never holds a number of its own. That is what lets one seed retint an app and one flip turn it dark, with no block changed.
 
+**Every token is listed once, in a spec file.** `docs/specs/surface/tokens/sptokens.json` holds each token by its family and its tier, `SEED`, `RAMPS`, `ROLES`, `SCALE` and `ALIAS`, with its job and its default values, typed by the contract's `SPSurfaceTokens` (`RULE.SUPPORT.SURFACE.658` · MUST · skill:spn-surface/design). A token has one name with no prefix, and each stack spells it by one rule of its language (`RULE.SUPPORT.SURFACE.659` · MUST · skill:spn-surface/design). Each stack's check refuses a name the spec lacks and reports a name the stack has not built (`RULE.SUPPORT.SURFACE.660` · MUST · skill:spn-surface/design). The `ALIAS` tier is web only: the names a borrowed component reads, each pointing at a role, and no block of the design system reads one (`RULE.SUPPORT.SURFACE.661` · MUST · skill:spn-surface/design). Every family has one name pattern (`RULE.SUPPORT.SURFACE.662` · MUST · skill:spn-surface/design). The surface-colour roles are the values the re-pointing gives, and a block reads the generic `surface-*` and `on-*` tokens (`RULE.SUPPORT.SURFACE.663` · MUST · skill:spn-surface/design).
+
+## The colour families
+
+Every colour a block draws comes from one of four families, and each family has one job.
+
+| Family | Its job | Who may change it |
+| --- | --- | --- |
+| Brand and neutral | the surfaces, the text and the edges of a page, made from the brand seed and the temperature of the greys | the theme, through its brand seed and its temperature |
+| Alert | the state of a thing: error, warning, success and info, with fixed values | nobody |
+| Grade | how good a figure is, from `CRITICAL` to `EXCELLENT`, and its direction; fixed values with no ramp and no roles | nobody |
+| Hue | what tells things apart: an entity, a series, a person, a tag or a drawing | an app, by overriding the seed token of a hue in its own stylesheet, and never a role |
+
+- **The families keep their jobs apart** (`RULE.SUPPORT.SURFACE.698` · MUST · skill:spn-surface/design). A hue never says that a thing is in error, in warning or fine, and never says how good a figure is.
+- **A hue has six roles in each mode, and each holds a contrast** (`RULE.SUPPORT.SURFACE.699` · MUST · skill:spn-surface/design). `soft` and `quiet` are tints, `line` the edge of a tinted container, `strong` the fill of a mark and the edge of a chosen thing, `text` the words on a tint, and `deep` the fill that carries white words. `text` reaches 4.5 to 1 on `soft`, on `quiet` and on the page, `strong` 3 to 1 on the page, and white on `deep` 4.5 to 1. `line` is a decoration and holds no ratio. A block never mixes its own.
+- **An app may retune the seed of a hue and never sets a role; the theme carries no hue** (`RULE.SUPPORT.SURFACE.700` · MUST · skill:spn-surface/design). A grade has no seed, so a theme cannot retune one.
+- **The edge of a box is neutral unless it is told otherwise** (`RULE.SUPPORT.SURFACE.701` · MUST · skill:spn-surface/design). The `line` of a hue stands only around a container tinted with the same hue, and `strong` marks a chosen thing.
+- **A colour is picked by what it means, and the meaning is fixed in the unit** (`RULE.SUPPORT.SURFACE.702` · MUST · skill:spn-surface/design). A state takes the alert family; a grade and a direction take the grade family; a series takes the hues in one fixed order; an identity takes a hash of the id into the 12 hues from `RED` to `PINK`, and `SAND` and `SLATE` are left to a thing that is none of these.
+
 ## The roles, by job — ✅
 
-Every role is named for its job, never for a color: **Surface** is the fill a block or a part of the page sits on, at rest, raised, sunken, inset or hovered. **Foreground** is the text and the icon drawn on a surface, from body through a quiet and a muted tone down to a subtle or inverse tone — text on a filled surface reads the inverse foreground role, light in both modes. `fg` is the body text and every title but the title of a group with no description under it. `fg-quiet`, neutral 600 in light and oklch 0.76 in dark, between neutral 300 and 400, is a title that stands a step back: the title of a group with no description under it. `fg-muted`, neutral 500 in light and oklch 0.66 in dark, under neutral 400, is the facts of an item and other secondary words. `fg-subtle` is for a placeholder, a disabled state, and a mark between two texts such as a dot. **Border** is the line a block draws, chosen by what it parts: `surface-divider` between rows, `surface-border` at the edge of a card, a panel, a popover and the shell, and `surface-border-strong` at the edge of a control. The shell's look holds no colour of its own and points at these roles. **Accent** is the hue of a block's `color`, with its own hover, its own fill on a solid block, and the quiet and subtle tints and the line of the lighter variants. The brand has two roles: `primary` is the brand as a fill, and `primary-fg` the brand as text and as a line, a link, `PRIMARY` text, a selected tab and a chosen card's ring. In light the two are the seed; dark parts them. Every overlay that covers a page — a dialog, a confirm dialog, a drawer or a sheet — dims it with one overlay role, `surface-overlay`, black at 40% in light and 60% in dark, and `DSBackdrop` draws it. Two scrims serve a block alone: `scrim-fade`, black at 60%, and `scrim-media`, black at 80%. A block reads these roles and types no value of its own: `field-fill` is the fill of a field at rest, and `control-thumb` is the thumb of a switch, which reads `surface` in light and `fg` in dark. Focus has one width, `focus-primitive-width`, 3 px, with a border and a soft ring, `focus-primitive-border` and `focus-primitive-ring`, and an error border and ring, `focus-primitive-border-error` and `focus-primitive-ring-error`. `popup-ring` is the fine ring around a popup, and `opacity-disabled`, 50%, is the strength of a disabled block.
+Every role is named for its job, never for a color: **Surface** is the fill a block or a part of the page sits on, at rest, raised, sunken, inset or hovered. **Foreground** is the text and the icon drawn on a surface, from body through a quiet and a muted tone down to a subtle or inverse tone — text on a filled surface reads the inverse foreground role, light in both modes. `fg` is the body text and every title but the title of a group with no description under it. `fg-quiet`, neutral 600 in light and oklch 0.76 in dark, between neutral 300 and 400, is a title that stands a step back: the title of a group with no description under it. `fg-muted`, neutral 500 in light and oklch 0.66 in dark, under neutral 400, is the facts of an item and other secondary words. `fg-subtle` is for a placeholder, a disabled state, and a mark between two texts such as a dot. **Border** is the line a block draws, chosen by what it parts: `surface-divider` between rows, `surface-border` at the edge of a card, a panel, a popover and the shell, and `surface-border-strong` at the edge of a control. The shell's look holds no colour of its own and points at these roles. **Accent** is the hue of a block's `color`, with its own hover, its own fill on a solid block, and the quiet and subtle tints and the line of the lighter variants. The brand has two roles: `primary` is the brand as a fill, and `primary-fg` the brand as text and as a line, a link, `PRIMARY` text, a selected tab and a chosen card's ring. In light the two are the seed; dark parts them. Every overlay that covers a page — a dialog, a confirm dialog, a drawer or a sheet — dims it with one overlay role, `surface-overlay`, black at 40% in light and 60% in dark, and `DSBackdrop` draws it. Two scrims serve a block alone: `scrim-fade`, black at 60%, and `scrim-media`, black at 80%. A block reads these roles and types no value of its own: `field-fill` is the fill of a field at rest, and `control-thumb` is the thumb of a switch, which reads `look` in light and `fg` in dark. Focus has one width, `focus-primitive-width`, 3 px, with a border and a soft ring, `focus-primitive-border` and `focus-primitive-ring`, and an error border and ring, `focus-primitive-border-error` and `focus-primitive-ring-error`. `popup-ring` is the fine ring around a popup, and `opacity-disabled`, 50%, is the strength of a disabled block.
 
 The neutral shades keep these rules (`RULE.SUPPORT.SURFACE.141` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.163` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.166` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.203` · MUST · skill:spn-surface/design).
 
@@ -63,7 +87,7 @@ The neutral shades keep these rules (`RULE.SUPPORT.SURFACE.141` · MUST · skill
 - **Surfaces MUST be told apart by their fill first, and by a line second.** The border in dark is a quiet, opaque grey, a little lighter than a tinted fill.
 - **A line MUST be chosen by what it parts.** Between rows it is `surface-divider`, neutral 100 in light and 27% in dark. At an edge it is `surface-border`, and at a control `surface-border-strong`.
 - **The fill under the pointer MUST NOT be the grey of the edge in light.** `surface-hover` is one step lighter than the border there. In dark the border stands at 32%, a clear step above the raised surface at 26.5%, the strong border at 40%, the fill under the pointer at 29% and the divider at 27%.
-- **A control's edge, and the off track of a switch, MUST step one small step from the strong border under the pointer** (`RULE.SUPPORT.SURFACE.167` · MUST · skill:spn-surface/design): neutral 300 to 400 in light, and 0.40 to 0.48 lightness in dark, drawn in full. The role is the edge under the pointer, `--surface-border-hover`.
+- **A control's edge, and the off track of a switch, MUST step one small step from the strong border under the pointer**: neutral 300 to 400 in light, and 0.40 to 0.48 lightness in dark, drawn in full. The role is the edge under the pointer, `--surface-border-hover`.
 - **A block MUST read the paint tokens set on its own root and no others** (`RULE.SUPPORT.SURFACE.192` · MUST · skill:spn-surface/design). `--surface-fill` is unset by default, and where a class of the app sets it, to a colour or an image such as a gradient, a panel's frames and a card's root draw it; where it is unset they draw the preset fill of their `color` and `strength`. `--surface-translucent-fill`, 82%, and `--surface-blur`, 12px, frost a TRANSLUCENT block, which stays solid where the browser cannot blur and where the person asks for reduced transparency; the shell's `--shell-translucent-fill` and `--shell-blur` are aliases of them.
 - **The surface a block stands on is one value, a `color` and a `strength`, set by what draws a fill and read by the tokens** (`RULE.SUPPORT.SURFACE.199` · MUST · skill:spn-surface/design). A block that draws a fill writes `data-surface-color` and `data-surface-strength`, and the stylesheet re-points every role token under them, in one set named `--surface-*` (`--surface-color-fill`, `--surface-fg`, `--surface-color-hover`, `--surface-line`, the entry set). Where a surface has a colour, the `PRIMARY` main action takes the colours of the open `SOLID` entry, so on `PRIMARY` `SOLID` it is white with the brand's text.
 - **A control that draws its own box stands on the page inside it** (`RULE.SUPPORT.SURFACE.199` · MUST · skill:spn-surface/design). Its text, muted text, lines and field are the page's, held as `--page-*`, the roles `page-fg`, `page-fg-hover`, `page-on-fg`, `page-fg-quiet`, `page-fg-muted` and `page-fg-subtle`, each holding the value of the role it copies in the mode the page is in, so its text reads on its field on every colour; its label and description outside the box keep the surface's colours, and a borderless field in another's addon, marked `ds-control-bare`, reads the surface.
@@ -75,7 +99,7 @@ The neutral shades keep these rules (`RULE.SUPPORT.SURFACE.141` · MUST · skill
 - **A fill that is already tinted MUST still answer the pointer.** It takes `surface-soft-hover`, one step past the fill under the pointer. `SUBTLE` of the default hue and the chosen entry of the side bar take it. The fill of `SUBTLE` in the default hue is the text colour mixed into transparency.
 - **A ghost or an outline control of the default hue MUST draw `surface-hover` under the pointer when it has words, and `surface-soft-hover` when it is icon only** (`RULE.SUPPORT.SURFACE.145` · MUST · skill:spn-surface/design). The strong step is one past the fill a row, a menu entry and a navigation entry draw under the pointer, so an icon at the end of a row still shows the pointer on a filled row. The arrow of an item line and a mark read the strong step. The other hues keep their own step.
 - **Small text that a person reads MUST take the muted tone at least, and the subtle tone is only for a placeholder or a disabled state** (`RULE.SUPPORT.SURFACE.166` · MUST · skill:spn-surface/design). The subtle tone does not reach 4.5 to 1 against a surface.
-- **A title that stands a step back MUST take the quiet tone, and the description of an item MUST take it at every level but `INLINE`; facts stay muted** (`RULE.SUPPORT.SURFACE.143` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.166` · MUST · skill:spn-surface/design). The quiet tone stands between the body and the muted tone. The title that stands a step back is the title of a group with no description under it. `DSToneType` names the tone `QUIET`.
+- **A title that stands a step back MUST take the quiet tone, and the description of an item MUST take it at every level but `INLINE`; facts stay muted** (`RULE.SUPPORT.SURFACE.143` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.166` · MUST · skill:spn-surface/design). The quiet tone stands between the body and the muted tone. The title that stands a step back is the title of a group with no description under it. `SPSurfaceLookToneType` names the tone `QUIET`.
 - **The shades of the variants MUST be these** (`RULE.SUPPORT.SURFACE.154` · MUST · skill:spn-surface/design). Every tint is a wash of the hue's step 500 into transparency, at a share for each hue and a larger one under the pointer (`RULE.SUPPORT.SURFACE.183` · MUST · skill:spn-surface/design): `SUBTLE` and `SUBTLE_OUTLINE` at the least share that stands `0.04` of lightness from the page, a card and a dialog, and `QUIET` at the share that keeps its designed step from the page. `SUBTLE` of the default hue is the text colour mixed into transparency, `6` percent and `11` under the pointer. The text on a tint reads at 4.5 to 1 on it, step 900 on a tint of primary. The line of `OUTLINE` and `SUBTLE_OUTLINE` is step 300, and `surface-border-strong` for the default hue. In dark the light tint of every hue is its step 500 at 18 percent, 24 under the pointer, with the hue's step 400 for the text on it, step 300 for primary (`RULE.SUPPORT.SURFACE.188` · MUST · skill:spn-surface/design), the quiet tint keeps its own share and its text step 200, and the line is step 700, and `surface-border-strong` for the default hue. A tint inverts between modes.
 - **A chosen row of a list and the row in view of a table draw the subtle tint of primary. A pressed toggle draws `QUIET` of its hue.**
 - **Muted words on a hovered or a chosen row MUST step to the quiet tone** (`RULE.SUPPORT.SURFACE.166` · MUST · skill:spn-surface/design), because the muted tone falls to 3.76 to 1 there.
@@ -98,13 +122,15 @@ Six collections hold the theme's choices as modes, each a table in the book unde
 
 The scale has five steps, `XS` to `XL`. Each step carries six measures: height, padding (the inset of a card or a part of a panel), the gap between blocks (8, 12, 16, 20 and 24px), the gap between the parts of a control (the icon and the label of a button: 8px at every step; the items of a group take the gap between blocks), radius, and icon size. The icon size of a step is the icon of the scale size of the same name. **An icon placed beside a title or beside running text takes the scale size of that text's own step name, and the two sit on one centre line** (`RULE.SUPPORT.SURFACE.008` · MUST · skill:spn-surface/design): at `XXS`·`XS`·`SM`·`MD`·`LG`·`XL` the text reads 10·12·13·14·16·18px and its icon 10·12·14·16·18·20px. From `XXL` to `XXL5` a title and its icon are equal, at 24·32·40·48·56px. An icon beside a heading is paired by size, as `architecture-components.md` states. The layout's own measures are named in the scale too — the width of the rail open, shut and on a narrow screen, the height of a bar, the width of the dock's column, the width of the shell and the inset of the content — and no layout holds one as a number. The library names each as the layout's own variable, `layout/rail` for `--layout-rail`. The rail, the bar and the dock's column take their measure from the size step of the layout's entries: at `XS`·`SM`·`MD`·`LG`·`XL` the rail is 224·240·256·288·320px, the bar 48·56·56·64·72px and the dock's column 224·240·256·288·320px. The shut rail is 48px and the rail on a narrow screen 288px; the body's box stands 768px at `NARROW`, 1024px at `MEDIUM`, 1280px at `WIDE` and 1400px at `XWIDE`, and the room at its edge is 16px where no layout names a size.
 
+**One size sets the density of every content block, and each block stands a fixed number of steps from it by its role** (`RULE.SUPPORT.SURFACE.697` · MUST · skill:spn-surface/design). A site's theme names one size, `app.size`, and a docs site sets `MD`. A reading block stands one step above it, a dense block at it, and a small block one step below. No block writes a size of its own.
+
 The scale's radius is, in the library, the variable of the same step of Theme-Radius, so a block's corner follows the theme's radius; the values stated are the default theme's.
 
 **The stacking order.** The layers of a page stand in this order, lowest first, and a block uses its token when no `zIndex` prop is set on it: `--stack-sticky` 850 (a pinned header), `--stack-backdrop` 900, `--stack-scrim` 940 (behind a dialog or a sheet), `--stack-overlay` 950 (a dialog, a drawer or a sheet) and `--stack-popup` 9999 (the popup of a select, above every overlay).
 
 ## The scale sizes — ✅
 
-A scale size says how large a thing that is shown is drawn. It runs from `XXS` to `XXL5`, through `scaleSize` and the vocabulary `DSScaleSizeType`, and `DSIcon`, `DSMark`, `DSAvatar` and `DSAvatarGroup` take it. It stands beside the scale and is not a step of it: the scale says how dense a control is, and a scale size says how large a picture is. Each unit holds its own pixels for a step, so one value, given to an icon, a mark and an avatar, draws things that fit together (`RULE.SUPPORT.SURFACE.101` · MUST · skill:spn-surface/design).
+A scale size says how large a thing that is shown is drawn. It runs from `XXS` to `XXL5`, through `scaleSize` and the vocabulary `SPSurfaceSizeScaleType`, and `DSIcon`, `DSMark`, `DSAvatar` and `DSAvatarGroup` take it. It stands beside the scale and is not a step of it: the scale says how dense a control is, and a scale size says how large a picture is. Each unit holds its own pixels for a step, so one value, given to an icon, a mark and an avatar, draws things that fit together (`RULE.SUPPORT.SURFACE.101` · MUST · skill:spn-surface/design).
 
 | Step | Icon | Mark and avatar |
 | --- | --- | --- |
@@ -177,10 +203,10 @@ Where a part stands inside the box that holds it is an alignment, and the core h
 
 | Vocabulary | Values | Reads |
 | --- | --- | --- |
-| `DSHorizontalAlignType` | `START` · `CENTER` · `END` | in the reading direction: `START` is the left, and the right on a right-to-left page |
-| `DSVerticalAlignType` | `TOP` · `CENTER` · `BOTTOM` | on the vertical axis of the box that holds the part |
+| `SPSurfaceAlignHorizontalType` | `START` · `CENTER` · `END` | in the reading direction: `START` is the left, and the right on a right-to-left page |
+| `SPSurfaceAlignVerticalType` | `TOP` · `CENTER` · `BOTTOM` | on the vertical axis of the box that holds the part |
 
-- **A unit that aligns a part MUST take `DSHorizontalAlignType` or `DSVerticalAlignType`, and MUST NOT define an alignment vocabulary of its own** (`RULE.SUPPORT.SURFACE.249` · MUST · skill:spn-surface/design). The prop keeps the unit's own word, such as `mediaAlign`, `afterAlign`, `verticalAlignment` or `textAlign`, and only the vocabulary is shared. The middle of either axis is `CENTER`. Which edge a panel pins to is a placement, not an alignment, so `DSPlacementHorizontalType` stays.
+- **A unit that aligns a part MUST take `SPSurfaceAlignHorizontalType` or `SPSurfaceAlignVerticalType`, and MUST NOT define an alignment vocabulary of its own** (`RULE.SUPPORT.SURFACE.249` · MUST · skill:spn-surface/design). The prop keeps the unit's own word, such as `mediaAlign`, `afterAlign`, `verticalAlignment` or `textAlign`, and only the vocabulary is shared. The middle of either axis is `CENTER`. Which edge a panel pins to is a placement, not an alignment, so `SPSurfacePlacementHorizontalType` stays.
 
 ## Grid, box and frame
 
@@ -189,12 +215,12 @@ The core also carries two closed sets and two shapes beside the vocabularies abo
 | Vocabulary | Values | Reads |
 | --- | --- | --- |
 | `DSGridBorderType` | `NONE` · `GRID` · `EDGE` | the lines of a grid: none, lines between the cells, or lines between them and around the outside |
-| `DSBoxPartType` | `HEADER` · `CONTENT` · `FOOTER` | the parts of any box: a panel, a card, a dialog, a sheet, a drawer, a popover or the page's head |
+| `SPSurfaceBoxPartType` | `HEADER` · `CONTENT` · `FOOTER` | the parts of any box: a panel, a card, a dialog, a sheet, a drawer, a popover or the page's head |
 
 - **How the cells of a grid stand is `IDSGrid`, beside `DSGridBorderType`** (`RULE.SUPPORT.SURFACE.260` · MUST · skill:spn-surface/design): the columns, required, and the lines of `DSGridBorderType`, `NONE` where left out. A unit that draws a grid of cells takes it whole.
-- **The paint of a frame is `IDSFrameSurface`, typed once in the core** (`RULE.SUPPORT.SURFACE.261` · MUST · skill:spn-surface/design): its `color`, `strength`, `raised`, `elevation`, `bordered` and `rounded`, each optional, a key left out taking the theme's. `elevation` is a `DSSizeType` from `XS` to `XL`, how far a raised frame stands off the page, read only where `raised` is true, and `SM` is the default lift. Each step is a two-layer shadow, a tight contact shadow and a soft ambient one that grows with the step, so `XS` is a hint and `XL` is a dialog's; a bordered frame keeps its border, raised or not; in dark the same two layers are drawn in black at a higher strength, from 30% to 50%; elevation is the shadow alone and never changes the fill of a frame or its parts; and a popover, a menu and a dropdown take `MD`. A unit that draws a frame takes it as its `surface`.
-- **The parts of any box are `DSBoxPartType`, one closed set of the core** (`RULE.SUPPORT.SURFACE.266` · MUST · skill:spn-surface/design).
-- **How a unit moves into place the first time it scrolls into view is `DSMotionType`, a set of the core** (`RULE.SUPPORT.SURFACE.282` · MUST · skill:spn-surface/design): `NONE`, `FADE`, `RISE`, `SLIDE` and `ZOOM`, beside `DSMotionSpeedType` and `DSIconMotionType`.
+- **The paint of a frame is `IDSBoxLook`, typed once in the core** (`RULE.SUPPORT.SURFACE.261` · MUST · skill:spn-surface/design): its `color`, `strength`, `isRaised`, `elevation`, `isBordered` and `isRounded`, each optional, a key left out taking the theme's. `elevation` is a `SPSurfaceSizeType` from `XS` to `XL`, how far a raised frame stands off the page, read only where `isRaised` is true, and `SM` is the default lift. Each step is a two-layer shadow, a tight contact shadow and a soft ambient one that grows with the step, so `XS` is a hint and `XL` is a dialog's; a bordered frame keeps its border, raised or not; in dark the same two layers are drawn in black at a higher strength, from 30% to 50%; elevation is the shadow alone and never changes the fill of a frame or its parts; and a popover, a menu and a dropdown take `MD`. A unit that draws a frame takes it as its `look`.
+- **The parts of any box are `SPSurfaceBoxPartType`, one closed set of the core** (`RULE.SUPPORT.SURFACE.266` · MUST · skill:spn-surface/design).
+- **How a unit moves into place the first time it scrolls into view is `SPSurfaceMotionType`, a set of the core** (`RULE.SUPPORT.SURFACE.282` · MUST · skill:spn-surface/design): `NONE`, `FADE`, `RISE`, `SLIDE` and `ZOOM`, beside `SPSurfaceMotionSpeedType` and `SPSurfaceMediaIconMotionType`.
 
 ## Boundary
 
@@ -214,12 +240,12 @@ This ref names every role, every step of the scale, every scale size, and the fa
 | `RULE.SUPPORT.SURFACE.238` | each level from `PAGE` to `GROUP` holds one set of level tokens, and a unit reads a title through the type step so the phone size follows |
 | `RULE.SUPPORT.SURFACE.424` | a `PAGE` title takes the step above its level's in a section of size `XL`, the page that leads, and its level's step everywhere else |
 | `RULE.SUPPORT.SURFACE.239` | the words of a feature's items are 14px or larger under a `PAGE`, a `CONTAINER` or a `WIDGET` feature, and a smaller feature's items are the one waiver |
-| `RULE.SUPPORT.SURFACE.249` | a unit that aligns a part takes `DSHorizontalAlignType` or `DSVerticalAlignType` and defines no alignment vocabulary of its own |
+| `RULE.SUPPORT.SURFACE.249` | a unit that aligns a part takes `SPSurfaceAlignHorizontalType` or `SPSurfaceAlignVerticalType` and defines no alignment vocabulary of its own |
 | `RULE.SUPPORT.SURFACE.260` | how the cells of a grid stand is `IDSGrid`, beside `DSGridBorderType` in the core |
-| `RULE.SUPPORT.SURFACE.261` | the paint of a frame is `IDSFrameSurface`, typed once in the core |
-| `RULE.SUPPORT.SURFACE.282` | `IDSFrameSurface` carries `elevation`, and `DSMotionType` is the core's set of reveal motions |
-| `RULE.SUPPORT.SURFACE.266` | the parts of any box are `DSBoxPartType`, one closed set of the core |
-| `RULE.SUPPORT.SURFACE.289` | `IDSSurfaceLook` carries `elevation`, `MD` where left out, read only where `raised` is true |
+| `RULE.SUPPORT.SURFACE.261` | the paint of a frame is `IDSBoxLook`, typed once in the core |
+| `RULE.SUPPORT.SURFACE.282` | `IDSBoxLook` carries `elevation`, and `SPSurfaceMotionType` is the core's set of reveal motions |
+| `RULE.SUPPORT.SURFACE.266` | the parts of any box are `SPSurfaceBoxPartType`, one closed set of the core |
+| `RULE.SUPPORT.SURFACE.289` | `IDSBoxLook` carries `elevation`, `MD` where left out, read only where `isRaised` is true |
 | `RULE.SUPPORT.SURFACE.253` | the side of a feature's small picture is one box for each level whatever lines the feature has, so a level holds no box token |
 | `RULE.SUPPORT.SURFACE.103` | a type step sets the size and the weight of a text, and its element is a separate property |
 | `RULE.SUPPORT.SURFACE.142` | the Heading scale starts at `HEADING_XXS`, and the size and line height of its three smallest steps |
@@ -235,6 +261,11 @@ This ref names every role, every step of the scale, every scale size, and the fa
 | `RULE.SUPPORT.SURFACE.166` | the description of an item is quiet but for `INLINE`, the subtle tone, muted on a hovered or chosen row, and the outline badge's line |
 | `RULE.SUPPORT.SURFACE.203` | the theme's temperature of the greys, the brand as a fill parted from the brand as text in dark, and the dark body text one step down |
 | `RULE.SUPPORT.APPS.152` | the spacing and size scale is a token group beside the roles, and a block reads a role token and the scale, never a ramp step or a number of its own |
+| `RULE.SUPPORT.SURFACE.423` | the library's text styles bind to the theme's typefaces and never name a stand-in font |
+| `RULE.SUPPORT.SURFACE.535` | the media tokens are what any kind of picture needs, and a kind's own roles map onto them |
+| `RULE.SUPPORT.SURFACE.658` to `RULE.SUPPORT.SURFACE.663` | the token spec file, one name for each token, the check of the names, the web-only `ALIAS` tier, one name pattern for each family, and the surface-colour roles |
+| `RULE.SUPPORT.SURFACE.697` | one size sets the density of every content block, and each block stands a fixed number of steps from it |
+| `RULE.SUPPORT.SURFACE.698` to `RULE.SUPPORT.SURFACE.702` | the four colour families keep their jobs, a hue role holds a contrast, an app retunes a seed and never a role, a box edge is neutral, and a colour is picked by its meaning |
 
 ## Proof
 

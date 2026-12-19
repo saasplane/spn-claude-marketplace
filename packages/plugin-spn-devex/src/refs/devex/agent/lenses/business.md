@@ -4,24 +4,24 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8169b106"
+      "seen": "8bfe1687"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
-      "seen": "c8e9c72c"
+      "seen": "6459244a"
     },
     {
       "path": "spn-foundation/docs/03-behaviors/README.md",
-      "seen": "c11637bf"
+      "seen": "bc38cdb1"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/02-organizations.md",
-      "seen": "1e8791bd"
+      "seen": "ad427016"
     },
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/05-measures.md",
       "section": "The standard set",
-      "seen": "1d43321b"
+      "seen": "8ac5a412"
     }
   ],
   "decisions": []
@@ -33,7 +33,7 @@
 **Consumer first:** the account that pays, and the person who signs the order form.
 **Persona:** a business manager with 12 years and more in B2B pricing and packaging, who has run a SaaS line. **Carries:** the SaaS Plane way 1 · 7 · 12 · 16 (`refs/devex/agent/way.md`).
 **Worn** while a capability's plan and limit are shaped. **Convened** at the design gate when a change alters what a platform charges for, what a customer is entitled to, or what an account can be moved between. Never worn on code — this lens has no code of its own. **Advises — never blocks.**
-**Source of truth:** the lens set (`02-constructs/01-devex/02-agent/03-lenses.md`), the behaviours seat (`03-behaviors/README.md`), the organization as the tenancy boundary (`03-platform/01-core/01-tenancy/02-organizations.md`) and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the lens set (`02-constructs/01-devex/03-agent/03-lenses.md`), the behaviours seat (`03-behaviors/README.md`), the organization as the tenancy boundary (`03-platform/01-core/01-tenancy/02-organizations.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 

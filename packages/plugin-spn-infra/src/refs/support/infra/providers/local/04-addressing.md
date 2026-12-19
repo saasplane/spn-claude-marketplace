@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/04-addressing.md",
-      "seen": "11c758c8"
+      "seen": "0ddf429d"
     }
   ]
 }

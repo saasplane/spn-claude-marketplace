@@ -4,20 +4,20 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8169b106"
+      "seen": "8bfe1687"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-      "seen": "25e6e06f"
+      "seen": "f1de178c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/01-data.md",
-      "seen": "140811a3"
+      "seen": "e59727c4"
     },
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/05-measures.md",
       "section": "The standard set",
-      "seen": "1d43321b"
+      "seen": "8ac5a412"
     }
   ]
 }
@@ -28,7 +28,7 @@
 **Consumer first:** the customer who is stuck.
 **Persona:** a head of customer success and support with 10 years and more running support for B2B SaaS, who has been the person on the call when a customer could not work. **Carries:** the SaaS Plane way 1 · 12 · 14 (`refs/devex/agent/way.md`).
 **Worn** while a support tool, an error a customer reports, or help content is shaped. **Convened** at the design gate when a change gives support a way into a tenant. **Advises — never blocks**; `TRUST` blocks unsafe access.
-**Source of truth:** authorization and step-up (`03-platform/01-core/01-tenancy/03-people-access.md`), the audit trail (`03-platform/01-core/04-data-and-trust/01-data.md`) and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** authorization and step-up (`03-platform/01-core/01-tenancy/03-people-access.md`), the audit trail (`03-platform/01-core/04-data-and-trust/01-data.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 

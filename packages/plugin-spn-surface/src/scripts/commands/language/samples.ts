@@ -3,49 +3,48 @@
 //     spn-surface language samples write <language> [--out <dir>] [--book <folder>] [--spec <file>] [--catalogue <folder>] [--template <file>]
 //                                        [--assets <folder>] [--ds <version>] [--app <package> | --theme <file>] [--only <text>]
 //
-// It reads the language's folder (`docs/specs/surface/languages/<language>/` of the repository: `spdl.json`, `samples.json` and `data/`; the older
-// names for one release; `surface` is read as `base`) and the surface catalogue's folder, and for each
+// It reads the language's folder (`docs/specs/surface/languages/<language>/` of the repository: `spdl.json` and `assets/`; the older
+// places for one release, `content/surface/<language>/` among them; `surface` is read as `base`) and the surface catalogue's folder, and for each
 // category the language serves it draws the samples home's shape (RULE.SUPPORT.SURFACE.643): the Layouts as one page of tabs, each
 // page kind in its family's folder with its cases on the Case switch, each container and widget family as one page drawing every kind and case
-// at once, and Media, Motion and Words. Each screen is a tree of the design system's units, carrying its category, with the language's own
-// words from its samples.json, drawn by `spnutils apps surface render` for light and dark and for a desktop, a tablet and a phone, in the design
+// at once, and Media, Motion and Words. Each screen is a tree of the design system's units, carrying its category, with the words of `--words <file>`, drawn by `spnutils apps surface render` for light and dark and for a desktop, a tablet and a phone, in the design
 // system's default theme, or an app's with `--app <package>`, or a theme file's with `--theme <file>`. A picture a tree names by its language
 // and path is copied beside the pages (RULE.SUPPORT.SURFACE.644). A unit the design system has not built is drawn as the planned mark, and its note says
-// which unit it needs. It writes each page in the surface page template, `samples.json` and the home's `index.html` under `--out`, which is
+// which unit it needs. It writes each page in the surface page template, its index and the home's `index.html` under `--out`, which is
 // `docs/artifacts/public/surface/<language>/` of the book unless named. The same spec and catalogue write the same files, so a second run changes nothing.
-import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
 import { DOCS, surfacePagesDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { type Action, FLAG, UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { readCarriedCatalogue, specsRoot } from "../catalogue/show.ts";
 import { templateBeside } from "../page/copy.ts";
-import { bookFrom, findLanguage, loadData, parentName } from "./_folder.ts";
+import { bookFrom, findLanguage, loadData, type LanguageData } from "./_folder.ts";
 import { unnamedTypes } from "./_trees/data.ts";
 import { INDEX_SHELL } from "./_trees/index-shell.ts";
-import { type Catalogue, type Spec, run as draw } from "./_trees/draw.ts";
+import { type Catalogue, type Spec, localize, pagesOf, run as draw, screensOf, wrapperOf } from "./_trees/draw.ts";
+import { setDs } from "./_trees/kit.ts";
+import { setMedia, memberOf } from "./_trees/media.ts";
+import { APP_WORDS, useWords } from "./_trees/words.ts";
 import { installedVersion } from "./_trees/render.ts";
 import { installedNodes, resolveLanguage } from "./resolve.ts";
 
 export const describe = "Draw a design language's samples home: Shared, then each category's layouts, pages, containers, widgets, media, motion and words, in the surface page template";
-export const usage = "<language> [--out <dir>] [--book <folder>] [--spec <file>] [--catalogue <folder>] [--template <file>] [--assets <folder>] [--ds <version>] [--app <package> | --theme <file>] [--only <text>]";
+export const usage = "<language> [--out <dir>] [--words <file>] [--book <folder>] [--spec <file>] [--catalogue <folder>] [--template <file>] [--assets <folder>] [--ds <version>] [--app <package> | --theme <file>] [--only <text>]";
 
 /**
- * The words a language's samples draw: its own samples.json, else its parent's, up the chain, ending in the base this plugin
- * carries, so a language that sets no words of its own still draws real ones and never filler.
+ * The words the trees draw, `{ categories: { <CATEGORY>: { words, navigation } } }`: `--words <file>`, else the words file this
+ * plugin carries beside its copy of the base language. A language holds no samples.json now, so none is read from one.
  */
-function samplesOf(folder: string | null, book: string | null): unknown {
-  for (let at = folder, guard = 0; at && guard < 8; guard++) {
-    if (existsSync(join(at, "samples.json"))) return JSON.parse(readFileSync(join(at, "samples.json"), "utf8"));
-    const spec = existsSync(join(at, "spdl.json")) ? (JSON.parse(readFileSync(join(at, "spdl.json"), "utf8")) as { extends?: unknown }) : null;
-    const parent = parentName(spec?.extends);
-    at = parent ? (findLanguage(parent, book, undefined)?.folder ?? null) : null;
-  }
+function readWordsFile(file: string | undefined): unknown {
   const carried = join(specsRoot(), "languages", "base", "samples.json");
-  return existsSync(carried) ? JSON.parse(readFileSync(carried, "utf8")) : null;
+  const at = file ? resolve(file) : carried;
+  if (file && !existsSync(at)) throw new UsageFault(`found no words file at ${file}.`);
+  if (!existsSync(at)) throw new UsageFault("found no words for the trees: name them with `--words <file>`.");
+  return JSON.parse(readFileSync(at, "utf8"));
 }
 
 function write(args: string[]): number {
-  const words = readWords(args, { out: VALUE, book: VALUE, spec: VALUE, catalogue: VALUE, template: VALUE, assets: VALUE, ds: VALUE, app: VALUE, theme: VALUE, only: VALUE, place: VALUE, quiet: FLAG });
+  const words = readWords(args, { out: VALUE, words: VALUE, book: VALUE, spec: VALUE, catalogue: VALUE, template: VALUE, assets: VALUE, ds: VALUE, app: VALUE, theme: VALUE, only: VALUE, place: VALUE, quiet: FLAG });
   if (words.value("app") && words.value("theme")) throw new UsageFault("takes `--app <package>` or `--theme <file>`, never both: a sample wears one theme.");
   if (words.paths.length !== 1 || !/^[a-z][a-z0-9-]*$/.test(words.paths[0])) throw new UsageFault("takes one language, by its name, such as `base`.");
   const asked = words.paths[0];
@@ -64,13 +63,13 @@ function write(args: string[]): number {
   if (!templateFile || !existsSync(templateFile)) throw new UsageFault("found no surface page template; name it with `--template <file>`.");
   const spec = JSON.parse(readFileSync(specFile, "utf8")) as Spec;
   const quiet = words.given("quiet");
-  // THE ONE HAND-OVER: the language's dataset, read from its `data/` folder, goes to the drawers as `data`; a language with none passes null.
+  // The words the trees draw come from `--words <file>`; a language holds no samples.json now. The records are a dataset's: none here.
   const options: Parameters<typeof draw>[0] & { data: ReturnType<typeof loadData>["data"] | null } = {
     indexShell: INDEX_SHELL, language, catalogue, spec, out, template: readFileSync(templateFile, "utf8"), ds: words.value("ds") ?? installedVersion(), theme: { app: words.value("app") ?? null, theme: words.value("theme") ? resolve(words.value("theme") as string) : null },
     assets: words.value("assets") ? resolve(words.value("assets") as string) : null, place: words.value("place") ?? `SaaS Plane · ${book ? resolve(book).split("/").pop() : language}`,
     only: words.value("only"), log: (line) => { if (!quiet) console.log(line); },
     data: located?.folder && existsSync(join(located.folder, "data")) ? loadData(located.folder).data : null,
-    samples: samplesOf(located?.folder ?? null, book),
+    words: readWordsFile(words.value("words")),
     languageFolder: located?.folder ?? null,
     assetFile: (name, path) => {
       const folder = resolveLanguage(name, book, name === language ? [] : installedNodes(book ?? process.cwd())).found;
@@ -85,4 +84,88 @@ function write(args: string[]): number {
   return 0;
 }
 
-export const actions: Record<string, Action> = { write: { describe, usage, run: write } };
+const SURFACE_PAGE_SUFFIX = ".surface.json";
+/** The key gen names a screen's tree file by: its path below `pages/`, less the suffix, in lower case with hyphens. */
+const keyOf = (below: string): string => below.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "item";
+
+function listSurfacePages(dir: string): string[] {
+  const found: string[] = [];
+  for (const entry of existsSync(dir) ? readdirSync(dir, { withFileTypes: true }) : []) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...listSurfacePages(full));
+    else if (entry.name.endsWith(SURFACE_PAGE_SUFFIX)) found.push(full);
+  }
+  return found.sort();
+}
+
+/** The records of a screen's `dataset:{repo}/{code}/{file}` links, read from `data/<code>/<file>` of the site's repository, as the data a drawer takes. */
+function recordsOf(repoRoot: string, links: string[], where: string): LanguageData {
+  const files: LanguageData["files"] = {};
+  for (const link of links) {
+    const found = /^dataset:([A-Za-z0-9._-]+)\/([A-Za-z0-9._-]+)\/(.+)$/.exec(link);
+    if (!found) throw new UsageFault(`${where}: \`${link}\` is no \`dataset:{repo}/{code}/{file}\` link.`);
+    const file = join(repoRoot, "data", found[2], ...found[3].split("/"));
+    if (!existsSync(file)) throw new UsageFault(`${where}: ${link} reaches no file (${relative(repoRoot, file)}).`);
+    const stem = found[3].replace(/^.*\//, "").replace(/\.json$/, "");
+    files[stem] = JSON.parse(readFileSync(file, "utf8"));
+  }
+  return { folder: repoRoot, index: null, files, types: {}, assets: null, sources: null };
+}
+
+export const treesDescribe = "Compose one tree for each surface page file of a Surface site, from its language, its page kind and the records its dataset links name";
+export const treesUsage = "<language> --site <content/code folder> --out <dir> [--words <file>] [--book <folder>] [--spec <file>] [--catalogue <folder>] [--ds <version>]";
+
+/**
+ * `language samples trees`: for each `pages/<name>.surface.json` of the site, the tree gen reads with `--surface-trees <dir>`, written to
+ * `<dir>/<language>/<name>.tree.json` (the name is the file's path below `pages/`, in lower case with hyphens). The page is the catalogue's
+ * `<CATEGORY>.<KIND>`; the records are the data of the linked dataset files, so the tree shows them and never made-up words.
+ */
+function trees(args: string[]): number {
+  const words = readWords(args, { site: VALUE, out: VALUE, words: VALUE, book: VALUE, spec: VALUE, catalogue: VALUE, ds: VALUE, quiet: FLAG });
+  if (words.paths.length !== 1 || !/^[a-z][a-z0-9-]*$/.test(words.paths[0])) throw new UsageFault("takes one language, by its name, such as `base`.");
+  const site = words.value("site"), out = words.value("out");
+  if (!site || !out) throw new UsageFault("needs `--site <content/code folder>` and `--out <dir>`.");
+  const siteDir = resolve(site), repoRoot = dirname(dirname(siteDir));
+  const book = words.value("book") ? resolve(words.value("book") as string) : bookFrom(repoRoot);
+  const located = findLanguage(words.paths[0], book ?? repoRoot, words.value("spec"));
+  if (!located || !existsSync(located.spec)) throw new UsageFault(`found no spec for \`${words.paths[0]}\`; name it with \`--spec <file>\` or the book with \`--book <folder>\`.`);
+  const catalogueFolder = words.value("catalogue") ? resolve(words.value("catalogue") as string) : join(specsRoot(), "catalogue");
+  const catalogue = readCarriedCatalogue(catalogueFolder) as unknown as Catalogue | null;
+  if (!catalogue) throw new UsageFault(`found no catalogue at ${catalogueFolder}; name its folder with \`--catalogue <folder>\`.`);
+  const wordsFile = readWordsFile(words.value("words"));
+  const spec = JSON.parse(readFileSync(located.spec, "utf8")) as Spec;
+  const ds = words.value("ds") ?? installedVersion();
+  const pagesDir = join(siteDir, "pages");
+  let written = 0;
+  for (const file of listSurfacePages(pagesDir)) {
+    const below = relative(pagesDir, file).slice(0, -SURFACE_PAGE_SUFFIX.length);
+    const where = relative(repoRoot, file);
+    const source = JSON.parse(readFileSync(file, "utf8")) as { page?: string; records?: string[] };
+    const parts = /^([A-Z][A-Z0-9_]*)\.([A-Z][A-Z0-9_]*)$/.exec(String(source.page));
+    if (!parts) throw new UsageFault(`${where}: the page \`${String(source.page)}\` is no \`<CATEGORY>.<KIND>\`.`);
+    const data = recordsOf(repoRoot, source.records ?? [], where);
+    setDs(ds);
+    setMedia(located.name, located.folder, data);
+    useWords(wordsFile);
+    const options = { indexShell: "", language: located.name, catalogue, spec, out: "", template: "", ds, theme: { app: null, theme: undefined }, assets: null, place: "", only: null, log: () => undefined, languageFolder: located.folder, data } as unknown as Parameters<typeof draw>[0];
+    const page = pagesOf(options).find((one) => one.category === parts[1] && one.kinds.includes(parts[2]));
+    if (!page) throw new UsageFault(`${where}: the catalogue draws no page kind ${parts[2]} in ${parts[1]}, or the language does not serve it.`);
+    if (page.family === "app") {
+      const org = APP_WORDS[page.category]?.org ?? "";
+      const person = memberOf(org);
+      const from: Array<[string, string]> = [["Lumen Labs", org], ["lumenlabs.example", `${org.toLowerCase().replace(/[^a-z0-9]+/g, "")}.example`], ["Dana Lee", person], ["Dana", person.split(" ")[0] ?? ""]];
+      for (const screen of screensOf(page)) for (const entry of screen.entries) entry.node = localize(entry.node, from);
+    }
+    const screen = screensOf(page)[0];
+    const tree = { category: page.category, ...wrapperOf(page, screen.entries.map((entry) => entry.node), screen.layout) };
+    const target = join(resolve(out), located.name, `${keyOf(below)}.tree.json`);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, `${JSON.stringify(tree)}\n`, "utf8");
+    written += 1;
+    if (!words.given("quiet")) console.log(`wrote ${relative(process.cwd(), target)}`);
+  }
+  console.log(`OK ${resolve(out)}: ${written} trees`);
+  return 0;
+}
+
+export const actions: Record<string, Action> = { write: { describe, usage, run: write }, trees: { describe: treesDescribe, usage: treesUsage, run: trees } };

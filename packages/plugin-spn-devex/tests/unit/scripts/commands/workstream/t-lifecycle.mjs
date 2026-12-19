@@ -30,7 +30,12 @@ console.log("=== open: a block with one of the six things missing is refused");
     ".spndevex/state.json": `${JSON.stringify({ workspace: { name: "saasplane" }, workstreams: { lastNumber: 40 }, debug: { telemetry: false } }, null, 2)}\n`,
   }, [".spndevex/workstreams/closed/012-old-work", ".spndevex/workstreams/open", ".spndevex/workstreams/backlog"]);
   const put = (name, block) => { const file = join(root, name); writeFileSync(file, JSON.stringify(block)); return file; };
-  const open = (...args) => cli(root, ["workstream", "open", ...args]);
+  // THE WORKSPACE'S KPI CATALOGUE: a workstream opens naming KPIs from it, or why it moves none.
+  mkdirSync(join(root, "spn-ws", "data", "company"), { recursive: true });
+  writeFileSync(join(root, "spn-ws", "sprepo.json"), JSON.stringify({ type: "WORKSPACE" }));
+  writeFileSync(join(root, "spn-ws", "data", "company", "catalogue.data.json"), JSON.stringify({ metrics: [
+    { field: { code: "KPI.ACTIVATION" } }, { field: { code: "KPI.CHURN" } }, { field: { code: "KPI.OLD" }, retired: true }] }));
+  const open = (...args) => cli(root, ["workstream", "open", ...args, ...(args.includes("--kpis") || args.includes("--no-kpi") ? [] : ["--kpis", "KPI.ACTIVATION"])]);
   const opened = (state) => join(root, ".spndevex", "workstreams", state);
 
   const { limits, ...short } = BLOCK;
@@ -41,11 +46,22 @@ console.log("=== open: a block with one of the six things missing is refused");
   const noWords = open("--file", put("whole.json", BLOCK));
   ok("[MKT.SCRIPTS.309] no words of the developer is refused", noWords.code !== 0 && !existsSync(join(opened("open"), "041-probe-reach")), noWords.out);
 
+  const noneGiven = cli(root, ["workstream", "open", "--file", put("whole.json", BLOCK), "--note", WORDS]);
+  ok("[MKT.SCRIPTS.309] red: a workstream opened with neither `--kpis` nor `--no-kpi` is refused and nothing is written", noneGiven.code !== 0 && /--kpis/.test(noneGiven.out) && !existsSync(join(opened("open"), "041-probe-reach")), noneGiven.out);
+  const bothGiven = open("--file", put("whole.json", BLOCK), "--note", WORDS, "--kpis", "KPI.CHURN", "--no-kpi", "none");
+  ok("[MKT.SCRIPTS.309] red: both `--kpis` and `--no-kpi` is refused", bothGiven.code !== 0 && /together/.test(bothGiven.out) && !existsSync(join(opened("open"), "041-probe-reach")), bothGiven.out);
+  const typo = open("--file", put("whole.json", BLOCK), "--note", WORDS, "--kpis", "KPI.ACTIVTION");
+  ok("[MKT.SCRIPTS.309] red: an unknown KPI code is refused by name with the nearest code", typo.code !== 0 && typo.out.includes("KPI.ACTIVTION") && typo.out.includes("nearest is `KPI.ACTIVATION`") && !existsSync(join(opened("open"), "041-probe-reach")), typo.out);
+  const retired = open("--file", put("whole.json", BLOCK), "--note", WORDS, "--kpis", "KPI.OLD");
+  ok("[MKT.SCRIPTS.309] red: a retired KPI code is refused by name", retired.code !== 0 && retired.out.includes("KPI.OLD") && retired.out.includes("retired") && !existsSync(join(opened("open"), "041-probe-reach")), retired.out);
+
   const made = open("--file", put("whole.json", BLOCK), "--note", WORDS);
   const folder = join(opened("open"), "041-probe-reach");
   ok("[MKT.SCRIPTS.309] the next number is taken above the recorded one and the folder is made", made.code === 0 && existsSync(join(folder, "approach.html")), made.out);
   ok("[MKT.SCRIPTS.309] the number is recorded, and the other nodes of the state file are kept",
     json(join(root, ".spndevex", "state.json")).workstreams.lastNumber === 41 && json(join(root, ".spndevex", "state.json")).debug.telemetry === false);
+  const written = existsSync(join(folder, "value.json")) ? json(join(folder, "value.json")) : {};
+  ok("[MKT.SCRIPTS.309] the value file is written at open with the KPIs given, no noKpi and no stream", JSON.stringify(written.kpis) === '["KPI.ACTIVATION"]' && written.noKpi === null && !("stream" in written), JSON.stringify(written));
   const page = existsSync(join(folder, "approach.html")) ? readFileSync(join(folder, "approach.html"), "utf8") : "";
   ok("[MKT.SCRIPTS.309] the approach page is written from the block", page.includes("041 Probe Reach") && page.includes(BLOCK.whyNow) && page.includes(BLOCK.limits) && page.includes(BLOCK.reaches), page.slice(0, 200));
   ok("[MKT.SCRIPTS.402] the new page reads Why, What, Plan, How, Open, with the arcs table and the progress block in the Plan section between What and How",

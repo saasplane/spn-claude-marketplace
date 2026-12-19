@@ -2,8 +2,8 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/01-purpose/03-way.md",
-      "seen": "b68e3131"
+      "path": "spn-foundation/docs/01-purpose/05-how.md",
+      "seen": "766bc73e"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
@@ -16,7 +16,7 @@
 
 # The SaaS Plane way, and the ask router
 
-**Source of truth:** `01-purpose/03-way.md` and the ask router in `02-constructs/01-devex/03-agent/03-lenses.md`.
+**Source of truth:** `01-purpose/05-how.md` and the ask router in `02-constructs/01-devex/03-agent/03-lenses.md`.
 
 This index is in every window; a lens file is read only for the task that calls for it, at `refs/devex/agent/lenses/<lens>.md`.
 

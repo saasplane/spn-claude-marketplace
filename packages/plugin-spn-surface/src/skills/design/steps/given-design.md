@@ -4,7 +4,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/03-app-page-kinds.md",
       "section": "A design a partner brings, and a page they point at",
-      "seen": "15931eac"
+      "seen": "acad9c32"
     }
   ]
 }

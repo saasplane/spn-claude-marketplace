@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/03-platform/01-core/01-tenancy.md",
-      "seen": "ed80ce67"
+      "seen": "a10d4c2c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/",
-      "seen": "0076e16e"
+      "seen": "fcb16fc9"
     }
   ]
 }
@@ -187,7 +187,7 @@ Never gate a module by organization type on its own authority — MUST NOT. Enfo
 
 Modules know org types and never know categories (`RULE.PLATFORM.CORE.065` · MUST · skill:spn-apps/implement). State a ceiling and a default by org type, and never branch on a category's code: a category is a partner's name, and a module that read it would break the first time a partner renamed one. An answer is read by org, and never by category alone, because an org's parent narrows it.
 
-A data scope narrows what one person sees and never what an org is offered. It is a restriction, never a grant: a module marks an entity type `DATA_SCOPE` in its contribution to MDM and adds that type as a selection key to `IAM_MANAGE_DATA_SCOPES`, and IAM keeps each person's values and carries them on their cached access scope. A person with no value for a scope is not narrowed on it, and an inviter or editor assigns only values inside their own scope (`RULE.PLATFORM.CORE.059` · MUST · skill:spn-apps/implement).
+A data scope narrows what one person sees and never what an org is offered. It is a restriction, never a grant: a module marks a record type `DATA_SCOPE` in its contribution to MDM and adds that type as a selection key to `IAM_MANAGE_DATA_SCOPES`, and IAM keeps each person's values and carries them on their cached access scope. A person with no value for a scope is not narrowed on it, and an inviter or editor assigns only values inside their own scope (`RULE.PLATFORM.CORE.059` · MUST · skill:spn-apps/implement).
 
 Never let an enablement gate cover a read — MUST NOT. Every gated method you write is a create, update or delete. A search into an area a platform was never offered returns an empty list, never a refusal — a consumer with no audit screen still has audit rows written for it, and its files are still stored, because an empty cell hides a screen, never switches a module off.
 

@@ -3,15 +3,15 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/01-shape/03-architecture.md",
-      "seen": "3238246b"
+      "seen": "16f7f759"
     },
     {
       "path": "spn-foundation/docs/registers/conformance.md",
-      "seen": "10adb94e"
+      "seen": "9f0ed40d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
-      "seen": "3443fda0"
+      "seen": "208f7662"
     }
   ]
 }

@@ -530,14 +530,14 @@
       {
         "code": "DOCS_HOME",
         "title": "Docs home",
-        "description": "What this place is → categories → popular → latest",
+        "description": "What this place is → the concept, where there is one → categories → popular → latest",
         "guidance": {
           "for": {
             "persons": [
               "LEARNER"
             ]
           },
-          "chooseWhen": "the home of a set of docs, kept simple: what this place is, its categories as doors, the popular pages, the latest pages",
+          "chooseWhen": "the home of a set of docs, kept simple: what this place is, the concept page where the repository has one, its categories as doors, the popular pages, the latest pages",
           "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md): the developer, 'think the page purpose and check what kind of info usually used in that page from online'",
           "notWhen": [
             {
@@ -571,7 +571,7 @@
         "placement": {
           "level": "2",
           "languageOrder": {
-            "reading": "INTRO_HERO, EXPLAIN_DOORS DOOR_CARDS (categories: up to six category cards, each its mark, name, line and page count; View all categories to /categories), BROWSE_SHELF (popular: the pages the author picks; no View all), BROWSE_SHELF (latest: the newest pages; View all to the set's search page, which lists every page newest first before a query), COMMON_FOOTER"
+            "reading": "INTRO_HERO, BROWSE_FEATURED (Start here: the concept page, only where the repository has one), EXPLAIN_DOORS DOOR_CARDS (categories: up to six category cards, each its mark, name, line and page count; View all categories to /categories), BROWSE_SHELF (popular: the pages the author picks; no View all), BROWSE_SHELF (latest: the newest pages; View all to the set's search page, which lists every page newest first before a query), COMMON_FOOTER"
           },
           "notes": [
             {
@@ -617,6 +617,10 @@
         "order": [
           {
             "kind": "INTRO_HERO",
+            "case": null
+          },
+          {
+            "kind": "BROWSE_FEATURED",
             "case": null
           },
           {

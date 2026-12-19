@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/05-tagging.md",
-      "seen": "25d2b6a5"
+      "seen": "1b6dd56d"
     }
   ]
 }

@@ -1,4 +1,4 @@
-// A design language kept as one folder (RULE.SUPPORT.SURFACE.628 to 636): where it is found, what its data and samples must agree
+// A design language kept as one folder (RULE.SUPPORT.SURFACE.628 to 636): where it is found, what its data must agree
 // on, and what `language diff` refuses. The data checks run on a small folder in the new shape; the contract's own reading of each
 // file is `language check`'s, proved where the contract is installed.
 import { execFileSync } from "node:child_process";
@@ -57,17 +57,10 @@ const data = {
   items: { type: "Item", records: [{ key: "course", title: "A course", teacher: "mira" }] },
   reviews: { type: "Review", records: [{ item: "course", by: "Ana P.", rating: 5 }] },
 };
-const samples = { categories: {
-  MARKETPLACE: { person: { type: "SEEKER", who: "a learner", comes: "from a search", asks: "is it good", sees: "the catalogue" }, navigation: {}, words: {},
-    pages: [{ page: "MARKET_ITEM", record: "items/course", as: null }, { page: "MARKET_SEARCH", record: null, as: null }], flows: [{ key: "BUY", pages: ["MARKET_SEARCH", "MARKET_ITEM"], record: "items/course" }] },
-  PORTAL: { person: { type: "INDIVIDUAL", who: "Ana", comes: "to learn", asks: "where was I", sees: "her account" }, navigation: {}, words: {},
-    pages: [{ page: "HOME_APP", record: null, as: "members/ana@ana" }], flows: [] },
-} };
 const write = (folder, over = {}) => {
   rmSync(folder, { recursive: true, force: true });
   put(join(folder, "spdl.json"), spec);
   put(join(folder, "types.json"), over.types ?? types);
-  put(join(folder, "samples.json"), over.samples ?? samples);
   for (const [name, value] of Object.entries({ ...data, ...(over.data ?? {}) })) put(join(folder, "data", `${name}.json`), value);
   if (over.assets) for (const [name, value] of Object.entries(over.assets)) put(join(folder, "assets", name), value);
   return folder;
@@ -77,7 +70,7 @@ const lang = join(root, "docs", "specs", "surface", "languages", "demo");
 
 {
   const clean = problemsOf(write(lang));
-  ok("[MKT.SCRIPTS.714] a language folder whose data, types and samples agree has no problem", clean.length === 0, clean.join(" | "));
+  ok("[MKT.SCRIPTS.714] a language folder whose data and types agree has no problem", clean.length === 0, clean.join(" | "));
 }
 {
   const links = problemsOf(write(lang, { data: { items: { type: "Item", records: [{ key: "course", title: "A course", teacher: "nobody" }] } } }));
@@ -92,14 +85,6 @@ const lang = join(root, "docs", "specs", "surface", "languages", "demo");
   ok("[MKT.SCRIPTS.715] a stored count, rating average or total is refused", derived.some((one) => one.includes("`courseCount` is a number the data can derive")), derived.join(" | "));
   const icon = problemsOf(write(lang, { data: { people: { type: "Person", records: [{ key: "mira", name: "Mira", icon: "SPARKLE" }, { key: "ana", name: "Ana", icon: "PENCIL" }] } } }));
   ok("[MKT.SCRIPTS.715] an icon the design system's DSIconType lacks is refused, one it holds is not", icon.some((one) => one.includes("the icon SPARKLE")) && !icon.some((one) => one.includes("PENCIL")), icon.join(" | "));
-}
-{
-  const page = problemsOf(write(lang, { samples: { categories: { ...samples.categories, MARKETPLACE: { ...samples.categories.MARKETPLACE, pages: [{ page: "MARKET_CART", record: "items/nothing", as: null }] } } } }));
-  ok("[MKT.SCRIPTS.718] a sample page that is no page kind of its category, or whose record does not resolve, is refused", page.some((one) => one.includes("MARKET_CART is no page kind of MARKETPLACE")) && page.some((one) => one.includes("record items/nothing resolves to no record of data/items.json")), page.join(" | "));
-  const person = problemsOf(write(lang, { samples: { categories: { ...samples.categories, PORTAL: { ...samples.categories.PORTAL, person: { ...samples.categories.PORTAL.person, type: "SHOPPER" } } } } }));
-  ok("[MKT.SCRIPTS.718] a person outside the surface person types is refused", person.some((one) => one.includes("the person SHOPPER is not a surface person type")), person.join(" | "));
-  const flow = problemsOf(write(lang, { samples: { categories: { ...samples.categories, MARKETPLACE: { ...samples.categories.MARKETPLACE, flows: [{ key: "BUY", pages: ["MARKET_CHECKOUT"], record: null }] } } } }));
-  ok("[MKT.SCRIPTS.718] a flow through a page the category does not sample is refused", flow.some((one) => one.includes("flow BUY: MARKET_CHECKOUT is none of the category's sample pages")), flow.join(" | "));
 }
 {
   const parent = problemsOf(write(lang, { data: { orgs: { type: "Org", records: [data.orgs.records[0], { ...data.orgs.records[1], parent: "studio" }, data.orgs.records[2]] } } }));
@@ -133,6 +118,19 @@ const lang = join(root, "docs", "specs", "surface", "languages", "demo");
   put(join(root, "docs", "specs", "surface", "languages", "base", "spdl.json"), { ...spec, name: "base", extends: null });
   const renamed = findLanguage("surface", root, undefined);
   ok("[MKT.SCRIPTS.713] surface is read as base, and the reading says so", renamed && renamed.name === "base" && renamed.notes.some((one) => one.includes("now named `base`")), JSON.stringify(renamed));
+}
+{
+  const lines = [];
+  const write0 = process.stderr.write.bind(process.stderr);
+  process.stderr.write = (chunk) => { lines.push(String(chunk)); return true; };
+  try {
+    put(join(root, "content", "surface", "stood", "spdl.json"), { ...spec, name: "stood" });
+    const first = findLanguage("stood", root, undefined);
+    findLanguage("stood", root, undefined);
+    const nowhere = findLanguage("demo", root, undefined);
+    ok("[MKT.SCRIPTS.713] a language still at content/surface/<name> is read, and its old place is named once on stderr", first && first.spec.endsWith(join("content", "surface", "stood", "spdl.json")) && lines.length === 1 && lines[0] === "content/surface/stood is read from its old place: move it to docs/specs/surface/languages/stood\n", JSON.stringify(lines));
+    ok("[MKT.SCRIPTS.713] a language in the new place is read first and says nothing", nowhere && nowhere.spec.includes(join("docs", "specs", "surface", "languages", "demo")) && lines.length === 1, JSON.stringify(lines));
+  } finally { process.stderr.write = write0; }
 }
 ok("[MKT.SCRIPTS.717] `base`, `base@1`, `surface` and `surface@1` all name base, and null names none", ["base", "base@1", "surface", "surface@1"].every((one) => parentName(one) === "base") && parentName(null) === null);
 {

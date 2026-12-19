@@ -6,12 +6,15 @@
   "kinds": [
     "SURFACE_HOME"
   ],
-  "head": "SAMPLE",
+  "head": "HOME",
   "rail": false,
   "sections": [
     {
       "heading": null,
-      "required": true
+      "required": true,
+      "blocks": [
+        "PARAGRAPH"
+      ]
     },
     {
       "heading": "What it holds",
@@ -22,30 +25,20 @@
       ]
     },
     {
-      "heading": "The categories it draws",
-      "required": false,
-      "blocks": [
-        "TABLE"
-      ]
-    },
-    {
       "heading": "Where the records come from",
       "required": true
     }
   ]
 } -->
-<!-- A SURFACE HOME PAGE: what a design language is and where each part of it is: its rules, its world and its tour. The live site draws it from the language, so a sample is how an arc proposes it by hand. Read this
-     outline, collect, then write the page in an arc's sample set at
-     workstreams/<workstream folder>/arcs/<arc>/samples/<set>/pages/NN-<page>.md, a SAMPLE page whose head names
-     siteType SURFACE and pageType HOME. It is built as a Surface page under the arc's sample address.
-     Placeholders: {{LANGUAGE}} the design language's name · {{PART}} one part the page states. -->
-
+<!-- A SURFACE HOME PAGE: what a design language is and where each category of it is drawn. A written page of a SURFACE
+     site. Read this outline, collect, then write content/<code>/pages/home.md, a HOME page, in the repository that
+     owns the site; `repo artifacts gen <code>` builds it.
+     Placeholders: {{LANGUAGE}} the design language's name · {{CATEGORY}} one category the site draws. -->
 # Surface home page
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "SAMPLE", "siteType": "SURFACE", "pageType": "HOME", "fields": {} } -->`. The site's page unit draws
-     the trail, the design language above the title, and the title. Never write them as blocks. -->
+<!-- Keys of the head, `<!-- spn:page { "mtype": "HOME" } -->`. The file has no body keys beyond the shared ones. -->
 
 | Field | Holds |
 | --- | --- |
@@ -58,13 +51,14 @@
 
 | Read | Gives |
 | --- | --- |
-| the language's `spdl.json` | what it extends, its domain, its dataset |
-| the language's `samples.json` | the categories and the count of screens each draws |
-| `data/datasets/<name>/index.json` | the line that says where the records come from |
+| `site.json` | the language the site names |
+| the language's `spdl.json` | what it extends and the categories it states |
+| the site's `pages/` | the category pages and the flow pages to link |
+| the linked datasets' `index.json` | the line that says where the records come from |
 
 ## Body
 
-<!-- The body's blocks, in order. What it holds and The categories it draws are tables because the parts and their sizes read as rows; the rest is free. -->
+<!-- The body's blocks, in order. The site's pages are its navigation, so the home links each category page and says nothing a category page says. -->
 
 ### Opening
 
@@ -72,12 +66,8 @@
 
 ### What it holds
 
-<!-- Heading: "What it holds", level 2. Blocks: a table, `Part | What it is | Pages`, one row each for Rules, World and the tour; then a paragraph linking the rules, the world and the tour. Reader gets: the three doors. -->
-
-### The categories it draws
-
-<!-- Heading: "The categories it draws", level 2. Blocks: a table, `Category | Screens`. Leave it out when the language has no tour. Reader gets: how big each category is. -->
+<!-- Heading: "What it holds", level 2. Blocks: a table, `Category | Who it is for | Page`, one row for each category the site draws, each linking its category page; then a paragraph linking the flow pages. Reader gets: the doors. -->
 
 ### Where the records come from
 
-<!-- Heading: "Where the records come from", level 2. Blocks: a paragraph naming the dataset. Reader gets: where the made-up records live. -->
+<!-- Heading: "Where the records come from", level 2. Blocks: a paragraph naming each dataset by its `dataset:` link. Reader gets: where the made-up records live. -->

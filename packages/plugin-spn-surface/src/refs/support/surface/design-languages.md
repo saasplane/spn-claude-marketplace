@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
-      "seen": "06edf22c"
+      "seen": "455c2200"
     }
   ]
 }
@@ -253,6 +253,32 @@ A language is one folder, and only `spdl.json` is required: a look alone is `spd
 - **`spn-surface check page` refuses what it can read in a spec**: a raw colour in a drawing, a class on a unit, an icon outside the app's lucide set, a hero form its media does not call for, two emphases in a section, media on the wrong level, and a drawing under the words narrower than its section's content. `spn-surface check module` refuses a folder outside a module's taxonomy.
 - **No check reads a medium against the drawing scale yet**: text sizes, line weights and styles, a frame's radius and shadow, and spacing off the scale go to a review.
 - **The rest of a page's design language is read by a review**, beside the design language. Nothing checks an app's theme against its language, because the two are kept apart; `apps validate` reads `src/spn.surface.json` against its contract state only.
+
+## The data, the files and the typed parts — 🔮
+
+These rules of the book bind how a language's data, files and parts are written.
+
+| Rule | What it decides |
+| --- | --- |
+| `RULE.SUPPORT.SURFACE.629` | a dataset holds its records as one JSON file for each kind, in `data/<code>/` with `index.json`, `types.json`, `records/` and `assets/`, and each dataset stands alone |
+| `RULE.SUPPORT.SURFACE.630` | a design language, its data and the catalogue are never versioned; they only grow, and a kind, case, role or field is retired with `"status": "DEPRECATED"` and `"replacedBy"`, never removed or renamed |
+| `RULE.SUPPORT.SURFACE.631` | a child names its parent alone, `extends: "base"`, and what it inherits is the vocabulary |
+| `RULE.SUPPORT.SURFACE.632` | specs sit under `docs/specs/`, in the folder of the domain that states them: `docs/specs/surface/catalogue/`, `docs/specs/surface/tokens/` and `docs/specs/surface/languages/<name>/` |
+| `RULE.SUPPORT.SURFACE.633` | a surface page's `page`, written `<CATEGORY>.<KIND>`, names the category whose person the page is drawn for |
+| `RULE.SUPPORT.SURFACE.634` | a surface page holds `kind` SURFACE, `title`, `description`, `page` and `records`, and a Surface site holds no navigation or sections records |
+| `RULE.SUPPORT.SURFACE.635` | a dataset's `assets/` holds what its pictures are made from, and `sources.json` says where each came from |
+| `RULE.SUPPORT.SURFACE.636` | a language's samples draw the tenancy, so one dataset shows B2C, B2B, B2B2B, B2B2C and a marketplace |
+| `RULE.SUPPORT.SURFACE.637` | a web module's pages keep the structure their owner designed, and the host app gives them its frame, menu, theme, words and records |
+| `RULE.SUPPORT.SURFACE.638` | a design comes before its build, and the repository is where it is made: people, then data, then pages and flows, then the code |
+| `RULE.SUPPORT.SURFACE.639` | every design starts from the node's language, in any tool |
+| `RULE.SUPPORT.SURFACE.641` | a web package says what it ships: `shippedLanguages` in its `spsurface.json` names each language its build carries |
+| `RULE.SUPPORT.SURFACE.643` | the base site is laid out by the catalogue's categories in one shape: Shared, then each category's Layouts, Pages, Containers, Widgets, Media, Motion and Words |
+| `RULE.SUPPORT.SURFACE.645` | a record carries the media its type has, as pictures listed in `assets/sources.json` |
+| `RULE.SUPPORT.SURFACE.646` | a language's samples carry the record counts that make a page read as real |
+| `RULE.SUPPORT.SURFACE.647` | a language's samples carry the marketing words by section, each item with its icon, picture and link |
+| `RULE.SUPPORT.SURFACE.649` | a language's samples show none of the gaps of a thin page |
+| `RULE.SUPPORT.SURFACE.664` | a part is typed as `{ source, why, values, kinds }`, and a category's part holds its kinds as `isPickAll`, `pick`, `customize`, `add` and `notUsed` |
+| `RULE.SUPPORT.SURFACE.665` | what a language leaves open is three typed gaps, `designSystemGaps`, `notInTheLanguage` and `whatTheAgentMustAsk`, and a reference is read into notes for each part |
 
 ## Boundary
 

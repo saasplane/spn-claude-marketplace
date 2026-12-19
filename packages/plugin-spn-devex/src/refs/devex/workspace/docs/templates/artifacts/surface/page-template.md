@@ -6,68 +6,48 @@
   "kinds": [
     "SURFACE_PAGE"
   ],
-  "head": "SURFACE_PAGE",
+  "head": null,
   "rail": false,
   "sections": [
     {
       "heading": null,
-      "required": true,
-      "blocks": [
-        "SURFACE_PREVIEW"
-      ]
-    },
-    {
-      "free": true,
-      "min": 0,
-      "note": "Notes under the screen.",
-      "divide": {
-        "one": "one note about the screen: what is on it and why",
-        "split": "when a note covers two parts of the screen",
-        "merge": "notes on one part of the screen are one note",
-        "order": "from the top of the screen to the bottom"
-      }
+      "required": true
     }
   ]
 } -->
-<!-- A SURFACE PAGE: one screen of a design language, drawn full page from its tree. Read this outline, collect, then
-     write content/surface/<language>/pages/<category>/<slug>.md, a SURFACE_PAGE page, and the tree it names under
-     the page's `assets/trees/`. On the live site `repo artifacts gen` writes a screen page for every screen of the
-     language's `samples.json`; write one by hand when a screen is drawn outside the tour. The older HTML page
-     `surface/surface-page-template.html` predates trees and is not this page.
-     Placeholders: {{SCREEN}} the screen's name · {{KIND}} the catalogue page kind it draws · {{TREE}} the tree's
-     file name. -->
+<!-- A SURFACE PAGE: one whole screen of a language, written as data. A surface page is a file of a SURFACE site, not
+     a Markdown page. Read this outline, collect, then write content/<code>/pages/<category>/<name>.surface.json in
+     the repository that owns the site; `repo artifacts gen <code>` draws it.
+     Placeholders: {{SCREEN}} the screen's name · {{CATEGORY.KIND}} the category and the catalogue page kind it
+     draws · {{DATASET}} a dataset link the screen reads. -->
 # Surface page
-
-## Head
-
-<!-- Keys of the head, `<!-- spn:page { "mtype": "SURFACE_PAGE", "tree": … } -->`. The site's page unit draws the trail, the design
-     language above the title, and the title. Never write them as blocks. -->
-
-| Field | Holds |
-| --- | --- |
-| `title` | {{SCREEN}} |
-| `description` | the screen in the category, in one sentence |
-| `tree` | {{TREE}}, a file under the page's `assets/trees/` |
 
 ## Collect
 
-<!-- Read these before writing. A screen is drawn from its tree and never described in place of it. -->
+<!-- Read these before writing. A screen is drawn from its page kind and its records, and never described in place of them. -->
 
 | Read | Gives |
 | --- | --- |
-| the language's `samples.json` | the screens of a category, and each one's {{KIND}} |
-| the catalogue's kind | the sections the kind holds, in order |
-| `data/datasets/<name>/` | the records the screen reads |
+| the catalogue's page kind | the sections the kind holds, in order |
+| the linked datasets' `types.json` and `records/` | the records the screen reads |
 
 ## Body
 
-<!-- The body's blocks, in order. The screen is one preview block because the page is the screen; the notes are free. -->
+<!-- The file is strict JSON with no head, and holds these five keys. -->
 
-### The screen
+```json
+{
+  "kind": "SURFACE",
+  "title": "{{SCREEN}}",
+  "description": "the screen in its category, in one sentence",
+  "page": "{{CATEGORY.KIND}}",
+  "records": ["{{DATASET}}"]
+}
+```
 
-<!-- Heading: none. Blocks: one SURFACE_PREVIEW, `::surface-preview[{{SCREEN}}]{src=assets/trees/{{TREE}} case=default}`. Reader gets: the screen as it will look. -->
-
-### Notes
-
-<!-- Heading: none. Blocks: a paragraph or a list. Divide: one note is one thing about the screen; split a note that covers two parts of it; join notes on one part;
-     run them from the top of the screen to the bottom. Leave the part out when the screen needs none. Reader gets: why it is drawn this way. -->
+| Key | Holds |
+| --- | --- |
+| `kind` | `SURFACE`, always |
+| `title`, `description` | the screen's name and one sentence about it |
+| `page` | the category and the catalogue page kind, written `<CATEGORY>.<KIND>` |
+| `records` | the `dataset:{repo}/{code}/{file}` links the screen reads |

@@ -3,23 +3,23 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/02-app/01-services.md",
-      "seen": "0028f659"
+      "seen": "0e6d22ee"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/02-app/02-repositories.md",
-      "seen": "83c6ace3"
+      "seen": "639c01bc"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
-      "seen": "b1f264a3"
+      "seen": "36d1d7b1"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/07-data.md",
-      "seen": "5d502296"
+      "seen": "32fe9301"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/03-structure.md",
-      "seen": "4a055f3c"
+      "seen": "77f0e7ce"
     }
   ]
 }
@@ -40,6 +40,7 @@
 - **A migration that writes what a cached reader serves clears that reader's family once its writes commit** (`RULE.SUPPORT.APPS.266` · MUST · skill:spn-apps/implement)
 - **A date a service writes for a business record is the request's trusted simulated time, or the real time when there is none** (`RULE.SUPPORT.APPS.267` · MUST · skill:spn-apps/implement)
 - **The caller's timezone is the contract's `SPTimezoneType`, never a string** (`RULE.SUPPORT.APPS.284` · MUST · skill:spn-apps/implement)
+- **A module's contract is a package of its own** (`RULE.SUPPORT.APPS.304` · MUST · skill:spn-apps/implement)
 
 Use one template for every module service — **this template is the standard**. The method families it fills in are the foundation book's, closed and stack-agnostic (`01-services.md` · `02-repositories.md`, the method-families sections). The TypeScript rendering and the fuller skeleton are the service-patterns and database-patterns chapters of the provider set. Layer rule: `app/services`, `app/repositories`, `app/entities` hold classes only — helpers go to `app/utils/` or `app/support/` (see `02-structure.md`).
 

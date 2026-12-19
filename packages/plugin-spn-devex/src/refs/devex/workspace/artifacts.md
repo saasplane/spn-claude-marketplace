@@ -1,16 +1,18 @@
 <!-- This file states no rule of the book: it is how the agent prepares and keeps an artifact site, written from the contract's `saasplane/devex/artifact.ts` and from what `spnutils repo artifacts` refuses. The book's pages chapter holds the shape (§ The sources of a site), and this file restates it. -->
 # Artifact sites — preparing one and keeping it current
 
-An artifact site is the presentation of what a repository knows, for one kind of reader. Its source is a folder of Markdown pages and a few record files, `content/<code>/`; **the agent writes the pages, and gen builds the site**. A person lists a site once as an entry in the repository's manifest (`sprepo.json`); `spnutils repo artifacts` writes the source folder, builds `artifacts/` from it and checks. Nobody edits a built file: `check` finds a hand edit.
+An artifact site is the presentation of what a repository knows, for one kind of reader. Its source is a folder of Markdown pages and a few record files, `content/<code>/`; **the agent writes the pages, and gen builds the site**. A site is a `content/<code>/` folder that holds a `site.json`: there is no list of sites in the repository's manifest (`sprepo.json` carries no `artifacts` block). `spnutils repo artifacts` writes the source folder, builds `artifacts/` from it and checks. Nobody edits a built file: `check` finds a hand edit.
 
 ## The entry, the source and the build
 
 ```jsonc
-// the manifest's "artifacts": { "sites": [ … ] }
-{ "code": "guides", "type": "REPOSITORY", "audience": "DEVELOPERS", "apps": null, "expose": "PUBLIC", "publish": null }
+// content/<code>/site.json
+{ "mtype": "GUIDE", "expose": "PUBLIC" }     // + "language": "<name>" for a SURFACE site
 ```
 
-`type` is what the site covers and so what the agent reads: `REPOSITORY` (the repository's own docs), `PRODUCT` (a product's apps, named in `apps`, which is null for every other type), `WORKSTREAMS`, `REPORTS`, `COMPANY`. `audience` is who reads it (`DEVELOPERS`, `USERS`, `VISITORS`) and so whose words and depth. `expose` is `PUBLIC` or `PRIVATE` and names the built folder, `artifacts/<expose in lowercase>/<code>/`. `publish: null` keeps a site on the machine. The site's own type (seven, below) is the `--type` of `add` and the `mtype` of its `site.json`.
+**Each folder holds one thing.** `docs/` holds the book's seats and specs (a design language's `docs/specs/surface/languages/<name>/spdl.json`), never records, samples or pages; `data/<code>/` holds datasets only; `content/<code>/` holds sites only; `artifacts/` is what `gen` builds, kept out of git; `apps/` holds only what ships inside the app. A code is unique across `data/` and `content/` in one repository; a site's code defaults to its kind's word for the first site of that kind, a second is named, and a code never repeats the repository's name. The kind is written once, as `mtype`; every site is hosted, and `expose` (`PUBLIC` or `PRIVATE`) says who may read it. The old `type`, `audience`, `apps` and `publish` fields are gone, and `check` names each one that survives, with what replaces it.
+
+The site's `mtype` is its kind (seven, below), the only place a kind is written, and `expose` names the built folder, `artifacts/<expose in lowercase>/<code>/`. The kind says what the agent reads and so whose words and depth; a site built from the repository's docs, a product's apps or a workstream list is told by its kind, not by a second field.
 
 ```
 content/<code>/
@@ -22,18 +24,17 @@ content/<code>/
   data/tags.data.json          { "tags": [...] }         HELP, BLOG
   data/authors.data.json       { "authors": [...] }      BLOG
   assets/                      copied as is: covers/<slug>.*, images/<slug>.*
-data/product/product.data.json            the repository's default product (an SPProduct)
-data/product/<code>.product.data.json     each other product, with its own policy links; pictures in data/product/assets/
-data/datasets/<name>/                     a design language's sample records (index.json, types.json, records/, assets/)
-<workspace>/data/company/org.data.json    the one company: org, legal, contact, policies, locale (read by every site)
+data/product/                             the repository's products as a dataset: a record for each brand in records/brands.json; pictures in assets/
+data/<code>/                              any other dataset: index.json (with expose), types.json, records/, assets/ (sources.json, LICENSES.md)
+<workspace>/data/saasplane/ and data/saasplane-workspace/   the company's records (org, legal, contact, policies, locale), public and private; read by every site
 artifacts/<expose>/<code>/                built by gen; never edited
 ```
 
-`site.json` has **no company and no address**: `product` is the code of a product file or `null` for the default, and `seo` has no base address. **A product is not a company.** The footer's policy links are the product's own where it has them, else the company's. **A built page carries no address**: the viewer builds each page's head (title, description, canonical link, social card) from the address it is served at. A DOCS site of a book has `site.json` and no `pages/`: gen reads `docs/`. Personas are never written: gen builds them from the People table of `docs/01-purpose/` through its `Code` column, so add that column where a site cites persona codes.
+`site.json` has **no company and no address**: `product` is the code of a brand record or `null` for the default, and `seo` has no base address. **A product is not a company.** The footer's policy links are the product's own where it has them, else the company's. **A built page carries no address**: the viewer builds each page's head (title, description, canonical link, social card) from the address it is served at. A DOCS site of a book has `site.json` and no `pages/`: gen reads `docs/`. Personas are never written: gen builds them from the People table of `docs/01-purpose/` through its `Code` column, so add that column where a site cites persona codes.
 
 ## Starting a site and the loop
 
-1. Write the entry. 2. `spnutils repo artifacts add <code> --type <type>` writes `content/<code>/` from the type's defaults and, where there is none, `data/product/product.data.json`. 3. Write the categories, then each page into its category's folder. 4. `spnutils repo artifacts gen <code>` builds the site and refuses, naming the file to edit, what it cannot build. 5. `spnutils repo artifacts check [<code>]` says everything gen refuses, and each built file a hand edit changed. Run `gen` and `check` in the same change as any edit to a site. `--workspace <dir>` names the workspace repository whose company file is read when it is not the sibling.
+1. Choose the kind. 2. `spnutils repo artifacts add site <code>` writes `content/<code>/` with its `site.json` (`mtype`, `expose`, and `language` for SURFACE); `add dataset <code>` writes `data/<code>/`; `add site <code> --page <name>` adds one page from its kind's template; `repo artifacts list` names what the repository holds. 3. Write the categories, then each page into its category's folder. 4. `spnutils repo artifacts gen <code>` builds the site and refuses, naming the file to edit, what it cannot build. 5. `spnutils repo artifacts check [<code>]` says everything gen refuses, and each built file a hand edit changed. Run `gen` and `check` in the same change as any edit to a site. `--workspace <dir>` names the workspace repository whose company file is read when it is not the sibling.
 
 ## Writing a page: start from its kind's template
 
@@ -67,8 +68,9 @@ artifacts/<expose>/<code>/                built by gen; never edited
 | | `BLOG_TOPIC` | `blog/post-template.md` |
 | | `BLOG_SEARCH` | none: the viewer draws it |
 | SURFACE | `SURFACE_HOME` | `surface/home-template.md` |
-| | `SURFACE_RULES`, `SURFACE_WORLD` | `surface/rules-template.md`, `surface/world-template.md` |
-| | `SURFACE_PAGE` | `surface/page-template.md`; a sample page of an arc is `workstreams/sample-template.md` |
+| | `SURFACE_GROUP` | `surface/group-template.md` |
+| | `SURFACE_FLOW` | `surface/flow-template.md` |
+| | `SURFACE_PAGE` | `surface/page-template.md`, a `<name>.surface.json` file; a sample page of an arc is `workstreams/sample-template.md` |
 | | `SURFACE_SEARCH` | none: the viewer draws it |
 | REPORTS | `REPORTS_HOME` | `home-template.md` |
 | | `REPORTS_DASHBOARD`, `REPORTS_REPORT` | `reports/dashboard-template.md`, `reports/report-template.md` |
@@ -117,7 +119,7 @@ Rules every type shares:
 - **Links** are site-relative addresses with a leading `/`; another site is `site:<code>/<path>`; outside is a full URL. **Assets** are paths from the site's folder with no leading `/` (`assets/images/mark.svg`). Moving a page or changing a slug changes its address: rewrite every link in the same change.
 - Words are the reader's: plain sentences, no repository path or book id on a visitor's or a user's page.
 
-## The seven types
+## The site kinds
 
 Each gives what the site is prepared from, its page heads, its data files and its menu.
 
@@ -127,15 +129,15 @@ Each gives what the site is prepared from, its page heads, its data files and it
 - **CHANGELOG** (REPOSITORY or PRODUCT): what each release changed, newest first, from `docs/releases/versions/<version>.md`. RELEASE pages. `site.json` carries the `feed`. Menu: TOPNAV, an item for each release.
 - **BLOG** (COMPANY, `audience` VISITORS, never private): what the organization ships and why. POST pages with `authorCodes` from `data/authors.data.json`. Data: categories, tags, authors; `feed`. Menu: TOPNAV, theme MARKETING.
 - **WORKSTREAMS** (WORKSTREAMS, private): the team's work. `content/workstreams/site.json` has the shared core only; pages come from each workstream's `approach.md` (APPROACH) and `arcs/<arc>/arc.md` (ARC). An arc's sample set is `arcs/<arc>/samples/<set>/` with `pages/NN-<page>.md` (SURFACE_PAGE, built as page kind SAMPLE), `assets/trees/<page>.tree.json`, and in a language arc the draft `spdl.json`. Folders under `pages/` are content groups; there is no area file, no nav file and no HTML. An IDEATE or follow-ups arc with no `arc.md` has no side bar entry. A sample page is drawn full page.
-- **SURFACE** (REPOSITORY): a design language: `content/surface/site.json`, then one folder for each language, `content/surface/<language>/`, with `spdl.json` naming its dataset, `assets/drawings/` and the base language's `samples.json`. Gen builds an area for each language: Rules, World (the dataset in `data/datasets/<name>/`), then the catalogue tour (base) or Apps (reserved). A Surface page names a `pageKind` the catalogue holds. Screens are drawn into `artifacts/` and never saved in `content/`; `--surface-trees <dir>` names a folder of drawn screens.
+- **SURFACE**: an ordinary content site whose pages are written, never built by a generator. `site.json` names one design language (`language`) and the site may read one dataset or several. The agent writes the pages from the templates home, group, flow and page; a page is Markdown that may hold `::surface-preview{page=… records="dataset:…"}`, or a surface page, a whole screen written as `<name>.surface.json` (`kind: "SURFACE"`, `title`, `description`, `page`, `records`). For each app the site holds one sidebar group of three parts, Overview, Flows and Screens (only the base site groups by catalogue category); a screen names a page key and the app, and generation fills its kind, records and frame from the app's symbol file and the module's `PAGE` entry. The design language is a spec in `docs/specs/surface/languages/<name>/spdl.json` and holds no samples file and no dataset field. Screens are drawn into `artifacts/` and never saved in `content/`.
 
 ## Which sites are private
 
-A site is private when its words are for the team: Platform's and Support's docs, Platform's guides and surface, the reports and the workstreams. A product's help, a blog and a changelog are public; Foundation builds all its sites public. `expose` is the manifest's, and the folder follows it.
+A site is private when its words are for the team: Platform's and Support's docs, Platform's guides and surface, the reports and the workstreams. A product's help, a blog and a changelog are public; Foundation builds all its sites public. `expose` is the site's own, in its `site.json`, and the built folder follows it.
 
 ## Adding and moving
 
-A page: write the file in its category's folder, `gen`, `check`. A category: a record in `categories.data.json` (code, slug, label, `parentCode`, description) and its folder. Moving a page: `mv` the file with its category folder and rewrite every link to it, `gen`. A product: a `data/product/<code>.product.data.json` and `product` set to the code in `site.json`; a missing product file is refused, naming its path.
+A page: write the file in its category's folder, `gen`, `check`. A category: a record in `categories.data.json` (code, slug, label, `parentCode`, description) and its folder. Moving a page: `mv` the file with its category folder and rewrite every link to it, `gen`. A product: a brand record in `data/product/records/brands.json` and `product` set to its code in `site.json`; a missing product record is refused, naming its path.
 
 ## Figures and surface previews
 
@@ -147,8 +149,8 @@ A figure is a `dg` fence, and gen places the SVG the drawer made. An AUTHORED fi
 
 | Message holds | Meaning, and the mend |
 | --- | --- |
-| the company file is not there | clone the workspace repository beside this one, or pass `--workspace` |
-| the product file is not there | write `data/product/<code>.product.data.json` (or `product.data.json` for null) |
+| the company dataset is not there | clone the workspace repository beside this one, or pass `--workspace` |
+| the product record is not there | write the brand in `data/product/records/brands.json` |
 | a page head does not read, or its `mtype` is no head of this type | mend the head's keys |
 | a category held twice, in a cycle, or with no parent | mend `categories.data.json` |
 | `'<slug>'` is a reserved word; two addresses alike | rename the file |

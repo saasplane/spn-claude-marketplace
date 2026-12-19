@@ -137,6 +137,23 @@ Numeric: `@min` `@max` `@range` `@multipleOf` · string: `@minLength` `@maxLengt
 
 `I<MOD><Entity>Service` declares **only** the methods FE controllers and other modules call — grouped per entity with section banners, `get<X>Details` after its sub-state methods. Internal cached readers (`get*ByIds`/`ById`) are public-on-class but NOT in the contract (unless a cross-module caller needs them); `_prepare*` mappers never are. Use the fixed verbs: create/update/get/search/delete (+ verify/consume/reset/check).
 
+### The route tag
+
+A method with a public route says so in its own JSDoc with one tag, `@route METHOD /path/{field}` (`RULE.SUPPORT.APPS.302` · MUST · skill:spn-apps/implement), for example `@route POST /device/search` or `@route GET /analytics/catalogues/{sourceCode}`. It is the only place a route is written: the generator puts `route: { method, path }` on the method's data, and the controller and the OpenAPI document follow from there.
+
+- The path is **relative to the module**; the module prefix comes from its code (`IAM` gives `/iam`), and a host or base path appears only in the document's `servers`.
+- A method with **no tag is internal**: other services reach it through the remote route only, and no public address exists for it.
+- A `{field}` must be a field of the method's command, and is written `{field}`, never `:field`. A `{field}` is a path parameter and is not listed again in the query or the body.
+- `gen-validators` refuses, naming the method: a `{field}` that is not a field of the command; `:field` in a tag; two methods with the same method and path pattern; a routed method that is not one command in and one state out; a rule JSON Schema cannot hold.
+
+### The contract package, and the pure contract
+
+A module's contract is a package of its own (`RULE.SUPPORT.APPS.304` · MUST · skill:spn-apps/implement): `module-contract-<code>-ts`, kind `MODULE_UNIVERSAL`, with `src/contract/` (`constants.ts`, `states/`, `services/`, and the produced `methods/` and `validators/`) and `openapi/openapi.json` beside the barrel. Scaffold it with `spnutils apps scaffold kind module-universal -c <CODE>`. The server half and the web half import it, and `module-server-<code>-ts` stops holding `src/contract/`; a web module still takes its types from the generated API client.
+
+**The contract holds no function** (`RULE.SUPPORT.APPS.305` · MUST · skill:spn-apps/implement): data and types only, with no `utils/`, and it imports nothing but `support-contract-ts`. A helper, a mapper or a queue-name builder lives in the app layer or in a support package (a Support function in `support-ts`).
+
+To move an existing module: create the package; move `constants.ts`, `states/` and `services/` and delete the old `methods/` and `validators/`; write the `@route` tags; run `gen-validators` and `gen-barrel` on the new package; switch the controllers to `@SPAPIRoute(I<Mod><X>ServiceMethods.<method>)` (entry step) and run `spnutils apps validate`; add `src/modules.ts` to each service that mounts the module (`RULE.SUPPORT.APPS.306` · MUST · skill:spn-apps/implement); point the imports and type-check; run `spnutils apps openapi emit <service>` and regenerate the client.
+
 ## Evolution — draft freely, then commit
 
 **Source of truth:** the foundation book's states standard, "Evolution — the change classification". This restates it and adds no rule of its own.
@@ -151,7 +168,7 @@ Two traps: a field is published even when **no known consumer calls it** — pub
 ## Generate — part of the edit, not a step at the end
 
 ```bash
-spnutils apps gen-validators <folder-name>   # after ANY contract/states/** edit — validators are generated, never hand-edited
+spnutils apps gen-validators <folder-name>   # after ANY contract/states/** or contract/services/** edit (or a @route tag) — validators, method data (with routes) and openapi/openapi.json are generated, never hand-edited
 spnutils apps gen-barrel <folder-name>       # lib packages that gained/lost files — NEVER apps, NEVER the API client, NEVER the CLI package
 ```
 
@@ -176,9 +193,9 @@ becomes a named schema in the client.
 Two sweeps prove no drift anywhere, and an empty result is the proof:
 
 ```bash
-for d in packages/module-server-*-ts; do spnutils apps gen-validators "$(basename $d)"; done
-for d in packages/module-{server,web}-*-ts; do spnutils apps gen-barrel "$(basename $d)"; done
-git status --short packages/*/src/contract/validators/ packages/*/src/index.ts
+for d in packages/module-server-*-ts packages/module-contract-*-ts; do spnutils apps gen-validators "$(basename $d)"; done
+for d in packages/module-{contract,server,web}-*-ts; do spnutils apps gen-barrel "$(basename $d)"; done
+git status --short packages/*/src/contract/validators/ packages/*/openapi/openapi.json packages/*/src/index.ts
 ```
 
 The barrel generator re-sorts, so a hand-added export moves — expect a diff even when nothing was

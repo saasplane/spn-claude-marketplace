@@ -7,11 +7,11 @@ description: Open the door of an empty workspace and lay a partner's whole found
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "00d468e8"
+      "seen": "21f019f6"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
-      "seen": "8ebca29b"
+      "seen": "5c2cffa3"
     }
   ]
 }
@@ -299,7 +299,7 @@ The organization layer is already up from act 5, and the platform layer reads wh
 spnutils infra platform up <spc>
 ```
 
-`<spc>` is the platform's code, from section 6.3, and it comes straight after the verb (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/develop). No environment entry selects a platform.
+`<spc>` is the platform's code, from section 6.3, and it comes straight after the verb (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build). No environment entry selects a platform.
 
 - **The CLI's own doors, always.** `tofu apply` and `tofu destroy` are never hand-run — not in the cloud, and not locally either.
 - **Stop after each and say what it produced.** A partner watching an estate appear has no way to tell a slow layer from a stuck one unless you say.
@@ -469,8 +469,9 @@ Wear `refs/devex/agent/lenses/infra.md` throughout — a resource that is not de
 - **The joining path asks one question, where the team lives — its GitHub organization or its estate repository — then mints the workspace, clones and wires the repositories the estate declares, walks the sign-ins and the team's provider keys, runs the local stack from the pinned versions, and closes on an onboarding read; it asks no estate question and creates nothing beyond the local workspace** (`RULE.DEVEX.FUNCTION.107` · MUST · skill:spn-devex/bootstrap)
 - **A new platform's first workstream is written whole from bootstrap's layout data after a few questions in chat — the path, the workspace's name, who the platform is for and the product in one sentence — so every round, section and arc is on the page from the first minute, each section Pending with what it knows, needs and waits on** (`RULE.DEVEX.FUNCTION.108` · MUST · skill:spn-devex/bootstrap)
 - **Each web app's surface categories are named, `MARKETING`, `RESOURCES`, `MARKETPLACE`, `DASHBOARD` or `PORTAL`, and never only `SITE` or `APP`** (`RULE.DEVEX.FUNCTION.109` · MUST · skill:spn-devex/bootstrap)
-- **The workspace repository's `data/company/functions.data.json` seats the people who decide each function, by the `login` listed in `people.data.json`, and the person who ran `init` is seated on LEADERSHIP, PRODUCT and ENGINEERING** (`RULE.DEVEX.TEAM.016` · MUST · skill:spn-devex/bootstrap)
+- **The workspace repository's `data/<org>-workspace/records/functions.json` seats the people who decide each function, by the `login` listed in `people.json`, and the person who ran `init` is seated on LEADERSHIP, PRODUCT and ENGINEERING** (`RULE.DEVEX.TEAM.016` · MUST · skill:spn-devex/bootstrap)
 - **`workspace init` takes a code and a name on every run, and `--github` only to share** (`RULE.DEVEX.UTILS.537` · MUST · skill:spn-devex/bootstrap)
+- **The keep region is written in one order, by names alone, and the agent manages it with `env` commands that never print a value** (`RULE.DEVEX.UTILS.541` · MUST · skill:spn-devex/bootstrap)
 - **A session opens on generated orientation read from the workspace and never typed, and an empty workspace is asked the estate questions instead of being read** (`RULE.DEVEX.WORKSPACE.045` · MUST · skill:spn-devex/bootstrap)
 - **Identity is carried by a manifest per system, and each is read by exactly one** (`RULE.DEVEX.WORKSPACE.398` · MUST · skill:spn-devex/bootstrap)
 - **Only a repository whose world has a realization carries claims; every other world writes its configuration as empty** (`RULE.DEVEX.WORKSPACE.399` · MUST · skill:spn-devex/bootstrap)
