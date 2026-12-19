@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "337e6775"
+    "commit": "65ab3887"
   },
   "rules": [
     {
@@ -53,7 +53,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
       "heading": "The mappings are many-to-one, and that is the design",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/skills.md",
+          "heading": "The mappings are many-to-one"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.015",
@@ -88,13 +94,7 @@
       "chapter": "02-constructs/01-devex/03-agent/02-skills.md",
       "heading": "Apps plugin skills",
       "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/agent/skills.md",
-          "heading": "The vocabulary is the inventory"
-        }
-      ]
+      "restated": []
     },
     {
       "id": "RULE.DEVEX.AGENT.025",
@@ -105,7 +105,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
       "heading": "A value is derived, never authored twice",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/skills.md",
+          "heading": "A value spells its owner, and a folder never does"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.026",
@@ -244,13 +250,7 @@
       "chapter": "02-constructs/01-devex/03-agent/02-skills.md",
       "heading": "Model",
       "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/agent/skills.md",
-          "heading": "A value spells its owner, and a folder never does"
-        }
-      ]
+      "restated": []
     },
     {
       "id": "RULE.DEVEX.AGENT.057",
@@ -2455,7 +2455,13 @@
       "chapter": "02-constructs/01-devex/03-agent/02-skills.md",
       "heading": "Product plugin skills",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/skills.md",
+          "heading": "The set is 28, and the product skills are Ideate's"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.184",
@@ -2542,7 +2548,13 @@
       "chapter": "02-constructs/01-devex/03-agent/02-skills.md",
       "heading": "The set — Twenty-eight skills in five plugins",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/skills.md",
+          "heading": "The set is 28, and the product skills are Ideate's"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.189",
@@ -2556,6 +2568,11 @@
       "heading": "Plugins by domain",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/plugins.md",
+          "heading": "The set a repository gets is derived from its own claim"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/deliver/SKILL.md",
@@ -2789,6 +2806,11 @@
       "heading": "Model",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/ideate.md",
+          "heading": "Where this stage sits, and why it runs second"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
@@ -15200,7 +15222,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "One dialect, and one reader that holds it",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/blocks.md",
+          "heading": "One dialect, one reader"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.580",
@@ -15634,6 +15662,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The pockets"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -15744,7 +15777,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "People are their GitHub identity, and the builder names the reviewers",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A go is written down, or it did not happen"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.614",
@@ -19286,6 +19325,11 @@
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/analytics/measures.md",
+          "heading": "The rules"
         }
       ]
     },
@@ -19305,6 +19349,11 @@
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/analytics/measures.md",
+          "heading": "The rules"
         }
       ]
     },
@@ -19324,6 +19373,11 @@
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/analytics/measures.md",
+          "heading": "The rules"
         }
       ]
     },
@@ -24230,6 +24284,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/apps/providers/ts/10-configuration.md",
+          "heading": "Configuration — how configuration and environment are read"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -29089,11 +29148,6 @@
           "plugin": "spn-product",
           "path": "skills/brief/SKILL.md",
           "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-product",
-          "path": "skills/shape/SKILL.md",
-          "heading": "The order, one page at a time"
         }
       ]
     },
@@ -29407,6 +29461,11 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "The scorecard and the bet"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -29426,6 +29485,11 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "The scorecard and the bet"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -29442,7 +29506,13 @@
       "chapter": "02-constructs/02-support/01-product/08-goals.md",
       "heading": "The organisation's Goals page",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "The scorecard and the bet"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.036",
@@ -30165,6 +30235,11 @@
       "heading": "The layers, the groups and the units",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-showcase.md",
+          "heading": "What a change to the design system owes the showcase"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -31239,11 +31314,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/lenses/ux.md",
           "heading": "Produces to"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "refs/support/surface/architecture-components.md",
-          "heading": "The form of the bar"
         },
         {
           "plugin": "spn-surface",
@@ -32590,6 +32660,11 @@
         },
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-app.md",
+          "heading": "Prop, nearest block, app — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "What single blocks answer — 🔮"
         },
@@ -32612,6 +32687,16 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-containers.md",
           "heading": "The card"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-widgets.md",
+          "heading": "What makes a unit a widget — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-widgets.md",
+          "heading": "DSCardWidget — 🔮"
         },
         {
           "plugin": "spn-surface",
@@ -34226,11 +34311,6 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "The two blocks of a field"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "refs/support/surface/architecture-core.md",
-          "heading": "The roles, by job — ✅"
         },
         {
           "plugin": "spn-surface",
@@ -36699,12 +36779,7 @@
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
-          "heading": "The form of the bar"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "refs/support/surface/architecture-components.md",
-          "heading": "DSFilterFacets"
+          "heading": "DSDataFilters"
         },
         {
           "plugin": "spn-surface",
@@ -40407,6 +40482,11 @@
         },
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/standards-core.md",
+          "heading": "The words of a page, by what it is for — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "refs/support/surface/standards-patterns.md",
           "heading": "The groups, smallest scope first — 🔮"
         },
@@ -40479,6 +40559,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The work on the library"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -40520,6 +40605,11 @@
       "heading": "What the showcase proves",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-showcase.md",
+          "heading": "What a change to the design system owes the showcase"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -40565,7 +40655,13 @@
       "chapter": "04-capabilities/02-support/02-surface/14-delivery-library/01-common/01-library.md",
       "heading": "How a block is drawn",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The work on the library"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.402",
@@ -40579,6 +40675,11 @@
       "heading": "The pages of a unit",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-showcase.md",
+          "heading": "What a change to the design system owes the showcase"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -40598,6 +40699,11 @@
       "heading": "The tool reads the units, and the connector reads the variables and the styles",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The work on the library"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
@@ -40682,6 +40788,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The work on the library"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/library/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -40699,6 +40810,11 @@
       "heading": "What the showcase proves",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-showcase.md",
+          "heading": "What a change to the design system owes the showcase"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -43247,6 +43363,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The render of a tree"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -43264,6 +43385,11 @@
       "heading": "The theme",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The render of a tree"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -43285,6 +43411,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The render of a tree"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -43302,6 +43433,11 @@
       "heading": "The tree",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The render of a tree"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -43323,6 +43459,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The render of a tree"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -43342,6 +43483,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The render of a tree"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -43359,6 +43505,11 @@
       "heading": "Nothing is kept",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The render of a tree"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -43626,6 +43777,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The render of a tree"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -43643,6 +43799,11 @@
       "heading": "A page that shows a copy",
       "decision": "DEC.SUPPORT.SURFACE.597",
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The render of a tree"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -44074,7 +44235,7 @@
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
-          "heading": "The form of the bar"
+          "heading": "DSDataFilters"
         }
       ]
     },
@@ -44676,6 +44837,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-library.md",
+          "heading": "The render of a tree"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -44936,6 +45102,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The token groups — ✅"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -44953,6 +45124,11 @@
       "heading": "One name, and each stack's spelling",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The token groups — ✅"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -44974,6 +45150,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The token groups — ✅"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -44993,6 +45174,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The token groups — ✅"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -45009,7 +45195,13 @@
       "chapter": "04-capabilities/02-support/02-surface/06-architecture-core/01-common/01-tokens.md",
       "heading": "The families and their names",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The token groups — ✅"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.663",
@@ -45023,6 +45215,11 @@
       "heading": "Surface colours",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The token groups — ✅"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -45200,7 +45397,13 @@
       "chapter": "04-capabilities/02-support/02-surface/07-architecture-components/01-common/01-components.md",
       "heading": "DSDataFilters",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "DSDataFilters"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.677",
@@ -45387,6 +45590,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "DSDataFilters"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -45406,6 +45614,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-widgets.md",
+          "heading": "The choice table of DSCardWidget"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -45423,6 +45636,11 @@
       "heading": "DSFeatureCard",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-widgets.md",
+          "heading": "The choice table of DSCardWidget"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -45555,6 +45773,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The scale — ✅"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -45572,6 +45795,11 @@
       "heading": "The colour families",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The colour families"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -45593,6 +45821,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The colour families"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -45610,6 +45843,11 @@
       "heading": "The colour families",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The colour families"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -45631,6 +45869,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The colour families"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -45648,6 +45891,11 @@
       "heading": "The colour families",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The colour families"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",

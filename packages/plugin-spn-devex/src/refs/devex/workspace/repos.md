@@ -15,7 +15,7 @@
 
 # Repositories — What One Declares, and What Each World Grants
 
-What a repository declares about itself, which manifests carry identity, how a package reference resolves, and what shape each world's root carries. Apply this in any stack and in any repository. Source of truth: the foundation's `02-constructs/01-devex/04-workspace/03-repos.md` and `04-capabilities/01-devex/04-workspace/03-repos/01-repos.md`. Where this restatement and those disagree, the sources win and this file is regenerated.
+What a repository declares about itself, which manifests carry identity, how a package reference resolves, and what shape each world's root carries. Apply this in any stack and in any repository. Source of truth: the foundation's `02-constructs/01-devex/05-workspace/03-repos.md` and `04-capabilities/01-devex/05-workspace/03-repos/01-repos.md`. Where this restatement and those disagree, the sources win and this file is regenerated.
 
 ## One declaration decides everything that follows
 

@@ -1,4 +1,4 @@
-// RESTATES: the contract's `saasplane/devex/workstream.ts` (SPDevExWorkstreamArc, SPDevExWorkstreamRow, SPDevExWorkstreamQuestion, SPDevExWorkstreamSuggestion)
+// RESTATES: the contract's workstream types (SPDevExWorkstreamArc, SPDevExWorkstreamRow, SPDevExWorkstreamQuestion, SPDevExWorkstreamSuggestion)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // THE WIRE FORM OF A WORKSTREAM'S RECORDS, translated once at the file's edge. The scripts keep working on the shapes they always

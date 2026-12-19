@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/README.md",
-      "seen": "042d94fa"
+      "seen": "441c26c5"
     }
   ]
 }

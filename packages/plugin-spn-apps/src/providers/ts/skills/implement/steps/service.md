@@ -3,23 +3,23 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/02-app/01-services.md",
-      "seen": "0028f659"
+      "seen": "0e6d22ee"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/02-app/02-repositories.md",
-      "seen": "83c6ace3"
+      "seen": "639c01bc"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
-      "seen": "b1f264a3"
+      "seen": "36d1d7b1"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/07-data.md",
-      "seen": "5d502296"
+      "seen": "32fe9301"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/03-structure.md",
-      "seen": "4a055f3c"
+      "seen": "77f0e7ce"
     }
   ]
 }

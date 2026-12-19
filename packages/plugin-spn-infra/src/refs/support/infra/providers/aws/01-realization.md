@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/01-realization.md",
-      "seen": "e3477516"
+      "seen": "541877cb"
     }
   ]
 }

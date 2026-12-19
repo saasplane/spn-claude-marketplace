@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/03-platform/01-core/03-surfaces.md",
-      "seen": "61d276c7"
+      "seen": "ad9a9b5a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/03-surfaces/",
-      "seen": "b4e6a83f"
+      "seen": "3a90c389"
     }
   ]
 }
@@ -34,7 +34,7 @@ export enum AppScopeType {
 }
 ```
 
-An app is a sign-in surface and nothing else. It owns its permission set, and an org category names the app that serves it, so the link runs one way and an app lists no categories. The categories an app serves are found by reading the categories that name it, and they all sit on the app scope's org type. The account console, a merchant's portal and a shopper's storefront are three apps, two of them on `ENTERPRISE` and one on `CONSUMER`. A host such as `api`, `auth` or `www` is a host and not an app, so it has no row.
+An app is a sign-in surface and nothing else. It names the modules it carries and gets their permissions, and its three roles take their codes from its own code: `<APP>_OWNER`, `<APP>_SYSTEM` and `<APP>_USER`. An org category names the app that serves it, so the link runs one way and an app lists no categories. The categories an app serves are found by reading the categories that name it, and they all sit on the app scope's org type. The account console, a merchant's portal and a shopper's storefront are three apps, two of them on `ENTERPRISE` and one on `CONSUMER`. A host such as `api`, `auth` or `www` is a host and not an app, so it has no row.
 
 `PLATFORM`, `ENTERPRISE` and `CONSUMER` each match an org type, and `IDENTITY` is the one that does not. The identity application serves no category of its own — generic self-service, never a governed business surface — and it is where authentication always happens. A business application hands a visitor off carrying its site, and gets back a session bound to what that site resolved. **A permission is per app. An enablement is per organization**: its category's cell, narrowed by every org above it. The app catalog decides what a person may do inside a surface they can already reach, and enablement (in the tenancy model) decides whether their organization is offered that surface at all.
 

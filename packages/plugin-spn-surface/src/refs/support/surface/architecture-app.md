@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/11-architecture-app.md",
-      "seen": "6eb7adc3"
+      "seen": "9ea0b85a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/11-architecture-app/",
-      "seen": "07ade7b4"
+      "seen": "42378151"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/08-web.md",
@@ -51,7 +51,7 @@ A conforming design system answers a fixed set of groups (`architecture-componen
 
 ## The theme — 🔮
 
-> **Built.** `@saasplane/support-web-ds-ts` carries the theme by layer (`app`, `layout`, `container`, `widget` and `component`), each look that paints typed as `Required<IDSFrameSurface>`, the frames only the panel takes from the theme, and the feature whose paint is its own `surface`, from support 5.22.0, and the library is owed.
+> **Built.** `@saasplane/support-web-ds-ts` carries the theme by layer (`app`, `layout`, `container`, `widget` and `component`), each look that paints typed as `Required<IDSBoxLook>`, the frames only the panel takes from the theme, and the feature whose paint is its own `look`, from support 5.22.0, and the library is owed.
 
 A theme is one declared object, `IDSTheme`, and it holds a closed list of choices. The choices are grouped by layer, each under the layer that reads it, from the outside of a page in: `app` holds the six global values, `layout` the layout look, `container` the look of the panel, `widget` the look of the card widget, and `component` the looks of the card and the table. Every choice is optional, the brand colour, the mode and the size among them, and a choice left out takes the value of the default theme. The mode alone has no default: left out, the theme follows the device.
 
@@ -69,23 +69,23 @@ A theme is one declared object, `IDSTheme`, and it holds a closed list of choice
 | Corner radius | one base value. The radius of every size step is worked out from it |
 | Motion speed | `motionSpeed`: the multiplier on every place's base duration |
 | Temperature of the greys | `neutralTemperature`: `COOL`, `NEUTRAL` (the default) or `WARM`. The greys, the surfaces, the lines and the text lean cool, stay neutral or lean warm, and a grey stays a grey. A choice of three, never a hue or a chroma as a value (`RULE.SUPPORT.SURFACE.203` · MUST · skill:spn-surface/design) |
-| Card look | `component.card`: the props of `IDSFrameSurface`, `color`, `strength`, `raised`, `bordered` and `rounded`, as the default for the surface of every card |
+| Card look | `component.card`: the props of `IDSBoxLook`, `color`, `strength`, `isRaised`, `isBordered` and `isRounded`, as the default for the surface of every card |
 | Table look | `component.table`: `striped` and `hoverable`, as the default for every table |
 | Card widget look | `widget.card`: what `DSCardWidget` adds to a card. `divided` is the lines between its head, its parts and its footer, `rowsDivided` the lines between the rows of its `ITEMS` and `LIST` parts, and `rowsHoverable` the hover of those rows |
-| Panel look | `container.panel`: `frames` and the five props of `IDSFrameSurface`, as the default for every panel container. Only the panel reads it; a card reads the card look alone |
+| Panel look | `container.panel`: `lookParts` and the five props of `IDSBoxLook`, as the default for every panel container. Only the panel reads it; a card reads the card look alone |
 | Layout look | `layout`: how a layout is drawn, in three parts, `body`, `navigation` and `content` |
 
 In `component.card`, `widget.card` and `component.table` each value but the fill is yes or no.
 
 - **The theme MUST group its choices by layer, each under the layer that reads it** (`RULE.SUPPORT.SURFACE.264` · MUST · skill:spn-surface/design). `app` holds the six global values, the ones `DSApp` reads to write the root tokens and the default size; the layers stand in the order of a page, from the outside in, in the type, in the default theme and in every list of them. The first is the app because the app is what reads the six values (`RULE.SUPPORT.SURFACE.276` · MUST · skill:spn-surface/design). A new look goes under its unit's layer. The platform stores no theme on the server, so an old stored value reads as nothing.
 - **A unit's look MUST stand in the theme only where the unit frames by default and repeats across an app** (`RULE.SUPPORT.SURFACE.279` · MUST · skill:spn-surface/design). The panel container, the card, the card widget and the table do. A unit that frames only where its page asks, as the feature does, holds no look in the theme: its page sets its paint on its own props, and each key left out takes a fixed default of the design system.
-- **A look that paints a frame MUST extend `Required<IDSFrameSurface>`, and the theme MUST hold no nested `surface` key** (`RULE.SUPPORT.SURFACE.261` · MUST · skill:spn-surface/design). The fields are typed once, so the theme, a unit's `surface` and the theme's form read the same five keys.
+- **A look that paints a frame MUST extend `Required<IDSBoxLook>`, and the theme MUST hold no nested `look` key** (`RULE.SUPPORT.SURFACE.261` · MUST · skill:spn-surface/design). The fields are typed once, so the theme, a unit's `look` and the theme's form read the same five keys.
 
 - **A table MUST take `striped` and `hoverable` from its own prop where the prop is given, else from the theme's `component.table`** (`RULE.SUPPORT.SURFACE.126` · MUST · skill:spn-surface/design). The default theme stripes a table and gives it no hover. A partner changes them once for every table of an app, and one table that says otherwise still wins.
-- **A card MUST take each key of its `surface` from its own prop where the key is given, else from the theme's `component.card`** (`RULE.SUPPORT.SURFACE.128` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.261` · MUST · skill:spn-surface/design). Each key is decided by itself, so a `surface` that sets `bordered` alone leaves the others as they were, and one resolver, `prepareFrameSurface`, keeps the theme's value for a key left undefined. Where the app chose no card value, the card takes the default: raised, bordered and rounded, whatever the panel look chose (`RULE.SUPPORT.SURFACE.232` · MUST · skill:spn-surface/design). So a theme can say flat panels with bordered cards. The parts the frame holds are the card's `frames`, all three where it names none, and the theme holds no `frames` for a card.
-- **Only the panel MUST take its frames from the theme** (`RULE.SUPPORT.SURFACE.262` · MUST · skill:spn-surface/design). A card names its own `frames`, and a feature frames nothing unless the page lists its `frames`.
-- **A feature MUST take `frames` from its own prop, and each key of its `surface` from its own prop where the key is given, else from the design system's fixed feature default, `FEATURE_SURFACE_DEFAULT`** (`RULE.SUPPORT.SURFACE.240` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.277` · MUST · skill:spn-surface/design). The theme holds no feature look and cannot change that default, so a framed feature draws flat unless its page gives it a `surface`. `FEATURE_SURFACE_DEFAULT` is `color` `BASE`, `strength` `SUBTLE`, `raised` no, `bordered` no and `rounded` yes; `frames` is empty where it is left out, so a feature draws no frame, and there is no `unframed`.
-- **A text MUST take a family by its step, and a page MUST never bring a font** (`RULE.SUPPORT.SURFACE.196` · MUST · skill:spn-surface/design). `DISPLAY` is for a display step (`HEADING_LG` and up, `TITLE_XXL2` and up) on a site's page, `CODE` for a block that shows code, and `TEXT` for everything else, every app screen included. The display steps read `--font-heading`, `var(--font-text)` at the root and `var(--font-display)` inside `DSSitePage`; every other step reads `--font-text`, and code reads `--font-code`. The facts of an item line and of a feature take the family of the rest of the words. A value or a code a page shows in the code family is `DSText` with `family` set to `CODE` (`DSFontFamilyType`: `TEXT`, `DISPLAY`, `CODE`), a choice of the page and not of the theme; write `family` only when the page's design asks for one.
+- **A card MUST take each key of its `look` from its own prop where the key is given, else from the theme's `component.card`** (`RULE.SUPPORT.SURFACE.128` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.261` · MUST · skill:spn-surface/design). Each key is decided by itself, so a `look` that sets `isBordered` alone leaves the others as they were, and one resolver, `prepareFrameSurface`, keeps the theme's value for a key left undefined. Where the app chose no card value, the card takes the default: raised, bordered and rounded, whatever the panel look chose (`RULE.SUPPORT.SURFACE.232` · MUST · skill:spn-surface/design). So a theme can say flat panels with bordered cards. The parts the frame holds are the card's `lookParts`, all three where it names none, and the theme holds no `lookParts` for a card.
+- **Only the panel MUST take its frames from the theme** (`RULE.SUPPORT.SURFACE.262` · MUST · skill:spn-surface/design). A card names its own `lookParts`, and a feature frames nothing unless the page lists its `lookParts`.
+- **A feature MUST take `lookParts` from its own prop, and each key of its `look` from its own prop where the key is given, else from the design system's fixed feature default, `FEATURE_SURFACE_DEFAULT`** (`RULE.SUPPORT.SURFACE.240` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.277` · MUST · skill:spn-surface/design). The theme holds no feature look and cannot change that default, so a framed feature draws flat unless its page gives it a `look`. `FEATURE_SURFACE_DEFAULT` is `color` `BASE`, `strength` `SUBTLE`, `isRaised` no, `isBordered` no and `isRounded` yes; `lookParts` is empty where it is left out, so a feature draws no frame, and there is no `unframed`.
+- **A text MUST take a family by its step, and a page MUST never bring a font** (`RULE.SUPPORT.SURFACE.196` · MUST · skill:spn-surface/design). `DISPLAY` is for a display step (`HEADING_LG` and up, `TITLE_XXL2` and up) on a site's page, `CODE` for a block that shows code, and `TEXT` for everything else, every app screen included. The display steps read `--font-heading`, `var(--font-text)` at the root and `var(--font-display)` inside `DSSitePage`; every other step reads `--font-text`, and code reads `--font-code`. The facts of an item line and of a feature take the family of the rest of the words. A value or a code a page shows in the code family is `DSText` with `family` set to `CODE` (`SPSurfaceTextFamilyType`: `TEXT`, `DISPLAY`, `CODE`), a choice of the page and not of the theme; write `family` only when the page's design asks for one.
 - **A site's page MUST be wrapped once in `DSSitePage`, and a page a person works on MUST never be** (`RULE.SUPPORT.SURFACE.196` · MUST · skill:spn-surface/design). `DSSitePage` is a unit of the Layouts layer that renders `<div data-ds-page="SITE">` around a MARKETING or RESOURCES page in a web app built from the design system, and draws nothing else. It takes the app's design language, and a site page's sections stand at the room that design language sets, `MD` where it sets none, so a section that sets no size of its own is a site's and not an app's; `architecture-layouts.md` states the prop. Sign-in and onboarding pages are never wrapped. The generated pages of `docs/artifacts/`, the construct pages and the approach pages are not the design system's and are not wrapped.
 - **The card look holds the surface of a card and nothing else.** The line between the parts of a plain `DSCard`, `divided`, is a prop of the card that the page writes.
 - **`DSCardWidget` MUST take what it adds to a card from the theme's `widget.card`, where its own prop says nothing.** Its `divided` is its own prop, else `divided` of `widget.card`, no by default. The rows of a part take `divided` from the prop of the part, else from `rowsDivided`, yes by default. They take `hoverable` from the prop of the part, else from `rowsHoverable`, yes by default. The surface of the widget's card follows the card look.
@@ -95,15 +95,15 @@ The layout look, `IDSThemeLayout`, has three parts and no more: `body`, `navigat
 
 | Field | What it sets | Values | Taken by |
 | --- | --- | --- | --- |
-| `color` | the colour of the fill | `DSSurfaceColorType`: `BASE` (the surface of the page) · `DEFAULT` (the neutral hue) · `PRIMARY` (the brand hue) | the body · the navigation · the content |
-| `strength` | how strong the fill of a hue is. `BASE` takes none | `DSSurfaceStrengthType`: `SUBTLE` · `QUIET` · `SOLID` | the body · the navigation · the content |
-| `width` | how wide the body's box grows | `DSLayoutWidthType`: `FULL` (the whole window) · `XWIDE` (at most 1400 px) · `WIDE` (1280) · `MEDIUM` (1024) · `NARROW` (768), each centred | the body |
+| `color` | the colour of the fill | `SPSurfaceColorType`: `BASE` (the surface of the page) · `DEFAULT` (the neutral hue) · `PRIMARY` (the brand hue) | the body · the navigation · the content |
+| `strength` | how strong the fill of a hue is. `BASE` takes none | `SPSurfaceColorStrengthType`: `SUBTLE` · `QUIET` · `SOLID` | the body · the navigation · the content |
+| `width` | how wide the body's box grows | `SPSurfaceLayoutWidthType`: `FULL` (the whole window) · `XWIDE` (at most 1400 px) · `WIDE` (1280) · `MEDIUM` (1024) · `NARROW` (768), each centred | the body |
 | `maxWidth` | the widest the box grows, in pixels, over the width's own step | a number | the body |
-| `opacity` | whether the fill is opaque, or frosted where content passes behind it | `DSSurfaceOpacityType`: `OPAQUE` · `TRANSLUCENT` | the navigation |
-| `entry` | the kind of the entries of the navigation | `DSNavEntryType`: `SOLID` · `QUIET` · `SUBTLE` · `LINE` · `PLAIN` | the navigation |
-| `bordered` | the lines: at the edge of the part, and around a panel of navigation that opens from it | yes or no | the navigation · the content |
-| `raised` | the depth: a shadow under the part, and under such a panel | yes or no | the navigation · the content |
-| `elevation` | how far a raised part, and a panel that opens from it, stands off the page. Read only where `raised` is yes; `MD` where left out, the shadow a raised bar and its panels always cast (`RULE.SUPPORT.SURFACE.289` · MUST · skill:spn-surface/design) | `DSSizeType`: `XS` to `XL` | the navigation · the content |
+| `opacity` | whether the fill is opaque, or frosted where content passes behind it | `SPSurfaceOpacityType`: `OPAQUE` · `TRANSLUCENT` | the navigation |
+| `entry` | the kind of the entries of the navigation | `SPSurfaceNavEntryLookType`: `SOLID` · `QUIET` · `SUBTLE` · `LINE` · `PLAIN` | the navigation |
+| `isBordered` | the lines: at the edge of the part, and around a panel of navigation that opens from it | yes or no | the navigation · the content |
+| `isRaised` | the depth: a shadow under the part, and under such a panel | yes or no | the navigation · the content |
+| `elevation` | how far a raised part, and a panel that opens from it, stands off the page. Read only where `isRaised` is yes; `MD` where left out, the shadow a raised bar and its panels always cast (`RULE.SUPPORT.SURFACE.289` · MUST · skill:spn-surface/design) | `SPSurfaceSizeType`: `XS` to `XL` | the navigation · the content |
 | `attached` | the part meets the window's edge. No, it floats as a rounded container, the layout's space in | yes or no | the navigation · the content |
 | `sticky` | the top bar stays in the window while the page scrolls. A rail always stays | yes or no | the navigation |
 
@@ -129,30 +129,30 @@ export const DS_THEME_DEFAULT: IDSTheme = {
   app: {
     primary: DS_DEFAULT_PRIMARY,                  // '#084A75'
                                                   // no mode: the default theme follows the device
-    size: DSSizeType.SM,
-    radius: DSThemeRadiusType.MEDIUM,
-    motionSpeed: DSMotionSpeedType.DEFAULT,
-    neutralTemperature: DSThemeNeutralTemperatureType.NEUTRAL,
+    size: SPSurfaceSizeType.SM,
+    radius: SPSurfaceRadiusType.MEDIUM,
+    motionSpeed: SPSurfaceMotionSpeedType.DEFAULT,
+    neutralTemperature: SPSurfaceColorNeutralTemperatureType.NEUTRAL,
   },
   layout: {
     body: {
-      color: DSSurfaceColorType.BASE,
-      strength: DSSurfaceStrengthType.SUBTLE,
-      width: DSLayoutWidthType.FULL,
+      color: SPSurfaceColorType.BASE,
+      strength: SPSurfaceColorStrengthType.SUBTLE,
+      width: SPSurfaceLayoutWidthType.FULL,
     },
     navigation: {
-      color: DSSurfaceColorType.DEFAULT,
-      strength: DSSurfaceStrengthType.SUBTLE,
-      opacity: DSSurfaceOpacityType.OPAQUE,
-      entry: DSNavEntryType.SUBTLE,
+      color: SPSurfaceColorType.DEFAULT,
+      strength: SPSurfaceColorStrengthType.SUBTLE,
+      opacity: SPSurfaceOpacityType.OPAQUE,
+      entry: SPSurfaceNavEntryLookType.SUBTLE,
       bordered: true,
       raised: true,
       attached: true,
       sticky: true,
     },
     content: {
-      color: DSSurfaceColorType.BASE,
-      strength: DSSurfaceStrengthType.SUBTLE,
+      color: SPSurfaceColorType.BASE,
+      strength: SPSurfaceColorStrengthType.SUBTLE,
       bordered: false,
       raised: false,
       attached: true,
@@ -160,9 +160,9 @@ export const DS_THEME_DEFAULT: IDSTheme = {
   },
   container: {
     panel: {
-      frames: [DSBoxPartType.CONTENT, DSBoxPartType.FOOTER],
-      color: DSSurfaceColorType.BASE,
-      strength: DSSurfaceStrengthType.SUBTLE,
+      frames: [SPSurfaceBoxPartType.CONTENT, SPSurfaceBoxPartType.FOOTER],
+      color: SPSurfaceColorType.BASE,
+      strength: SPSurfaceColorStrengthType.SUBTLE,
       raised: true,
       bordered: true,
       rounded: true,
@@ -172,7 +172,7 @@ export const DS_THEME_DEFAULT: IDSTheme = {
     card: { divided: false, rowsDivided: true, rowsHoverable: true },
   },
   component: {
-    card: { color: DSSurfaceColorType.BASE, strength: DSSurfaceStrengthType.SUBTLE, raised: true, bordered: true, rounded: true },
+    card: { color: SPSurfaceColorType.BASE, strength: SPSurfaceColorStrengthType.SUBTLE, raised: true, bordered: true, rounded: true },
     table: { striped: true, hoverable: false },
   },
 };
@@ -180,7 +180,7 @@ export const DS_THEME_DEFAULT: IDSTheme = {
 
 - **The app and its context MUST hold the whole theme, `theme`, and the choice beside it, `themeChoice`** (`RULE.SUPPORT.SURFACE.161` · MUST · skill:spn-surface/design). So a page can tell a value the app chose from a default, and clear a choice. A choice equal to the default is left out of `themeChoice`. `DSApp` and `setTheme` take the choice. A second, resolved type exists nowhere.
 - **The defaults MUST be written in one place, the default theme.** A unit and a layout read the theme, and keep no fallback of their own for a value of it. A unit's own prop, optional, still wins.
-- **A theme that names no mode MUST follow the device, and the mode in force MUST stay light or dark** (`RULE.SUPPORT.SURFACE.211` · MUST · skill:spn-surface/design). `DSThemeModeType` keeps `LIGHT` and `DARK`, with no third member. `DSApp` reads `prefers-color-scheme` and follows its change; `data-mode` and every token stay light or dark. A unit that draws by mode reads `useDSResolvedMode()`, never `theme.mode`.
+- **A theme that names no mode MUST follow the device, and the mode in force MUST stay light or dark** (`RULE.SUPPORT.SURFACE.211` · MUST · skill:spn-surface/design). `SPSurfaceColorModeType` keeps `LIGHT` and `DARK`, with no third member. `DSApp` reads `prefers-color-scheme` and follows its change; `data-mode` and every token stay light or dark. A unit that draws by mode reads `useDSResolvedMode()`, never `theme.mode`.
 - **Some values MUST be worked out from the choice, and not fixed.** The colour of the content follows the choice the app made for the containers. An unset card value takes the card look's own default, never the panel's.
 - **Wherever a person chooses the mode, it MUST be offered as System, Light and Dark, System first and the default** (`RULE.SUPPORT.SURFACE.211` · MUST · skill:spn-surface/design). System leaves `app.mode` out of the choice, so the app follows the device; Light and Dark are choices of their own and are kept. Each stands with its icon: a monitor, a sun and a moon.
 - **The theme MUST hold three typefaces, `TEXT`, `DISPLAY` and `CODE`, named by their job, and no text names a font** (`RULE.SUPPORT.SURFACE.196` · MUST · skill:spn-surface/design). They are `--font-text` (`'DSThemeText', 'DSDefaultText', system-ui, sans-serif`), `--font-display` (`'DSThemeDisplay', 'DSDefaultDisplay', var(--font-text)`) and `--font-code` (`'DSThemeCode', 'DSDefaultCode', ui-monospace, monospace`). The design system delivers the defaults, Geist, Schibsted Grotesk and Geist Mono, on its own variable `woff2` files, so an app that binds nothing draws in them. An app replaces a family by binding `DSThemeText`, `DSThemeDisplay` or `DSThemeCode` with `@font-face` in its main stylesheet, `src/assets/styles/index.css`, once, and no font is renamed. A brand font's licence must allow web and design use.
@@ -200,10 +200,10 @@ the app's own setting
 | Setting | Who sets it for the blocks inside | How far it travels |
 | --- | --- | --- |
 | Color | a block with a surface treatment | to its own text and icons |
-| Size | whoever composes a region: the app, a container, an overlay or a composite, written from its `size`, or the page by writing `size` on the box that holds the region | all the way down, until a block that passes its size on sets another |
+| Size | whoever composes a region: the app, a box's `density`, a composite, or the page | all the way down, until a block that passes its size on sets another |
 | Frame | a part of a container or of a card that has `flush` | to the block that uses it. A card and an overlay stop the setting that comes from outside them |
 
-Only these blocks pass their size on: `DSPanelContainer` to every block inside it, and where none did the theme's size stands; a composite to its own parts (a data table to its table and its pager, a form to its fields, a button group to its buttons, a filter bar to its controls). No other block passes its size on. A card and a widget do not: their size sets their own spacing alone (`architecture-containers.md`, the card). A dialog, a drawer, a sheet, an alert, tabs, a tooltip, a menu, a popover and a collapsible do not. A popover draws its own surface: the fill, the edge, the radius and the shadow. A frame is drawn once on any part of a page (`architecture-containers.md`); a block reacts to one thing only: sitting in a `flush` part, of a panel or of a card. A `flush` part of a card sets the frame setting again for what that part holds.
+Only these blocks pass their size on. `DSApp` passes the theme's size to every block no box or composite above gave one to. A box, `DSPanelContainer`, `DSSectionContainer`, `DSCard`, `DSCardWidget`, `DSDialog`, `DSSheet` or `DSDrawer`, passes its `density` to every block inside it, never its own `size` (`RULE.SUPPORT.SURFACE.114`). A composite passes its size to its own parts: a data table to its table and its pager, a form to its fields, a button group to its buttons, a filter bar to its controls. A `density` written on a box, or a `size` written on a composite, by the page reaches everything in that region. No other block passes its size on: a card's and a widget's size sets their own spacing alone (`architecture-containers.md`, the card), and a dialog, a drawer, a sheet, an alert, tabs, a tooltip, a menu, a popover and a collapsible do not. A block that does not pass its size on changes nothing for what is inside it. A popover draws its own surface: the fill, the edge, the radius and the shadow. A frame is drawn once on any part of a page (`architecture-containers.md`); a block reacts to one thing only: sitting in a `flush` part, of a panel or of a card. A `flush` part of a card sets the frame setting again for what that part holds.
 
 ## What only a browser needs — ✅
 
@@ -234,12 +234,12 @@ This ref states what an app hands a surface, once, and in what order a block res
 | `RULE.SUPPORT.SURFACE.200` | a layout has three parts, the body, the navigation and the content; the width is the body's, attached and sticky are the navigation's and the content's, and the spacing follows the theme's size |
 | `RULE.SUPPORT.SURFACE.128` | the theme holds the card look, apart from the panel look, and the card widget look, the order each is read in, and the theme holds no block for a list |
 | `RULE.SUPPORT.SURFACE.232` | each theme look is read only by its own component, where one component draws another the inner one takes its own section of the theme for what is unset, and an unset field takes its own look's default |
-| `RULE.SUPPORT.SURFACE.240` | a feature frames nothing unless the page lists its `frames`, and takes the paint of a frame from its own `surface`, else from the design system's fixed feature default |
+| `RULE.SUPPORT.SURFACE.240` | a feature frames nothing unless the page lists its `lookParts`, and takes the paint of a frame from its own `look`, else from the design system's fixed feature default |
 | `RULE.SUPPORT.SURFACE.264` | the theme groups its choices by layer: app, layout, container, widget and component |
 | `RULE.SUPPORT.SURFACE.276` | the theme's first layer is the app, the layer that reads the six values, and the layers stand top-down in the type, the default theme and every list of them |
-| `RULE.SUPPORT.SURFACE.277` | the theme holds no feature look, and a framed feature takes each key of its `surface` left out from the design system's fixed feature default |
+| `RULE.SUPPORT.SURFACE.277` | the theme holds no feature look, and a framed feature takes each key of its `look` left out from the design system's fixed feature default |
 | `RULE.SUPPORT.SURFACE.279` | a unit's look stands in the theme only where the unit frames by default and repeats across an app: the panel container, the card, the card widget and the table |
-| `RULE.SUPPORT.SURFACE.289` | `IDSSurfaceLook` carries `elevation`, `MD` where left out and read only where `raised` is true; a bar hands its elevation to the panels it opens |
+| `RULE.SUPPORT.SURFACE.289` | `IDSBoxLook` carries `elevation`, `MD` where left out and read only where `isRaised` is true; a bar hands its elevation to the panels it opens |
 | `RULE.SUPPORT.SURFACE.261` | the looks that paint a frame extend the surface the core types once, and one resolver keeps the theme's value for a key left out |
 | `RULE.SUPPORT.SURFACE.262` | only the panel takes its frames from the theme, and the theme holds no feature look and no feature's frames |
 | `RULE.SUPPORT.SURFACE.257` | the bar's width and the size of the navigation's entries are the layout's config, not the theme's |

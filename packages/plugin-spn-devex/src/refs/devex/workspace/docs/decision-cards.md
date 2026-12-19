@@ -4,7 +4,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The approach document — a workstream's, never a repository's",
-      "seen": "7c642f18"
+      "seen": "8ef5cc53"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -218,7 +218,7 @@ already gave point at a different question. A reopened card keeps its number and
 **A card raised in conversation keeps the number it was given there.** The person has been reading
 those numbers, so the page uses them rather than starting a second run.
 
-> Restates `01-devex/04-workspace/04-docs/05-pages.md` — *The approach document* → `Open`. Where the two
+> Restates `01-devex/05-workspace/04-docs/05-pages.md` — *The approach document* → `Open`. Where the two
 > disagree, the chapter wins.
 
 ## While a card is open

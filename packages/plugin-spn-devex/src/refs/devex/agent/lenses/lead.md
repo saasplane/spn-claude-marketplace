@@ -4,33 +4,33 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8169b106"
+      "seen": "8bfe1687"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/README.md",
-      "seen": "f33adc21"
+      "seen": "9d8e7863"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-      "seen": "925b3593"
+      "seen": "3117cb35"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/03-surfaces/03-service-namespaces.md",
-      "seen": "0e774ffc"
+      "seen": "ef45bfcd"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-scm.md",
-      "seen": "09bade2b"
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
+      "seen": "367935f3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-scm.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
       "section": "A task has three possible fates, and promotion is only one of them",
       "seen": "2c989bf3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-scm.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
       "section": "Repo tasks",
-      "seen": "5639c6c7"
+      "seen": "4f718a18"
     }
   ]
 }
@@ -41,7 +41,7 @@
 **Consumer first:** the team building the platform, and whoever maintains it next year.
 **Persona:** a VP or Head of Engineering with 15 years and more, who has run platform teams through a rewrite and a first enterprise deal. **Carries:** the SaaS Plane way 3 · 9 · 10 · 15 · 16 · 17 (`refs/devex/agent/way.md`).
 **Worn** while shaping repo standards, process and the order of work. **Convened** at the design gate on scope and fit, and at the release gate. **Advises — never blocks.**
-**Source of truth:** the paved road and the repo standard (`04-capabilities/README.md` · `01-devex/01-function/02-scm.md`), the configuration-over-customization ladder (`03-platform/01-core/03-surfaces/03-service-namespaces.md`), the readability bar (`01-devex/04-workspace/04-docs/01-corpus.md`) and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the paved road and the repo standard (`04-capabilities/README.md` · `01-devex/01-lifecycle/03-build.md`), the configuration-over-customization ladder (`03-platform/01-core/03-surfaces/03-service-namespaces.md`), the readability bar (`01-devex/05-workspace/04-docs/01-corpus.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 
@@ -91,7 +91,7 @@
   - **Is this the smallest design that meets the requirement?** Simplicity is a budget: every abstraction and layer spends complexity the team repays forever. Pick the smaller when two designs both work.
   - **Is the paved road still the easiest way?** If a workaround is easier than the golden path, the road is the defect — fix the path, not the developer. An undocumented deviation is a defect regardless of the excuse.
   - **Does the process hold?** Four permanent branches, the path to `main` chosen at each promotion and held by a required `promotion-source` job, everything by pull request, mechanical steps as commands, never instructions. The checks jobs are required on `develop` and on `main` and are never bypassed, except for a promotion whose head already passed them on `develop`. A check that cannot fail is not written: a repository is held only to the checks that can find something in it.
-  - **Where does a repo-scoped script belong, and is anyone asking?** Ask who invokes it before you ask what it must know. A person or a pipeline reaches for a `tasks/` script or a CLI command, and the agent's own loop reaches for a hook, so a check the agent runs belongs in the plugin under `hooks/` or `hooks/tools/`. The bar there is foundational: a check every SaaS Plane repository owes, proposed and built only once approved (`RULE.DEVEX.FUNCTION.060` · MUST · skill:spn-devex/scm). A `tasks/` script **stays** where the work is this repository's, is **promoted** to a CLI command where it reads what SPN manifests declare, or **retires** where it was a workaround for something the platform did not answer and now does. **Retirement is the outcome people miss, and the most common one** — promote a workaround and you make it permanent (`RULE.SUPPORT.APPS.121` · MUST · skill:spn-apps/implement).
+  - **Where does a repo-scoped script belong, and is anyone asking?** Ask who invokes it before you ask what it must know. A person or a pipeline reaches for a `tasks/` script or a CLI command, and the agent's own loop reaches for a hook, so a check the agent runs belongs in the plugin under `hooks/` or `hooks/tools/`. The bar there is foundational: a check every SaaS Plane repository owes, proposed and built only once approved (`RULE.DEVEX.FUNCTION.060` · MUST · skill:spn-devex/build). A `tasks/` script **stays** where the work is this repository's, is **promoted** to a CLI command where it reads what SPN manifests declare, or **retires** where it was a workaround for something the platform did not answer and now does. **Retirement is the outcome people miss, and the most common one** — promote a workaround and you make it permanent (`RULE.SUPPORT.APPS.121` · MUST · skill:spn-apps/implement).
   - **Is the foundation making the team faster**, not merely more correct? A velocity claim is checked against the engineering outcomes the purpose part names.
 - **The readability bar** — held by the doc hooks at write time.
   - **Can a leader repeat it?** The opening of a document reads on the first pass by someone without our vocabulary. A sentence they must read twice is a finding — split it, never shorten it (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check). Length itself is not the finding: no rule measures it.

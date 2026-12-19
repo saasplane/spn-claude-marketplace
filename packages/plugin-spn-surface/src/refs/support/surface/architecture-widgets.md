@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/08-architecture-widgets.md",
-      "seen": "fd417a0d"
+      "seen": "93b3a279"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/08-architecture-widgets/",
-      "seen": "8b803539"
+      "seen": "ad74f8a0"
     }
   ]
 }
@@ -25,11 +25,11 @@ Read this before you place a card drawn from data, or before you decide whether 
 | --- | --- |
 | Widget | a unit placed beside others or in a sidebar, inside a container or not, built from components and placed whole |
 
-A widget's task states are the task state of `standards-interaction.md`, and this ref carries no second definition of them. A widget adds no states of its own. It may name the kinds of its own parts, as the card widget does with `DSCardWidgetPartType`.
+A widget's task states are the task state of `standards-interaction.md`, and this ref carries no second definition of them. A widget adds no states of its own. It may name the kinds of its own parts, as the card widget does with `SPSurfaceCardWidgetGroupType`.
 
 ## What makes a unit a widget — 🔮
 
-A widget is built for one purpose. It is not a set of components a page composes one at a time; it is one piece, and the widget itself places and wires the parts inside it. A widget takes one size, from its own prop or from the block above it, and **its size sets its own spacing, never the size of what it holds** — a page sets one size for the whole widget, and never dresses its parts separately.
+A widget is built for one purpose. It is not a set of components a page composes one at a time; it is one piece, and the widget itself places and wires the parts inside it. A widget takes one size, from its own prop or from the block above it, and **its size sets its own spacing, never the size of what it holds** (`RULE.SUPPORT.SURFACE.114`): a button, a badge or a row's words inside it take the widget's `density`, else the density of the place above the widget. So a page sets one size for the whole widget, and never dresses its parts separately.
 
 **Surface's core widget is the card widget `DSCardWidget`** (`RULE.SUPPORT.SURFACE.127` · MUST · skill:spn-surface/design). Every stack builds it, and the design library draws it. The data table, the filter bar, the facet group, the comparison and the quote are not widgets: each is a composite, a component of its own group (`RULE.SUPPORT.SURFACE.230` · MUST · skill:spn-surface/design). A stack may provide further widgets of its own, as `architecture-components.md` states under the core units and a stack's own. This ref does not name them, and the library does not draw them.
 
@@ -45,11 +45,11 @@ A widget is built for one purpose. It is not a set of components a page composes
 | Its parts | `parts`, a list in which each part is of one kind | each part in the order given |
 | Its footer | `footer`, any node | the node in the footer of the card. A card with no `footer` has no footer part |
 
-**The library draws** the widget composed from `DSCard`, from the category in the library column of its props table (`RULE.SUPPORT.SURFACE.437` · MUST · skill:spn-surface/design): `size` is its `SIZE`, `surface.color` and `surface.strength` its `COLOR`, `divided`, `fullHeight`, `opacity`, `frames` and the other `surface` keys its `LOOK`, `header` and `footer` its slots and actions, and the kinds of its parts its `ITEMS`. As its usage it draws the email integrations of a workspace as one card. Its states are a chosen row, `selected`, and a part with no row, `EMPTY`, and its pages are Overview, Main and Playground.
+**The library draws** the widget composed from `DSCard`, from the category in the library column of its props table (`RULE.SUPPORT.SURFACE.437` · MUST · skill:spn-surface/design): `size` and `density` are its `SIZE`, `look.color` and `look.strength` its `COLOR`, `divided`, `fullHeight`, `opacity`, `lookParts` and the other `look` keys its `LOOK`, `header` and `footer` its slots and actions, and the kinds of its parts its `ITEMS`. As its usage it draws the email integrations of a workspace as one card. Its states are a chosen row, `selected`, and a part with no row, `EMPTY`, and its pages are Overview, Main and Playground.
 
 - **`DSCardWidget` MUST take each group of its settings as the props of the unit that draws it, whole** (`RULE.SUPPORT.SURFACE.127` · MUST · skill:spn-surface/design). Its head and the small head of a part are the props of `DSItem`. An item of a part is the props of `DSItem`, and a row of a part is the props of `DSList.Item`. A page that knows those units knows the widget. So the picture of a head or of an item is the `media` of `DSItem`, given as data of one kind.
 
-A part states its kind in `mtype`, which takes `DSCardWidgetPartType`. Every part also takes `key`, `header`, the props of `DSItem` for the small head of the part, and `headerActions`, the actions of that head. That head is drawn at the page level `GROUP` where the page gives none, and a row of an `ITEMS` part at `CONTENT`.
+A part states its kind in `mtype`, which takes `SPSurfaceCardWidgetGroupType`. Every part also takes `key`, `header`, the props of `DSItem` for the small head of the part, and `headerActions`, the actions of that head. That head is drawn at the page level `GROUP` where the page gives none, and a row of an `ITEMS` part at `CONTENT`.
 
 | Kind | The page gives | What the widget draws |
 | --- | --- | --- |
@@ -63,11 +63,11 @@ A part states its kind in `mtype`, which takes `DSCardWidgetPartType`. Every par
 - **A part with no row MUST draw its `emptyText`, in the inset of the card and in the muted tone.** With no `emptyText` it draws its head alone.
 - **A row of an `ITEMS` part MUST hold one link, and never a link inside a link.** What the item's `afterNode` holds stays outside the link, so a press on an action there does the action and does not follow the link.
 - **A row of an `ITEMS` part or of a `LIST` part MAY be `selected`.** The page says which row is chosen, and the widget draws it as a chosen row of a list, with the band and `aria-current="true"`. The widget holds no state for it.
-- **The widget MUST take `surface` and `frames` for the frame of its card, and `fullHeight`, and MUST hand each to its `DSCard`** (`RULE.SUPPORT.SURFACE.261` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.262` · MUST · skill:spn-surface/design). `surface` is an `IDSFrameSurface` and `frames` is `DSBoxPartType[]`, and they mean on the widget what they mean on the card. `frames` is `HEADER`, `CONTENT` and `FOOTER` where the page names none, so a dashboard tile may list `CONTENT` alone and stand its title flat above a framed body. A key of the surface that the page does not give follows the card look of the theme (`architecture-app.md`).
-- **A built part.** From support 5.22.0 the web widget carries `frames` and `surface` in place of the four paint props, and its look at `theme.widget.card`. The library is owed.
+- **The widget MUST take `look` and `lookParts` for the frame of its card, and `fullHeight`, and MUST hand each to its `DSCard`** (`RULE.SUPPORT.SURFACE.261` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.262` · MUST · skill:spn-surface/design). `look` is an `IDSBoxLook` and `lookParts` is `SPSurfaceBoxPartType[]`, and they mean on the widget what they mean on the card. `lookParts` is `HEADER`, `CONTENT` and `FOOTER` where the page names none, so a dashboard tile may list `CONTENT` alone and stand its title flat above a framed body. A key of the surface that the page does not give follows the card look of the theme (`architecture-app.md`).
+- **A built part.** From support 5.22.0 the web widget carries `lookParts` and `look` in place of the four paint props, and its look at `theme.widget.card`. The library is owed.
 - **The widget MUST take `divided` from its own prop where the prop is given, else from the theme's `widget.card`** (`RULE.SUPPORT.SURFACE.128` · MUST · skill:spn-surface/design). `divided` draws the lines between the head, the parts and the footer of the card, and the default theme draws none.
 - **The rows of an `ITEMS` part and of a `LIST` part take `divided` from the prop of the part, else from `rowsDivided` of the theme's `widget.card`, yes by default. They take `hoverable` from the prop of the part, else from `rowsHoverable`, yes by default.** The widget keeps no value of its own for an unset theme. A prop that says no is given, so a part that says no wins over a theme that says yes.
-- **The widget MUST take one `size`, and that size MUST set the card's own spacing, the inset and the gaps of its parts, and reach no block it holds:** its head, its lists, its rows and their buttons take the size of the place above.
+- **The widget MUST take one `size`, and that size MUST set the card's own spacing, the inset and the gaps of its parts, and reach no block it holds** (`RULE.SUPPORT.SURFACE.114`): the blocks it holds take the widget's `density`, else the density of the place above the card. A page never sizes the head and the rows of one card separately.
 - **The widget MUST NOT fold rows away.** A row that a page wants hidden, or shown in another way, is the page's to place, usually in a `FREE` part or in the footer.
 - **The widget has no paging, no search, and no working or failed state.** A set that needs them is a `DSDataTable`.
 - **The widget takes no `anchor` around the whole card, and no `style` or `minWidth`; its `className` and `opacity` paint the card and nothing else** (`RULE.SUPPORT.SURFACE.192` · MUST · skill:spn-surface/design). A class of the app on the widget sets the card's paint tokens and the widget hands it to the card it draws. A card that is one link, or that needs a style of its own, is a `DSCard` that the page writes.
@@ -93,8 +93,11 @@ A card widget is chosen the way a card is, by what it holds: a head, and a body 
 | `opacity` | `OPAQUE` | every widget not over a picture or a band. It is the unit's own default |
 | `opacity` | `TRANSLUCENT` | a widget over a picture or a band (`RULE.SUPPORT.SURFACE.192` · MUST · skill:spn-surface/design) |
 | `size` | `XS` to `XL` | the place's |
+| `density` | `XS` to `XL` | the place's. A page writes one where the rows must stand denser or roomier than the place |
 
 - **A widget runs alone or in a page of blocks, and it is the same widget in both** (`RULE.SUPPORT.SURFACE.656` · MUST · skill:spn-surface/design). The analytics widget, `DSAnalyticsWidget`, is built on `DSCardWidget`: a card with a head, its actions and its own filters, over the blocks it holds. Its own filters apply to the blocks inside it alone, a widget holds no widget, and a way out to a report is one of its head's actions, never the whole card. In a page of the contract it is the WIDGET block, drawn by `DSAnalyticsBlockWidget`.
+- **A section of figures runs alone or in a page of blocks too, and it is the same section in both** (`RULE.SUPPORT.SURFACE.689` · MUST · skill:spn-surface/design). `DSAnalyticsContainer` is a panel with its head, its actions and its own filters over what it holds, and it holds its own level of the filter chain. In a page of the contract it is the CONTAINER block, drawn by `DSAnalyticsBlockContainer`. A section is a part of the page and a widget is a card: a widget holds no widget, and a section holds widgets.
+- **A card holds tabs on one line with its filters** (`RULE.SUPPORT.SURFACE.690` · MUST · skill:spn-surface/design). Where a widget's one block is a tabs block, the widget draws a row under its head: the tabs at its start, as a switch, and the widget's own filters at its end, never on two rows. On a phone the row wraps, the tabs first.
 
 ## Boundary
 
@@ -107,8 +110,8 @@ This ref states what makes a unit a widget, and what `DSCardWidget` is built fro
 | `RULE.SUPPORT.SURFACE.099` | the library draws nothing of a pattern, and the unit that places a list beside its detail is not a core unit |
 | `RULE.SUPPORT.SURFACE.127` | the card widget is a core widget, each group of its settings is the props of the unit that draws it, the kinds of its parts, and it folds no rows away |
 | `RULE.SUPPORT.SURFACE.128` | the order the card widget takes its lines and the hover of its rows in: its own prop, else the theme's card widget look |
-| `RULE.SUPPORT.SURFACE.261` | the paint of a frame is the one prop `surface`, and the widget hands it to its card |
-| `RULE.SUPPORT.SURFACE.262` | the widget takes `frames` and hands them to its card, all three parts where the page names none |
+| `RULE.SUPPORT.SURFACE.261` | the paint of a frame is the one prop `look`, and the widget hands it to its card |
+| `RULE.SUPPORT.SURFACE.262` | the widget takes `lookParts` and hands them to its card, all three parts where the page names none |
 | `RULE.SUPPORT.SURFACE.181` | the small head of a card widget's part takes actions drawn as the head of a group |
 | `RULE.SUPPORT.SURFACE.192` | a partner paints the card widget with a class of their own, and the class sets the card's paint tokens and nothing else |
 | `RULE.SUPPORT.SURFACE.098` | a widget's name has no letter for the layer before it |

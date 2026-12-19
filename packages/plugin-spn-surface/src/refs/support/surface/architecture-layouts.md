@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/10-architecture-layouts.md",
-      "seen": "f7351507"
+      "seen": "47d69056"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/10-architecture-layouts/",
-      "seen": "2cdfb8ca"
+      "seen": "16000d36"
     }
   ]
 }
@@ -24,18 +24,18 @@ Read this before you choose a layout for an app, or before you build or draw a l
 | Term | What it means |
 | --- | --- |
 | Layout | the block that frames a page: the navigation and the content it hands to the page |
-| Layout type | `DSLayoutType` — `RAIL` · `DOCK` · `TOPNAV` · `CANVAS` |
+| Layout type | `SPSurfaceLayoutType` — `RAIL` · `DOCK` · `TOPNAV` · `CANVAS` |
 | Body | the part of a layout that is the whole window: the fill behind everything, and the box every other part stands in, by its width |
 | Navigation | the part of a layout that moves a person around the app: the entries, `startNode`, `actionsNode` and `endNode`, with its own fill, line and shadow |
 | Content | the part of a layout the page's children stand in, with its own fill, line and shadow |
 | Attached | `attached` — a part meets the window's edge; not attached, it floats, the layout's space in, as a rounded container |
 | Sticky | `sticky` — the top bar stays in the window while the page scrolls |
-| Bordered · Raised | `bordered` · `raised` — a part draws a line at its edges · a part draws a shadow |
+| Bordered · Raised | `isBordered` · `isRaised` — a part draws a line at its edges · a part draws a shadow |
 | Layout space | `--layout-space` — the one spacing of a layout, from the device and the theme's size: the page's padding and every gap between its parts |
 | Place | where a layout puts what a page gives it, named by where it stands: `startNode`, `endNode`, `actionsNode`, `notice`, `header` and `footer` |
 | Bar width | `barWidth` — how wide the bar's items stand in a top nav and a dock: the body's width where it is left out, and wider where it says so |
 | Place of a section | the element a section reaches the edges of, which the layout marks: the window, the header, the footer or the content part |
-| Entry kind | `DSNavEntryType` — `SOLID` · `QUIET` · `SUBTLE` · `LINE` · `PLAIN` |
+| Entry kind | `SPSurfaceNavEntryLookType` — `SOLID` · `QUIET` · `SUBTLE` · `LINE` · `PLAIN` |
 
 The layout look of a theme reads the layout width, the entry kind and the opacity of the navigation, and nothing else. They are typed in the contract's theme state, so a theme can never hand a layout a pixel width or a blur: it picks a step, and the layout decides what the step measures.
 
@@ -72,7 +72,7 @@ A layout has three parts for its look, whatever its type. Each part owns one thi
 - **Each part that draws a fill MUST give its surface** (`RULE.SUPPORT.SURFACE.199` · MUST · skill:spn-surface/design): the body for what stands straight on it, the navigation for its entries, and the content for the page.
 - **The page's fill is `page-fill`, and the colour of the body sets it** (`RULE.SUPPORT.APPS.160` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.SURFACE.200` · MUST · skill:spn-surface/design). The default theme's body colour is `BASE`, so the page is white in light and 0.22 in dark under a navigation of `DEFAULT` at `SUBTLE`. Nothing works the colour out from the containers. That no page and no story sets a fill of its own is advice.
 - **A navigation's colour stays in the navigation** (`RULE.SUPPORT.SURFACE.226` · MUST · skill:spn-surface/design). The bar, the rail, the dock's column and the phone's bar and drawer carry the navigation's surface; the body and the content each carry their own, `BASE` by default or the theme's colour, so a tile, a card or a text box in the page never takes the navigation's tint. A unit in the navigation, such as an item card in the rail, may take the navigation's tint; a unit in the content takes the content's.
-- **The content MUST fill from its own colour and strength**, `BASE` where the app left it out. Its `bordered` and `raised` are its own: they follow neither the navigation's nor each other's.
+- **The content MUST fill from its own colour and strength**, `BASE` where the app left it out. Its `isBordered` and `isRaised` are its own: they follow neither the navigation's nor each other's.
 - **A layout MUST draw its three parts by the layout look of the theme, and the theme holds no setting for one layout type** (`RULE.SUPPORT.SURFACE.139` · MUST · skill:spn-surface/design). A field the app left out holds the default theme's value, so a layout keeps no fallback of its own (`RULE.SUPPORT.SURFACE.161` · MUST · skill:spn-surface/design). With no choice at all, `RAIL`, `DOCK` and `TOPNAV` draw a white page, a navigation of the neutral hue at `SUBTLE` with a line and a shadow that meets the window, the open entry `SUBTLE`, and the content flat, at the whole width.
 - **The three parts take one surface scale**: a colour and a strength give the same fill on every part, so contrast between parts is a choice of values. The default sets the navigation (`DEFAULT` at `SUBTLE`) apart from a `BASE` body and content; a body one step stronger than the parts on it makes floating parts stand out; the same pair on two parts makes them one; all at `BASE` with floating on reads only through borders and shadows.
 - **A look comes from the theme, and a page's config changes it field by field** (`RULE.SUPPORT.SURFACE.156` · MUST · skill:spn-surface/design). The layouts alone read the theme and hand each look down: the navigation goes to its bar as `look`, and the bar hands it to its list. A config gives `body`, and for `RAIL`, `DOCK` and `TOPNAV` also `navigation` and `content`; `CANVAS` takes the body alone and refuses the others by its `mtype`. What an app chooses once sits in the theme, and what the code supplies sits in the config.
@@ -96,14 +96,14 @@ A layout has three parts for its look, whatever its type. Each part owns one thi
 ## Attached and sticky — 🔮
 
 - **An attached navigation belongs to the window's edge.** Its fill runs to the edge it meets, and what it holds stands in the body's box. An attached content is the body's box itself: it meets the navigation and runs to the window's bottom, at the body's width and centred (beside a rail, centred in the area beside it), the body showing around it; its fill, line, shadow and `className` fall on that box, and at `FULL` and on a phone the box is the window. A part that is not attached floats, the layout's space in from the window and from the part beside it, rounded with the theme's radius, with its own fill, line and shadow. The navigation's default is attached, and the content's too.
-- **A part's `bordered` and `raised` are its look wherever it stands, attached or floating; no switch is ever ignored.** A floating content draws its line and shadow all round its sheet. An attached content runs from the navigation to the page's end, so bordered it draws its line down its two sides and none across its top or bottom, and raised it casts its shadow from its two sides only; a side that meets a bordered, attached navigation shows the navigation's one line. A raised content beside a navigation that is not raised stands above it, so its shadow falls on the navigation; where both are raised, the navigation stands above. There is no `inset` and no alias for it.
+- **A part's `isBordered` and `isRaised` are its look wherever it stands, attached or floating; no switch is ever ignored.** A floating content draws its line and shadow all round its sheet. An attached content runs from the navigation to the page's end, so bordered it draws its line down its two sides and none across its top or bottom, and raised it casts its shadow from its two sides only; a side that meets a bordered, attached navigation shows the navigation's one line. A raised content beside a navigation that is not raised stands above it, so its shadow falls on the navigation; where both are raised, the navigation stands above. There is no `inset` and no alias for it.
 - **`sticky` governs the top bar alone, the bar of `TOPNAV` and of `DOCK`**, and the default is sticky. A rail always stays at the height of the window, and the column of a dock always stays beside the page; `sticky` governs neither. Sticky and attached stand apart, so each of their four combinations is drawn.
 - **A page that opens on a section MUST start the section's fill at the top of its place, and one that closes on a section MUST end the fill at the place's end.** The layout's page space stands above the first block and below the last only where that block is not a section, so a section's fill meets the bar and the footer with no band of the page between. The footer still keeps the layout's space above its own words. `DOCK` keeps its page space, because its column lines up with the page's first block.
 - **Where the content draws a line at a side, the line MUST stand within the layout's space at that side**, so the page's words still start where the bar's, the header's and the footer's start.
 - **A top navigation takes no `overlay`, and nothing stands over the content** (`RULE.SUPPORT.SURFACE.200` · MUST · skill:spn-surface/design). The content starts under the bar, or under the header. A marketing page that wants its hero to read as one with the bar gives the body the hero's colour and lets the bar float.
-- **A part of the navigation draws its line and its shadow only at the sides that face the page** (`RULE.SUPPORT.SURFACE.170` · MUST · skill:spn-surface/design). The edge line of a rail follows the `bordered` of the navigation (`RULE.SUPPORT.SURFACE.165` · MUST · skill:spn-surface/design).
+- **A part of the navigation draws its line and its shadow only at the sides that face the page** (`RULE.SUPPORT.SURFACE.170` · MUST · skill:spn-surface/design). The edge line of a rail follows the `isBordered` of the navigation (`RULE.SUPPORT.SURFACE.165` · MUST · skill:spn-surface/design).
 - **A translucent navigation shows only where content passes behind it:** a top bar that stays in view, a panel of navigation, and a navigation drawn raised over the content. The fill stays mostly opaque, with a blur behind it. Where the system of the person asks for less transparency, and where the browser cannot blur, it draws opaque.
-- **A panel of entries of the navigation belongs to the navigation** (`RULE.SUPPORT.SURFACE.140` · MUST · skill:spn-surface/design). The panel of a group under a top bar and the flyout of a shut rail take the fill and the opacity of the navigation, a line where it is `bordered`, and a shadow where it is `raised`. A menu of actions, such as the menu of the account, does not take the look of the navigation.
+- **A panel of entries of the navigation belongs to the navigation** (`RULE.SUPPORT.SURFACE.140` · MUST · skill:spn-surface/design). The panel of a group under a top bar and the flyout of a shut rail take the fill and the opacity of the navigation, a line where it is `isBordered`, and a shadow where it is `isRaised`. A menu of actions, such as the menu of the account, does not take the look of the navigation.
 
 ## The spacing — 🔮
 
@@ -160,7 +160,7 @@ A place has a short form for where its room is short: `startNodeCollapsed`, `act
 
 A website's bar often stands wider than its page, and a dense app wants smaller entries than a site does. Both are props of the layout's config, not looks of the theme. The navigation look is shared by `RAIL`, `DOCK` and `TOPNAV`, so a field only one of them reads does not belong in it, and an app on `TOPNAV` that sets neither keeps the bar it has.
 
-- **`TOPNAV` and `DOCK` MUST take the width of the bar's items as `barWidth` in their config, and the theme MUST hold none** (`RULE.SUPPORT.SURFACE.257` · MUST · skill:spn-surface/design). `barWidth` takes `DSLayoutWidthType`. Left out, or narrower than the body's width, it is the body's width, so the bar's items and the page stand in one box. Wider, the bar's items stand in the wider box and the page keeps the body's: a bar at `FULL` over a page at `WIDE`. A floating bar stands on the edges of the bar's box.
+- **`TOPNAV` and `DOCK` MUST take the width of the bar's items as `barWidth` in their config, and the theme MUST hold none** (`RULE.SUPPORT.SURFACE.257` · MUST · skill:spn-surface/design). `barWidth` takes `SPSurfaceLayoutWidthType`. Left out, or narrower than the body's width, it is the body's width, so the bar's items and the page stand in one box. Wider, the bar's items stand in the wider box and the page keeps the body's: a bar at `FULL` over a page at `WIDE`. A floating bar stands on the edges of the bar's box.
 - **`RAIL`, `DOCK` and `TOPNAV` MUST take the size of the navigation's entries as `size` in their config, of every step `XS` to `XL`** (`RULE.SUPPORT.SURFACE.257` · MUST · skill:spn-surface/design). Left out, it is the size of the scope above, the theme's where nothing sets one. The layout hands it to its bar, and the bar to its list. A top nav's `size` sets its entries and the bar's height, a dock's sets its column's entries, the column's width and the height of its bar, and a rail's sets its entries and the open rail's width. `architecture-components.md` states the values of each step.
 
 ## The place a section reaches — 🔮
@@ -188,7 +188,7 @@ A section reaches the edges of its place and no further (`RULE.SUPPORT.SURFACE.2
 
 - **On a phone everything attaches, and `--layout-space` is 16 px.** Each layout draws a bar: the menu at its start, the nodes the page places there, and the account's avatar at its end.
 - **One drawer serves all three layouts on a phone, and it replaces the pop-up menu of the top nav and of the dock** (`RULE.SUPPORT.SURFACE.200` · MUST · skill:spn-surface/design). It opens from the left, `layout-rail-narrow` wide, over a dimmed page. The dock's drawer starts with the way back, then the column's entries. It closes on a press of an entry that navigates, and a group that only opens stays open. Shut, the foot's actions stand in a column above the person, each with its tooltip, and past three the rest are behind a "⋯" menu. The bar's start is the menu that opens the drawer, or the way back where the dock has `backTo`.
-- **Each node takes a place on a phone, with a default, by `DSLayoutPhonePlaceType`:** `BAR`, `DRAWER` or `BOTH`. The config's `phone` places `startNode` (default `BOTH`), `actionsNode` (default `DRAWER`) and `endNode` (default `BAR`). A node in the bar draws its collapsed form when the page gives one.
+- **Each node takes a place on a phone, with a default, by `SPSurfaceLayoutPhonePlaceType`:** `BAR`, `DRAWER` or `BOTH`. The config's `phone` places `startNode` (default `BOTH`), `actionsNode` (default `DRAWER`) and `endNode` (default `BAR`). A node in the bar draws its collapsed form when the page gives one.
 - **On a tablet floating applies.** The rail is shut to icons by default, and the top nav puts its entries in the drawer.
 - **The bar is at least `layout-bar` high, every tap target at least 44 px, and the bar and the drawer keep clear of the safe areas.** Tabs along the bottom of a phone are not a feature of the layout.
 
@@ -240,7 +240,7 @@ This ref states what a layout owns, its types and its places, the units it is bu
 | `RULE.SUPPORT.SURFACE.155` | the entry kinds, each with its own hover, and that an open entry is never mistaken for one under the pointer |
 | `RULE.SUPPORT.SURFACE.157` | the layout types with `CANVAS`, the places named by where they stand and held in the config by `mtype`, the layouts built from the navigation units, and that the layouts alone read the theme |
 | `RULE.SUPPORT.SURFACE.158` | the width and `maxWidth` are the body's, on five steps |
-| `RULE.SUPPORT.SURFACE.165` | the edge line of a rail follows the navigation's `bordered` |
+| `RULE.SUPPORT.SURFACE.165` | the edge line of a rail follows the navigation's `isBordered` |
 | `RULE.SUPPORT.SURFACE.172` | the bar's items and the page's content stand in one box, the body's, with `--layout-space` as its padding |
 | `RULE.SUPPORT.SURFACE.173` | a top navigation holds the few entries that fit, on one line, and moves none of them |
 | `RULE.SUPPORT.SURFACE.199` | each part that draws a fill gives its surface, and the dock's column and header stand by the content |

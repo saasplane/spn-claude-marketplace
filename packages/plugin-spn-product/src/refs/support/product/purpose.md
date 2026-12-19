@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/02-purpose.md",
-      "seen": "7e4aa748"
+      "seen": "d482a5fa"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/02-purpose/",
-      "seen": "4bb27889"
+      "seen": "d952c756"
     }
   ]
 }
@@ -38,7 +38,7 @@ Write or check a purpose page: the one every other page of a product leans on, w
 
 ## The org page
 
-The org's purpose is the six pages of `docs/01-purpose/` in the workspace repository (`ships.md`): the problem, the vision, the way, the approach, the people and the goals. They say who the org is and who it serves; who decides each area is in `sprepo.json`.
+The org's purpose is the six pages of `docs/01-purpose/` in the workspace repository (`ships.md`): the problem, the vision, the way, the approach, the people and the goals. They say who the org is and who it serves; who decides each area is the workspace's organization model.
 
 ## Where it stops
 

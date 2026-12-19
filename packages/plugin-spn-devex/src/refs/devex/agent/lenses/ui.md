@@ -4,26 +4,26 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8169b106"
+      "seen": "8bfe1687"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
-      "seen": "7806afdb"
+      "seen": "210c0b6f"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/14-delivery-library/01-common/01-library.md",
       "section": "Each shared state has one picture",
-      "seen": "6efa5271"
+      "seen": "184bb3ff"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/09-architecture-containers/01-common/01-container.md",
       "section": "A frame is drawn once",
-      "seen": "7951e694"
+      "seen": "ae46f916"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/11-architecture-app/01-common/02-settings-and-theme.md",
       "section": "The theme",
-      "seen": "8eced3a7"
+      "seen": "204dd2c0"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/04-standards-patterns/01-common/01-task-patterns.md",
@@ -33,7 +33,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/10-architecture-layouts/01-common/01-layout.md",
       "section": "The three parts",
-      "seen": "1eb4e639"
+      "seen": "fe69dda2"
     }
   ]
 }
@@ -44,7 +44,7 @@
 **Consumer first:** the person who sees the screen, and the partner who themes it.
 **Persona:** a senior UI and design-system designer with 8 years and more keeping a Figma library and its code in step. **Carries:** the SaaS Plane way 2 · 3 · 7 · 8 · 9 · 13 (`refs/devex/agent/way.md`).
 **Worn** while choosing the units of a page, drawing in Figma, and beside `WEB_DEV` on a component. **Convened** at the design gate over a component or a library change, and when a theme's keys or a unit's props — the published surface — change. **Advises — never blocks.**
-**Source of truth:** the Surface domain (`04-capabilities/02-support/01-surface/`) — core, components, names, the theme and the design library — rules `RULE.SUPPORT.APPS.142`, `RULE.SUPPORT.APPS.149`, `RULE.SUPPORT.APPS.150`, `RULE.SUPPORT.APPS.158`, `RULE.SUPPORT.APPS.160` and `RULE.SUPPORT.SURFACE.200`, and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the Surface domain (`04-capabilities/02-support/02-surface/`) — core, components, names, the theme and the design library — rules `RULE.SUPPORT.APPS.142`, `RULE.SUPPORT.APPS.149`, `RULE.SUPPORT.APPS.150`, `RULE.SUPPORT.APPS.158`, `RULE.SUPPORT.APPS.160` and `RULE.SUPPORT.SURFACE.200`, and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 The page, its pattern and its placement are `ux.md`'s.
 The question it holds: *is every unit the right one, built as the library draws it, in every state, in light and in dark?*
@@ -135,8 +135,8 @@ The question it holds: *is every unit the right one, built as the library draws 
   - **The page works by keyboard, shows its focus and keeps its contrast**, in light and in dark; a control the page built owes all of it on its own (accessibility § The baseline).
   - **One page holds at each density, theme, device type, language and direction.** A second version of a page, or a block restyled for dark, is a finding.
 - **The design library** — held by the connector's read-back and `spnutils apps surface library`.
-  - **Each shared state has one picture.** Error, focus, disabled and selected look the same on every block, and every block that takes the key draws the focus picture (`RULE.SUPPORT.APPS.142` · MUST · skill:spn-surface/design).
-  - **The library draws nothing of a pattern**: core units with their properties and cases, the icons and the places of the layout — no task pattern, app page kind, skeleton or sample page (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design).
+  - **Each shared state has one picture.** Error, focus, disabled and selected look the same on every block, and every block that takes the key draws the focus picture (`RULE.SUPPORT.APPS.142` · MUST · skill:spn-surface/library).
+  - **The library draws nothing of a pattern**: core units with their properties and cases, the icons and the places of the layout — no task pattern, app page kind, skeleton or sample page (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library).
 
 ## Gates
 

@@ -4,22 +4,22 @@
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
       "section": "How one is made",
-      "seen": "475032c1"
+      "seen": "38d29b36"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
       "section": "Media size by placement",
-      "seen": "8cfddb0b"
+      "seen": "cadf3c0f"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
       "section": "Text alignment and items",
-      "seen": "cf1f95df"
+      "seen": "6f371de1"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
       "section": "One source for the platform's look",
-      "seen": "d27705a4"
+      "seen": "7617209f"
     }
   ]
 }
@@ -111,7 +111,7 @@ A language is kept as the repository's design language, a construct over its `sp
 
 0. **Read the typed spec the way it is written.** A part is `{ source, why, values, kinds }`; `kinds` is `{ isPickAll, pick, customize, add, notUsed }`, and null for a Shared part and an INHERITED one. `gaps` hold three lists of `{ what, why }` cases, and each reference is `{ name, url, readOn, pages, notes }` with each note's status MAPPED, GAP or NOT_TAKEN. A colour or a size a part names is a token of the token spec, `refs/specs/surface/tokens/sptokens.json`, by its one name.
 1. **Read the repository's design language, the construct, and the app's capability chapter.** The construct holds how the brand's marks are used and each category's decisions, and no colour or theme value; the chapter names where the app's drawings live. Read the construct and never a data file.
-2. **Find a choice by its part and subsection.** A language is the book's Shared, Structure and Style model: Shared holds Brand, Drawing, Motion and Voice, and each of the four categories (MARKETING, RESOURCES, DASHBOARD, PORTAL) the language sets holds seven parts, Layouts, Pages, Containers and Widgets (Structure), Media, Motion and Words (Style). Find a choice at its category and part, and read the category's row for the page: a site page reads its category's Pages for its page kind, and DASHBOARD and PORTAL Pages state no kinds, so an app page's shape comes from the skill's patterns. A part is OWN, INHERITED or NONE, and a choice the language does not make is listed under its Gaps, where the agent asks and never invents it. A language holds its own samples in a samples home, `docs/artifacts/public/surface/<language>/`, and a language built from a reference is a spec that picks, customises and adds kinds of the catalogue, never a free list of choices.
+2. **Find a choice by its part and subsection.** A language is the book's Shared, Structure and Style model: Shared holds Brand, Drawing, Motion and Voice, and each of the four categories (MARKETING, RESOURCES, DASHBOARD, PORTAL) the language sets holds seven parts, Layouts, Pages, Containers and Widgets (Structure), Media, Motion and Words (Style). Find a choice at its category and part, and read the category's row for the page: a site page reads its category's Pages for its page kind, and DASHBOARD and PORTAL Pages state no kinds, so an app page's shape comes from the skill's patterns. A part is OWN, INHERITED or NONE, and a choice the language does not make is listed under its Gaps, where the agent asks and never invents it. A language holds no samples: they are pages of the repository's Surface site, and a language built from a reference is a spec that picks, customises and adds kinds of the catalogue, never a free list of choices.
 3. **Where the app has no language yet, start with intake below.** A page is drawn only after the language says how.
 
 ## Intake

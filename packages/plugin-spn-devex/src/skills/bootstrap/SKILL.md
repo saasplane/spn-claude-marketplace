@@ -7,11 +7,11 @@ description: Open the door of an empty workspace and lay a partner's whole found
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "00d468e8"
+      "seen": "21f019f6"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
-      "seen": "8ebca29b"
+      "seen": "5c2cffa3"
     }
   ]
 }
@@ -299,7 +299,7 @@ The organization layer is already up from act 5, and the platform layer reads wh
 spnutils infra platform up <spc>
 ```
 
-`<spc>` is the platform's code, from section 6.3, and it comes straight after the verb (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/develop). No environment entry selects a platform.
+`<spc>` is the platform's code, from section 6.3, and it comes straight after the verb (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build). No environment entry selects a platform.
 
 - **The CLI's own doors, always.** `tofu apply` and `tofu destroy` are never hand-run — not in the cloud, and not locally either.
 - **Stop after each and say what it produced.** A partner watching an estate appear has no way to tell a slow layer from a stuck one unless you say.

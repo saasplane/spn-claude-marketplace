@@ -7,15 +7,15 @@ description: Ideate stage - research a partner's industry lens by lens from name
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "32ed2d95"
+      "seen": "21f019f6"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/02-purpose/",
-      "seen": "4bb27889"
+      "seen": "d952c756"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/10-providers/",
-      "seen": "bebd1d35"
+      "seen": "227ce143"
     }
   ]
 }
@@ -41,8 +41,8 @@ description: Ideate stage - research a partner's industry lens by lens from name
 - **A title, a description and a statement for the org and each product, in the owners' words** (`RULE.SUPPORT.PRODUCT.004`). Propose; never replace what the partner chose.
 - **A vision, the goals it hopes to reach and the outcomes a person would notice** (`RULE.SUPPORT.PRODUCT.005`).
 - **Brand, legal and contact facts read from the org's node in the estate, never retyped** (`RULE.SUPPORT.PRODUCT.006`).
-- **The industry, each audience and the job each comes to do** (`RULE.SUPPORT.PRODUCT.007`), and **the deciders of each area, by GitHub login** (`RULE.SUPPORT.PRODUCT.008`).
-- **A goal that names a measure and a target** (`RULE.SUPPORT.PRODUCT.020`), the measure by the word `refs/support/analytics/measures.md` gives it (`RULE.SUPPORT.PRODUCT.021`), in words a leader would use (`RULE.SUPPORT.PRODUCT.022`).
+- **The industry, each audience and the job each comes to do** (`RULE.SUPPORT.PRODUCT.007`), and **the deciders seated per function in the organization model, by GitHub login** (`RULE.SUPPORT.PRODUCT.008`).
+- **A goal that is a bet naming its measures, their direction and a wrong-if, with a target where a number is held** (`RULE.SUPPORT.PRODUCT.020`), the measure by the word `refs/support/analytics/measures.md` gives it (`RULE.SUPPORT.PRODUCT.021`), in words a leader would use (`RULE.SUPPORT.PRODUCT.022`).
 
 ## Never
 

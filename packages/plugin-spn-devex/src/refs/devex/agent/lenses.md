@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
-      "seen": "cabe5f79"
+      "seen": "6459244a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "seen": "275bb658"
+      "seen": "cd09f26a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -19,7 +19,7 @@
 -->
 # Lenses — worn while the work is made, convened where judgment decides
 
-**Source of truth:** the foundation's `02-constructs/01-devex/02-agent/03-lenses.md` and `04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`. Read this as the restatement; the book governs.
+**Source of truth:** the foundation's `02-constructs/01-devex/03-agent/03-lenses.md` and `04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`. Read this as the restatement; the book governs.
 
 **The lens files sit beside this one, in `refs/devex/agent/lenses/`.** This says what a lens *is*, how one is picked, and what convening one may do — the files themselves say what each one knows and does, in one shape (`refs/devex/agent/lenses/README.md`).
 

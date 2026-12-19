@@ -1,7 +1,10 @@
 <!-- spn:restates
 {
   "docs": [
-    { "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/08-environment.md", "seen": "8042744b" }
+    {
+      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/08-environment.md",
+      "seen": "447c864a"
+    }
   ]
 }
 -->

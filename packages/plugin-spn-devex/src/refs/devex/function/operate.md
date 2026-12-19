@@ -3,18 +3,18 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/07-operate.md",
-      "seen": "8d03fb87"
+      "seen": "1e3b9727"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/07-operate.md",
-      "seen": "9548e19e"
+      "seen": "5eaff8f6"
     }
   ]
 }
 -->
 # Operate — watching it, fixing it, and feeding that back
 
-**Source of truth:** the foundation's `02-constructs/01-devex/01-function/08-operate.md` and `04-capabilities/01-devex/01-function/08-operate.md`. Read this as the restatement; the book governs.
+**Source of truth:** the foundation's `02-constructs/01-devex/01-lifecycle/07-operate.md` and `04-capabilities/01-devex/01-lifecycle/07-operate.md`. Read this as the restatement; the book governs.
 
 ## Why it is a phase and not a department
 

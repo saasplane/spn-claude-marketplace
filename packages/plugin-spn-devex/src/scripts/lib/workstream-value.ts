@@ -1,5 +1,5 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A workstream says what it is for
-//           RULE.DEVEX.WORKSPACE.623, each workstream carries a `value.json`, written only by `workstream value set`, naming its stream, its products, its bets and one line of why
+//           RULE.DEVEX.WORKSPACE.623, each workstream carries a value record, written only by `workstream value set`, naming its stream, its products, its bets and one line of why
 //           RULE.DEVEX.WORKSPACE.624, the close gate refuses a workstream with no stream, a BUILD with no product or bet, and a retag after DECIDED with no note
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //

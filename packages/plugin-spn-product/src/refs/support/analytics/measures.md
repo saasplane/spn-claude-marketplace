@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/05-measures.md",
-      "seen": "6a018c9f"
+      "seen": "1f6fcc30"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-analytics/05-measures/",
-      "seen": "8c8de884"
+      "seen": "9a1320c0"
     }
   ]
 }
@@ -15,7 +15,7 @@
 
 # Measures — one word for each standard figure
 
-Read this before you write a goal, a lens file or a report. Teams use words like churn and lead time without agreeing what they count, so there is one word for each measure.
+Read this before you write a goal, a lens file or a report. Teams use words like churn and lead time without agreeing what they count, so there is one word for each measure, and each organisation defines every one of its KPIs once, in one catalogue.
 
 ## Terms
 
@@ -24,17 +24,26 @@ Read this before you write a goal, a lens file or a report. Teams use words like
 | Measure | a metric's `code` in a catalogue | one standard figure with one word |
 | Target | a goal's number | what a measure should reach, set in `../product/goals.md` |
 | Direction | `better` | UP, DOWN or NONE: which way a change is good news |
+| Catalogue | `SPAnalyticsCatalogue` | the organisation's one list of KPIs, each defined once |
+| Count digest | — | a short fingerprint of how a KPI was counted (its counting and unit), written on each run line |
+| Break | — | the point in a trend where a KPI's digest differs from the current catalogue's |
 | Lens | — | the viewpoint that names a measure, as its lens file does: Finance, Sales, Support and Business are lenses |
 
 ## The rules
 
 **Every standard measure has one word, used by lenses, goals and reports alike** (`RULE.SUPPORT.ANALYTICS.020` · MUST).
 
-**A measure's catalogue entry states its unit, its direction and how it is counted** (`RULE.SUPPORT.ANALYTICS.021` · MUST). Two units are never added.
+**A measure's catalogue entry states its unit, its direction and how it is counted** (`RULE.SUPPORT.ANALYTICS.021` · MUST). Two units are never added: every figure in a metric's column shares one unit, and rows held in different currencies are split by currency or converted to one reporting currency before they are counted.
 
 **A measure whose source has not landed reads not measured yet and raises no card, as `RULE.DEVEX.FUNCTION.110` says** (`RULE.SUPPORT.ANALYTICS.022` · MUST).
 
 **A target lives in goals, as `RULE.SUPPORT.PRODUCT.021` says, and never in a measure's definition** (`RULE.SUPPORT.ANALYTICS.023` · MUST).
+
+**An organisation defines every KPI once, in one catalogue file** (`RULE.SUPPORT.ANALYTICS.037` · MUST). The file lives in the workspace at `content/reports/data/analytics/<ORG>.catalogue.data.json`, with no version and no archive folder. Each entry holds the KPI's name and how it is counted, its unit and format, its direction `better`, its bands, its owning function `groupCode` (one catalogue group for each function) and its dimensions.
+
+**A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST). Each run line records a count digest for every KPI it measured. Where a digest differs from the current catalogue's, the trend shows a break for that KPI alone, worded "counted differently from <date>". Bands and direction change freely.
+
+**A source code names its family, and REPO, NODE and TEAM are dimensions** (`RULE.SUPPORT.ANALYTICS.039` · MUST). DevEx measures use `DVX.COVERAGE`, `DVX.TESTS`, `DVX.AUDIT`, `DVX.CODE` and `DVX.DOCS`, a product's KPI keeps its module's code, and a KPI the organisation defines for a function starts with the reserved `KPI.`. REPO, NODE and TEAM are dimensions in the DevEx group of the standard catalogue.
 
 ## The standard set
 
@@ -50,9 +59,12 @@ Read this before you write a goal, a lens file or a report. Teams use words like
 | net revenue retention | not decided yet | Business |
 | activation · use · retention · reach · growth | analytics: product events | Product |
 | lead time · releases · failures | the delivery record | Engineering |
+| value share | the delivery record, with each workstream's value file (planned, N017) | Engineering |
+| agent cost per value | the delivery record's agent telemetry, with each workstream's value file (planned, N017) | Engineering |
+| open vulnerabilities by severity · time to fix a critical · secrets found · trust gates failing | not decided yet | Security |
 | availability · latency · error rate · time to restore · change failure rate | observability | DevOps |
 
-Gross margin, average deal, sales cycle and net revenue retention have no source yet and read "not measured yet" until one is named. That observability is a source, read from Operate, and DevOps the lens that names its measures, is proposed: the developer confirms or changes it.
+Value share is the Build share of the minutes of landed work, and agent cost per value is the agent's priced cost on Build work for each landed Build minute; both wait on the value file, which lands in N017, and read "not measured yet" until then. QA, Design, Data and AI each add their own measures to the standard set, in the same table. Gross margin, average deal, sales cycle and net revenue retention have no source yet and read "not measured yet" until one is named. That observability is a source, read from Operate, and DevOps the lens that names its measures, is proposed: the developer confirms or changes it.
 
 not decided yet: the exact definition of each measure, such as what churn counts and over which period.
 

@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/04-infra/10-providers.md",
-      "seen": "98f0cd21"
+      "seen": "a66d1014"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/",
-      "seen": "ab0c13f4"
+      "seen": "3a9d4a63"
     }
   ]
 }

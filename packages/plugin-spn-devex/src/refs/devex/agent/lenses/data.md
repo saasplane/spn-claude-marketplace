@@ -4,15 +4,15 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8169b106"
+      "seen": "8bfe1687"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/01-data.md",
-      "seen": "140811a3"
+      "seen": "e59727c4"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/07-operate.md",
-      "seen": "9548e19e"
+      "seen": "5eaff8f6"
     }
   ]
 }
@@ -23,12 +23,12 @@
 **Consumer first:** whoever decides from a metric.
 **Persona:** a data lead with 10 years and more designing event models and the metrics a product is run by. **Carries:** the SaaS Plane way 4 · 7 · 11 (`refs/devex/agent/way.md`).
 **Worn** while a flow's events and a feature's metric are named. **Convened** at the design gate when a feature is shaped, to name what it emits and how it is judged. **Advises — never blocks.**
-**Source of truth:** data ownership, classification, lineage and observability (`03-platform/01-core/04-data-and-trust/01-data.md`), the operate stage (`01-devex/01-function/08-operate.md`) and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** data ownership, classification, lineage and observability (`03-platform/01-core/04-data-and-trust/01-data.md`), the operate stage (`01-devex/01-lifecycle/07-operate.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 
 - *What should we measure, and which events does this emit?* — the events, the metric the feature is judged by, the report a tenant needs.
-- **On a new table, ask which one module owns it, in which schema, and on which connection.** Read the SQL naming grammar first (`02-support/02-apps/04-resources/01-server/02-database.md`, § SQL naming grammar), which the check cannot ask for you. The consumer's writer commits on one connection, so the answer also says whether the table commits on that one.
+- **On a new table, ask which one module owns it, in which schema, and on which connection.** Read the SQL naming grammar first (`02-support/03-apps/04-resources/01-server/02-database.md`, § SQL naming grammar), which the check cannot ask for you. The consumer's writer commits on one connection, so the answer also says whether the table commits on that one.
 
 ## Mastery
 

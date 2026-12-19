@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-      "seen": "25e6e06f"
+      "seen": "f1de178c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
@@ -74,7 +74,7 @@ The test is not a count. IAM owns eight of the estate's codes, because IAM owns 
 
 - **A boolean names the area.** `IAM_MANAGE_MEMBERS` — on or off. A code is on when its value is a boolean that is true or a selection that is not empty.
 - **A selection names the options.** `NTF_MANAGE_CHANNELS` — a list of channels, set per category.
-- Name a selection after its area and the console shows *Customization* holding a list of entity types. Whoever flips that cell cannot tell what they are choosing.
+- Name a selection after its area and the console shows *Customization* holding a list of record types. Whoever flips that cell cannot tell what they are choosing.
 - **A limit is a number.** A `NUMBER` definition caps what an org may create, such as `HIR_LIMIT_OPEN_JOBS`. Empty means no limit. The module that owns it checks it with `assertWithinLimit` for a counted total or `assertValueWithinLimit` for one value, and states how it is counted. A plan still decides the price; the limit is the cell the plan sets.
 
 The code's first segment is its owning module's prefix, always. That is what keeps two modules' codes from colliding in one catalog.

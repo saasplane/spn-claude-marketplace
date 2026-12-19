@@ -7,7 +7,7 @@ description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "00d468e8"
+      "seen": "21f019f6"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-scm.md",

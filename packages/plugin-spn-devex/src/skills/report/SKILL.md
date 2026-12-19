@@ -11,17 +11,17 @@ description: Write one of the five reports on a repository — coverage (how muc
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-      "seen": "d2497c13"
+      "seen": "6ae92c3a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "d5dfd646"
+      "seen": "5f7fff24"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "Reports and templates",
-      "seen": "09e68bd8"
+      "seen": "29c0492a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -36,7 +36,7 @@ description: Write one of the five reports on a repository — coverage (how muc
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "A page is written in two passes",
-      "seen": "57e9989f"
+      "seen": "74415945"
     }
   ]
 }
@@ -76,7 +76,7 @@ The block names the type with one `SPDevExDocReportType` value: `COVERAGE` · `T
 
 **A report is written in the workspace, never in the repository it is about.** Its pages sit in the workspace repo under `docs/05-reports/`: `01-products/<product>/overview.md` and `01-products/<product>/<function>.md` and `02-teams/<team>.md` (DASHBOARD pages), and `03-repos/<repo>/<family>.md` (REPORT pages: `coverage`, `tests`, `audit`, `code`, `docs`). Words and blocks only: **a page never holds a number, a unit or a band.** A block names a source (`DVX.*`, or a product module's code) and a query, and the docs build fills the number from the run lines. No repository keeps its own `content/reports/` or private reports site. A report kept because the moment mattered is a new page of its own and is never overwritten. A report may link into `public/`, and no public page links into a report (RULE.DEVEX.WORKSPACE.555, .556).
 
-**Write it as an analytics page** (`RULE.DEVEX.WORKSPACE.641` · MUST). Before you write a report or a dashboard page, read the rule in `05-pages.md` § How a report looks, and where it goes, and the stat's fields in the components chapter. Each figure stands in a widget on an arrange. A stat names its total as `targetMetricCode` and draws it as `SHARE`, *3 / 40* and a bar, never as a gap, shows `changeDisplay` against `PREVIOUS_PERIOD` and the runs as a sparkline. A ranking of packages is an inline `STATS` list, worst first, a split by state is one stacked bar, and a figure with no reading gives its `emptyText`.
+**Write it as an analytics page** (`RULE.DEVEX.WORKSPACE.641` · MUST · skill:spn-devex/report). Before you write a report or a dashboard page, read the rule in `05-pages.md` § How a report looks, and where it goes, and the stat's fields in the components chapter. Each figure stands in a widget on an arrange. A stat names its total as `targetMetricCode` and draws it as `SHARE`, *3 / 40* and a bar, never as a gap, shows `changeDisplay` against `PREVIOUS_PERIOD` and the runs as a sparkline. A ranking of packages is an inline `STATS` list, worst first, a split by state is one stacked bar, and a figure with no reading gives its `emptyText`.
 
 **Refresh first.** Before you write or change a report page, run `spn-devex report refresh write [--repo <repo>]` from the workspace, so the run lines the page's blocks read are current. The run lines are data, append-only and private; the developer's commit puts them in the workspace repo.
 

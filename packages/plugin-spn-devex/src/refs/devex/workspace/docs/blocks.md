@@ -4,12 +4,12 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "198cfa05"
+      "seen": "5f7fff24"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "The blocks — what a page reaches for instead of prose",
-      "seen": "bf58f74c"
+      "seen": "1654e09c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -19,12 +19,12 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "Each block, once",
-      "seen": "42ef2984"
+      "seen": "3e424285"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "Which block a content takes, and how its fence is written",
-      "seen": "30090329"
+      "seen": "99a81868"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -44,7 +44,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "A domain README is the overview",
-      "seen": "22a3ad64"
+      "seen": "6dd042bb"
     }
   ]
 }
@@ -149,9 +149,9 @@ What `doc-check` flags, each as the block it should have been:
 
 **A spelling the reader does not read is refused with its file and line** (`RULE.DEVEX.WORKSPACE.627` · MUST · check:doc-check). Write time reads a page's fences and containers the same way: one that is not in the table below is a finding naming what to write instead. The retired spellings are the `catalog` and `next` fences, the tilde fences `tabs`, `group` and `fold`, and the uppercase container `:::KIND {json}`.
 
-**A mermaid fence is refused, and the refusal names `dg`** (`RULE.DEVEX.WORKSPACE.628` · MUST · check:doc-check). Every figure is a `dg` block of one of `map`, `chain`, `flowchart`, `sequence`, `skeleton`, `entities` or `system`, or an authored asset (`RULE.DEVEX.WORKSPACE.629`).
+**A mermaid fence is refused, and the refusal names `dg`** (`RULE.DEVEX.WORKSPACE.628` · MUST · check:doc-check). Every figure is a `dg` block of one of `map`, `chain`, `flowchart`, `sequence`, `skeleton`, `entities` or `system`, or an authored asset (`RULE.DEVEX.WORKSPACE.629` · MUST · check:doc-check).
 
-A container opens on a line of three or more colons and closes on a line of the same number; an outer container has more colons than the one inside it (`RULE.DEVEX.WORKSPACE.579` · MUST · check:doc-check: a box opens and closes once).
+A container opens on a line of three or more colons and closes on a line of the same number; an outer container has more colons than the one inside it, and a box opens and closes once (`RULE.DEVEX.WORKSPACE.579` · MUST · check:doc-check).
 
 ## What you type, block by block
 

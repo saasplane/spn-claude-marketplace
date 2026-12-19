@@ -7,23 +7,23 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "00d468e8"
+      "seen": "21f019f6"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-      "seen": "98c39c23"
+      "seen": "a86aba57"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/",
-      "seen": "b209f28e"
+      "seen": "96ec9f3e"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/08-architecture-widgets/",
-      "seen": "e4f213bc"
+      "seen": "ad74f8a0"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/09-architecture-containers/",
-      "seen": "fc758fe6"
+      "seen": "c6785f76"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/07-comments/01-intent.md",

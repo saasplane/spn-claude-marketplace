@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/07-data.md",
-      "seen": "5d502296"
+      "seen": "32fe9301"
     }
   ]
 }
@@ -25,7 +25,7 @@
 - **A reference column is named for the table it points at** (`org_category_id`, `parent_org_id`), and **a table whose rows belong to another row names its owner first** (`iam_org_app_site`).
 - **The `MIGRATE` run reads the Postgres catalog after the migrations and before the contributions apply, and reports each object that breaks the naming rule.**
 
-**Column order runs id, tenant scope, entity reference, business fields, lifecycle, then the audit tail.** An immutable table carries only the creation stamp; an assignment table may carry only the creation pair.
+**Column order runs id, tenant scope, record reference, business fields, lifecycle, then the audit tail.** An immutable table carries only the creation stamp; an assignment table may carry only the creation pair.
 
 **Denormalize the tenant column onto a high-volume child** where the join would sit on a hot path. A table that is the organization record, a global identity-level table, and a version-history table each legitimately carry no tenant column.
 

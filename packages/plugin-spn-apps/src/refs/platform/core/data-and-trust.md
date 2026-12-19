@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-      "seen": "55d3fed4"
+      "seen": "a8ed8ee6"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/",
-      "seen": "2871e60b"
+      "seen": "a2bb94d9"
     }
   ]
 }
@@ -103,7 +103,7 @@ An audit record captures four facets, and when you write one, fill in what you a
 | Actor | principal, identity, display name — including pre-auth and system actors |
 | Surface | app, app site, session, device, IP address, user agent, request id |
 | Event | category, action, name, severity |
-| Subject | entity type and id the action touched |
+| Subject | record type and id the action touched |
 
 Reads of the trail are organization-scoped from the caller's own authorization context — a partner integrating a compliance or support tool reads through that same scoping, never a raw table.
 

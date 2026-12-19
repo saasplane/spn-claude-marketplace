@@ -4,40 +4,40 @@
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/01-agent.md",
       "section": "Warm line — A warm line always",
-      "seen": "6f264d0f"
+      "seen": "88307311"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The reply while work runs shows what needs you, then what moved",
-      "seen": "303f59ac"
+      "seen": "ab1a7c2e"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "f49beed6"
+      "seen": "a5622109"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "seen": "8d83a2f6"
+      "seen": "56584b6c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "A review's findings and the developer's corrections are records",
-      "seen": "577cf383"
+      "seen": "698f4b01"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "A step row says where, what work, and how",
-      "seen": "2997f5d4"
+      "seen": "d78cf1f9"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "Closing a workstream is a check; closing a window is nothing",
-      "seen": "ab60326a"
+      "seen": "5aae33ed"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "An order is one delegated execution, and every order follows the same rules",
-      "seen": "662b9a27"
+      "seen": "c46137ef"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -61,7 +61,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "4dbf92a4"
+      "seen": "5e19864c"
     }
   ]
 }
@@ -71,11 +71,11 @@
 How a session decides what to do: how it opens, how it reads each prompt, the states a workstream
 moves through, what each one writes before it moves on, and how a reply closes. Every skill reads
 this file before it acts. Stack-agnostic. Source of truth: the foundation's
-`02-constructs/01-devex/02-agent/01-agent.md` and
-`04-capabilities/01-devex/02-agent/01-agent/01-agent.md` for the loop a session runs and the reply
+`02-constructs/01-devex/03-agent/01-agent.md` and
+`04-capabilities/01-devex/03-agent/01-agent/01-agent.md` for the loop a session runs and the reply
 it gives while work runs,
-`02-constructs/01-devex/04-workspace/02-workstream.md` and
-`04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md` for the workstream itself, and
+`02-constructs/01-devex/05-workspace/02-workstream.md` and
+`04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md` for the workstream itself, and
 `04-docs/05-pages.md` for what it writes.
 
 **How a session opens on the welcome, reads every prompt before it moves, and keeps the front desk
@@ -142,7 +142,7 @@ write the `row` commands name, in a `note:` line, a build row with no `repo` or 
 
 `work` is one value of `SPDevExWorkstreamWorkType` (`DOCS` · `CODE` · `GENERATED` · `DESIGN` · `TEST` · `RELEASE` · `PROOF`), the kind of work a row, a sheet entry, a go part or a telemetry row stands for, and each place takes the values that fit it: a sheet entry `DOCS`, `CODE` or `GENERATED`; a row of an arc every value but `TEST`; a go part every value; a telemetry row every value, or null where no part was started. A baseline run, a part's own tests and a full run are all `TEST`, told apart by the part's id.
 
-**The plugins keep a copy of the contract's telemetry values beside the writer, in the contract's structure, and `toolchain-ts` holds it to the contract enum for enum** (`RULE.DEVEX.WORKSPACE.482` · MUST · skill:spn-devex/develop). The plugins read their own copy and never the contract at run time.
+**The plugins keep a copy of the contract's telemetry values beside the writer, in the contract's structure, and `toolchain-ts` holds it to the contract enum for enum** (`RULE.DEVEX.WORKSPACE.482` · MUST · skill:spn-devex/build). The plugins read their own copy and never the contract at run time.
 
 **Closing a workstream runs a retrospective that raises a suggestion for each pattern it finds** (`RULE.DEVEX.WORKSPACE.483` · MUST · skill:spn-devex/execute). `workstream close` reads the workstream's rows beside earlier workstreams' and raises one suggestion for each pattern, naming the check, the brief, the command, the part size or the shaping rule to adjust; you decide each one, and nothing changes a plugin until you do. The workstream keeps `retro.json` of times, counts and tags only, and never an argument, a path or a word.
 
@@ -358,7 +358,7 @@ The map is workspace state and never a rule. It is rebuilt from these files on e
 
 ### Design beside the code
 
-**A page's or a unit's look is decided on the arc's preview before the go, and the Figma library is drawn from the book beside the code passes, never from the built code after them** (`RULE.DEVEX.WORKSPACE.512` · MUST · skill:spn-surface/design).
+**A page's or a unit's look is decided on the arc's preview before the go, and the Figma library is drawn from the book beside the code passes, never from the built code after them** (`RULE.DEVEX.WORKSPACE.512` · MUST · skill:spn-surface/library).
 
 | Design work | Where it runs |
 | --- | --- |
@@ -453,7 +453,7 @@ The plan holds the release parts too, merged from the scope's sheets in chain or
 
 - **One pull request per repository, opened at the first push — MUST.** It stays open for the workstream and targets `develop`. The checks workflow runs on it.
 - **The pull request is rebase-merged into `develop` each time an arc lands a group of rows — MUST.** Each row's commit stays as it was written. The branch is not deleted then, because the workstream goes on using it.
-- **The branch takes `develop` at three moments, and in each repository the moment touches** (`RULE.DEVEX.FUNCTION.071` · MUST · skill:spn-devex/scm). At the start of each pass (§ *Drift and the passes*) the agent fetches, and where `develop` moved it rebases the branch. Before each push and each pull request it rebases again, so the pull request merges clean. Git drops the commits already upstream, so the push carries only what `develop` does not hold. After that rebase the owed tiers run again only where it changed a node's content, because the stamp's content hash already says which, and a node whose content did not change keeps its stamp.
+- **The branch takes `develop` at three moments, and in each repository the moment touches** (`RULE.DEVEX.FUNCTION.071` · MUST · skill:spn-devex/deliver). At the start of each pass (§ *Drift and the passes*) the agent fetches, and where `develop` moved it rebases the branch. Before each push and each pull request it rebases again, so the pull request merges clean. Git drops the commits already upstream, so the push carries only what `develop` does not hold. After that rebase the owed tiers run again only where it changed a node's content, because the stamp's content hash already says which, and a node whose content did not change keeps its stamp.
 - **A merge into `develop` is told to every open workstream that holds the repository — MUST.** The window that merges writes one line into each open workstream whose set holds that repository, naming what changed. A breaking contract change names its cutover: what must land with it, and in what order. The line is for a window that has not fetched yet, and the window's own *behind `develop`* line below tells it that a rebase is owed. **The line lands as a `note` on the log of each running arc** in those workstreams, written with `workstream arc edit <arc> --note "…"` (the only writer of a log line); a hook reminds the agent after the merge, and the agent writes the line. The line names what changed, a dependency the merge added, and a breaking change's cutover.
 - **A window that opens names a branch that is behind `develop` — MUST.** It fetches every member in parallel and says, for each branch behind, how many commits it is behind and that a rebase comes before the next push.
 - **A conflict outside the arc's own files stops the agent — MUST.** The developer decides how a conflict in another arc's or another workstream's files resolves, because the agent does not own those files.
@@ -1126,7 +1126,7 @@ report write`. The close reads it, and so does `workstream rows show`.
 The table names all eight states, the eight a `--state` option takes. `in progress <time>` is how `running` is
 shown, never a state word: the state is `running`, and no command takes `in progress`.
 
-**A row found invalid or not needed is discarded, never deferred** (`RULE.DEVEX.WORKSPACE.279` · MUST · skill:spn-devex/develop). A deferred row
+**A row found invalid or not needed is discarded, never deferred** (`RULE.DEVEX.WORKSPACE.279` · MUST · skill:spn-devex/build). A deferred row
 comes back on its event, and wrong or unneeded work has none. `workstream row discard <arc> <row> --note
 "<the developer's words>"` removes it from `state.json`, and its one log line, of kind `discarded`, keeps
 the words and the row's *What*. Discarded is no state, so no page shows it and the close never sees it.
@@ -1315,7 +1315,7 @@ so the coordinator reads a tree that is still moving. Every order says so under 
 
 ## A decision lives on its arc, a handover names where, and a sample follows its standard
 
-**A decision the developer gives becomes a row, a sheet entry or a preview section on the arc it moves, in the reply that agrees it** (`RULE.DEVEX.WORKSPACE.544` · MUST · skill:spn-devex/ideate). **A handover quotes no decision without naming where it lives** (`RULE.DEVEX.WORKSPACE.545` · MUST · skill:spn-devex/execute). **An edit to a sample first checks it against the current standard for its kind, and a standard that lands under it puts a row on the arc to re-cut it** (`RULE.DEVEX.WORKSPACE.546` · MUST · skill:spn-devex/ideate). **An edit to a surface page sample first asks whether the page is rendered from its tree or copied from the running page, and makes it that way** (`RULE.DEVEX.WORKSPACE.547` · MUST · skill:spn-surface/design).
+**A decision the developer gives becomes a row, a sheet entry or a preview section on the arc it moves, in the reply that agrees it** (`RULE.DEVEX.WORKSPACE.544` · MUST · skill:spn-devex/ideate). **A handover quotes no decision without naming where it lives** (`RULE.DEVEX.WORKSPACE.545` · MUST · skill:spn-devex/execute). **An edit to a sample first checks it against the current standard for its kind, and a standard that lands under it puts a row on the arc to re-cut it** (`RULE.DEVEX.WORKSPACE.546` · MUST · skill:spn-devex/ideate). **An edit to a surface page sample first asks whether the page is rendered from its tree or copied from the running page, and makes it that way** (`RULE.DEVEX.WORKSPACE.547` · MUST · skill:spn-surface/review).
 
 ## Ideating is free. Executing is not. A number is a promise.
 
@@ -1528,6 +1528,8 @@ A go is the write that stores `DECIDED` on an arc, and it carries the developer'
 ```sh
 spn-devex workstream arc edit N004 --status DECIDED --note "the developer, 24 Oct: 'good to go'"
 ```
+
+From workstream 43 on, `arc edit --status DECIDED` is refused and only `workstream arc approve <arc> --note "<your words>"` decides, once every named reviewer has approved or on the builder's own approval when none is named (`RULE.DEVEX.WORKSPACE.613` · MUST · check:workstream-state); in the old form the same words are written by `arc edit --status DECIDED --note`.
 
 It appends the status line `PROPOSED → DECIDED · the developer, 24 Oct: 'good to go'` to the arc's
 `log.jsonl`, and the arc's `state.json` reads `DECIDED`.
