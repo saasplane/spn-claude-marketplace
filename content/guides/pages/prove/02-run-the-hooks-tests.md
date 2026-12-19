@@ -18,9 +18,22 @@
 
 Run these after any change to a hook, a check or a tool here. They exercise the source in your working tree rather than the installed copy, so you get an answer before you install anything.
 
+## Overview
+
+By the end you have run the plugins' suites, read what the run says, and know what a named run writes into the behaviour rows.
+
 They also do a second job that no other repository's suites do. **This repository declares `GENERAL`, so `spnutils` serves it with its document commands alone and has no test runner for it.** There is no other program that could write this repository's behaviour rows, so these suites are that program too.
 
+## Before you start
+
+| You need | Check it with |
+| --- | --- |
+| Node, to run the suites | `node --version` |
+| this repository's root as your working folder | `cd /opt/work/saasplane/code/spn-claude-marketplace` |
+
 ## Whole set — Run the whole set
+
+### Run every suite under one name
 
 ```bash
 cd /opt/work/saasplane/code/spn-claude-marketplace
@@ -28,6 +41,8 @@ node packages/plugin-spn-devex/tests/run.mjs full-1001
 ```
 
 `full-1001` is the run's name, and you choose it. It names the file the run writes, so pick one per sitting and reuse it for everything you run in that sitting. `node scripts/test-all.mjs full-1001` runs every package's suites and hands each runner the same name.
+
+### Read the tally
 
 Every file named `t-*.mjs` under `packages/plugin-spn-devex/tests/unit/` is a suite, found by walking the folder rather than read from a list, and they run in path order. A suite sits at the path of the source file it proves, so the test for `src/scripts/checks/doc-check.ts` is `tests/unit/scripts/checks/t-doc-check.mjs`. The output is one line per suite and a tally:
 
@@ -44,6 +59,8 @@ A suite that exits non-zero, or whose last line does not count its passes, is pr
 
 ## Run one suite
 
+### Run a suite directly
+
 A suite is an ordinary program, so you run it directly while you iterate on the check it covers:
 
 ```bash
@@ -54,6 +71,8 @@ On its own it prints every case — `PASS` or `FAIL`, then the title — under t
 
 ## Reading results — Read the result honestly
 
+### Read the table of results
+
 **Read what a run says rather than its exit code.** The exit code is one bit, and these suites are built to tell you more than one bit.
 
 | What you see | What it actually means |
@@ -63,7 +82,11 @@ On its own it prints every case — `PASS` or `FAIL`, then the title — under t
 | `N case(s) carry a behaviour id` | how many assertions spoke for a register row; the rest spoke only for themselves |
 | `py [not installed]` inside a case | the Python arm is gone, so only the TypeScript check ran |
 
+### Know what the runner discards
+
 **The runner discards each suite's error stream on purpose.** Some suites exercise the hook that writes warnings there, and inheriting that stream would print a fixture's findings into the summary as though they were this run's. Where you want a suite's error output, run that suite on its own.
+
+### Know who the gate is for
 
 **These suites are a builder's gate.** Several cases name real files in the surrounding workspace, because what they prove is that a check agrees with the corpus, and a corpus cannot be invented. Somebody holding the plugin without the workspace runs `spn-devex plugin partner check` instead, which needs nothing but the plugin itself.
 
@@ -103,3 +126,7 @@ node packages/plugin-spn-devex/src/scripts/cli.ts behaviours stamp check full-10
 ```
 
 It prints one line per row it would change, then a tally. The action `check` changes nothing; only `write` puts `Status` and `Updated at` into the rows.
+
+## Where to go next
+
+To put the plugins you just proved into a workspace, read [Install the plugins](../set-up/01-install-the-plugins.md). When a run fails, run the failing suite on its own, as in Run one suite, to see every case.

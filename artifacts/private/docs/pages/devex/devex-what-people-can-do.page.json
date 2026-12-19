@@ -9,7 +9,7 @@
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Behaviors in spn-devex",
-  "description": "731 behaviors of spn-devex, 0 proven, 731 planned.",
+  "description": "733 behaviors of spn-devex, 0 proven, 733 planned.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -43,7 +43,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "seen": "6b1892980c5a16fe2c3042e9de3eaa28b6164f3c"
+      "seen": "04f926475de172d0c2b675ac30e7954627d009cf"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
@@ -65,7 +65,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "0 proven, 727 planned, 4 pending."
+            "text": "0 proven, 729 planned, 4 pending."
           }
         ]
       },
@@ -2139,7 +2139,7 @@
                     {
                       "text": "Be refused a write no go of the arc that names the repository covers",
                       "id": "MKT.HOOKS.100",
-                      "description": "Confirmed judges the arc that names the repository of the write and refuses every write that arc's go does not cover, whatever another arc of the workstream holds, and keeps no once-a-window marker; a go on an arc that names no repository, or on the arc for another repository, licenses nothing here (RULE.DEVEX.WORKSPACE.239 · MUST)",
+                      "description": "Confirmed judges the arc that names the repository of the write and refuses every write that arc's go does not cover, whatever another arc of the workstream holds, and keeps no once-a-window marker; a go on an arc that names no repository, or on the arc for another repository, licenses nothing here",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -2240,7 +2240,7 @@
                     {
                       "text": "Be refused a go that quotes words nobody typed",
                       "id": "MKT.HOOKS.102",
-                      "description": "Arc-status refuses workstream arc edit … --status DECIDED --note whose quoted words appear in no prompt of this window and no log line of the workstream, names the words and the arc, and takes words only the assistant wrote as not the developer's (RULE.DEVEX.WORKSPACE.058 · MUST)",
+                      "description": "Arc-status refuses workstream arc edit … --status DECIDED --note whose quoted words appear in no prompt of this window and no log line of the workstream, names the words and the arc, and takes words only the assistant wrote as not the developer's",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -2341,7 +2341,7 @@
                     {
                       "text": "Be refused code written before the documents row has landed",
                       "id": "MKT.HOOKS.104",
-                      "description": "Documents-first reads the arc's own rows and refuses a write under src/ or tests/ while the documents row of that repository has not landed (RULE.DEVEX.WORKSPACE.320 · MUST)",
+                      "description": "Documents-first reads the arc's own rows and refuses a write under src/ or tests/ while the documents row of that repository has not landed",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -2442,7 +2442,7 @@
                     {
                       "text": "Not have code held by an arc that no go builds",
                       "id": "MKT.HOOKS.443",
-                      "description": "Once an arc of the workstream holds a go, documents-first reads only the arcs a go names, by its scope or an entry of a part: a decided arc waiting outside every go does not hold another arc's code, and holds it again once a go names its entry; with no go in the workstream every decided or running arc is read (RULE.DEVEX.WORKSPACE.320)",
+                      "description": "Once an arc of the workstream holds a go, documents-first reads only the arcs a go names, by its scope or an entry of a part: a decided arc waiting outside every go does not hold another arc's code, and holds it again once a go names its entry; with no go in the workstream every decided or running arc is read",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -2490,7 +2490,7 @@
                     {
                       "text": "Be told of an arc that points at another arc's preview",
                       "id": "MKT.HOOKS.106",
-                      "description": "The workstream state check names an arc whose preview field or What link points outside its own notes// folder (RULE.DEVEX.WORKSPACE.254 · MUST)",
+                      "description": "The workstream state check names an arc whose preview field or What link points outside its own notes// folder",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -2596,7 +2596,7 @@
                     {
                       "text": "Be sent back from a preview that reads PROPOSED on a decided arc",
                       "id": "MKT.HOOKS.108",
-                      "description": "Page-stale compares each preview's status with its arc's and names the command that writes every part, the heading of Open included (RULE.DEVEX.WORKSPACE.251 · MUST)",
+                      "description": "Page-stale compares each preview's status with its arc's and names the command that writes every part, the heading of Open included",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -2798,7 +2798,7 @@
                     {
                       "text": "Be refused a Needs you item named by its number alone",
                       "id": "MKT.HOOKS.112",
-                      "description": "Reply-shape refuses a Needs you item that is only a card or suggestion number, and asks for its question or title in words (RULE.DEVEX.WORKSPACE.189 · MUST)",
+                      "description": "Reply-shape refuses a Needs you item that is only a card or suggestion number, and asks for its question or title in words",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -2952,7 +2952,7 @@
                     {
                       "text": "Be refused a reply that names a card no page carries",
                       "id": "MKT.HOOKS.115",
-                      "description": "Cards refuses a card number no page of the window's workstream carries, one already answered, or one of another workstream (RULE.DEVEX.WORKSPACE.147 · MUST, RULE.DEVEX.WORKSPACE.197 · MUST)",
+                      "description": "Cards refuses a card number no page of the window's workstream carries, one already answered, or one of another workstream",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -3005,7 +3005,7 @@
                     {
                       "text": "Be refused a closing moment or a handover that opens with a table, a count or a heading that is not its own",
                       "id": "MKT.HOOKS.116",
-                      "description": "Handover refuses a closing moment or a handover that opens with a table, a count or a heading that is not its moment's own (RULE.DEVEX.WORKSPACE.206 · MUST)",
+                      "description": "Handover refuses a closing moment or a handover that opens with a table, a count or a heading that is not its moment's own",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -3159,7 +3159,7 @@
                     {
                       "text": "Be sent back from handing over a page without its address",
                       "id": "MKT.HOOKS.119",
-                      "description": "Page-path sends back a reply that hands over a page as a bare name, a relative path or a link whose text hides the address, and asks for the whole file:/// address (RULE.DEVEX.WORKSPACE.117 · MUST)",
+                      "description": "Page-path sends back a reply that hands over a page as a bare name, a relative path or a link whose text hides the address, and asks for the whole file:/// address",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -3260,7 +3260,7 @@
                     {
                       "text": "Be told the plain form only when a call would be sent for approval by its shape",
                       "id": "MKT.HOOKS.121",
-                      "description": "Command-shape names the plain form only when a composite holds a write, a loop or a program's path the allow rules stop by its shape, reading settings.json and settings.local.json as the harness does; a cd  before an allowed command, a read-only pipe such as grep … | head and a join of allowed reads pass with no hint; a workspace with no floor gets none (RULE.DEVEX.WORKSPACE.318 · MUST)",
+                      "description": "Command-shape names the plain form only when a composite holds a write, a loop or a program's path the allow rules stop by its shape, reading settings.json and settings.local.json as the harness does; a cd  before an allowed command, a read-only pipe such as grep … | head and a join of allowed reads pass with no hint; a workspace with no floor gets none",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -3313,7 +3313,7 @@
                     {
                       "text": "Be refused a whole suite outside a baseline, full or proof run",
                       "id": "MKT.HOOKS.122",
-                      "description": "Test-run refuses a whole suite by any runner the repository uses, spnutils with no narrowing, nx run-many, tests/run.mjs or scripts/test-all.mjs, unless a proving run is in progress, a proof run among them (RULE.DEVEX.WORKSPACE.207 · MUST)",
+                      "description": "Test-run refuses a whole suite by any runner the repository uses, spnutils with no narrowing, nx run-many, tests/run.mjs or scripts/test-all.mjs, unless a proving run is in progress, a proof run among them",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -3515,7 +3515,7 @@
                     {
                       "text": "Be refused a raw plugin install",
                       "id": "MKT.HOOKS.126",
-                      "description": "Plugin-sync refuses claude plugin install, update and marketplace update, and names spnutils workspace agent-sync; agent-sync and listing plugins pass (RULE.DEVEX.AGENT.034 · MUST)",
+                      "description": "Plugin-sync refuses claude plugin install, update and marketplace update, and names spnutils workspace agent-sync; agent-sync and listing plugins pass",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -3621,7 +3621,7 @@
                     {
                       "text": "Be refused an approach page or preview that breaks its template",
                       "id": "MKT.HOOKS.130",
-                      "description": "Doc-check refuses a page holding a {{ slot or template comment, a section its template lacks, or a table in Overview (RULE.DEVEX.WORKSPACE.228 · MUST, RULE.DEVEX.WORKSPACE.238 · MUST)",
+                      "description": "Doc-check refuses a page holding a {{ slot or template comment, a section its template lacks, or a table in Overview",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -3727,7 +3727,7 @@
                     {
                       "text": "Be refused an old name kept beside the new one",
                       "id": "MKT.HOOKS.132",
-                      "description": "Comment-check refuses export const  = , export {  as  } and a @deprecated tag; a constant built from a call is not an alias (RULE.DEVEX.WORKSPACE.142 · MUST)",
+                      "description": "Comment-check refuses export const  = , export {  as  } and a @deprecated tag; a constant built from a call is not an alias",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -3780,7 +3780,7 @@
                     {
                       "text": "Be refused history words on a page",
                       "id": "MKT.HOOKS.133",
-                      "description": "No-history refuses \"formerly\", \"renamed from\", \"moved from\", \"replaced by\" and \"legacy\" in .md and .html under docs/, refs/ and a workstream's pages (RULE.DEVEX.WORKSPACE.247 · MUST)",
+                      "description": "No-history refuses \"formerly\", \"renamed from\", \"moved from\", \"replaced by\" and \"legacy\" in .md and .html under docs/, refs/ and a workstream's pages",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -4088,7 +4088,7 @@
                     {
                       "text": "Be refused a hand edit of the book's template copy",
                       "id": "MKT.HOOKS.139",
-                      "description": "Restates-first refuses a Write or Edit under the plugin's template copy and names the book's template and spn-devex restates files write; a Read and another ref pass (RULE.DEVEX.WORKSPACE.229 · MUST)",
+                      "description": "Restates-first refuses a Write or Edit under the plugin's template copy and names the book's template and spn-devex restates files write; a Read and another ref pass",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -4141,7 +4141,7 @@
                     {
                       "text": "Be refused a hand edit of spn-surface's spec copy or its language list",
                       "id": "MKT.HOOKS.140",
-                      "description": "Restates-first refuses a Write or Edit under plugin-spn-surface/src/refs/specs/surface/ naming the book's docs/specs/surface/ and the plugins build, and one to plugin-spn-surface/src/languages.json naming scripts/surface-languages.json; the source list passes (RULE.SUPPORT.SURFACE.601, 640 · MUST)",
+                      "description": "Restates-first refuses a Write or Edit under plugin-spn-surface/src/refs/specs/surface/ naming the book's docs/specs/surface/ and the plugins build, and one to plugin-spn-surface/src/languages.json naming scripts/surface-languages.json; the source list passes (MUST)",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -4194,7 +4194,7 @@
                     {
                       "text": "Be refused a report nobody asked for",
                       "id": "MKT.HOOKS.140",
-                      "description": "Report-asked refuses a write under docs/artifacts/reports/ when no prompt of the window asks for a report; a tool result that says report is not a prompt (RULE.DEVEX.WORKSPACE.212 · MUST)",
+                      "description": "Report-asked refuses a write under docs/artifacts/reports/ when no prompt of the window asks for a report; a tool result that says report is not a prompt",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -5416,7 +5416,7 @@
                     {
                       "text": "Never hear about another workstream's cards",
                       "id": "MKT.HOOKS.318",
-                      "description": "Cards sends back another workstream's card, by number or in words, even with its workstream named, and either on the open: line (RULE.DEVEX.WORKSPACE.197 · MUST)",
+                      "description": "Cards sends back another workstream's card, by number or in words, even with its workstream named, and either on the open: line",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -5565,7 +5565,7 @@
                     {
                       "text": "Have the turns go to the change",
                       "id": "MKT.HOOKS.321",
-                      "description": "A turn's calls are split into change, proof, managing, refusals and waiting from the telemetry, the split is printed at each landing and at the close, and workstream sheet check prints the session start's size against its ceiling and the tool-call hook's added time, before and projected after (RULE.DEVEX.WORKSPACE.477 · MUST)",
+                      "description": "A turn's calls are split into change, proof, managing, refusals and waiting from the telemetry, the split is printed at each landing and at the close, and workstream sheet check prints the session start's size against its ceiling and the tool-call hook's added time, before and projected after",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -5613,7 +5613,7 @@
                     {
                       "text": "Never be sent to a step that cannot run",
                       "id": "MKT.HOOKS.322",
-                      "description": "A part or a row that waits on a release of another repository, a sign-in or another window's hold reads waiting on, with what it waits on, in the turn-end note and the session start, and is never named as the next step or the Go line; while a go runs an arc, only the go's next step is named (RULE.DEVEX.WORKSPACE.469 · MUST)",
+                      "description": "A part or a row that waits on a release of another repository, a sign-in or another window's hold reads waiting on, with what it waits on, in the turn-end note and the session start, and is never named as the next step or the Go line; while a go runs an arc, only the go's next step is named",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -5666,7 +5666,7 @@
                     {
                       "text": "Have an answer settle in one move",
                       "id": "MKT.HOOKS.323",
-                      "description": "Question answer records the answer, folds it into the arc's What, writes the log line, cites the card in the entries and writes the plan again, and refuses only when an entry it names does not exist, naming every missing one; every workspace command takes one address, 036/N010 or N010 where the window holds one workstream (RULE.DEVEX.WORKSPACE.474 · MUST)",
+                      "description": "Question answer records the answer, folds it into the arc's What, writes the log line, cites the card in the entries and writes the plan again, and refuses only when an entry it names does not exist, naming every missing one; every workspace command takes one address, 036/N010 or N010 where the window holds one workstream",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -5714,7 +5714,7 @@
                     {
                       "text": "Have a refusal say everything at once",
                       "id": "MKT.HOOKS.324",
-                      "description": "A refusal to land, to write a sheet or to write the plan names every fault it finds, and a run of the same tree as a row's last commit lands the row whatever the clock says (RULE.DEVEX.WORKSPACE.476 · MUST)",
+                      "description": "A refusal to land, to write a sheet or to write the plan names every fault it finds, and a run of the same tree as a row's last commit lands the row whatever the clock says",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -5767,7 +5767,7 @@
                     {
                       "text": "Not be refused common commands for their shape",
                       "id": "MKT.HOOKS.325",
-                      "description": "A cd  before an allowed command, a read-only pipe and a join of allowed reads pass command-shape with no hint and no denial, and a Read of a file over 20 KB passes with a one-line note that names its size and the ranged form (RULE.DEVEX.AGENT.163 · GUIDE, RULE.DEVEX.AGENT.106 · MUST)",
+                      "description": "A cd  before an allowed command, a read-only pipe and a join of allowed reads pass command-shape with no hint and no denial, and a Read of a file over 20 KB passes with a one-line note that names its size and the ranged form",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -5815,7 +5815,7 @@
                     {
                       "text": "Have every new window greet me with the whole welcome",
                       "id": "MKT.HOOKS.326",
-                      "description": "A window started or cleared opens on the whole welcome and then the status line, and a compaction or a resume carries on with none (RULE.DEVEX.AGENT.164 · MUST)",
+                      "description": "A window started or cleared opens on the whole welcome and then the status line, and a compaction or a resume carries on with none",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -5911,7 +5911,7 @@
                     {
                       "text": "Find the check that sends the agent where it cannot go",
                       "id": "MKT.HOOKS.341",
-                      "description": "Debug hooks show prints each check's send-backs per 100 replies or calls and how many went unanswered, by the check's kind, and names those with more than half unanswered (RULE.DEVEX.WORKSPACE.480)",
+                      "description": "Debug hooks show prints each check's send-backs per 100 replies or calls and how many went unanswered, by the check's kind, and names those with more than half unanswered",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -6166,7 +6166,7 @@
                     {
                       "text": "See which workstream each card belongs to",
                       "id": "MKT.HOOKS.363",
-                      "description": "With two workstreams bound, the handover's open line and Needs you name each card with its workstream (RULE.DEVEX.WORKSPACE.197 · MUST, RULE.DEVEX.WORKSPACE.189 · MUST)",
+                      "description": "With two workstreams bound, the handover's open line and Needs you name each card with its workstream",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -6219,7 +6219,7 @@
                     {
                       "text": "Always get a changed handover whole",
                       "id": "MKT.HOOKS.364",
-                      "description": "A reply that sends part of a handover block — two or more of its lines in a fence once the work has moved, or a line to swap in said in prose — is sent back for the whole block (RULE.DEVEX.WORKSPACE.393 · MUST)",
+                      "description": "A reply that sends part of a handover block — two or more of its lines in a fence once the work has moved, or a line to swap in said in prose — is sent back for the whole block",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -6272,7 +6272,7 @@
                     {
                       "text": "Be refused a write that lands in a closed workstream, a plugin cache or the tool's home folder",
                       "id": "MKT.HOOKS.381",
-                      "description": "Kept-paths refuses a Write or Edit to a file under workstreams/closed/, a plugin's cache or mutable state, the tool's home folder, a settings allow rule not taken from the plugins' declaration, or a new spn:generated block kind, and names the path or command to use instead (RULE.DEVEX.WORKSPACE.261 · MUST, RULE.DEVEX.UTILS.075 · MUST)",
+                      "description": "Kept-paths refuses a Write or Edit to a file under workstreams/closed/, a plugin's cache or mutable state, the tool's home folder, a settings allow rule not taken from the plugins' declaration, or a new spn:generated block kind, and names the path or command to use instead",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -6325,7 +6325,7 @@
                     {
                       "text": "Be refused a sweeping add, a pathless commit, a stash, or a push from .spndevex",
                       "id": "MKT.HOOKS.382",
-                      "description": "Commit-by-path judges a command on its parsed parts and not on its line: it refuses git add -A, git add ., a git commit that names no path, a git stash, and a git push or git remote add inside .spndevex, and names git commit  -m as the form (RULE.DEVEX.WORKSPACE.314 · MUST, RULE.DEVEX.WORKSPACE.213 · GUIDE)",
+                      "description": "Commit-by-path judges a command on its parsed parts and not on its line: it refuses git add -A, git add ., a git commit that names no path, a git stash, and a git push or git remote add inside .spndevex, and names git commit  -m as the form",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -6426,7 +6426,7 @@
                     {
                       "text": "Be refused a commit that carries a chapter without its construct page",
                       "id": "MKT.HOOKS.384",
-                      "description": "Commit-staged refuses a git commit that carries a book chapter without its construct page, and names spn-devex docs page write; a staged check whose data file is not staged is noted, and the commit goes on (RULE.DEVEX.WORKSPACE.204 · MUST)",
+                      "description": "Commit-staged refuses a git commit that carries a book chapter without its construct page, and names spn-devex docs page write; a staged check whose data file is not staged is noted, and the commit goes on",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -6479,7 +6479,7 @@
                     {
                       "text": "Be refused a helper launched with a model its order does not name, or as a fork",
                       "id": "MKT.HOOKS.385",
-                      "description": "Agent-model lets a launch that sets no model take its agent file's model, else sonnet, refuses one whose model differs from the model: line of the order it points at, and refuses a fork, naming the order's own value (RULE.DEVEX.AGENT.104 · MUST)",
+                      "description": "Agent-model lets a launch that sets no model take its agent file's model, else sonnet, refuses one whose model differs from the model: line of the order it points at, and refuses a fork, naming the order's own value",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -6532,7 +6532,7 @@
                     {
                       "text": "Be told where a lesson belongs when it is written to memory",
                       "id": "MKT.HOOKS.386",
-                      "description": "Memory-lesson notes a Write to the memory folder in a turn that touched no book or plugin file, and names the chapter or plugin that should hold the rule; the write goes on (RULE.DEVEX.UTILS.019 · MUST)",
+                      "description": "Memory-lesson notes a Write to the memory folder in a turn that touched no book or plugin file, and names the chapter or plugin that should hold the rule; the write goes on",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -6585,7 +6585,7 @@
                     {
                       "text": "Be refused a workstream folder made without the developer's yes, or under the wrong number",
                       "id": "MKT.HOOKS.387",
-                      "description": "Workstream-open refuses a mkdir under workstreams/ for a new workstream when no prompt of the window gave the yes, or when the number is not the next free one spnutils workspace status reports, and names that number (RULE.DEVEX.WORKSPACE.243 · MUST, RULE.DEVEX.WORKSPACE.308 · MUST)",
+                      "description": "Workstream-open refuses a mkdir under workstreams/ for a new workstream when no prompt of the window gave the yes, or when the number is not the next free one spnutils workspace status reports, and names that number",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -6638,7 +6638,7 @@
                     {
                       "text": "Be refused an edit to an estate declaration that no answered card names",
                       "id": "MKT.HOOKS.388",
-                      "description": "Estate-card-first refuses a Write or Edit to an estate declaration or blueprint input when no answered card of the window's workstream names the change, and names the card to raise (RULE.DEVEX.WORKSPACE.239 · MUST)",
+                      "description": "Estate-card-first refuses a Write or Edit to an estate declaration or blueprint input when no answered card of the window's workstream names the change, and names the card to raise",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -6744,7 +6744,7 @@
                     {
                       "text": "Be refused a publish outside the release, and a seat value printed to the log",
                       "id": "MKT.HOOKS.390",
-                      "description": "Publish-lockstep refuses npm publish and pnpm publish in a repository that has a release command and names that command (RULE.DEVEX.AGENT.109 · MUST, RULE.DEVEX.AGENT.110 · MUST); seat-print refuses a command that would print a value from the seat file and names the key to read by name",
+                      "description": "Publish-lockstep refuses npm publish and pnpm publish in a repository that has a release command and names that command; seat-print refuses a command that would print a value from the seat file and names the key to read by name",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -6797,7 +6797,7 @@
                     {
                       "text": "Settle a card whose answer changes no file",
                       "id": "MKT.HOOKS.402",
-                      "description": "Question answer … --entries none records that the answer changes no repository file, question cite  --entries E7,E9|none does the same for a card answered earlier and writes the plan again, and sheet check names an answered card only when no entry cites it and its answer does not record none; cite refuses an open card and every entry the sheet does not hold (RULE.DEVEX.WORKSPACE.474 · MUST)",
+                      "description": "Question answer … --entries none records that the answer changes no repository file, question cite  --entries E7,E9|none does the same for a card answered earlier and writes the plan again, and sheet check names an answered card only when no entry cites it and its answer does not record none; cite refuses an open card and every entry the sheet does not hold",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -7570,7 +7570,7 @@
                     {
                       "text": "Push a node that owes a tier and carries no case of it yet",
                       "id": "MKT.HOOKS.501",
-                      "description": "A whole run stamped on exactly the pushed content that ran no case passes with a warning naming the node and the tier when the node's tests// folder at HEAD holds no case file, since proof not yet written is a warning and never an error (RULE.SUPPORT.APPS.114 · MUST), and is refused as before when the folder holds one — proven in tests/unit/scripts/checks/t-push-tiers.mjs",
+                      "description": "A whole run stamped on exactly the pushed content that ran no case passes with a warning naming the node and the tier when the node's tests// folder at HEAD holds no case file, since proof not yet written is a warning and never an error, and is refused as before when the folder holds one — proven in tests/unit/scripts/checks/t-push-tiers.mjs",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -7921,7 +7921,7 @@
                     {
                       "text": "Have a surface page preview held to its template",
                       "id": "MKT.HOOKS.522",
-                      "description": "Docs check lets through a page whose spn:doc variant is surface-page-preview when it holds the bar with the width, mode and Notes switches and a frame over its copy, and refuses one that keeps a template slot, frames another site, or holds words of its own beside the bar and the frame (RULE.DEVEX.WORKSPACE.535)",
+                      "description": "Docs check lets through a page whose spn:doc variant is surface-page-preview when it holds the bar with the width, mode and Notes switches and a frame over its copy, and refuses one that keeps a template slot, frames another site, or holds words of its own beside the bar and the frame",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -7974,7 +7974,7 @@
                     {
                       "text": "Have a surface page preview never counted as an arc's second preview",
                       "id": "MKT.HOOKS.523",
-                      "description": "The state check names a second preview.html in an arc's notes, and lets through one whose spn:doc variant is surface-page-preview (RULE.DEVEX.WORKSPACE.534)",
+                      "description": "The state check names a second preview.html in an arc's notes, and lets through one whose spn:doc variant is surface-page-preview",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -8027,7 +8027,7 @@
                     {
                       "text": "Be told that a figure on a produced page is drawn by hand",
                       "id": "MKT.HOOKS.524",
-                      "description": "Docs check names an svg.sds-drawing or sds-skeleton figure, or a marker-end arrowhead, on a produced page, a saved preview at a turn's end and a seat file, and says to draw it from a spec with docs figure draw; a figure the drawer drew, a sample marked data-dl-legend, a fenced example and a page of a closed workstream pass (RULE.DEVEX.WORKSPACE.523)",
+                      "description": "Docs check names an svg.sds-drawing or sds-skeleton figure, or a marker-end arrowhead, on a produced page, a saved preview at a turn's end and a seat file, and says to draw it from a spec with docs figure draw; a figure the drawer drew, a sample marked data-dl-legend, a fenced example and a page of a closed workstream pass",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -8133,7 +8133,7 @@
                     {
                       "text": "Be offered a new window once, at the first clean point of a window that opened on a compaction summary",
                       "id": "MKT.HOOKS.526",
-                      "description": "While PRESENT, a transcript with a user entry marked isCompactSummary gets the one-line offer at its first clean point whatever its size, and the window's note records it said; it is not said again, nor while a row runs or a helper is out, nor while WATCHING or AWAY, nor after stay (RULE.DEVEX.AGENT.182)",
+                      "description": "While PRESENT, a transcript with a user entry marked isCompactSummary gets the one-line offer at its first clean point whatever its size, and the window's note records it said; it is not said again, nor while a row runs or a helper is out, nor while WATCHING or AWAY, nor after stay",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -8229,7 +8229,7 @@
                     {
                       "text": "Be told when a page shows a command the command line does not accept",
                       "id": "MKT.HOOKS.528",
-                      "description": "Docs check names a sh fence line or a \"Try it:\" command whose command the plugins' command tables do not hold, and names the closest current form, as a SOFT finding (RULE.DEVEX.WORKSPACE.557)",
+                      "description": "Docs check names a sh fence line or a \"Try it:\" command whose command the plugins' command tables do not hold, and names the closest current form, as a SOFT finding",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -8277,7 +8277,7 @@
                     {
                       "text": "Be refused a page that starts from no template",
                       "id": "MKT.HOOKS.529",
-                      "description": "Docs check names an HTML page of the pocket, or of an arc's own notes, that holds no template frame, and names the page template; a sample and a view of the work are left alone (RULE.DEVEX.WORKSPACE.554)",
+                      "description": "Docs check names an HTML page of the pocket, or of an arc's own notes, that holds no template frame, and names the page template; a sample and a view of the work are left alone",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -10016,7 +10016,7 @@
                     {
                       "text": "Get a closing message right after a close",
                       "id": "MKT.HOOKS.406",
-                      "description": "A turn whose tool results hold a workstream close's success text is sent back unless its reply carries the # 🚀 heading, What we delivered, What we learned, Thank you 👍 and the word retired; the message names each missing piece and RULE.DEVEX.WORKSPACE.206",
+                      "description": "A turn whose tool results hold a workstream close's success text is sent back unless its reply carries the # 🚀 heading, What we delivered, What we learned, Thank you 👍 and the word retired; the message names each missing piece and",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -10117,7 +10117,7 @@
                     {
                       "text": "Meet one spelling for a question and a suggestion",
                       "id": "MKT.HOOKS.408",
-                      "description": "A reply that names a card as a lowercase q or s in its prose is sent back, naming each one once with its capital form and RULE.DEVEX.WORKSPACE.486",
+                      "description": "A reply that names a card as a lowercase q or s in its prose is sent back, naming each one once with its capital form and",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -10314,7 +10314,7 @@
                     {
                       "text": "Be told when an open page has no Plan section",
                       "id": "MKT.HOOKS.412",
-                      "description": "Doc-check names an open or backlog approach page with no Plan section after How, including one that still ends How in an older Cycles subsection, and the order Why, What, How, Plan, Open, Deferred (RULE.DEVEX.WORKSPACE.487)",
+                      "description": "Doc-check names an open or backlog approach page with no Plan section after How, including one that still ends How in an older Cycles subsection, and the order Why, What, How, Plan, Open, Deferred",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -10415,7 +10415,7 @@
                     {
                       "text": "Have a panel's verdict recorded when the panel stops, or at the next turn end",
                       "id": "MKT.HOOKS.439",
-                      "description": "The stop of the review panel (known by the payload's agent_type, else the agentType in the meta file beside its transcript) writes one PANEL row, v 1, event SubagentStop, with the head, its lens (the first one its prompt names) and its verdict (the first line of the first reply of the panel that opens with one, or of the report it hands back; Pass with advice and PASS_WITH_ADVICE are one verdict); a verdict not written at the stop is written at the next turn end from the finished transcript; the workstream, arc and part come from its prompt, else the main window's carried tags (RULE.DEVEX.WORKSPACE.485)",
+                      "description": "The stop of the review panel (known by the payload's agent_type, else the agentType in the meta file beside its transcript) writes one PANEL row, v 1, event SubagentStop, with the head, its lens (the first one its prompt names) and its verdict (the first line of the first reply of the panel that opens with one, or of the report it hands back; Pass with advice and PASS_WITH_ADVICE are one verdict); a verdict not written at the stop is written at the next turn end from the finished transcript; the workstream, arc and part come from its prompt, else the main window's carried tags",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -10516,7 +10516,7 @@
                     {
                       "text": "Be told when a long What has no figure and no reason",
                       "id": "MKT.HOOKS.441",
-                      "description": "Doc-check names an open or backlog approach page whose What runs past 6,000 characters of text and holds no figure, no svg and no no figure: comment, citing RULE.DEVEX.WORKSPACE.497; a long What with a figure or the reason line, a short What and a page in a closed workstream pass",
+                      "description": "Doc-check names an open or backlog approach page whose What runs past 6,000 characters of text and holds no figure, no svg and no no figure: comment, citing a long What with a figure or the reason line, a short What and a page in a closed workstream pass",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -11271,7 +11271,7 @@
                     {
                       "text": "Never find the coordinator idle while a run goes and work is open",
                       "id": "MKT.HOOKS.490",
-                      "description": "A reply whose last paragraph waits on a run (when it finishes, once the suite ends, the notice), while a background shell the window started has no completion notice yet, is sent back with the work a run does not lock and RULE.DEVEX.WORKSPACE.499, and it is said while a row runs",
+                      "description": "A reply whose last paragraph waits on a run (when it finishes, once the suite ends, the notice), while a background shell the window started has no completion notice yet, is sent back with the work a run does not lock and, and it is said while a row runs",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -12607,7 +12607,7 @@
                     {
                       "text": "Be told when a book page cites one of this workspace's own workstreams",
                       "id": "MKT.HOOKS.401",
-                      "description": "Doc-check flags a book page that cites the id of a workstream of this workspace, and passes an approach page and a partner's own Q3 (RULE.DEVEX.WORKSPACE.484 · MUST)",
+                      "description": "Doc-check flags a book page that cites the id of a workstream of this workspace, and passes an approach page and a partner's own Q3",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -12978,7 +12978,7 @@
                     {
                       "text": "Be told when a passage wants a figure, or its figure does not match",
                       "id": "MKT.HOOKS.530",
-                      "description": "Docs check says a learner would see a passage that walks through three or more steps, relations, states or layers faster as a figure, naming its kind, and names a figure box its section's prose does not name, as SOFT findings (RULE.DEVEX.WORKSPACE.548)",
+                      "description": "Docs check says a learner would see a passage that walks through three or more steps, relations, states or layers faster as a figure, naming its kind, and names a figure box its section's prose does not name, as SOFT findings",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -13026,7 +13026,7 @@
                     {
                       "text": "Be refused a public page that reaches into private or to a seat file",
                       "id": "MKT.HOOKS.531",
-                      "description": "Docs check names a link on a page under public/ that resolves into private/ or ends .md, and leaves a private page's links into public alone (RULE.DEVEX.WORKSPACE.555, .556)",
+                      "description": "Docs check names a link on a page under public/ that resolves into private/ or ends.md, and leaves a private page's links into public alone (,.556)",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -13074,7 +13074,7 @@
                     {
                       "text": "Have the block and figure hints on what I write",
                       "id": "MKT.HOOKS.532",
-                      "description": "The doc-check hook, on a Write or an Edit of a seat file or a page, also runs the block hints (a table that reads as a catalog, conditions as cards, long items, a bare tree), the figure hints, the shown-command check and, for a whole page, the template check, and stays advisory (RULE.DEVEX.WORKSPACE.548, .554, .557)",
+                      "description": "The doc-check hook, on a Write or an Edit of a seat file or a page, also runs the block hints (a table that reads as a catalog, conditions as cards, long items, a bare tree), the figure hints, the shown-command check and, for a whole page, the template check, and stays advisory (,.554,.557)",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -13629,7 +13629,7 @@
                     {
                       "text": "Have every proposal in chat recorded",
                       "id": "MKT.HOOKS.427",
-                      "description": "A turn-end check sends back a reply that sets out lettered options (a table, or a list of A. / B. / bold-letter lines) and names no Q or S that holds a record in the window's workstream (RULE.DEVEX.WORKSPACE.493)",
+                      "description": "A turn-end check sends back a reply that sets out lettered options (a table, or a list of A. / B. / bold-letter lines) and names no Q or S that holds a record in the window's workstream",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -13682,7 +13682,7 @@
                     {
                       "text": "Have a handover carry its state",
                       "id": "MKT.HOOKS.438",
-                      "description": "The turn-end handover check holds nine labels in the book's order, state: between pins: and live now:; a block without state: is sent back naming it, and the template's own block, filled in, passes (RULE.DEVEX.WORKSPACE.394)",
+                      "description": "The turn-end handover check holds nine labels in the book's order, state: between pins: and live now:; a block without state: is sent back naming it, and the template's own block, filled in, passes",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -13787,7 +13787,7 @@
                     {
                       "text": "Run an after-close batch's whole suite after a close",
                       "id": "MKT.HOOKS.437",
-                      "description": "The whole-suite check lets a run through when its name is after-close-- and workstream  is closed and holds a suggestion that reads decided, and refuses the same name for an open workstream, a closed one with no decided suggestion, and a name of another shape; the push check counts the stamped run as a full run's (RULE.DEVEX.WORKSPACE.496)",
+                      "description": "The whole-suite check lets a run through when its name is after-close-- and workstream  is closed and holds a suggestion that reads decided, and refuses the same name for an open workstream, a closed one with no decided suggestion, and a name of another shape; the push check counts the stamped run as a full run's",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -15933,7 +15933,7 @@
         "size": "MD",
         "items": [
           {
-            "title": "Engineering leader · 184 promises",
+            "title": "Engineering leader · 185 promises",
             "isOpen": true,
             "facts": [
               {
@@ -15941,8 +15941,8 @@
                 "label": "Proven",
                 "labelDisplay": "SHOWN",
                 "value": 0,
-                "max": 184,
-                "text": "0/184",
+                "max": 185,
+                "text": "0/185",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -16191,6 +16191,54 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.SCRIPTS.71"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Ask how much of an estate repository or a marketplace is written, built and proved",
+                      "id": "MKT.SCRIPTS.744",
+                      "description": "Coverage measure and behaviours coverage count each package that declares itself in its world's own manifest: an estate package by its spinfrapkg.json and a plugin by its src/.claude-plugin/plugin.json, as an application's package by its spkind.json; a folder that declares nothing is no package",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.744"
                         }
                       ],
                       "facts": [],
@@ -17448,7 +17496,7 @@
                     {
                       "text": "Have a go's first plan wait for a panel",
                       "id": "MKT.SCRIPTS.389",
-                      "description": "Go write refuses an arc's first plan until a panel's verdict that is not blocked is on record for the lead arc, names spn-devex:spn-panel and RULE.DEVEX.WORKSPACE.485, never refuses deriving an existing plan again, and with recording off prints one note and writes the plan",
+                      "description": "Go write refuses an arc's first plan until a panel's verdict that is not blocked is on record for the lead arc, names spn-devex:spn-panel and, never refuses deriving an existing plan again, and with recording off prints one note and writes the plan",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -17842,7 +17890,7 @@
                     {
                       "text": "Be stopped from closing a workstream whose page has no closing block",
                       "id": "MKT.SCRIPTS.398",
-                      "description": "Workstream close refuses, before it stamps, raises or moves anything, an approach page without what was delivered, what was learned and Thank you, names the shape closed pages carry and RULE.DEVEX.WORKSPACE.206, and says nothing was changed",
+                      "description": "Workstream close refuses, before it stamps, raises or moves anything, an approach page without what was delivered, what was learned and Thank you, names the shape closed pages carry and, and says nothing was changed",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -18241,7 +18289,7 @@
                     {
                       "text": "Not close a workstream with a suggestion nobody decided",
                       "id": "MKT.SCRIPTS.406",
-                      "description": "Workstream close refuses, before it stamps or moves anything, while any suggestion reads raised or shaped, naming each as S with its title cut to about 60 characters, and says nothing was changed; the retrospective's own suggestions are not held against the close (RULE.DEVEX.WORKSPACE.489)",
+                      "description": "Workstream close refuses, before it stamps or moves anything, while any suggestion reads raised or shaped, naming each as S with its title cut to about 60 characters, and says nothing was changed; the retrospective's own suggestions are not held against the close",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -18880,7 +18928,7 @@
                     {
                       "text": "Have the figure of a What decided as it is written",
                       "id": "MKT.SCRIPTS.438",
-                      "description": "The ideate skill's step that writes the What, and the execute skill's step that rewrites the page, each carry one line to decide the figure or the no-figure reason (RULE.DEVEX.WORKSPACE.497)",
+                      "description": "The ideate skill's step that writes the What, and the execute skill's step that rewrites the page, each carry one line to decide the figure or the no-figure reason",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -24697,7 +24745,7 @@
                     {
                       "text": "Have a go leave app themes alone when a design language changes",
                       "id": "MKT.SCRIPTS.614",
-                      "description": "Workstream go write adds no part that checks an app's theme for a design-language change: the language holds no theme value, and each app's src/spn.surface.json is its own (RULE.SUPPORT.SURFACE.576)",
+                      "description": "Workstream go write adds no part that checks an app's theme for a design-language change: the language holds no theme value, and each app's src/spn.surface.json is its own",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -28214,7 +28262,7 @@
                     {
                       "text": "Have docs figure check name a figure drawn by hand",
                       "id": "MKT.SCRIPTS.616",
-                      "description": "Docs figure check names an sds-drawing figure whatever its geometry, and an arrowhead (marker-end), says to draw it from a spec, and exits 1; a sample marked data-dl-legend is not named (RULE.DEVEX.WORKSPACE.523)",
+                      "description": "Docs figure check names an sds-drawing figure whatever its geometry, and an arrowhead (marker-end), says to draw it from a spec, and exits 1; a sample marked data-dl-legend is not named",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -28618,7 +28666,7 @@
                     {
                       "text": "Read a seat file one unit at a time for a block pass",
                       "id": "MKT.SCRIPTS.634",
-                      "description": "Docs blocks units  prints one unit for each section and subsection, with its heading path, its prose, its tables, lists and fences with their line numbers, and the hints the writer's checks raise for it, including a passage that calls for a figure and a figure that does not match (RULE.DEVEX.WORKSPACE.548, .558); --json prints the same as data",
+                      "description": "Docs blocks units prints one unit for each section and subsection, with its heading path, its prose, its tables, lists and fences with their line numbers, and the hints the writer's checks raise for it, including a passage that calls for a figure and a figure that does not match (,.558); --json prints the same as data",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -28666,7 +28714,7 @@
                     {
                       "text": "Have a pocket in two halves, and an earlier pocket left where it is",
                       "id": "MKT.SCRIPTS.635",
-                      "description": "The path functions and the page writer put a construct page and an overview under public/docs/, a guide under public/guides/, a report under private/reports/ and a design language's samples home under public/surface//; a pocket that still holds docs/, guides/ or reports/ directly keeps writing there; a seat link from a public page becomes the built page's link, or the file's address on github.com read from the git remote (RULE.DEVEX.WORKSPACE.221, .555)",
+                      "description": "The path functions and the page writer put a construct page and an overview under public/docs/, a guide under public/guides/, a report under private/reports/ and a design language's samples home under public/surface//; a pocket that still holds docs/, guides/ or reports/ directly keeps writing there; a seat link from a public page becomes the built page's link, or the file's address on github.com read from the git remote (,.555)",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -28714,7 +28762,7 @@
                     {
                       "text": "Have one index page for each half of the pocket",
                       "id": "MKT.SCRIPTS.636",
-                      "description": "Docs index write writes public/index.html listing Docs, Guides and Surface (a samples home, never the samples behind it) and private/index.html listing Reports, and keeps writing the one index in the pocket where the earlier layout stands, saying so in one line (RULE.DEVEX.WORKSPACE.221, .550)",
+                      "description": "Docs index write writes public/index.html listing Docs, Guides and Surface (a samples home, never the samples behind it) and private/index.html listing Reports, and keeps writing the one index in the pocket where the earlier layout stands, saying so in one line (,.550)",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -29751,7 +29799,7 @@
                     {
                       "text": "Land a code or proving row only on a run, in every arc",
                       "id": "MKT.SCRIPTS.232",
-                      "description": "Workstream row state … landed refuses a code or proving row with no run behind it, in every arc, naming the run to pass with --run (RULE.DEVEX.WORKSPACE.328 · MUST)",
+                      "description": "Workstream row state … landed refuses a code or proving row with no run behind it, in every arc, naming the run to pass with --run",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -31423,7 +31471,7 @@
                     {
                       "text": "Be refused a landed plugin row until the plugin versions agree",
                       "id": "MKT.SCRIPTS.382",
-                      "description": "Plugin-landed refuses workstream row state … landed for a row that changes a plugin (a path it names under packages/plugin-…/, or no path at all, as a release) until the four plugin versions and installed_plugins.json agree, and names the version that differs and spnutils workspace agent-sync (RULE.DEVEX.AGENT.110 · MUST)",
+                      "description": "Plugin-landed refuses workstream row state … landed for a row that changes a plugin (a path it names under packages/plugin-…/, or no path at all, as a release) until the four plugin versions and installed_plugins.json agree, and names the version that differs and spnutils workspace agent-sync",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -31968,7 +32016,7 @@
             ]
           },
           {
-            "title": "Quality engineer · 41 promises",
+            "title": "Quality engineer · 42 promises",
             "isOpen": false,
             "facts": [
               {
@@ -31976,8 +32024,8 @@
                 "label": "Proven",
                 "labelDisplay": "SHOWN",
                 "value": 0,
-                "max": 41,
-                "text": "0/41",
+                "max": 42,
+                "text": "0/42",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -33018,12 +33066,60 @@
                     {
                       "text": "Bring the measured numbers of a repository current without editing a page",
                       "id": "MKT.SCRIPTS.81",
-                      "description": "Report refresh write [--repo] runs from the workspace only. It reads the product map from each product page's ## Realized by table. It measures each repository at its default-branch head through a detached temporary git worktree, then removes it. It appends one run line (SPDevExReportRun) for each family to content/docs/data/devex/runs//DVX..jsonl, and one audit line to audit.jsonl. Files are append-only, and no page is edited. A metric the catalogue lacks goes to skipped and is never written as a row",
+                      "description": "Report refresh write [--repo] runs from the workspace only. It reads the product map from each product page's ## Realized by table. It measures each repository at its default-branch head through a detached temporary git worktree, then removes it. It appends one run line (SPArtifactReportRun) for each family to content/docs/data/devex/runs//DVX..jsonl, and one audit line to audit.jsonl. Files are append-only, and no page is edited. A metric the catalogue lacks goes to skipped and is never written as a row",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.SCRIPTS.81"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Read a report page whose tables, totals and records all come from the run line",
+                      "id": "MKT.SCRIPTS.745",
+                      "description": "A tests or coverage line from report refresh holds its source, a row for each member of each table by TIER, DOMAIN or NODE with labels naming it and the table's own TOTAL, and a record for each gap with its gap, state, where, facts, groups and reasons; a FAILED row's record comes first and grades POOR",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.745"
                         }
                       ],
                       "facts": [],
@@ -34123,7 +34219,7 @@
                     {
                       "text": "Have the plugin's templates built from the book",
                       "id": "MKT.SCRIPTS.407",
-                      "description": "With a book beside the checkout, every template of the book's templates folder is in the plugin's copy byte for byte, and the folder's own index.md stays in the book; the build copies them, subfolders kept, reports a file only the plugin holds without deleting it, and with no book keeps the copy and says so (RULE.DEVEX.WORKSPACE.490)",
+                      "description": "With a book beside the checkout, every template of the book's templates folder is in the plugin's copy byte for byte, and the folder's own index.md stays in the book; the build copies them, subfolders kept, reports a file only the plugin holds without deleting it, and with no book keeps the copy and says so",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -34219,7 +34315,7 @@
                     {
                       "text": "Have every new card carry what a proposal starts from",
                       "id": "MKT.SCRIPTS.421",
-                      "description": "Question raise and suggestion add --file refuse a card that leaves out its nearest construct, signs, others, a leave-it option (or why none), core or periphery, or how each view was made (RULE.DEVEX.WORKSPACE.491)",
+                      "description": "Question raise and suggestion add --file refuse a card that leaves out its nearest construct, signs, others, a leave-it option (or why none), core or periphery, or how each view was made",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -34272,7 +34368,7 @@
                     {
                       "text": "Draft from a construct that exists",
                       "id": "MKT.SCRIPTS.422",
-                      "description": "A new card's nearest construct must be a path that exists, or none, which in the builder's workspace must name the suggestion that fills the gap (RULE.DEVEX.AGENT.168)",
+                      "description": "A new card's nearest construct must be a path that exists, or none, which in the builder's workspace must name the suggestion that fills the gap",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -34325,7 +34421,7 @@
                     {
                       "text": "Have a card's views match its signs",
                       "id": "MKT.SCRIPTS.423",
-                      "description": "The repository sign is added from the paths the What cites; two signs need that many FRESH views, the partner sign one on PARTNER, each with its words file and a panel row on record for its lens, workstream and arc (RULE.DEVEX.WORKSPACE.492)",
+                      "description": "The repository sign is added from the paths the What cites; two signs need that many FRESH views, the partner sign one on PARTNER, each with its words file and a panel row on record for its lens, workstream and arc",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -34474,7 +34570,7 @@
                     {
                       "text": "Give a fresh view the problem first",
                       "id": "MKT.SCRIPTS.426",
-                      "description": "Workstream question brief /Q prints a fresh view's brief from the card's why, what, nearest construct and signs, with no options, ending by saying the proposals come after the view answers; its words go to the arc's notes work folder (RULE.DEVEX.WORKSPACE.492)",
+                      "description": "Workstream question brief /Q prints a fresh view's brief from the card's why, what, nearest construct and signs, with no options, ending by saying the proposals come after the view answers; its words go to the arc's notes work folder",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -34522,7 +34618,7 @@
                     {
                       "text": "Have a helper stop on a name nobody defined",
                       "id": "MKT.SCRIPTS.428",
-                      "description": "A generated brief tells the helper to stop and return needs-you on a name, shape or construct no entry holds, listing it under unnamed:; report write refuses outcome: landed while the report lists one, naming each and saying to raise it (RULE.DEVEX.WORKSPACE.495)",
+                      "description": "A generated brief tells the helper to stop and return needs-you on a name, shape or construct no entry holds, listing it under unnamed:; report write refuses outcome: landed while the report lists one, naming each and saying to raise it",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -34575,7 +34671,7 @@
                     {
                       "text": "Open an arc that holds the overall proposal",
                       "id": "MKT.SCRIPTS.429",
-                      "description": "Arc edit /ideate opens the ideate arc, its address being its kind, and arc edit takes no --kind; workstream open takes no --kind and opens it for you; --proposes, taken on /ideate, names the arcs it proposes as a mixed list of N and follow-ups (RULE.DEVEX.WORKSPACE.494)",
+                      "description": "Arc edit /ideate opens the ideate arc, its address being its kind, and arc edit takes no --kind; workstream open takes no --kind and opens it for you; --proposes, taken on /ideate, names the arcs it proposes as a mixed list of N and follow-ups",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -34719,7 +34815,7 @@
                     {
                       "text": "Hold a release that changes the agent's judgment to fixed cases",
                       "id": "MKT.SCRIPTS.433",
-                      "description": "Release-plugins.mjs prepare runs the proposal cases when the release's diff touches skills/ideate, agents/spn-panel.md or refs/devex/workspace/docs/decision-cards.md, refuses to commit on a failed case, and takes --skip-cases only with a reason that is printed into the release commit (RULE.DEVEX.AGENT.169)",
+                      "description": "Release-plugins.mjs prepare runs the proposal cases when the release's diff touches skills/ideate, agents/spn-panel.md or refs/devex/workspace/docs/decision-cards.md, refuses to commit on a failed case, and takes --skip-cases only with a reason that is printed into the release commit",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -34820,7 +34916,7 @@
                     {
                       "text": "Keep the first three proposal cases",
                       "id": "MKT.SCRIPTS.435",
-                      "description": "Tests/proposal-cases holds the framework-route case for a migration contribution from a service that holds IAM remotely, and the code and docs helper cases that must return needs-you on a name no entry holds (RULE.DEVEX.AGENT.169)",
+                      "description": "Tests/proposal-cases holds the framework-route case for a migration contribution from a service that holds IAM remotely, and the code and docs helper cases that must return needs-you on a name no entry holds",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -36399,7 +36495,7 @@
                     {
                       "text": "Have my idea unfolded in the order my own words lead",
                       "id": "MKT.SCRIPTS.437",
-                      "description": "The ideate and bootstrap skills each carry the seven steps of the day-zero order, in order, citing RULE.DEVEX.FUNCTION.098, and the ideate ref restates them",
+                      "description": "The ideate and bootstrap skills each carry the seven steps of the day-zero order, in order, citing, and the ideate ref restates them",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -36705,7 +36801,7 @@
                     {
                       "text": "Decide the retrospective's suggestions before the close",
                       "id": "MKT.SCRIPTS.432",
-                      "description": "The close raises no retrospective suggestion whose title already exists in the workstream, and refuses while any suggestion, the retrospective's own included, reads raised or shaped; once decided, the next close passes (RULE.DEVEX.WORKSPACE.489)",
+                      "description": "The close raises no retrospective suggestion whose title already exists in the workstream, and refuses while any suggestion, the retrospective's own included, reads raised or shaped; once decided, the next close passes",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -36810,7 +36906,7 @@
                     {
                       "text": "Have a copied running page written into the surface page template",
                       "id": "MKT.SCRIPTS.637",
-                      "description": "Spn-surface page copy writes .html, the surface page template with the copy's markup, with the page's style inlined, in its  and its surface-ds and surface-app-css metas set, and no mode meta or listener (RULE.DEVEX.WORKSPACE.535, .536)",
+                      "description": "Spn-surface page copy writes.html, the surface page template with the copy's markup, with the page's style inlined, in its and its surface-ds and surface-app-css metas set, and no mode meta or listener (,.536)",
                       "titleFacts": [
                         {
                           "mtype": "CODE",

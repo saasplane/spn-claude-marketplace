@@ -252,12 +252,7 @@
               "id": "term-the-stage"
             },
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.AGENT.017"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },
@@ -728,12 +723,7 @@
         "rows": [
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.AGENT.025"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },
@@ -752,8 +742,9 @@
             {
               "textParts": [
                 {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.AGENT.017"
+                  "mtype": "LINK",
+                  "text": "Skills · Terms",
+                  "href": "/surface/skills#terms"
                 }
               ],
               "facts": [],
@@ -772,12 +763,7 @@
           ],
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.FUNCTION.062"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },
@@ -794,12 +780,7 @@
           ],
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.WORKSPACE.118"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },

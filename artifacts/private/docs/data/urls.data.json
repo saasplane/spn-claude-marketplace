@@ -199,6 +199,12 @@
       "file": "pages/purpose/purpose-people.page.json"
     },
     {
+      "path": "/rules",
+      "mtype": "PAGE",
+      "code": "RULES",
+      "file": "pages/rules.page.json"
+    },
+    {
       "path": "/search",
       "mtype": "SEARCH"
     },

@@ -37,7 +37,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "seen": "6b1892980c5a16fe2c3042e9de3eaa28b6164f3c"
+      "seen": "04f926475de172d0c2b675ac30e7954627d009cf"
     }
   ],
   "body": {
@@ -1054,12 +1054,7 @@
         "rows": [
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.UTILS.019"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },
@@ -1076,12 +1071,7 @@
           ],
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.WORKSPACE.118"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },
@@ -1098,12 +1088,7 @@
           ],
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.WORKSPACE.176"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },

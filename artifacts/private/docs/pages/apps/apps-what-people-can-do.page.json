@@ -944,7 +944,7 @@
                     {
                       "text": "Be refused a runtime slot beyond the three the contract names",
                       "id": "MKT.HOOKS.394",
-                      "description": "Runtime-slots refuses an SPApp interface that declares a member beside config, providers and modules, and passes the empty SPServiceApp (RULE.SUPPORT.CORE.001)",
+                      "description": "Runtime-slots refuses an SPApp interface that declares a member beside config, providers and modules, and passes the empty SPServiceApp",
                       "titleFacts": [
                         {
                           "mtype": "CODE",

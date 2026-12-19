@@ -765,7 +765,7 @@
         "rows": [
           [
             {
-              "text": "DEC.CLAUDE_MARKETPLACE.DEVEX.006",
+              "text": "Decision: The plugin manifest is the current description, and",
               "facts": [],
               "blocks": []
             },
@@ -782,12 +782,7 @@
           ],
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.WORKSPACE.176"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },

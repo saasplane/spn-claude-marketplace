@@ -893,12 +893,7 @@
           ],
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.UTILS.019"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },

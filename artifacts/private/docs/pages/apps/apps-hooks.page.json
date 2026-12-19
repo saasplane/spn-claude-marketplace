@@ -510,12 +510,7 @@
         "rows": [
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.WORKSPACE.176"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },
@@ -532,12 +527,7 @@
           ],
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "DEC.DEVEX.FUNCTION.035"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },

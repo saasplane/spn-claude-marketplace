@@ -715,12 +715,7 @@
         "rows": [
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.WORKSPACE.118"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },
@@ -776,7 +771,7 @@
           ],
           [
             {
-              "text": "DEC.CLAUDE_MARKETPLACE.DEVEX.003",
+              "text": "Decision: Four of the eleven core refs carry no",
               "facts": [],
               "blocks": []
             },

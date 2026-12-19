@@ -483,12 +483,7 @@
         "rows": [
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "DEC.DEVEX.FUNCTION.035"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },
