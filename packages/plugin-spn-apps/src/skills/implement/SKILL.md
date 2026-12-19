@@ -70,11 +70,11 @@ Scope reads to what the step needs — the inventory tells you which packages ex
 
 | | Step | What it settles |
 | --- | --- | --- |
-| 1 | `contract` | states, commands, events, validators (`spnutils apps gen-validators`) |
+| 1 | `contract` | states, commands, events, the `@route` tag, the contract package, validators and `openapi.json` (`spnutils apps gen-validators`) |
 | 2 | `service` | the canonical service shape: authz, transactions, cache, queues, audit, repository, migrations |
-| 3 | `entry` | thin controllers, the route grammar, CLI controllers |
+| 3 | `entry` | thin controllers (`@SPAPIRoute`, the plain form, the validate refusals), the route grammar, CLI controllers |
 | 4 | `queue` | listeners, `subscriberId` as a consumption contract, why the handler is ungated, consumer-side idempotency |
-| 5 | `ui` | `MODULE_WEB` plug-in points, hooks, permission gating (full-stack / FE-only) |
+| 5 | `ui` | a module's `<MOD>_WEB_PAGES`, an app's `APP_MOUNTS`, `prepareAppPages`, `prepareAppNav` and `APP_LINKS`, labels as translate calls, links through `getLinkAddress`, hooks, permission gating (full-stack / FE-only) |
 | 6 | `test` | how this stack runs each tier. **Which tier a project owes is `DEVEX_TEST`'s**, and that skill carries the ladder |
 | 7 | `docs` | the doc set closes the change. **The seats, the two voices and the glossary are `refs/devex/workspace/docs/doc-sets.md` in the spn-devex plugin**; this stack's half is `env` — where a key goes in its env files |
 
@@ -135,7 +135,10 @@ The step files are the `server-dev` and `web-dev` lenses worn — they carry the
 | `<MOD>_ENV_KEYS` const, a list of `SPEnvKeyGroup` | `ENV`, each group a section of the module's env file and docs | an ordinary `CONFIG` that lists no key, so the env file and the first-run check cannot name what the module reads |
 | `React.FC<I<X>Props>` or a `props: I<X>Props` parameter | `COMPONENT` | `UTIL` |
 | `use<X>` | `HOOK` | `UTIL` |
-| `@SPAuthorize(<MOD>_AUTHZ.<REF>)` · `@SPAPIRouteCommand('POST', '/path', …)` | the gate and the route on the operation | an operation with no cost and no address |
+| `@SPAuthorize(<MOD>_AUTHZ.<REF>)` · `@SPAPIRoute(…)` | the gate and the route on the operation | an operation with no cost and no address |
+| `@route METHOD /path/{field}` in the JSDoc of a service interface's method | the method's route in its data and in the module's `openapi/openapi.json`; a method with no tag is internal | a method no public address reaches, and a controller that cannot be checked against the contract |
+| `<MOD>_WEB_PAGES` const (`SPWebPages`), its keys the enum `<Mod>PageType` | one `PAGE` entry for each page key (`IAM_WEB_PAGES.PRINCIPAL_LIST`), its `roleMeta` carrying `authz`, `enablements`, `params` and `surface`; an export under `ui/pages` makes no `PAGE` | a page nothing lists: no entry, so no app, menu or Surface site can choose it |
+| `APP_MOUNTS` · `prepareAppPages` · `prepareAppNav` · `APP_LINKS` in an app's files | the app's addresses, menu and links as written, in the app's symbol file | a menu and screens that a tool must copy by hand |
 | `getAnalyticsHandlers(app, module)` · `getRecordHandlers(app, module)` on `<MOD>RuntimeModuleManager` | the sources of figures and the record types the module owns, collected at boot; each returns `[]` where the module has none | a module the analytics and record routes never reach |
 
 **A key the service reads is declared in its group.** A module exports `<MOD>_ENV_KEYS`, a list of `SPEnvKeyGroup`, and reads no key it does not list. Each key is `CONFIG` (read at boot and while the service runs) or `SEED` (written into the database once, by the first-run migration), with its value type, allowed values, default, required and secret flags. A group is `PLAIN` where its keys are read together, and `CASES` where a provider is picked: a type key names the case, and each case adds its own keys. A key the estate publishes is the estate's, and sits in no module's list.
@@ -302,12 +305,11 @@ Three more that decide whether a symbol appears at all:
 - **A container takes its data, or an id it loads by, as props, and never holds a path** (`RULE.SUPPORT.APPS.183` · MUST · skill:spn-apps/implement)
 - **An edit container takes an optional callback that runs after a save. Proposed** (`RULE.SUPPORT.APPS.184` · MUST · skill:spn-apps/implement)
 - **A SaaS Plane container takes data only** (`RULE.SUPPORT.APPS.185` · MUST · skill:spn-apps/implement)
-- **A route is declared once, as data, by the module that owns its page** (`RULE.SUPPORT.APPS.186` · MUST · skill:spn-apps/implement)
-- **A route also says what it needs: the permissions and the enablements a person must hold. Proposed** (`RULE.SUPPORT.APPS.187` · MUST · skill:spn-apps/implement)
-- **An address is built from a route and its values, by one function, and never written as text** (`RULE.SUPPORT.APPS.189` · MUST · skill:spn-apps/implement)
-- **The menu is the app's own list, and an entry names a route by its key** (`RULE.SUPPORT.APPS.190` · MUST · skill:spn-apps/implement)
+- **A web module ships its pages as one typed constant, `<MOD>_WEB_PAGES`, and ships no path, no menu entry and no link builder** (`RULE.SUPPORT.APPS.186` · MUST · skill:spn-apps/implement)
+- **A page says what it needs** (`RULE.SUPPORT.APPS.187` · MUST · skill:spn-apps/implement)
+- **The menu is the app's own list, and an entry names a page by its key** (`RULE.SUPPORT.APPS.190` · MUST · skill:spn-apps/implement)
 - **The entry in view is the one whose address the current address is at or under** (`RULE.SUPPORT.APPS.191` · MUST · skill:spn-apps/implement)
-- **The first word of an address is the module's, and an address never carries its place in the menu** (`RULE.SUPPORT.APPS.192` · MUST · skill:spn-apps/implement)
+- **The first word of an address is the app's choice, and an address never carries its place in the menu** (`RULE.SUPPORT.APPS.192` · MUST · skill:spn-apps/implement)
 - **An address that changes answers with a redirect** (`RULE.SUPPORT.APPS.193` · MUST · skill:spn-apps/implement)
 - **An address has two parts, and each keeps its one job** (`RULE.SUPPORT.APPS.194` · MUST · skill:spn-apps/implement)
 - **An overlay is shown through the overlay context, and is never placed in the page's own tree** (`RULE.SUPPORT.APPS.195` · MUST · skill:spn-apps/implement)
@@ -318,8 +320,8 @@ Three more that decide whether a symbol appears at all:
 - **The provider finds the signed-in person itself** (`RULE.SUPPORT.APPS.200` · MUST · skill:spn-apps/implement)
 - **A page, a container and a hook reach a service through that service's client** (`RULE.SUPPORT.APPS.201` · MUST · skill:spn-apps/implement)
 - **Every unit of a web module ends in the word for where it is placed or what it is, and only a plain component needs none** (`RULE.SUPPORT.APPS.202` · MUST · skill:spn-apps/implement)
-- **A module's route keys are one enum, and its routes are one constant. Proposed** (`RULE.SUPPORT.APPS.203` · MUST · skill:spn-apps/implement)
-- **A web module declares one route name, beside its code, and every address of the module begins with it** (`RULE.SUPPORT.APPS.204` · MUST · skill:spn-apps/implement)
+- **A module's page keys are one enum, `<Mod>PageType`, and its pages are one constant, `<MOD>_WEB_PAGES`** (`RULE.SUPPORT.APPS.203` · MUST · skill:spn-apps/implement)
+- **An app picks one base for each module it mounts, and every page of the module stands under it** (`RULE.SUPPORT.APPS.204` · MUST · skill:spn-apps/implement)
 - **An app or a module prefixes every CSS custom property it defines with its own code, and the design system's variables stay unprefixed** (`RULE.SUPPORT.APPS.208` · MUST · skill:spn-apps/implement)
 - **Every published package carries the repository's licence notice, and the notices of code it ships from others** (`RULE.SUPPORT.APPS.214` · MUST · skill:spn-apps/implement)
 - **A shared shape that is a unit of its own is an attribute, and is extended only where a unit is that shape plus more** (`RULE.SUPPORT.APPS.215` · MUST · skill:spn-apps/implement)
@@ -346,10 +348,26 @@ Three more that decide whether a symbol appears at all:
 - **A route names a state and an operation on it, and never who calls it** (`RULE.SUPPORT.APPS.261` · MUST · skill:spn-apps/implement)
 - **The API entry honours `x-spn-simulate-at` only where the deployment is non-production and trusts it** (`RULE.SUPPORT.APPS.268` · MUST · skill:spn-apps/implement)
 - **A public page of a web app carries a complete head: the shell holds the default set, and each page sets its own through the stack's one head hook when it loads** (`RULE.SUPPORT.APPS.269` · MUST · skill:spn-apps/implement)
-- **A route names the surface category its page serves, and an app may replace it by its key** (`RULE.SUPPORT.APPS.270` · MUST · skill:spn-apps/implement)
 - **A key's first segment says whose world it belongs to, and its second says who writes it** (`RULE.SUPPORT.APPS.271` · MUST · skill:spn-apps/implement)
 - **Code lengths say whose a code is** (`RULE.SUPPORT.APPS.272` · MUST · skill:spn-apps/implement)
 - **A module lists only the keys its own app's env holds** (`RULE.SUPPORT.APPS.274` · MUST · skill:spn-apps/implement)
 - **A data field's value is formatted, checked, parsed and carried in a URL by the core utilities and the design system's formatters built on them, and never by a copy written beside a module's code** (`RULE.SUPPORT.APPS.282` · MUST · skill:spn-apps/implement)
 - **Boot refuses a key that an earlier release read and a later one does not, by its name and its new name** (`RULE.SUPPORT.APPS.283` · MUST · skill:spn-apps/implement)
 - **A replica may cancel a long read, and the service tries it once more on the primary** (`RULE.SUPPORT.APPS.285` · MUST · skill:spn-apps/implement)
+- **package** (`RULE.SUPPORT.APPS.287` · MUST · skill:spn-apps/implement)
+- **What a page publishes is its key, its `needs` and its `params`, and nothing else is promised** (`RULE.SUPPORT.APPS.288` · MUST · skill:spn-apps/implement)
+- **An app lists each module it mounts with the base it picks for it** (`RULE.SUPPORT.APPS.289` · MUST · skill:spn-apps/implement)
+- **`prepareAppPages(translate)` writes every page the app serves as one row, in full, and a page the app does not list is not mounted** (`RULE.SUPPORT.APPS.290` · MUST · skill:spn-apps/implement)
+- **An app stops at start-up when a row misses a value, or lists a page whose `load` is `null`** (`RULE.SUPPORT.APPS.291` · MUST · skill:spn-apps/implement)
+- **Six rules about addresses hold in every app, and no row can break one** (`RULE.SUPPORT.APPS.292` · MUST · skill:spn-apps/implement)
+- **A link is one of two shapes, and each begins with `/link` on the app's own host** (`RULE.SUPPORT.APPS.293` · MUST · skill:spn-apps/implement)
+- **A token rides after `#`, and the page sends it in the body of a call after one click** (`RULE.SUPPORT.APPS.294` · MUST · skill:spn-apps/implement)
+- **`APP_LINKS` maps each record and each verb of a mounted module to a page, or declines it with `null`, and an app stops at start-up when one is neither** (`RULE.SUPPORT.APPS.295` · MUST · skill:spn-apps/implement)
+- **A record code, a verb and a value name are published: they are never renamed or reused, and a value name may only be added** (`RULE.SUPPORT.APPS.296` · MUST · skill:spn-apps/implement)
+- **A notification template writes a link as `{{link.<name>}}`, and the host is the app site's, never typed** (`RULE.SUPPORT.APPS.297` · MUST · skill:spn-apps/implement)
+- **A page's `roleMeta` carries what the module ships for it** (`RULE.SUPPORT.APPS.298` · MUST · skill:spn-apps/implement)
+- **An app's symbol file carries its addresses as written** (`RULE.SUPPORT.APPS.299` · MUST · skill:spn-apps/implement)
+- **An app's page and menu labels are translate calls, a generic word is a `COMMON.<VALUE>` label, and a module's `suggested.label` and `description` are never drawn** (`RULE.SUPPORT.APPS.300` · MUST · skill:spn-apps/implement)
+- **A method that has a public route says so in its own comment, with one tag: `@route METHOD /path/{field}`** (`RULE.SUPPORT.APPS.302` · MUST · skill:spn-apps/implement)
+- **The contract holds no function** (`RULE.SUPPORT.APPS.305` · MUST · skill:spn-apps/implement)
+- **A module's contract is always a package of its own, whoever owns the module** (`RULE.SUPPORT.APPS.307` · MUST · skill:spn-apps/implement)

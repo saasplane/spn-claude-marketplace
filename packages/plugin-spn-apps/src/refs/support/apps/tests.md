@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/03-apps/06-tests.md",
-      "seen": "eb9b2c8d"
+      "seen": "6ca14a0d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/",
-      "seen": "1b1011a8"
+      "seen": "191d05df"
     }
   ]
 }
@@ -48,7 +48,7 @@ Derive the tier — never debate it. A project's kind fixes its consumer, and th
 
 | Kind | Owes | Why |
 | --- | --- | --- |
-| `SUPPORT_UNIVERSAL` | unit | runtime-free rules, proven under server unit regardless of which runtime later imports them |
+| `SUPPORT_UNIVERSAL` · `MODULE_UNIVERSAL` | unit | runtime-free rules, proven under server unit regardless of which runtime later imports them |
 | `SUPPORT_SERVER` | unit | it may **carry** integration where it fronts a real resource, and the kind does not owe it |
 | `SUPPORT_WEB` | unit · component | unit under a rendering harness, component in a real browser |
 | `MODULE_SERVER` | unit | ships no shell — its services need an application's configuration, resources and entries, so it cites the composing application's contract tier |

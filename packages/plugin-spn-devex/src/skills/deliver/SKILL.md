@@ -105,3 +105,4 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **The workflows a repository already runs follow the same pinning rule** (`RULE.DEVEX.FUNCTION.076` · MUST · skill:spn-devex/deliver)
 - **A platform's repository runs its checks on the platform's own build runners** (`RULE.DEVEX.FUNCTION.104` · MUST · skill:spn-devex/deliver)
 - **spnutils and the plugin ship on their own trains, so Support 5.50.0 goes out first and plugins 0.89.0 after it** (`RULE.DEVEX.WORKSPACE.343` · MUST · skill:spn-devex/deliver)
+- **A bundle is stamped `X.Y.Z-dev.N` on develop, `X.Y.Z-rc.N` for each qa or uat round, and `X.Y.Z` at release, and the release is the candidate copied and never rebuilt** (`RULE.DEVEX.WORKSPACE.655` · MUST · skill:spn-devex/deliver)

@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/07-design.md",
-      "seen": "46f44902"
+      "seen": "d714c4d7"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/07-design/",
-      "seen": "966ed505"
+      "seen": "01028418"
     }
   ]
 }
@@ -34,6 +34,8 @@ Check when and in what order a design is made. Product decides what a screen is 
 **Only a design tree that has been approved enters the build** (`RULE.SUPPORT.PRODUCT.019` · MUST · skill:spn-product/review).
 
 The design language, the samples and Figma are decided here and shape the surface pages Build draws from. How the blocks, patterns and layouts work is the surface plugin's, and the `design` skill there does the drawing.
+
+**An app is designed whole before any of its pages is built** (`RULE.SUPPORT.PRODUCT.040` · MUST · skill:spn-product/shape): its menus, the page each entry opens, and the links it answers. The team reviews that design on the app's Surface content site before the build, and again after it, because a missing page or a link that opens nowhere shows there while it costs a conversation.
 
 ## Where it stops
 

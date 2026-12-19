@@ -1,4 +1,4 @@
-// The words the trees draw: a language's own, read from its samples.json (RULE.SUPPORT.SURFACE.634), and never typed here.
+// The words the trees draw. A language holds no samples.json now, so a tree is drawn in the words below (RULE.SUPPORT.SURFACE.634), and a written page names its own.
 // A site category's words are its `words` with its navigation's bar and groups; an app category's are its org and navigation.
 import type { AppWords } from "./layouts.ts";
 
@@ -40,15 +40,15 @@ export type Brief = {
 };
 
 
-/** Each site category's words, filled from the language's samples.json before a tree is drawn. */
+/** Each site category's words, filled by `useWords` before a tree is drawn. */
 export const BRIEFS: Record<string, Brief> = {};
-/** Each app category's words, filled from the language's samples.json before a tree is drawn. */
+/** Each app category's words, filled by `useWords` before a tree is drawn. */
 export const APP_WORDS: Record<string, AppWords> = {};
 
 type Json = unknown;
 const isObj = (value: Json): value is Record<string, Json> => typeof value === "object" && value !== null && !Array.isArray(value);
 
-/** Fills the words from a language's samples.json; a category it does not hold draws with the nearest one held. */
+/** Fills the words from a `{ categories: { <CATEGORY>: { words, navigation } } }` document; null leaves the base words, and a category it does not hold draws with the nearest one held. */
 export function useWords(samples: Json): void {
   for (const key of Object.keys(BRIEFS)) delete BRIEFS[key];
   for (const key of Object.keys(APP_WORDS)) delete APP_WORDS[key];

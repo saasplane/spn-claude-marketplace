@@ -166,3 +166,6 @@ Use the `release` skill (bump `version` in `spinfrapkg.json` → `spnutils infra
 - **The organization keeps its name and a structured legal part** (`RULE.SUPPORT.INFRA.162` · MUST · skill:spn-infra/implement)
 - **Each replica is one estate record, `{env}-{host}-database-ro-{n}`, in the private zone** (`RULE.SUPPORT.INFRA.164` · MUST · skill:spn-infra/implement)
 - **A size also sets the pool a pod keeps to the database** (`RULE.SUPPORT.INFRA.165` · MUST · skill:spn-infra/implement)
+- **The organization and each platform environment hold a storage pair for artifacts, a public store and a private one, as each level's default, and nothing declares them** (`RULE.SUPPORT.INFRA.166` · MUST · skill:spn-infra/implement)
+- **An estate lists the artifact bundles it hosts, and a bundle's hosting has no owner** (`RULE.SUPPORT.INFRA.167` · MUST · skill:spn-infra/implement)
+- **The organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }`, and `infra organization up` stands the rest** (`RULE.SUPPORT.INFRA.168` · MUST · skill:spn-infra/implement)

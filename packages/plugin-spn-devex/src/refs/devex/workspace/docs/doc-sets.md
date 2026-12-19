@@ -204,15 +204,16 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 
 | Path | Holds | Read by |
 | --- | --- | --- |
-| `content/<site>/site.json` | the site: type, product code, look and menu, picks and feed; no company, no address | gen |
+| `content/<code>/site.json` | the site: `mtype` (its kind), `expose`, `language` for a SURFACE site, product code, look and menu, picks and feed; no company, no address | gen |
 | `content/<site>/pages/<category>/<page>.md` | a page: an `spn:page` head keyed by `mtype`, then a Markdown body | gen |
 | `content/<site>/data/` | `categories`, `tags` and `authors` data files, for the types that take them | gen |
 | `content/<site>/assets/` | covers, images and the rest, copied as is | gen |
-| `data/product/product.data.json`, `data/product/<code>.product.data.json`, `data/product/assets/` | the default product, each other product with its own policy links, their pictures | a site whose `product` is `null` or that code |
-| `data/datasets/<name>/` | a design language's sample records | a Surface site, the showcase |
-| the workspace's `data/company/org.data.json` | the one company: `org`, `legal`, `contact`, `policies`, `locale` | every site in every repository |
+| `data/product/` | the products as an ordinary dataset: a brand record for each in `records/brands.json`, with its pictures in `assets/` | a site whose `product` is `null` or that code |
+| `data/<code>/` | one dataset: `index.json`, `types.json`, `records/`, `assets/`; a language's sample records are one | a site that links it as `dataset:{repo}/{code}/{file}` |
+| `docs/specs/surface/languages/<name>/spdl.json` | a design language, the spec alone | a Surface site that names it, the showcase |
+| the workspace's `data/<org>/` and `data/<org>-workspace/` | the organization's records, the first public (`records/org.json`: `org`, `legal`, `contact`, `policies`, `locale`) and the second private (the organization model) | every site in every repository |
 
-**A product is not a company.** A product says what a site speaks for; the company is one file for the workspace. **A built page carries no address**: the viewer builds the head from the address it is served at.
+**A product is not a company.** A product says what a site speaks for; the company is one dataset of the workspace. **A built page carries no address**: the viewer builds the head from the address it is served at.
 
 ## Before the shape — `CONCEPT.md`
 

@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/01-kinds.md",
-      "seen": "a71519c3"
+      "seen": "99d7a139"
     }
   ]
 }
@@ -26,6 +26,7 @@
 | `SUPPORT_UNIVERSAL` | universal | `packages/` | `support{-usecase}-ts` | a library | generated |
 | `SUPPORT_SERVER` | server | `packages/` | `support-server{-usecase}-ts` | a library | generated |
 | `SUPPORT_WEB` | web | `packages/` | `support-web{-usecase}-ts` | a library | generated |
+| `MODULE_UNIVERSAL` | universal | `packages/` | `module-contract-{mod}-ts` | a library | generated |
 | `MODULE_SERVER` | server | `packages/` | `module-server-{mod}-ts` | a library | generated |
 | `MODULE_WEB` | web | `packages/` | `module-web-{mod}-ts` | a library | generated |
 | `APP_SERVER` | server | `apps/` | `service-{usecase}-ts` | nothing — deploys as an image | none; `src/index.ts` boots it |
@@ -80,6 +81,7 @@ So a release touches no manifest in git, and what the repository holds is the co
 | --- | --- |
 | `TOOLCHAIN` · `SUPPORT_UNIVERSAL` · `CLIENT_API` | none |
 | `SUPPORT_SERVER` · `SUPPORT_WEB` | the universal support family |
+| `MODULE_UNIVERSAL` | `support-contract-ts` alone: a contract imports no other package |
 | `MODULE_SERVER` | the universal and server support families, plus the platform's shared kernel |
 | `MODULE_WEB` | the universal and web support families, plus the platform's UI kernel and the service's generated client |
 | `APP_SERVER` · `APP_WEB` | every support package of its runtime, plus the modules it composes |
@@ -105,7 +107,7 @@ So a release touches no manifest in git, and what the repository holds is the co
 | --- | --- | --- | --- |
 | `TOOLCHAIN` | one construct: the paved road | what a developer never has to decide | one mirror per published configuration group |
 | `SUPPORT_*` | one construct per seam — its guarantee and its refusals | rows for a developer, an operator and a partner | one mirror per source folder that earns one |
-| `MODULE_SERVER` · `MODULE_WEB` | the domain's constructs, never one per contract state | area files for that domain | mirrors under the domain's server or web half, plus `data-model.md` and `schema.sql` where it owns storage |
+| `MODULE_UNIVERSAL` · `MODULE_SERVER` · `MODULE_WEB` | the domain's constructs, never one per contract state | area files for that domain | mirrors under the domain's server or web half, plus `data-model.md` and `schema.sql` where it owns storage |
 | `APP_SERVER` · `APP_WEB` | nothing of its own | the rows for arriving, leaving and getting lost | one mirror naming what it mounts |
 | `APP_UTILITY` | one construct per command group | rows for whoever types the command | mirrors of `contract/`, `app/` and `entry/` |
 | `CLIENT_API` | nothing | nothing | nothing — a generated surface is documented by the service that generates it |

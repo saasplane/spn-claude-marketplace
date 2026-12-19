@@ -92,7 +92,7 @@ UTIL · TYPE · CONFIG
 | The contract — what a consumer may call | `SERVICE` `OPERATION` `STATE` `COMMAND` `EVENT` `ENUM` `ERROR` `PERMISSION` `ENV` | shape, then name — an enum named in the error or permission vocabulary takes that role, and `<MOD>_ENV_KEYS` takes `ENV`; every other closed vocabulary is `ENUM` |
 | The implementation | `IMPLEMENTATION` `MANAGER` `ENTITY` `REPOSITORY` | shape, then a name suffix; `REPOSITORY` is always internal |
 | Transports — mounted by a host, never called by a consumer | `API` `QUEUE` `CLI` | the entry folder the symbol sits under — not the class suffix, which differs by stack |
-| The web surface | `PAGE` `COMPONENT` `WIDGET` `HOOK` | shape, and path for `PAGE` — structurally a component, position alone says it is a destination |
+| The web surface | `PAGE` `COMPONENT` `WIDGET` `HOOK` | shape for components and hooks; `PAGE` is one entry of a module's `<MOD>_WEB_PAGES` constant, read by its suffix |
 | A library's own exports | `UTIL` `TYPE` `CONFIG` | shape, and last — where nothing more specific claimed it |
 
 `ERROR` and `PERMISSION` are split out of `ENUM` for the reason `COMMAND` and `EVENT` are split out of `STATE`: filtering on *what can go wrong here* or *what may be required* takes one role rather than a naming convention held in memory.
@@ -112,7 +112,10 @@ Four signals classify a symbol, each deciding a different thing: **shape** decid
 | `ENUM` · `ERROR` · `PERMISSION` | `values`: member name → its value and, where the name is not the meaning, its description |
 | `ENTITY` | `joinKeys` — enough for a declared cross-schema read, never enough to rebuild the table |
 | `OPERATION` | `errors` it can raise, the `authz` reference that gates it (`null` if ungated), and `http` as method-and-path in one string (`null` off the API transport) |
+| `PAGE` | what the module ships for the page (`RULE.SUPPORT.APPS.298` · MUST · skill:spn-apps/implement): `authz`, `enablements`, `params` and `surface` (`SPAppsSymbolRoleMetaPage`). `gen-symbols` writes one entry for each page key, named like `IAM_WEB_PAGES.PRINCIPAL_LIST`, and an export under `ui/pages` makes none |
 | `COMPONENT` | `props`, read from its code at build: each prop's `name`, its `values` (the closed list from its enum or a flag, `null` for an open prop), its `default` (the value the parameter list gives it, `null` where it comes from the place or there is none) and its `description` (the prop's own doc comment). No case and no table enter the index: the agent works out a unit's case from the book and from these props |
+
+**An app's symbol file carries its addresses as written** (`RULE.SUPPORT.APPS.299` · MUST · skill:spn-apps/implement): its `APP_MOUNTS`, `prepareAppPages`, `prepareAppNav` and `APP_LINKS` exactly as the app's files write them, so a tool that draws its menus and screens copies nothing by hand. **Every role carries what an agent needs to decide.**
 
 A future role's needs arrive as one more `roleMeta` variant, never as a key every other symbol's row carries empty.
 
@@ -150,6 +153,8 @@ export interface SPAppsLabel {
 **A label variable carries `dataType`, from the label vocabulary's own narrower value space (`STRING`, `NUMBER`, `BOOLEAN`), and never `type` from the data-field vocabulary** (`RULE.SUPPORT.APPS.126` · MUST · skill:spn-apps/implement).
 
 **A miss falls back to the call-site message — never to an empty string, never to the raw key.** A reader shown a key has been shown the platform's interior; a reader shown correct source-language text has been shown the worst case, which is what makes shipping ahead of translation safe. A value inside a sentence is formatted by a locale-aware formatter, never pre-formatted into the message by string assembly — a pre-formatted date has silently chosen a locale for every reader.
+
+**An app's page and menu labels are translate calls** (`RULE.SUPPORT.APPS.300` · MUST · skill:spn-apps/implement): the app writes each label of `prepareAppPages` and `prepareAppNav` at its row, a generic word is a `COMMON.<VALUE>` label, a phrase of the app's own is in the app's scope, and a module's `suggested.label` and `description` are never drawn.
 
 | Is a label | Is not |
 | --- | --- |

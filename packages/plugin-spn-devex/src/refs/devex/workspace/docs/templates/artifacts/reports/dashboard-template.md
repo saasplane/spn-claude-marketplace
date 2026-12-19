@@ -21,112 +21,95 @@
         {
           "heading": "Goals",
           "required": true,
-          "note": "A row for each ACTIVE goal with its state, owner and date.",
-          "depth": "one line each",
+          "note": "Each ACTIVE goal as a level-3 heading, with one line of facts (owner, state badge, deadline) and then the tiles of the KPIs it uses, each with its target. A KPI sits under the one goal that uses it.",
+          "depth": "a heading, a line and tiles for each goal",
           "blocks": [
-            "TABLE",
-            "PARAGRAPH"
-          ]
-        },
-        {
-          "heading": "Lead KPIs against targets",
-          "required": true,
-          "note": "One tile for each lead measure, with its target.",
-          "depth": "one tile each",
-          "blocks": [
+            "FACTS",
             "ANALYTICS",
             "PARAGRAPH"
           ]
         },
         {
-          "heading": "Flags",
+          "heading": "Needs attention",
           "required": false,
-          "note": "Only the closed list: a failed setup or security check, a stale run, a product pinning an older release of a shared repository (drawn only where one exists), an ACTIVE goal past its deadline.",
-          "depth": "one line each; one sentence when none",
+          "note": "Drawn only when a record is flagged, and only for the closed list: a failed setup or security check, a stale run, a product pinning an older release of a shared repository (drawn only where one exists), an ACTIVE goal past its deadline. Each flag is the record's own card with a WARNING badge; the same badge shows on that record's card on every page that lists it.",
+          "depth": "a card each; nothing drawn when none",
           "blocks": [
-            "LIST",
+            "ITEMS",
             "PARAGRAPH"
           ]
         },
         {
           "heading": "Products",
           "required": true,
-          "note": "A row for each product with its lead KPI headline and a link.",
-          "depth": "a row each",
+          "note": "The card of each product, the same card wherever a product is listed.",
+          "depth": "a card each",
           "blocks": [
-            "TABLE",
+            "ITEMS",
             "PARAGRAPH"
           ]
         },
         {
           "heading": "Functions",
           "required": true,
-          "note": "A row for each function with its lead and a link.",
-          "depth": "one line each",
+          "note": "The card of each function, the same card wherever a function is listed.",
+          "depth": "a card each",
           "blocks": [
-            "TABLE",
+            "ITEMS",
             "PARAGRAPH"
           ]
         }
       ],
       "PRODUCT": [
         {
-          "heading": "Lead KPIs against targets",
+          "heading": "Goals",
           "required": true,
-          "note": "Tiles with their targets.",
-          "depth": "one tile each",
+          "note": "The product's goals, each as a level-3 heading with one line of facts (owner, team, state badge, deadline) and then the tiles of the KPIs it uses, each with its target.",
+          "depth": "a heading, a line and tiles for each goal",
           "blocks": [
+            "FACTS",
             "ANALYTICS",
             "PARAGRAPH"
           ]
         },
         {
-          "heading": "Bets",
+          "heading": "Proof",
           "required": true,
-          "note": "The product's goals, each with its state and date.",
-          "depth": "a row each",
+          "note": "The five reports as one row of tiles summed over the product's repositories, each opening its report; where the product has more than one repository, a table with a row for each repository, linked to its dashboard, and a column for each report.",
+          "depth": "one tile each, then a row for each repository",
           "blocks": [
+            "ANALYTICS",
             "TABLE",
             "PARAGRAPH"
           ]
         },
         {
-          "heading": "Proof behind the bets",
-          "required": true,
-          "note": "The measures each bet names.",
-          "depth": "one headline each",
-          "blocks": [
-            "ANALYTICS",
-            "PARAGRAPH"
-          ]
-        },
-        {
-          "heading": "Flags",
+          "heading": "Needs attention",
           "required": false,
-          "note": "The closed list, as for the organization.",
-          "depth": "one line each; one sentence when none",
+          "note": "As for the organization: drawn only when a record is flagged, from the same closed list.",
+          "depth": "a card each; nothing drawn when none",
           "blocks": [
-            "LIST",
-            "PARAGRAPH"
-          ]
-        },
-        {
-          "heading": "Functions",
-          "required": true,
-          "note": "Each function with its lead.",
-          "depth": "one line each",
-          "blocks": [
-            "LIST",
+            "ITEMS",
             "PARAGRAPH"
           ]
         },
         {
           "heading": "Teams",
           "required": true,
-          "note": "A row for each team that owns a repository of the product, with a link.",
-          "depth": "a row each",
+          "note": "The card of each team that owns a repository of the product.",
+          "depth": "a card each",
           "blocks": [
-            "TABLE",
+            "ITEMS",
+            "PARAGRAPH"
+          ]
+        },
+        {
+          "heading": "Repositories",
+          "required": true,
+          "note": "The card of each repository of the product.",
+          "depth": "a card each",
+          "blocks": [
+            "ITEMS",
             "PARAGRAPH"
           ]
         }
@@ -142,19 +125,20 @@
           ]
         },
         {
-          "heading": "Bets it owns",
+          "heading": "Goals",
           "required": true,
-          "note": "The goals whose owner is this function.",
-          "depth": "a row each",
+          "note": "The goals whose owner is this function, each as a level-3 heading with one line of facts (owner, state badge, deadline) and then the tiles of the KPIs it uses.",
+          "depth": "a heading, a line and tiles for each goal",
           "blocks": [
-            "TABLE",
+            "FACTS",
+            "ANALYTICS",
             "PARAGRAPH"
           ]
         },
         {
-          "heading": "What it is judged by",
+          "heading": "KPIs",
           "required": true,
-          "note": "Tiles for the measures of its groups, with targets.",
+          "note": "Tiles for the KPIs of its groups, with targets.",
           "depth": "one tile each",
           "blocks": [
             "ANALYTICS",
@@ -179,9 +163,10 @@
         {
           "heading": "Standards",
           "required": true,
-          "note": "The bars that apply, and where each stands.",
-          "depth": "headline each",
+          "note": "One row of five tiles summed over the function's repositories, each opening its report; where there is more than one repository, a table with a row for each repository, linked to its dashboard, and a column for each report.",
+          "depth": "one tile each, then a row for each repository",
           "blocks": [
+            "ANALYTICS",
             "TABLE",
             "PARAGRAPH"
           ]
@@ -211,10 +196,11 @@
         {
           "heading": "Standards",
           "required": true,
-          "note": "The bars against the team's repositories.",
-          "depth": "headline each",
+          "note": "One row of five tiles summed over the team's repositories, each opening its report; where there is more than one repository, a table with a row for each repository, linked to its dashboard, and a column for each report.",
+          "depth": "one tile each, then a row for each repository",
           "blocks": [
             "ANALYTICS",
+            "TABLE",
             "PARAGRAPH"
           ]
         },
@@ -229,12 +215,12 @@
           ]
         },
         {
-          "heading": "What it owns",
+          "heading": "Repositories",
           "required": true,
-          "note": "Repositories and parts, each with a link.",
-          "depth": "one line each",
+          "note": "The card of each repository the team owns or owns a part of, each opening its dashboard.",
+          "depth": "a card each",
           "blocks": [
-            "LIST",
+            "ITEMS",
             "PARAGRAPH"
           ]
         },
@@ -261,78 +247,19 @@
       ],
       "REPO": [
         {
-          "heading": "Built by",
+          "heading": "Standards",
           "required": true,
-          "note": "The product and the team that own it.",
-          "depth": "one line",
+          "note": "One row of five tiles, Coverage, Tests, Audit, Code and Docs, each opening its report.",
+          "depth": "one tile each",
           "blocks": [
+            "ANALYTICS",
             "PARAGRAPH"
           ]
         },
         {
-          "heading": "Serves",
+          "heading": "Owners",
           "required": false,
-          "note": "The products that install it, with the release each installs; not drawn where none does.",
-          "depth": "a row each",
-          "blocks": [
-            "TABLE",
-            "PARAGRAPH"
-          ]
-        },
-        {
-          "heading": "Coverage",
-          "required": true,
-          "note": "Headline and a link to the report.",
-          "depth": "headline, link",
-          "blocks": [
-            "ANALYTICS",
-            "PARAGRAPH"
-          ]
-        },
-        {
-          "heading": "Tests",
-          "required": true,
-          "note": "Headline and a link to the report.",
-          "depth": "headline, link",
-          "blocks": [
-            "ANALYTICS",
-            "PARAGRAPH"
-          ]
-        },
-        {
-          "heading": "Audit",
-          "required": true,
-          "note": "Headline and a link to the report.",
-          "depth": "headline, link",
-          "blocks": [
-            "ANALYTICS",
-            "PARAGRAPH"
-          ]
-        },
-        {
-          "heading": "Code",
-          "required": true,
-          "note": "Headline and a link to the report.",
-          "depth": "headline, link",
-          "blocks": [
-            "ANALYTICS",
-            "PARAGRAPH"
-          ]
-        },
-        {
-          "heading": "Docs",
-          "required": true,
-          "note": "Headline and a link to the report.",
-          "depth": "headline, link",
-          "blocks": [
-            "ANALYTICS",
-            "PARAGRAPH"
-          ]
-        },
-        {
-          "heading": "Who owns what",
-          "required": false,
-          "note": "The parts, each with its team; not drawn where the team owns the whole repository.",
+          "note": "The parts, each with its team; drawn only where the repository is split between teams.",
           "depth": "a row each",
           "blocks": [
             "TABLE",
@@ -342,9 +269,19 @@
       ],
       "": [
         {
-          "heading": "Measures",
+          "heading": "Products",
           "required": true,
-          "note": "Every measure: its definition, version, direction, owning function, and source or \"No source yet\"; every tile links here.",
+          "note": "A level-3 heading for each product, with one table of the measures its teams own: Measure, Team, Unit, Better and Goal. Every tile links to its row here.",
+          "depth": "a row each",
+          "blocks": [
+            "TABLE",
+            "PARAGRAPH"
+          ]
+        },
+        {
+          "heading": "Functions",
+          "required": true,
+          "note": "A level-3 heading for each function that owns measures, with one table: Measure, Unit, Better and Goal.",
           "depth": "a row each",
           "blocks": [
             "TABLE",
@@ -363,7 +300,7 @@
      fills the number from the run lines that feed dashboards, and shows "Not measured yet" where there is none. The
      page has no rail: tiles, charts and tables are read as one screen. A dashboard is one node and its children are
      its splits: a split with one value is not drawn, and a single child folds into its parent. No section is split by
-     person. Every dashboard shows the stamp of the run it reads in its head, as `measured` and `isStale`.
+     person. Every dashboard shows the stamp of the run it reads in its head, as `measured` and `isStale`, and shows it in one line of facts under the head.
      Placeholders: {{NODE}} the node's name · {{SOURCE}} a source code · {{QUERY}} what the source is asked. -->
 # Dashboard page
 
@@ -383,15 +320,29 @@
 | `measured` | the stamp of the run the page reads, or none where nothing has run |
 | `isStale` | whether that run is stale |
 
+### The line of facts
+
+<!-- The first block of the body, under the head: one line of facts, never a table. A repository dashboard adds the facts
+     that only it has. There is no Node fact: the node's code is a key of the head and is not shown. -->
+
+| Fact | Shown as | Holds |
+| --- | --- | --- |
+| Dashboard type | a PRIMARY badge | `Organization`, `Product`, `Team`, `Function` or `Repository` |
+| Measured | a date, with a tooltip | the day of the newest run across the repositories the page reads; the tooltip names the repository and branch that run was taken on, or the page says "Not measured yet" |
+| Reading | a WARNING badge reading `Stale` | drawn only when that run is stale |
+| Product | a link | a repository dashboard only: the product that owns the repository |
+| Team or Teams | text | a repository dashboard only: the team that owns it, or each team that owns a part of it |
+| Release | text | a repository dashboard only: the release its product installs |
+
 ## Collect
 
 <!-- Read these before writing. -->
 
 | Read | Gives |
 | --- | --- |
-| `data/company/` | the organization's tree: the functions, each team's `under`, the people seated, the goals and the standards bars |
-| `data/company/products/` | each product's repositories, the team of each and the parts of a shared repository |
-| `data/company/catalogue.data.json` | the measures, their versions, and which function answers for each |
+| `data/<org>-workspace/records/` | the organization's tree: the functions, each team's `under`, the people seated, the goals and the standards bars |
+| `data/<org>-workspace/records/products/` | each product's repositories, the team of each and the parts of a shared repository |
+| `data/<org>-workspace/records/catalogue.json` | the measures, their versions, and which function answers for each |
 | `content/reports/data/` | which sources have run lines, and the stamps of those runs |
 
 ## Body
@@ -401,7 +352,9 @@
      target is copied by the build from the goal's target, and is written once, there. A standards bar is the
      organization's, and a product's own bar may only be higher; where no bar is set the page says "No bar set", as a state and
      never a failure. Each section below gives its depth: a headline is one figure and a link, a table is a row for
-     each child. -->
+     each child. No section heading carries a number, and each is one to three words: Goals, KPIs, Proof, Standards,
+     Teams, Repositories, Owners, Needs attention, Products, Functions. A page links only to the records it is about or
+     made of, and a record of one kind is drawn as the same card wherever it appears. -->
 
 ### Opening
 
@@ -410,24 +363,22 @@
 
 ### ORG
 
-<!-- The organization. Heading level 2 for each, in this order. Reader gets: where the organization stands and which product, function or bet to open.
-     1. Goals: a table, a row for each ACTIVE goal with its state, owner and date, depth one line each.
-     2. Lead KPIs against targets: ANALYTICS tiles, one for each lead measure, with its target.
-     3. Flags: a list, drawn only from the closed list: a failed setup or security check, a stale run, a product
+<!-- The organization. Heading level 2 for each, in this order. Reader gets: where the organization stands and which product, function or goal to open.
+     1. Goals: each ACTIVE goal is a level-3 heading with one line of facts (owner, state badge, deadline), then the tiles of the KPIs it uses, each with its target. A KPI sits under the one goal that uses it.
+     2. Needs attention: drawn only when a record is flagged, and only from the closed list: a failed setup or security check, a stale run, a product
         pinning a release of a shared repository older than the current one, an ACTIVE goal past its deadline. The pin flag is drawn only where
-        a shared repository exists. A page with no flag says so in one sentence.
-     4. Products: a table, a row for each product with its lead KPI headline and a link.
-     5. Functions: a table, a row for each function with its lead and a link; one line each. -->
+        a shared repository exists. Each flag is the record's own card, carrying a WARNING badge, and the same badge shows on that record's card on every page that lists it. A page with no flag leaves the section out.
+     3. Products: the card of each product, with a link.
+     4. Functions: the card of each function, with a link. -->
 
 ### PRODUCT
 
-<!-- A product. Reader gets: whether the product's bets are on track and what proves it.
-     1. Lead KPIs against targets: ANALYTICS tiles with their targets.
-     2. Bets: a table of the product's goals, each with its state and date.
-     3. Proof behind the bets: the measures each bet names, as ANALYTICS blocks, one headline for each.
-     4. Flags: the closed list, as for the organization.
-     5. Functions: one line each, with its lead.
-     6. Teams: a table, a row for each team that owns a repository of the product, with a link.
+<!-- A product. Reader gets: whether the product's goals are on track and what proves it. The page links to the product's teams and repositories, never to every function.
+     1. Goals: the product's goals, each as for the organization, with its team in the line of facts.
+     2. Proof: the five reports as one row of tiles summed over the product's repositories, each opening its report. Where the product has more than one repository, add a table with a row for each repository, linked to its dashboard, and a column for each report (Coverage, Tests, Audit, Code, Docs) showing a percent.
+     3. Needs attention: the closed list, as for the organization.
+     4. Teams: the card of each team that owns a repository of the product.
+     5. Repositories: the card of each repository of the product.
      On a first day the page shows the product, its one team and repository, the stamp "Not measured yet" and the next
      step. -->
 
@@ -435,35 +386,36 @@
 
 <!-- A function; a page exists only for a function whose groups hold measures. Reader gets: whether the function does what it answers for.
      1. Led by, or No lead yet: one line naming the lead seated, or saying none is.
-     2. Bets it owns: a table of the goals whose owner is this function.
-     3. What it is judged by: ANALYTICS tiles for the measures of its groups, with targets.
+     2. Goals: the goals whose owner is this function, each as for the organization.
+     3. KPIs: tiles for the KPIs of its groups, with targets.
      4. By product: a table, a row for each product, one value each; not drawn where there is one product.
      5. Its own sections: any further section this function's reader needs, such as a security section until a lead is seated.
-     6. Standards: the bars that apply, and where each stands. -->
+     6. Standards: one row of five tiles summed over the function's repositories, each opening its report. Where there is more than one repository, add a table with a row for each repository, linked to its dashboard, and a column for each report showing a percent. -->
 
 ### TEAM
 
 <!-- A team. Reader gets: how the team's repositories stand and who is on it.
      1. Outcome: the goals the team carries, one line each, with their state.
      2. Proof: the measures behind them, as ANALYTICS tiles.
-     3. Standards: the bars against the team's repositories, headline each.
+     3. Standards: one row of five tiles summed over the team's repositories, each opening its report. Where there is more than one repository, add a table with a row for each repository, linked to its dashboard, and a column for each report showing a percent.
      4. Coverage by part: a table of the parts the team owns, one row each; not drawn where the team owns whole repositories.
-     5. What it owns: a list of repositories and parts, each with a link.
+     5. Repositories: the card of each repository the team owns or owns a part of.
      6. Products it serves: a list, worked out from what the repositories serve and never typed; one product is not drawn as a split.
      7. People: the lead and the members, by name and seat, with no figure beside a name. -->
 
 ### REPO
 
-<!-- A repository. Reader gets: who builds it, who relies on it and where it stands on each question.
-     1. Built by: the product and the team that own it, one line.
-     2. Serves: the products that install it, worked out from their pins, with the release each installs; not drawn where none does.
-     3. Coverage, Tests, Audit, Code and Docs: one headline each, with a link to the report, level 2 each, in that order.
-     4. Who owns what: a table of the parts, each with its team; not drawn where the team owns the whole repository. -->
+<!-- A repository. Reader gets: who builds it, who relies on it and where it stands on each question. The product, the teams and the installed release are in the line of facts under the head, not in a section.
+     1. Standards: one row of five tiles, Coverage, Tests, Audit, Code and Docs, in that order, each opening its report.
+     2. Owners: a table of the parts, each with its team; drawn only where the repository is split between teams. -->
 
 ### Measures
 
 <!-- The Measures page has no dashboardType. Reader gets: what each number on every other page means.
-     One table of every measure: its definition, its version, which direction is better, the function that owns it, and its source, or the words "No source yet". Every tile on every page links to its row here. A measure's older versions still resolve. -->
+     Two sections, in this order, each opening with a level-3 heading for each owner and one table below it.
+     1. Products: a table for each product, of the measures its teams own, with the columns Measure, Team, Unit, Better and Goal. A measure owned by a team sits under that team's product.
+     2. Functions: a table for each function that owns measures, with the columns Measure, Unit, Better and Goal.
+     A row's Measure cell holds the measure's name with its one-line meaning beneath it. Better says which direction is better. Goal links to the goal on the organization's dashboard, or reads "—" where no goal uses the measure. Rows are ordered by goal, and measures with no goal come last. There is no code column and no source column. Every tile on every page links to its row here. A measure's older versions still resolve. -->
 
 ### Further sections
 

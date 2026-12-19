@@ -3,10 +3,10 @@
 //
 //     docs/specs/surface/languages/<name>/spdl.json            the choices; its `name` is the folder's
 //     docs/specs/surface/languages/<name>/types.json           each record type: file, medium, roles, required, derived, neededBy
-//     docs/specs/surface/languages/<name>/samples.json         per category: person, navigation, words, pages, flows
-//     docs/specs/surface/languages/<name>/data/index.json      the domain, the day, the currency, the models, the files
-//     docs/specs/surface/languages/<name>/data/<file>.json     { "type", "records" }
-//     docs/specs/surface/languages/<name>/assets/sources.json  where each picture comes from
+//     docs/specs/surface/languages/<name>/assets/             the pictures and `sources.json`, where each picture comes from
+//
+// A language holds `spdl.json` and `assets/` only: no `samples.json`, and its records are a dataset's, named by a surface page's links. The
+// older `types.json`, `data/` of a language are still read for one release by `language check` and the samples home.
 //
 // A language was once `<name>/<name>.spdl.json`, and before that one flat file; each is read for one release, and the reading says so.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -41,13 +41,22 @@ export function parentName(extendsRef: unknown): string | null {
 /** Where a language is kept: `docs/specs/surface/languages/<name>/`, and the older place a release still reads. */
 export const LANGUAGES = join("docs", "specs", "surface", "languages");
 const OLD_LANGUAGES = join("docs", "specs", "design-languages");
+/** Where a language stood in Support 20: `content/surface/<name>/`, read for one release, and named once on stderr. */
+const CONTENT_LANGUAGES = join("content", "surface");
+const warned = new Set<string>();
+/** Says once for each run that a language is read from `content/surface/<name>`. */
+function warnContentPlace(name: string): void {
+  if (warned.has(name)) return;
+  warned.add(name);
+  process.stderr.write(`content/surface/${name} is read from its old place: move it to docs/specs/surface/languages/${name}\n`);
+}
 /** A language's spec, by its fixed name. */
 export const SPEC_FILE = "spdl.json";
 
 /** The repository that holds the language: the folder named, or the first of the working folder and its parents that is or holds one. */
 export function bookFrom(start: string): string | null {
   for (let at = resolve(start), up = 0; up < 8; up++, at = dirname(at)) {
-    for (const candidate of [at, join(at, "spn-foundation")]) if (existsSync(join(candidate, LANGUAGES)) || existsSync(join(candidate, OLD_LANGUAGES))) return candidate;
+    for (const candidate of [at, join(at, "spn-foundation")]) if (existsSync(join(candidate, LANGUAGES)) || existsSync(join(candidate, OLD_LANGUAGES)) || existsSync(join(candidate, CONTENT_LANGUAGES, "base", SPEC_FILE))) return candidate;
   }
   return null;
 }
@@ -69,10 +78,11 @@ export function findLanguage(asked: string, book: string | null, spec: string | 
     return existsSync(file) ? { spec: file, folder: dirname(file), name, notes } : null;
   }
   if (!book) return null;
-  for (const [base, older] of [[LANGUAGES, false], [OLD_LANGUAGES, true]] as const) {
+  for (const [base, older] of [[LANGUAGES, false], [OLD_LANGUAGES, true], [CONTENT_LANGUAGES, true]] as const) {
     for (const candidate of name === asked ? [name] : [name, asked]) {
       const fixed = join(book, base, candidate, SPEC_FILE);
       const later = `a language is kept at ${join(book, LANGUAGES, candidate, SPEC_FILE)}, the only path a later release reads`;
+      if (existsSync(fixed) && base === CONTENT_LANGUAGES) { warnContentPlace(candidate); return { spec: fixed, folder: dirname(fixed), name: candidate, notes }; }
       if (existsSync(fixed)) return { spec: fixed, folder: dirname(fixed), name: candidate, notes: older ? [...notes, `note: read ${fixed}, the old folder; ${later}`] : notes };
       const named = join(book, base, candidate, `${candidate}.spdl.json`);
       if (existsSync(named)) return { spec: named, folder: dirname(named), name: candidate, notes: [...notes, `note: read ${named}, the old file name; ${later}`] };
@@ -87,7 +97,7 @@ export type RecordFile = { type?: unknown; records?: unknown; [field: string]: J
 export type RecordType = { type: string; file: string; medium: string; roles: Record<string, string>; required: string[]; derived: string[]; neededBy: string[] };
 export type LanguageData = {
   folder: string; index: Record<string, Json> | null; files: Record<string, RecordFile>; types: Record<string, RecordType>;
-  samples: Record<string, Json> | null; assets: string | null; sources: Json | null;
+  assets: string | null; sources: Json | null;
 };
 
 /** What a language folder holds of data, and the problems found reading it (a file that is not there or not JSON). */
@@ -97,15 +107,11 @@ export function loadData(folder: string): { data: LanguageData; problems: string
   const read = (file: string, where = dir): Json => {
     try { return JSON.parse(readFileSync(join(where, file), "utf8")); } catch (error) { problems.push(`${file} is not JSON: ${(error as Error).message}`); return null; }
   };
-  const data: LanguageData = { folder, index: null, files: {}, types: {}, samples: null, assets: null, sources: null };
+  const data: LanguageData = { folder, index: null, files: {}, types: {}, assets: null, sources: null };
   if (existsSync(join(folder, "types.json"))) {
     const types = read("types.json", folder);
     if (isObj(types) && Array.isArray(types.types)) for (const one of types.types) if (isObj(one) && typeof one.type === "string") data.types[one.type] = one as unknown as RecordType;
     else if (types !== null && !(isObj(types) && Array.isArray(types.types))) problems.push("types.json holds no `types` list");
-  }
-  if (existsSync(join(folder, "samples.json"))) {
-    const samples = read("samples.json", folder);
-    if (isObj(samples)) data.samples = samples; else if (samples !== null) problems.push("samples.json is not an object");
   }
   const assets = join(folder, "assets");
   if (existsSync(assets)) {
@@ -220,67 +226,9 @@ export function checkData(data: LanguageData, spec: Json, catalogue: Json, icons
     const subject = (data.files.subjects ? recordsOf(data.files.subjects) : []).find((one) => one.key === record.subject);
     if (subject && typeof record.sub === "string" && !((subject.subs as Json[]) ?? []).some((sub) => isObj(sub) && sub.key === record.sub)) problems.push(`data/items.json: ${String(record.key)} names the sub-subject "${record.sub}", which the subject "${String(record.subject)}" lacks`);
   }
-  checkSamples(data, spec, catalogue, problems);
   checkTenancy(data, problems);
   checkAssets(data, problems);
   return problems;
-}
-
-/** The persons the catalogue's outline gives its categories: the surface person types. */
-function personsOf(catalogue: Json): Set<string> | null {
-  const outline = isObj(catalogue) && isObj(catalogue.outline) ? catalogue.outline : null;
-  const categories = outline && isObj(outline.categories) ? outline.categories : null;
-  return categories ? new Set(Object.values(categories).filter(isObj).map((one) => String(one.person))) : null;
-}
-
-/** A `<file>/<key>` a sample names, as a problem where it does not resolve, or null. */
-function recordProblem(data: LanguageData, ref: Json, what: string): string | null {
-  if (ref === null || ref === undefined) return null;
-  const [file, key] = String(ref).split("/");
-  if (!file) return `${what} \`${String(ref)}\` is not \`<file>\` or \`<file>/<key>\``;
-  if (!data.files[file]) return `${what} ${String(ref)} names ${file}, and data/${file}.json is not there`;
-  if (key !== undefined && !keysOf(data, file).has(key)) return `${what} ${String(ref)} resolves to no record of data/${file}.json`;
-  return null;
-}
-
-/** `samples.json`: each category's person, its pages with the record each shows and whose eyes it is seen through, and its flows. */
-function checkSamples(data: LanguageData, spec: Json, catalogue: Json, problems: string[]): void {
-  if (!data.samples) return;
-  const categories = isObj(data.samples.categories) ? data.samples.categories : null;
-  if (!categories) { problems.push("samples.json holds no `categories`"); return; }
-  const persons = personsOf(catalogue);
-  const have = new Set(Object.values(data.files).map((file) => String(file.type)));
-  for (const [category, entry] of Object.entries(categories)) {
-    const where = `samples.json ${category}`;
-    if (!isObj(entry)) { problems.push(`${where} is not an object`); continue; }
-    const person = isObj(entry.person) ? entry.person : null;
-    if (!person) problems.push(`${where} names no \`person\``);
-    else {
-      for (const field of ["type", "who", "comes", "asks", "sees"]) if (typeof person[field] !== "string" || !person[field]) problems.push(`${where} person names no \`${field}\``);
-      if (persons && typeof person.type === "string" && !persons.has(person.type)) problems.push(`${where}: the person ${person.type} is not a surface person type (${[...persons].join(", ")})`);
-    }
-    const catalogued = isObj(catalogue) && isObj(catalogue.categories) && isObj(catalogue.categories[category]) && Array.isArray((catalogue.categories[category] as Record<string, Json>).PAGES)
-      ? new Set(((catalogue.categories[category] as Record<string, Json>).PAGES as Json[]).filter(isObj).map((kind) => String(kind.code))) : null;
-    const pages = Array.isArray(entry.pages) ? entry.pages.filter(isObj) : [];
-    for (const page of pages) {
-      const at = `${where} ${String(page.page)}`;
-      if (catalogued && !catalogued.has(String(page.page))) problems.push(`${at}: ${String(page.page)} is no page kind of ${category} in the catalogue`);
-      for (const [field, what] of [["record", "record"], ["as", "as"]] as const) { const refused = recordProblem(data, page[field], what); if (refused) problems.push(`${at}: ${refused}`); }
-      for (const type of PAGE_NEEDS[String(page.page)] ?? []) if (Object.keys(data.files).length && !have.has(type)) problems.push(`${at} needs ${type} records, and the data holds none`);
-    }
-    for (const flow of Array.isArray(entry.flows) ? entry.flows.filter(isObj) : []) {
-      const listed = new Set(pages.map((page) => String(page.page)));
-      for (const step of Array.isArray(flow.pages) ? flow.pages.map(String) : []) if (!listed.has(step)) problems.push(`${where} flow ${String(flow.key)}: ${step} is none of the category's sample pages`);
-      const refused = recordProblem(data, flow.record, "record");
-      if (refused) problems.push(`${where} flow ${String(flow.key)}: ${refused}`);
-    }
-  }
-  for (const category of pickedCategories(spec)) if (!categories[category]) problems.push(`samples.json holds no ${category}, which the spec serves`);
-}
-
-/** The categories a spec states. */
-function pickedCategories(spec: Json): string[] {
-  return isObj(spec) && isObj(spec.categories) ? Object.keys(spec.categories) : [];
 }
 
 /**
@@ -328,6 +276,16 @@ function checkTenancy(data: LanguageData, problems: string[]): void {
       if (typeof record.role !== "string" || !record.role) problems.push(`data/members.json: ${name} has no role`);
     }
   }
+}
+
+/** A `<file>/<key>` a record names, as a problem where it does not resolve, or null. */
+function recordProblem(data: LanguageData, ref: Json, what: string): string | null {
+  if (ref === null || ref === undefined) return null;
+  const [file, key] = String(ref).split("/");
+  if (!file) return `${what} \`${String(ref)}\` is not \`<file>\` or \`<file>/<key>\``;
+  if (!data.files[file]) return `${what} ${String(ref)} names ${file}, and data/${file}.json is not there`;
+  if (key !== undefined && !keysOf(data, file).has(key)) return `${what} ${String(ref)} resolves to no record of data/${file}.json`;
+  return null;
 }
 
 /** A picture field's `asset` is a path under `assets/` and the file stands there; each picture `sources.json` lists names a record that is there. */

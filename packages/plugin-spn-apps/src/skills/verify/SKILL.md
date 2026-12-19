@@ -74,7 +74,7 @@ No running stack required. Run the cheapest gate first, so a failure stops the r
 | `MODULE_WEB` | barrel freshness, `validate`, build, check, unit tests — journeys belong to the app that mounts it |
 | `APP_SERVER` | the above, plus migrations applying cleanly and the integration suite |
 | `APP_WEB` | the above, plus the production build; journeys run in `app` mode |
-| `CLIENT_API` | regenerate from the live OpenAPI and diff — **a diff is the finding**, never a fix-up |
+| `CLIENT_API` | regenerate from the emitted OpenAPI document (`spnutils apps codegen api-client`) and diff — **a diff is the finding**, never a fix-up |
 | `APP_UTILITY` | build, check, tests |
 
 Report per gate: the command run and its **actual output**. Report the test count, not just the color — a suite that silently stopped collecting is green. **Never report a gate you did not run**, and never infer one gate from another: a passing build says nothing about kind conformance.

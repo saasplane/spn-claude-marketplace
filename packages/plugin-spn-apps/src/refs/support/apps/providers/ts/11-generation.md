@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/11-generation.md",
-      "seen": "db6a0c48"
+      "seen": "d609d6e3"
     }
   ]
 }
@@ -19,14 +19,16 @@
 | Generator | Re-run it when | It writes |
 | --- | --- | --- |
 | `spnutils apps gen-validators <package>` | anything under `contract/states/` changed | the matching schemas under `contract/validators/` |
-| `spnutils apps gen-validators <package>` | anything under `contract/services/` changed | each contract interface's methods as data under `contract/methods/` |
+| `spnutils apps gen-validators <package>` | anything under `contract/services/` changed, or a `@route` tag | each contract interface's methods as data under `contract/methods/`, each routed method with its `route: { method, path }`, and the package's `openapi/openapi.json` (committed) |
+| `spnutils apps openapi emit <service>` | a service's modules or their documents changed | the service's merged OpenAPI document from its `src/modules.ts`, with no `servers` |
+| `spnutils apps openapi diff <old> <new>` | a contract review | what breaks a consumer: a removed path, method, field or enum value, a type change, a field made required |
 | `spnutils apps gen-barrel <package>` | the package's public surface changed | the barrel — what the package exports |
 | `spnutils apps gen-labels <package>` | a `translate()` call site was added or moved | the label manifest |
 | `spnutils apps gen-symbols <package>` | the public surface changed | the symbol index |
-| `spnutils apps codegen <target> <package>` | a service's published API changed | the typed client for it |
+| `spnutils apps codegen <target> <package>` | a service's published API changed | the typed client for it, from the document `openapi emit` writes |
 | `spnutils repo agent-sync` | the repository's own manifests changed | the agent wiring |
 
-**`contract/methods/` follows `contract/services/` file for file**, as `validators/` follows `states/`. Each file holds one object, typed `SPServiceMethods<I<MOD><Entity>Service>`, that lists the methods of one contract interface and the two validators of each: what goes in and what comes out. The command reads each method's signature and names the validators `validators/` exports for it; a method that is not one command in and one state out is refused, naming the method. It writes inside `src/contract/` and nowhere else — **MUST**; the `remote/` folder and the managers are written by hand. The object is what both ends of a call between services read: the runtime manager hands it to the API entry, the remote manager hands it to the proxy, and the type refuses an object that misses a method or names one the interface does not have. Never hand-edit `contract/methods/**`; edit `contract/services/**` and re-run `gen-validators`.
+**`contract/methods/` follows `contract/services/` file for file**, as `validators/` follows `states/`. Each file holds one object, typed `SPServiceMethods<I<MOD><Entity>Service>`, that lists the methods of one contract interface and the two validators of each: what goes in and what comes out. The command reads each method's signature and names the validators `validators/` exports for it; a method that is not one command in and one state out is refused, naming the method. It writes inside the contract package, `src/contract/` and `openapi/openapi.json`, and nowhere else — **MUST**; the `remote/` folder and the managers are written by hand. The object is what both ends of a call between services read: the runtime manager hands it to the API entry, the remote manager hands it to the proxy, and the type refuses an object that misses a method or names one the interface does not have. Never hand-edit `contract/methods/**`; edit `contract/services/**` and re-run `gen-validators`.
 
 **Run `gen-validators` and `gen-barrel` before you commit**, not at the end of the day. A stale validator does not fail quietly — it takes the service down at boot, and the failure names a schema rather than the edit that caused it.
 
@@ -35,10 +37,10 @@
 - **A state that extends exactly one interface gets `<State>SchemaBase`, set to its base's schema.** A variant of a polymorphic family names its morph base: `<Variant>SchemaBase = <Base>MorphBaseSchema`. A state with no `extends`, or with more than one, gets none.
 - **The name does not end in `Schema`**, so the schema registry passes over it and the specification never makes it a component.
 - **The service hands the bases to the specification beside the schemas.** The specification writes each level as `allOf` of its base's reference and its own fields, leaves every component open and closes each level where it is used.
-- **The client receives levels as extensions.** The generated types read `RoleInfo = RoleMeta & {…}`, with the same fields as before. A variant composes on a morph base that holds fields, and stays flat where the base holds none besides `mtype`. The order is the one every contract change takes: run `gen-validators`, start the service, then regenerate the client from the running service.
+- **The client receives levels as extensions.** The generated types read `RoleInfo = RoleMeta & {…}`, with the same fields as before. A variant composes on a morph base that holds fields, and stays flat where the base holds none besides `mtype`. The order is the one every contract change takes: run `gen-validators`, then regenerate the client from the emitted document.
 
 **Declaration order matters inside a state file.** A contract union is a base carrying the discriminant plus variants that extend it, never a union alias, and the file that declares the base is read before the files that extend it.
 
 **The stack is never typed on an `apps` command.** The node's own manifest declares it, and a flag that repeats a declaration is a second source for it.
 
-**The API client is the one generation somebody types**, because it needs a service running to read its published surface: one already up, or the worktree's own, which `--start <package>`, passed after the target, stands up in API mode for the run and stops after it. Each client names the service it is the client of: the command loads the node's own `openapi-ts.config.ts` and fetches the address its `input` names, or the one passed after the target as `--url <address>`. It names no service, port or variable of its own, so a client with neither is refused. In a workstream's worktree the service is not started by hand: `--start <package>` reads its document from the client's `input` address, and is refused where that address already answers from a service it did not start, so the client is generated from the worktree's change and no running app goes down. Everything else is derived from files already on disk.
+**The API client is the one generation somebody types**, because it is the one generation that crosses from a service to its consumer. `spnutils apps codegen api-client <client>` (or `pnpm codegen api-client` in the client) runs `spnutils apps openapi emit` for the client's service into the client package's `openapi.json` and generates from that file, so no service runs and no address is read; it is the same code on both paths. Each client names the service it is the client of in the node's own `openapi-ts.config.ts`; the command names no service, port or variable of its own, so a client with no configuration is refused. The client's release carries a copy of the document it was generated from, and a breaking change is read from two documents with `spnutils apps openapi diff`. Everything else is derived from files already on disk.

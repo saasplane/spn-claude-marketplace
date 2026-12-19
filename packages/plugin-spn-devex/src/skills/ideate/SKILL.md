@@ -315,7 +315,7 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **A view from one of those lenses, in a card or a review, names the measure it moves and which way, or says it moves none** (`RULE.DEVEX.TEAM.013` · MUST · skill:spn-devex/ideate)
 - **When the agent covers a function the team lacks, the work it touches names the lens it wore** (`RULE.DEVEX.TEAM.015` · MUST · skill:spn-devex/ideate)
 - **A card names its area, and the agent reads that area's decider from the model before it asks, climbing the function tree toward LEADERSHIP, the product's seat first and then the organization's, where [RULE.DEVEX.TEAM.008](../../../02-constructs/01-devex/02-team/02-roles.md) says deciders are read** (`RULE.DEVEX.TEAM.017` · MUST · skill:spn-devex/ideate)
-- **Teams are declared once, in `data/company/teams.data.json`, and each repository has one owning team for a product** (`RULE.DEVEX.TEAM.021` · MUST · skill:spn-devex/ideate)
+- **Teams are declared once, in `data/<org>-workspace/records/teams.json`, and each repository has one owning team for a product** (`RULE.DEVEX.TEAM.021` · MUST · skill:spn-devex/ideate)
 - **A step acting on a set carries that set** (`RULE.DEVEX.WORKSPACE.064` · MUST · skill:spn-devex/ideate)
 - **`migrations/` earns you none either** (`RULE.DEVEX.WORKSPACE.086` · MUST · skill:spn-devex/ideate)
 - **The agent picks the form of a preview, and your word overrides it** (`RULE.DEVEX.WORKSPACE.201` · MUST · skill:spn-devex/ideate)

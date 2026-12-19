@@ -111,7 +111,8 @@
 
 | Site type | The home draws, from `site.json` and the record files |
 | --- | --- |
-| DOCS, GUIDE | a door for each category, in the menu's order |
+| DOCS | where the repository has a concept page, a Start here section with one sentence and one link to the concept page; then a door for each category in the menu's order where there is more than one; then the popular and the latest pages |
+| GUIDE | a door for each category, in the menu's order |
 | HELP | the search bar, the categories and the `picks` |
 | CHANGELOG, BLOG | the newest pages, from the `feed` |
 | WORKSTREAMS | every workstream by status |

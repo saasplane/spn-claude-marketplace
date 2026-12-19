@@ -77,3 +77,5 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 - **A bet is not graded, and a page holds no number in its prose** (`RULE.SUPPORT.PRODUCT.034` · MUST · skill:spn-product/shape)
 - **A repository belongs to the product that builds it, and any other product uses it by installing it** (`RULE.SUPPORT.PRODUCT.036` · MUST · skill:spn-product/shape)
 - **A team, a function and a domain are separate things, and none stands in for another** (`RULE.SUPPORT.PRODUCT.037` · MUST · skill:spn-product/shape)
+- **An app is designed whole before any of its pages is built: its menus, the page each entry opens, and the links it answers. The team reviews that design on the app's Surface content site before the build.** (`RULE.SUPPORT.PRODUCT.040` · MUST · skill:spn-product/shape)
+- **Each step of a journey names the page key it lands on, such as `IAM_WEB_PAGES.PRINCIPAL_LIST`.** (`RULE.SUPPORT.PRODUCT.041` · MUST · skill:spn-product/shape)
