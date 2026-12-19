@@ -22,16 +22,51 @@
     },
     {
       "of": 1,
+      "title": "Overview",
+      "keywords": [],
+      "anchor": "overview",
+      "description": "By the end you have run the plugins' suites, read what the run says, and know what a named run writes into the behaviour rows."
+    },
+    {
+      "of": 1,
+      "title": "Before you start",
+      "keywords": [],
+      "anchor": "before-you-start",
+      "description": ""
+    },
+    {
+      "of": 1,
       "title": "Whole set — Run the whole set",
       "keywords": [],
       "anchor": "whole-set-run-the-whole-set",
+      "description": ""
+    },
+    {
+      "of": 1,
+      "title": "Run every suite under one name",
+      "keywords": [],
+      "anchor": "run-every-suite-under-one-name",
       "description": "full-1001 is the run's name, and you choose it."
+    },
+    {
+      "of": 1,
+      "title": "Read the tally",
+      "keywords": [],
+      "anchor": "read-the-tally",
+      "description": "Every file named t-*.mjs under packages/plugin-spn-devex/tests/unit/ is a suite, found by walking the folder rather than read from a list…"
     },
     {
       "of": 1,
       "title": "Run one suite",
       "keywords": [],
       "anchor": "run-one-suite",
+      "description": ""
+    },
+    {
+      "of": 1,
+      "title": "Run a suite directly",
+      "keywords": [],
+      "anchor": "run-a-suite-directly",
       "description": "A suite is an ordinary program, so you run it directly while you iterate on the check it covers:"
     },
     {
@@ -39,7 +74,28 @@
       "title": "Reading results — Read the result honestly",
       "keywords": [],
       "anchor": "reading-results-read-the-result-honestly",
+      "description": ""
+    },
+    {
+      "of": 1,
+      "title": "Read the table of results",
+      "keywords": [],
+      "anchor": "read-the-table-of-results",
       "description": "Read what a run says rather than its exit code."
+    },
+    {
+      "of": 1,
+      "title": "Know what the runner discards",
+      "keywords": [],
+      "anchor": "know-what-the-runner-discards",
+      "description": "The runner discards each suite's error stream on purpose."
+    },
+    {
+      "of": 1,
+      "title": "Know who the gate is for",
+      "keywords": [],
+      "anchor": "know-who-the-gate-is-for",
+      "description": "These suites are a builder's gate."
     },
     {
       "of": 1,
@@ -63,6 +119,13 @@
       "description": "A case whose title carries an id, such as [MKT.SCRIPTS.48], speaks for its row."
     },
     {
+      "of": 1,
+      "title": "Where to go next",
+      "keywords": [],
+      "anchor": "where-to-go-next",
+      "description": "To put the plugins you just proved into a workspace, read Install the plugins."
+    },
+    {
       "pageCode": "INSTALL_THE_PLUGINS",
       "path": "/set-up/install-the-plugins",
       "title": "Install the Plugins",
@@ -80,53 +143,67 @@
       "description": "Put the plugin set into a workspace from a directory or from git, refresh it so the installed bytes are replaced, and prove which version…"
     },
     {
-      "of": 8,
+      "of": 17,
+      "title": "Before you start",
+      "keywords": [],
+      "anchor": "before-you-start",
+      "description": "Run the claude plugin commands from the workspace root, because the install is recorded against the directory you ran it in."
+    },
+    {
+      "of": 17,
       "title": "Step 1 — Install source — know which source you are installing from",
       "keywords": [],
       "anchor": "step-1-install-source-know-which-source-you-are-installing-from",
       "description": "A marketplace is either a folder on your machine or a repository you fetch, and which one you have decides almost everything that follows."
     },
     {
-      "of": 8,
+      "of": 17,
       "title": "Step 2 — Marketplace — register the marketplace, once",
       "keywords": [],
       "anchor": "step-2-marketplace-register-the-marketplace-once",
       "description": "A marketplace is registered before any plugin in it can be installed."
     },
     {
-      "of": 8,
+      "of": 17,
       "title": "Step 3 — Declared plugins — install what the repository declares",
       "keywords": [],
       "anchor": "step-3-declared-plugins-install-what-the-repository-declares",
       "description": "Prefer the CLI command."
     },
     {
-      "of": 8,
+      "of": 17,
       "title": "Doing it by hand",
       "keywords": [],
       "anchor": "doing-it-by-hand",
       "description": "Where you want the underlying act — a hook edit you want live in the next window, say — it is an uninstall followed by an install, per…"
     },
     {
-      "of": 8,
-      "title": "The traps",
+      "of": 17,
+      "title": "Clean reset and verify",
       "keywords": [],
-      "anchor": "the-traps",
-      "description": "Every one of these has cost somebody a day, so they are worth reading before you need them."
+      "anchor": "clean-reset-and-verify",
+      "description": "Do this after the install, so the window you work in carries the plugins you meant it to."
     },
     {
-      "of": 8,
-      "title": "Step 4 — prove it loaded",
+      "of": 17,
+      "title": "Take a fresh window",
       "keywords": [],
-      "anchor": "step-4-prove-it-loaded",
+      "anchor": "take-a-fresh-window",
+      "description": "The order is load-bearing, and reversing it costs you a second reload:"
+    },
+    {
+      "of": 17,
+      "title": "Prove it loaded",
+      "keywords": [],
+      "anchor": "prove-it-loaded",
       "description": "The checks below run in increasing strength — what is declared, what is installed, and whether the installed copy is current."
     },
     {
-      "of": 8,
-      "title": "Step 5 — Fresh window — take a fresh window",
+      "of": 17,
+      "title": "If something fails",
       "keywords": [],
-      "anchor": "step-5-fresh-window-take-a-fresh-window",
-      "description": "The order is load-bearing, and reversing it costs you a second reload:"
+      "anchor": "if-something-fails",
+      "description": "Every one of these has cost somebody a day, so they are worth reading before you need them."
     },
     {
       "pageCode": "CATEGORY.SET_UP",

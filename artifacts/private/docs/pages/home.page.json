@@ -30,5 +30,11 @@
   ],
   "body": {
     "blocks": []
+  },
+  "picks": {
+    "featured": [
+      "CONCEPT"
+    ],
+    "popular": []
   }
 }

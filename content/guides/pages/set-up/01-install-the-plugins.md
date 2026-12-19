@@ -22,7 +22,11 @@
 
 By the end of this you have the plugins your repository declares, installed, current with their source, and proven. The proving is the part worth your attention. **A session that carries no plugin looks exactly like a session that carries all of them** — no error, no warning, nothing. So the last section here is not a formality.
 
-Everything below is a terminal command. Run the `claude plugin` ones **from the workspace root**, because the install is recorded against the directory you ran it in.
+Everything below is a terminal command.
+
+## Before you start
+
+Run the `claude plugin` commands **from the workspace root**, because the install is recorded against the directory you ran it in.
 
 ## Step 1 — Install source — know which source you are installing from
 
@@ -97,22 +101,24 @@ claude plugin install   spn-devex@saasplane --scope project
 
 **Sequentially, never in parallel.** The plugins share one installed-plugins register and one settings file, and concurrent installs race over both.
 
-## The traps
-
-Every one of these has cost somebody a day, so they are worth reading before you need them.
-
-| The trap | What actually happens | What you do |
-| --- | --- | --- |
-| **Declaring is not loading** | `enabledPlugins` in `.claude/settings.json` names what a repository wants. Nothing reads that name and fetches it. Until an install runs, the repository's sessions carry no plugin at all | run the install; a settings file alone never loads anything |
-| **Cached is not loaded** | the cache holds every version ever installed, keyed by version, and most of those directories are live for nobody. A directory being present proves nothing | read the live path from the CLI, never from the cache listing |
-| **Installed is not enabled** | a plugin can sit installed in the cache and be switched off. `claude plugin list` prints a status per entry, and `claude plugin enable` and `disable` move it | check the status line, not the presence of the folder |
-| **`claude plugin update` cannot refresh** | it is version-gated. At the same version it reports that you are already on the latest and copies nothing. An in-place edit to a directory-source plugin moves no bytes | uninstall, then install, at the same version |
-| **The scope defaults to `user`** | an uninstall without `--scope project` reports success against a scope holding nothing, and the project install it was meant to clear is still there | pass `--scope project` to the uninstall as well as the install |
-| **The cache path carries a version** | the installed path ends in the version, and an uninstalled version can survive beside the live one carrying an orphan marker | never type a cache path with a version in it; ask the CLI which directory is live |
-
 **One edit is live without any of this.** A change to a **hook script** is read on its next run. A skill, an agent brief, a reference file or a change to `hooks.json` waits for an install and a fresh window — so batch those edits and install once, rather than installing after each one.
 
-## Step 4 — prove it loaded
+## Clean reset and verify
+
+Do this after the install, so the window you work in carries the plugins you meant it to. Nothing here touches a file you wrote: the sync rewrites only the files it generates, a fresh window loads them, and the checks prove what loaded.
+
+### Take a fresh window
+
+The order is load-bearing, and reversing it costs you a second reload:
+
+1. every edit you intend to make;
+2. the install, once;
+3. `spnutils repo agent-sync` or `spnutils workspace agent-sync`, which re-mint the generated rules, the managed instruction block and the permission tiers;
+4. one fresh window.
+
+All three of the things step 3 writes are read when a session starts. A window opened before it loads the previous generation, and a half-reloaded session is one where you cannot tell which surface answered you.
+
+### Prove it loaded
 
 The checks below run in increasing strength — what is declared, what is installed, and whether the installed copy is current.
 
@@ -168,13 +174,18 @@ Four names are excluded, because each exists in one copy for a reason of its own
 
 `.in_use` is the awkward one: the CLI writes it into the installed copy, so a comparison that reads it reports drift on every single run.
 
-## Step 5 — Fresh window — take a fresh window
+## If something fails
 
-The order is load-bearing, and reversing it costs you a second reload:
+Every one of these has cost somebody a day, so they are worth reading before you need them.
 
-1. every edit you intend to make;
-2. the install, once;
-3. `spnutils repo agent-sync` or `spnutils workspace agent-sync`, which re-mint the generated rules, the managed instruction block and the permission tiers;
-4. one fresh window.
+**Declaring is not loading.** `enabledPlugins` in `.claude/settings.json` names what a repository wants. Nothing reads that name and fetches it. Until an install runs, the repository's sessions carry no plugin at all. Run the install; a settings file alone never loads anything.
 
-All three of the things step 3 writes are read when a session starts. A window opened before it loads the previous generation, and a half-reloaded session is one where you cannot tell which surface answered you.
+**Cached is not loaded.** The cache holds every version ever installed, keyed by version, and most of those directories are live for nobody. A directory being present proves nothing. Read the live path from the CLI, never from the cache listing.
+
+**Installed is not enabled.** A plugin can sit installed in the cache and be switched off. `claude plugin list` prints a status per entry, and `claude plugin enable` and `disable` move it. Check the status line, not the presence of the folder.
+
+**`claude plugin update` cannot refresh.** It is version-gated. At the same version it reports that you are already on the latest and copies nothing, so an in-place edit to a directory-source plugin moves no bytes. Uninstall, then install, at the same version.
+
+**The scope defaults to `user`.** An uninstall without `--scope project` reports success against a scope holding nothing, and the project install it was meant to clear is still there. Pass `--scope project` to the uninstall as well as the install.
+
+**The cache path carries a version.** The installed path ends in the version, and an uninstalled version can survive beside the live one carrying an orphan marker. Never type a cache path with a version in it; ask the CLI which directory is live.

@@ -2972,7 +2972,7 @@
                     {
                       "text": "Find a language's samples home in its one shape",
                       "id": "MKT.SCRIPTS.701",
-                      "description": "Under each category: 01-overview.html, 02-layouts.html, 03-pages/ with a folder for each page-kind family and a page for each kind (Common one page), 04-containers/ and 05-widgets/ with a page for each family, then 06-media.html, 07-motion.html and 08-words.html; no Theme page (RULE.SUPPORT.SURFACE.643 · MUST)",
+                      "description": "Under each category: 01-overview.html, 02-layouts.html, 03-pages/ with a folder for each page-kind family and a page for each kind (Common one page), 04-containers/ and 05-widgets/ with a page for each family, then 06-media.html, 07-motion.html and 08-words.html; no Theme page",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -3457,7 +3457,7 @@
                     {
                       "text": "Find a category's Media, Motion and Words drawn as pages",
                       "id": "MKT.SCRIPTS.711",
-                      "description": "Each is page 06 to 08 of the category's folder, with a head section for what the spec sets and one section for each kind of the part; a language holds no Theme part, so there is no Theme page (RULE.SUPPORT.SURFACE.642)",
+                      "description": "Each is page 06 to 08 of the category's folder, with a head section for what the spec sets and one section for each kind of the part; a language holds no Theme part, so there is no Theme page",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -3962,7 +3962,7 @@
                     {
                       "text": "See every kind and case of a container or widget family at once",
                       "id": "MKT.SCRIPTS.721",
-                      "description": "A family page draws each kind in each case one after another, each under a heading that carries no note, and the notes count every top-level section (RULE.SUPPORT.SURFACE.643 · MUST)",
+                      "description": "A family page draws each kind in each case one after another, each under a heading that carries no note, and the notes count every top-level section",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -4106,7 +4106,7 @@
                     {
                       "text": "See a sample draw a picture its language holds",
                       "id": "MKT.SCRIPTS.724",
-                      "description": "A slot the render drew as src=\"asset:/\" is copied from the resolved language's assets/ into the home's assets// and its src written relative to the page; a file not found stays as drawn and is said (RULE.SUPPORT.SURFACE.644 · MUST)",
+                      "description": "A slot the render drew as src=\"asset:/\" is copied from the resolved language's assets/ into the home's assets// and its src written relative to the page; a file not found stays as drawn and is said",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -4154,7 +4154,7 @@
                     {
                       "text": "Resolve a language no repository holds or installs yet",
                       "id": "MKT.SCRIPTS.725",
-                      "description": "Language resolve  reads the plugin's languages.json after the installed step, fetches a listed package once at its version into ~/.saasplane/languages/@/ and reads it there, printing the step; the repository's own answers first (RULE.SUPPORT.SURFACE.640 · MUST)",
+                      "description": "Language resolve  reads the plugin's languages.json after the installed step, fetches a listed package once at its version into ~/.saasplane/languages/@/ and reads it there, printing the step; the repository's own answers first",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -4202,7 +4202,7 @@
                     {
                       "text": "Be refused a language that holds a Theme part",
                       "id": "MKT.SCRIPTS.726",
-                      "description": "Language check refuses categories..THEME and says to move its values to the app's src/spn.surface.json (RULE.SUPPORT.SURFACE.642 · MUST)",
+                      "description": "Language check refuses categories..THEME and says to move its values to the app's src/spn.surface.json",
                       "titleFacts": [
                         {
                           "mtype": "CODE",

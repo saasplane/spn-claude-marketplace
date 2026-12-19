@@ -694,6 +694,10 @@
         "mtype": "TABLE",
         "columns": [
           {
+            "code": "rule",
+            "title": "Rule"
+          },
+          {
             "code": "what-it-decides",
             "title": "What it decides"
           },
@@ -704,6 +708,11 @@
         ],
         "rows": [
           [
+            {
+              "text": "",
+              "facts": [],
+              "blocks": []
+            },
             {
               "text": "a repository answers to the world it declares, which is what makes its manifest the one place a stack is read from",
               "facts": [],
@@ -717,6 +726,11 @@
           ],
           [
             {
+              "text": "",
+              "facts": [],
+              "blocks": []
+            },
+            {
               "text": "a folder per skill value and a value per folder, so a provider folder carries material and never a skill of its own",
               "facts": [],
               "blocks": []
@@ -729,6 +743,11 @@
           ],
           [
             {
+              "text": "",
+              "facts": [],
+              "blocks": []
+            },
+            {
               "text": "a rule reaches a write-time hook only where review would be too late, which is why the cycle rule is here as well as in the command-line tool",
               "facts": [],
               "blocks": []
@@ -740,6 +759,11 @@
             }
           ],
           [
+            {
+              "text": "",
+              "facts": [],
+              "blocks": []
+            },
             {
               "text": "the enablement grammar the source subject's refusals are written against",
               "facts": [],

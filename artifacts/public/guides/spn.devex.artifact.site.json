@@ -94,7 +94,21 @@
       "actions": []
     },
     "footer": {
-      "groups": []
+      "groups": [
+        {
+          "label": "Categories",
+          "links": [
+            {
+              "label": "Set up",
+              "href": "/set-up/"
+            },
+            {
+              "label": "Prove",
+              "href": "/prove/"
+            }
+          ]
+        }
+      ]
     }
   },
   "seo": {
