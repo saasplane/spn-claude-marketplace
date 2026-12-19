@@ -16,6 +16,7 @@
 import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { type Action, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { WORKSTREAMS } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { readLines } from "../../lib/cost.ts";
 import { priceOf } from "../../lib/model-prices.ts";
 import { devexRepoOf } from "../../lib/kpis.ts";
@@ -81,12 +82,12 @@ function roll(args: string[]): number {
   };
   const name = basename(ws);
   const own = rowsOf(lines, name, person, zone, rate);
-  merge(join(devex, "workstreams", name, "usage.json"), own, (a, b) => a.on === b.on && a.person === b.person && a.arc === b.arc);
+  merge(join(devex, WORKSTREAMS, name, "usage.json"), own, (a, b) => a.on === b.on && a.person === b.person && a.arc === b.arc);
   const loose = rowsOf(lines.filter((one) => !one.workstream).map((one) => ({ ...one, workstream: "-", stage: null, arc: null })), "-", null, zone, rate)
     .map(({ on, stages, tokens, costInr }) => ({ on, stages, tokens, costInr }));
   const kept = join(devex, "usage", `${person ?? "workspace"}.json`);
   if (loose.length) merge(kept, loose, (a, b) => a.on === b.on);
-  console.log(`ok · ${name} · ${own.length} row(s) rolled for ${person ?? "no person"} into ${join(devex, "workstreams", name, "usage.json")}${loose.length ? ` · ${loose.length} unattributed day(s) into ${kept}` : ""}${rate === null ? " · costInr null: no usage.inrPerUsd" : ""}`);
+  console.log(`ok · ${name} · ${own.length} row(s) rolled for ${person ?? "no person"} into ${join(devex, WORKSTREAMS, name, "usage.json")}${loose.length ? ` · ${loose.length} unattributed day(s) into ${kept}` : ""}${rate === null ? " · costInr null: no usage.inrPerUsd" : ""}`);
   return 0;
 }
 
