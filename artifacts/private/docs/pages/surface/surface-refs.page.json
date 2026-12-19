@@ -633,12 +633,7 @@
         "rows": [
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.WORKSPACE.118"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },

@@ -1,6 +1,7 @@
 // RESTATES: spn-foundation docs/02-constructs/01-devex/01-lifecycle/06-measure.md
 //           docs/02-constructs/02-support/05-analytics/05-measures.md
 // The chapters are the source of truth; a rule change is edited there first, then here, in the same change.
+//
 // Decided shape: workstream 042-restructure N025, work/s173-final.md § Measuring and storing and § Contracts.
 //
 // Measure every repo of the workspace's products and append the run to the workspace's data.
@@ -479,16 +480,19 @@ function run(args: string[], write: boolean): number {
   const words = readWords(args, { repo: VALUE });
   if (words.paths.length > 0) throw new UsageFault("takes no path; it runs from the workspace and reads the product map.");
   const workspace = workspaceOf();
-  // The organization model (S181): the catalogue, the teams and each product's repositories sit in data/company/.
-  const company = join(workspace, "data", "company");
-  const catalogue = readJSON(join(company, "catalogue.data.json"));
-  const productsDir = join(company, "products");
+  // The organization model: the catalogue, the teams and each product's repositories sit in the records of the private
+  // `data/<org>-workspace/` dataset (the one data folder whose name ends in `-workspace`).
+  const dataDir = join(workspace, "data");
+  const datasetName = existsSync(dataDir) ? readdirSync(dataDir).filter((name) => name.endsWith("-workspace") && existsSync(join(dataDir, name, "records"))).sort()[0] : undefined;
+  const records = join(dataDir, datasetName ?? "-workspace", "records");
+  const catalogue = readJSON(join(records, "catalogue.json"));
+  const productsDir = join(records, "products");
   const products = existsSync(productsDir)
-    ? readdirSync(productsDir).filter((name) => name.endsWith(".data.json") && !name.endsWith(".catalogue.data.json")).sort()
+    ? readdirSync(productsDir).filter((name) => name.endsWith(".json") && !name.endsWith(".catalogue.json")).sort()
         .map((name) => { const product = readJSON(join(productsDir, name)); return { code: product?.code ?? null, repos: product?.repos ?? [] }; })
     : [];
   // A run line is read for the teams and products as they stood when it was measured; the digest says which.
-  const teamsDigest = digestOf({ teams: readJSON(join(company, "teams.data.json"))?.teams ?? [], products });
+  const teamsDigest = digestOf({ teams: readJSON(join(records, "teams.json"))?.teams ?? [], products });
   const map = productRepos(workspace);
   const named = words.value("repo");
   if (named !== null && !map.includes(named)) { console.error(`${named}: no product page names this repo in its \`## Realized by\` table`); return 1; }

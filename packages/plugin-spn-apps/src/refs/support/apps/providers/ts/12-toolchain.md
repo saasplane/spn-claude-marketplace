@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/12-toolchain.md",
-      "seen": "c64e0659"
+      "seen": "2a47b141"
     }
   ]
 }
@@ -19,6 +19,8 @@
 **The test overlay is chosen by runner, not by kind.** Two packages of different kinds running the same runner share an overlay; one package running two runners has two.
 
 **The per-tier targets are inferred, never declared** — a package gains a tier by having that tier's folder, not by writing a target for it.
+
+**A `MODULE_UNIVERSAL` package builds like `SUPPORT_UNIVERSAL`: the dual `dist/index.esm.js` + `dist/index.cjs`, and its `openapi/openapi.json` is exported as the door `./openapi.json`.**
 
 **A `MODULE_SERVER` package has a second door, and the toolchain builds and publishes it with no setting in the package.** The rollup factory returns a second configuration when `src/remote/index.ts` exists, writing `dist/remote/index.esm.js`, `dist/remote/index.cjs` and `dist/remote/index.d.ts` beside the main output; the package's `rollup.config.js` stays one line. `spn-postbuild` writes `exports['./remote']` beside `exports['.']`, with `types` first, and refuses a manifest that names a file the build did not make. The check holds that `src/contract/` and `src/remote/` import nothing from the rest of the module. A door has one form in both manifests, a subpath of `exports`: the source manifest names `.`, `./remote` and `./package.json`, each pointing at source, and `spn-postbuild` replaces them with the built files and refuses a module that has `src/remote/index.ts` and does not name it. A service run from source loads its modules as ES modules and resolves `@saasplane/module-server-iam-ts/remote` from the manifest, reading no folder. The small folder `remote/package.json`, whose entry is `../src/remote/index.ts`, stays for the type checker of the server kinds, which resolves a subpath by folder.
 

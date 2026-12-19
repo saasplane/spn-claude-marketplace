@@ -570,6 +570,10 @@
         "mtype": "TABLE",
         "columns": [
           {
+            "code": "rule",
+            "title": "Rule"
+          },
+          {
             "code": "what-it-decides",
             "title": "What it decides"
           },
@@ -580,6 +584,11 @@
         ],
         "rows": [
           [
+            {
+              "text": "",
+              "facts": [],
+              "blocks": []
+            },
             {
               "text": "a card is a restatement, carrying its sources and adding no rule",
               "facts": [],
@@ -593,6 +602,11 @@
           ],
           [
             {
+              "text": "",
+              "facts": [],
+              "blocks": []
+            },
+            {
               "text": "which manifest declares which kind of estate node, which the manifest card restates",
               "facts": [],
               "blocks": []
@@ -604,6 +618,11 @@
             }
           ],
           [
+            {
+              "text": "",
+              "facts": [],
+              "blocks": []
+            },
             {
               "text": "a card carries rules it does not own and adds none",
               "facts": [],

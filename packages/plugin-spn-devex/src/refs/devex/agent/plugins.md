@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/04-plugins.md",
-      "seen": "7c6732f3"
+      "seen": "c141e121"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md",
-      "seen": "79721d42"
+      "seen": "a43e4735"
     }
   ]
 }
@@ -15,7 +15,7 @@
 
 # Agent Plugins — What You Are Holding
 
-What a plugin is, the four kinds of file inside one, the `spn:restates` stamp, and the difference between a BUILDER checkout and a PARTNER install. Read this first if you are working out what the folder in front of you actually is. Source of truth: the foundation's `02-constructs/01-devex/02-agent/04-plugins.md` and `04-capabilities/01-devex/02-agent/04-plugins/01-plugins.md`. Where this restatement and those disagree, the sources win and this file is regenerated.
+What a plugin is, the four kinds of file inside one, the `spn:restates` stamp, and the difference between a BUILDER checkout and a PARTNER install. Read this first if you are working out what the folder in front of you actually is. Source of truth: the foundation's `02-constructs/01-devex/03-agent/04-plugins.md` and `04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md`. Where this restatement and those disagree, the sources win and this file is regenerated.
 
 ## What a plugin is
 
@@ -68,15 +68,15 @@ An edit to the folder changes nothing about the cache until an install copies on
 | **Path** | It says what the action acts on, and it may be a folder inside a repository or one file. A check of the whole corpus still reads everything and reports only the findings under the path. | `spn-devex docs audit check docs/artifacts` |
 | **Filter** | An option named for what it selects: `--variant` for documents, `--block` for a generated block, `--finding` for a kind of finding. | `--finding link` |
 
-**Name the smallest path the work needs, and run `check` before `write`.** A `write` with no path refuses, so a write never reaches a file nobody named. With no path, `check` and `show` take the repository you are in, and they refuse at a workspace root, where several repositories sit side by side. **A lookup is the exception** (`RULE.DEVEX.AGENT.112` · MUST · skill:spn-devex/develop): it takes a name or a few words rather than a path, such as `spn-surface unit show <Unit>`. Inside a repository it reads the plugin's own copy and that repository; at the workspace root it reads every member repository and names the one each answer came from, and `--repo` narrows it to one.
+**Name the smallest path the work needs, and run `check` before `write`.** A `write` with no path refuses, so a write never reaches a file nobody named. With no path, `check` and `show` take the repository you are in, and they refuse at a workspace root, where several repositories sit side by side. **A lookup is the exception** (`RULE.DEVEX.AGENT.112` · MUST · skill:spn-devex/build): it takes a name or a few words rather than a path, such as `spn-surface unit show <Unit>`. Inside a repository it reads the plugin's own copy and that repository; at the workspace root it reads every member repository and names the one each answer came from, and `--repo` narrows it to one.
 
 **Read the exit.** For `check` and `write`, exit 1 means a rule finding. Exit 2 means the command was typed wrongly, and the refusal prints the usage to type. `spn-<plugin> help` lists every command with its actions.
 
 ## The `spn:restates` stamp
 
-**A stamp lives here and nowhere else, and it cites another repository — never this one** (`RULE.DEVEX.AGENT.073` · MUST · skill:spn-devex/develop). Both halves follow from what a restatement is for: it exists because a rule lives in the book and is repeated here, where the book cannot be read, and the `seen` hash is what makes that gap reportable. **A file citing its own repository has no gap to report** — both halves move in the same commit — so the stamp has no work to do and the hash stops matching the file with nobody to notice. Do not stamp a generated ref against the generator that writes it: say which command produces the file, in prose, and let a reader re-run it. `restates check` reports a stamp found outside a marketplace plugin and a citation of the plugin's own repository, with no exception for a generated file stamping its own generator.
+**A stamp lives here and nowhere else, and it cites another repository — never this one** (`RULE.DEVEX.AGENT.073` · MUST · skill:spn-devex/build). Both halves follow from what a restatement is for: it exists because a rule lives in the book and is repeated here, where the book cannot be read, and the `seen` hash is what makes that gap reportable. **A file citing its own repository has no gap to report** — both halves move in the same commit — so the stamp has no work to do and the hash stops matching the file with nobody to notice. Do not stamp a generated ref against the generator that writes it: say which command produces the file, in prose, and let a reader re-run it. `restates check` reports a stamp found outside a marketplace plugin and a citation of the plugin's own repository, with no exception for a generated file stamping its own generator.
 
-**The stamp is a comment block at the top of a ref, and it is the one place a restatement declares what it stands on.** In a skill's `SKILL.md` it comes right after the frontmatter, because a skill whose first line is not its frontmatter is never offered to the session (`RULE.DEVEX.AGENT.108` · MUST · skill:spn-devex/develop). You write one without reading any tool's source:
+**The stamp is a comment block at the top of a ref, and it is the one place a restatement declares what it stands on.** In a skill's `SKILL.md` it comes right after the frontmatter, because a skill whose first line is not its frontmatter is never offered to the session (`RULE.DEVEX.AGENT.108` · MUST · skill:spn-devex/build). You write one without reading any tool's source:
 
 ```jsonc
 <!-- spn:restates
@@ -203,13 +203,13 @@ You never type a plugin name. The wiring command reads the repository's own mani
 
 | What the repository declares | The set it loads |
 | --- | --- |
-| the foundation world | `spn-devex` |
-| the apps world | `spn-devex`, `spn-surface` and `spn-apps`; the declared stack picks which `providers/` folder the work reaches, never a plugin |
-| the estate world | `spn-devex` and `spn-infra` |
-| a general world, or no manifest at all | `spn-devex` alone |
+| the foundation, workspace, devex and marketplace worlds | `spn-devex` and `spn-product` |
+| the apps world | `spn-devex`, `spn-product`, `spn-surface` and `spn-apps`; the declared stack picks which `providers/` folder the work reaches, never a plugin |
+| the estate world | `spn-devex`, `spn-product` and `spn-infra` |
+| no manifest at all | `spn-devex` alone |
 | the workspace root | the union of its members' sets |
 
-**The world decides the set, and nothing else does — MUST** (`DEC.DEVEX.AGENT.039`). **`APPS` loads `spn-surface` and `spn-apps` together, because `spn-apps` points into `spn-surface`**: a world that loaded one without the other would send apps' steps to a file that is not there. A workspace with no `APPS` member gets no `spn-surface`.
+**The world decides the set, and nothing else does — MUST** (`DEC.DEVEX.AGENT.039`). **`APPS` loads `spn-surface` and `spn-apps` together, because `spn-apps` points into `spn-surface`**: a world that loaded one without the other would send apps' steps to a file that is not there. A workspace with no `APPS` member gets no `spn-surface`. **The set is five plugins, and `spn-product` is loaded in every world beside `spn-devex`** (`RULE.DEVEX.AGENT.189` · MUST · skill:spn-devex/deliver).
 
 **A repository with no claim gets `spn-devex` and never a stack's.** Hand such a repository a stack's skills and you have offered commands whose door is not there — the command exists in the session and refuses the moment it runs.
 

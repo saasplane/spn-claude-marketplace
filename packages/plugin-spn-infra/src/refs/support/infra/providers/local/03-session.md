@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/03-session.md",
-      "seen": "ced8bb57"
+      "seen": "6138faba"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/08-web.md",
-      "seen": "f05fb20e"
+      "seen": "1162c7e4"
     }
   ]
 }
@@ -36,21 +36,27 @@
 
 ## Routes, overlays and the session a container reads
 
-**The route as data and the overlay with an address are built in the Support stack.** `@saasplane/support-web-ts` holds the first and `@saasplane/support-web-ds-ts` the second, and the sample app of the stack uses both. The Platform's nine web modules declare their routes as `<MOD>_ROUTES`, and its pages show an entry with `useDSOverlayRoute`. **The provider a partner mounts and `usePlatformSession` are built in the Platform's `@saasplane/support-web-ui-ts`.** The callback after a save is built on the Platform's entry containers as a required prop, `onSaved`. No test proves any of these yet. Read the installed package before you use a name: a package you installed may be older than this ref. The rules behind the names are in `../../shape.md` and `../../module/README.md` in this plugin.
+**The overlay with an address is built in the Support stack, and the pages constant, the app's mounts and the universal links are planned.** `@saasplane/support-web-ds-ts` holds the overlay, and the Platform's pages show an entry with `useDSOverlayRoute`. The Platform's web modules still declare routes until the Support major version, which removes `prepareModuleRoutes`, the route keys, the URL builders and `ISPRoute` with no deprecation window. **The provider a partner mounts and `usePlatformSession` are built in the Platform's `@saasplane/support-web-ui-ts`.** The callback after a save is built on the Platform's entry containers as a required prop, `onSaved`. No test proves any of these yet. Read the installed package before you use a name: a package you installed may be older than this ref. The rules behind the names are in `../../shape.md` and `../../module/README.md` in this plugin.
 
-**A route as data** lives in `@saasplane/support-web-ts`, in `utils/route.ts`, with no router inside (`RULE.SUPPORT.APPS.186` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.189` · MUST · skill:spn-apps/implement).
+**A module's pages as data** live in the Support web kit, `@saasplane/support-web-ts`, with no router inside (`RULE.SUPPORT.APPS.186` · MUST · skill:spn-apps/implement). The kit holds a function, so these types are the kit's and not the contract's.
 
-| What | TypeScript | State |
-| --- | --- | --- |
-| A route | `ISPRoute`: `key` and `path`. A path names a value as `:name` and an optional one as `:name?` | decided |
-| What a route needs | `permissions?` and `enablements?` on `ISPRoute` (`RULE.SUPPORT.APPS.187` · MUST · skill:spn-apps/implement) | proposed |
-| The category of a route | `category?` on `ISPRoute`, an `SPSurfaceCategoryType` from `@saasplane/support-contract-ts`: the surface category its page serves (`RULE.SUPPORT.APPS.270` · MUST · skill:spn-apps/implement) | decided |
-| The routes by key | `prepareRouteMap(routes, paths?)`. `paths` replaces the path of a key, which is how an app moves a module's default path (`RULE.SUPPORT.APPS.188` · GUIDE) | proposed |
-| The address of a route | `getRouteUrl(route, params?, query?)`. It fills each `:name` and adds the query | decided |
-| A missing value | `getRouteUrl` throws where a required value is missing | proposed |
-| The category of an address | `getRouteCategory(routes, url, main)`: the category of the route the address is at, else `main` | decided |
-| At or under | `isRouteUrlUnder(url, currentUrl)`. It compares whole parts of the path, and leaves out the query and the part after `#` | decided |
-| The entry in view | `getRouteUrlInView(urls, currentUrl)` (`RULE.SUPPORT.APPS.191` · MUST · skill:spn-apps/implement). That the longest address wins is proposed | decided |
+```ts
+SPWebPage  { load: SPWebPageLoad | null; needs: { authz: CDTString | null; enablements: CDTString[] }; params: CDTString[]; surface: SPSurfacePage }
+SPWebPages { code: CDTString; pages: { [pageKey: string]: SPWebPage } }
+SPSurfacePage { description; page: SPSurfacePageKindType; records: CDTString[]; suggested: { kind; path; label; icon: CDTString | null } }
+```
+
+| What | TypeScript |
+| --- | --- |
+| A module's pages | `<MOD>_WEB_PAGES`, an `SPWebPages`, its keys the enum `<Mod>PageType` |
+| The app's mounts | `APP_MOUNTS = [{ mount: IAM_WEB_PAGES, path: 'people' }]` |
+| The app's rows and menu | `prepareAppPages(translate)` and `prepareAppNav(translate)`; a row is `{ page, path, label, icon, load? }` |
+| The app's links | `APP_LINKS = { [recordCode]: { page?, actions?: { [verb]: pageKey \| null } } }` |
+| A universal link | `SPLinkType { RECORD, RECORD_ACTION }`, `SPLink { mtype; record; id }`, `SPRecordLink` and `SPRecordActionLink { mtype: RECORD_ACTION; action; token; values }`, and the one builder `getLinkAddress(host, link)` |
+| At or under | `isRouteUrlUnder(url, currentUrl)`. It compares whole parts of the path, and leaves out the query and the part after `#` |
+| The entry in view | `getRouteUrlInView(urls, currentUrl)` (`RULE.SUPPORT.APPS.191` · MUST · skill:spn-apps/implement) |
+
+`needs`, `params` and the page keys are published, with the contract's evolution rules; `surface` is advisory and no code draws it. A page with `load: null` is designed and not built, and an app that lists one stops at start-up.
 
 None of these imports a router or reads `window.location`. The app hands them the current address.
 

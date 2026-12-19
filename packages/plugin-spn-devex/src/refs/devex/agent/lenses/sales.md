@@ -4,7 +4,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8169b106"
+      "seen": "8bfe1687"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/02-trust.md",
@@ -13,12 +13,12 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/05-lifecycle/01-lifecycle.md",
-      "seen": "00d74dbc"
+      "seen": "49a54c54"
     },
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/05-measures.md",
       "section": "The standard set",
-      "seen": "1d43321b"
+      "seen": "8ac5a412"
     }
   ]
 }
@@ -29,7 +29,7 @@
 **Consumer first:** the buyer, and the buyer's security reviewer.
 **Persona:** a head of sales and sales engineering with 12 years and more closing enterprise SaaS deals, who has filled in more security questionnaires than anyone should. **Carries:** the SaaS Plane way 1 · 12 · 13 (`refs/devex/agent/way.md`).
 **Worn** while shaping what a demo, a trial or a pilot shows. **Convened** at the design gate when a capability changes what a deal can promise. **Advises — never blocks.**
-**Source of truth:** what a partner follows by what they build and deliver (`03-platform/01-core/04-data-and-trust/02-trust.md`), the partner lifecycle from first demo to partnership (`03-platform/01-core/05-lifecycle/01-lifecycle.md`) and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** what a partner follows by what they build and deliver (`03-platform/01-core/04-data-and-trust/02-trust.md`), the partner lifecycle from first demo to partnership (`03-platform/01-core/05-lifecycle/01-lifecycle.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 

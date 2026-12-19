@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/04-infra/04-resources.md",
-      "seen": "bdab51de"
+      "seen": "a2ee85c5"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/04-resources/",
-      "seen": "a0adff05"
+      "seen": "d1843a3a"
     }
   ]
 }
@@ -217,3 +217,7 @@ Not everything a platform runs is something SaaS Plane wrote, and third parties 
 | a module writing outside its tagged space | the identity scoping failed, and detachment can no longer be checked |
 
 Try it: `spnutils infra config render dmo in-dev api` — it composes one application's environment and masks every secret.
+
+## Artifacts are stored in a pair at each level, and no declaration names it
+
+**The organization and each platform environment hold a public and a private artifact store as each level's default, and nothing declares them** (`RULE.SUPPORT.INFRA.166` · MUST · skill:spn-infra/implement). The organization's pair is `{org}-s3-storage` (CDN at `storage.{company domain}`) and `{org}-s3-storage-private` (internal load balancer at `storage.internal.{company domain}`); a platform environment's is `{org}-{spc}-{env}-s3-artifacts` and `…-artifacts-private`. An artifact is a path inside the organization's general storage, `{public|private}/artifacts/{sites|datasets}/{repo}/{code}/{version}/`, never a bucket of its own. Storage follows ownership and cost, never exposure, so the organization's buckets are not counted under a platform's cost; no network fronts another estate's bucket; locally the store is the organization's MinIO, `{org}-storage`. Each store's endpoint is a configuration fact of the platform's own prefix, such as `HRG_ORG_STORAGE_PUBLIC_ENDPOINTS` and `HRG_RESOURCE_STORAGE_ARTIFACTS_ENDPOINTS`, each also with the `VITE_` prefix for a web app.

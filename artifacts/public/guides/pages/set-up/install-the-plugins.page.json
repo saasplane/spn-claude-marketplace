@@ -68,10 +68,20 @@
       },
       {
         "mtype": "PARAGRAPH",
+        "text": "Everything below is a terminal command."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "before-you-start",
+        "level": 2,
+        "text": "Before you start"
+      },
+      {
+        "mtype": "PARAGRAPH",
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "Everything below is a terminal command. Run the "
+            "text": "Run the "
           },
           {
             "mtype": "CODE",
@@ -79,7 +89,7 @@
           },
           {
             "mtype": "TEXT",
-            "text": " ones "
+            "text": " commands "
           },
           {
             "mtype": "TEXT",
@@ -450,278 +460,6 @@
         ]
       },
       {
-        "mtype": "HEADING",
-        "id": "the-traps",
-        "level": 2,
-        "text": "The traps"
-      },
-      {
-        "mtype": "PARAGRAPH",
-        "text": "Every one of these has cost somebody a day, so they are worth reading before you need them."
-      },
-      {
-        "mtype": "TABLE",
-        "columns": [
-          {
-            "code": "the-trap",
-            "title": "The trap"
-          },
-          {
-            "code": "what-actually-happens",
-            "title": "What actually happens"
-          },
-          {
-            "code": "what-you-do",
-            "title": "What you do"
-          }
-        ],
-        "rows": [
-          [
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "Declaring is not loading",
-                  "style": {
-                    "marks": [
-                      "STRONG"
-                    ]
-                  }
-                }
-              ],
-              "facts": [],
-              "blocks": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "enabledPlugins"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " in "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": ".claude/settings.json"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " names what a repository wants. Nothing reads that name and fetches it. Until an install runs, the repository's sessions carry no plugin at all"
-                }
-              ],
-              "facts": [],
-              "blocks": []
-            },
-            {
-              "text": "run the install; a settings file alone never loads anything",
-              "facts": [],
-              "blocks": []
-            }
-          ],
-          [
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "Cached is not loaded",
-                  "style": {
-                    "marks": [
-                      "STRONG"
-                    ]
-                  }
-                }
-              ],
-              "facts": [],
-              "blocks": []
-            },
-            {
-              "text": "the cache holds every version ever installed, keyed by version, and most of those directories are live for nobody. A directory being present proves nothing",
-              "facts": [],
-              "blocks": []
-            },
-            {
-              "text": "read the live path from the CLI, never from the cache listing",
-              "facts": [],
-              "blocks": []
-            }
-          ],
-          [
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "Installed is not enabled",
-                  "style": {
-                    "marks": [
-                      "STRONG"
-                    ]
-                  }
-                }
-              ],
-              "facts": [],
-              "blocks": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "a plugin can sit installed in the cache and be switched off. "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "claude plugin list"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " prints a status per entry, and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "claude plugin enable"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " and "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "disable"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " move it"
-                }
-              ],
-              "facts": [],
-              "blocks": []
-            },
-            {
-              "text": "check the status line, not the presence of the folder",
-              "facts": [],
-              "blocks": []
-            }
-          ],
-          [
-            {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "claude plugin update"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " cannot refresh",
-                  "style": {
-                    "marks": [
-                      "STRONG"
-                    ]
-                  }
-                }
-              ],
-              "facts": [],
-              "blocks": []
-            },
-            {
-              "text": "it is version-gated. At the same version it reports that you are already on the latest and copies nothing. An in-place edit to a directory-source plugin moves no bytes",
-              "facts": [],
-              "blocks": []
-            },
-            {
-              "text": "uninstall, then install, at the same version",
-              "facts": [],
-              "blocks": []
-            }
-          ],
-          [
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The scope defaults to ",
-                  "style": {
-                    "marks": [
-                      "STRONG"
-                    ]
-                  }
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "user"
-                }
-              ],
-              "facts": [],
-              "blocks": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "an uninstall without "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "--scope project"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " reports success against a scope holding nothing, and the project install it was meant to clear is still there"
-                }
-              ],
-              "facts": [],
-              "blocks": []
-            },
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "pass "
-                },
-                {
-                  "mtype": "CODE",
-                  "text": "--scope project"
-                },
-                {
-                  "mtype": "TEXT",
-                  "text": " to the uninstall as well as the install"
-                }
-              ],
-              "facts": [],
-              "blocks": []
-            }
-          ],
-          [
-            {
-              "textParts": [
-                {
-                  "mtype": "TEXT",
-                  "text": "The cache path carries a version",
-                  "style": {
-                    "marks": [
-                      "STRONG"
-                    ]
-                  }
-                }
-              ],
-              "facts": [],
-              "blocks": []
-            },
-            {
-              "text": "the installed path ends in the version, and an uninstalled version can survive beside the live one carrying an orphan marker",
-              "facts": [],
-              "blocks": []
-            },
-            {
-              "text": "never type a cache path with a version in it; ask the CLI which directory is live",
-              "facts": [],
-              "blocks": []
-            }
-          ]
-        ],
-        "foot": []
-      },
-      {
         "mtype": "PARAGRAPH",
         "textParts": [
           {
@@ -762,9 +500,72 @@
       },
       {
         "mtype": "HEADING",
-        "id": "step-4-prove-it-loaded",
+        "id": "clean-reset-and-verify",
         "level": 2,
-        "text": "Step 4 — prove it loaded"
+        "text": "Clean reset and verify"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Do this after the install, so the window you work in carries the plugins you meant it to. Nothing here touches a file you wrote: the sync rewrites only the files it generates, a fresh window loads them, and the checks prove what loaded."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "take-a-fresh-window",
+        "level": 3,
+        "text": "Take a fresh window"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The order is load-bearing, and reversing it costs you a second reload:"
+      },
+      {
+        "mtype": "LIST",
+        "marker": "NUMBER",
+        "items": [
+          {
+            "text": "every edit you intend to make;",
+            "blocks": []
+          },
+          {
+            "text": "the install, once;",
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "CODE",
+                "text": "spnutils repo agent-sync"
+              },
+              {
+                "mtype": "TEXT",
+                "text": " or "
+              },
+              {
+                "mtype": "CODE",
+                "text": "spnutils workspace agent-sync"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ", which re-mint the generated rules, the managed instruction block and the permission tiers;"
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "text": "one fresh window.",
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "All three of the things step 3 writes are read when a session starts. A window opened before it loads the previous generation, and a half-reloaded session is one where you cannot tell which surface answered you."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "prove-it-loaded",
+        "level": 3,
+        "text": "Prove it loaded"
       },
       {
         "mtype": "PARAGRAPH",
@@ -948,57 +749,196 @@
       },
       {
         "mtype": "HEADING",
-        "id": "step-5-fresh-window-take-a-fresh-window",
+        "id": "if-something-fails",
         "level": 2,
-        "text": "Step 5 — Fresh window — take a fresh window"
+        "text": "If something fails"
       },
       {
         "mtype": "PARAGRAPH",
-        "text": "The order is load-bearing, and reversing it costs you a second reload:"
+        "text": "Every one of these has cost somebody a day, so they are worth reading before you need them."
       },
       {
-        "mtype": "LIST",
-        "marker": "NUMBER",
-        "items": [
+        "mtype": "PARAGRAPH",
+        "textParts": [
           {
-            "text": "every edit you intend to make;",
-            "blocks": []
+            "mtype": "TEXT",
+            "text": "Declaring is not loading.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
           },
           {
-            "text": "the install, once;",
-            "blocks": []
+            "mtype": "TEXT",
+            "text": " "
           },
           {
-            "textParts": [
-              {
-                "mtype": "CODE",
-                "text": "spnutils repo agent-sync"
-              },
-              {
-                "mtype": "TEXT",
-                "text": " or "
-              },
-              {
-                "mtype": "CODE",
-                "text": "spnutils workspace agent-sync"
-              },
-              {
-                "mtype": "TEXT",
-                "text": ", which re-mint the generated rules, the managed instruction block and the permission tiers;"
-              }
-            ],
-            "blocks": []
+            "mtype": "CODE",
+            "text": "enabledPlugins"
           },
           {
-            "text": "one fresh window.",
-            "blocks": []
+            "mtype": "TEXT",
+            "text": " in "
+          },
+          {
+            "mtype": "CODE",
+            "text": ".claude/settings.json"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " names what a repository wants. Nothing reads that name and fetches it. Until an install runs, the repository's sessions carry no plugin at all. Run the install; a settings file alone never loads anything."
           }
         ]
       },
       {
         "mtype": "PARAGRAPH",
-        "text": "All three of the things step 3 writes are read when a session starts. A window opened before it loads the previous generation, and a half-reloaded session is one where you cannot tell which surface answered you."
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Cached is not loaded.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " The cache holds every version ever installed, keyed by version, and most of those directories are live for nobody. A directory being present proves nothing. Read the live path from the CLI, never from the cache listing."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Installed is not enabled.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " A plugin can sit installed in the cache and be switched off. "
+          },
+          {
+            "mtype": "CODE",
+            "text": "claude plugin list"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " prints a status per entry, and "
+          },
+          {
+            "mtype": "CODE",
+            "text": "claude plugin enable"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and "
+          },
+          {
+            "mtype": "CODE",
+            "text": "disable"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " move it. Check the status line, not the presence of the folder."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "CODE",
+            "text": "claude plugin update"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " cannot refresh.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " It is version-gated. At the same version it reports that you are already on the latest and copies nothing, so an in-place edit to a directory-source plugin moves no bytes. Uninstall, then install, at the same version."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The scope defaults to ",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "CODE",
+            "text": "user"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ".",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " An uninstall without "
+          },
+          {
+            "mtype": "CODE",
+            "text": "--scope project"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " reports success against a scope holding nothing, and the project install it was meant to clear is still there. Pass "
+          },
+          {
+            "mtype": "CODE",
+            "text": "--scope project"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " to the uninstall as well as the install."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The cache path carries a version.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " The installed path ends in the version, and an uninstalled version can survive beside the live one carrying an orphan marker. Never type a cache path with a version in it; ask the CLI which directory is live."
+          }
+        ]
       }
     ]
-  }
+  },
+  "restates": []
 }

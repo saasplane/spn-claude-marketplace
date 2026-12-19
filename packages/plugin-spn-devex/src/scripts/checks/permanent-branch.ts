@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation 02-scm.md — work reaches develop, qa, uat and main only by a pull request.
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/01-lifecycle/03-build.md — work reaches develop, qa, uat and main only by a pull request.
 //
 // Refuses a `git commit` on a permanent branch of a SaaS Plane repository, one whose root holds `sprepo.json`.
 // Every other repository is ignored, the workspace's own .spndevex among them: it has no remote and only main.

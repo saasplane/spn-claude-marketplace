@@ -30,7 +30,7 @@ export type CostRow = {
   modelMs: number; models: string[]; money: number | null;
 };
 
-type Line = {
+export type Line = {
   at: string | null; session: string | null; agent: string | null; workstream: string | null; arc: string | null;
   part: string | null; skill: string | null; stage: string | null; work: string | null; id: string | null; model: string | null; ms: number;
   input: number; cacheRead: number; cacheWrite: number; output: number;
@@ -76,7 +76,7 @@ export function displayName(workstream: string | null, arc: string | null = null
 const count = (value: unknown): number => (typeof value === "number" && Number.isFinite(value) ? value : 0);
 
 /** Every `TURN` row, rotated log first and live log second, each reply once by its id; a row the writer could not have produced is skipped. */
-function readLines(root: string): Line[] {
+export function readLines(root: string): Line[] {
   const seen = new Set<string>();
   const lines: Line[] = [];
   const folders = foldersByNumber(root);

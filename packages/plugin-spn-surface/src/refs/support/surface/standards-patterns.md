@@ -3,24 +3,24 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/04-standards-patterns.md",
-      "seen": "47844d21"
+      "seen": "b2f6f37c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/04-standards-patterns/",
-      "seen": "14201d2d"
+      "seen": "e81a654f"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/03-app-page-kinds.md",
-      "seen": "6404bed1"
+      "seen": "7040e580"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/02-web/01-app-page-kinds.md",
-      "seen": "c7b021b4"
+      "seen": "db3e968e"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
       "section": "`SKELETON` — a mock of a layout",
-      "seen": "5dbe783b"
+      "seen": "e7fa707f"
     }
   ]
 }
@@ -77,7 +77,7 @@ Task and flow patterns hold on every surface category. A page kind is chosen by 
 | Task intent | The pattern covers | Blocks that carry it | For |
 | --- | --- | --- | --- |
 | Move | going to another place, and knowing where you are | the layout · `DSNavList` · `DSNavMenu` · `DSNavBarSide` · `DSNavBarTop` · `DSTabs` · `DSBreadcrumb` · `DSLink` | Team · Individual · Visitor · Learner. For an Individual, the few places that fit one bar, never a tree of sections; for a Visitor, a site's bar and its doors |
-| Find | search, filter, sort, and paging through records | `DSFilterBar` · `DSDataTable` · `DSCommandPalette` · `DSPagination` | Team · Individual · Learner. For an Individual, one search box first and a few filters in view; for a Learner, a search over the docs |
+| Find | search, filter, sort, and paging through records | `DSDataFilters` · `DSDataTable` · `DSCommandPalette` · `DSPagination` | Team · Individual · Learner. For an Individual, one search box first and a few filters in view; for a Learner, a search over the docs |
 | Read | records as a table, a list or a grid, one record in detail, subjects compared across the same settings, and nothing to show | `DSTable` · `DSList` · `DSDataFieldView` · `DSComparison` · `DSEmpty` · `DSSkeleton` | Team · Individual · Visitor · Learner. For an Individual, item lines before a table; for a Team, a table that compares |
 | Enter | filling a field, the check on it, and sending a form | `DSForm` and the entry fields | Team · Individual · Visitor. For an Individual, one group of fields at a time, every format accepted, and nothing lost; for a Visitor, the fewest fields |
 | Choose | picking one or many from a set | `DSSelect` · `DSRadioGroup` · `DSCheckboxGroup` · `DSToggleGroup` and the pickers | Team · Individual. For an Individual, a few options shown whole, and never a picker to search under about 7 |
@@ -259,7 +259,7 @@ The rule adds no unit and no prop. A card that opens its fold grows taller, and 
 - **The values in a spec are samples.** They show what kind of data a part holds: a title and a line under it, a picture, a state, an action at the end. Which unit shows that data on a real page is the choice of step 2.
 - **A spec holds a view for each screen class its page kind differs at.** So one file shows the page at a desktop, at a tablet and on a phone.
 - **A spec draws every level of its page.** It names its `layout` (the sketch's setting, never part of the page kind), each view's page level as `page`, and the `unit` of each container, widget and card.
-- **A mock of a layout is a `SKELETON` figure drawn by its helper, with a flow file ordering the pages and each page drawn once** (`RULE.DEVEX.WORKSPACE.454` · MUST · skill:spn-surface/design). The page is drawn with its data, and the errors a person meets on it are drawn where they appear, such as a form's alert and a field's message. The other task states, working, empty and denied, are the tree's task lines, in words: drawing every state cost many tokens, and the words of a state already carry it. A view takes `state`, a value of `DSTaskStateType`, only for a page that needs a state drawn to be understood. A view with no `state` shows the page with its data and its errors in place; a view with a `state` shows the same page in that state, as a whole frame, with only what the state changes drawn differently. A phone gets a view of its own only where its arrangement differs, such as a table that becomes a list. The views of one screen class stand together, the one with no `state` first and the others in the order of `DSTaskStateType`, and a `state` that is no value of `DSTaskStateType` is a finding.
+- **A mock of a layout is a `SKELETON` figure drawn by its helper, with a flow file ordering the pages and each page drawn once** (`RULE.DEVEX.WORKSPACE.454` · MUST · skill:spn-surface/design). The page is drawn with its data, and the errors a person meets on it are drawn where they appear, such as a form's alert and a field's message. The other task states, working, empty and denied, are the tree's task lines, in words: drawing every state cost many tokens, and the words of a state already carry it. A view takes `state`, a value of `SPSurfaceFeedbackTaskStateType`, only for a page that needs a state drawn to be understood. A view with no `state` shows the page with its data and its errors in place; a view with a `state` shows the same page in that state, as a whole frame, with only what the state changes drawn differently. A phone gets a view of its own only where its arrangement differs, such as a table that becomes a list. The views of one screen class stand together, the one with no `state` first and the others in the order of `SPSurfaceFeedbackTaskStateType`, and a `state` that is no value of `SPSurfaceFeedbackTaskStateType` is a finding.
 - **A flow's pages are listed in a flow file, in the order a person meets them, each with where its moves lead** (`RULE.DEVEX.WORKSPACE.230` · MUST · skill:spn-surface/design). A skeleton draws one page and no path, so loose skeletons leave a reader to guess which page follows which, and where a refusal sends a person. The file is `<flow>.flow.json`, beside the specs of its pages. `flow` is its name, the name of the flow pattern where it follows one (`flow-patterns.md`). `pages` lists the pages in order, each with `page`, a word the file is unique by, `spec`, the skeleton that draws it, and `moves`. A move names what a person does and where it leads: `on` is the words of the action or the event, `to` is a page of the file or `end` where the flow is done, and `state` is the task state of the view it lands on, where it lands on one.
 - **The flow file draws nothing.** Each page is drawn by its own spec, and the file is read against them: a `to` that names no page of the file, a page no move reaches but the first, a `spec` that is not there, and a `state` the page's spec does not draw are each a finding.
 
@@ -399,7 +399,7 @@ Every spec draws a part of a page the same way, whichever page kind it belongs t
 | a line of a list | an item line, `DSItem`, with a line between each two | `architecture-components.md` |
 | a field a person enters, and a field a person reads | `DSForm.Field`, and `DSDataUnit`, each with its title above | `architecture-components.md` |
 | a value from an enum | a badge beside other facts, a title where it is the subject of a part, and plain text where it stands alone in a labelled field. `a-value-from-an-enum.dg.json` draws each way | `architecture-components.md` |
-| a filter bar, a value changed in a list, and many groups a person searches | `DSFilterBar` in its one form, and `DSDataTable` | `architecture-widgets.md` |
+| a filter bar, a value changed in a list, and many groups a person searches | `DSDataFilters` in its one form, and `DSDataTable` | `architecture-widgets.md` |
 | a panel, several parts of one content, and a large form | the title and the actions above the outline, and what closes the work in the footer | `architecture-containers.md` |
 
 ## On the web: the address of a screen — 🔮

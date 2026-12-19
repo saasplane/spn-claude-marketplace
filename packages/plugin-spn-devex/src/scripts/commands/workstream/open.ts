@@ -1,7 +1,9 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The commands · § The formats
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream open --file <block.json> --note "<the developer's words>" [--backlog "<the blocker>"]
+//   spn-devex workstream open --file <block.json> --note "<the developer's words>" (--kpis <CODE>,… | --no-kpi "<why none>") [--backlog "<the blocker>"]
+//
+// A workstream says which KPIs it expects to move, from the workspace's catalogue, or why it moves none (never both): `value.json` is written when the arcs are.
 //
 // A workstream opens from the six things the agent must know before it exists: the subject, the goal, why now, what it
 // reaches, what the developer wants to see first, and the limits. A block with one missing is refused. Then the next
@@ -15,10 +17,12 @@ import { VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/
 import { DEVEX, PLUGIN_TEMPLATES, WORKSTREAM_STATES, workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { escapeHtml, titleCase, workspaceOf, writeWhole } from "../../lib/workstream.ts";
 import { subjectFault } from "../../lib/workstream-schema.ts";
+import { assertKpis, writeValue } from "../../lib/workstream-value.ts";
+import { listOf } from "./_shared.ts";
 import { actions as arcActions } from "./arc.ts";
 
 export const describe = "open a workstream from the six-things block: the next number, its folder, its approach page, its ideate arc and its follow-up arc";
-export const usage = "--file <block.json> --note \"<the developer's words>\" [--backlog \"<the blocker>\"]";
+export const usage = "--file <block.json> --note \"<the developer's words>\" (--kpis <CODE>,… | --no-kpi \"<why none>\") [--backlog \"<the blocker>\"]";
 
 /** The six things, in the order the block names them, and the words a refusal calls each. */
 const SIX = [
@@ -119,7 +123,7 @@ function pageFrom(text: string, block: Block, number: string, workspace: string,
 }
 
 export function run(args: string[]): number {
-  const words = readWords(args, { file: VALUE, note: VALUE, backlog: VALUE });
+  const words = readWords(args, { file: VALUE, note: VALUE, backlog: VALUE, kpis: VALUE, "no-kpi": VALUE });
   if (words.paths.length) throw new UsageFault("takes the block as `--file <block.json>`.");
   const file = words.value("file");
   const note = words.value("note")?.trim();
@@ -138,6 +142,12 @@ export function run(args: string[]): number {
 
   const root = workspaceOf();
   if (!root) throw new UsageFault("runs inside a workspace.");
+  // WHAT THE WORK IS FOR is said before it opens: the KPIs it expects to move, or why it moves none, and never both.
+  const kpis = listOf(words, "kpis") ?? [];
+  const noKpi = words.given("no-kpi") ? words.value("no-kpi")!.trim() : null;
+  if (words.given("kpis") && words.given("no-kpi")) return refuse("`--kpis` and `--no-kpi` are given together: a workstream moves a KPI, or says why it moves none, and never both");
+  if (!kpis.length && !noKpi) return refuse("a workstream opens naming the KPIs it expects to move (`--kpis <CODE>,…`) or why it moves none (`--no-kpi \"<why>\"`); propose KPIs from the active goals and ask the developer");
+  try { assertKpis(root, kpis); } catch (thrown) { return refuse(`${(thrown as Error).message}`); }
   const stateFile = join(root, DEVEX, "state.json");
   let state: Record<string, unknown>;
   try { state = JSON.parse(readFileSync(stateFile, "utf8")); } catch { return refuse(`${DEVEX}/state.json is not there or does not read: \`spnutils workspace init\` makes it`); }
@@ -157,5 +167,8 @@ export function run(args: string[]): number {
   const ideate = arcActions.edit.run([`${name}/ideate`, "--title", block.seeFirst, "--subject", block.subject, "--goal", block.seeFirst,
     "--note", blocker ? `${note} · backlog, blocked by: ${blocker}` : note]);
   if (ideate !== 0) return ideate;
-  return arcActions.edit.run([`${name}/follow-ups`, "--title", FOLLOW_UPS.title, "--subject", FOLLOW_UPS.subject, "--goal", FOLLOW_UPS.goal]);
+  const followUps = arcActions.edit.run([`${name}/follow-ups`, "--title", FOLLOW_UPS.title, "--subject", FOLLOW_UPS.subject, "--goal", FOLLOW_UPS.goal]);
+  if (followUps !== 0) return followUps;
+  writeValue(folder, { kpis, noKpi: kpis.length ? null : noKpi, why: block.whyNow, arcs: {} }, note);
+  return 0;
 }

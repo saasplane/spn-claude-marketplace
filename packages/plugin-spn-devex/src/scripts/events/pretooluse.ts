@@ -204,7 +204,7 @@ const REGEN_HINT =
   "This file is generated — hand edits are lost on the next generator run. Edit the source instead " +
   "and regenerate: contract validators come from contract/states/** via 'spnutils apps gen-validators " +
   "<package>'; package barrels via 'spnutils apps gen-barrel <package>'; client SDKs regenerate from the " +
-  "running service's published API document. Never hand-edit generated output.";
+  "document 'spnutils apps openapi emit' writes. Never hand-edit generated output.";
 
 /**
  * Why this path may not be hand-edited, or null.

@@ -3,16 +3,16 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/03-apps/05-app.md",
-      "seen": "b3ad3584"
+      "seen": "87be2997"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/05-app/",
-      "seen": "4ce5bd3f"
+      "seen": "9532f02a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/03-entry/01-pages.md",
       "section": "The address of a screen",
-      "seen": "f38e8312"
+      "seen": "d095f950"
     }
   ]
 }
@@ -64,7 +64,7 @@ APP_ENV · APP_MODE                              bootstrap — unprefixed
 {INFRA}_RESOURCE_{FAMILY}_{WORLD}_*             resource blocks — estate-published; the same
                                                 selection rule, per block
 {SPC}_ORGANIZATION_* · {SPC}_PLATFORM_*         identity facts — estate-published
-{SPC}_{MODULE}_* · {APP}_{MODULE}_*             module namespaces: a platform module's, and one the app owns
+{SPC}_{MODULE}_* · {APP}_{MODULE}_*             module namespaces: an estate module's published facts (and a code module's seed keys) under the platform; every code module the app mounts or calls under the app
 ```
 
 **The prefix is a bootstrap input, never typed inline.** An app's code is five capitals, four of its stem then `S` for a service or `W` for a web app (`HIRES`), unique in its platform; a platform's is three, so the first segment never reads ambiguously. The code a deployment passes is what a node reads, normalized. That is what keeps one module portable: it reads one deployment's prefix in one place and another's in the next, with no line changing.
@@ -151,6 +151,7 @@ What a runtime manager also answers:
 | `getTransactionHandlers` | the handlers the module registers for every transaction the framework closes; an empty list for none | boot phase 2, once; the framework calls each handler before every commit |
 | `getTransactionCollectHandlers` | the collect handlers the module registers for every transaction the framework closes; required, and an empty list for none | boot phase 2, once; the framework runs each one after the transaction's handlers before every commit |
 | `getContractSchemas` | validator namespaces published as named OpenAPI schemas | before HTTP entry start |
+| `getOpenAPIDocument` | the OpenAPI document its contract package carries (`./openapi.json`), which Support merges for the mounted modules and serves at `/docs/json` | before HTTP entry start |
 
 What a remote manager also answers, which is one thing:
 
@@ -295,7 +296,7 @@ A web application asks the same two questions a server does — how does it come
 
 **Presentation is a boot phase, and only here** — style layers resolve by load order, so a correct set loaded in the wrong sequence is wrong in a way no single layer's own test catches. There is no migration step, because a web application owns no schema. There is **no module registration** — a web surface's modules are composed by its router, so composition happens at navigation rather than at startup. And configuration is already resolved when it starts, arriving as build-time values rather than being read — which is why a web surface cannot be reconfigured without rebuilding it.
 
-**Assembly is import order, not a phased boot.** The app manager assembles the typed app config and the web providers (logger, auth) at page load — the values its app declares are built into the bundle, so nothing is fetched first. **Composition by import**: the app composes UI module packages by importing their pages and their routes, the router mounts module screens lazily, each at the address its route gives, and registering a module is an import plus a route entry — nothing else in the app knows it exists. **The shell is a module too** — the router, the composition root, the app context and navigation live in the application's own `boot` module, so the `src` root stays the frame. **One client**: every data call flows through the API client; a web app never hand-writes an HTTP client and never talks to storage directly. Sessions arrive through the platform's session transport; the app consumes it and never implements it.
+**Assembly is import order, not a phased boot.** The app manager assembles the typed app config and the web providers (logger, auth) at page load — the values its app declares are built into the bundle, so nothing is fetched first. **Composition by import**: the app composes UI module packages by importing their pages, the router mounts module screens lazily, each at the address the app's own mounts row gives, and registering a module is an import plus a mount entry — nothing else in the app knows it exists. **The shell is a module too** — the router, the composition root, the app context and navigation live in the application's own `boot` module, so the `src` root stays the frame. **One client**: every data call flows through the API client; a web app never hand-writes an HTTP client and never talks to storage directly. Sessions arrive through the platform's session transport; the app consumes it and never implements it.
 
 **Teardown is best-effort and cannot be awaited.** The exit signal fires both when a surface is closed and when it is navigated away and cached, so nothing may block on the work it starts. **A web surface never boots into a privileged state** — everything it can do it could do from a reload, so the guard is the server refusing the call, never the boot order.
 
@@ -312,17 +313,22 @@ public/   copies verbatim → dist root     stable names — the author's chrome
 
 **The bundle carries its environment.** It is built once per environment, and the values its app declares are build-time values. A module states what it needs when an app uses it, and the app declares those values in its own config; the platform's modules need three, `apiBaseUrl` (the surface's backend), `authBaseUrl` (the platform's auth service) and `authHubUrl` (the platform's auth hub). They sit in one committed file per environment, holding no credentials, which a value from the shell or the pipeline overrides. **Everything built in is public by definition**, so a secret never reaches the bundle. A required value that is missing, whether the platform's or one a module states, stops the page at start and names the key, rather than falling back to a plausible default. The cost is stated in `DEC.SUPPORT.APPS.063`: the bundle that passed non-production is not the bundle production runs. A deployed web application builds no image at all: its artifact is the bundle, whole, delivered as a copy into the environment's release store and a pointer move — never a second horizontal-scaling decision, because static serving scales by the host rather than by the app.
 
+### An app mounts a module's pages, writes its menu, and answers links
+
+**An app lists each module it mounts with a base it picks, and every page it serves is one full row** (`RULE.SUPPORT.APPS.289` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.290` · MUST · skill:spn-apps/implement). `APP_MOUNTS` is `[{ mount: IAM_WEB_PAGES, path: 'people' }]`; `prepareAppPages(translate)` writes each row as `{ page, path, label, icon, load? }` with the full address, a translate call for the label and no default; `prepareAppNav(translate)` is the app's own menu, an entry naming a page it lists. A page the app does not list is not mounted. The app stops at start-up when a row misses a value or lists a page whose `load` is `null` (`RULE.SUPPORT.APPS.291` · MUST · skill:spn-apps/implement), and six fixed rules hold (`RULE.SUPPORT.APPS.292` · MUST · skill:spn-apps/implement): module pages under their mount's base; no two mounts share a base; no own page under a mount's base; no two pages share an address; a gate adds and never removes; `/link` is reserved. Labels are translate calls (`RULE.SUPPORT.APPS.300` · MUST · skill:spn-apps/implement). The category of a page comes from the app: its router wraps each group of rows sharing a category once in `DSPageCategory`.
+
+**A link names a record, and the app decides what opens** (`RULE.SUPPORT.APPS.293` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.294` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.295` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.296` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.297` · MUST · skill:spn-apps/implement). Open is `/link/<record-code>/<id>`; act is `/link/<record-code>/<id>/<verb>#token=…`, the token after `#` and sent in a body after one click, `values` for display only. `APP_LINKS` maps each record and verb of a mounted module to a page or declines it with `null`, and an app stops at start-up when one is neither. Codes, verbs and value names are never renamed or reused. A notification template writes `{{link.<name>}}`.
+
 ### The public pages of a web app are its own pages
 
-**A public page is a third kind of page, beside work and setup. It is the app's own page under `RULE.SUPPORT.APPS.204`, and one table decides any page's address from who it is for and whether it is signed in.**
+**A public page is the app's own page, and one table decides any page's address from who it is for and whether it is signed in.**
 
 | The page is for | Signed in? | Its address |
 | --- | --- | --- |
-| A person of the organization, every day | Yes | `/<name>/<rest>`, a page of work |
-| A person who sets the module up | Yes | `/settings/<name>/<rest>`, a page of setup |
+| A person of the organization, every day | Yes | `/<base>/<rest>`, under the base of a mounted module |
 | Anyone, found by a search engine or a shared link | No | `/<plain word of the site>/<rest>`, the app's own page |
 
-A public address differs from a module's signed-in route in one way: the signed-in route begins with the module's name, and a public address begins with the site's own plain word, so its first word may not be the name of a module the app mounts: an app that mounts the JOB module takes another word than `jobs`. Its words come from the site's information architecture, and it uses a module's units (its states, reads and components). A module keeps its name (`RULE.SUPPORT.APPS.204` · MUST · skill:spn-apps/implement), an address never carries its menu place (`RULE.SUPPORT.APPS.192` · MUST · skill:spn-apps/implement), and a changed address answers with a redirect (`RULE.SUPPORT.APPS.193` · MUST · skill:spn-apps/implement).
+A public address differs from a module's signed-in address in one way: the signed-in address begins with the module's base, and a public address begins with the site's own plain word, so no page of the app's own stands under the base of a mount. Its words come from the site's information architecture, and it uses a module's units (its states, reads and components). The app picks each base (`RULE.SUPPORT.APPS.204` · MUST · skill:spn-apps/implement), an address never carries its menu place (`RULE.SUPPORT.APPS.192` · MUST · skill:spn-apps/implement), and a changed address answers with a redirect (`RULE.SUPPORT.APPS.193` · MUST · skill:spn-apps/implement).
 
 **You state the site's hierarchy and the use case first, and you propose an address only after.** Name the site's levels, such as portal, collection, record; name what a person is doing there (browsing, searching, following a link); decide which levels earn a page; and only then choose the words. The public-sites chapter of the web app seat covers six uses, each with its own hierarchy and addresses: a job portal, a careers site on a company's own host, an ecommerce store, a marketplace, a content or help site, and a directory of listings.
 

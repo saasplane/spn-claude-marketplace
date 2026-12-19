@@ -1,0 +1,579 @@
+{
+  "code": "RULES",
+  "slug": "rules",
+  "status": "PUBLISHED",
+  "name": "Rules",
+  "mtype": "SEAT",
+  "categoryCode": "ROOT",
+  "language": "en-US",
+  "title": "Rules",
+  "description": "29 rules the book states, each with its weight, one line and the page that states it.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 1,
+  "keywords": [
+    "rules",
+    "must",
+    "guide",
+    "standards"
+  ],
+  "lenses": [],
+  "variant": "REGISTER",
+  "restates": [],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Every rule the book states, grouped by area and domain. Each row gives the rule's id, its weight, its one line, and the page that states it; a rule whose chapter has no page here names the chapter without a link."
+          }
+        ]
+      },
+      {
+        "mtype": "EXTENSION",
+        "kind": "DEVEX.GLOSSARY_FILTER",
+        "data": {
+          "mtype": "GLOSSARY_FILTER",
+          "areas": [
+            {
+              "code": "devex",
+              "label": "spn-devex",
+              "count": 29
+            }
+          ]
+        },
+        "fallback": {
+          "text": "Filter the rules by area."
+        }
+      },
+      {
+        "mtype": "HEADING",
+        "id": "devex",
+        "level": 2,
+        "text": "spn-devex"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "devex-agent",
+        "level": 3,
+        "text": "Agent"
+      },
+      {
+        "mtype": "EXTENSION",
+        "kind": "DEVEX.GLOSSARY_LETTER",
+        "data": {
+          "mtype": "GLOSSARY_LETTER",
+          "entries": [
+            {
+              "id": "rule-rule-devex-agent-034",
+              "word": "RULE.DEVEX.AGENT.034",
+              "title": "RULE.DEVEX.AGENT.034",
+              "eyebrow": "spn-devex · Agent",
+              "area": "devex",
+              "meaning": "Why — *a raw claude plugin install leaves the workspace's plugins at versions nobody chose* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.AGENT.034"
+            },
+            {
+              "id": "rule-rule-devex-agent-113",
+              "word": "RULE.DEVEX.AGENT.113",
+              "title": "RULE.DEVEX.AGENT.113",
+              "eyebrow": "spn-devex · Agent",
+              "area": "devex",
+              "meaning": "Why — *a bare name or a relative path cannot be pasted into a browser* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.AGENT.113"
+            },
+            {
+              "id": "rule-rule-devex-agent-163",
+              "word": "RULE.DEVEX.AGENT.163",
+              "title": "RULE.DEVEX.AGENT.163",
+              "eyebrow": "spn-devex · Agent",
+              "area": "devex",
+              "meaning": "Why — *the error a command prints names the shape it wanted, so a check that sends the agent to read the usage first spends a call to say what the error says* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "GUIDE",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.AGENT.163"
+            },
+            {
+              "id": "rule-rule-devex-agent-170",
+              "word": "RULE.DEVEX.AGENT.170",
+              "title": "RULE.DEVEX.AGENT.170",
+              "eyebrow": "spn-devex · Agent",
+              "area": "devex",
+              "meaning": "Why — *a close told five ways meant a developer could not tell a landing from a handover* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.AGENT.170"
+            }
+          ]
+        },
+        "fallback": {
+          "text": "RULE.DEVEX.AGENT.034, RULE.DEVEX.AGENT.113, RULE.DEVEX.AGENT.163, RULE.DEVEX.AGENT.170"
+        }
+      },
+      {
+        "mtype": "HEADING",
+        "id": "devex-utils",
+        "level": 3,
+        "text": "Utils"
+      },
+      {
+        "mtype": "EXTENSION",
+        "kind": "DEVEX.GLOSSARY_LETTER",
+        "data": {
+          "mtype": "GLOSSARY_LETTER",
+          "entries": [
+            {
+              "id": "rule-rule-devex-utils-074",
+              "word": "RULE.DEVEX.UTILS.074",
+              "title": "RULE.DEVEX.UTILS.074",
+              "eyebrow": "spn-devex · Utils",
+              "area": "devex",
+              "meaning": "Why — *a launch on the developer's profile drives their signed-in sessions* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.UTILS.074"
+            }
+          ]
+        },
+        "fallback": {
+          "text": "RULE.DEVEX.UTILS.074"
+        }
+      },
+      {
+        "mtype": "HEADING",
+        "id": "devex-workspace",
+        "level": 3,
+        "text": "Workspace"
+      },
+      {
+        "mtype": "EXTENSION",
+        "kind": "DEVEX.GLOSSARY_LETTER",
+        "data": {
+          "mtype": "GLOSSARY_LETTER",
+          "entries": [
+            {
+              "id": "rule-rule-devex-workspace-058",
+              "word": "RULE.DEVEX.WORKSPACE.058",
+              "title": "RULE.DEVEX.WORKSPACE.058",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *a go that quotes words nobody typed is the agent deciding for the developer* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.058"
+            },
+            {
+              "id": "rule-rule-devex-workspace-069",
+              "word": "RULE.DEVEX.WORKSPACE.069",
+              "title": "RULE.DEVEX.WORKSPACE.069",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *the developer decides what is built and the agent decides how the work runs, so an ask about the second costs a turn for nothing* (RULE.DEVEX.AGENT.159",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.069"
+            },
+            {
+              "id": "rule-rule-devex-workspace-117",
+              "word": "RULE.DEVEX.WORKSPACE.117",
+              "title": "RULE.DEVEX.WORKSPACE.117",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *a bare name or a relative path cannot be pasted into a browser* (RULE.DEVEX.AGENT.113 · MUST",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.117"
+            },
+            {
+              "id": "rule-rule-devex-workspace-142",
+              "word": "RULE.DEVEX.WORKSPACE.142",
+              "title": "RULE.DEVEX.WORKSPACE.142",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *a page that tells its own history is read as if the history still held* (RULE.DEVEX.WORKSPACE.247 · MUST, with",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.142"
+            },
+            {
+              "id": "rule-rule-devex-workspace-187",
+              "word": "RULE.DEVEX.WORKSPACE.187",
+              "title": "RULE.DEVEX.WORKSPACE.187",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *the page template and the book's chapters are the standard, and a check that reads neither lets a page drift* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.187"
+            },
+            {
+              "id": "rule-rule-devex-workspace-189",
+              "word": "RULE.DEVEX.WORKSPACE.189",
+              "title": "RULE.DEVEX.WORKSPACE.189",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *the developer reads the reply, and a rule that only warns about it is a rule nothing keeps* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.189"
+            },
+            {
+              "id": "rule-rule-devex-workspace-197",
+              "word": "RULE.DEVEX.WORKSPACE.197",
+              "title": "RULE.DEVEX.WORKSPACE.197",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *the developer reads the reply, and a rule that only warns about it is a rule nothing keeps* (RULE.DEVEX.WORKSPACE.189 · MUST",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.197"
+            },
+            {
+              "id": "rule-rule-devex-workspace-206",
+              "word": "RULE.DEVEX.WORKSPACE.206",
+              "title": "RULE.DEVEX.WORKSPACE.206",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "handover also refuses a close or a handover that opens with a table, a hash heading or a count, or that has no paragraph on what was delivered and what was learned (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.206"
+            },
+            {
+              "id": "rule-rule-devex-workspace-207",
+              "word": "RULE.DEVEX.WORKSPACE.207",
+              "title": "RULE.DEVEX.WORKSPACE.207",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *a whole suite after every row costs minutes each time, and the proof is one run at the end* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.207"
+            },
+            {
+              "id": "rule-rule-devex-workspace-212",
+              "word": "RULE.DEVEX.WORKSPACE.212",
+              "title": "RULE.DEVEX.WORKSPACE.212",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *a report nobody asked for costs a window to write and another to read* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.212"
+            },
+            {
+              "id": "rule-rule-devex-workspace-228",
+              "word": "RULE.DEVEX.WORKSPACE.228",
+              "title": "RULE.DEVEX.WORKSPACE.228",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *the page template and the book's chapters are the standard, and a check that reads neither lets a page drift* (RULE.DEVEX.WORKSPACE.187 · MUST",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.228"
+            },
+            {
+              "id": "rule-rule-devex-workspace-229",
+              "word": "RULE.DEVEX.WORKSPACE.229",
+              "title": "RULE.DEVEX.WORKSPACE.229",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *the plugin's copy is written from the book, and a direct edit is lost at the next write* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.229"
+            },
+            {
+              "id": "rule-rule-devex-workspace-233",
+              "word": "RULE.DEVEX.WORKSPACE.233",
+              "title": "RULE.DEVEX.WORKSPACE.233",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *the page template and the book's chapters are the standard, and a check that reads neither lets a page drift* (RULE.DEVEX.WORKSPACE.187 · MUST, RULE.DEVEX.WORKSPACE.228 · MUST",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.233"
+            },
+            {
+              "id": "rule-rule-devex-workspace-238",
+              "word": "RULE.DEVEX.WORKSPACE.238",
+              "title": "RULE.DEVEX.WORKSPACE.238",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *the page template and the book's chapters are the standard, and a check that reads neither lets a page drift* (RULE.DEVEX.WORKSPACE.187 · MUST, RULE.DEVEX.WORKSPACE.228 · MUST, RULE.DEVEX.WORKSPACE.233 · MUST",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.238"
+            },
+            {
+              "id": "rule-rule-devex-workspace-239",
+              "word": "RULE.DEVEX.WORKSPACE.239",
+              "title": "RULE.DEVEX.WORKSPACE.239",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *a go on one arc does not cover another repository's code* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.239"
+            },
+            {
+              "id": "rule-rule-devex-workspace-247",
+              "word": "RULE.DEVEX.WORKSPACE.247",
+              "title": "RULE.DEVEX.WORKSPACE.247",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *a page that tells its own history is read as if the history still held* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.247"
+            },
+            {
+              "id": "rule-rule-devex-workspace-251",
+              "word": "RULE.DEVEX.WORKSPACE.251",
+              "title": "RULE.DEVEX.WORKSPACE.251",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "The comparison covers the Cycles table, the header's status, each preview's status against its arc's (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.251"
+            },
+            {
+              "id": "rule-rule-devex-workspace-307",
+              "word": "RULE.DEVEX.WORKSPACE.307",
+              "title": "RULE.DEVEX.WORKSPACE.307",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *a go that quotes words nobody typed is the agent deciding for the developer* (RULE.DEVEX.WORKSPACE.058 · MUST",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.307"
+            },
+            {
+              "id": "rule-rule-devex-workspace-318",
+              "word": "RULE.DEVEX.WORKSPACE.318",
+              "title": "RULE.DEVEX.WORKSPACE.318",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "It is a hint that names the plain form and never a refusal (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.318"
+            },
+            {
+              "id": "rule-rule-devex-workspace-320",
+              "word": "RULE.DEVEX.WORKSPACE.320",
+              "title": "RULE.DEVEX.WORKSPACE.320",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *the documents say what the code is built to* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.320"
+            },
+            {
+              "id": "rule-rule-devex-workspace-328",
+              "word": "RULE.DEVEX.WORKSPACE.328",
+              "title": "RULE.DEVEX.WORKSPACE.328",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "In an arc that keeps a sheet, row state … landed --run <name> and a landed report write (its run: front matter) land a CODE row on a run taken after the row's last commit in which every id its entries name reads SUCCESS at its tier, and a PROOF row on a...",
+              "definedOn": {
+                "name": "Scripts in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.328"
+            },
+            {
+              "id": "rule-rule-devex-workspace-469",
+              "word": "RULE.DEVEX.WORKSPACE.469",
+              "title": "RULE.DEVEX.WORKSPACE.469",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Waiting parts and findings said once",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.469"
+            },
+            {
+              "id": "rule-rule-devex-workspace-471",
+              "word": "RULE.DEVEX.WORKSPACE.471",
+              "title": "RULE.DEVEX.WORKSPACE.471",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Waiting parts and findings said once",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.471"
+            },
+            {
+              "id": "rule-rule-devex-workspace-472",
+              "word": "RULE.DEVEX.WORKSPACE.472",
+              "title": "RULE.DEVEX.WORKSPACE.472",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "What — after a Bash call that merges into develop, the agent is handed a reminder as additionalContext, once, naming each open workstream whose worktree set holds the merged repository and asking a log line only on this window's own arcs, never on another...",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.472"
+            }
+          ]
+        },
+        "fallback": {
+          "text": "RULE.DEVEX.WORKSPACE.058, RULE.DEVEX.WORKSPACE.069, RULE.DEVEX.WORKSPACE.117, RULE.DEVEX.WORKSPACE.142, RULE.DEVEX.WORKSPACE.187, RULE.DEVEX.WORKSPACE.189, RULE.DEVEX.WORKSPACE.197, RULE.DEVEX.WORKSPACE.206, RULE.DEVEX.WORKSPACE.207, RULE.DEVEX.WORKSPACE.212, RULE.DEVEX.WORKSPACE.228, RULE.DEVEX.WORKSPACE.229, RULE.DEVEX.WORKSPACE.233, RULE.DEVEX.WORKSPACE.238, RULE.DEVEX.WORKSPACE.239, RULE.DEVEX.WORKSPACE.247, RULE.DEVEX.WORKSPACE.251, RULE.DEVEX.WORKSPACE.307, RULE.DEVEX.WORKSPACE.318, RULE.DEVEX.WORKSPACE.320, RULE.DEVEX.WORKSPACE.328, RULE.DEVEX.WORKSPACE.469, RULE.DEVEX.WORKSPACE.471, RULE.DEVEX.WORKSPACE.472"
+        }
+      }
+    ]
+  }
+}

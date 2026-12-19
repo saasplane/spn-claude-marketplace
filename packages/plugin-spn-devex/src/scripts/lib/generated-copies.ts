@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § The change sheet is the arc's data
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The change sheet is the arc's data
 //           RULE.DEVEX.WORKSPACE.490, the plugin's templates are the book's, copied
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //

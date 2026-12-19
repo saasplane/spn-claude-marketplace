@@ -243,7 +243,7 @@
       "categoryCode": "DEVEX",
       "language": "en-US",
       "title": "Behaviors in spn-devex",
-      "description": "731 behaviors of spn-devex, 0 proven, 731 planned.",
+      "description": "733 behaviors of spn-devex, 0 proven, 733 planned.",
       "tagCodes": [],
       "personaCodes": [],
       "authorCodes": [],
@@ -356,7 +356,7 @@
       "personaCodes": [],
       "authorCodes": [],
       "relatedCodes": [],
-      "readingMinutes": 7,
+      "readingMinutes": 6,
       "path": "/devex/skills"
     },
     {
@@ -444,7 +444,7 @@
       "personaCodes": [],
       "authorCodes": [],
       "relatedCodes": [],
-      "readingMinutes": 5,
+      "readingMinutes": 6,
       "path": "/infra/hooks"
     },
     {
@@ -572,6 +572,22 @@
       "relatedCodes": [],
       "readingMinutes": 6,
       "path": "/purpose/people"
+    },
+    {
+      "code": "RULES",
+      "slug": "rules",
+      "status": "PUBLISHED",
+      "name": "Rules",
+      "categoryCode": "ROOT",
+      "language": "en-US",
+      "title": "Rules",
+      "description": "29 rules the book states, each with its weight, one line and the page that states it.",
+      "tagCodes": [],
+      "personaCodes": [],
+      "authorCodes": [],
+      "relatedCodes": [],
+      "readingMinutes": 1,
+      "path": "/rules"
     },
     {
       "code": "SURFACE_OVERVIEW",

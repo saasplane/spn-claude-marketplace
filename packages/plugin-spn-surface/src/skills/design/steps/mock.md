@@ -9,7 +9,7 @@
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/07-architecture-components.md",
       "section": "The choice table",
-      "seen": "eb98892f"
+      "seen": "6f9647d3"
     }
   ]
 }

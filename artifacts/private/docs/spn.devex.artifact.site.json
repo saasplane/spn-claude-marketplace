@@ -101,6 +101,11 @@
               "label": "Glossary",
               "href": "/glossary",
               "mtype": "ITEM"
+            },
+            {
+              "label": "Rules",
+              "href": "/rules",
+              "mtype": "ITEM"
             }
           ]
         },
@@ -336,7 +341,33 @@
       "actions": []
     },
     "footer": {
-      "groups": []
+      "groups": [
+        {
+          "label": "Domains",
+          "links": [
+            {
+              "label": "spn-devex",
+              "href": "/devex/"
+            },
+            {
+              "label": "spn-apps",
+              "href": "/apps/"
+            },
+            {
+              "label": "spn-infra",
+              "href": "/infra/"
+            },
+            {
+              "label": "spn-surface",
+              "href": "/surface/"
+            },
+            {
+              "label": "Purpose",
+              "href": "/purpose/"
+            }
+          ]
+        }
+      ]
     }
   },
   "seo": {

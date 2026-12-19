@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/03-people.md",
-      "seen": "a03601f2"
+      "seen": "c229c678"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/03-people/",
-      "seen": "35d174b7"
+      "seen": "ce40a784"
     }
   ]
 }
@@ -25,7 +25,9 @@ Write or check a people page. Say who the product is for, and the page, the flow
 | Audience | — | a kind of person the product serves |
 | Job | — | what an audience comes to the product to get done |
 | Area | — | a part of the work with its own deciders, such as `PRODUCT` or `ENGINEERING` |
-| Decider | `SPDevExRepoDeciders` | a person, named by GitHub login, who decides an area |
+| Function | `SPOrgFunction` | a node of the function tree in `data/<org>-workspace/records/functions.json`, with the people seated on it |
+| Decider | — | a person, named by GitHub login, seated on a function (or on a product's own seat for it), who decides that function's area |
+| Team | `SPOrgTeam` | a named group of people in `data/<org>-workspace/records/teams.json`, reporting to one function |
 
 ## The people a product serves
 
@@ -33,7 +35,7 @@ Write or check a people page. Say who the product is for, and the page, the flow
 
 ## The people who decide
 
-**The workspace repository names, for each area, the people who decide it, each by GitHub login, and a card reads its decider from there** (`RULE.SUPPORT.PRODUCT.008` · MUST · skill:spn-product/brief). The list is in the repository's `sprepo.json`; nobody guesses who to ask.
+**The workspace repository's organization model seats the deciders, each by GitHub login, on the function each area belongs to, and a card reads its decider from there, as `RULE.DEVEX.TEAM.008` says** (`RULE.SUPPORT.PRODUCT.008` · MUST · skill:spn-product/brief). `functions.json` is one tree of functions under LEADERSHIP, each listing the people seated on it; a decider is found by climbing from the function toward LEADERSHIP. Nobody guesses who to ask.
 
 **A decision is added to its register in the workspace repository by pull request** (`RULE.SUPPORT.PRODUCT.009` · MUST · skill:spn-product/review).
 
@@ -43,7 +45,7 @@ not decided yet: which areas a new workspace starts with beyond the ones the Tea
 
 ## The people are one list for the organization
 
-The workspace repository keeps one list of people, in `personas.md`, and a code repository names only people from that list. A person described twice is described two ways. With one list, every promise made to a person is found from that person, and the check refuses a name the list does not hold.
+The workspace repository keeps one list of people, in `01-purpose/03-people.md`, and a code repository names only people from that list. A person described twice is described two ways. With one list, every promise made to a person is found from that person, and the check refuses a name the list does not hold. The list is one table with a Kind column (`AUDIENCE`, `ROLE`, `PERSON`, `SYSTEM`) and a Group column; a `Who` cell of a behaviour row resolves only to a `ROLE`, `PERSON` or `SYSTEM` row, never to an `AUDIENCE`, and one name is one row.
 
 ## Where it stops
 

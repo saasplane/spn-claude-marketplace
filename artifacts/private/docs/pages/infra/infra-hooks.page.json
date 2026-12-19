@@ -14,7 +14,7 @@
   "personaCodes": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 5,
+  "readingMinutes": 6,
   "keywords": [
     "hook",
     "hooks.json",
@@ -653,12 +653,7 @@
           ],
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.UTILS.019"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },
@@ -675,12 +670,7 @@
           ],
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.CLAUDE_MARKETPLACE.DEVEX.008"
-                }
-              ],
+              "text": "Plugin in spn-devex · The folder moved to packages/, and a shared folder now sits beside it",
               "facts": [],
               "blocks": []
             },

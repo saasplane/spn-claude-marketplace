@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/04-infra/08-operate.md",
-      "seen": "bcaed5d0"
+      "seen": "4ad90d69"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/08-operate/",
-      "seen": "18bb819a"
+      "seen": "2e2ef0a4"
     }
   ]
 }
@@ -220,3 +220,7 @@ Operate an estate from its declarations, never from inference. Answer against **
 | a route written by the deploy, or a release pointer by the runtime | a rollback can lose a tenant, or a signup repoint a release |
 | a drift corrected in a provider console | the declaration is no longer the source of truth |
 | an estate claim asserted with no source | inference was presented as fact |
+
+## Artifacts are an estate row
+
+**An estate lists the artifact bundles it hosts, and a bundle's hosting has no owner** (`RULE.SUPPORT.INFRA.167` · MUST · skill:spn-infra/implement). A repository builds a bundle and the estates that list it serve it, so each carries the deployment and the cost; a bundle no estate lists is local only. The organization lists `artifacts: [{ repo, code }]` in `spestate.json`, served from its pair with no subdomains; a platform lists `artifacts: { renderer: { version }, deployments: [{ repo, code, subdomains? }] }`, served from that environment's pair, `subdomains` also serving the site at that host. The renderer's code `ARTFW` is reserved. A deployment follows its environment's own `deploy` trigger (`BRANCH` with `develop`, `qa` or `uat`, or `TAG_APPROVAL` with `promotesFrom`), so qa and uat may carry different versions. `infra artifacts deploy`, run by each listing estate's pipeline role, copies the bundle into that estate's pair, writes the pointer `releases/{env}/{repo}/{code}`, invalidates the CDN path and writes an audit line; `infra artifacts rollback` writes an earlier pointer. A subdomain two rows claim, a row that names no bundle, no renderer version where a platform lists a deployment, and a subdomain on a dataset or in the organization's estate are refused.

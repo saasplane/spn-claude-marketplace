@@ -45,6 +45,16 @@
         "text": "Run these after any change to a hook, a check or a tool here. They exercise the source in your working tree rather than the installed copy, so you get an answer before you install anything."
       },
       {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "By the end you have run the plugins' suites, read what the run says, and know what a named run writes into the behaviour rows."
+      },
+      {
         "mtype": "PARAGRAPH",
         "textParts": [
           {
@@ -94,9 +104,71 @@
       },
       {
         "mtype": "HEADING",
+        "id": "before-you-start",
+        "level": 2,
+        "text": "Before you start"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "you-need",
+            "title": "You need"
+          },
+          {
+            "code": "check-it-with",
+            "title": "Check it with"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "Node, to run the suites",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "node --version"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "text": "this repository's root as your working folder",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "cd /opt/work/saasplane/code/spn-claude-marketplace"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": []
+      },
+      {
+        "mtype": "HEADING",
         "id": "whole-set-run-the-whole-set",
         "level": 2,
         "text": "Whole set — Run the whole set"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "run-every-suite-under-one-name",
+        "level": 3,
+        "text": "Run every suite under one name"
       },
       {
         "mtype": "CODE",
@@ -124,6 +196,12 @@
             "text": " runs every package's suites and hands each runner the same name."
           }
         ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "read-the-tally",
+        "level": 3,
+        "text": "Read the tally"
       },
       {
         "mtype": "PARAGRAPH",
@@ -195,6 +273,12 @@
         "text": "Run one suite"
       },
       {
+        "mtype": "HEADING",
+        "id": "run-a-suite-directly",
+        "level": 3,
+        "text": "Run a suite directly"
+      },
+      {
         "mtype": "PARAGRAPH",
         "text": "A suite is an ordinary program, so you run it directly while you iterate on the check it covers:"
       },
@@ -234,6 +318,12 @@
         "id": "reading-results-read-the-result-honestly",
         "level": 2,
         "text": "Reading results — Read the result honestly"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "read-the-table-of-results",
+        "level": 3,
+        "text": "Read the table of results"
       },
       {
         "mtype": "PARAGRAPH",
@@ -363,6 +453,12 @@
         "foot": []
       },
       {
+        "mtype": "HEADING",
+        "id": "know-what-the-runner-discards",
+        "level": 3,
+        "text": "Know what the runner discards"
+      },
+      {
         "mtype": "PARAGRAPH",
         "textParts": [
           {
@@ -379,6 +475,12 @@
             "text": " Some suites exercise the hook that writes warnings there, and inheriting that stream would print a fixture's findings into the summary as though they were this run's. Where you want a suite's error output, run that suite on its own."
           }
         ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "know-who-the-gate-is-for",
+        "level": 3,
+        "text": "Know who the gate is for"
       },
       {
         "mtype": "PARAGRAPH",
@@ -748,7 +850,32 @@
             "text": " into the rows."
           }
         ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "where-to-go-next",
+        "level": 2,
+        "text": "Where to go next"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "To put the plugins you just proved into a workspace, read "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Install the plugins",
+            "href": "/set-up/install-the-plugins"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". When a run fails, run the failing suite on its own, as in Run one suite, to see every case."
+          }
+        ]
       }
     ]
-  }
+  },
+  "restates": []
 }

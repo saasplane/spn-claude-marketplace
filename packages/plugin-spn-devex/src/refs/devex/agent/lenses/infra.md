@@ -4,33 +4,33 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8169b106"
+      "seen": "8bfe1687"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/README.md",
-      "seen": "1a0c4a52"
+      "seen": "c86b3f28"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-scm.md",
-      "seen": "09bade2b"
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
+      "seen": "367935f3"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-      "seen": "8702365d"
+      "seen": "55e64a74"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
-      "seen": "10ef72b5"
+      "seen": "effe1877"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-scm.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
       "section": "A task has three possible fates, and promotion is only one of them",
       "seen": "2c989bf3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-scm.md",
+      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
       "section": "Repo tasks",
-      "seen": "5639c6c7"
+      "seen": "4f718a18"
     }
   ]
 }
@@ -41,7 +41,7 @@
 **Consumer first:** the operator on call, and the developer bringing the platform up on a laptop.
 **Persona:** a DevOps lead with 10 years and more on AWS and Kubernetes estates, who decides how the estate is run: Bootstrap, Deliver and Operate; the DevOps engineer shares the lens and its craft. **Carries:** the SaaS Plane way 4 · 11 · 12 · 15 (`refs/devex/agent/way.md`).
 **Worn** while touching manifests and configuration. **Convened** at the release gate, and when a change makes a resource appear. **Advises — never blocks** (its convened mode over a real cloud estate waits until one runs).
-**Source of truth:** the infra design of record (`02-support/03-infra/README.md` — boundaries, manifests, two realizations), the delivery standard (`01-devex/01-function/02-scm.md` · `01-devex/01-function/07-deliver.md` · `03-utils/01-spnutils/02-delivery.md`) and the lenses chapter (`04-capabilities/01-devex/02-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the infra design of record (`02-support/04-infra/README.md` — boundaries, manifests, two realizations), the delivery standard (`01-devex/01-lifecycle/03-build.md` · `01-devex/01-lifecycle/05-deliver.md` · `04-utils/01-spnutils/02-delivery.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 
@@ -94,8 +94,8 @@
   - **Configuration follows the config plane**: logical keys per namespace and app, local env files and cloud paths as two realizations of one list — never a value pasted into code.
   - **Promotion is the branch map's.** Where a change deploys is manifest data (each environment row's `deploy` trigger), by pull request along a path chosen at each promotion, and a pull request merges only once every check its world requires passes. A required job, `promotion-source`, refuses any other head into `qa`, `uat` or `main`. The checks jobs are required on `develop` and on `main` and are never bypassed, except for a promotion whose head already passed them on `develop`.
   - **A check that cannot fail is not written.** An estate with no modules gets no `lint` and no `cis-scan`, because a check over nothing proves nothing; a tier that needs a running stack joins CI with the job that stands it, never `test`.
-  - **Every workflow pins its actions by commit and its images by digest**, and installs `spnutils` at a named release; a tag can be moved after it was reviewed (`RULE.DEVEX.FUNCTION.065` · MUST · skill:spn-devex/scm).
-  - **Ask who invokes a script before you ask where it belongs.** A person or a pipeline reaches for a `tasks/` script or a CLI command; the agent's own loop reaches for a hook under `hooks/` or `hooks/tools/`. The bar there is foundational, proposed and built only once approved, and a hook degrades to silence (`RULE.DEVEX.FUNCTION.060` · MUST · skill:spn-devex/scm).
+  - **Every workflow pins its actions by commit and its images by digest**, and installs `spnutils` at a named release; a tag can be moved after it was reviewed (`RULE.DEVEX.FUNCTION.065` · MUST · skill:spn-devex/deliver).
+  - **Ask who invokes a script before you ask where it belongs.** A person or a pipeline reaches for a `tasks/` script or a CLI command; the agent's own loop reaches for a hook under `hooks/` or `hooks/tools/`. The bar there is foundational, proposed and built only once approved, and a hook degrades to silence (`RULE.DEVEX.FUNCTION.060` · MUST · skill:spn-devex/build).
   - **A repo-scoped script stays, is promoted or retires**, and a script that probes the estate for a fact a manifest declares only retires — promoting it makes the workaround permanent (`RULE.SUPPORT.APPS.121` · MUST · skill:spn-apps/implement).
   - **Destructive operations are named and gated**: teardown, reset and migration confirm before they mutate and report what they did.
   - Bring-up and teardown belong to the `up` and `down` commands, invoked deliberately, never on this lens's own initiative.

@@ -5,7 +5,9 @@ Entries parse transport input into a Command, execute the contract service metho
 ## Controllers
 
 - Write one controller per entity (`entry/api/controllers/<MOD><Entity>Controller.ts`), one method per exposed service method, **same name**, every handler a one-liner: `return <mod>Module.services.contract.<x>Service.<method>(command);`. Controllers reach services through the module singleton's **contract** registry — never by importing the impl class. Auth, validation, transactions, caching all live below.
-- Routes declare themselves via the command-shaped route decorator (method, path, commandSchema, resultSchema). The raw-route escape hatch exists **only** for payloads that cannot be command-shaped (provider-posted SSO assertions, webhook callbacks). Raw routes bypass command validation, must do their own verification, and are the only place path parameters may appear.
+- A controller is hand-written, one for each state family, and it declares no method and no path. Decorate each handler `@SPAPIRoute(I<Mod><X>ServiceMethods.<method>)`, with the method data the generator wrote from the contract package; the route and the command schema come from there, and the method and path are written once, as the `@route` tag on the service interface's method (see the contract step). Serving choices go in the last argument, `@SPAPIRoute(methodData, options?)`: `{ ttl?, rateLimit?, captcha? }`, which never enter the contract.
+- **The plain form** is `@SPAPIRoute(method, path, options?)`, for a route that is not one command in and one state out (provider-posted SSO assertions, webhook callbacks). It bypasses command validation, must do its own verification, and is listed in the OpenAPI document by method and path with no schema; it is not checked against the method data.
+- `spnutils apps validate` refuses, naming the method: a routed method (one with a `@route` tag) with no controller, a method taken by two controllers, and `@SPAPIRoute` with method data on a method that has no `@route` tag. A method with no tag is internal and is reached through the remote route only.
 
 ## CLI controllers
 
@@ -22,7 +24,7 @@ A `run mode` that executes commands rather than serving traffic still goes throu
 /{module}/{entity}[/{sub-entity}][/{suffix}]     module-prefixed, singular kebab-case nouns
 ```
 
-- **GET is every read** (command query-encoded, plus a cache-busting `timestamp`); **POST is every write AND every search** (command = JSON body). No PUT/PATCH/DELETE. No `:id` path params — every input travels in the command. No `/api/v{n}` prefix — versioning is a contract concern.
+- **GET is every read** (command query-encoded, plus a cache-busting `timestamp`); **POST is every write AND every search** (command = JSON body). No PUT/PATCH/DELETE. A path parameter is a `{field}` of the route tag and a field of the command (the path only repeats it); `:id` is never written. No `/api/v{n}` prefix — versioning is a contract concern.
 - Never plural nouns: cardinality is `/all` (whole collection in scope), `/bulk` (by ids), or a list inside the command.
 - A route never names who calls it: no `/platform/` or audience segment. The gate behind the route decides who may call, and a parent acting on its child calls the child's routes, the platform included.
 - Create is `POST /<mod>/<x>` (the base path, never `/create`). Mutations: `/<x>/update`, `/<x>/active` (soft toggle), `/<x>/delete` (hard). Junction sets: `/<x>/<rel>` assign, `/<x>/<rel>/delete` remove.
@@ -41,4 +43,4 @@ Command binding follows the verb: **GET binds from the querystring, POST from th
 
 ## After wiring
 
-If routes or contract changed and a frontend consumes them, regenerate the API client from the **running** service before the ui step. Run `npx nx run <client>:generate` with the service up — a stopped or stale service silently produces a stale API client. The target belongs to the CLIENT project, not the service: a wrapper on the service that delegates here is a second name for it.
+If routes or contract changed and a frontend consumes them, regenerate the API client before the ui step: `spnutils apps codegen api-client <client>` (or `pnpm codegen api-client` in the client) runs `spnutils apps openapi emit` for the client's service from its `src/modules.ts` and generates from that document, so no service runs and no URL is read. Run `spnutils apps openapi diff <old> <new>` at the contract review gate to name what breaks a consumer. The target belongs to the CLIENT project, not the service: a wrapper on the service that delegates here is a second name for it.

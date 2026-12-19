@@ -1127,9 +1127,7 @@
     {
       "of": 122,
       "title": "the stage",
-      "keywords": [
-        "RULE.DEVEX.AGENT.017"
-      ],
+      "keywords": [],
       "anchor": "term-the-stage",
       "kind": "TERM",
       "description": "the one stage a skill serves, which is what makes the applicable standards derivable from the skill that was invoked"
@@ -1670,7 +1668,7 @@
       "title": "Behaviors in spn-devex",
       "keywords": [],
       "where": "spn-devex",
-      "description": "731 behaviors of spn-devex, 0 proven, 731 planned."
+      "description": "733 behaviors of spn-devex, 0 proven, 733 planned."
     },
     {
       "of": 207,
@@ -4384,6 +4382,46 @@
       "description": "If you install it and your next window simply knows more than your last one, you are the reader this was written for."
     },
     {
+      "pageCode": "RULES",
+      "path": "/rules",
+      "title": "Rules",
+      "keywords": [
+        "rules",
+        "must",
+        "guide",
+        "standards"
+      ],
+      "description": "29 rules the book states, each with its weight, one line and the page that states it."
+    },
+    {
+      "of": 541,
+      "title": "spn-devex",
+      "keywords": [],
+      "anchor": "devex",
+      "description": ""
+    },
+    {
+      "of": 541,
+      "title": "Agent",
+      "keywords": [],
+      "anchor": "devex-agent",
+      "description": ""
+    },
+    {
+      "of": 541,
+      "title": "Utils",
+      "keywords": [],
+      "anchor": "devex-utils",
+      "description": ""
+    },
+    {
+      "of": 541,
+      "title": "Workspace",
+      "keywords": [],
+      "anchor": "devex-workspace",
+      "description": ""
+    },
+    {
       "pageCode": "SURFACE_OVERVIEW",
       "path": "/surface/",
       "title": "spn-surface",
@@ -4392,7 +4430,7 @@
       "description": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design…"
     },
     {
-      "of": 541,
+      "of": 546,
       "title": "surface",
       "keywords": [],
       "anchor": "surface",
@@ -4407,42 +4445,42 @@
       "description": "82 behaviors of spn-surface, 0 proven, 82 planned."
     },
     {
-      "of": 543,
+      "of": 548,
       "title": "The Plugin",
       "keywords": [],
       "anchor": "plugin",
       "description": "The model behind these promises is The Plugin."
     },
     {
-      "of": 543,
+      "of": 548,
       "title": "Hooks",
       "keywords": [],
       "anchor": "hooks",
       "description": "The model behind these promises is Hooks."
     },
     {
-      "of": 543,
+      "of": 548,
       "title": "Skills",
       "keywords": [],
       "anchor": "skills",
       "description": "The model behind these promises is Skills."
     },
     {
-      "of": 543,
+      "of": 548,
       "title": "Scripts",
       "keywords": [],
       "anchor": "scripts",
       "description": "The model behind these promises is Scripts."
     },
     {
-      "of": 543,
+      "of": 548,
       "title": "Refs",
       "keywords": [],
       "anchor": "refs",
       "description": "The model behind these promises is Refs."
     },
     {
-      "of": 543,
+      "of": 548,
       "title": "Tests",
       "keywords": [],
       "anchor": "tests",
@@ -4464,84 +4502,84 @@
       "description": "One moment wired, because the one rule here is about a script about to run."
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "Overview",
       "keywords": [],
       "anchor": "overview",
       "description": "A script handed to the connector runs against a person's design file."
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "Terms",
       "keywords": [],
       "anchor": "terms",
       "description": ""
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "Model",
       "keywords": [],
       "anchor": "model",
       "description": "One moment, narrowed to one tool name, behind one command."
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "Parts",
       "keywords": [],
       "anchor": "parts",
       "description": ""
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "One moment — one moment, and why the others are not claimed",
       "keywords": [],
       "anchor": "one-moment-one-moment-and-why-the-others-are-not-claimed",
       "description": "The moment a call is about to run is the only one that can still stop it, and a rule about a script's text has nothing to say at any other."
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "Matcher — the matcher is the first and cheapest filter",
       "keywords": [],
       "anchor": "matcher-the-matcher-is-the-first-and-cheapest-filter",
       "description": "The entry narrows to the connector's script runner."
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "Text refusal — the check refuses only what the text shows",
       "keywords": [],
       "anchor": "text-refusal-the-check-refuses-only-what-the-text-shows",
       "description": "The connector check blanks comment and string bodies, then refuses a script that calls an API the connector does not support or one that…"
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "Throwing checks — a check that throws is skipped, never fatal",
       "keywords": [],
       "anchor": "throwing-checks-a-check-that-throws-is-skipped-never-fatal",
       "description": "A gate that crashes the chain removes every other gate with it, which is worse than any single miss."
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "Plugin root — the wiring names the plugin root, never a checkout",
       "keywords": [],
       "anchor": "plugin-root-the-wiring-names-the-plugin-root-never-a-checkout",
       "description": "The command is written against the installed folder rather than against a path in this repository, so the entry works wherever the plugin…"
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "Boundary",
       "keywords": [],
       "anchor": "boundary",
       "description": "This page answers what this plugin wires and why it wires one moment."
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "Binds",
       "keywords": [],
       "anchor": "binds",
       "description": "Try it:"
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "the wiring",
       "keywords": [
         "hooks.json"
@@ -4551,7 +4589,7 @@
       "description": "the single file declaring what this plugin claims, at which moment, with which command and which timeout"
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "a call about to run",
       "keywords": [
         "PreToolUse"
@@ -4561,7 +4599,7 @@
       "description": "the moment before a tool call is performed, and the only moment that may refuse one"
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "the matcher",
       "keywords": [
         "mcp__figma__use_figma"
@@ -4571,7 +4609,7 @@
       "description": "the one tool name this entry narrows to, so nothing else in a session reaches the chain at all"
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "the entry",
       "keywords": [],
       "anchor": "term-the-entry",
@@ -4579,7 +4617,7 @@
       "description": "one declaration behind which every rule runs, rather than one declaration per rule"
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "the dispatcher",
       "keywords": [
         "pretooluse.ts"
@@ -4589,7 +4627,7 @@
       "description": "the single process the entry names, which hands the call to the check that reads it and returns the verdict"
     },
     {
-      "of": 550,
+      "of": 555,
       "title": "the connector check",
       "keywords": [
         "figma-connector.ts"
@@ -4614,77 +4652,77 @@
       "description": "The one folder that makes spn-surface its own plugin, separate from every other."
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "Overview",
       "keywords": [],
       "anchor": "overview",
       "description": "Surface is what a person sees and touches, and it is stated before any stack is chosen: the standards of content and interaction, the…"
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "Terms",
       "keywords": [],
       "anchor": "terms",
       "description": ""
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "Model",
       "keywords": [],
       "anchor": "model",
       "description": "A repository's claim declares a world, and then:"
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "Parts",
       "keywords": [],
       "anchor": "parts",
       "description": ""
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "Plugin identity — the identity is this plugin's own",
       "keywords": [],
       "anchor": "plugin-identity-the-identity-is-this-plugin-s-own",
       "description": "The manifest names this folder spn-surface and describes the Surface domain before any stack is chosen: the standards of content…"
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "Who gets it — the world decides who gets it",
       "keywords": [],
       "anchor": "who-gets-it-the-world-decides-who-gets-it",
       "description": "A workspace never types a plugin name."
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "Version number — the version is the number of what is published",
       "keywords": [],
       "anchor": "version-number-the-version-is-the-number-of-what-is-published",
       "description": "The manifest reads 0.1.0, the version this plugin's first release publishes."
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "Plugin contents — what this plugin holds, and what it does not",
       "keywords": [],
       "anchor": "plugin-contents-what-this-plugin-holds-and-what-it-does-not",
       "description": "This folder ships wiring, a skill, scripts, refs and tests."
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "Boundary",
       "keywords": [],
       "anchor": "boundary",
       "description": "This page answers what this plugin claims about itself and what its version means."
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "Binds",
       "keywords": [],
       "anchor": "binds",
       "description": "Try it:"
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "the manifest",
       "keywords": [
         "plugin.json"
@@ -4694,7 +4732,7 @@
       "description": "the file at .claude-plugin/plugin.json claiming a name, a version, a description and an author"
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "the name",
       "keywords": [
         "name"
@@ -4704,7 +4742,7 @@
       "description": "what an install, a marketplace entry and a session all address this folder by"
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "the description",
       "keywords": [
         "description"
@@ -4714,7 +4752,7 @@
       "description": "the sentences matched against the work at hand, which is how this plugin's material is reached at all"
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "the world",
       "keywords": [
         "sprepo.json"
@@ -4724,7 +4762,7 @@
       "description": "what a repository declares about itself, from which its plugin set is derived"
     },
     {
-      "of": 568,
+      "of": 573,
       "title": "the version",
       "keywords": [
         "version"
@@ -4749,84 +4787,84 @@
       "description": "The foundation book's Surface rules, carried inside this plugin for a reader with no other copy."
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "Overview",
       "keywords": [],
       "anchor": "overview",
       "description": "These rules keep the folder honest:"
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "Terms",
       "keywords": [],
       "anchor": "terms",
       "description": ""
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "Model",
       "keywords": [],
       "anchor": "model",
       "description": "The book is the source."
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "Parts",
       "keywords": [],
       "anchor": "parts",
       "description": ""
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "Domain folder — one folder holds the whole domain, one file to a construct",
       "keywords": [],
       "anchor": "domain-folder-one-folder-holds-the-whole-domain-one-file-to-a-construct",
       "description": "refs/support/surface/ holds:"
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "Spec copies — the specs are copies, owned by the book",
       "keywords": [],
       "anchor": "spec-copies-the-specs-are-copies-owned-by-the-book",
       "description": "The app patterns and the site patterns each have a folder of skeleton specs."
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "Construct snapshot — the CONSTRUCT snapshot sits beside the refs",
       "keywords": [],
       "anchor": "construct-snapshot-the-construct-snapshot-sits-beside-the-refs",
       "description": "refs/support/surface/construct.snapshot.json is the CONSTRUCT snapshot, written from the book alone with spnutils apps surface construct…"
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "Stack half — the stack-specific half is the apps plugin's",
       "keywords": [],
       "anchor": "stack-half-the-stack-specific-half-is-the-apps-plugin-s",
       "description": "How a block is built in TypeScript, and the layout of a web module, belong to the stack, so those refs sit in the apps plugin and a ref…"
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "Stale refs — a ref that fell behind says so",
       "keywords": [],
       "anchor": "stale-refs-a-ref-that-fell-behind-says-so",
       "description": "Every ref carries the chapters it restates and the hash last read from each."
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "Boundary",
       "keywords": [],
       "anchor": "boundary",
       "description": "This page answers what this plugin carries from the book and how it is arranged."
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "Binds",
       "keywords": [],
       "anchor": "binds",
       "description": "Try it:"
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "a ref",
       "keywords": [
         "refs/"
@@ -4836,7 +4874,7 @@
       "description": "a self-contained markdown leaf restating a chapter of the book, written out rather than linked to"
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "a domain folder",
       "keywords": [
         "support/"
@@ -4846,7 +4884,7 @@
       "description": "one folder per book domain, and the only kind of folder this tree holds at its top"
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "a group",
       "keywords": [
         "surface/"
@@ -4856,7 +4894,7 @@
       "description": "a folder under a domain; a file under it is named for a construct the book states"
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "the stamp",
       "keywords": [
         "spn:restates"
@@ -4866,7 +4904,7 @@
       "description": "the block at the top naming each chapter this file restates and the hash last read from it"
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "a spec copy",
       "keywords": [
         "app-patterns/ · site-patterns/"
@@ -4876,7 +4914,7 @@
       "description": "a folder of skeleton specs, byte-identical to the book's, which a page starts from"
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "the snapshot",
       "keywords": [
         "construct.snapshot.json"
@@ -4886,7 +4924,7 @@
       "description": "the CONSTRUCT snapshot written from the book of each release, which unit show reads"
     },
     {
-      "of": 584,
+      "of": 589,
       "title": "drift",
       "keywords": [],
       "anchor": "term-drift",
@@ -4909,98 +4947,98 @@
       "description": "Every file this plugin runs, sorted by what calls it."
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Overview",
       "keywords": [],
       "anchor": "overview",
       "description": "Today the plugin runs these checks:"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Terms",
       "keywords": [],
       "anchor": "terms",
       "description": ""
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Model",
       "keywords": [],
       "anchor": "model",
       "description": ""
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Parts",
       "keywords": [],
       "anchor": "parts",
       "description": ""
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Dispatcher — the dispatcher runs the chain and never takes it down",
       "keywords": [],
       "anchor": "dispatcher-the-dispatcher-runs-the-chain-and-never-takes-it-down",
       "description": "The first refusal wins and stops the chain, because a refusal is an answer."
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Own file — a check keeps its own file and can run alone",
       "keywords": [],
       "anchor": "own-file-a-check-keeps-its-own-file-and-can-run-alone",
       "description": "Each check exports a verdict function and can be run by hand against a payload on stdin, so a verdict from the dispatcher is the verdict…"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Shared timer — the timer is the shared one, bundled in",
       "keywords": [],
       "anchor": "shared-timer-the-timer-is-the-shared-one-bundled-in",
       "description": "The dispatcher records its run through the shared timing library, which writes only while the developer has asked for it and can never…"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Shared helpers — the shared helpers have one copy",
       "keywords": [],
       "anchor": "shared-helpers-the-shared-helpers-have-one-copy",
       "description": "The masker, the resulting text and the stack read are one copy each in the shared support folder, proven there once."
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Bare name — the command line is typed by its bare name",
       "keywords": [],
       "anchor": "bare-name-the-command-line-is-typed-by-its-bare-name",
       "description": "A launcher under bin/ puts the plugin's entry on the Bash tool's path while the plugin is enabled, and tiers.json declares the permission…"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Unit lookup — the unit lookup reads the plugin, and the repository's index for a unit beyond the core",
       "keywords": [],
       "anchor": "unit-lookup-the-unit-lookup-reads-the-plugin-and-the-repository-s-index-for-a-unit-beyond-the-core",
       "description": "spn-surface unit show <Unit> prints one unit for the agent that designs or builds a page."
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Lookup first — a Read of a unit's file is advised to run the lookup first",
       "keywords": [],
       "anchor": "lookup-first-a-read-of-a-unit-s-file-is-advised-to-run-the-lookup-first",
       "description": "A unit's file is named for the unit, so a Read of ForgotPasswordStep.tsx is a read of the unit ForgotPasswordStep."
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Boundary",
       "keywords": [],
       "anchor": "boundary",
       "description": "This page answers what this plugin runs and what it reads from the shared folder."
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "Binds",
       "keywords": [],
       "anchor": "binds",
       "description": "Try it:"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "the dispatcher",
       "keywords": [
         "pretooluse.ts"
@@ -5010,7 +5048,7 @@
       "description": "the single process behind the wired entry, which keeps the first refusal and joins the advice"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "a check",
       "keywords": [
         "figma-connector.ts"
@@ -5020,7 +5058,7 @@
       "description": "one rule, in its own file, that returns a verdict and can also run alone"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "masking",
       "keywords": [
         "mask"
@@ -5030,7 +5068,7 @@
       "description": "blanking comments and string bodies before searching, so a word inside a quote is never read as code"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "the resulting text",
       "keywords": [
         "resultingText"
@@ -5040,7 +5078,7 @@
       "description": "the source as the pending write would leave it, which is what a rule actually reads"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "the entry",
       "keywords": [
         "cli.ts"
@@ -5050,7 +5088,7 @@
       "description": "the one command line the plugin ships, dispatching by group and action"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "the unit search",
       "keywords": [
         "unit find"
@@ -5060,7 +5098,7 @@
       "description": "the units whose name or line carries a task's words, best first, from the snapshot and the symbol index unit show reads, each with its…"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "the unit lookup",
       "keywords": [
         "unit show"
@@ -5070,7 +5108,7 @@
       "description": "one unit's props, values, defaults, usage, cases with their rules and index by value, read from the snapshot beside the refs; a unit…"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "the read advice",
       "keywords": [
         "unit-read.ts"
@@ -5080,7 +5118,7 @@
       "description": "the note beside a Read of a unit's own file, naming unit show on the file's name"
     },
     {
-      "of": 603,
+      "of": 608,
       "title": "the bundle",
       "keywords": [
         "dist/"
@@ -5105,84 +5143,84 @@
       "description": "The command a page, a flow or a mock is asked for, in one folder."
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "Overview",
       "keywords": [],
       "anchor": "overview",
       "description": "The design skill answers a request to design, lay out or draw a page, a screen or a flow of pages."
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "Terms",
       "keywords": [],
       "anchor": "terms",
       "description": ""
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "Model",
       "keywords": [],
       "anchor": "model",
       "description": "The ask is matched to the skill, the skill orders the decisions and reads the refs for each, and the Figma steps load only where the…"
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "Parts",
       "keywords": [],
       "anchor": "parts",
       "description": ""
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "Page first — the skill states a page before its code is written",
       "keywords": [],
       "anchor": "page-first-the-skill-states-a-page-before-its-code-is-written",
       "description": "You ask it to design, lay out or draw a page, a screen or a flow of pages."
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "Stackless steps — a step that names no stack stays in the skill's own folder",
       "keywords": [],
       "anchor": "stackless-steps-a-step-that-names-no-stack-stays-in-the-skill-s-own-folder",
       "description": "The skill has the steps draw and change-library."
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "Ideate stage — the skill serves the ideate stage",
       "keywords": [],
       "anchor": "ideate-stage-the-skill-serves-the-ideate-stage",
       "description": "A skill and a stage are separate closed sets mapped many to one, and the mapping is what makes which standards apply to this request…"
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "Builder and partner — one skill serves the builder and a partner alike",
       "keywords": [],
       "anchor": "builder-and-partner-one-skill-serves-the-builder-and-a-partner-alike",
       "description": "Both design from the refs and the specs this plugin carries, and neither needs the book open."
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "Skill stamp — a skill carries a stamp, so a chapter it fell behind can say so",
       "keywords": [],
       "anchor": "skill-stamp-a-skill-carries-a-stamp-so-a-chapter-it-fell-behind-can-say-so",
       "description": "A skill is prose the agent loads, and prose drifts from the book silently because nothing compares it."
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "Boundary",
       "keywords": [],
       "anchor": "boundary",
       "description": "This page answers which skill this domain ships and how it is shaped."
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "Binds",
       "keywords": [],
       "anchor": "binds",
       "description": "Try it:"
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "a skill",
       "keywords": [
         "SKILL.md"
@@ -5192,7 +5230,7 @@
       "description": "one folder under this plugin's skills/, named for a command of the group this domain answers to"
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "the value",
       "keywords": [
         "SURFACE_{SKILL}"
@@ -5202,17 +5240,15 @@
       "description": "the name the enum carries for that folder, its domain prefix derived from the plugin's own claim"
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "the stage",
-      "keywords": [
-        "RULE.DEVEX.AGENT.017"
-      ],
+      "keywords": [],
       "anchor": "term-the-stage",
       "kind": "TERM",
       "description": "the one stage a skill serves, which is what makes the applicable standards derivable from the skill that was invoked"
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "a step",
       "keywords": [
         "steps/"
@@ -5222,7 +5258,7 @@
       "description": "one file of a longer walk, read only when the skill's own router names it"
     },
     {
-      "of": 626,
+      "of": 631,
       "title": "a tree",
       "keywords": [],
       "anchor": "term-a-tree",
@@ -5245,77 +5281,77 @@
       "description": "How this plugin proves the check and the scripts it ships."
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "Overview",
       "keywords": [],
       "anchor": "overview",
       "description": "A test sits at the path of the file it proves, under tests/unit/, and a suite is a file named t-<name>.mjs."
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "Terms",
       "keywords": [],
       "anchor": "terms",
       "description": ""
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "Model",
       "keywords": [],
       "anchor": "model",
       "description": "The runner walks the tier, runs each suite in its own process, and reads the exit code as the verdict."
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "Parts",
       "keywords": [],
       "anchor": "parts",
       "description": ""
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "Mirror — the mirror puts a test where its source is",
       "keywords": [],
       "anchor": "mirror-the-mirror-puts-a-test-where-its-source-is",
       "description": "A test for scripts/checks/figma-connector.ts sits at tests/unit/scripts/checks/t-figma-connector.mjs."
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "Bundle proof — a suite is proven against the bundle as well as the source",
       "keywords": [],
       "anchor": "bundle-proof-a-suite-is-proven-against-the-bundle-as-well-as-the-source",
       "description": "The bundle-parity suite runs the committed bundle and the source over the same recorded calls and requires the same answer, and the…"
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "Launcher and tiers — the launcher and the tiers file are held to the code",
       "keywords": [],
       "anchor": "launcher-and-tiers-the-launcher-and-the-tiers-file-are-held-to-the-code",
       "description": "The launcher answers as the entry does from any folder, and the tiers file names exactly the groups the plugin ships."
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "Exit code — the runner judges on an exit code",
       "keywords": [],
       "anchor": "exit-code-the-runner-judges-on-an-exit-code",
       "description": "A suite that prints a passing line and exits non-zero is red, and one that passes in different words is green."
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "Boundary",
       "keywords": [],
       "anchor": "boundary",
       "description": "This page answers how this plugin proves itself."
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "Binds",
       "keywords": [],
       "anchor": "binds",
       "description": "Try it:"
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "a suite",
       "keywords": [
         "t-<name>.mjs"
@@ -5325,7 +5361,7 @@
       "description": "one file proving one thing, named for what it proves rather than for where it sits"
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "the runner",
       "keywords": [
         "run.mjs"
@@ -5335,7 +5371,7 @@
       "description": "the one command that finds every suite and reports the verdict of each"
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "the harness",
       "keywords": [
         "harness.mjs"
@@ -5345,7 +5381,7 @@
       "description": "what a suite is written against: the plugin root, found once"
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "the mirror",
       "keywords": [],
       "anchor": "term-the-mirror",
@@ -5353,7 +5389,7 @@
       "description": "the path under a tier, which is the source file's own path inside the plugin"
     },
     {
-      "of": 643,
+      "of": 648,
       "title": "the tier",
       "keywords": [
         "unit/"

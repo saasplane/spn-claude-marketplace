@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/16-delivery-providers/01-figma/02-managed.md",
-      "seen": "7f896ca7"
+      "seen": "9863660a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/16-delivery-providers/01-figma/04-drawing.md",
-      "seen": "322ff8fe"
+      "seen": "c4a0b852"
     }
   ]
 }

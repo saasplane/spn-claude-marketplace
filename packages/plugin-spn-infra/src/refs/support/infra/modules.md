@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/04-infra/06-modules.md",
-      "seen": "d7a485a3"
+      "seen": "a26e528c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/06-modules/",
-      "seen": "43cdf226"
+      "seen": "2208c756"
     }
   ]
 }
@@ -217,7 +217,7 @@ Every resource key follows one shape, and the middle token names the **connectio
 - **`{NAME}` is the application's `kindCode`.** An application has at most one deployment that declares a remote port, so the name is one address.
 - **In a cloud the address is `https://{env}-{app}-remote.internal.{spd}`**, with its scheme. `{app}` is the same `kindCode`, and the host is a route on the private gateway. A pod and an operator's machine read the same value.
 - **The estate publishes two proxy counts beside a deployment's ports.** `{SPC}_API_TRUSTED_PROXIES` is `2` for a deployment that has a route (the load balancer, then the gateway) and `0` for an `INTERNAL` one. `{SPC}_API_REMOTE_TRUSTED_PROXIES` is `3`: the calling service, the internal load balancer, then the private gateway. A value a team authors for either key wins.
-- **A module held remotely reads the address under its own prefix**, `{SPC}_{MODULE}_REMOTE_ENDPOINTS`, and the service's own settings write that key as a reference: `DMO_IAM_REMOTE_ENDPOINTS=${DMO_REMOTE_SERVICE_API_ENDPOINTS}`. So moving a module to another service is a change of one settings line.
+- **A module held remotely reads the address under the calling app's code and its own**, `{APP}_{MODULE}_REMOTE_ENDPOINTS`, and the service's own settings write that key as a reference: `SMPLS_IAM_REMOTE_ENDPOINTS=${DMO_REMOTE_SERVICE_API_ENDPOINTS}`. So moving a module to another service is a change of one settings line.
 - **The namespaces are `prd,plt,vnd`**, and the token's audience is `spn-remote`, so a token issued for anything else is refused.
 - **Locally the provider is `LOCAL`**, and the service goes by `{SPC}_DEPLOYMENT_KIND_CODE` from its own environment file. `infra config render` writes each remote address as plain HTTP on the service's local host and remote port: `http://api.lc-spndemo.app:9200`. It writes `{SPC}_REMOTE_CREDENTIAL_SERVICES` too, and a service whose row declares a `remotePort` carries a copy in its `envs/local.env`. The observer needs none.
 
@@ -225,14 +225,14 @@ Every resource key follows one shape, and the middle token names the **connectio
 
 **An installed module's purpose code joins the family set** for the facts its own apply publishes. **Module facts keep a three-way placement**: plain boundary facts (`{SPC}_{MODULE}_{FACT}`) sit on the plain half; per-consumer minted pairs (`{SPC}_{MODULE}_{APP}_{FACT}`) sit on the secret half, composed only into their consumer's environment; the module's own interior sits in its own seat and is never published. The consumer token in a per-consumer minted key is the app's kind code, uppercase, in the slot where the resource grammar's world token sits; decomposition stays unambiguous because module codes and kind codes are closed, disjoint vocabularies. A published key never spells the product a module renders, and apart from that consumer token never spells an application's token.
 
-**A published key carries no module of the code that reads it** (`RULE.SUPPORT.INFRA.111` · MUST · check:subjects). The estate publishes a fact under a name for the thing the fact is about. A module reads a setting under its own prefix, `{SPC}_{MODULE}_*`, and nothing outside it. The service's own settings join the two: the module's key is written as a `${…}` reference to the published key. The tenant edge is the example, and the job scheduler has the same shape:
+**A published key carries no module of the code that reads it** (`RULE.SUPPORT.INFRA.111` · MUST · check:subjects). The estate publishes a fact under a name for the thing the fact is about. A module reads a setting under its own prefix, `{APP}_{MODULE}_*`, the code of the app that mounts it, and nothing outside it. The service's own settings join the two: the module's key is written as a `${…}` reference to the published key. The tenant edge is the example, and the job scheduler has the same shape:
 
 | | The estate publishes | The module reads | The service's own settings write |
 | --- | --- | --- | --- |
-| the edge | `{SPC}_PLATFORM_EDGE_TYPE` | the identity module: `{SPC}_IAM_EDGE_TYPE` | `DMO_IAM_EDGE_TYPE=${DMO_PLATFORM_EDGE_TYPE}` |
-| the job scheduler | `{SPC}_RESOURCE_DB_JOBPGBOSS_POSTGRESQL_HOST` | the job module: `{SPC}_JOB_SCHEDULER_PGBOSS_HOST` | `DMO_JOB_SCHEDULER_PGBOSS_HOST=${DMO_RESOURCE_DB_JOBPGBOSS_POSTGRESQL_HOST}` |
+| the edge | `{SPC}_PLATFORM_EDGE_TYPE` | the identity module: `{APP}_IAM_EDGE_TYPE` | `PLATS_IAM_EDGE_TYPE=${DMO_PLATFORM_EDGE_TYPE}` |
+| the job scheduler | `{SPC}_RESOURCE_DB_JOBPGBOSS_POSTGRESQL_HOST` | the job module: `{APP}_JOB_SCHEDULER_PGBOSS_HOST` | `PLATS_JOB_SCHEDULER_PGBOSS_HOST=${DMO_RESOURCE_DB_JOBPGBOSS_POSTGRESQL_HOST}` |
 
-A setting the estate does not publish stays the module's own and is written as a literal. An installed module of the estate is not a module of the code: its boundary facts keep `{SPC}_{MODULE}_{FACT}`, because that module is what the fact is about.
+A setting the estate does not publish stays the module's own and is written as a literal: the identity module's `{APP}_IAM_EDGE_DEBUG` and `{APP}_IAM_EDGE_ROUTE_DIR` are two. An installed module of the estate is not a module of the code: its boundary facts keep `{SPC}_{MODULE}_{FACT}`, because that module is what the fact is about.
 
 ## The app plane is authored
 

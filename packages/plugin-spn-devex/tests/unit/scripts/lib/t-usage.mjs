@@ -99,6 +99,15 @@ try {
   recordUsage(root, { session: "w4", agent: null, workstream: "036-x", arc: "N016", part: null, skill: null }, turnIn("e3.jsonl", "msg_e3", "2026-10-31T14:02:00.000Z"));
   same("[MKT.SCRIPTS.472] a lead turn in a window that carried DEVEX_IDEATE is written with stage IDEATE", [rowOf("msg_e2")?.stage, rowOf("msg_e3")?.stage], ["IDEATE", "IDEATE"]);
   same("[MKT.SCRIPTS.472] every row written has the key stage", readFileSync(log, "utf8").split("\n").filter(Boolean).map((one) => "stage" in JSON.parse(one)), Array(readFileSync(log, "utf8").split("\n").filter(Boolean).length).fill(true));
+
+  console.log("\n=== a helper's turn takes the work of the window that launched it");
+  recordUsage(root, { session: "w5", agent: null, workstream: "036-x", arc: "N017", part: null, skill: "DEVEX_BUILD" }, turnIn("f1.jsonl", "msg_f1", "2026-12-17T10:00:00.000Z"));
+  recordUsage(root, { session: "w5", agent: "h5", workstream: null, arc: null, part: null, skill: null }, turnIn("f2.jsonl", "msg_f2", "2026-12-17T10:01:00.000Z"));
+  same("[MKT.SCRIPTS.472] a SUBAGENT_STOP line with no workstream of its own takes the workstream, arc and stage its window carries, as the STOP line does",
+    [rowOf("msg_f2")?.event, rowOf("msg_f2")?.workstream, rowOf("msg_f2")?.arcType, rowOf("msg_f2")?.arc, rowOf("msg_f2")?.stage],
+    ["SUBAGENT_STOP", 36, "BUILD", 17, "BUILD"]);
+  same("a helper in a window that carried nothing stays untagged", (recordUsage(root, { session: "w6", agent: "h6", workstream: null, arc: null, part: null, skill: null }, turnIn("f3.jsonl", "msg_f3", "2026-12-17T10:02:00.000Z")), rowOf("msg_f3")?.workstream), null);
+  same("no line carries a person: the local log belongs to one person", readFileSync(log, "utf8").includes("person"), false);
 } finally { rmSync(root, { recursive: true, force: true }); }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — usage` : `\n  all ${total} passed — usage`);

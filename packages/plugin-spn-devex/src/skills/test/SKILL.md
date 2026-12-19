@@ -7,11 +7,11 @@ description: What proves a behaviour, at which tier, and what a passing suite do
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "00d468e8"
+      "seen": "21f019f6"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "bcf1ada3"
+      "seen": "2fa04a86"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
@@ -26,7 +26,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
       "section": "A case title carries the id and the sentence",
-      "seen": "e5e10894"
+      "seen": "3a1a508f"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
@@ -36,7 +36,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
       "section": "The selective loop — what runs while work is under way",
-      "seen": "a48ae7c9"
+      "seen": "19454719"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/13-tests.md",
@@ -50,18 +50,18 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "section": "How — guides: steps, and nothing proven",
-      "seen": "511321f3"
+      "section": "Guides — the site beside the tree",
+      "seen": "811ce98e"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "An order is one delegated execution, and every order follows the same rules",
-      "seen": "662b9a27"
+      "seen": "c46137ef"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
       "section": "When a whole tier runs",
-      "seen": "e7e72e51"
+      "seen": "f4f652fa"
     }
   ]
 }

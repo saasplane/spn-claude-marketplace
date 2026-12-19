@@ -72,7 +72,7 @@ export const PLUGIN_SUBJECTS: Record<string, Record<string, string[]>> = {
     plugin: ["migration", "partner", "paths"],
     report: ["refresh"],
     restates: ["decisions", "docs", "files"],
-    workstream: ["arc", "correction", "decision", "fact", "finding", "go", "layout", "progress", "question", "report", "row", "rows", "sheet", "state", "suggestion", "value", "work"],
+    workstream: ["arc", "correction", "decision", "fact", "finding", "go", "layout", "progress", "question", "report", "row", "rows", "sheet", "state", "suggestion", "usage", "value", "work"],
   },
   "spn-surface": { language: ["samples"] },
   "spn-apps": { library: ["catalogue"] },

@@ -4,12 +4,12 @@
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/07-architecture-components.md",
       "section": "The choice table",
-      "seen": "eb98892f"
+      "seen": "6f9647d3"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/04-plugins.md",
       "section": "Apps into Surface",
-      "seen": "fa81624b"
+      "seen": "964c3c7c"
     }
   ]
 }

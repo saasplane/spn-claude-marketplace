@@ -14,7 +14,7 @@
   "personaCodes": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 7,
+  "readingMinutes": 6,
   "keywords": [
     "skill",
     "SKILL.md",
@@ -673,12 +673,7 @@
           ],
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.UTILS.019"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },
@@ -695,12 +690,7 @@
           ],
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.AGENT.025"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },

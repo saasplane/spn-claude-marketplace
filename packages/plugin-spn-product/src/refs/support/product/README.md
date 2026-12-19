@@ -3,19 +3,19 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/README.md",
-      "seen": "32ecc290"
+      "seen": "0be7d0f7"
     },
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/01-shape.md",
-      "seen": "49683ee4"
+      "seen": "fb820495"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/README.md",
-      "seen": "6629f08f"
+      "seen": "0dbd1fb0"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/01-shape/",
-      "seen": "475cacf4"
+      "seen": "58c96e75"
     }
   ]
 }

@@ -784,7 +784,7 @@
                     {
                       "text": "Be refused an organization declaration whose names break the rule",
                       "id": "MKT.HOOKS.399",
-                      "description": "Organization-names refuses a declaration whose org is not a token or whose name repeats the token, and names the token form (RULE.ESTATE.ORGANIZATION.001)",
+                      "description": "Organization-names refuses a declaration whose org is not a token or whose name repeats the token, and names the token form",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -837,7 +837,7 @@
                     {
                       "text": "Be refused a published estate key that carries the reading module",
                       "id": "MKT.HOOKS.400",
-                      "description": "Published-keys refuses a published estate key that carries the module of the code that reads it, and names the key without the module (RULE.SUPPORT.INFRA.111)",
+                      "description": "Published-keys refuses a published estate key that carries the module of the code that reads it, and names the key without the module",
                       "titleFacts": [
                         {
                           "mtype": "CODE",

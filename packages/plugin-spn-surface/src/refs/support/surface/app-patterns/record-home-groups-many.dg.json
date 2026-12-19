@@ -45,14 +45,10 @@
          "label": "Record types",
          "sections": [
           {
-           "unit": "DSFilterBar",
+           "unit": "DSDataFilters",
            "rows": [
             {
              "items": [
-              {
-               "icon": "default",
-               "mark": true
-              },
               {
                "control": "field",
                "text": "Search",
@@ -62,13 +58,8 @@
                "icon": "add"
               },
               {
-               "note": "|"
-              },
-              {
-               "icon": "search"
-              },
-              {
-               "icon": "close"
+               "control": "button",
+               "text": "Clear"
               }
              ]
             }

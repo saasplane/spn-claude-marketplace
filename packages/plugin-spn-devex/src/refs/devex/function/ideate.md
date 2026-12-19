@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "96d9c685"
+      "seen": "294f676d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "9d132823"
+      "seen": "d404ef58"
     }
   ]
 }
@@ -15,11 +15,11 @@
 
 # Ideate — Stack-Agnostic
 
-What the `IDEATE` stage decides, where the decision lives, how a partner platform starts from its industry, what a decided section means, how a requirement is classified once the shape holds, how far a change reaches in both directions, the question that stops a mechanism being invented beside one that already works, and what a design lands as. Apply this in any stack and in any repository. Source of truth: the foundation's `02-constructs/01-devex/01-function/03-ideate.md` and `04-capabilities/01-devex/01-function/03-ideate.md`. Where this restatement and those disagree, the sources win and this file is regenerated.
+What the `IDEATE` stage decides, where the decision lives, how a partner platform starts from its industry, what a decided section means, how a requirement is classified once the shape holds, how far a change reaches in both directions, the question that stops a mechanism being invented beside one that already works, and what a design lands as. Apply this in any stack and in any repository. Source of truth: the foundation's `02-constructs/01-devex/01-lifecycle/02-ideate.md` and `04-capabilities/01-devex/01-lifecycle/02-ideate.md`. Where this restatement and those disagree, the sources win and this file is regenerated.
 
 ## Where this stage sits, and why it runs second
 
-The DevEx stages are eight: `BOOTSTRAP · SCM · IDEATE · DEVELOP · TEST · PROVISION · DELIVER · OPERATE`. `IDEATE` runs after `SCM`, because a node needs a root before it has a concept to put there. There is no separate `PLAN` stage — `IDEATE` covers both deciding what a node is and designing a requirement inside that shape.
+**The DevEx stages are seven, and this phase covers both deciding a node's shape and designing a requirement inside it** (`RULE.DEVEX.FUNCTION.062` · MUST · skill:spn-devex/ideate). The seven run in this order: `BOOTSTRAP`, then `IDEATE`, `BUILD`, `TEST`, `DELIVER`, `MEASURE`, and `OPERATE` last. Measure and operate both lead back here. `IDEATE` runs after `BOOTSTRAP`, because a node needs a workspace before it has a concept to put there, and a repository's own root, declaration and branches are Build's.
 
 **The phase has one exit condition, and nothing here is finished until both halves hold.** The work can be described entirely in the platform's own vocabulary, and one node owns it. A requirement arrives in a customer's words, a support ticket's, or an incident's, and turning it into the platform's words means finding which domain already has a word for it — or finding out that nothing does, which is itself an answer: the shape is decided first, before anything is designed against it.
 
@@ -242,9 +242,9 @@ A statement about another platform that carries no mark reads as a fact, and nob
 
 ## What this phase hands on, and what it never does
 
-`FRAME` reads the agreed sections and writes the seats: why becomes the purpose seat, who becomes the personas, and the outcomes become behaviour rows with ids. Those sections then flip to `REALIZED`. The designed rows land in the owning node's behaviours and capabilities seats, and the arcs minted here carry them into develop, test, provision and deliver.
+`FRAME` reads the agreed sections and writes the seats: why becomes the purpose seat, who becomes the personas, and the outcomes become behaviour rows with ids. Those sections then flip to `REALIZED`. The designed rows land in the owning node's behaviours and capabilities seats, and the arcs minted here carry them into build, test and deliver.
 
-- **Deciding the shape never designs.** A field list, a table, or a method signature belongs to the design work inside this phase, or to develop. A concept that specifies has become a spec nobody agreed to.
+- **Deciding the shape never designs.** A field list, a table, or a method signature belongs to the design work inside this phase, or to build. A concept that specifies has become a spec nobody agreed to.
 - **It never closes its own questions.** You draft options and a recommendation; a person decides.
 - **A concept never writes into the docs tree.** Its output is one file at the repository root; the seats it justifies belong to `FRAME`. The planned rows of a design are the only thing this phase puts into a seat.
 

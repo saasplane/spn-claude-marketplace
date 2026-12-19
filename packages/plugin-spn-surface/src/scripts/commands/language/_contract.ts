@@ -8,7 +8,6 @@ import {
   SPSurfaceDataSourcesSchema,
   SPSurfaceDataTypesSchema,
   SPSurfaceLanguageSchema,
-  SPSurfaceSamplesSchema,
 } from "@saasplane/support-contract-ts";
 import { prepareZodDocument } from "@saasplane/support-ts";
 
@@ -28,7 +27,6 @@ export function readContractProblems(folder: string): string[] {
   const at = (relative: string): string => join(folder, relative);
   problems.push(...read(at("spdl.json"), "spdl.json", SPSurfaceLanguageSchema));
   if (existsSync(at("types.json"))) problems.push(...read(at("types.json"), "types.json", SPSurfaceDataTypesSchema));
-  if (existsSync(at("samples.json"))) problems.push(...read(at("samples.json"), "samples.json", SPSurfaceSamplesSchema));
   if (existsSync(at("assets/sources.json"))) problems.push(...read(at("assets/sources.json"), "assets/sources.json", SPSurfaceDataSourcesSchema));
   if (existsSync(at("data"))) {
     if (existsSync(at("data/index.json"))) problems.push(...read(at("data/index.json"), "data/index.json", SPSurfaceDataIndexSchema));

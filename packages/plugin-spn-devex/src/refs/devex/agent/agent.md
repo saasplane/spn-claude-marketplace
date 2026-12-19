@@ -4,17 +4,17 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "One agent, one lens per engineering function",
-      "seen": "63099a2f"
+      "seen": "13616e6f"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "It opens on the welcome and one status line, never a status dump",
-      "seen": "c3da2405"
+      "seen": "66bf0905"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "A reply speaks as a teammate: the moment chooses its register, its icon and its shape",
-      "seen": "19e7c97b"
+      "seen": "e5e6bea0"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -24,7 +24,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "Every prompt is read before anything moves",
-      "seen": "f4036240"
+      "seen": "97e9444e"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -39,7 +39,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "Where work runs, by cost",
-      "seen": "f8f7d4fb"
+      "seen": "1b5d6d4d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -66,7 +66,7 @@
 -->
 # The Agent — The Loop It Runs, And Where Work Goes
 
-**Source of truth:** the foundation's `04-capabilities/01-devex/02-agent/01-agent/01-agent.md`.
+**Source of truth:** the foundation's `04-capabilities/01-devex/03-agent/01-agent/01-agent.md`.
 Read this as the restatement; the book governs. `refs/devex/workspace/workstream.md` links here
 for how a session opens and keeps the front desk open, and states the workstream's own rules
 beside it.

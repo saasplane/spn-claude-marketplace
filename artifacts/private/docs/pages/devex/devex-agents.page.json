@@ -791,12 +791,7 @@
           ],
           [
             {
-              "textParts": [
-                {
-                  "mtype": "CODE",
-                  "text": "RULE.DEVEX.WORKSPACE.118"
-                }
-              ],
+              "text": "",
               "facts": [],
               "blocks": []
             },
@@ -813,7 +808,13 @@
           ],
           [
             {
-              "text": "RULE.CLAUDE_MARKETPLACE.DEVEX.004",
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Agents · Where a read-only promise is actually bound",
+                  "href": "/devex/agents#read-only-promise-where-a-read-only-promise-is-actually-bound"
+                }
+              ],
               "facts": [],
               "blocks": []
             },
