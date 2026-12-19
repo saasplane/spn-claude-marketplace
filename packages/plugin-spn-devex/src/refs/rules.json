@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "65ab3887"
+    "commit": "233a8aff"
   },
   "rules": [
     {
@@ -15950,7 +15950,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "Each workstream carries a `value.json`, written only by `spn-devex workstream value set`, that names its stream, its products, its bets and one line of why",
+      "sentence": "Each workstream carries a `value.json`, written only by `spn-devex workstream value set`, that names the KPIs it expects to move, or says why it moves none, and gives one line of why",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A workstream says what it is for",
       "decision": null,
@@ -15963,7 +15963,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "The close gate refuses a workstream with no stream, a BUILD workstream with no product or bet, and a retag after DECIDED that carries no note in the developer's words",
+      "sentence": "The close gate refuses a workstream with no KPI and no `noKpi`, a KPI the catalogue no longer has, an arc KPI the workstream does not hold, and a KPI change after DECIDED with no words from you",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A workstream says what it is for",
       "decision": null,

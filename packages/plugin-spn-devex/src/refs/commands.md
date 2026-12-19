@@ -150,7 +150,7 @@ spn-devex restates files check <book> — report each copy that is behind the bo
 
 spn-devex restates files write <book> — copy the book's templates into this plugin, and remove each copy the book no longer holds
 
-spn-devex workstream arc edit <workstream>/<arc> [--proposes <arc>,…] [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] [--decides …] [--repos …] [--cycle …] [--follows …] [--model …] [--note …] — open an arc, or change any field of its header and its status; --note writes a log line
+spn-devex workstream arc edit <workstream>/<arc> [--proposes <arc>,…] [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] [--decides …] [--repos …] [--cycle …] [--follows …] [--model …] [--note …] | <workstream>/<arc> --kpis <CODE>,… [--add] [--words "<the developer's words>"] — open an arc, or change any field of its header and its status; --note writes a log line
 
 spn-devex workstream arc stamp write <workstream>/<arc> — write: restamp an arc's Plan row once its part of the page is current
 
@@ -260,7 +260,8 @@ spn-devex workstream suggestion state <workstream> S<n> <state> [--words "…"] 
 
 spn-devex workstream suggestion edit <workstream> S<n> [--title …] [--preview …] — change its title or its preview, never its state
 
+spn-devex workstream usage roll <workstream> — roll this machine's usage into the workstream's day rows for the Git user, leaving every other person's rows
+
 spn-devex workstream value set <workstream> (--kpis <CODE>,… | --no-kpi "…") --why "…" [--words "…"] — write the workstream's KPIs (or why none) and one line of why
-spn-devex workstream usage roll <workstream> — roll this machine's usage into the devex repository's day rows for the Git user, leaving every other person's rows
 
 spn-devex workstream work write — rename altitude and pass to work in every open workstream, one log line for each arc
