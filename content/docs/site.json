@@ -1,5 +1,6 @@
 {
   "mtype": "DOCS",
+  "expose": "PRIVATE",
   "product": null,
   "app": {
     "themes": {
