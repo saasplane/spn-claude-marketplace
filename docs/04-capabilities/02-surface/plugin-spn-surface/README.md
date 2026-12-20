@@ -32,10 +32,10 @@ This plugin ships no `agents/` and no `providers/`, and the absence is the state
 <!-- spn:generated contents — do not edit inside these markers; `docs.ts face` writes it -->
 | Chapter | Realizes | Carries | Status |
 | --- | --- | --- | --- |
-| [01-plugin.md](01-plugin.md) | `surface-plugin` | How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder, and the version its first release publishes. | 🔮 |
-| [02-hooks.md](02-hooks.md) | `surface-hooks` | One PreToolUse entry for the Figma connector's script runner and for a write to Surface code, behind which one process reads the script or the file before the call. | 🔮 |
+| [01-plugin.md](01-plugin.md) | `surface-plugin` | How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder,… | 🔮 |
+| [02-hooks.md](02-hooks.md) | `surface-hooks` | One PreToolUse entry for the Figma connector's script runner and for a write to Surface code, behind which one process reads the script or the file before the… | 🔮 |
 | [03-skills.md](03-skills.md) | `surface-skills` | The one skill a Surface question answers to — the design skill, its stage, and the two steps it reads only where the window holds the connector. | 🔮 |
-| [04-scripts.md](04-scripts.md) | `surface-scripts` | Everything this plugin executes — the process behind the wired entry, the connector check, the Surface check, the command line that scans Surface code, and the shared helpers it imports. | 🔮 |
+| [04-scripts.md](04-scripts.md) | `surface-scripts` | Everything this plugin executes — the process behind the wired entry, the connector check, the Surface check, the command line that scans Surface code, and… | 🔮 |
 | [05-refs.md](05-refs.md) | `surface-refs` | What this plugin carries from the foundation book — the Surface standards, patterns, architecture and delivery, and the two folders of specs a page starts from. | 🔮 |
 | [06-tests.md](06-tests.md) | `surface-tests` | How this plugin proves itself — one tier, mirrored on its own source, behind a runner that walks and judges on an exit code. | 🔮 |
 <!-- /spn:generated -->

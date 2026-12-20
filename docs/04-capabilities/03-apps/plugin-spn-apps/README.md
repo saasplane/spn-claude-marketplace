@@ -40,11 +40,11 @@ This plugin ships no `agents/`, and the absence is the statement.
 <!-- spn:generated contents — do not edit inside these markers; `docs.ts face` writes it -->
 | Chapter | Realizes | Carries | Status |
 | --- | --- | --- | --- |
-| [01-plugin.md](01-plugin.md) | `apps-plugin` | How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder, and the version it shares with every other plugin here. | ✅ |
-| [02-hooks.md](02-hooks.md) | `apps-hooks` | One PreToolUse entry narrowed to the calls that change a file, behind which a single process resolves what to run from the repository's own declaration — and the measurement that made one entry the design rather than several. | ✅ |
-| [03-skills.md](03-skills.md) | `stack-skills` | The skills an apps repository answers to — one folder each, one stage each, the build loop that classifies before it sequences and reads its steps from the provider for the declared stack, and the deliberate absence where deciding what a node is would be. | ✅ |
-| [04-scripts.md](04-scripts.md) | `stack-checks` | Everything this plugin executes — the gate that resolves a write to the declared stack without naming one, the single process behind the wired entry, the shared reading and hashing both halves use, and the commands run by name over an apps repository's own registers. | ✅ |
-| [05-refs.md](05-refs.md) | `stack-refs` | What this plugin carries from the foundation book — one folder per book domain, a leaf complete enough to read with no book beside it, one folder per stack answering the same questions under the same file names, and the one file a command writes. | ✅ |
-| [06-providers.md](06-providers.md) | `apps-providers` | One folder for the stack this domain serves, carrying both halves — the build steps and the material a core skill loads, and the two doors whose private rules read this stack's own syntax. | ✅ |
-| [07-tests.md](07-tests.md) | `apps-tests` | How this plugin proves itself — one tier, mirrored exactly on its own source, behind a runner that walks and judges on an exit code, and a harness that drives the real scripts against a throwaway tree without counting a single depth. | ✅ |
+| [01-plugin.md](01-plugin.md) | `apps-plugin` | How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder,… | ✅ |
+| [02-hooks.md](02-hooks.md) | `apps-hooks` | One PreToolUse entry narrowed to the calls that change a file, behind which a single process resolves what to run from the repository's own declaration — and… | ✅ |
+| [03-skills.md](03-skills.md) | `stack-skills` | The skills an apps repository answers to — one folder each, one stage each, the build loop that classifies before it sequences and reads its steps from the… | ✅ |
+| [04-scripts.md](04-scripts.md) | `stack-checks` | Everything this plugin executes — the gate that resolves a write to the declared stack without naming one, the single process behind the wired entry, the… | ✅ |
+| [05-refs.md](05-refs.md) | `stack-refs` | What this plugin carries from the foundation book — one folder per book domain, a leaf complete enough to read with no book beside it, one folder per stack… | ✅ |
+| [06-providers.md](06-providers.md) | `apps-providers` | One folder for the stack this domain serves, carrying both halves — the build steps and the material a core skill loads, and the two doors whose private rules… | ✅ |
+| [07-tests.md](07-tests.md) | `apps-tests` | How this plugin proves itself — one tier, mirrored exactly on its own source, behind a runner that walks and judges on an exit code, and a harness that drives… | ✅ |
 <!-- /spn:generated -->

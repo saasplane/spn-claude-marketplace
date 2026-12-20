@@ -18,16 +18,15 @@ The model for everything a plugin can say about what a person sees and touches b
 Each construct here is the Surface form of one in the core domain, so read its counterpart there first. The shape a check takes, what a skill is, and how a ref is stamped are all settled in the core domain and are not restated in this one.
 
 <!-- spn:generated constructs — do not edit inside these markers; `docs.ts face` writes it -->
-**The stack-agnostic plugin for what a person sees and touches.** It holds the Surface refs (the standards of content and interaction, the patterns, the names, and the design system with its library and its delivery), the specs a page starts from, the `design` skill that states a page as a tree of named blocks, and the one guard that reads a script before the Figma connector runs it. A different act needs different instructions, and drawing a page is not wiring a web module, so it is a plugin of its own beside `spn-apps`.
 
 | Construct | What it is |
 | --- | --- |
-| [The Plugin](01-plugin.md) | This plugin is the one folder everything in the Surface domain ships from, and the folder an install copies whole. |
-| [Hooks](02-hooks.md) | This plugin wires exactly one moment of a session, the point where the Figma connector is about to run a script, and one tool, because its one rule is about what that script says. |
-| [Skills](03-skills.md) | A skill belongs to this domain when it describes work on what a person sees and touches before any code is written, which today is one skill: design. |
-| [Scripts](04-scripts.md) | Scripts holds everything this plugin executes, divided by what calls each file: the entry the wiring names, the check it asks, the command line a person types, and the libraries the others read from the shared support folder. |
-| [Refs](05-refs.md) | Refs carries, inside this plugin, the Surface rules a partner needs but has no checkout to read: the standards, the patterns, the architecture of the design system, its library and its delivery, and the specs a page starts from. |
-| [Tests](06-tests.md) | This plugin ships a rule that runs on a person's design file, so it owes proof of its own: one tier, mirrored on its source, behind a runner that walks and judges on an exit code. |
+| [The Plugin](01-plugin.md) | The one folder that makes spn-surface its own plugin, separate from every other. |
+| [Hooks](02-hooks.md) | One moment wired, because the one rule here is about a script about to run. |
+| [Skills](03-skills.md) | The command a page, a flow or a mock is asked for, in one folder. |
+| [Scripts](04-scripts.md) | Every file this plugin runs, sorted by what calls it. |
+| [Refs](05-refs.md) | The foundation book's Surface rules, carried inside this plugin for a reader with no other copy. |
+| [Tests](06-tests.md) | How this plugin proves the check and the scripts it ships. |
 <!-- /spn:generated -->
 
 ## surface
