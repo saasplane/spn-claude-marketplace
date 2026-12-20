@@ -4,7 +4,7 @@
 
 # Providers in spn-infra
 
-`For: DevOps / SRE · Architect` · `Status: ✅ DONE` · `Realizes: Providers`
+`For: DevOps engineer · Architect` · `Status: ✅ DONE` · `Realizes: Providers`
 
 `packages/plugin-spn-infra/src/providers/` holds `aws` and `gcp`, and each of them holds a scripts half alone. **A skills half is earned by changing the authoring stack**, and the cloud does not change it: an estate declaration is provider-neutral, and every rendering is written against OpenTofu whichever cloud it will reach. So the walk reads the same on every cloud, this plugin carries no skills half, and it is not expected to grow one. What genuinely differs is the resource vocabulary, which is a fact and therefore lives in the refs tree.
 

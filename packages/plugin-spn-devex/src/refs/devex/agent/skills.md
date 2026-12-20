@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
-      "seen": "09d2ef94"
+      "seen": "6a8980e1"
     }
   ]
 }
@@ -54,7 +54,7 @@ packages/plugin-spn-infra/src/skills/implement/     →  INFRA_IMPLEMENT
 | --- | --- |
 | `SPDevExAgentLensType` | one lens file per value |
 | `SPDevExAgentSkillType` | one skill folder per value: the folder bare, the value starting with the plugin's domain |
-| `SPDocTemplateType` | the templates the `report` skill covers: one skill taking a template argument, never one skill per template (`RULE.DEVEX.AGENT.071`) |
+| `SPDocTemplateType` | the templates the `report` skill covers: one skill taking a template argument, never one skill per template |
 | `SPAppsKindType` | one scaffold per value |
 | `SPDevExDocSeatType` · `SPAppsSymbolGroupType` · `SPAppsTestTierType` | the folders those values name |
 
@@ -70,7 +70,7 @@ packages/plugin-spn-infra/src/skills/implement/     →  INFRA_IMPLEMENT
 
 **The skill set is 28 across five plugins, and the ideate skill hands the product's parts to the product skills and its pages to the surface skills** (`RULE.DEVEX.AGENT.183` · MUST · skill:spn-devex/ideate). Nine are DEVEX, three PRODUCT, four SURFACE, six APPS and six INFRA. The product skills brief the industry, write the product's shape and read it back before Build takes the approved pages. The ideate skill runs the shaping and stays the one door: it never writes the product's parts or draws its pages itself.
 
-**Growth and a content skill are not skills yet** (`RULE.DEVEX.AGENT.188` · GUIDE). They are parked, and the analytics module's workstream triggers them. A request for either is answered by the lenses, and the set stays 28 until that workstream decides their shape.
+**Growth and a content skill are not skills yet** (`RULE.DEVEX.AGENT.188` · GUIDE). They are parked, and building the analytics module triggers them. A request for either is answered by the lenses, and the set stays 28 until that module decides their shape.
 
 ## What a skill may never do
 

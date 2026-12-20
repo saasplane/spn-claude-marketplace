@@ -7,11 +7,11 @@ description: Carry out a go. Use the moment the developer gives the go on one ar
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "seen": "8b012248"
+      "seen": "494e4e79"
     }
   ]
 }
@@ -89,3 +89,7 @@ A helper told to write a page writes it by [`refs/devex/workspace/docs/writing-a
 - **A pull request is written from the records, and a remark on one is a delivery note** (`RULE.DEVEX.WORKSPACE.617` · MUST · skill:spn-devex/execute)
 - **The agent does alone what a rule or the book's stated purpose settles, and a person decides what no rule settles** (`RULE.DEVEX.WORKSPACE.618` · MUST · skill:spn-devex/execute)
 - **A gap becomes a rule** (`RULE.DEVEX.WORKSPACE.620` · MUST · skill:spn-devex/execute)
+- **A worktree has an owner, is counted at the start of a window, and goes when its work lands** (`RULE.DEVEX.WORKSPACE.673` · MUST · skill:spn-devex/execute)
+- **Work stays tagged, and a missing tag is refused where it would be lost** (`RULE.DEVEX.WORKSPACE.675` · MUST · skill:spn-devex/execute)
+- **A decided card names the line of the docs that took it, and the close gate refuses a decided item with none** (`RULE.DEVEX.WORKSPACE.676` · MUST · skill:spn-devex/execute)
+- **A reader's document says what is built and what is planned, and never names a workstream, its number or an arc** (`RULE.DEVEX.WORKSPACE.677` · MUST · skill:spn-devex/execute)

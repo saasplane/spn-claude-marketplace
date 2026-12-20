@@ -7,7 +7,7 @@ description: Review the pages of a site or an app that exist. Use when the user 
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
@@ -15,7 +15,7 @@ description: Review the pages of a site or an app that exist. Use when the user 
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
-      "seen": "210c0b6f"
+      "seen": "eb31b12b"
     }
   ]
 }
@@ -25,7 +25,7 @@ description: Review the pages of a site or an app that exist. Use when the user 
 
 **Read `refs/devex/workspace/workstream.md` (spn-devex) before acting,** and `refs/support/surface/README.md` in this plugin, route 4: read the page beside its tree, in the same order the design ran, and a unit that does not do a thing yet is a gap of the unit and never a finding on the page.
 
-A review has two halves, and one is not the other: a copy shows what a section was meant to be, and only the live page shows what a visitor gets (`RULE.SUPPORT.SURFACE.592`).
+A review has two halves, and one is not the other: a copy shows what a section was meant to be, and only the live page shows what a visitor gets (`RULE.SUPPORT.SURFACE.592` · MUST · skill:spn-surface/review).
 
 ## The steps
 

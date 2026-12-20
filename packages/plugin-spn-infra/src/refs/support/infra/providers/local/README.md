@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/README.md",
-      "seen": "248bf106"
+      "seen": "74bf8dd4"
     }
   ]
 }
@@ -34,7 +34,7 @@
 
 ## Realization is a target, not a command group
 
-**There is one estate surface and local is its default.** `--cloud` is the target that provisions real accounts, and it is asked for by name. **There is no separate local command to learn**, so what you run on your machine is the command you will run against the estate.
+**There is one estate surface and local is its default.** `--cloud` is the target that provisions real accounts, and it is asked for by name. **There is no separate local command to learn**, so what you run on your machine is the command you will run against the estate. **One space or one module of a platform comes up or goes down alone** (`RULE.SUPPORT.INFRA.171` · MUST · skill:spn-infra/run): `spnutils infra platform up|down|status <spc> --space <code>` or `--module <code>` acts on that one group of the platform node's `spestate.json` and nothing else, and `down` names the apps that would lose it and refuses a module an app still uses unless `--force`.
 
 | Layer | What it is, locally | Command |
 | --- | --- | --- |

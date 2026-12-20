@@ -7,7 +7,7 @@ description: Review SaaS Plane TS changes against the standards. Use when the us
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",

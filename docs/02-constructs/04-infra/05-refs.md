@@ -14,7 +14,7 @@
 
 # Refs
 
-`For: DevOps / SRE · Architect` · `Status: 🔮 PLANNING`
+`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
 
 Refs is where the estate's own vocabulary — the words for the infrastructure a product runs on — is restated in full, as cards, for a reader who may never open the foundation book. Read this page before you write a value into an estate declaration, or when a word in one is unfamiliar. It covers which file marks each part, which layer owns which action, how a resource name is composed, and what a declaration must never contain.
 

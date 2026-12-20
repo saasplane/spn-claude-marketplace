@@ -7,12 +7,12 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "e05dc841"
+      "seen": "04cea948"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "5f7fff24"
+      "seen": "1a2606fb"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
@@ -25,11 +25,11 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-      "seen": "609458a5"
+      "seen": "edeb4627"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-      "seen": "7db90cc9"
+      "seen": "5553b7e4"
     },
     {
       "path": "spn-foundation/CONCEPT.md",
@@ -473,7 +473,7 @@ The pocket holds what the node **authors** rather than derives, and its three au
 
 **Nothing new is needed to carry the pointer, because `Boundary` already does** — it is the section that says what this page does not answer and where that is answered.
 
-**The three sections that carry the argument divide by question** — `Overview` answers why, `Model` answers what, and `Parts` carries the detail of that what, one subsection per piece the `Model` named. **`Terms` comes second because the `Model` uses those words and the `Overview` does not**, and **`Boundary` comes after the parts** because a reader can judge an edge only once they have seen the shape. **The opening above the first heading is the masthead, and nothing else**: the Title, the Subtitle and the Description the next subsection states. Everything that argues moves into `Overview`. `Relations` is retired: the metadata block's `dependsOn` already carries what it listed, one way and machine-readable, and a section restating a declared field is a second copy that drifts.
+**The three sections that carry the argument divide by question** — `Overview` answers why, `Model` answers what, and `Parts` carries the detail of that what, one subsection per piece the `Model` named. **`Terms` comes second because the `Model` uses those words and the `Overview` does not**, and **`Boundary` comes after the parts** because a reader can judge an edge only once they have seen the shape. **The opening above the first heading is the masthead, and nothing else**: the Title, the Summary and the Description the next subsection states. Everything that argues moves into `Overview`. `Relations` is retired: the metadata block's `dependsOn` already carries what it listed, one way and machine-readable, and a section restating a declared field is a second copy that drifts.
 
 **A construct types no proof** (`RULE.DEVEX.WORKSPACE.132` · MUST · check:corpus). What proves it is the behaviour rows at its own path: `02-constructs/<domain>/<name>.md` is proved by `03-behaviors/<domain>/<name>.md` and by nothing else. A row's `Status` is written by the run that proved it, so never write one. In this book the rows are promises and carry no status at all. What a run proved is read in the repository's `tests` report.
 
@@ -483,22 +483,22 @@ The pocket holds what the node **authors** rather than derives, and its three au
 
 ### Every page opens on a masthead of three levels
 
-**Every page kind has a masthead of three levels — the Title, the Subtitle and the Description, in
-that order** (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check). The Title names the page. The Subtitle says in
+**Every page kind has a masthead of three levels — the Title, the Summary and the Description, in
+that order** (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check). The Title names the page. The Summary says in
 one sentence what the thing is, or what the page decides. The Description is the opening: one
-paragraph that explains the page in everyday words. **The page's `summary` field is the
-Description's first sentence, word for word**, so search, an index and the agent read the sentence
-a reader meets first.
+paragraph that explains the page in everyday words. **A page's words are its name (the rail's), its
+title, its description (the one sentence a list, a card and a search row read) and its summary (the
+one plain sentence under the title); there is no subtitle** (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check).
 
 | Level | Where it sits | Carries |
 | --- | --- | --- |
 | **Title** | the `h1` | what the page is called. A construct's is its own name, in full — *Estate Shape*, never *Shape*. An overview's is its benefit line |
-| **Subtitle** | `p.sds-subtitle`, directly under the `h1`. In a construct seat it is the `subtitle` field of the `spn:doc` block, which `docs page` renders | one sentence, in plain language |
-| **Description** | one `p.sds-standfirst`, directly under the Subtitle, and nothing after it in the masthead. In a construct seat it is the first lead paragraph, which `docs page` renders as the standfirst | the opening, one paragraph, in plain language |
+| **Summary** | `p.sds-subtitle`, directly under the `h1`. In a construct seat it is the `summary` field of the `spn:doc` block, which `docs page` renders | one sentence, in plain language |
+| **Description** | one `p.sds-standfirst`, directly under the Summary, and nothing after it in the masthead. In a construct seat it is the first lead paragraph, which `docs page` renders as the standfirst | the opening, one paragraph, in plain language |
 
 **What each level holds depends on the page kind:**
 
-| Page kind | Title | Subtitle (one plain sentence) | Description (one paragraph) |
+| Page kind | Title | Summary (one plain sentence) | Description (one paragraph) |
 | --- | --- | --- | --- |
 | **Concept page** (`concept-overview.html`) | the benefit line | the what line | what the plane is · why read this page first · how it is laid out |
 | **concept** (`CONCEPT.md`) | the head's bold punchline | the head's statement, the paragraph after it | the head's description, the paragraph after that. All three leave the body |
@@ -511,7 +511,7 @@ a reader meets first.
 
 **Every level is plain language — MUST** (rules RULE.DEVEX.WORKSPACE.182 and
 RULE.DEVEX.WORKSPACE.187). A reader lands on the page without knowing yet whether it is the one they
-need, and reads the Subtitle before the Description.
+need, and reads the Summary before the Description.
 
 - **Everyday words, in short sentences with one idea each.**
 - **No numbers, no slogan, and no figure of speech.** A figure of speech cannot be worked out from
@@ -523,18 +523,18 @@ need, and reads the Subtitle before the Description.
 **The Description is one paragraph, in the standfirst's place** (`RULE.DEVEX.WORKSPACE.401` · MUST · check:doc-check). The first sentence says what
 the page is about, in everyday words. The second says why you would read it. At most two short
 sentences follow, on how the page is laid out, and there is no second paragraph. **A report's
-Description carries no number**: the count moves to `Summary` and to the `summary` field.
+Description carries no number**: the count moves to the Summary.
 
-**The one exception is the foundation's Concept page, whose Title and Subtitle are the punchline's, word for word**
+**The one exception is the foundation's Concept page, whose Title and Summary are the punchline's, word for word**
 (`RULE.DEVEX.WORKSPACE.143` · MUST · check:doc-check). No other page copies that pair's style, and the
 Description under it still says in everyday words what SaaS Plane is.
 
-**Write the Title and the Subtitle of every page kind yourself, and keep them current as the page
+**Write the Title and the Summary of every page kind yourself, and keep them current as the page
 grows** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check). Read the kind's row, hold your draft against the approved
 example and the poor ones for that kind, run the check below, and name the change to the developer in
-one line. Do not ask them to approve one. A Subtitle that exists today moves into place only if it
+one line. Do not ask them to approve one. A Summary that exists today moves into place only if it
 already passes the plain rule; otherwise write it again. A preview page's Title is the preview's name,
-and its Subtitle says what the developer is asked to decide from the page. **A numbered thing's name is its number, then its words, with no separator**: `<NNN> Improvements`, `N<nnn> Docs tooling`, `03 Surface Types`. The number is drawn plainly, never muted, and ` · ` separates levels only. The approach page and an arc's page carry that name in the tab, the outline's title and the `<h1>`, and their sentence stays in the subtitle; their eyebrow chains the levels, `SaaS Plane · <NNN> Improvements` and `SaaS Plane · <NNN> Improvements · N<nnn> Docs tooling`. The ideate and follow-ups arcs have no number, so their name is their words. **A section heading may be written `Name — tagline`**: the page shows the whole heading, and the outline shows only the name before the dash.
+and its Summary says what the developer is asked to decide from the page. **A numbered thing's name is its number, then its words, with no separator**: `<NNN> Improvements`, `N<nnn> Docs tooling`, `03 Surface Types`. The number is drawn plainly, never muted, and ` · ` separates levels only. The approach page and an arc's page carry that name in the tab, the outline's title and the `<h1>`, and their sentence stays in the summary; their eyebrow chains the levels, `SaaS Plane · <NNN> Improvements` and `SaaS Plane · <NNN> Improvements · N<nnn> Docs tooling`. The ideate and follow-ups arcs have no number, so their name is their words. **A section heading may be written `Name — tagline`**: the page shows the whole heading, and the outline shows only the name before the dash.
 
 **A short name is at most three words, and never a sentence** (`RULE.DEVEX.WORKSPACE.517` · MUST · check:doc-check):
 *Enablement*, never *Enablement — What a Category of Organization Is Offered*. A fourth word is kept only for one
@@ -559,7 +559,7 @@ template is a second copy that a reader takes for that kind's rule alone.
 **The approved mastheads, one for each page kind.** Hold a new masthead against the one for its
 kind: a good example beside a poor one shows the difference faster than the rule states it.
 
-| Page kind | Title | Subtitle | Description |
+| Page kind | Title | Summary | Description |
 | --- | --- | --- | --- |
 | **construct** — the workstream | *The Workstream* | *Your work stays together in one folder, even after you close the window you started it in.* | *A workstream is a folder that holds one piece of work, from the first idea until you close it. Read this before you start a change that will take more than one working session. The page explains how the folder is named, how it moves between waiting, open and closed, and what is checked before you can close it.* |
 | **Concept page** — the foundation's | *Launch and scale SaaS products on one foundation, with AI agents.* | *The AI-native, DevEx-first foundation for building and launching secure, scalable, compliance-ready SaaS products.* | *Every stage from the first idea to production comes ready, so your team spends its time on what your customers will love. Read this page first to see how the parts fit together before you open any of them. Each area below links to the page that explains it in full.* |
@@ -573,19 +573,19 @@ kind: a good example beside a poor one shows the difference faster than the rule
 | Page kind | Level | Poor example | Why it fails |
 | --- | --- | --- | --- |
 | construct | Title | *Work That Outlives the Window* | a slogan in place of the construct's name |
-| construct | Subtitle | *A scope of work, not a window: the log records, and the page decides.* | a figure of speech, and it promises nothing a new reader can use |
+| construct | Summary | *A scope of work, not a window: the log records, and the page decides.* | a figure of speech, and it promises nothing a new reader can use |
 | construct | Description | *Arcs, orders and samples sit together here until the close gate passes.* | it opens with a book word (arc) that nothing explains, and it never says why you would read on |
 | Concept page | Title | *Ship at warp speed.* | a slogan and a figure of speech, and it names no gain a reader can check |
-| Concept page | Subtitle | *One plane, zero plumbing, infinite scale.* | figures of speech, and it never says what the thing is |
+| Concept page | Summary | *One plane, zero plumbing, infinite scale.* | figures of speech, and it never says what the thing is |
 | Concept page | Description | *Four areas and twelve domains, each a node with its own seats.* | it opens with a count, and two book words (node, seat) that nothing explains |
 | overview | Title | *Agents, reimagined.* | a slogan, and it names no gain a reader can check |
-| overview | Subtitle | *The agent wears the lens, and the workspace wears the window.* | a figure of speech, and a book word (lens) that nothing explains |
+| overview | Summary | *The agent wears the lens, and the workspace wears the window.* | a figure of speech, and a book word (lens) that nothing explains |
 | overview | Description | *Seven nodes share one window, and every seat has the same shape.* | it opens with a count, and two book words (node, seat) that nothing explains |
 | approach | Title | *Say It Straight* | a slogan in place of the page's name |
-| approach | Subtitle | *N116 pays one cycle: R2 ships the loop, and every seat follows.* | project shorthand and a figure of speech, and it never names the decision |
+| approach | Summary | *N116 pays one cycle: R2 ships the loop, and every seat follows.* | project shorthand and a figure of speech, and it never names the decision |
 | approach | Description | *Nine arcs rewrite every seat's opening before the release.* | it opens with a count, and two book words (arc, seat) that nothing explains |
 | report | Title | *Proof or It Did Not Happen* | a slogan in place of the report's name and subject |
-| report | Subtitle | *Where the rubber meets the road for every promise.* | a figure of speech, and it asks no question |
+| report | Summary | *Where the rubber meets the road for every promise.* | a figure of speech, and it asks no question |
 | report | Description | *72 of the 119 behaviours are proven at their tier.* | it opens with a count, and two book words (behaviour, tier) that nothing explains |
 
 **Before you save a masthead, check it in this order.**
@@ -597,7 +597,7 @@ kind: a good example beside a poor one shows the difference faster than the rule
    project shorthand either.
 4. No level carries a number. A report's counts are in its Summary, and the workstream number that
    opens an approach's `h1` is not part of its Title.
-5. The Subtitle is one plain sentence. On a report it is a question that names the repository by its
+5. The Summary is one plain sentence. On a report it is a question that names the repository by its
    folder name, on an approach it names the decision the page plans, on a preview it names what you
    are asked to decide, and on the foundation's Concept page it
    is the punchline's, word for word (`RULE.DEVEX.WORKSPACE.143` · MUST · check:doc-check).
@@ -714,7 +714,7 @@ An overview closes on its last section and has no Next section: a neighbouring d
 
 A domain overview and a construct page carry no *What people can do* or *Next* section. The menu's *Behaviors* entry under each domain and the site's one *Glossary* under *Reference* carry both links (rule RULE.DEVEX.WORKSPACE.632 · MUST · check:doc-check).
 
-**The Concept page is the concept at reading depth.** Its Overview takes each promise the Subtitle makes, one
+**The Concept page is the concept at reading depth.** Its Overview takes each promise the Summary makes, one
 subsection each. The concept's narrative sections follow as they are, each with its figure. Then one
 section per area, then Glossary, then Where to go next.
 
@@ -881,7 +881,7 @@ network is bundled the same way**, so send the bundled copy to a reader who is o
 **Every class and every token of ours opens with `sds-`** (`RULE.DEVEX.WORKSPACE.216` · GUIDE).
 One search for `sds-` finds every name of ours in a page, and no name of ours meets a Tailwind
 utility. A name is a whole word: `sds-key`, never `sds-k`. A state that a script sets opens with
-`is-` or `has-`, such as `sds-is-current`. A result takes a status word. So the Subtitle is
+`is-` or `has-`, such as `sds-is-current`. A result takes a status word. So the Summary is
 `p.sds-subtitle`, the Description is `p.sds-standfirst`, an open card is `div.sds-open`, and a decided
 card is `div.sds-card`. `blocks-template.html` shows every class rendered.
 
@@ -974,7 +974,7 @@ Every document opens with an invisible block holding **strict JSON**, marked `sp
 ```
 
 - `stages` is optional — only where a document belongs to one DevEx stage, such as a guide.
-- **A construct's block keeps eight keys and no more**: `id`, `variant`, `title`, `subtitle`, `lenses`, `status`, `dependsOn` and `summary`. `subtitle` is the one plain sentence under the title, and `summary` is the Description's first sentence.
+- **A construct's block keeps eight keys and no more**: `id`, `variant`, `title`, `description`, `lenses`, `status`, `dependsOn` and `summary`. `summary` is the one plain sentence under the title, and `description` is the line a list, a card and a search row read.
 - **There is no `part` and no `altitude`.** Everything else is derived: the **seat** from the path and the **kind** from the node's manifest. The voice is one (`RULE.DEVEX.WORKSPACE.096` · MUST · check:doc-check). The seat decides what a document carries, never its temperature.
 - **`lenses` are derived from the kind, not authored per page** (`RULE.DEVEX.WORKSPACE.100` · GUIDE) — one derivation, two clauses, because runtime says *where code runs* and `lenses` says *who reads it*. A kind you **build on** (support, module, app, client) derives from its declared runtime: `SERVER` → `SERVER_DEV`, `WEB` → `WEB_DEV`, `UNIVERSAL` → both. A kind that **serves building** — `TOOLCHAIN` and `APP_UTILITY`, and only those two — carries both whatever its runtime, because every builder uses it. Read the declared runtime, never parse the name. `ARCHITECT` is added by **seat**, never by kind. A node's doc face (`docs/README.md`) is the orientation page and carries it for every kind, leaf nodes included. The seat faces beneath it (purpose, constructs, behaviors, capabilities, guides, artifacts) carry the derived developer lenses alone. `ARCHITECT` there is authorship a scaffold never emits. The other six lenses are authored, never derived. A page MAY narrow the derived set where its subject genuinely serves one runtime, and MUST NOT widen it. **A scaffold template emits the derived set**, which is what makes generated pages compliant by construction.
 - `id` is identity and **never changes**, however the path does. The path is only its current address.

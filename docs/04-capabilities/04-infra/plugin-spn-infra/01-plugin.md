@@ -4,7 +4,7 @@
 
 # Plugin in spn-infra
 
-`For: DevOps / SRE · Architect` · `Status: ✅ DONE` · `Realizes: Plugin`
+`For: DevOps engineer · Architect` · `Status: ✅ DONE` · `Realizes: Plugin`
 
 `spn-infra` is one folder under `packages/`, carrying a manifest and the construct folders beneath it. It is the narrowest in reach of the four plugins: a session loads it only where the repository it is standing in declares the estate world. **The version is the set's and the identity is this plugin's own** — the number moves with its siblings whether or not anything here changed, and the description belongs to this folder alone.
 

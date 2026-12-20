@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "2fa04a86"
+      "seen": "e36e37af"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/04-test.md",
@@ -49,6 +49,10 @@
 **Static gates are not tests.** A linter, a type-check and a write-time refusal all prove something, and none of them is evidence for a behaviour row. Counting them as tests inflates a number nobody can act on.
 
 **Harness, fixture and helper are kept apart.** A harness runs cases, a fixture is data, a helper is shared code. Merging them makes a failure in one read as a failure in another.
+
+## Re-running only what a change can reach
+
+**A run keeps a verdict for each test file, keyed by the files that file loaded, and runs again only the files whose loaded files changed** (`RULE.DEVEX.FUNCTION.124` · MUST · skill:spn-devex/test). A stack reads the loaded files from its runner's own module graph, so a small change near the base stays a small run and a change to a leaf reruns what reaches it. A verdict is kept only for a file that passed on a clean tree, a file that loaded nothing it can name always runs, and the push gate's whole run ignores the keys and runs everything once. A run says why each file ran: its file changed, its loaded files changed, or it had no verdict.
 
 ## Reading a result honestly
 

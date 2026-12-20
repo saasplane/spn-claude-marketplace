@@ -14,7 +14,7 @@
 
 # Tests
 
-`For: DevOps / SRE · Quality engineer` · `Status: 🔮 PLANNING`
+`For: DevOps engineer · Quality engineer` · `Status: 🔮 PLANNING`
 
 This plugin proves its own gate — the rules that refuse a file — in a Tests folder arranged so moving a source file moves its test with it. Read this page before you add a new rule, or when you want to know what a rule must be proven against. It explains why each rule is checked both against what it must refuse **and** against what it must let through, and how the folder finds the plugin root instead of counting hops to it.
 

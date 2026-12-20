@@ -2859,7 +2859,7 @@
           "form": "INLINE"
         },
         "style": {},
-        "status": "PLANNED",
+        "status": "BUILT",
         "cases": [
           {
             "code": "WITH_COMMENT_BOX",
@@ -2867,11 +2867,9 @@
             "units": [],
             "placement": {},
             "style": {},
-            "status": "PLANNED",
-            "missing": "DSTimeline, as the kind"
+            "status": "BUILT"
           }
-        ],
-        "missing": "DSTimeline: a line with a dot per event"
+        ]
       },
       {
         "code": "RECORD_FACTS",

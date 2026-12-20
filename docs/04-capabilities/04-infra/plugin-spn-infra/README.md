@@ -4,7 +4,7 @@
 
 # Capabilities — spn-infra
 
-`For: DevOps / SRE · Architect` · `Status: ✅ DONE`
+`For: DevOps engineer · Architect` · `Status: ✅ DONE`
 
 `spn-infra` is the estate world's plugin: one for every estate repository, whatever cloud sits behind it. It is the narrowest in reach of the four plugins. Its hook surface is a single shell script rather than a divided tree, it ships no tools and no agent briefs, and its four refs are cards rather than a library. What holds the three chapters together is a boundary the estate itself sets. Nothing here mutates a cloud: the guard refuses, the cards explain, and each skill names the tool's command that does the work through the tool's own doors.
 

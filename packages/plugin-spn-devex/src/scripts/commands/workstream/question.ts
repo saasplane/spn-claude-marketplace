@@ -10,6 +10,7 @@
 //   spn-devex workstream question brief <workstream>/Q<n>
 //   spn-devex workstream question answer Q<n> --key A --words "…" [--entries E7,E9]
 //   spn-devex workstream question cite Q<n> --entries E7,E9|none
+//   spn-devex workstream question land Q<n> --in <doc>[#line]      the line of the docs that took the answer (RULE.DEVEX.WORKSPACE.676)
 //   spn-devex workstream question withdraw Q<n> --words "…"
 //
 // The only writers of `questions.jsonl`. Each write renders every page's `open` block from the
@@ -243,8 +244,23 @@ function cite(args: string[]): number {
   return 0;
 }
 
+/** `question land Q<n> --in <doc>[#line]`: record the document and line that took an answered card. */
+function land(args: string[]): number {
+  const words = readWords(args, { in: VALUE });
+  const [ref, ...more] = words.paths;
+  if (more.length) throw new UsageFault("takes one question.");
+  const { ws, records, record } = recordNamed(ref);
+  if (record.state !== "answered" || !record.answer) throw new UsageFault(`records where an answered card landed, and ${cardName(record.id)} is ${record.state}.`);
+  const where = words.value("in");
+  if (!where || !where.trim()) throw new UsageFault("needs `--in <doc>[#line]`: the document, and the line, that states the answer.");
+  record.answer.landedIn = where.trim();
+  finish(ws, records);
+  console.log(`${cardName(record.id)} · landed in ${record.answer.landedIn}`);
+  return 0;
+}
+
 function settle(args: string[], state: "answered" | "withdrawn"): number {
-  const words = readWords(args, state === "answered" ? { key: VALUE, words: VALUE, entries: VALUE } : { words: VALUE });
+  const words = readWords(args, state === "answered" ? { key: VALUE, words: VALUE, entries: VALUE, "landed-in": VALUE } : { words: VALUE });
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one question.");
   const { ws, records, record } = recordNamed(ref);
@@ -259,7 +275,8 @@ function settle(args: string[], state: "answered" | "withdrawn"): number {
   const off = pagesOf(record);
   const before = arcSignatures(ws);
   record.state = state;
-  record.answer = { key, words: said, at: now(), ...(cited ? { entries: cited } : {}) };
+  const landed = state === "answered" ? words.value("landed-in") : null;
+  record.answer = { key, words: said, at: now(), ...(cited ? { entries: cited } : {}), ...(landed ? { landedIn: landed } : {}) };
   const lines = finish(ws, records);
   if (readArc(ws, record.arc)) logEvent(ws, record.arc, state, null, `${cardName(record.id)}${key ? ` ${key}` : ""} · ${said}`);
   const refreshed = refreshIfMoved(ws, before);
@@ -323,6 +340,7 @@ export const actions: Record<string, Action> = {
   brief: { describe: "print a fresh view's brief from the card: the problem and the constraints first, no options, the proposals to follow", usage: "<workstream>/Q<n>", run: brief },
   show: { describe: "show an open card on an arc's page, in its Open", usage: "Q<n> --in <notes/<arc>/arc.html>", run: show },
   answer: { describe: "answer a card in your words; it leaves every Open; with --entries, folded into the What, cited, and the go written again", usage: "Q<n> --key <option> --words \"…\" [--entries E7,E9]", run: (args) => settle(args, "answered") },
+  land: { describe: "record the document and line that took an answered card (RULE.DEVEX.WORKSPACE.676)", usage: "Q<n> --in <doc>[#line]", run: land },
   cite: { describe: "cite an answered card in entries of its arc's sheet, or record with none that it changes no repository file; the go written again", usage: "Q<n> --entries E7,E9|none", run: cite },
   withdraw: { describe: "withdraw a card in your words; it leaves every Open", usage: "Q<n> --words \"…\"", run: (args) => settle(args, "withdrawn") },
 };

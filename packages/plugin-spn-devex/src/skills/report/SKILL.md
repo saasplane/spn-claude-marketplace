@@ -7,16 +7,16 @@ description: Write one of the five reports on a repository — coverage (how muc
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-      "seen": "060eb370"
+      "seen": "b627f1d1"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "5f7fff24"
+      "seen": "1a2606fb"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -26,7 +26,7 @@ description: Write one of the five reports on a repository — coverage (how muc
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The header — two lines, six fields, produced from the block",
-      "seen": "e2efa20b"
+      "seen": "570fe7ba"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -107,15 +107,15 @@ Repo: <folder name> | Commit: <short hash> | Generated: <time>
 ```
 
 - **Title**: the report's name, such as *Coverage report*.
-- **Subtitle**: the question, naming the repository by its folder name — *How much of spn-support-ts is written, built and proved?*
+- **Summary**: the question, naming the repository by its folder name — *How much of spn-support-ts is written, built and proved?*
 - **Description**: one paragraph saying what was counted, **with no number**, and when you would read it.
 - **Generated** is `generatedAt`, a date and a time with its offset (`2026-09-30T12:57+05:30`), as the page's `measuredAt` is, and the site shows it in the reader's own time zone.
 - **No status, and no comparison with an earlier report** (`RULE.DEVEX.WORKSPACE.192` · MUST · skill:spn-devex/report). A report is a snapshot, and Generated says when its numbers were true. `docs audit` refuses a report that carries a status.
 - **The page head** carries `reportType`, the title, the repository, `generatedAt`, a summary and keywords. A `tests` report also carries `measuredAt`, the newest `Updated at` among the rows it read, stated in Measured and never in the header. Where no row cites a run, the block leaves `measuredAt` out and Measured says that no run is stamped; `docs audit` refuses the key written as `null`.
 
-**Each report type has one approved Subtitle**, copied word for word with `{repo}` replaced by the repository's folder name:
+**Each report type has one approved Summary**, copied word for word with `{repo}` replaced by the repository's folder name:
 
-| Report | Subtitle |
+| Report | Summary |
 | --- | --- |
 | `coverage` | *How much of {repo} is written, built and proved?* |
 | `tests` | *Which of the things {repo} promises are checked by a test that passed?* |
@@ -123,7 +123,7 @@ Repo: <folder name> | Commit: <short hash> | Generated: <time>
 | `code` | *Where does {repo}'s source depart from the stack's standards?* |
 | `docs` | *Where do {repo}'s documents depart from the docs standards?* |
 
-The approved masthead, the poor examples and the check before you save a masthead are in `refs/devex/workspace/docs/doc-sets.md` § Every page opens on a masthead of three levels. **Show any other Title or Subtitle to the developer before you write it** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check).
+The approved masthead, the poor examples and the check before you save a masthead are in `refs/devex/workspace/docs/doc-sets.md` § Every page opens on a masthead of three levels. **Show any other Title or Summary to the developer before you write it** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check).
 
 ## The five sections, always in this order — MUST
 
@@ -143,7 +143,7 @@ Records and Recommendations are left out only when there is nothing to put in th
 
 Every section fits about one screen, and Records is folded so it never swamps the page.
 
-- **The verdict** is short sentences with one fact each, the first under about twenty words. It answers the Subtitle with the headline number and its unit, and says how many items need the developer: *All 21 design topics are built. Tests prove 318 of 324 behaviours. 1 item needs your decision.* It names the unit in plain words, so the count is never met before the thing counted.
+- **The verdict** is short sentences with one fact each, the first under about twenty words. It answers the Summary with the headline number and its unit, and says how many items need the developer: *All 21 design topics are built. Tests prove 318 of 324 behaviours. 1 item needs your decision.* It names the unit in plain words, so the count is never met before the thing counted.
 - **The terms line** is at most one short paragraph under the verdict, of two or three sentences: the words the tiles use, each explained, and one real member quoted from what was measured. On the audit, code and docs reports it says once what PASS, WARN and FAIL mean.
 - **The tiles** are three or four of the report type's own measures. The title says what is counted (*Pages passed*). The big number carries its total (*119 / 149*): the first number bold, ` / 149` lighter, in the page's sans font. The share sits on the same line, right-aligned, smaller, in the mono font (*80%*), with the bar directly below. A count with no total shows its title and its number only: no total, no share and no bar. **A tile's bar is green only for a measure that is done**; a tile that counts a gap takes the gap or failure colour, and every other tile the accent. **No donut, no pie, and no Needs you tile**: that count is in the verdict and heads the Needs you group.
 - **The breakdown bar** is one stacked bar split by the report type's states, each segment as wide as its share. A state at 0 stays in the legend and leaves the bar, and a segment above 0 keeps a small minimum width so it can always be seen. **Colour is never the only signal**: the legend names every state with its number, stripes mark the states colour alone cannot tell apart, and each segment carries its count as a tooltip.
@@ -353,6 +353,9 @@ Developers and leaders who have not learned the book's words read a report, so i
 - **`report refresh` runs from the workspace and appends one run line for each report type of each repository** (`RULE.DEVEX.FUNCTION.118` · MUST · skill:spn-devex/report)
 - **A run line is committed in the private workspace repository, append-only, and each run adds an audit line** (`RULE.DEVEX.FUNCTION.119` · MUST · skill:spn-devex/report)
 - **Freshness is by commit** (`RULE.DEVEX.FUNCTION.120` · MUST · skill:spn-devex/report)
+- **A goal sits at a product or a function, never at a team or a person, and a KPI has one owner and sits in at most one goal in a period** (`RULE.DEVEX.FUNCTION.121` · MUST · skill:spn-devex/report)
+- **Every report source is a dated series, and each metric states how it rolls up** (`RULE.DEVEX.FUNCTION.122` · MUST · skill:spn-devex/report)
+- **The time ledger records how long each command took and in which stage, and a report reads it** (`RULE.DEVEX.FUNCTION.123` · MUST · skill:spn-devex/report)
 - **The Agent stewards artifacts and never manufactures them** (`RULE.DEVEX.WORKSPACE.104` · MUST · skill:spn-devex/report)
 - **A report says where a repository stands at one moment, for two readers** (`RULE.DEVEX.WORKSPACE.149` · MUST · skill:spn-devex/report)
 - **The header names the report and says when its numbers were true** (`RULE.DEVEX.WORKSPACE.192` · MUST · skill:spn-devex/report)
@@ -376,6 +379,7 @@ Developers and leaders who have not learned the book's words read a report, so i
 - **A report runs when somebody asks for it, and each run is stamped. Only a run from the default branch or a release, taken from a clean tree, feeds a dashboard, and every page shows its stamp** (`RULE.DEVEX.WORKSPACE.642` · MUST · skill:spn-devex/report)
 - **A reading is derived, and the record kept is the run** (`RULE.DEVEX.WORKSPACE.643` · MUST · skill:spn-devex/report)
 - **A home holds doors only** (`RULE.DEVEX.WORKSPACE.644` · MUST · skill:spn-devex/report)
+- **A reports page draws its work from what the work was aimed at, and says its date once** (`RULE.DEVEX.WORKSPACE.669` · MUST · skill:spn-devex/report)
 - **A measure whose source has not landed reads "not measured yet" and raises no card, as [RULE.DEVEX.FUNCTION.110](../../../01-devex/01-lifecycle/06-measure.md#every-measure-names-its-source) says** (`RULE.SUPPORT.ANALYTICS.022` · MUST · skill:spn-devex/report)
 - **An organisation defines every KPI once, in one catalogue file** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report)
 - **A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report)

@@ -385,7 +385,7 @@ Where the groups are few and fixed, the page needs no swap. Each group is a pane
 
 **What the units do.** The app page kinds draw the way back in the header of the panel that holds the items: a page gives the header the address to go back to and its words, and the header draws the row above its title line. While the items stand alone, that row is the way back to the groups.
 
-**The foundation names no core unit that places the two parts** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design). The rules above say what a person sees, and they hold whatever places the parts. The web stack has page frames of its own that place them, `DSPageFrameListDetail` and `DSPageFrameGroups`: every part at a desktop, and one at a time on a phone. Their widths are the named choice for the width of the groups. `architecture-components.md` states them and `providers.md` names their folder.
+**The foundation names no core unit that places the two parts** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library). The rules above say what a person sees, and they hold whatever places the parts. The web stack has page frames of its own that place them, `DSPageFrameListDetail` and `DSPageFrameGroups`: every part at a desktop, and one at a time on a phone. Their widths are the named choice for the width of the groups. `architecture-components.md` states them and `providers.md` names their folder.
 
 ### Two containers side by side
 

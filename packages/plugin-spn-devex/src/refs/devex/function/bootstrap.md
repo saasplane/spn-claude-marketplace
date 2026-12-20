@@ -3,15 +3,15 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
-      "seen": "5c2cffa3"
+      "seen": "4b2443f2"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
-      "seen": "3301f739"
+      "seen": "64b333f3"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "feeacb34"
+      "seen": "9271bce7"
     }
   ]
 }

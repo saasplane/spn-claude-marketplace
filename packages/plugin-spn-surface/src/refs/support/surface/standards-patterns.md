@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/04-standards-patterns.md",
-      "seen": "b2f6f37c"
+      "seen": "5cea1832"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/04-standards-patterns/",
@@ -121,6 +121,8 @@ On the web each intent's input says what the keyboard does and what the pointer 
 | Hear back | the keyboard reaches any action a message offers, and the pointer presses it |
 
 Hover belongs to the web alone. So `DSTooltip` and `DSHoverCard` hold only an addition, and never the one way to a thing a person needs.
+
+**Launching a product's website is a flow of its own** (`RULE.SUPPORT.SURFACE.703` · MUST · skill:spn-surface/design). Its outcome is a website a visitor can read and a founder can sign off. Its steps are the home, the product and pricing pages, about and contact, and the legal pages from the product's defaults, each legal page carrying its review note and its placeholders in view, to counsel's sign-off.
 
 ## Adding an intent — 🔮
 

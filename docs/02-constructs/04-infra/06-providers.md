@@ -14,7 +14,7 @@
 
 # Providers
 
-`For: DevOps / SRE · Architect` · `Status: 🔮 PLANNING`
+`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
 
 This plugin serves every cloud an estate can run on, and everything that varies between clouds sits in one folder per cloud under `providers/`. Read this page before you add a new cloud, or when you want to know why these folders hold only scripts. It explains why adding a cloud means adding a folder rather than editing a gate, and what decides whether a folder also carries a skills half.
 

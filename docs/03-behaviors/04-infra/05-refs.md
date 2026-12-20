@@ -13,7 +13,7 @@
 
 # Behaviors — Refs
 
-`For: DevOps / SRE · Architect` · `Status: 🔮 PLANNING`
+`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
 
 This page lists the promises [Refs](../../02-constructs/04-infra/05-refs.md) makes. A row says what somebody can do and what they see when they do it.
 

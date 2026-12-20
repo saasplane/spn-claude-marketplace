@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/07-architecture-components.md",
-      "seen": "92a4d7ce"
+      "seen": "32a673d4"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/07-architecture-components/",
-      "seen": "b00e7802"
+      "seen": "fdc7d56d"
     }
   ]
 }
@@ -325,6 +325,14 @@ A type page drawn under `types` has its sections and tabs from the book, and the
 - **A section about one part of the unit names, in `sections`, a set that holds only that part,** so the items, the words or the media are not read under every other part.
 - **A live demo stands in Behaviour,** on the web only.
 - **Each target writes its page by hand to the plan the reader derives, and nothing generates a page.** The showcase and the library each draw every planned cell, from its set, in its order, laid out in their own medium. A target may add a cell its medium needs, named with its reason. It never drops a planned cell and never draws one from another set. The reader refuses a cell the block cannot fill, naming the unit and the cell, and the Usage, Pages and States lines agree with the block.
+
+## Records, charts and the artifact pack
+
+- **A record's tick box and menu stand once on each form of its unit** (`RULE.SUPPORT.SURFACE.704` · MUST · skill:spn-surface/design). On a `ROW` the tick box leads the line and the menu ends it; on a `SIDE` form the menu ends the line and the tick box appears only while a selection is open; on a `CELL` both stand over the card.
+- **A record's units are one `<State>Item` and one `<State>Feature` for each state, with variants named `<JOB>_<FORM>`, and no `<State>Widget`** (`RULE.SUPPORT.SURFACE.705` · MUST · skill:spn-surface/design).
+- **A chart's look belongs to the theme, and a chart states only what it changes** (`RULE.SUPPORT.SURFACE.706` · MUST · skill:spn-surface/design). The look has sixteen fields held on the theme and overridable on one chart.
+- **The artifact pack's footer container, page card widget, pager widget and category pages widget read the contract's own shapes** (`RULE.SUPPORT.SURFACE.707` · MUST · skill:spn-surface/design): `DSArtifactFooterContainer`, `DSArtifactPageCardWidget`, `DSArtifactPagerWidget` and `DSArtifactCategoryPagesWidget`.
+- `DSTable` takes `rowRoom` (`SPSurfaceSizeType`): the room added above and below each body row, in 8 px steps (`XS` 4 to `XL` 20), on top of what its size gives; the sides stay with `size`, and the head keeps its height.
 
 ## The contract every component supports — 🔮
 

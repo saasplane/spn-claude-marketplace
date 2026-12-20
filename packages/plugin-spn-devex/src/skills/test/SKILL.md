@@ -7,11 +7,11 @@ description: What proves a behaviour, at which tier, and what a passing suite do
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "2fa04a86"
+      "seen": "e36e37af"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
@@ -290,4 +290,5 @@ Fix each one, run that tier again, and then write the report. Anything the run c
 
 - **Behaviors are written as tables of `«Persona» can «behavior»` rows, each with an id, and every `✅` row cites at least one test** (`RULE.DEVEX.FUNCTION.008` · MUST · skill:spn-devex/test)
 - **One repository's test calls run one after another, never in parallel Bash calls, and each output is read for the run file it names** (`RULE.DEVEX.FUNCTION.082` · MUST · skill:spn-devex/test)
+- **A run keeps a verdict for each test file, keyed by the files that file loaded, and runs again only the files whose loaded files changed** (`RULE.DEVEX.FUNCTION.124` · MUST · skill:spn-devex/test)
 - **While a re-check or a sweep runs against a served API, nothing that API imports is edited** (`RULE.DEVEX.WORKSPACE.447` · MUST · skill:spn-devex/test)

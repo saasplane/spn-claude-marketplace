@@ -824,7 +824,7 @@ console.log("=== a closed value is declared once, and agrees with what realizes 
       "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n",
       "packages/thing-ts/src/rungs.ts": SOURCE,
       [`docs/${SEAT.constructs}/01-core/rungs.md`]: chapter("Rungs", "rungs",
-        "```ts\nexport enum SPRungType {\n  UNIT = 'UNIT',  // alone\n}\n```"),
+        "```ts view=model root=SPRungType\nexport enum SPRungType {\n  UNIT = 'UNIT',  // alone\n}\n```"),
     });
     const got = run(root, ["audit", "check", `docs/${SEAT.constructs}/01-core/rungs.md`]);
     one("a disagreement reports rather than refuses", got, has("SOFT vocabulary"));

@@ -4,7 +4,7 @@
 
 # Scripts in spn-infra
 
-`For: DevOps / SRE · DevSecOps / Security` · `Status: ✅ DONE` · `Realizes: Scripts`
+`For: DevOps engineer · Security engineer` · `Status: ✅ DONE` · `Realizes: Scripts`
 
 This plugin's script surface is three folders: the dispatcher the wiring calls, the gate that works out which subjects have an opinion about a file, and the rule bodies they run. Before you read it, know the direction it fails in. **When the gate does not understand its input, it allows the call.** A gate that refused whatever it could not parse would deny far more than the things it actually knows about, and people would route around it, which leaves an estate with no gate at all.
 

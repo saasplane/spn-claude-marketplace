@@ -51,7 +51,7 @@ Run the `design` skill. It names the surface category first: MARKETING (a Visito
 | the tasks | the six parts of a pattern, the task patterns and the six task states | `standards-interaction.md` |
 | the blocks: widgets | the card widget and what a widget holds | `architecture-widgets.md` |
 | the tokens | the one name of each token, its family and its tier: the book's token spec, which this plugin carries at `refs/specs/surface/tokens/sptokens.json` | `refs/specs/surface/tokens/` |
-| the blocks: units and their props | the choice tables, through `spn-surface unit show <Unit>`; a block unit, `DSContentBlock` or `DSAnalyticsBlock`, is chosen by the kind of its block, and a drawer of a kind has no page of its own (`RULE.SUPPORT.SURFACE.686`) | route 3 |
+| the blocks: units and their props | the choice tables, through `spn-surface unit show <Unit>`; a block unit, `DSContentBlock` or `DSAnalyticsBlock`, is chosen by the kind of its block, and a drawer of a kind has no page of its own (`RULE.SUPPORT.SURFACE.686` · MUST · skill:spn-surface/design) | route 3 |
 
 With the Figma connector in the window, the skill draws the tree in Figma (`skills/design/steps/draw.md`).
 
