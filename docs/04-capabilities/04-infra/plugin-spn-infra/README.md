@@ -39,11 +39,11 @@ This plugin ships no `agents/` and no `scripts/tools/`, and each absence says so
 <!-- spn:generated contents — do not edit inside these markers; `docs.ts face` writes it -->
 | Chapter | Realizes | Carries | Status |
 | --- | --- | --- | --- |
-| [01-plugin.md](01-plugin.md) | `estate-plugin` | The estate plugin as a delivery unit — the manifest that names it, the description a session matches against, the version it carries in step with its two siblings, and the construct folders it ships. | ✅ |
-| [02-hooks.md](02-hooks.md) | `estate-hooks` | One wiring entry: the moment before a call runs, narrowed to writes and edits, naming this plugin's dispatcher against the plugin root, with an allowance generous enough for a cold run. | ✅ |
-| [03-skills.md](03-skills.md) | `estate-skills` | The skills an estate repository answers to — standing a node up, declaring what the estate is, reading a plan before it is approved, running a layer, proving it, and publishing a package — none of which mutates a cloud | ✅ |
-| [04-scripts.md](04-scripts.md) | `estate-guard` | A dispatcher wired to every write, a gate that discovers which clouds judge it, and named rule bodies over what an estate edit would add — denying the ways one leaks a secret or pins something a driver should discover, and allowing the call on anything it cannot read. | ✅ |
-| [05-refs.md](05-refs.md) | `estate-refs` | The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates, the laws a declaration must hold to, and what each cloud calls the things the model names. | ✅ |
-| [06-providers.md](06-providers.md) | `estate-providers` | One folder per cloud, each holding a scripts half and no skills half — the validators a gate dispatches into, the spellings that belong to each cloud, and why the authoring stack rather than the instance decides which halves a provider has. | ✅ |
-| [07-tests.md](07-tests.md) | `estate-tests` | How this plugin proves its own gate — a tree filed by tier and then by what a suite proves, a runner that walks, a harness that drives a real process and finds the plugin root once, and the tiers that deliberately do not exist. | ✅ |
+| [01-plugin.md](01-plugin.md) | `estate-plugin` | The estate plugin as a delivery unit — the manifest that names it, the description a session matches against, the version it carries in step with its two… | ✅ |
+| [02-hooks.md](02-hooks.md) | `estate-hooks` | One wiring entry: the moment before a call runs, narrowed to writes and edits, naming this plugin's dispatcher against the plugin root, with an allowance… | ✅ |
+| [03-skills.md](03-skills.md) | `estate-skills` | The skills an estate repository answers to — standing a node up, declaring what the estate is, reading a plan before it is approved, running a layer, proving… | ✅ |
+| [04-scripts.md](04-scripts.md) | `estate-guard` | A dispatcher wired to every write, a gate that discovers which clouds judge it, and named rule bodies over what an estate edit would add — denying the ways… | ✅ |
+| [05-refs.md](05-refs.md) | `estate-refs` | The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates, the laws a… | ✅ |
+| [06-providers.md](06-providers.md) | `estate-providers` | One folder per cloud, each holding a scripts half and no skills half — the validators a gate dispatches into, the spellings that belong to each cloud, and why… | ✅ |
+| [07-tests.md](07-tests.md) | `estate-tests` | How this plugin proves its own gate — a tree filed by tier and then by what a suite proves, a runner that walks, a harness that drives a real process and… | ✅ |
 <!-- /spn:generated -->

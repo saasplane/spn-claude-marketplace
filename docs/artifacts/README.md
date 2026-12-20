@@ -5,7 +5,7 @@
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "IMPLEMENTING",
   "description": "The pocket of this repository: the Concept page, the construct pages produced from the seat files, and the reports somebody asked for.",
-  "keywords": ["artifacts", "pocket", "overview", "hub", "constructs", "reports", "marketplace", "plugins"]
+  "keywords": ["artifacts", "pocket", "overview", "constructs", "reports", "marketplace", "plugins"]
 }
 -->
 
@@ -24,11 +24,11 @@ guides/
 reports/
 ```
 
-A folder here is earned, so this pocket carries only what this repository actually authors — today that is the concept hub, one overview per domain, and the construct pages produced from their seat files.
+A folder here is earned, so this pocket carries only what this repository actually authors — today that is the concept page, one overview per domain, and the construct pages produced from their seat files.
 
 ## Overviews
 
-The hub gives [`CONCEPT.md`](../../CONCEPT.md) a readable face. It borrows the concept's own headings, in the concept's own order, and it stops well short of the concept's depth. Below it, each domain has one overview, which takes that domain's constructs in reading order and links each construct page.
+The concept page gives [`CONCEPT.md`](../../CONCEPT.md) a readable face. It borrows the concept's own headings, in the concept's own order, and it stops well short of the concept's depth. Below it, each domain has one overview, which takes that domain's constructs in reading order and links each construct page.
 
 | Document | Explains | Status |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ The hub gives [`CONCEPT.md`](../../CONCEPT.md) a readable face. It borrows the c
 | [apps-overview](docs/03-apps/apps-overview.html) | `spn-apps`, one folder at a time — and the one folder allowed to name a language | — |
 | [infra-overview](docs/04-infra/infra-overview.html) | `spn-infra`, one folder at a time — and the boundary that no folder changes a cloud | — |
 
-There is **one hub per repository**, and it is replaced in place as the concept moves. A hub section with no argument behind it carries a declared gap rather than reading as settled; when one is argued, the argument lands in the workstream that argued it and the section links to it.
+There is **one concept page per repository**, and it is replaced in place as the concept moves. A section with no argument behind it carries a declared gap rather than reading as settled; when one is argued, the section links to the argument.
 
 ## Constructs
 
@@ -61,7 +61,7 @@ A report answers a question at a moment, and is **replaced in place** by the nex
 
 ## What does not live here
 
-**An argument does not live here.** An approach document belongs to the workstream that argues it, under `.spndevex/workstreams/`, and it closes with that workstream. The pocket holds what the repository states and what somebody measured; where a design was weighed is the workstream's record.
+**An argument does not live here.** An approach document belongs to the piece of work that argues it and closes with it. The pocket holds what the repository states and what somebody measured; where a design was weighed is that work's record.
 
 **Nor does a source a seat depends on.** Nothing in a pocket may be depended on — that is what makes a stale report safe to leave standing. A fact a seat needs lives in that seat.
 

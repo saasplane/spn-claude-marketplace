@@ -18,7 +18,7 @@
 
 # Install the Plugins
 
-`For: Backend developer · Web developer · Architect · DevOps / SRE` · `Status: ✅ DONE`
+`For: Backend developer · Web developer · Architect · DevOps engineer` · `Status: ✅ DONE`
 
 By the end of this you have the plugins your repository declares, installed, current with their source, and proven. The proving is the part worth your attention. **A session that carries no plugin looks exactly like a session that carries all of them** — no error, no warning, nothing. So the last section here is not a formality.
 
