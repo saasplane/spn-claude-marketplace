@@ -10,7 +10,8 @@ export const OWED_TIERS: Readonly<Record<string, readonly string[]>> = Object.fr
   // PACKAGE is the release-only tier: a node made the way a consumer makes one, built against the packages as released.
   TOOLCHAIN: ["UNIT", "PACKAGE"],
   SUPPORT_UNIVERSAL: ["UNIT"],
-  MODULE_UNIVERSAL: ["UNIT"],
+  // A contract alone — a module's, Support's or one shared by several — owes unit, like the universal support kind.
+  CONTRACT: ["UNIT"],
   // INTEGRATION is carried where the package fronts a resource, and the kind does not owe it.
   SUPPORT_SERVER: ["UNIT"],
   SUPPORT_WEB: ["UNIT", "COMPONENT"],

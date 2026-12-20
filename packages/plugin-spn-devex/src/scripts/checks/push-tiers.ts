@@ -26,6 +26,7 @@ type Tier = "unit" | "component" | "integration" | "contract";
  */
 export const APPS_OWES: Record<string, Tier[]> = {
   SUPPORT_UNIVERSAL: ["unit"],
+  CONTRACT: ["unit"],
   SUPPORT_SERVER: ["unit"],
   SUPPORT_WEB: ["unit", "component"],
   MODULE_SERVER: ["unit"],

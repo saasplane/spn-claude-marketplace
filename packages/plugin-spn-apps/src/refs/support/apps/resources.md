@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/04-resources/",
-      "seen": "acb82aff"
+      "seen": "7b3275b8"
     }
   ]
 }
@@ -119,11 +119,11 @@ Make every consumer you write idempotent — short-circuit redelivered work thro
 
 The rule that matters most: **reached by reference, never streamed through the application.**
 
-Expect buckets to be provisioned; never create one at runtime. A world always stands its default store, which every module shares the way it shares the database, and a module's part of it is its own area under one of the roots `private/` and `public/`, such as `private/iam/`; a module writes only in its own area and composes no key in another's. A named store, such as the `PUBLIC` docs store of a platform that composes the document module, is added only for what an area cannot give: an object lock, another region or public serving. Each store has its own config block, `providers.storages.<name>` in code. In the docs store, put the **access class first** in an object key — `{class}/{org}/…`, `public` or `private` as the leading segment — because a prefix is the one thing both the edge and the store's policy can scope by. Put the owning organization second, so storage-level isolation mirrors the database's tenancy scoping.
+Expect buckets to be provisioned; never create one at runtime. A world always stands its default store `…-s3-app`, which every module shares the way it shares the database, the document module included, and a module's part of it is its own area under one of the roots `private/` and `public/`, such as `private/iam/` or `public/doc/`; a module writes only in its own area and composes no key in another's. A named store, such as `…-s3-ledger`, is added only for what an area cannot give: an object lock, another region or a public store of its own. Each store has its own config block, `providers.storages.<name>` in code. Every bucket call names the owning account: the storage provider passes `ExpectedBucketOwner` on every read and write (`RULE.SUPPORT.INFRA.169` · MUST · skill:spn-infra/implement). Put the **access class first** in an object key — `{class}/{module}/…`, `public` or `private` as the leading segment — because a prefix is the one thing both the edge and the store's policy can scope by. Inside the document module's area the holder comes next, `{class}/doc/orgs/{org}/…` or `{class}/doc/identities/{identity}/…`, so storage-level isolation mirrors the database's tenancy scoping. A web app's build is not stored here: it lands in the environment's static bucket under `public/webapps/{app}/releases/{hash}/`.
 
 **Derive a key; never author one.** What you hold as a caller is a logical folder path — bounded, POSIX-style segments with no way to spell `.`, `..` or a separator — and let the store compose the physical key from validated segments, the file's own id, and a lossy key-safe rendering of the display name. **Put metadata in the database and content in storage** — own every stored object with a database record carrying identity, scope, classification and lifecycle, and treat the storage key as an attribute of that record, never a public fact.
 
-**Treat public as a prefix, not a permission.** Issue private access short-lived and signed, from a service, after its authorization gate; follow the same discipline in reverse for upload. A private object reachable by a stable URL is a defect you should fix. Put content the product must serve without a session under the store's `PUBLIC` prefix, fronted by the platform documents host — the edge caches that prefix, it does not decide access, so a request that goes around it meets the store's own prefix policy.
+**Treat public as a prefix, not a permission.** Issue private access short-lived and signed, from a service, after its authorization gate; follow the same discipline in reverse for upload. A private object reachable by a stable URL is a defect you should fix. Put content the product must serve without a session under the store's `PUBLIC` prefix, served through the store host (`{env}-{world}-storage-app.{spd}`), published as `{SPC}_RESOURCE_STORAGE_APP_PUBLIC_ENDPOINTS` — the edge caches that prefix, it does not decide access, so a request that goes around it meets the store's own prefix policy.
 
 ### Seal — it stores nothing, and it opens a value only where it belongs
 

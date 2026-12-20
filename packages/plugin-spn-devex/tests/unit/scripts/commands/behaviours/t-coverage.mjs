@@ -125,6 +125,18 @@ console.log("=== behaviour-coverage — tier by tier, from the stamped rows");
 }
 
 {
+  // A CONTRACT package owes UNIT: it is named as owing it, and counted once it carries a case under tests/unit/.
+  const root = repo({ ...APPS, ...node("packages/module-contract-iam", "CONTRACT"), ...node("packages/support-contract", "CONTRACT"),
+    "packages/module-contract-iam/tests/unit/states.spec.ts": "// a case\n",
+    ...register(["IAM.LOGIN.01", "UNIT", "PLANNED"]) });
+  const unit = json(root).tiers.find((tier) => tier.tier === "UNIT");
+  ok("a CONTRACT node owes UNIT, and each contract package is named as owing it",
+    unit?.owedBy.includes("packages/module-contract-iam") && unit.owedBy.includes("packages/support-contract"), JSON.stringify(unit));
+  ok("a CONTRACT with a unit case is counted as carried, and one with none is named as no case",
+    !unit?.noCase.includes("packages/module-contract-iam") && unit?.noCase.includes("packages/support-contract"), JSON.stringify(unit));
+}
+
+{
   // A client's contract suite sits in tests/contract/, so a client with cases there carries the tier.
   const root = repo({ ...APPS, ...node("packages/client-api", "CLIENT_API"), ...node("apps/service-ts", "APP_SERVER"),
     "apps/service-ts/tests/integration/boot.int.spec.ts": "// an integration case\n",

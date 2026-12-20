@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/05-app/",
-      "seen": "9532f02a"
+      "seen": "82b9e4ac"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/03-entry/01-pages.md",
@@ -200,6 +200,8 @@ Modules come in two flavors, distinguished by ownership and schema, never by API
 | App-owned module | the application itself | `product` schema |
 
 One app-owned module is the platform's product module, which declares the pools, categories and apps the platform sells.
+
+**An app-owned module's contract is still a package of its own, and only its halves live in the app** (`RULE.SUPPORT.APPS.307` · MUST · skill:spn-apps/implement). The server half moves to a `module-server-<code>-ts` package when a second app mounts it, and the web half to a `module-web-<code>-ts` package when a second app shows its pages; boot and pages that have no contract stay in the app. `spnutils apps promote <app>/<module> --half server|web` moves one half and keeps every name.
 
 ## The commands a node answers, derived rather than listed
 

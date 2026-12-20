@@ -122,6 +122,20 @@ console.log("\n=== an app-owned module is part of its app's run");
     denial(refused).includes("`app`, component") && denial(refused).includes("spnutils apps test component commit-component app") && !denial(refused).includes("site"), denial(refused));
 }
 
+console.log("\n=== a CONTRACT package owes the unit tier at a push");
+{
+  const repo = repository("contract-kind", {
+    "pkg/spkind.json": JSON.stringify({ kind: "CONTRACT", name: "module-contract-iam-ts", config: { mtype: "CONTRACT", code: "IAM" } }),
+    "pkg/package.json": JSON.stringify({ name: "module-contract-iam-ts", private: true }),
+    "pkg/src/contract/states/Role.ts": "export type IRole = { id: string };\n",
+  });
+  write(repo, { "pkg/src/contract/states/Role.ts": "export type IRole = { id: string; name: string };\n" });
+  land(repo, "pkg/src/contract/states/Role.ts");
+  const refused = checkPushTiers(push(repo));
+  ok("a change in a CONTRACT package asks for its unit tier, by the package's name, and for no other",
+    denial(refused).includes("`pkg`, unit") && denial(refused).includes("spnutils apps test unit commit-unit pkg") && !denial(refused).includes("component"), denial(refused));
+}
+
 console.log("\n=== a touched node without a whole, green run on this content is refused, naming its command");
 {
   const none = appsRepo("no-stamp");

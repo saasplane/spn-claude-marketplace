@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/",
-      "seen": "e0c3c6e4"
+      "seen": "e74e6385"
     }
   ]
 }
@@ -31,7 +31,7 @@ One rule generates the whole shape: business logic lives in `app/`; everything t
 
 | Layer | Holds | Visible to |
 | --- | --- | --- |
-| `contract/` | States (Commands, States, Events, constants) as pure JSON-representable data, the service interfaces, their generated validators and method data, and the OpenAPI document. Where the module's contract is a package of its own (`module-contract-<code>-ts`, kind `MODULE_UNIVERSAL`), it is that package's `src/contract/` and `openapi/openapi.json`, and it holds no function (`RULE.SUPPORT.APPS.304` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.305` · MUST · skill:spn-apps/implement) | Everyone — another module, an entry adapter, an API client, an agent tool |
+| `contract/` | States (Commands, States, Events, constants) as pure JSON-representable data, the service interfaces, their generated validators and method data, and the OpenAPI document. Where the module's contract is a package of its own (`module-contract-<code>-ts`, kind `CONTRACT`), it is that package's `src/contract/` and `openapi/openapi.json`, and it holds no function (`RULE.SUPPORT.APPS.304` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.305` · MUST · skill:spn-apps/implement) | Everyone — another module, an entry adapter, an API client, an agent tool |
 | `app/` | The implementation: services owning the business logic, plus repositories, entities, support classes, utilities | This module only |
 | `entry/` | Transport adapters — one per transport on the server (`api` · `queue` · `cli`), one on the web (`ui`, because the transport is the person) | The application's composition; each further transport is a sibling adapter |
 
@@ -235,6 +235,10 @@ A queue listener you write consumes a message, parses it into the contract Event
 **Naming a topic.** A topic is named `{module}[-{usecase}]-{kind}`, a pattern the modules keep and no framework checks. The kind is one of four: `events` (what happened; the module writes, any module reads), `requests` (work given to the module; any module writes, the module reads), `answers` (a reply to something that expects one; the one asked writes, the asker reads) and `tasks` (the module's own background work, `{module}-{usecase}-tasks`; no other module reads or writes it, except JOB firing that module's own schedule onto it, and its types stay out of the remote barrel). To choose: an answer needed now is a service call, telling others is `events`, asking a module is its `requests`, and a module's own background work is `tasks`. The default `{module}-events` is polymorphic by `mtype`; a `{module}-{usecase}-events` topic serves a busy, sensitive or differently retried case. An event is named in the past tense, carries ids and minimal context, and is published after commit, and a reader ignores an `mtype` it does not know. A reader's subscriber id is `{reader}-{topic}`; a module's own `tasks` topic already leads with the module's code, so its own name stands for it. Three facts describe the code today: the error topic is the pair `{topic}-error`, made by the queue provider with the main topic and named by no module; a topic name carries no environment, because each environment has its own broker; and the provider sets no message key, so a reader dedupes on the event's `requestKey` and relies on no order between records.
 
 A CLI controller declares one command per contract service method, its flags derived from the Command contract. Keep the run one-shot: it executes once, and the outcome becomes the process exit code.
+
+**A command's words and options are declared in the contract, by the `@cli` tag, and the controller takes them from there** (`RULE.SUPPORT.APPS.309` · MUST · skill:spn-apps/implement). The words, the positionals, the options and the result schema come from the method data the generator writes, as a route does for `@SPAPIRoute(I<Mod><X>ServiceMethods.<method>)`, so the flag surface is never a twin. Today `SPCLIController` and `@SPCLICommand` stay valid with the command written on the decorator; once the framework's CLI manager reads the method data, `@SPCLICommand(I<Mod><X>ServiceMethods.<method>)` takes the words and schemas from it. A command with a secret field prompts at a terminal and, with none, reads the variable the manifest names or fails naming it. A contract's `cli/commands.json` is generated, committed and shipped beside its OpenAPI document, and refused stale or missing (`RULE.SUPPORT.APPS.310` · MUST · skill:spn-apps/implement).
+
+**A contract imports only contracts, and the graph between them has no cycle** (`RULE.SUPPORT.APPS.308` · MUST · skill:spn-apps/implement). A breaking change to a state is breaking for every contract naming it, an import is pinned by range, and a shared contract holds only the states no module owns. A contract holds enums, states, commands, events and results, service interfaces with `@route` and `@cli` tags, generated validators and method data, and constants that are plain data; never a function, a class or a decorator outside generated files.
 
 ## Migrations travel with the module
 

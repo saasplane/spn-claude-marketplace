@@ -158,7 +158,9 @@ export function seatsOf(node: string, kind: string | null): Seat[] {
       ];
       break;
     case "SUPPORT_SERVER":
-    case "SUPPORT_UNIVERSAL": {
+    case "SUPPORT_UNIVERSAL":
+    // A `CONTRACT` holds `src/contract/` only: a module's (its `code` names the domain it joins) or a shared one (`code` null, which joins as a seam).
+    case "CONTRACT": {
       const triad = ["contract", "app", "entry"].every((dir) => isDir(join(node, "src", dir)));
       seats = [
         ...filesIn(node, "src/contract/states"),

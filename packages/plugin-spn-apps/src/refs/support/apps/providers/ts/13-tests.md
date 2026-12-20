@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/13-tests.md",
-      "seen": "d41395bc"
+      "seen": "e303c8ec"
     }
   ]
 }
@@ -14,7 +14,7 @@
 
 **Read this before you write anything**, because the tier map decides where a case lives.
 
-**A `MODULE_UNIVERSAL` owns the tiers a `SUPPORT_UNIVERSAL` owns: unit, on Jest, and no other tier.**
+**A `CONTRACT` owns the tiers a `SUPPORT_UNIVERSAL` owns: unit, on Jest, and no other tier.**
 
 **A node owns the tiers its kind names, and a dash in the tier map is a ruling rather than a gap.** An `APP_SERVER` owns no journey tier, and that is a prohibition — a journey case written there is in the wrong node, not merely in an unusual one.
 

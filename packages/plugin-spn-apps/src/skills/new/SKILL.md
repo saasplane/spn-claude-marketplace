@@ -1,6 +1,6 @@
 ---
 name: new
-description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create something new - a workspace root (repo), a project of one of the supported kinds (toolchain, support-universal, support-server, support-web, module-universal, module-server, module-web, app-server, app-web, app-utility, client-api), or an app-owned module inside an existing app. Takes a kebab-case target naming what to scaffold.
+description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create something new - a workspace root (repo), a project of one of the supported kinds (toolchain, support-universal, support-server, support-web, contract, module-server, module-web, app-server, app-web, app-utility, client-api), or an app-owned module inside an existing app. Takes a kebab-case target naming what to scaffold.
 ---
 <!-- spn:restates
 {
@@ -46,7 +46,7 @@ Then:
 | `SUPPORT_UNIVERSAL` | ● | — | — | — | — |
 | `SUPPORT_SERVER` | ● | — | ○ | — | — |
 | `SUPPORT_WEB` | ● | ● | — | — | — |
-| `MODULE_UNIVERSAL` | ● | — | — | — | — |
+| `CONTRACT` | ● | — | — | — | — |
 | `MODULE_SERVER` | ● | — | — | — | — |
 | `MODULE_WEB` | ● (jsdom, and a browser where only paint shows it) | — | — | — | cited from the composing app |
 | `APP_SERVER` | ● | — | ● | — | — |
@@ -63,7 +63,7 @@ Then:
 | `support-universal` | `SUPPORT_UNIVERSAL` | universal | Capability-group package under `packages/`, runtime-agnostic (`src/<group>/…`, root barrel) | `spnutils apps gen-barrel <pkg>` |
 | `support-server` | `SUPPORT_SERVER` | server | Same shape, server-only | `spnutils apps gen-barrel <pkg>` |
 | `support-web` | `SUPPORT_WEB` | web | Same shape, browser-only; `ui/` sits at the **source root**, because there it is the published surface rather than a module's adapter to it | `spnutils apps gen-barrel <pkg>` |
-| `module-universal` | `MODULE_UNIVERSAL` | universal | `packages/module-contract-<mod>-ts` — a module's contract as a package of its own: `spkind.json`, the barrel and an `openapi/` folder, with `src/contract/{constants.ts, states/, services/}` written by hand and `methods/`, `validators/` and `openapi/openapi.json` produced. Pure: no function, imports only `support-contract-ts`. Run `spnutils apps scaffold kind module-universal -c <CODE>` | `spnutils apps gen-validators <pkg>` · `gen-barrel <pkg>` |
+| `contract` | `CONTRACT` | universal | `packages/support-contract{-usecase}-ts` or `packages/module-contract-<mod>-ts` — a contract as a package of its own: `spkind.json` (`config.code` the module's code, or `null` for Support's or a shared contract), the barrel and an `openapi/` folder, with `src/contract/{constants.ts, states/, services/}` written by hand and `methods/`, `validators/`, `openapi/openapi.json` and, where a method carries `@cli`, `cli/commands.json` produced. Pure: no function, imports only `CONTRACT` packages. Run `spnutils apps scaffold kind contract -c <CODE>` | `spnutils apps gen-validators <pkg>` · `gen-barrel <pkg>` |
 | `module-server` | `MODULE_SERVER` | server | `packages/module-server-<mod>-ts` — the contract/app/entry triad (the contract moves to the module's `module-contract-<mod>-ts` package where it has one) + `migrations/` + module wiring (`interface.ts`, `<mod>Module.ts`, `<MOD>ModuleManager.ts`) + a `README.md`; its mirrors, `data-model.md` and `schema.sql` land in the repository's own tree under its domain (see **Target: app-module § Docs**) | `spnutils apps gen-validators <pkg>` (after states) · `gen-barrel <pkg>` |
 | `module-web` | `MODULE_WEB` | web | `packages/module-web-<mod>-ts` — `src/entry/ui/{components,hooks,pages,utils}` (the browser is a transport, so the UI is the module's **entry**; `contract/` and `app/` arrive beside it only once the module owns client-side rules), named exports only | `spnutils apps gen-barrel <pkg>` |
 | `app-server` | `APP_SERVER` | server | `apps/service-<usecase>-ts` — bootstrap `index.ts`, `<CODE>AppManager.ts`, `interface.ts`, `modules/`, `envs/` (`local.env`, `cloud.env` — no secrets), the platform declaration's `apps[]` row | `spnutils infra app up <app>` · `pnpm migrate:up` |
@@ -78,7 +78,7 @@ Then:
 
 ```bash
 spnutils apps scaffold kind module-server -u ord            # code defaults to ORD
-spnutils apps scaffold kind module-universal -c ORD         # → module-contract-ord-ts, the contract package
+spnutils apps scaffold kind contract -c ORD                 # → module-contract-ord-ts, the contract package
 spnutils apps scaffold kind app-server    -u sample -c SPN
 spnutils apps scaffold kind support-server                  # → support-server-ts, the family base
 spnutils apps scaffold kind support-server -u service       # → support-server-service-ts

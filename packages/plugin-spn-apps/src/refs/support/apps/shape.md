@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/03-apps/01-shape.md",
-      "seen": "73a76f30"
+      "seen": "099121a3"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/01-shape/",
@@ -44,7 +44,7 @@ When you scaffold or classify a node, you pick exactly one of eleven kinds — o
 | `SUPPORT_UNIVERSAL` | SUPPORT · universal | a domain-free capability that needs nothing a single runtime alone provides | `support{-usecase}-{stack}` |
 | `SUPPORT_SERVER` | SUPPORT · server | a domain-free capability, server-only | `support-server{-usecase}-{stack}` |
 | `SUPPORT_WEB` | SUPPORT · web | a domain-free capability, browser-only | `support-web{-usecase}-{stack}` |
-| `MODULE_UNIVERSAL` | MODULE · universal | one business domain's contract, packaged on its own so a service, a web app and a client load it without any implementation | `module-contract-{mnemonic}-{stack}` |
+| `CONTRACT` | universal | a contract alone, `src/contract/` only: a module's, Support's, or one shared by several contracts, so a service, a web app and a client load it without any implementation; the family still leads the name | `support-contract{-usecase}-{stack}` · `module-contract-{mnemonic}-{stack}` |
 | `MODULE_SERVER` | MODULE · server | one business domain, packaged so more than one application can reuse it | `module-server-{mnemonic}-{stack}` |
 | `MODULE_WEB` | MODULE · web | the same domain's UI, packaged the same way | `module-web-{mnemonic}-{stack}` |
 | `APP_SERVER` | APP · server | a deployable backend service | `service-{usecase}-{stack}` |
@@ -148,7 +148,7 @@ Check each level on its own — folders are what is standardized, never the file
 
 ### Kind-fixed skeletons versus a library's own groups
 
-Kinds divide in two by how you decide their `src/` interior. Where the **layer model fixes the folder set** (`MODULE_UNIVERSAL`, `MODULE_SERVER`, `MODULE_WEB`, `APP_SERVER`, `APP_WEB`, `APP_UTILITY`, `CLIENT_API`), every node of the kind gets the same folders — start a new node from the scaffold's own tree, and treat a scaffold asset as bound by its kind's rules exactly as a built node is. Scaffold a `MODULE_SERVER` with `contract/{states,validators,services,methods}`, `app/{entities,repositories,services,support,utils}`, `entry/api/controllers`, `migrations/` with a `support/` folder beside its migration files, its second door, and a `tests/` folder per tier it owes. The second door is two folders: `src/remote/`, which holds what another service takes to call the module's contract, and `remote/` at the root, which is the door's own entry. Scaffold a `MODULE_WEB` with only `entry/ui/{components,hooks,pages,utils}` — **the browser is a transport, so you put a web module's surface under an entry** (`RULE.SUPPORT.APPS.031` · MUST · skill:spn-apps/implement). Give `APP_SERVER` and `APP_WEB` the same `modules/` folder at the source root, and add `public/`, `src/assets/styles/` for its stylesheets, and a component harness for the web kind. Build `APP_UTILITY` like a module, entering it only through `entry/cli/`. Scaffold `CLIENT_API` like any package, and leave its `src/` empty until you generate the client into it.
+Kinds divide in two by how you decide their `src/` interior. Where the **layer model fixes the folder set** (`CONTRACT`, `MODULE_SERVER`, `MODULE_WEB`, `APP_SERVER`, `APP_WEB`, `APP_UTILITY`, `CLIENT_API`), every node of the kind gets the same folders — start a new node from the scaffold's own tree, and treat a scaffold asset as bound by its kind's rules exactly as a built node is. Scaffold a `MODULE_SERVER` with `contract/{states,validators,services,methods}`, `app/{entities,repositories,services,support,utils}`, `entry/api/controllers`, `migrations/` with a `support/` folder beside its migration files, its second door, and a `tests/` folder per tier it owes. The second door is two folders: `src/remote/`, which holds what another service takes to call the module's contract, and `remote/` at the root, which is the door's own entry. Scaffold a `MODULE_WEB` with only `entry/ui/{components,hooks,pages,utils}` — **the browser is a transport, so you put a web module's surface under an entry** (`RULE.SUPPORT.APPS.031` · MUST · skill:spn-apps/implement). Give `APP_SERVER` and `APP_WEB` the same `modules/` folder at the source root, and add `public/`, `src/assets/styles/` for its stylesheets, and a component harness for the web kind. Build `APP_UTILITY` like a module, entering it only through `entry/cli/`. Scaffold `CLIENT_API` like any package, and leave its `src/` empty until you generate the client into it.
 
 Where the rule is instead **one folder per group** (`TOOLCHAIN`, `SUPPORT_*`), the groups belong to the package and you grow them as it grows — a `TOOLCHAIN` publishes one folder per configuration area (`eslint/`, `jest/`, `vite/`, …) and no barrel at all; a `SUPPORT_*` library publishes one folder per capability it offers (`cache/`, `queue/`, `auth/`, …). Read each tree you find here as an example rather than a standard — the groups are the library's own to name.
 
@@ -156,7 +156,7 @@ A `CLIENT_API` is scaffolded like any other package, and its generated source st
 
 ### Modules that live inside an application
 
-You may find a module living inside an application's folder instead of shipping as its own project — that is a packaging decision, never a different kind of thing. It still declares the same `MODULE_SERVER` or `MODULE_WEB` kind, carries the same three layers, and owns the same documents as the packaged form. It carries no field that says it is app-owned: a `MODULE_*` node under an `APP_*` node's `src/modules/` is app-owned by where it sits, so resolve its parent before you apply what follows (`RULE.SUPPORT.APPS.057` · MUST · skill:spn-apps/implement). Expect three consequences: its identity is its folder, named for its mnemonic, because a name pattern belongs to a published project and this one publishes nothing; it emits no index of its own surface, because nothing installs it; its proof rides the application's own tests, because a test tree belongs to a project and this is not one. It may depend on packages, and nothing may depend on it. The day a second application wants it, package it: give it a name, its own tests, and a build of its own, while its identifiers and documents travel unchanged.
+You may find a module living inside an application's folder instead of shipping as its own project — that is a packaging decision, never a different kind of thing. It still declares the same `MODULE_SERVER` or `MODULE_WEB` kind, carries the same three layers, and owns the same documents as the packaged form. It carries no field that says it is app-owned: a `MODULE_*` node under an `APP_*` node's `src/modules/` is app-owned by where it sits, so resolve its parent before you apply what follows (`RULE.SUPPORT.APPS.057` · MUST · skill:spn-apps/implement). Expect three consequences: its identity is its folder, named for its mnemonic, because a name pattern belongs to a published project and this one publishes nothing; it emits no index of its own surface, because nothing installs it; its proof rides the application's own tests, because a test tree belongs to a project and this is not one. It may depend on packages, and nothing may depend on it. **Its contract is still a package.** The contract is always a package of its own, and only the module's server and web halves can live in the app; a half moves out to a package of its own when a second app mounts or shows it, and the boot and pages that belong to no contract stay in the app. The day a second application wants it, package it: give it a name, its own tests, and a build of its own, while its identifiers and documents travel unchanged.
 
 ## The four shapes a platform is built in on the server
 
@@ -193,14 +193,12 @@ Hold a web module to these rules when you write or review one. A rule marked pro
 | A container takes its data, or an id it loads by, as props, and holds no path. A link to a screen of its own module is built from that screen's route, by its key. A link to any other screen is a prop the page passes | `RULE.SUPPORT.APPS.183` | decided |
 | An edit container takes an optional callback that runs after a save. With none, it goes where it goes today | `RULE.SUPPORT.APPS.184` | proposed |
 | A SaaS Plane container takes data only. It is handed no unit of a partner's | `RULE.SUPPORT.APPS.185` | decided |
-| A route is declared once, as data, by the module that owns its page. It is a key and a path. It holds no place in a menu, no older address and no router | `RULE.SUPPORT.APPS.186` | decided |
-| A route says which permissions and enablements it needs | `RULE.SUPPORT.APPS.187` | proposed |
-| A module ships a default path for each route, and an app may replace a path by its key | `RULE.SUPPORT.APPS.188` | proposed |
-| An address is built from a route and its values, by one function, and never written as text. That a missing value is an error is proposed | `RULE.SUPPORT.APPS.189` | decided |
-| The menu is the app's own list, and an entry names a route by its key | `RULE.SUPPORT.APPS.190` | decided |
+| A web module ships its pages as one typed constant, and ships no path, no menu entry and no link builder | `RULE.SUPPORT.APPS.186` | decided |
+| A page says which permissions and enablements it needs | `RULE.SUPPORT.APPS.187` | decided |
+| The menu is the app's own list, and an entry names a page by its key | `RULE.SUPPORT.APPS.190` | decided |
 | The entry of the menu in view is the one whose address the current address is at or under. That the longest address wins among several is proposed | `RULE.SUPPORT.APPS.191` | decided |
-| The first word of an address is the module's, and an address does not carry its place in the menu | `RULE.SUPPORT.APPS.192` | decided |
-| An address that changes answers with a redirect, which is the app's own | `RULE.SUPPORT.APPS.193` | decided |
+| The first word of an address is the app's choice, and an address does not carry its place in the menu | `RULE.SUPPORT.APPS.192` | decided |
+| An address that changes answers with a redirect, which is the app's own list, checked at start-up | `RULE.SUPPORT.APPS.193` | decided |
 | The path names the page, and the part after `#` names an overlay any page can have | `RULE.SUPPORT.APPS.194` | decided |
 | An overlay is shown through the overlay context, and never placed in the page's own tree | `RULE.SUPPORT.APPS.195` | decided |
 | An overlay that has an address is shown while the address matches, and removed when it does not | `RULE.SUPPORT.APPS.196` | proposed |
@@ -211,7 +209,15 @@ Hold a web module to these rules when you write or review one. A rule marked pro
 | A page, a container and a hook reach a service through that service's client. A second service means a second client | `RULE.SUPPORT.APPS.201` | decided |
 | An app picks one base for each module it mounts, and every page of the module stands under it | `RULE.SUPPORT.APPS.204` | decided |
 | The app's router wraps each category's group of rows once in `DSPageCategory`, and no page or module names a category | `RULE.SUPPORT.APPS.270` | decided |
-| A module's contract is a package of its own, of the kind `MODULE_UNIVERSAL`, and holds no function | `RULE.SUPPORT.APPS.304` · `RULE.SUPPORT.APPS.305` | decided |
+| A page publishes its key, its needs and its values, and its surface is advisory | `RULE.SUPPORT.APPS.288` | decided |
+| An app lists each module it mounts with the base it picks for it | `RULE.SUPPORT.APPS.289` | decided |
+| An app writes every page it serves as one full row, which may add a gate of its own, and a page it does not list is not mounted | `RULE.SUPPORT.APPS.290` | decided |
+| An app stops at start-up on a row that misses a value, a page not built, a broken redirect or a gate no mounted module declares | `RULE.SUPPORT.APPS.291` | decided |
+| Seven rules about addresses hold in every app: the base, no shared base, no own page under a base, no shared address, a gate that only adds (module, mount and row), redirects as the app's checked list, and `/link` reserved | `RULE.SUPPORT.APPS.292` | decided |
+| A module links to a page only through the app's address reader, and draws no link when the app does not list the page | `RULE.SUPPORT.APPS.312` | decided |
+| An app gives each mount the module's setup as data, which the module reads through a hook it exports | `RULE.SUPPORT.APPS.313` | decided |
+| A module's contract is a package of its own, of the kind `CONTRACT`, holds `src/contract/` and no function, and imports only other `CONTRACT` packages, with no cycle between them | `RULE.SUPPORT.APPS.304` · `RULE.SUPPORT.APPS.305` · `RULE.SUPPORT.APPS.308` | decided |
+| A method's command-line form is one `@cli` tag in its contract comment, and a contract's `cli/commands.json` is generated, committed and shipped beside its OpenAPI document and refused stale or missing; removing or renaming a command, option, value or positional is breaking, and a new optional option is additive | `RULE.SUPPORT.APPS.309` · `RULE.SUPPORT.APPS.310` · `RULE.SUPPORT.APPS.311` | decided |
 
 Four choices beside the provider are proposed: it stands outside the design system's app root, it is not handed the service's client, a container shows its denied state when nobody is signed in, and the provider tells the app once that a sign-in is needed. On a page of groups and their items, the swap of the items for the groups changes the address (`RULE.SUPPORT.SURFACE.079` · MUST · skill:spn-surface/design).
 
