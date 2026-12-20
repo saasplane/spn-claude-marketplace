@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/03-consent.md",
-      "seen": "9814196c"
+      "seen": "e058497c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-analytics/03-consent/",

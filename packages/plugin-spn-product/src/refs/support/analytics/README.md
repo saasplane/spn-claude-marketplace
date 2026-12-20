@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/README.md",
-      "seen": "6c8dfac1"
+      "seen": "10977ec4"
     }
   ]
 }
@@ -11,9 +11,13 @@
 
 # Analytics — the seam a product's numbers pass through
 
-Read this before you write a goal, name a measure or ask what may be counted. This plugin carries Analytics' few refs for Product's sake, until the analytics workstream decides where they live: the shape of a figure, the record event, consent, and the standard measures.
+Read this before you write a goal, name a measure or ask what may be counted. Analytics is how a product counts what happens in it: which numbers matter, what each one means, and how every module reports them. This plugin carries Analytics' few refs for Product's sake, until the analytics workstream decides where they live: the shape of a figure, the record event, consent, and the standard measures.
 
-**This domain states the seam, and no analytics module exists in 042.** The contract's types are decided and a module's live figures need nothing more. History, saved pages, exports and the warehouse wait for the analytics module, which is planned as one of the platform's next two modules beside Search and is not built.
+**Analytics serves two moments.** The first is the people using the product, every day, through the numbers inside it: a hiring manager sees applications by stage. The second is the team, after each change ships, at Measure: the organization's KPIs are defined once in its catalogue, and each product's Goals page names the ones it moves.
+
+**Read the Support area in lifecycle order, as a reading order and not a wall between domains.** Ideate reads Product. Design, within Ideate and Build, reads Surface. Build and Test read Apps. Deliver, Operate and Bootstrap read Infra. Measure reads Analytics. The stages are DevEx's Lifecycle, and Support supplies what each stage builds with.
+
+**This domain states the seam, and no Analytics module (ANL) exists in 042.** The contract's types are decided and a module's live figures need nothing more. History, saved dashboards, exports and the warehouse wait for the Analytics module (ANL), which comes next as one of the platform's next two modules beside Search and is not built; this domain is the part every module uses today.
 
 | Ref | Holds |
 | --- | --- |
@@ -24,4 +28,4 @@ Read this before you write a goal, name a measure or ask what may be counted. Th
 
 **Not carried here:** the sources' two hooks, what a module ships, and the warehouse provider. They concern a module being built and belong to the apps plugin's side of the book. Analytics does not run a product analytics tool and does not watch servers: observability belongs to Infra, and billing's usage to billing's module.
 
-Read `shape.md` first. A goal's measure is `measures.md`; `../product/goals.md` sets the target.
+A module being built wires Analytics through the `implement` skill of `spn-apps`. Read `shape.md` first. A goal's measure is `measures.md`; `../product/goals.md` sets the target.
