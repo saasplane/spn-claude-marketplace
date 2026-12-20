@@ -8,7 +8,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
-      "seen": "eaba8a21"
+      "seen": "bf25dea8"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
@@ -95,7 +95,7 @@
   - **The tier decides which cases carry the behaviour id** (`RULE.DEVEX.FUNCTION.064` · MUST · skill:spn-apps/implement). A row's `Tier` equals the tier of the case that proves it — MUST.
   - **A case title carries the behaviour id AND the sentence** — MUST, at every tier that binds one.
   - **A node may double a seam it owns, and nothing else.** That decides where a case lives.
-  - **A universal package owes `UNIT` alone**: `SUPPORT_UNIVERSAL` and `CONTRACT` (the one kind for a module's contract and a shared one) run on every runtime and are consumed by modules and apps on all of them.
+  - **A universal package owes `UNIT` alone**: `CONTRACT` (the one kind for a module's contract and a shared one) and `SUPPORT_UNIVERSAL` run on every runtime and are consumed by modules and apps on all of them.
   - **A module ships no shell, so it owes `UNIT` alone and cites the rest**: a server module cites the composing application's `CONTRACT`, a web module its `JOURNEY`.
   - **An application owns both faces of every behaviour it composes**: the API face at contract tier, the UI face at journey tier.
   - **A service deploys no screen, so it owes no journey** (`RULE.SUPPORT.APPS.135` · MUST · skill:spn-apps/implement). An `APP_SERVER` owes `CONTRACT` through its published client (`CLIENT_API`, in `tests/contract/`); a `SUPPORT_SERVER` owes `UNIT`, and `INTEGRATION` where it fronts a resource.

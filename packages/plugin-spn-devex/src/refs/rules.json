@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "aff16fdd"
+    "commit": "f58352bf"
   },
   "rules": [
     {
@@ -346,17 +346,6 @@
           "heading": "What a skill may never do"
         }
       ]
-    },
-    {
-      "id": "RULE.DEVEX.AGENT.071",
-      "level": "GUIDE",
-      "params": {},
-      "class": "guidance",
-      "sentence": null,
-      "chapter": "02-constructs/01-devex/03-agent/02-skills.md",
-      "heading": "The set — Twenty-eight skills in five plugins",
-      "decision": null,
-      "restated": []
     },
     {
       "id": "RULE.DEVEX.AGENT.072",
@@ -25321,6 +25310,35 @@
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.314",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A generated client has one entry for each module, and each operation in it is named by its contract method",
+      "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/01-contract/02-services.md",
+      "heading": "The generated client",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/ui.md",
+          "heading": "The UI module package (MODULE_WEB)"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/module/README.md",
+          "heading": "The generated client — one entry for each module"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/providers/ts/11-generation.md",
+          "heading": "Generation — what is generated, and which command regenerates it"
         }
       ]
     },

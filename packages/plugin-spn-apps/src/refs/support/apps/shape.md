@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/03-apps/01-shape.md",
-      "seen": "099121a3"
+      "seen": "3ade52fe"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/01-shape/",
-      "seen": "5e6e1928"
+      "seen": "30765189"
     }
   ]
 }
@@ -41,16 +41,16 @@ When you scaffold or classify a node, you pick exactly one of eleven kinds — o
 | Kind | Family · runtime | What it is for | Name pattern |
 | --- | --- | --- | --- |
 | `TOOLCHAIN` | TOOLCHAIN · universal | shared build, lint and test configuration, consumed by path rather than imported | `toolchain-{stack}` |
+| `CONTRACT` | universal | a contract alone, `src/contract/` only: a module's, Support's, or one shared by several contracts, so a service, a web app and a client load it without any implementation; the family still leads the name | `support-contract{-usecase}-{stack}` · `module-contract-{mnemonic}-{stack}` |
 | `SUPPORT_UNIVERSAL` | SUPPORT · universal | a domain-free capability that needs nothing a single runtime alone provides | `support{-usecase}-{stack}` |
 | `SUPPORT_SERVER` | SUPPORT · server | a domain-free capability, server-only | `support-server{-usecase}-{stack}` |
 | `SUPPORT_WEB` | SUPPORT · web | a domain-free capability, browser-only | `support-web{-usecase}-{stack}` |
-| `CONTRACT` | universal | a contract alone, `src/contract/` only: a module's, Support's, or one shared by several contracts, so a service, a web app and a client load it without any implementation; the family still leads the name | `support-contract{-usecase}-{stack}` · `module-contract-{mnemonic}-{stack}` |
 | `MODULE_SERVER` | MODULE · server | one business domain, packaged so more than one application can reuse it | `module-server-{mnemonic}-{stack}` |
 | `MODULE_WEB` | MODULE · web | the same domain's UI, packaged the same way | `module-web-{mnemonic}-{stack}` |
+| `CLIENT_API` | CLIENT · universal | a generated client mirroring one service's published surface | `client-{usecase}-api-{stack}` |
 | `APP_SERVER` | APP · server | a deployable backend service | `service-{usecase}-{stack}` |
 | `APP_WEB` | APP · web | a deployable web application | `web-{usecase}-{stack}` |
 | `APP_UTILITY` | APP · server | an installed tool serving an operator — runs on the server runtime despite being named for how it is delivered | `utility{-usecase}-{stack}` |
-| `CLIENT_API` | CLIENT · universal | a generated client mirroring one service's published surface | `client-{usecase}-api-{stack}` |
 
 Read the name against two conventions before you trust it. A project **leads with its family token**, except the `APP` family, which you will find named by delivery form (`service-` · `web-` · `utility-`), and `UNIVERSAL`, the unmarked runtime — so a universal support package is simply `support-`. Never type `{stack}` yourself; tooling appends it. A kind is spelled `FAMILY_RUNTIME`, family first, and a spelling the grammar does not produce fails validation as an unknown value (`RULE.SUPPORT.APPS.022` · MUST · skill:spn-apps/implement).
 
