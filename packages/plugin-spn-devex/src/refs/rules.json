@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "61d3311d"
+    "commit": "cacc8f9e"
   },
   "rules": [
     {
@@ -16495,6 +16495,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sources of a site — content, data and artifacts"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -16512,6 +16517,11 @@
       "heading": "Versions and delivery",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sources of a site — content, data and artifacts"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/deliver/SKILL.md",
@@ -20453,7 +20463,13 @@
       "chapter": "04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
       "heading": "Public routes — rateLimit and captcha on the route",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/providers/ts/06-service.md",
+          "heading": "Controllers stay thin"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.081",
@@ -22101,6 +22117,11 @@
           "plugin": "spn-apps",
           "path": "providers/ts/skills/implement/steps/service.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/providers/ts/06-service.md",
+          "heading": "Controllers stay thin"
         }
       ]
     },
@@ -25194,6 +25215,11 @@
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "The commands you run are listed in each repository, not here"
         }
       ]
     },
@@ -25264,6 +25290,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/apps/app.md",
+          "heading": "An app mounts a module's pages, writes its menu, and answers links"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -25281,6 +25312,11 @@
       "heading": "An app mounts each module at a base it picks",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/app.md",
+          "heading": "An app mounts a module's pages, writes its menu, and answers links"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",

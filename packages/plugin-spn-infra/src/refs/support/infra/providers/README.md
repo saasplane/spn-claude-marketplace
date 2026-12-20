@@ -7,14 +7,14 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/",
-      "seen": "3a9d4a63"
+      "seen": "bdf7ab34"
     }
   ]
 }
 -->
 # Infra providers — one declaration, rendered twice, naming no vendor
 
-**Source of truth:** the foundation's `02-constructs/02-support/03-infra/10-providers.md` and its capability chapters. Read this as the restatement; the book governs.
+**Source of truth:** the foundation's `02-constructs/02-support/04-infra/10-providers.md` and its capability chapters. Read this as the restatement; the book governs.
 
 **This folder is not `providers/aws/*`.** Those say what AWS actually does. This says what a provider *is*, and what the commands above it are therefore allowed to know.
 
@@ -41,6 +41,8 @@
 ## Local is a realization, not a binding
 
 **Running on your own machine fills no category and names no account.** That is why local binds nothing: there is nothing to bind to.
+
+**Storage locally is a MinIO of its own at each level**, in that level's compose project (the organization's `spn-minio`, a platform's `spn-<spc>-minio`), and a local bucket is the cloud name without `{env}`; a clean reset of local storage stands every bucket empty and nothing migrates.
 
 **An unimplemented layer is absent, never stubbed.** An estate that cannot have organization accounts says so rather than showing empty ones — because a stub answers, and an answer you cannot trust is worse than a refusal.
 

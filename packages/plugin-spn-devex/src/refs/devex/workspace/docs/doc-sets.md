@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "5e19864c"
+      "seen": "e05dc841"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -192,7 +192,7 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 | --- | --- | --- |
 | WORKSPACE, one for each organization | `docs/`: the organization's site, with a page for each product | none |
 | FOUNDATION | `docs/`: the book · `guides/` · `changelog/` · `surface/` | none |
-| APPS, many | `guides/` · `changelog/`, and a platform's customer-facing `help/`, `blog/` and its own product's sites such as `hiring-help/` | `docs/` · `reports/`, and a platform's `guides/` and `surface/` |
+| APPS, many | `guides/` · `changelog/`, and a platform's customer-facing `help/` and `blog/`, and a product's own sites, each under its own code | `docs/` · `reports/`, and a platform's `guides/` and `surface/` |
 | INFRA, one for each organization | `docs/` · `guides/` · `changelog/` | `reports/` |
 | CLAUDE_MARKETPLACE | none | none |
 | DEVEX, one for each organization | none | `workstreams/` |
@@ -215,6 +215,8 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 | the workspace's `data/<org>/` and `data/<org>-workspace/` | the organization's records, the first public (`records/org.json`: `org`, `legal`, `contact`, `policies`, `locale`) and the second private (the organization model) | every site in every repository |
 
 **A product is not a company.** A product says what a site speaks for; the company is one dataset of the workspace. **A built page carries no address**: the viewer builds the head from the address it is served at.
+
+**A link to another bundle names no version and no host, and each target binds through an environment key** (`RULE.DEVEX.WORKSPACE.654` · MUST · skill:spn-devex/build): `{APP}_REMOTE_ARTIFACT_{REPO}_{CODE}_ENDPOINTS`, with `VITE_` before it for a web app. `infra config` offers the derived value, which is the static pair's endpoint (`{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS` or `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS`) plus the path and pointer. **A bundle is kept in a static bucket, a folder for each kind**: `{root}/artifacts/sites/{repo}/{code}/{version}/` for a site and `{root}/artifacts/datasets/{repo}/{code}/{version}/` for a dataset, with `{root}` `public` or `private`, and the pointer `{root}/artifacts/releases/{env}/{repo}/{code}` names the version an environment serves (`RULE.DEVEX.WORKSPACE.655` · MUST · skill:spn-devex/deliver). The organization's static pair holds the organization's bundles, and an environment's holds that environment's.
 
 ## Before the shape — `CONCEPT.md`
 
