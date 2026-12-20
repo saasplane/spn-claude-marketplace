@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/02-events.md",
-      "seen": "cd3e27ed"
+      "seen": "74dba531"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-analytics/02-events/",
-      "seen": "828aa537"
+      "seen": "aa02ef3b"
     }
   ]
 }
@@ -26,7 +26,7 @@ History cannot be counted from a table that only holds today, so each module say
 | Moment event | a module's `<Mod>EventType` | the module's own words for what people care about, such as `APPLICATION_STAGE_CHANGED` |
 | Record type | `<MOD>RecordType` | the record type's code, such as `HIR_JOB_APPLICATION`, declared in the module's contract |
 | Actor | `SPEventActor` | who caused an event: a person in an organization, a signed-in identity, a visitor with proof, or the platform itself |
-| Fact | `SPWarehouseFact` | a stored row made from an event, which the analytics module keeps |
+| Fact | `SPWarehouseFact` | a stored row made from an event, which the Analytics module (ANL) keeps |
 
 ## The rules
 
@@ -40,4 +40,4 @@ History cannot be counted from a table that only holds today, so each module say
 
 **An event is sent after commit and is safe to send twice** (`RULE.SUPPORT.ANALYTICS.011` · MUST). Delivery is at least once, and the event's id lets a reader drop a repeat. A service marks a save with `publishRecordChangeOnTransactionCommit`, and the collect handler, `SPRecordChangeCollectHandler`, installed in every service, publishes the folded event when the transaction commits.
 
-The envelope's types are decided and the framework's collect handler and helpers are built. No analytics module exists in 042 to read these events; the Analytics platform module is planned, and not built.
+The envelope's types are decided and the framework's collect handler and helpers are built. No Analytics module (ANL) exists in 042 to read these events; it is planned, and not built.
