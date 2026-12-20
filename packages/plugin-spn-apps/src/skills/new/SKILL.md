@@ -7,7 +7,7 @@ description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "14cd85a7"
+      "seen": "bd119954"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
@@ -27,7 +27,7 @@ Every node declares exactly **one kind**, in `spkind.json` at its root — `{ "k
 
 ## Target: repo
 
-A new platform monorepo — the workspace root, which declares `sprepo.json` `{ type: APPS }` with the stack claim and the infra couplings (roots are never nodes, so the root carries `sprepo.json` alone). **Run the intake worksheet first** — `refs/platform-worksheet.md` in the **spn-devex plugin** (cross-plugin pointer; it ships alongside this plugin from the `saasplane` marketplace). Every worksheet row must be filled before anything is created; the manifests are typed from it.
+A new platform monorepo — the workspace root, which declares `sprepo.json` `{ type: APPS }` with the stack claim and the infra couplings (roots are never nodes, so the root carries `sprepo.json` alone). **A new platform starts from the foundation workstream, never from this target alone** — the **spn-devex plugin's `bootstrap` skill** writes it and walks it (cross-plugin pointer; it ships alongside this plugin from the `saasplane` marketplace). Its rounds settle the apps, the domains and the stack before anything is created, and the manifests are typed from its answers.
 
 Then:
 
