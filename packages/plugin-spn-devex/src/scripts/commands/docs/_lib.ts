@@ -26,7 +26,7 @@ import { withOffset } from "../../lib/clock.ts";
 import { GUIDE_PAGE_SUFFIX, ARTIFACT_FOLDERS, VISIBILITY, VISIBILITY_OF, visibilityOf, ARTIFACT_INDEX, DEVEX_WORKSTREAMS, DOCS, FACE, HUB, PEOPLE_KINDS, POCKET, SEAT, SEATS, TEMPLATES,
   artifactDocsDir, artifactFolderOf, behaviorsDir, bookTemplatesDir, capabilitiesDir, constructsDir, docsOf, domainDirOf, hubPage, inSeat, inTemplates,
   docsRootOf, isApproachPage, isOverview, isProducedPage, isSeatFile, mirrorPath, pagePlaceOf, producedPageOf, seatOf, slashes, splitAtSeat,
-  workstreamDirOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
+  workstreamDirOf, WORKSTREAMS as WORKSTREAMS_FOLDER, DEVEX as DEVEX_FOLDER } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { ANY_SERVED_NAMES, OWN_COPY, PAGE_SCRIPT, STYLESHEET, anyNameOf, cutVersions, linksSharedStyles,
   stylesDir, BUNDLED_SUFFIX } from "../../../../../plugin-support-lib/src/lib/page-styles.ts";
 import { under } from "../../../../../plugin-support-lib/src/lib/command.ts";
@@ -3535,7 +3535,10 @@ export function checkContractViews(file: string, src: string): Finding[] {
 }
 
 /** The pages that may name a workstream, an arc or a card: the workspace chapter, a workstream's own pages, the registers and the staging folders. */
-const WORKSTREAM_WORDS_OK = /(?:^|\/)(?:05-workspace|registers|workstreams|\.spndevex|\.worktrees|samples|previews|notes)(?:\/|$)/;
+const escapeRegExp = (word: string): string => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const WORKSTREAM_WORDS_OK = new RegExp(
+  `(?:^|/)(?:${["05-workspace", POCKET.registers, WORKSTREAMS_FOLDER, DEVEX_FOLDER, ".worktrees", "samples", "previews", "notes"].map(escapeRegExp).join("|")})(?:/|$)`,
+);
 const NUMBERED = [
   /\bN\d{3}\b/, /\b(?:workstream|arc|patch|card|suggestion|question)\s+#?(?:N?\d{2,3}|[QS]\d+)\b/i, /\b[QS]\d{2,3}\b/,
 ];

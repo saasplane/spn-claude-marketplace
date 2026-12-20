@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "01decb81"
+    "commit": "5299a046"
   },
   "rules": [
     {
@@ -7361,7 +7361,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "Every page kind has a masthead of three levels: the Title, the Subtitle and the Description, in that order.",
+      "sentence": "Every page kind has a masthead of three levels: the Title, the Summary and the Description, in that order.",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The masthead, and the opening",
       "decision": null,
@@ -7838,7 +7838,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "The agent writes the Title and the Subtitle of every page kind itself, and keeps them current as the page grows",
+      "sentence": "The agent writes the Title and the Summary of every page kind itself, and keeps them current as the page grows",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The masthead, and the opening",
       "decision": null,
