@@ -4,7 +4,7 @@
   "variant": "construct",
   "title": "Hooks",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
-  "status": "PLANNING",
+  "status": "IMPLEMENTING",
   "dependsOn": ["apps-plugin", "hook-set"],
   "description": "One moment wired, because every rule here is about a file about to change.",
   "summary": "This plugin wires exactly one moment of a session — the point where a file is about to change — because every rule it holds is about what a file contains.",
@@ -14,7 +14,7 @@
 
 # Hooks
 
-`For: Architect · Backend developer` · `Status: 🔮 PLANNING`
+`For: Architect · Backend developer` · `Status: 🚧 IMPLEMENTING`
 
 This plugin wires exactly one moment of a session — the point where a file is about to change — because every rule it holds is about what a file contains. Read this page to see why one moment is enough here, and which calls that one moment covers. It explains the single wired entry and how its dispatcher decides what to run.
 
