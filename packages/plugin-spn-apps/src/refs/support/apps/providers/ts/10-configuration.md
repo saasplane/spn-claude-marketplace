@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/10-configuration.md",
-      "seen": "53cad366"
+      "seen": "7ad7c6b6"
     }
   ]
 }
@@ -115,7 +115,7 @@ APP_ENV / APP_MODE / NODE_ENV                 ← bootstrap, unprefixed
 - **The database block's schema list is the grant published as data.** The first entry is the primary schema and the rest are appended to the search path, so unqualified reads resolve. An empty list fails boot with an explicit error.
 - **The application cache block also backs the lock provider.**
 - **The queue's client id derives from the declared code, and a queue connection lists no topics** — no environment variable names either. Each module makes its topics by its own `*-queue-topics` migration, and each topic the migration makes gets a paired error topic. No setting turns automatic topic creation on: the service app's boot builds the provider with it off, so publishing or subscribing to a topic that does not exist is an error that names the topic (`RULE.SUPPORT.APPS.178` · MUST · skill:spn-apps/implement).
-- **Each store has its own storage block**: `{INFRA}_RESOURCE_STORAGE_{NAME}_ENDPOINTS` is the signed path, browser-reachable under every hosting, and `APP` is the default store; `{INFRA}_RESOURCE_STORAGE_{NAME}_PUBLIC_ENDPOINTS` is the public read base, and only a PUBLIC store, such as `DOCS`, has one.
+- **Each store has its own storage block**: `{INFRA}_RESOURCE_STORAGE_{NAME}_ENDPOINTS` is the signed path, browser-reachable under every hosting, and `APP` is the default store; `{INFRA}_RESOURCE_STORAGE_{NAME}_PUBLIC_ENDPOINTS` is the public read base, on the default store `APP`, whose public host serves its `public/` root, and on a PUBLIC named store. The environment's and the organization's static pair is the infra's and no resource: `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS` / `_STATIC_ENDPOINTS` (its CDN and its internal load balancer) and `{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS` / `_STATIC_ENDPOINTS`, which a web app reads with `VITE_` before it. No bucket fact publishes, and under `AWS_S3` the provider passes the owning account on every call as `ExpectedBucketOwner` (`RULE.SUPPORT.INFRA.169`).
 - **No bucket fact publishes for storage.** The bucket is the store's derived name, and a key never names one.
 - **Encryption is the default** (`RULE.SUPPORT.APPS.231` · MUST · skill:spn-apps/implement). `_POSTGRESQL_SSL`, `_REDIS_TLS` and `_KAFKA_SSL` read `true` when the key is absent, so only a key written `false` connects in the clear. With TLS on, the server's certificate and its name are always checked, against the `…_CA_FILE` authority where the estate published one (`RULE.SUPPORT.INFRA.126` · MUST · skill:spn-infra/implement).
 

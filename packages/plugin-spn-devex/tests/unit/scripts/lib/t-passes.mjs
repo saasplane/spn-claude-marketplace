@@ -30,7 +30,7 @@ console.log("=== the APPS TS passes, in the preview's order");
   same("[MKT.SCRIPTS.579] passTableOf(APPS, TS) returns the twelve passes 0-11 in the preview's order", idsOf(ts),
     ["baseline", "book", "pins", "universal", "server", "client", "web", "server-tests", "web-tests", "commit", "full", "release"]);
   same("[MKT.SCRIPTS.579] each pass holds the kinds the book names", ts.map((pass) => pass.kinds), [
-    [], ["book"], ["pins"], ["TOOLCHAIN", "SUPPORT_UNIVERSAL", "MODULE_UNIVERSAL"], ["SUPPORT_SERVER", "MODULE_SERVER", "APP_SERVER", "APP_UTILITY"], ["CLIENT_API"],
+    [], ["book"], ["pins"], ["TOOLCHAIN", "SUPPORT_UNIVERSAL", "CONTRACT"], ["SUPPORT_SERVER", "MODULE_SERVER", "APP_SERVER", "APP_UTILITY"], ["CLIENT_API"],
     ["SUPPORT_WEB", "MODULE_WEB", "APP_WEB"], ["server tests"], ["web tests"], [], [], ["generated"],
   ]);
   same("[MKT.SCRIPTS.579] and its Proof", ts.map((pass) => pass.proof), [

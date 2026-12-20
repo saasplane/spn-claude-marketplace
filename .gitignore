@@ -14,3 +14,6 @@ __pycache__/
 # ── the root build's dev dependencies (esbuild): installed by `pnpm install`, never shipped —
 #    a plugin's src/ imports only Node built-ins, and its dist/ bundles are committed ──
 node_modules/
+
+# the built artifacts: `spnutils repo artifacts gen` builds them
+/artifacts/

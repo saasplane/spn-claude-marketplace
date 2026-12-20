@@ -11,7 +11,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
-      "seen": "36d1d7b1"
+      "seen": "a9d2dbe6"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/07-data.md",
@@ -19,7 +19,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/03-structure.md",
-      "seen": "77f0e7ce"
+      "seen": "89e6cddc"
     }
   ]
 }
@@ -78,7 +78,7 @@ Repo returns `{ total, entityIds }` (mode-split TOTAL/RECORDS/BOTH, ids-only sel
 - **Queues**: cross-module writes ride the three request queues (notification / audit / job) via the `request*` helpers. **Publish through `publishQueueOnTransactionCommit`**, kept with the transaction, done after commit and retried until it succeeds, never inside the transaction window, and never construct the event base by hand. **RequestKey idempotency**: consumer short-circuits on `getByRequestKey`; semantic keys for once-per-fact sends, `ulid()` when each attempt is its own fact. Queue re-entry is a deliberately **ungated** public `handle*Event` (documented as queue-only, no route). Listeners rehydrate the originating actor from the event's auth passport. `subscriberId` is part of the consumption contract — renaming it replays the backlog. A topic is made first by the consuming module's `*-queue-topics` migration; nothing creates a missing topic, so a publish or a subscribe to one is an error that names the topic (`RULE.SUPPORT.APPS.178` · MUST · skill:spn-apps/implement).
 - **Audit**: every authenticated mutation calls `recordAuditLog` **after** the fresh read (WHAT/RESULT/TARGET only; WHO/WHERE derive from context; `requestKey: ulid()`); no-session paths use the explicit-actor `requestAuditLog` — never fake a context. Full-State read models expose `createdBy`/`updatedBy` as resolved Metas, batched and deduped via the terminal (non-recursing) resolvers.
 - **System actors**: gated work with no session runs under `runAsOrgSystem(orgId, fn)` / `runAsPlatformSystem(fn)` — batch sub-writes inside one callback. A function cannot cross between services, so in a service that holds the identity module remotely ask for the caller with `iamModule.services.contract.principalService.getSystemAuthUser(command)` and run under it locally.
-- **Mounted or remote**: `services.impl` exists only where the module is mounted; a service that holds a module remotely has `services.contract` alone, so a module's inner services are reachable in the same process only. A module has a runtime manager `<MOD>RuntimeModuleManager` (twelve mandatory members: `moduleConfig`, `initModule`, `getEntities`, `getMigrations`, `getMigrationContributions`, `getMigrationContributionHooks`, `getAPIControllers`, `getAPIRemoteServices`, `getQueueListeners`, `getCLIControllers`, `getContractSchemas`, `shutdownModule`; `getAPIRemoteServices` lists each contract service as `{ name, methods, impl }`, and a module that accepts no contribution returns `null` from `getMigrationContributionHooks`). A line of the service's module list names the manager and nothing else; the manager answers the module's code and config through `moduleConfig` and a remote manager `<MOD>RemoteModuleManager` in `remote/`, importing from `@saasplane/module-server-<code>-ts/remote`; the methods data under `contract/methods/` is produced by `spnutils apps gen-validators`, never by hand.
+- **Mounted or remote**: `services.impl` exists only where the module is mounted; a service that holds a module remotely has `services.contract` alone, so a module's inner services are reachable in the same process only. A module has a runtime manager `<MOD>RuntimeModuleManager` (twelve mandatory members: `moduleConfig`, `initModule`, `getEntities`, `getMigrations`, `getMigrationContributions`, `getMigrationContributionHooks`, `getAPIControllers`, `getAPIRemoteServices`, `getQueueListeners`, `getCLIControllers`, `getOpenAPIDocument`, `shutdownModule`; `getAPIRemoteServices` lists each contract service as `{ name, methods, impl }`, and a module that accepts no contribution returns `null` from `getMigrationContributionHooks`). A line of the service's module list names the manager and nothing else; the manager answers the module's code and config through `moduleConfig` and a remote manager `<MOD>RemoteModuleManager` in `remote/`, importing from `@saasplane/module-server-<code>-ts/remote`; the methods data under `contract/methods/` is produced by `spnutils apps gen-validators`, never by hand.
 - **Authentication and captcha**: a service builds `SPAuthProviderIAMIssuer` where it mounts the identity module or signs people in, `SPAuthProviderIAMVerifier` where it holds it remotely, and `SPAuthProviderDefault` otherwise. A queue listener rehydrates the caller from the signed passport through `prepareAuthUser`. A captcha-declaring route obliges the handler's `getCaptchaConfig`; the method that receives the command checks the solution with `iamModule.services.contract.sessionService.verifyCaptchaInput`.
 
 ## Guards, errors, masking

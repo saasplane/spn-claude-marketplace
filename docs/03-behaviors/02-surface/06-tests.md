@@ -20,5 +20,5 @@ Every row below is declared and none is claimed: a run writes the last two cells
 
 | Id | Who | Does | Sees | Type | Tier | Status | Updated at |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MKT.TESTS.26 | Quality engineer | add a suite and have it run without registering it anywhere | The runner walks the folder rather than reading a list, and judges each suite on its exit code | POSITIVE | UNIT | PLANNED | — |
-| MKT.TESTS.27 | Quality engineer | trust that a hook runs the rule that was last written | A bundle older than its sources fails by name, and the bundle answers what the source answers over recorded calls | NEGATIVE | UNIT | PLANNED | — |
+| MKT.TESTS.26 | Quality Engineer | add a suite and have it run without registering it anywhere | The runner walks the folder rather than reading a list, and judges each suite on its exit code | POSITIVE | UNIT | PLANNED | — |
+| MKT.TESTS.27 | Quality Engineer | trust that a hook runs the rule that was last written | A bundle older than its sources fails by name, and the bundle answers what the source answers over recorded calls | NEGATIVE | UNIT | PLANNED | — |

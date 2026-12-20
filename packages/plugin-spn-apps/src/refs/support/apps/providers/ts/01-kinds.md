@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/01-kinds.md",
-      "seen": "99d7a139"
+      "seen": "ece23857"
     }
   ]
 }
@@ -26,7 +26,7 @@
 | `SUPPORT_UNIVERSAL` | universal | `packages/` | `support{-usecase}-ts` | a library | generated |
 | `SUPPORT_SERVER` | server | `packages/` | `support-server{-usecase}-ts` | a library | generated |
 | `SUPPORT_WEB` | web | `packages/` | `support-web{-usecase}-ts` | a library | generated |
-| `MODULE_UNIVERSAL` | universal | `packages/` | `module-contract-{mod}-ts` | a library | generated |
+| `CONTRACT` | universal | `packages/` | `support-contract{-usecase}-ts` · `module-contract-{mod}-ts` | a library | generated |
 | `MODULE_SERVER` | server | `packages/` | `module-server-{mod}-ts` | a library | generated |
 | `MODULE_WEB` | web | `packages/` | `module-web-{mod}-ts` | a library | generated |
 | `APP_SERVER` | server | `apps/` | `service-{usecase}-ts` | nothing — deploys as an image | none; `src/index.ts` boots it |
@@ -49,13 +49,15 @@
 { "kind": "MODULE_SERVER", "config": { "mtype": "MODULE_SERVER", "code": "IAM" } }
 ```
 
-- **Write `config` as `null` where a kind adds nothing** — `TOOLCHAIN`, every `SUPPORT_*` kind and `CLIENT_API`. Never an empty object.
+- **Write `config` as `null` where a kind adds nothing** — `TOOLCHAIN`, every `SUPPORT_*` kind and `CLIENT_API`. Never an empty object. A `CONTRACT` carries `{ "mtype": "CONTRACT", "code": "<MOD>" | null }`: the module's mnemonic, or `null` for a shared contract.
 - **A module kind carries its mnemonic; an app kind carries its app code.** Declare nothing else, because nothing else is underivable — not the runtime, the folder, the publish shape, the barrel, the tiers or the stack.
 - **A web node names its design language in `spsurface.json`, and a web app keeps its themes in `src/spn.surface.json`** (`RULE.SUPPORT.SURFACE.586` · MUST · skill:spn-surface/design). The kind profile requires both of an `APP_WEB` and `spsurface.json` of a `MODULE_WEB`, and `apps validate` refuses a missing one or an `mtype` that differs from `spkind.json`'s. An app-owned module has neither.
 - **The manifest replaces any `saasplane` key in `package.json`.** Two places declaring one fact will drift, and a module living inside an app has no package file at all.
 - **Name and folder are checked against the declaration, never used to infer it.** A `MODULE_SERVER` named `service-…`, or sitting in `apps/`, is a visible defect.
 
 ## What a kind decides beyond the tree
+
+**A contract is one kind, `CONTRACT`** (decision DEC.SUPPORT.APPS.285). It has no family in its kind name, like `TOOLCHAIN` and `CLIENT_API`, but the family still leads the package name: `support-contract{-usecase}-ts` for Support's own and for a shared contract such as Platform's `support-contract-domain-ts`, `module-contract-{mod}-ts` for a module's. `SUPPORT_UNIVERSAL` keeps `support{-usecase}-ts`, with no `-contract`, and `support-contract-ts` is not a use case of it. A contract with a code owns that code's prefix (permissions, env keys, API path), and its `@route` methods produce `openapi/openapi.json`; a contract with `code: null` carries no `@route` and no `openapi.json`. A contract imports only `CONTRACT` packages, and the graph between contracts has no cycle.
 
 **`app/` publishes `app/entities/` and `app/utils/` and nothing else**, at every kind carrying module layers. Entities travel so a repository can express a declared cross-schema join; utils travel because a pure function exposes no interior. A leading underscore marks privacy at every level in every kind.
 
@@ -79,13 +81,14 @@ So a release touches no manifest in git, and what the repository holds is the co
 
 | Kind | Seams its pseudologic may name |
 | --- | --- |
-| `TOOLCHAIN` · `SUPPORT_UNIVERSAL` · `CLIENT_API` | none |
-| `SUPPORT_SERVER` · `SUPPORT_WEB` | the universal support family |
-| `MODULE_UNIVERSAL` | `support-contract-ts` alone: a contract imports no other package |
-| `MODULE_SERVER` | the universal and server support families, plus the platform's shared kernel |
-| `MODULE_WEB` | the universal and web support families, plus the platform's UI kernel and the service's generated client |
-| `APP_SERVER` · `APP_WEB` | every support package of its runtime, plus the modules it composes |
-| `APP_UTILITY` | the universal and server support families |
+| `TOOLCHAIN` · `CLIENT_API` | none |
+| `SUPPORT_UNIVERSAL` | `CONTRACT` packages |
+| `SUPPORT_SERVER` · `SUPPORT_WEB` | the universal support family and `CONTRACT` packages |
+| `CONTRACT` | `CONTRACT` packages only, and the graph between them has no cycle — the floor everything else stands on |
+| `MODULE_SERVER` | `CONTRACT` packages, the universal and server support families, plus the platform's shared kernel |
+| `MODULE_WEB` | `CONTRACT` packages, the universal and web support families, plus the platform's UI kernel and the service's generated client |
+| `APP_SERVER` · `APP_WEB` | `CONTRACT` packages and every support package of its runtime, plus the modules it composes |
+| `APP_UTILITY` | `CONTRACT` packages, the universal and server support families |
 
 **What a seam entry owes the consumer that names it**: the guarantee it makes, where it is placed, and what it takes from context. Then what it explicitly does not do, the phrase a consumer should use for it, and the test that proves it.
 
@@ -106,10 +109,10 @@ So a release touches no manifest in git, and what the repository holds is the co
 | Kind | Constructs | Behaviours | Capabilities |
 | --- | --- | --- | --- |
 | `TOOLCHAIN` | one construct: the paved road | what a developer never has to decide | one mirror per published configuration group |
-| `SUPPORT_*` | one construct per seam — its guarantee and its refusals | rows for a developer, an operator and a partner | one mirror per source folder that earns one |
-| `MODULE_UNIVERSAL` · `MODULE_SERVER` · `MODULE_WEB` | the domain's constructs, never one per contract state | area files for that domain | mirrors under the domain's server or web half, plus `data-model.md` and `schema.sql` where it owns storage |
+| `SUPPORT_*` · a `CONTRACT` with code `null` | one construct per seam — its guarantee and its refusals | rows for a developer, an operator and a partner | one mirror per source folder that earns one |
+| a `CONTRACT` with a code · `MODULE_SERVER` · `MODULE_WEB` | the domain's constructs, never one per contract state | area files for that domain | mirrors under the domain's server or web half, plus `data-model.md` and `schema.sql` where it owns storage |
 | `APP_SERVER` · `APP_WEB` | nothing of its own | the rows for arriving, leaving and getting lost | one mirror naming what it mounts |
-| `APP_UTILITY` | one construct per command group | rows for whoever types the command | mirrors of `contract/`, `app/` and `entry/` |
+| `APP_UTILITY` | one construct per command group | rows for whoever types the command | mirrors of `app/` and `entry/`; its commands' shapes are its own `CONTRACT` package's, `support-contract-utility-ts` for `spnutils` |
 | `CLIENT_API` | nothing | nothing | nothing — a generated surface is documented by the service that generates it |
 
 **A node `README.md` reads the same in every kind**: about twenty-five lines saying what this node is, with links into the seats it realizes, and none of the book's house words.

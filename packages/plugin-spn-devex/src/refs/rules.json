@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "53488e06"
+    "commit": "aff16fdd"
   },
   "rules": [
     {
@@ -16495,6 +16495,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sources of a site — content, data and artifacts"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -16512,6 +16517,11 @@
       "heading": "Versions and delivery",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sources of a site — content, data and artifacts"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/deliver/SKILL.md",
@@ -20453,7 +20463,13 @@
       "chapter": "04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
       "heading": "Public routes — rateLimit and captcha on the route",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/providers/ts/06-service.md",
+          "heading": "Controllers stay thin"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.081",
@@ -22101,6 +22117,11 @@
           "plugin": "spn-apps",
           "path": "providers/ts/skills/implement/steps/service.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/providers/ts/06-service.md",
+          "heading": "Controllers stay thin"
         }
       ]
     },
@@ -24553,7 +24574,7 @@
       "sentence": "A replica may cancel a long read, and the service tries it once more on the primary",
       "chapter": "04-capabilities/02-support/03-apps/04-resources/01-server/02-database.md",
       "heading": "Reads",
-      "decision": null,
+      "decision": "DEC.SUPPORT.APPS.285",
       "restated": [
         {
           "plugin": "spn-apps",
@@ -24577,7 +24598,7 @@
       "sentence": null,
       "chapter": "02-constructs/02-support/03-apps/08-agent-surface.md",
       "heading": "Roles and groups",
-      "decision": null,
+      "decision": "DEC.SUPPORT.APPS.286",
       "restated": [
         {
           "plugin": "spn-apps",
@@ -24601,7 +24622,7 @@
       "sentence": "package",
       "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
       "heading": "Kind decides the tier",
-      "decision": null,
+      "decision": "DEC.SUPPORT.APPS.287",
       "restated": [
         {
           "plugin": "spn-apps",
@@ -24728,7 +24749,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "Six rules about addresses hold in every app, and no row can break one",
+      "sentence": "Seven rules about addresses hold in every app, and no row can break one",
       "chapter": "04-capabilities/02-support/03-apps/05-app/02-web/04-mounts-and-menu.md",
       "heading": "The fixed rules",
       "decision": null,
@@ -25047,7 +25068,7 @@
       "class": "stated in a skill",
       "sentence": "A module's contract is a package of its own",
       "chapter": "04-capabilities/02-support/03-apps/10-providers/ts/03-structure.md",
-      "heading": "The MODULE_UNIVERSAL profile",
+      "heading": "The CONTRACT profile",
       "decision": null,
       "restated": [
         {
@@ -25064,11 +25085,6 @@
           "plugin": "spn-apps",
           "path": "refs/support/apps/module/README.md",
           "heading": "The layer model"
-        },
-        {
-          "plugin": "spn-apps",
-          "path": "refs/support/apps/providers/ts/03-structure.md",
-          "heading": "Interiors that differ"
         }
       ]
     },
@@ -25142,6 +25158,165 @@
       "heading": "An app-owned module is a contract package and halves",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/app.md",
+          "heading": "Schema ownership is part of what an app decides"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.308",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A contract imports only contracts, and the graph between them has no cycle",
+      "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/01-contract/README.md",
+      "heading": "Contract — The Code Seat Everything Outside the Module Compiles Against",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/module/README.md",
+          "heading": "How the outside reaches it — entry"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.309",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A method that has a command-line form says so in its own comment, with one tag: `@cli <words…> {field}…`",
+      "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/01-contract/02-services.md",
+      "heading": "The cli tag",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/module/README.md",
+          "heading": "How the outside reaches it — entry"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "The commands you run are listed in each repository, not here"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.310",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A contract's command manifest is generated, committed and shipped beside it",
+      "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/01-contract/README.md",
+      "heading": "Contract — The Code Seat Everything Outside the Module Compiles Against",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/module/README.md",
+          "heading": "How the outside reaches it — entry"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/providers/ts/03-structure.md",
+          "heading": "Interiors that differ"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.311",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A command is published the way a route is, and its compatibility is read from `cli/commands.json`",
+      "chapter": "04-capabilities/02-support/03-apps/03-module/01-server/01-contract/02-services.md",
+      "heading": "A command's compatibility",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/module/module-changes.md",
+          "heading": "Evolution and versioning"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.312",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A module draws a link to a page only by asking the app's rows for its address, and draws none when the app does not list the page",
+      "chapter": "04-capabilities/02-support/03-apps/05-app/02-web/04-mounts-and-menu.md",
+      "heading": "A module links through the app's address reader",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/app.md",
+          "heading": "An app mounts a module's pages, writes its menu, and answers links"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.313",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "An app gives each mount the module's setup as data, written beside the base, and the module reads its own setup through a hook it exports",
+      "chapter": "04-capabilities/02-support/03-apps/05-app/02-web/04-mounts-and-menu.md",
+      "heading": "An app mounts each module at a base it picks",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/app.md",
+          "heading": "An app mounts a module's pages, writes its menu, and answers links"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -28378,7 +28553,7 @@
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/operate.md",
-          "heading": "Web delivery is a store and a pointer"
+          "heading": "Artifacts are an estate row"
         },
         {
           "plugin": "spn-infra",
@@ -28449,7 +28624,13 @@
       "chapter": "02-constructs/02-support/04-infra/04-resources.md",
       "heading": "Analytics and search",
       "decision": "DEC.SUPPORT.INFRA.163",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/resources.md",
+          "heading": "What a resource is"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.INFRA.164",
@@ -28506,15 +28687,15 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "The organization and each platform environment hold a storage pair for artifacts, a public store and a private one, as each level's default, and nothing declares them",
+      "sentence": "The organization and each platform environment hold a static pair, a public bucket and a private one, as each level's default, and nothing declares them",
       "chapter": "04-capabilities/02-support/04-infra/04-resources/01-resources.md",
-      "heading": "Artifacts are stored in a pair at each level, and no declaration names it",
+      "heading": "The static pair stands at each level, and no declaration names it",
       "decision": "DEC.SUPPORT.INFRA.166",
       "restated": [
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/resources.md",
-          "heading": "Artifacts are stored in a pair at each level, and no declaration names it"
+          "heading": "The static pair stands at each level, and no declaration names it"
         },
         {
           "plugin": "spn-infra",
@@ -28535,6 +28716,11 @@
       "heading": "Artifacts are an estate row",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/operate.md",
+          "heading": "Artifacts are an estate row"
+        },
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/operate.md",
@@ -28563,6 +28749,59 @@
           "plugin": "spn-infra",
           "path": "refs/support/infra/shape/README.md",
           "heading": "The organization stands a private network, and declares two things for it"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.169",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "04-capabilities/02-support/03-apps/04-resources/01-server/05-storage.md",
+      "heading": "Storage — Objects, Keys, and Access",
+      "decision": "DEC.SUPPORT.INFRA.169",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/providers/ts/10-configuration.md",
+          "heading": "Resource blocks"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/resources.md",
+          "heading": "Storage — reached by reference, never streamed through the application"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/resources.md",
+          "heading": "The static pair stands at each level, and no declaration names it"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.170",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "No bucket name takes a random suffix",
+      "chapter": "04-capabilities/02-support/04-infra/04-resources/01-resources.md",
+      "heading": "The static pair stands at each level, and no declaration names it",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/resources.md",
+          "heading": "Every family has one default engine, and a declaration lists the rest"
         },
         {
           "plugin": "spn-infra",

@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/09-deployments.md",
-      "seen": "6c7dbe03"
+      "seen": "a7ba8d9e"
     }
   ]
 }
@@ -34,7 +34,7 @@
 
 ## A web release rides the platform's storage engine
 
-**`spnutils infra web deploy <spc> <env> <app> --dist <dir>` and `infra web rollback <spc> <env> <app> <release>` reach no separate store — they read and write the platform's own storage engine**, the one `platform up` already stands. Two buckets live inside it: `webapps` holds `{app}/releases/{hash}/**`, the immutable copy of a built bundle, and `routes` holds `releases/{env}/{app}`, the local stand-in for the pointer the cloud keeps in its route store. `deploy` refuses by name when the engine is not running, rather than starting the platform itself.
+**`spnutils infra web deploy <spc> <env> <app> --dist <dir>` and `infra web rollback <spc> <env> <app> <release>` reach no separate store — they read and write the platform's own storage engine**, the one `platform up` already stands. Two buckets live inside it: the environment's static bucket (`spn-dmo-s3-static`) holds `public/webapps/{app}/releases/{hash}/**`, the immutable copy of a built bundle, and `routes` holds `releases/{env}/{app}`, the local stand-in for the pointer the cloud keeps in its route store. `deploy` refuses by name when the engine is not running, rather than starting the platform itself.
 
 The machine is one environment, so `<env>` is always the same value here. It stays a typed argument rather than a derived one, because the command's signature is shared with the cloud realization, where more than one environment exists.
 

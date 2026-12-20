@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/04-infra/08-operate.md",
-      "seen": "4ad90d69"
+      "seen": "1109ed24"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/08-operate/",
-      "seen": "2e2ef0a4"
+      "seen": "253a2375"
     }
   ]
 }
@@ -142,11 +142,13 @@ Each writer's scope is disjoint, so nothing races on a name (`RULE.SUPPORT.INFRA
 
 ## Web delivery is a store and a pointer
 
-A publicly exposed web deployment ships a bundle with no process, so its delivery never moves through the cluster. Every environment owns a web releases store of its own, under either hosting:
+A publicly exposed web deployment ships a bundle with no process, so its delivery never moves through the cluster. Every environment's web store is its static pair, under either hosting (`{org}-{spc}-{env}-s3-static`, the same bucket on its own storage engine under `CLUSTER`), with one layout under the bucket's `public/webapps/` root:
 
 ```text
-{app}/releases/{hash}/**     immutable — the whole build, one upload per release
+public/webapps/{app}/releases/{hash}/**     immutable — the whole build, one upload per release
 ```
+
+The pointer stays in the platform's route store, `{spc}-routes`, at `releases/{env}/{app}`, so the tenant edge, customer hosts and custom domains route as they always have; only the origin changes, to the environment's `-s3-static` with the origin path `/public/webapps`.
 
 | Act | What happens |
 | --- | --- |
@@ -155,6 +157,10 @@ A publicly exposed web deployment ships a bundle with no process, so its deliver
 | **rollback** | writes an earlier release of the same environment to `releases/{env}/{app}`, with no other environment involved |
 
 Files that are publicly readable version by riding the release, so a rollback restores exactly the assets that shipped with that build. **Retention is declared, not accumulated** — the store keeps a stated number of releases, so the rollback window is a number somebody wrote down and growth is bounded by it.
+
+## Artifacts are an estate row
+
+**An estate lists the artifact bundles it hosts, and a bundle's hosting has no owner** (`RULE.SUPPORT.INFRA.167` · MUST · skill:spn-infra/implement). A repository builds a bundle and the estates that list it serve it, so each carries the deployment and the cost, and one bundle may be listed by several estates. A bundle no estate lists is local only. The organization lists `artifacts: [{ repo, code }]` in `spestate.json` and serves them from its static pair under `{root}/artifacts/`, with no subdomains; a platform lists `artifacts: { renderer: { version }, deployments: [{ repo, code, subdomains? }] }` and serves them from that environment's static pair, `subdomains` also serving the site at that host, at `/`. The renderer's code `ARTFW` is reserved. A deployment follows its environment's own `deploy` trigger as the environment's web apps do. `infra artifacts deploy`, run by each listing estate's pipeline role, copies the bundle into the estate's static pair under `{root}/artifacts/sites/{repo}/{code}/{version}/` or `{root}/artifacts/datasets/{repo}/{code}/{version}/`, writes the pointer `{root}/artifacts/releases/{env}/{repo}/{code}`, invalidates the CDN path and writes an audit line; `infra artifacts rollback` writes an earlier pointer. A subdomain two rows claim, a row that names no bundle (or no renderer version where a platform lists a deployment), and a subdomain on a dataset or in the organization's estate are refused.
 
 The cache contract derives from the tree and is rendered twice, never configured:
 

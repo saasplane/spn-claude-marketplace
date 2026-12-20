@@ -33,6 +33,7 @@ const owes = (kind, tiers) => JSON.stringify(OWED_TIERS[kind]) === JSON.stringif
 ok("CLIENT_API owes CONTRACT, never INTEGRATION — its suite is its service's contract tier", owes("CLIENT_API", ["CONTRACT"]), `${OWED_TIERS.CLIENT_API}`);
 ok("APP_SERVER owes CONTRACT and no journey — it deploys no screen", owes("APP_SERVER", ["CONTRACT"]), `${OWED_TIERS.APP_SERVER}`);
 ok("APP_WEB owes JOURNEY and COMPONENT", owes("APP_WEB", ["JOURNEY", "COMPONENT"]), `${OWED_TIERS.APP_WEB}`);
+ok("CONTRACT owes UNIT only, and the old MODULE_UNIVERSAL is no kind", owes("CONTRACT", ["UNIT"]) && !("MODULE_UNIVERSAL" in OWED_TIERS), `${OWED_TIERS.CONTRACT}`);
 ok("SUPPORT_SERVER owes UNIT only — it carries INTEGRATION where it fronts a resource", owes("SUPPORT_SERVER", ["UNIT"]), `${OWED_TIERS.SUPPORT_SERVER}`);
 
 if (existsSync(FACTS) && existsSync(CONTRACT)) {

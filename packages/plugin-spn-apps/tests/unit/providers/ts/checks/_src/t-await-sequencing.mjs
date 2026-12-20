@@ -60,7 +60,7 @@ one("a web node, which is not this rule's subject", {
 
 one("a universal node, whose code also runs in a browser", {
   script: "await-sequencing",
-  root: tree({ ...server("MODULE_UNIVERSAL"), [SRC]: CHAIN }),
+  root: tree({ ...server("CONTRACT"), [SRC]: CHAIN }),
   input: { file_path: SRC, content: CHAIN }, expect: "",
 });
 

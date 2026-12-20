@@ -1,5 +1,6 @@
 {
   "mtype": "GUIDE",
+  "expose": "PUBLIC",
   "product": null,
   "app": {
     "themes": {

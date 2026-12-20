@@ -28,7 +28,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
-      "seen": "208f7662"
+      "seen": "754ee1ea"
     }
   ]
 }

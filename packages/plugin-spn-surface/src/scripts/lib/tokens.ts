@@ -1,5 +1,5 @@
 // RESTATES: RULE.SUPPORT.SURFACE.601 — spn-surface carries a copy of the book's token spec beside the catalogue
-// (`refs/specs/surface/tokens/sptokens.json`), and what reads a token's name reads that copy alone.
+// (`src/refs/specs/surface/tokens/sptokens.json`), and what reads a token's name reads that copy alone.
 //
 // The token spec, typed as the contract's `SPSurfaceTokens` types it: families, each `{ code, title, tier, pattern, tokens }`,
 // and each token `{ name, valueType, use, value, light, dark }`. A token has one name, in small letters with dashes and
