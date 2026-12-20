@@ -17,7 +17,7 @@
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/05-measures.md",
       "section": "The standard set",
-      "seen": "8ac5a412"
+      "seen": "8f1db8e9"
     }
   ]
 }

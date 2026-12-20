@@ -67,7 +67,7 @@ export type Finding = { check: string; grade: Grade; file: string; message: stri
  */
 export const VARIANTS = ["approach", "overview", "construct", "behaviors", "capability", "report",
                   "face", "data_model", "surface_map", "route_map", "register", "preview",
-                  "guide", "index", "page", "arc"] as const;
+                  "guide", "index", "page", "arc", "surface-page", "purpose"] as const;
 export type Variant = (typeof VARIANTS)[number];
 
 /** The words a preview's Status chip shows: the arc's status, `PROPOSED` until the design is decided (RULE.DEVEX.WORKSPACE.266). */
@@ -1524,7 +1524,7 @@ export function checkDepends(files: string[], blocks: Map<string, any>): Finding
 /** A declaration block: a fenced `ts` enum in a chapter, with one line of meaning per member. */
 export type Declaration = { name: string; members: string[]; file: string };
 
-export const ENUM_BLOCK = /```ts\n([\s\S]*?)```/g;
+export const ENUM_BLOCK = /```ts(?: [^\n]*)?\n([\s\S]*?)```/g;
 /**
  * An enum's name and its body. The body holds no brace of its own, so it ends at its first `}` and a
  * one-line enum never runs on into the enum after it. A comment inside it may hold a balanced pair,
@@ -3517,6 +3517,55 @@ export function isAuditedPage(path: string): boolean {
   return true;
 }
 
+/**
+ * A CONTRACT FENCE NAMES ITS VIEW. A `ts` fence that exports an interface or an enum, a service interface, or an `_ENV_KEYS` list
+ * shows a contract, and the design system draws it as a model, a service or a key table where the info string names the view:
+ * `view=model` (with `root=<Name>`), `view=service`, `view=seam`, `view=keys`. A plain fence shows the source as text.
+ */
+export function checkContractViews(file: string, src: string): Finding[] {
+  const f: Finding[] = [];
+  for (const fence of src.matchAll(/^```ts([^\n]*)\n([\s\S]*?)^```/gm)) {
+    if (/\bview=/.test(fence[1])) continue;
+    const shown = /\bexport\s+(?:declare\s+)?(?:interface|enum|const\s+enum)\s+\w+|\b\w*_ENV_KEYS\b/.exec(fence[2]);
+    if (!shown) continue;
+    const line = src.slice(0, fence.index).split("\n").length;
+    f.push({ check: "contract-view", grade: "RULE", file, message: `line ${line}: a \`ts\` fence shows \`${shown[0].trim()}\` with no \`view=\` — a contract is drawn as \`view=model root=<Name>\`, \`view=service\`, \`view=seam\` or \`view=keys\`` });
+  }
+  return f;
+}
+
+/** The pages that may name a workstream, an arc or a card: the workspace chapter, a workstream's own pages, the registers and the staging folders. */
+const WORKSTREAM_WORDS_OK = /(?:^|\/)(?:05-workspace|registers|workstreams|\.spndevex|\.worktrees|samples|previews|notes)(?:\/|$)/;
+const NUMBERED = [
+  /\bN\d{3}\b/, /\b(?:workstream|arc|patch|card|suggestion|question)\s+#?(?:N?\d{2,3}|[QS]\d+)\b/i, /\b[QS]\d{2,3}\b/,
+];
+
+/**
+ * A READER'S DOCUMENT NAMES NO WORKSTREAM, NUMBER OR ARC (RULE.DEVEX.WORKSPACE.677). It says what is built and what is planned. The
+ * workspace chapter, which defines a workstream, the workstream pages and the registers are the places that use the words for what they are;
+ * a code span and a fence are not read. The word `hub` is no word of a reader's page either.
+ */
+export function checkReaderWords(file: string, src: string): Finding[] {
+  const norm = file.replace(/\\/g, "/");
+  if (WORKSTREAM_WORDS_OK.test(norm)) return [];
+  const f: Finding[] = [];
+  const prose = src.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, " ")).replace(/^```[\s\S]*?^```/gm, (m) => m.replace(/[^\n]/g, " "))
+    .replace(/`[^`\n]*`/g, (m) => " ".repeat(m.length));
+  const seen = new Set<string>();
+  prose.split("\n").forEach((text, at) => {
+    for (const pattern of NUMBERED) {
+      const found = pattern.exec(text);
+      if (found && !seen.has(`${at}`)) {
+        seen.add(`${at}`);
+        f.push({ check: "reader-words", grade: "RULE", file, message: `line ${at + 1}: \`${found[0]}\` names a workstream, an arc, a card or a patch number — a reader's page says what is built and what is planned (RULE.DEVEX.WORKSPACE.677)` });
+      }
+    }
+    const hub = /\bhub\b/i.exec(text);
+    if (hub) f.push({ check: "reader-words", grade: "RULE", file, message: `line ${at + 1}: the word \`${hub[0]}\` — no page calls a first page a hub; it is the Concept page` });
+  });
+  return f;
+}
+
 export function audit(paths: string[], workspace: string): Finding[] {
   const findings: Finding[] = [];
   const blocks = new Map<string, any>();
@@ -3553,6 +3602,8 @@ export function audit(paths: string[], workspace: string): Finding[] {
     findings.push(...checkOverviewSource(p, src, block, workspace));
     findings.push(...checkProduced(p, src, block, workspace, templates));
     findings.push(...checkVocabulary(p, src, realized));
+    findings.push(...checkContractViews(p, src));
+    findings.push(...checkReaderWords(p, src));
     // THE STATUS CHECK, WITH ITS WRITE TURNED OFF. A construct whose status differs from what its
     // behaviour rows derive is an audit finding, and the seat file is left as it is. Only that
     // refusal is taken: a construct with no behaviours file is the parity check's to report, and a

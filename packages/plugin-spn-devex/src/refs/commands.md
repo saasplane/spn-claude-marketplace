@@ -34,6 +34,8 @@ spn-devex debug switch on <name> — turn a switch on
 
 spn-devex debug switch off <name> — turn a switch off
 
+spn-devex debug time show <target> [--json] — a target's command time by lifecycle stage and kind of command
+
 spn-devex debug window show <session|this> [--json] — the notes one window keeps in its folder
 
 spn-devex debug window sweep — remove the window folders idle past 14 days
@@ -216,6 +218,8 @@ spn-devex workstream question show Q<n> --in <notes/<arc>/arc.html> — show an 
 
 spn-devex workstream question answer Q<n> --key <option> --words "…" [--entries E7,E9] — answer a card in your words; it leaves every Open; with --entries, folded into the What, cited, and the go written again
 
+spn-devex workstream question land Q<n> --in <doc>[#line] — record the document and line that took an answered card (RULE.DEVEX.WORKSPACE.676)
+
 spn-devex workstream question cite Q<n> --entries E7,E9|none — cite an answered card in entries of its arc's sheet, or record with none that it changes no repository file; the go written again
 
 spn-devex workstream question withdraw Q<n> --words "…" — withdraw a card in your words; it leaves every Open
@@ -255,6 +259,8 @@ spn-devex workstream state show [<workstream>] [--json] — where each open and 
 spn-devex workstream state check [<workstream>] [--facts] [--json] — whether each open and backlog workstream is whole: its data, previews, samples, notes folders, stamps, cards and step files
 
 spn-devex workstream suggestion add <workstream>[/<arc>] "<title>" [--preview …] [--about CODE|FLOW|OTHER] [--file card.json] — raise a suggestion: the next number, raised; it also prints the decisions and rules that already speak to its title
+
+spn-devex workstream suggestion land <workstream> S<n> --in <doc>[#line] — record the document and line that took a decided suggestion (RULE.DEVEX.WORKSPACE.676)
 
 spn-devex workstream suggestion state <workstream> S<n> <state> [--words "…"] [--arc <arc>] [--changes-work] — move it on: shaped, decided, parked or dropped, with the words beside the move
 

@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/01-shape.md",
-      "seen": "fb820495"
+      "seen": "d8bbfb8f"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/README.md",
@@ -64,6 +64,14 @@ not decided yet: where a product's plans (what each plan unlocks, what is billed
 ## A product's pages sit in its lead repository's seats
 
 Each kind of product page has one seat in the product's lead repository, and the workspace holds one Products domain with a construct page for each product. Purpose, goals and the people sit in `01-purpose/` (`03-people.md`), and the domain map in `02-constructs/`. Requirements sit as planned behaviour rows in `03-behaviors/<domain>/`, journeys on the `03-behaviors/` face, and decisions in `registers/decisions.md`. The workspace's `02-constructs/01-products/` maps the products and links each one's purpose. A reader who knows the seats of any repository knows where to look in this one.
+
+## A product's website and its legal pages
+
+**A product's website holds a fixed set of pages, and a founder gets all of them written before launch** (`RULE.SUPPORT.PRODUCT.042` · MUST · skill:spn-product/shape). The set is the home, the product, the pricing, about, contact, and the legal pages: Terms, Privacy, Cookies, Acceptable Use and Security, and a Data Processing Agreement where the product sells to businesses. A founder who is the sole operator is named as a person, as the operator, and no company is invented for the pages.
+
+**The legal pages start from defaults written from the product brief, by industry** (`RULE.SUPPORT.PRODUCT.043` · MUST · skill:spn-product/shape). The brief names which kinds of data the product handles, where it is handled and stored, and who the buyers are; each answer picks the clauses, the processors to list and the retention and breach-notice wording. The shape skill writes these facts to `docs/specs/brief/legal-facts.json`, which the app scaffold reads.
+
+**A legal page is a default for counsel to review, and it invents no fact** (`RULE.SUPPORT.PRODUCT.044` · MUST · skill:spn-product/shape). Each page opens with a review note, an unknown fact stays a named placeholder, and a page that still holds one is refused when the site is published. The pages are read from the product's own file, so every site of the product links the same policies in its footer.
 
 ## Where it stops
 

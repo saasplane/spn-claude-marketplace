@@ -7,7 +7,7 @@ description: Realize the estate - bring a layer up, take it down, read its statu
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
@@ -51,7 +51,7 @@ spnutils infra app up   <package>
 spnutils infra app down <package> [--clean]
 ```
 
-**A platform-scoped command names its platform first, as an argument** (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/develop): `<spc>` comes straight after the verb, and `<env>` after it. No environment entry selects a platform. The organization layer takes none, because a repository has at most one organization. In an apps repository the `<spc>` is checked against the `sprepo.json` pin, and one that differs is refused.
+**A platform-scoped command names its platform first, as an argument** (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build): `<spc>` comes straight after the verb, and `<env>` after it. No environment entry selects a platform. The organization layer takes none, because a repository has at most one organization. In an apps repository the `<spc>` is checked against the `sprepo.json` pin, and one that differs is refused.
 
 | Noun | Locally | In the cloud |
 | --- | --- | --- |
@@ -96,3 +96,4 @@ When a layer will not come up, `show` first: a path ref that resolves on one mac
 - **An application on a developer's machine is its own tree, and the estate is not consulted** (`RULE.SUPPORT.INFRA.132` · MUST · skill:spn-infra/run)
 - **A cloud act's check reads the provider the estate declared, expects that provider's session values, and refuses by naming that provider when they are absent** (`RULE.SUPPORT.INFRA.141` · MUST · skill:spn-infra/run)
 - **Production is gated by a tag, and the gate is a ruleset** (`RULE.SUPPORT.INFRA.156` · MUST · skill:spn-infra/run)
+- **One space or one module of a platform comes up or goes down alone** (`RULE.SUPPORT.INFRA.171` · MUST · skill:spn-infra/run)

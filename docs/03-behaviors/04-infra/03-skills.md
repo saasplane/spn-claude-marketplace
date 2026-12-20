@@ -13,7 +13,7 @@
 
 # Behaviors — Skills
 
-`For: DevOps / SRE · Architect` · `Status: 🔮 PLANNING`
+`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
 
 [Skills](../../02-constructs/04-infra/03-skills.md) makes the promises below. A row says what somebody can do and what they see when they do it.
 

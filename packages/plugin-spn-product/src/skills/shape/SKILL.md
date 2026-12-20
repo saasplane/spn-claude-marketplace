@@ -7,7 +7,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/",
@@ -21,7 +21,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 
 **Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** Then read `refs/support/product/README.md` (this plugin) and the ref of the page you write: `purpose.md`, `people.md`, `domains.md`, `journeys.md`, `requirements.md`, `design.md`, `goals.md`, `ships.md` and `providers.md`. The `ideate` skill hands the product parts here.
 
-**An org holds its products, and each product is written as a set of pages, one for each kind of decision** (`RULE.SUPPORT.PRODUCT.001` · MUST · skill:spn-product/shape). A product's purpose lives in its lead repository, and the org's workspace repository holds the organization's purpose and a map of its products (`RULE.SUPPORT.PRODUCT.002`). **Each decision is written at one page and every other page cites it** (`RULE.SUPPORT.PRODUCT.003`).
+**An org holds its products, and each product is written as a set of pages, one for each kind of decision** (`RULE.SUPPORT.PRODUCT.001` · MUST · skill:spn-product/shape). A product's purpose lives in its lead repository, and the org's workspace repository holds the organization's purpose and a map of its products (`RULE.SUPPORT.PRODUCT.002` · MUST · skill:spn-product/shape). **Each decision is written at one page and every other page cites it** (`RULE.SUPPORT.PRODUCT.003` · MUST · skill:spn-product/shape).
 
 ## The order, one page at a time
 
@@ -29,23 +29,40 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 
 1. **Purpose** — the words, the vision, the goals named, the outcomes (`purpose.md`; `brief` owns the research, you write what the partner agrees).
 2. **People** — the industry, each audience and its jobs, the deciders seated per function in the organization model (`people.md`).
-3. **Domains** — the domain map: each domain, the records it owns and the doors between (`RULE.SUPPORT.PRODUCT.010`). Start it from an idea, a reference read whole or a migration (`RULE.SUPPORT.PRODUCT.011`); each record has one owning domain (`RULE.SUPPORT.PRODUCT.012`).
-4. **Journeys** — one journey for one audience naming its surfaces (`RULE.SUPPORT.PRODUCT.013`); each step reaches a behaviour row (`RULE.SUPPORT.PRODUCT.014`).
-5. **Requirements** — the original words kept beside the planned rows they became (`RULE.SUPPORT.PRODUCT.015`), and what counts as accepted, stated by the product (`RULE.SUPPORT.PRODUCT.016`).
-6. **Design** — a screen new or changed is designed first (`RULE.SUPPORT.PRODUCT.017`, `RULE.SUPPORT.PRODUCT.018`); the drawing itself is the surface plugin's `design` skill.
-7. **Goals** — each a bet that names its measures by Analytics' word and a wrong-if, with a target only where a number is held (`RULE.SUPPORT.PRODUCT.020`, `RULE.SUPPORT.PRODUCT.033`).
+3. **Domains** — the domain map: each domain, the records it owns and the doors between (`RULE.SUPPORT.PRODUCT.010` · MUST · skill:spn-product/shape). Start it from an idea, a reference read whole or a migration (`RULE.SUPPORT.PRODUCT.011` · MUST · skill:spn-product/shape); each record has one owning domain (`RULE.SUPPORT.PRODUCT.012` · MUST · skill:spn-product/shape).
+4. **Journeys** — one journey for one audience naming its surfaces (`RULE.SUPPORT.PRODUCT.013` · MUST · skill:spn-product/shape); each step reaches a behaviour row (`RULE.SUPPORT.PRODUCT.014` · MUST · skill:spn-product/shape).
+5. **Requirements** — the original words kept beside the planned rows they became (`RULE.SUPPORT.PRODUCT.015` · MUST · skill:spn-product/shape), and what counts as accepted, stated by the product (`RULE.SUPPORT.PRODUCT.016` · MUST · skill:spn-product/shape).
+6. **Design** — a screen new or changed is designed first (`RULE.SUPPORT.PRODUCT.017` · MUST · skill:spn-product/shape) (`RULE.SUPPORT.PRODUCT.018` · MUST · skill:spn-product/shape); the drawing itself is the surface plugin's `design` skill.
+7. **Goals** — each a bet that names its measures by Analytics' word and a wrong-if, with a target only where a number is held (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief) (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape).
+8. **Website and legal pages** — walk the founder's site pages and write the legal facts file the scaffold reads (the next section). It comes last, because the pages follow from the brief and the people, domains and journeys already agreed.
+
+## The website and its legal pages
+
+**A founder's site holds a fixed set of pages, and all of them are written before launch** (`RULE.SUPPORT.PRODUCT.042` · MUST · skill:spn-product/shape). Walk them one at a time, as every other page: home, product, pricing, about, contact, then the legal pages: Terms, Privacy, Cookies, Acceptable Use and Security, and a Data Processing Agreement where the product sells to businesses. A founder who runs it alone is named as a person and as the operator; never invent a company for the pages.
+
+**The legal pages start from defaults written from the brief, by industry** (`RULE.SUPPORT.PRODUCT.043` · MUST · skill:spn-product/shape). Read three things from the industry brief and ask for any it does not hold:
+
+| The brief says | The facts file holds | It picks |
+| --- | --- | --- |
+| what data the product handles: accounts and sign-in only, payments, health, children's, employment and recruiting, business records | `dataKinds`, in the brief's words | the clauses, the processors to list, the retention and breach-notice wording; a regulated kind adds a "counsel should confirm" note |
+| where it is handled and stored | `regions`, the regions of the product's estate | the regions the Privacy page names |
+| who buys it: individuals, or businesses | `buyers` (`INDIVIDUALS`, `BUSINESSES`) | a business buyer adds the Data Processing Agreement and a processor section |
+
+**Write the facts to `docs/specs/brief/legal-facts.json`** in the product's lead repository, one JSON object the app scaffold reads. Its keys are `productName`, `entity`, `contactEmail`, `privacyEmail`, `securityEmail`, `governingLaw`, `court`, `industry`, `dataKinds`, `regions` and `buyers`. Keep it plain: a key the brief does not hold is left out, never filled with a guess, and the page then carries a named placeholder (`[GOVERNING LAW]`, `[ADDRESS]`) for it.
+
+**A legal page is a default for counsel to review, and it invents no fact** (`RULE.SUPPORT.PRODUCT.044` · MUST · skill:spn-product/shape). Each page opens with a review note that it was written from the brief and is to be read by counsel before launch. Name every unknown to the person at the end of the step, a list of the placeholders still open, and say that a page holding one is refused when the site is published. The legal facts of the organization (its legal name, address and contacts) are read from the org's node (`RULE.SUPPORT.PRODUCT.006` · MUST · skill:spn-product/brief), never typed again.
 
 ## Where it is written
 
-- In the workspace repository, from the starting files its scaffold wrote; never overwrite a file already there (`RULE.SUPPORT.PRODUCT.023`). `ships.md` lists them.
-- Work is tracked through the provider, GitHub first, and a page names no tracker's own words above that line (`RULE.SUPPORT.PRODUCT.026`, `RULE.SUPPORT.PRODUCT.027`).
+- In the workspace repository, from the starting files its scaffold wrote; never overwrite a file already there (`RULE.SUPPORT.PRODUCT.023` · MUST · skill:spn-product/shape). `ships.md` lists them.
+- Work is tracked through the provider, GitHub first, and a page names no tracker's own words above that line (`RULE.SUPPORT.PRODUCT.026` · MUST · skill:spn-product/shape) (`RULE.SUPPORT.PRODUCT.027` · MUST · skill:spn-product/shape).
 - Write docs through spn-devex's docs tooling; this plugin has no commands of its own.
 
 ## Never
 
 - **Never decide for the partner.** Propose with the reason; a choice the book does not make is asked, and written as not decided yet until answered.
-- **Never retype brand, legal or contact facts** (`RULE.SUPPORT.PRODUCT.006`); read them from the org's node.
-- **Never define a measure inside a goal** (`RULE.SUPPORT.PRODUCT.021`).
+- **Never retype brand, legal or contact facts** (`RULE.SUPPORT.PRODUCT.006` · MUST · skill:spn-product/brief); read them from the org's node.
+- **Never define a measure inside a goal** (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief).
 - **Never call a page approved.** Approval is `review`'s, by the deciders the organization model seats for the area.
 - **Never name a past organization or product**; describe its shape.
 
@@ -79,3 +96,6 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 - **A team, a function and a domain are separate things, and none stands in for another** (`RULE.SUPPORT.PRODUCT.037` · MUST · skill:spn-product/shape)
 - **An app is designed whole before any of its pages is built: its menus, the page each entry opens, and the links it answers. The team reviews that design on the app's Surface content site before the build.** (`RULE.SUPPORT.PRODUCT.040` · MUST · skill:spn-product/shape)
 - **Each step of a journey names the page key it lands on, such as `IAM_WEB_PAGES.PRINCIPAL_LIST`.** (`RULE.SUPPORT.PRODUCT.041` · MUST · skill:spn-product/shape)
+- **A product's website holds a fixed set of pages, and a founder gets all of them written before launch** (`RULE.SUPPORT.PRODUCT.042` · MUST · skill:spn-product/shape)
+- **The legal pages start from defaults that SaaS Plane writes from the product brief, by industry** (`RULE.SUPPORT.PRODUCT.043` · MUST · skill:spn-product/shape)
+- **A legal page is a default for counsel to review, and it invents no fact** (`RULE.SUPPORT.PRODUCT.044` · MUST · skill:spn-product/shape)

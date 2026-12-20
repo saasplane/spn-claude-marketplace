@@ -4,7 +4,7 @@
 
 # Hooks in spn-infra
 
-`For: DevOps / SRE · DevSecOps / Security` · `Status: ✅ DONE` · `Realizes: Hooks`
+`For: DevOps engineer · Security engineer` · `Status: ✅ DONE` · `Realizes: Hooks`
 
 This plugin's wiring is one entry. Every law it holds is about what a file contains, and the only moment that knowledge can act on is the one before a file is written — so it claims that moment and no other. **The wiring names a script and nothing else**: no rule, no cloud and no file pattern appears in it, which is what lets a rule change be live on its next run while a change to the wiring waits for a reinstall.
 

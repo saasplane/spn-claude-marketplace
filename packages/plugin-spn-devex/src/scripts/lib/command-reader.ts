@@ -67,7 +67,7 @@ const DOCKER_GROUPS = ["builder", "buildx", "compose", "config", "container", "c
 export const PLUGIN_SUBJECTS: Record<string, Record<string, string[]>> = {
   "spn-devex": {
     behaviours: ["coverage", "ids", "stamp"],
-    debug: ["cost", "hooks", "store", "switch", "window"],
+    debug: ["cost", "hooks", "store", "switch", "time", "window"],
     docs: ["audit", "blocks", "book", "coherence", "cycles", "face", "figure", "guide", "id", "index", "page", "parity", "prose", "sds", "status", "styles", "topics"],
     plugin: ["migration", "partner", "paths"],
     report: ["refresh"],

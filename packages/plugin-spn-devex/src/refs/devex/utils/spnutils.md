@@ -7,12 +7,12 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "feeacb34"
+      "seen": "9271bce7"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "section": "`infra` — the estate",
-      "seen": "6d69424d"
+      "seen": "52671171"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -232,7 +232,7 @@ whole-estate command**, because *all layers* of an unstated subject is a context
 **A command names its platform as an argument, always and first — never through the environment**
 (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build). Every platform-scoped command takes `<spc>` straight after its verb:
 `infra platform <verb> <spc>`, `infra environment <verb> <spc> <env>`, and the same for `config`,
-`show`, `logs`, `web` and `domain register`. The organization layer takes none, because a repository
+`show`, `logs`, `web` and `domain register`. `infra platform up|down|status` also takes `--space <code>` or `--module <code>` to act on that one group alone; `down` names the apps that would lose it and refuses a module an app still uses unless `--force`. The organization layer takes none, because a repository
 has at most one organization. In an apps repository the `<spc>` is checked against the
 `sprepo.json` pin, and one that differs is refused. No environment entry selects a platform.
 

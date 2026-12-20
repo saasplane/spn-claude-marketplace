@@ -7,7 +7,7 @@ description: Read, start, write or change a SaaS Plane design language, the one 
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
@@ -15,7 +15,7 @@ description: Read, start, write or change a SaaS Plane design language, the one 
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
-      "seen": "210c0b6f"
+      "seen": "eb31b12b"
     }
   ]
 }

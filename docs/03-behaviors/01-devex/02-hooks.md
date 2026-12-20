@@ -277,6 +277,7 @@ Every row below is declared and none is claimed: a run writes the last two cells
 | MKT.HOOKS.530 | Editor | be told when a passage wants a figure, or its figure does not match | Docs check says a learner would see a passage that walks through three or more steps, relations, states or layers faster as a figure, naming its kind, and names a figure box its section's prose does not name, as SOFT findings (RULE.DEVEX.WORKSPACE.548) | POSITIVE | UNIT | PLANNED | — |
 | MKT.HOOKS.531 | Editor | be refused a public page that reaches into private or to a seat file | Docs check names a link on a page under `public/` that resolves into `private/` or ends `.md`, and leaves a private page's links into public alone (RULE.DEVEX.WORKSPACE.555, .556) | POSITIVE | UNIT | PLANNED | — |
 | MKT.HOOKS.532 | Editor | have the block and figure hints on what I write | The doc-check hook, on a Write or an Edit of a seat file or a page, also runs the block hints (a table that reads as a catalog, conditions as cards, long items, a bare tree), the figure hints, the shown-command check and, for a whole page, the template check, and stays advisory (RULE.DEVEX.WORKSPACE.548, .554, .557) | POSITIVE | UNIT | PLANNED | — |
+| MKT.HOOKS.533 | Engineering Leader | be refused a worktree nobody owns | `worktree-add` refuses a raw `git worktree add`, whatever options come before the verb, and names `spnutils workspace worktree add`, which records the workstream, the arc and the branch (RULE.DEVEX.WORKSPACE.673 · MUST) | NEGATIVE | UNIT | PLANNED | — |
 
 ## Retired ids
 

@@ -13,7 +13,7 @@
 
 # Behaviors — Hooks
 
-`For: DevOps / SRE · DevSecOps / Security` · `Status: 🔮 PLANNING`
+`For: DevOps engineer · Security engineer` · `Status: 🔮 PLANNING`
 
 [Hooks](../../02-constructs/04-infra/02-hooks.md) makes the promises below. A row says what somebody can do and what they see when they do it.
 

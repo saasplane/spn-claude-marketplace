@@ -5937,8 +5937,7 @@
             "fill": "NONE"
           }
         },
-        "status": "PLANNED",
-        "missing": "DSTimeline: a line with a dot per event"
+        "status": "BUILT"
       },
       {
         "code": "ABOUT_LOCATIONS",

@@ -28,9 +28,9 @@ Counting is easy to start and hard to take back, so the rule is to decide at the
 
 ## Settled
 
-**Analytics never holds a field classed PII, PHI or RESTRICTED, nor the person who acted** (`RULE.SUPPORT.ANALYTICS.012` · MUST). A fact stays tied to its record's id so erasure works: a deleted record's DELETED event removes its facts. Above an organization, no cell is shown from fewer than 5 records. A partner's copy keeps the same guard.
+**Analytics never holds a field classed PII, PHI or RESTRICTED, nor the person who acted** (`RULE.SUPPORT.ANALYTICS.012` · MUST · skill:spn-apps/review). A fact stays tied to its record's id so erasure works: a deleted record's DELETED event removes its facts. Above an organization, no cell is shown from fewer than 5 records. A partner's copy keeps the same guard.
 
-**A product event goes to a vendor only with consent** (`RULE.SUPPORT.ANALYTICS.013` · MUST).
+**A product event goes to a vendor only with consent** (`RULE.SUPPORT.ANALYTICS.013` · MUST · skill:spn-apps/review).
 
 ## Not decided yet
 

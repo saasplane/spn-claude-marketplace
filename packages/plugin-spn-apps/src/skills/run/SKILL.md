@@ -7,7 +7,7 @@ description: Start a SaaS Plane TS platform locally or run its test suites. Use 
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
@@ -249,7 +249,7 @@ means a build value was missing and threw at boot, naming the key.
 ## Mode: local — start the platform stack (start only, no tests)
 
 1. **Organization layer** (once per machine — skip if already up): `spnutils infra organization up --apply` — the machine's trust bootstrap: the local certificate authority, its one trust prompt, the shared ingress. The organization layer takes no `<spc>`, because a repository has at most one organization.
-2. **Platform layer**: `spnutils infra platform up <spc> --apply` — this platform's container group (database, cache, queue, and each installed module's local rendering) from the pinned declaration. `<spc>` is the platform code `sprepo.json` pins, and a different one is refused (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/develop). Check with `spnutils infra platform status <spc>`.
+2. **Platform layer**: `spnutils infra platform up <spc> --apply` — this platform's container group (database, cache, queue, and each installed module's local rendering) from the pinned declaration. `<spc>` is the platform code `sprepo.json` pins, and a different one is refused (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build). Check with `spnutils infra platform status <spc>`.
 3. **App layer** (per app, if not yet registered): `spnutils infra app up <app>` — schemas, per-schema roles, local TLS certificate, hosts entry, ingress vhost. No containers of its own.
 4. **Hosted-vendor modules** need no step of their own — a vendor you run is a module row in the platform declaration, and its local rendering comes up with the platform layer. There is no vendor command.
 5. **Start the service app**: `spnutils apps dev <service>`. It loads `local.env`, and its port and API-docs path come from the repo's own app env — read them rather than assume. On a fresh schema run `pnpm --filter <service> migrate up` first; it needs the platform-owner env variables sourced.

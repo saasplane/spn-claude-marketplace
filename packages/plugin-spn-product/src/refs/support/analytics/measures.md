@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/05-measures.md",
-      "seen": "1e3a9e42"
+      "seen": "1ea3a42d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-analytics/05-measures/",
-      "seen": "9a1320c0"
+      "seen": "8d2fc6c2"
     }
   ]
 }
@@ -31,19 +31,19 @@ Read this before you write a goal, a lens file or a report. Teams use words like
 
 ## The rules
 
-**Every standard measure has one word, used by lenses, goals and reports alike** (`RULE.SUPPORT.ANALYTICS.020` · MUST).
+**Every standard measure has one word, used by lenses, goals and reports alike** (`RULE.SUPPORT.ANALYTICS.020` · MUST · skill:spn-devex/build).
 
-**A measure's catalogue entry states its unit, its direction and how it is counted** (`RULE.SUPPORT.ANALYTICS.021` · MUST). Two units are never added: every figure in a metric's column shares one unit, and rows held in different currencies are split by currency or converted to one reporting currency before they are counted.
+**A measure's catalogue entry states its unit, its direction and how it is counted** (`RULE.SUPPORT.ANALYTICS.021` · MUST · skill:spn-apps/implement). Two units are never added: every figure in a metric's column shares one unit, and rows held in different currencies are split by currency or converted to one reporting currency before they are counted.
 
-**A measure whose source has not landed reads not measured yet and raises no card, as `RULE.DEVEX.FUNCTION.110` says** (`RULE.SUPPORT.ANALYTICS.022` · MUST). No Analytics module (ANL) exists in 042, so a measure whose numbers wait for one reads not measured yet too; the module is planned, not built.
+**A measure whose source has not landed reads not measured yet and raises no card, as `RULE.DEVEX.FUNCTION.110` says** (`RULE.SUPPORT.ANALYTICS.022` · MUST · skill:spn-devex/report). No Analytics module (ANL) exists in 042, so a measure whose numbers wait for one reads not measured yet too; the module is planned, not built.
 
-**A target lives in goals, as `RULE.SUPPORT.PRODUCT.021` says, and never in a measure's definition** (`RULE.SUPPORT.ANALYTICS.023` · MUST).
+**A target lives in goals, as `RULE.SUPPORT.PRODUCT.021` says, and never in a measure's definition** (`RULE.SUPPORT.ANALYTICS.023` · MUST · skill:spn-devex/build).
 
-**An organisation defines every KPI once, in one catalogue file** (`RULE.SUPPORT.ANALYTICS.037` · MUST). The file lives in the workspace at `data/<org>-workspace/records/catalogue.json`, with no version and no archive folder. Each entry holds the KPI's name and how it is counted, its unit and format, its direction `better`, its bands, its owning function `groupCode` (one catalogue group for each function) and its dimensions.
+**An organisation defines every KPI once, in one catalogue file** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report). The file lives in the workspace at `data/<org>-workspace/records/catalogue.json`, with no version and no archive folder. Each entry holds the KPI's name and how it is counted, its unit and format, its direction `better`, its bands, its owning function `groupCode` (one catalogue group for each function) and its dimensions.
 
-**A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST). Each run line records a count digest for every KPI it measured. Where a digest differs from the current catalogue's, the trend shows a break for that KPI alone, worded "counted differently from <date>". Bands and direction change freely.
+**A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report). Each run line records a count digest for every KPI it measured. Where a digest differs from the current catalogue's, the trend shows a break for that KPI alone, worded "counted differently from <date>". Bands and direction change freely.
 
-**A source code names its family, and REPO, NODE and TEAM are dimensions** (`RULE.SUPPORT.ANALYTICS.039` · MUST). DevEx measures use `DVX.COVERAGE`, `DVX.TESTS`, `DVX.AUDIT`, `DVX.CODE` and `DVX.DOCS`, a product's KPI keeps its module's code, and a KPI the organisation defines for a function starts with the reserved `KPI.`. REPO, NODE and TEAM are dimensions in the DevEx group of the standard catalogue.
+**A source code names its family, and REPO, NODE and TEAM are dimensions** (`RULE.SUPPORT.ANALYTICS.039` · MUST · skill:spn-devex/report). DevEx measures use `DVX.COVERAGE`, `DVX.TESTS`, `DVX.AUDIT`, `DVX.CODE` and `DVX.DOCS`, a product's KPI keeps its module's code, and a KPI the organisation defines for a function starts with the reserved `KPI.`. REPO, NODE and TEAM are dimensions in the DevEx group of the standard catalogue.
 
 ## The standard set
 
@@ -59,12 +59,12 @@ Read this before you write a goal, a lens file or a report. Teams use words like
 | net revenue retention | not decided yet | Business |
 | activation · use · retention · reach · growth | analytics: product events | Product |
 | lead time · releases · failures | the delivery record | Engineering |
-| value share | the delivery record, with each workstream's value file (planned, N017) | Engineering |
-| agent cost per value | the delivery record's agent telemetry, with each workstream's value file (planned, N017) | Engineering |
+| value share | the delivery record, with each workstream's value file (planned) | Engineering |
+| agent cost per value | the delivery record's agent telemetry, with each workstream's value file (planned) | Engineering |
 | open vulnerabilities by severity · time to fix a critical · secrets found · trust gates failing | not decided yet | Security |
 | availability · latency · error rate · time to restore · change failure rate | observability | DevOps |
 
-Value share is the Build share of the minutes of landed work, and agent cost per value is the agent's priced cost on Build work for each landed Build minute; both wait on the value file, which lands in N017, and read "not measured yet" until then. QA, Design, Data and AI each add their own measures to the standard set, in the same table. Gross margin, average deal, sales cycle and net revenue retention have no source yet and read "not measured yet" until one is named. That observability is a source, read from Operate, and DevOps the lens that names its measures, is proposed: the developer confirms or changes it.
+Value share is the Build share of the minutes of landed work, and agent cost per value is the agent's priced cost on Build work for each landed Build minute; both wait on the value file, which is planned, and read "not measured yet" until then. QA, Design, Data and AI each add their own measures to the standard set, in the same table. Gross margin, average deal, sales cycle and net revenue retention have no source yet and read "not measured yet" until one is named. That observability is a source, read from Operate, and DevOps the lens that names its measures, is proposed: the developer confirms or changes it.
 
 not decided yet: the exact definition of each measure, such as what churn counts and over which period.
 

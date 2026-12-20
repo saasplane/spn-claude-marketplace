@@ -79,6 +79,7 @@ import { applies as workstreamOpenApplies, checkWorkstreamOpen } from "../checks
 import { applies as memoryLessonApplies, checkMemoryLesson } from "../checks/memory-lesson.ts";
 import { applies as publishLockstepApplies, checkPublishLockstep } from "../checks/publish-lockstep.ts";
 import { applies as processListApplies, checkProcessList } from "../checks/process-list.ts";
+import { applies as worktreeAddApplies, checkWorktreeAdd } from "../checks/worktree-add.ts";
 import { applies as estateCardFirstApplies, checkEstateCardFirst } from "../checks/estate-card-first.ts";
 import { applies as seatPrintApplies, checkSeatPrint } from "../checks/seat-print.ts";
 
@@ -133,6 +134,8 @@ const CHECKS: Check[] = [
   // naming the form that works. A call that names none of their words pays those tests and stops.
   { name: { group: "process-list", action: "process-list" }, run: checkProcessList, needs: ["command"],
     applies: (path, command) => processListApplies(path, command) },
+  { name: { group: "worktree-add", action: "worktree-add" }, run: checkWorktreeAdd, needs: ["command"],
+    applies: (path, command) => worktreeAddApplies(path, command) },
   { name: { group: "seat-print", action: "seat-print" }, run: checkSeatPrint, needs: ["command"],
     applies: (_path, command) => seatPrintApplies(command) },
   { name: { group: "commit-by-path", action: "commit-by-path" }, run: checkCommitByPath, needs: ["command"],

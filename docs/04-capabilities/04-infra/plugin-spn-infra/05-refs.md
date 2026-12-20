@@ -4,7 +4,7 @@
 
 # Refs in spn-infra
 
-`For: DevOps / SRE · Architect` · `Status: ✅ DONE` · `Realizes: Refs`
+`For: DevOps engineer · Architect` · `Status: ✅ DONE` · `Realizes: Refs`
 
 The cards sit under `packages/plugin-spn-infra/src/refs/support/infra/`. Each restates part of the foundation's estate model for a reader who may never open the book, and each says so in its own opening line. The one thing that runs through all of them is what they do not hold. **Every value in these files is grammar, never a real one.** No environment, region or account of any organization appears here; the sample platform used in the examples exists to show the shape.
 

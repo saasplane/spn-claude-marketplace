@@ -4,7 +4,7 @@
 
 # Skills in spn-infra
 
-`For: DevOps / SRE · Architect` · `Status: ✅ DONE` · `Realizes: Skills`
+`For: DevOps engineer · Architect` · `Status: ✅ DONE` · `Realizes: Skills`
 
 The folders under `packages/plugin-spn-infra/src/skills/` are `new`, `implement`, `review`, `run`, `verify` and `release`. They are the words the apps domain reads, so a partner working in both learns one set of names. Each holds one `SKILL.md` and none divides into steps. They realize the `infra` command group's layer model for an estate repository, and they share one boundary that is stated in each of them. **No skill here mutates a cloud.** Each names the command that does, and the estate caution — cloud mutation passes only through the tool's own doors — is restated rather than worked around.
 

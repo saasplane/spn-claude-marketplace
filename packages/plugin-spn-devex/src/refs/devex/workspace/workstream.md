@@ -13,11 +13,11 @@
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "03803429"
+      "seen": "9d293d38"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "seen": "8b012248"
+      "seen": "494e4e79"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -61,7 +61,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "e05dc841"
+      "seen": "04cea948"
     }
   ]
 }
@@ -1319,6 +1319,8 @@ so the coordinator reads a tree that is still moving. Every order says so under 
 
 ## A decision lives on its arc, a handover names where, and a sample follows its standard
 
+**Work stays tagged, and a missing tag is refused where it would be lost** (`RULE.DEVEX.WORKSPACE.675` · MUST · skill:spn-devex/execute). A workstream opens with its KPIs or with `--no-kpi` and a reason, its codes checked against the catalogue; an arc's KPIs are a subset, widened only by `--add`, and a change after a decision needs `--words`. **A decided card names the line of the docs that took it, and the close gate refuses a decided item with none** (`RULE.DEVEX.WORKSPACE.676` · MUST · skill:spn-devex/execute): an answer or a decision carries `landedIn`, the document and line, given with `workstream question answer --landed-in`, `workstream suggestion state … decided --landed-in`, or afterwards with `question land` and `suggestion land`; `workstream close` and `go check` refuse an answered question or a decided suggestion with none. **A reader's document names no workstream, number or arc** (`RULE.DEVEX.WORKSPACE.677` · MUST · skill:spn-devex/execute): it says what is built and what is planned, and `docs audit check` reports a page that does not.
+
 **A decision the developer gives becomes a row, a sheet entry or a preview section on the arc it moves, in the reply that agrees it** (`RULE.DEVEX.WORKSPACE.544` · MUST · skill:spn-devex/ideate). **A handover quotes no decision without naming where it lives** (`RULE.DEVEX.WORKSPACE.545` · MUST · skill:spn-devex/execute). **An edit to a sample first checks it against the current standard for its kind, and a standard that lands under it puts a row on the arc to re-cut it** (`RULE.DEVEX.WORKSPACE.546` · MUST · skill:spn-devex/ideate). **An edit to a surface page sample first asks whether the page is rendered from its tree or copied from the running page, and makes it that way** (`RULE.DEVEX.WORKSPACE.547` · MUST · skill:spn-surface/review).
 
 ## Ideating is free. Executing is not. A number is a promise.
@@ -1648,7 +1650,7 @@ colour appears only when the arc's steps work out `LANDED`.
 
 **The rest of the page is yours to bring current in the same step** (`RULE.DEVEX.WORKSPACE.251` · MUST · check:confirmed). A
 new arc, or an arc whose goal, title or repositories changed, owes the page its `Why`, its `What` and
-its `How`, and a Subtitle and a Description that still cover what the page plans. The stamp holds it:
+its `How`, and a Summary and a Description that still cover what the page plans. The stamp holds it:
 each *Plan* row carries `data-arc-stamp`, a hash of its arc's goal, its title and its repositories
 (its `repos` and each row's `repo`), never of its rows; `workstream state check` fails a stamp behind
 them, and the Stop hook refuses to end a turn on it. **Adding a row never puts the page behind.**
@@ -1693,7 +1695,7 @@ defines itself takes no `sds-` prefix, and never a utility's name.
 
 **Every class on the page opens with `sds-`** (`RULE.DEVEX.WORKSPACE.216` · GUIDE). An open card is a
 `div.sds-open` wrapping an `h4` whose `id` is `q<n>`, and its parts are `sds-key` and
-`sds-recommended`. A decided card is a `div.sds-card`. The Subtitle is `p.sds-subtitle`, and the
+`sds-recommended`. A decided card is a `div.sds-card`. The Summary is `p.sds-subtitle`, and the
 Description is `p.sds-standfirst`. A page that has not moved to the shared stylesheet still holds the
 earlier names, with no prefix. The checks read the shared names only, so such a page is moved first.
 

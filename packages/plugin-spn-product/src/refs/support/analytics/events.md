@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/02-events.md",
-      "seen": "74dba531"
+      "seen": "e591dc03"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-analytics/02-events/",
-      "seen": "aa02ef3b"
+      "seen": "8e6d7781"
     }
   ]
 }
@@ -30,14 +30,14 @@ History cannot be counted from a table that only holds today, so each module say
 
 ## The rules
 
-**One event is about one record and carries that record's fields** (`RULE.SUPPORT.ANALYTICS.007` · MUST). It holds `mtype`, `lifecycle`, `orgId`, `requestKey`, `moduleCode`, `recordType`, `recordId` and `fields`. Every event carries its `actor`, which the framework reads from the execution context and stamps; a publisher never writes it. `orgId` comes from the signed context and never from a command. A relation is a field: a reference is an option field linked to a source; a child with a life of its own is its own record type with a reference to its parent.
+**One event is about one record and carries that record's fields** (`RULE.SUPPORT.ANALYTICS.007` · MUST · skill:spn-apps/implement). It holds `mtype`, `lifecycle`, `orgId`, `requestKey`, `moduleCode`, `recordType`, `recordId` and `fields`. Every event carries its `actor`, which the framework reads from the execution context and stamps; a publisher never writes it. `orgId` comes from the signed context and never from a command. A relation is a field: a reference is an option field linked to a source; a child with a life of its own is its own record type with a reference to its parent.
 
-**The framework sends the lifecycle events for each record type that declares EVENTS and the module sends the moment events** (`RULE.SUPPORT.ANALYTICS.008` · MUST). There is no archive and no restore event.
+**The framework sends the lifecycle events for each record type that declares EVENTS and the module sends the moment events** (`RULE.SUPPORT.ANALYTICS.008` · MUST · skill:spn-apps/implement). There is no archive and no restore event.
 
-**A field classed PII, PHI or RESTRICTED never rides an event** (`RULE.SUPPORT.ANALYTICS.009` · MUST). The record's owner decides, because only the owner knows each field's class. To count something about people, the owner declares a coarse field beside the identifying one, such as a country beside the address. The person who acted sits on the event's `actor` and never reaches its fields.
+**A field classed PII, PHI or RESTRICTED never rides an event** (`RULE.SUPPORT.ANALYTICS.009` · MUST · skill:spn-apps/review). The record's owner decides, because only the owner knows each field's class. To count something about people, the owner declares a coarse field beside the identifying one, such as a country beside the address. The person who acted sits on the event's `actor` and never reaches its fields.
 
-**The record event is a signal and not a log** (`RULE.SUPPORT.ANALYTICS.010` · MUST). The audit trail stays in the compliance module; a record's timeline stays the entity module's activity.
+**The record event is a signal and not a log** (`RULE.SUPPORT.ANALYTICS.010` · MUST · skill:spn-apps/review). The audit trail stays in the compliance module; a record's timeline stays the entity module's activity.
 
-**An event is sent after commit and is safe to send twice** (`RULE.SUPPORT.ANALYTICS.011` · MUST). Delivery is at least once, and the event's id lets a reader drop a repeat. A service marks a save with `publishRecordChangeOnTransactionCommit`, and the collect handler, `SPRecordChangeCollectHandler`, installed in every service, publishes the folded event when the transaction commits.
+**An event is sent after commit and is safe to send twice** (`RULE.SUPPORT.ANALYTICS.011` · MUST · skill:spn-apps/verify). Delivery is at least once, and the event's id lets a reader drop a repeat. A service marks a save with `publishRecordChangeOnTransactionCommit`, and the collect handler, `SPRecordChangeCollectHandler`, installed in every service, publishes the folded event when the transaction commits.
 
-The envelope's types are decided and the framework's collect handler and helpers are built. No Analytics module (ANL) exists in 042 to read these events; it is planned, and not built.
+The envelope's types are decided and the framework's collect handler and helpers are built. The Analytics module (ANL) is planned and not built yet, so nothing reads these events.

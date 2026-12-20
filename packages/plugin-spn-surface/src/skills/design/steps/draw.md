@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/05-standards-names/",
-      "seen": "ae543006"
+      "seen": "08002f55"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/09-architecture-containers/",
@@ -30,7 +30,7 @@ Its provenance is the foundation book's design library, names, and layout and co
 
 - **Say what you are about to change**: the file, and the items. Stay inside them, and show the result when you have written.
 - **A page is composed from the published library, in a file that is not a library file.** Never write a page into a library file. A case the showcase shows is placed as instances of its unit and never drawn as a new look.
-- **The library holds the core units, which are the ones the book names, and no other unit** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design). It draws no component for a unit that a stack provides on its own, and nothing of a pattern: no task pattern, no app page kind, no skeleton and no sample page (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design). So an app page kind is drawn as its units, and never as one instance.
+- **The library holds the core units, which are the ones the book names, and no other unit** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design). It draws no component for a unit that a stack provides on its own, and nothing of a pattern: no task pattern, no app page kind, no skeleton and no sample page (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library). So an app page kind is drawn as its units, and never as one instance.
 - **A suffix names where a unit is placed: `App`, `Layout`, `Page`, `Container` or `Widget`** (`RULE.SUPPORT.SURFACE.229` · MUST · skill:spn-surface/design). A component takes no such word, a composite is a component, and no block carries a letter for its layer before its name. The core composites are `DSDataTable`, `DSFilterBar`, `DSComparison` and `DSFeature`, and the core widget is `DSCardWidget`. A `RECORD_HOME` page with its `GROUPS` case has no core unit that places its two parts, so draw the two containers themselves; `DSListDetail` is the web stack's own unit and has no drawing.
 - **Never ask the developer to draw, rebind, remove or confirm anything in Figma.** A developer's hands are two: saving a named version before the connector's first change in a library file, and publishing a file. Nothing else is asked. When the library lacks something, the connector changes the library, as `refs/support/surface/delivery-library.md` states under "A developer's hands are two, and you change the library through the connector". Before a connector write, read its heading "The connector's facts". Name the developer's next step.
 
@@ -42,7 +42,7 @@ Its provenance is the foundation book's design library, names, and layout and co
 
 ## What the page is drawn from
 
-The design library holds one file for each layer of the design system that is drawn. The sixth layer, App, has no file of its own, and Core holds the choices of the theme. A page draws from what those files have published, and from nothing else. Each file follows the showcase's page model, so a unit is found by its name: a group of the sidebar is a page, a unit is a section on it, a version of the unit is a component of its set, and a case is an instance of a version named `cell · <key>`. A library cell is drawn by the plugin from its record, which a reader took from the running showcase (`RULE.SUPPORT.SURFACE.411` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.422` · MUST · skill:spn-surface/design).
+The design library holds one file for each layer of the design system that is drawn. The sixth layer, App, has no file of its own, and Core holds the choices of the theme. A page draws from what those files have published, and from nothing else. Each file follows the showcase's page model, so a unit is found by its name: a group of the sidebar is a page, a unit is a section on it, a version of the unit is a component of its set, and a case is an instance of a version named `cell · <key>`. A library cell is drawn by the plugin from its record, which a reader took from the running showcase (`RULE.SUPPORT.SURFACE.411` · MUST · skill:spn-surface/library) (`RULE.SUPPORT.SURFACE.422` · MUST · skill:spn-surface/library).
 
 | Layer | The file holds | SaaS Plane names its file | Its file key |
 | --- | --- | --- | --- |

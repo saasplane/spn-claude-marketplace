@@ -7,7 +7,7 @@ description: How a change reaches a running setup - the delivery path and the br
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
@@ -106,3 +106,5 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **A platform's repository runs its checks on the platform's own build runners** (`RULE.DEVEX.FUNCTION.104` · MUST · skill:spn-devex/deliver)
 - **spnutils and the plugin ship on their own trains, so Support 5.50.0 goes out first and plugins 0.89.0 after it** (`RULE.DEVEX.WORKSPACE.343` · MUST · skill:spn-devex/deliver)
 - **A bundle is stamped `X.Y.Z-dev.N` on develop, `X.Y.Z-rc.N` for each qa or uat round, and `X.Y.Z` at release, and the release is the candidate copied and never rebuilt** (`RULE.DEVEX.WORKSPACE.655` · MUST · skill:spn-devex/deliver)
+- **A pull request is previewed as a bundle, privately, and the preview goes with the request** (`RULE.DEVEX.WORKSPACE.659` · MUST · skill:spn-devex/deliver)
+- **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver)

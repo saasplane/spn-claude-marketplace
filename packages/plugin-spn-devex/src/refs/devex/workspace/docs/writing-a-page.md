@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "e05dc841"
+      "seen": "04cea948"
     }
   ]
 }
@@ -51,7 +51,7 @@
 
    Open the template and read its `spn:template` header before writing: each section's note says what goes there, `depth` says how much (lines, items or a block, and whether a figure), and a run says how many sections it needs. The write-time check reads the page against the same header and says, as advice and never a refusal, which section is missing, which run is short and which section is thin; act on each. Then open one real page of the same kind, which the header names under `exemplars`, and read how deep its sections go and how its subsections nest before you write your own.
 
-3. **Fill.** The masthead's three levels first (Title, Subtitle, Description). Then each section: its block by rule 549 (`blocks.md`, the table of which content takes which block), its figure by rule 548, its words by the voice. Every placeholder is filled and every section holds something, or the section is removed where the kind allows it. A section is never left with its heading and a placeholder.
+3. **Fill.** The masthead's three levels first (Title, Summary, Description). Then each section: its block by rule 549 (`blocks.md`, the table of which content takes which block), its figure by rule 548, its words by the voice. Every placeholder is filled and every section holds something, or the section is removed where the kind allows it. A section is never left with its heading and a placeholder.
 
 4. **Check.** `spn-devex docs page check <file>`: no placeholder, no empty section, no finding. Act on every hint too; a hint is the block or figure the page should have used. Where `docs page write` named an overview it leaves owed, rewrite that overview's sections from the construct page as it now reads, then `spn-devex docs page stamp <overview>`, in the same work and unasked (`RULE.DEVEX.WORKSPACE.581` · MUST · check:doc-check).
 

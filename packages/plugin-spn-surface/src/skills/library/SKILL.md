@@ -7,7 +7,7 @@ description: Change the design system's own Figma library, or set Figma up with 
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
@@ -15,7 +15,7 @@ description: Change the design system's own Figma library, or set Figma up with 
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
-      "seen": "210c0b6f"
+      "seen": "eb31b12b"
     }
   ]
 }
@@ -25,7 +25,7 @@ description: Change the design system's own Figma library, or set Figma up with 
 
 **Read `refs/devex/workspace/workstream.md` (spn-devex) before acting,** and `refs/support/surface/README.md` in this plugin, route 5. Every rule of the library is stated in `refs/support/surface/delivery-library.md`, under the heading each step line names.
 
-A page is a use case, composed from the published library in a file that is not a library file, and never put into a library file. Where a page needs a block or a value the library lacks, that is a change of the library, and this skill makes it, only through the Figma connector (`RULE.SUPPORT.SURFACE.027`). Never ask the developer to draw, rebind or confirm anything in Figma: a developer's hands are two, saving a named version before the connector's first change in a library file, and publishing a file.
+A page is a use case, composed from the published library in a file that is not a library file, and never put into a library file. Where a page needs a block or a value the library lacks, that is a change of the library, and this skill makes it, only through the Figma connector (`RULE.SUPPORT.SURFACE.027` · MUST · skill:spn-surface/library). Never ask the developer to draw, rebind or confirm anything in Figma: a developer's hands are two, saving a named version before the connector's first change in a library file, and publishing a file.
 
 ## The steps
 

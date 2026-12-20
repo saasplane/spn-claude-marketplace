@@ -13,7 +13,7 @@
 
 # Behaviors — Tests
 
-`For: DevOps / SRE · Quality engineer` · `Status: 🔮 PLANNING`
+`For: DevOps engineer · Quality engineer` · `Status: 🔮 PLANNING`
 
 [Tests](../../02-constructs/04-infra/07-tests.md) makes the promises below. A row says what somebody can do and what they see when they do it.
 

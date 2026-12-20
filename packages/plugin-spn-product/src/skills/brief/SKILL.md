@@ -7,7 +7,7 @@ description: Ideate stage - research a partner's industry lens by lens from name
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/02-purpose/",
@@ -38,11 +38,11 @@ description: Ideate stage - research a partner's industry lens by lens from name
 
 ## What the parts must hold
 
-- **A title, a description and a statement for the org and each product, in the owners' words** (`RULE.SUPPORT.PRODUCT.004`). Propose; never replace what the partner chose.
-- **A vision, the goals it hopes to reach and the outcomes a person would notice** (`RULE.SUPPORT.PRODUCT.005`).
-- **Brand, legal and contact facts read from the org's node in the estate, never retyped** (`RULE.SUPPORT.PRODUCT.006`).
-- **The industry, each audience and the job each comes to do** (`RULE.SUPPORT.PRODUCT.007`), and **the deciders seated per function in the organization model, by GitHub login** (`RULE.SUPPORT.PRODUCT.008`).
-- **A goal that is a bet naming its measures, their direction and a wrong-if, with a target where a number is held** (`RULE.SUPPORT.PRODUCT.020`), the measure by the word `refs/support/analytics/measures.md` gives it (`RULE.SUPPORT.PRODUCT.021`), in words a leader would use (`RULE.SUPPORT.PRODUCT.022`).
+- **A title, a description and a statement for the org and each product, in the owners' words** (`RULE.SUPPORT.PRODUCT.004` · MUST · skill:spn-product/brief). Propose; never replace what the partner chose.
+- **A vision, the goals it hopes to reach and the outcomes a person would notice** (`RULE.SUPPORT.PRODUCT.005` · MUST · skill:spn-product/brief).
+- **Brand, legal and contact facts read from the org's node in the estate, never retyped** (`RULE.SUPPORT.PRODUCT.006` · MUST · skill:spn-product/brief).
+- **The industry, each audience and the job each comes to do** (`RULE.SUPPORT.PRODUCT.007` · MUST · skill:spn-product/brief), and **the deciders seated per function in the organization model, by GitHub login** (`RULE.SUPPORT.PRODUCT.008` · MUST · skill:spn-product/brief).
+- **A goal that is a bet naming its measures, their direction and a wrong-if, with a target where a number is held** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief), the measure by the word `refs/support/analytics/measures.md` gives it (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief), in words a leader would use (`RULE.SUPPORT.PRODUCT.022` · GUIDE).
 
 ## Never
 
