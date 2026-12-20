@@ -15,7 +15,7 @@ DRAFT. For authors and agents only; a site never draws this note. -->
 
 The public marketplace that delivers the instruments of the SaaS Plane agent. **The foundation states; this repository delivers.** Every rule here restates a chapter of the foundation book and adds none of its own — so what is genuinely this repository's is not the rules but the machinery: the code that reads them, the events it runs on, and the shape each instrument takes.
 
-Read the three [Purpose](docs/01-purpose/README.md) pages for the whole story.
+Read the six [Purpose](docs/01-purpose/01-why.md) pages for the whole story, and [This repository](docs/01-purpose/README.md) for its scope.
 
 ## Problem
 
