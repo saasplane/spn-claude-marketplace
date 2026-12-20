@@ -37,7 +37,7 @@ This construct realizes the book's `01-devex/02-agent/04-plugins`.
 | a row | `cellsOf` | one behaviour: who does what, what they see, its kind, the tier that proves it, its status and when that was found |
 | the tier | `tier` | the rung a row is proven at; a run matches itself against this and leaves the other rungs alone |
 | the results file | — | what a test runner wrote about one run, read by behaviour id and by tier |
-| an action | `@SPAPIRouteCommand` | one published thing a caller can perform, found by its declaration rather than by a folder shape |
+| an action | `@route` | one published thing a caller can perform, found by its declaration rather than by a folder shape |
 | a hand-checked row | `MANUAL` | a row a person proves, which no run ever writes over |
 
 ## Model

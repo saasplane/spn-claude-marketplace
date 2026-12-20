@@ -21,5 +21,5 @@ Every row below is declared and none is claimed: a run writes the last two cells
 
 | Id | Who | Does | Sees | Type | Tier | Status | Updated at |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MKT.PLUGIN.21 | Web developer | reach the Surface rules without knowing the plugin exists | The manifest's description is matched against the work at hand, and what it names is loaded | POSITIVE | UNIT | PLANNED | — |
+| MKT.PLUGIN.21 | Web Developer | reach the Surface rules without knowing the plugin exists | The manifest's description is matched against the work at hand, and what it names is loaded | POSITIVE | UNIT | PLANNED | — |
 | MKT.PLUGIN.22 | Architect | tell what is published from what somebody is working on | The version names the released bytes, and the manifest reads the number of the first release until one is cut | POSITIVE | UNIT | PLANNED | — |
