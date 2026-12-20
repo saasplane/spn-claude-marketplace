@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/",
-      "seen": "32a40582"
+      "seen": "9059e774"
     }
   ]
 }
@@ -124,6 +124,19 @@ Every entity, every module, every stack gets the same families. Spell a capabili
 There is no `bulk` verb — write a many-read as the plural of its read level. `getAll` is unbounded, and that is a commitment: reach for it only for a closed reference set the platform itself controls, and use `search` — which can page — for anything a tenant can grow. Search comes in twins — state rows for permission-gated admin listings, info rows for authenticated pickers. Return the canonical read shape from a mutation, the same state a fresh read would return.
 
 The commands behind these families are a **closed set of reusable primitives** — the empty command, single get, bulk get, key lookup, active toggle, the boolean result. Reuse a primitive before you define a bespoke command; a bespoke command for "get by id" is a defect you are introducing, not a style choice.
+
+### The generated client — one entry for each module
+
+**A generated client has one entry for each module, and each operation in it is named by its contract method** (`RULE.SUPPORT.APPS.314` · MUST · skill:spn-apps/implement). A caller reaches `searchRoles` in the IAM module's entry and `getCountry` in the master-data module's, never a name that carries the module twice.
+
+- The module is the operation's tag in the OpenAPI document. An operation with no tag, a route the framework serves, is grouped under an entry of its own.
+- The name is the method's name in the stack's own naming style. The module's code leaves the name, because the entry already says it.
+- Names are unique within a module, and codegen refuses a duplicate, naming both operations. The same name in two modules is fine: each module is its own entry.
+- The document is never changed for the client's sake. The operation id stays `<code>_<method>` (`iam_searchRoles`), which keeps it unique across the merged document, and the client reads the module from the tag.
+- A generated client is deterministic: the same document gives the same entries.
+- A state, a command or an enum the contract names is written once in the document under the name the contract gives it, and every use refers to it, so a client carries each by that name and its types come from the contract. A schema that reads differently going in and coming out is written once for each, and the input form takes `Input` after its name. Two contracts that publish one name for two different shapes are refused, naming both.
+
+`providers/ts/11-generation.md` shows how the TypeScript stack renders each entry.
 
 ### Enums, permission codes and error codes are contract constants
 

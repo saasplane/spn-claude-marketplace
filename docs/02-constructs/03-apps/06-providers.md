@@ -4,7 +4,7 @@
   "variant": "construct",
   "title": "Providers",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
-  "status": "PLANNING",
+  "status": "IMPLEMENTING",
   "dependsOn": ["provider-set", "stack-skills", "stack-checks"],
   "description": "The one folder where a language may be named at all.",
   "summary": "Providers is the one folder in this plugin allowed to name a language, holding everything that varies with the language a project is written in, one folder per stack.",
@@ -14,7 +14,7 @@
 
 # Providers
 
-`For: Architect · Backend developer` · `Status: 🔮 PLANNING`
+`For: Architect · Backend developer` · `Status: 🚧 IMPLEMENTING`
 
 Providers is the one folder in this plugin allowed to name a language, holding everything that varies with the language a project is written in, one folder per stack. Read this page before you add a second stack, or when you want to know why adding one means adding a folder rather than editing a gate. It explains why this domain's provider always carries both halves, and how a skill and a gate each reach into it.
 

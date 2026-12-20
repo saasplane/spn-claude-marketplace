@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <title>Scripts</title>
 <!-- spn:doc
-{"id":"stack-checks","variant":"construct","title":"Scripts","lenses":["SERVER_DEV","WEB_DEV"],"status":"PLANNING","dependsOn":["apps-hooks","checks"],"description":"Every file this plugin runs, sorted by what calls it and what stack it serves.","summary":"Scripts holds everything this plugin executes, divided by what calls each file — the wiring, the gate the wiring asks, the tools a person or agent runs by typing their path, and the libraries the others read.","keywords":["gate","subject","dispatcher","register","action","coverage"]}
+{"id":"stack-checks","variant":"construct","title":"Scripts","lenses":["SERVER_DEV","WEB_DEV"],"status":"IMPLEMENTING","dependsOn":["apps-hooks","checks"],"description":"Every file this plugin runs, sorted by what calls it and what stack it serves.","summary":"Scripts holds everything this plugin executes, divided by what calls each file — the wiring, the gate the wiring asks, the tools a person or agent runs by typing their path, and the libraries the others read.","keywords":["gate","subject","dispatcher","register","action","coverage"]}
 -->
 <!-- Produced by `docs.ts page` from the seat file. Never edit this page: edit the seat file and produce it again. -->
 <link rel="stylesheet" href="https://saasplane.github.io/spn-claude-marketplace/assets/docs/1.17.6/docs-language.css" integrity="sha384-xIw5L/RfpVKrPhSyfPvdYyPA0BwCPMBWU75DnZK51/WZd0nu73vhL4sps3hMxGya" crossorigin="anonymous">
@@ -13,7 +13,7 @@
 <div class="sds-wrap">
 <header class="sds-masthead">
   <!-- Rendered from the spn:doc block by `docs.ts page`. Never typed: a header that disagreed with its block is what this removes. -->
-  <div class="sds-eyebrow"><span class="sds-line1"><a href="../../concept-overview.html">SaaS Plane</a> &middot; <a href="../apps-overview.html">Claude Marketplace</a> &middot; Scripts</span><span class="sds-line"><span class="sds-label">Type:</span> <span class="sds-badge sds-type">Construct</span><span class="sds-separator">|</span><span class="sds-label">For:</span> <span class="sds-audience"><span class="sds-badge sds-lens">Backend developer</span><span class="sds-badge sds-lens">Web developer</span></span><span class="sds-state"><span class="sds-label">Status:</span> <span class="sds-badge sds-status sds-planning">&#x1F52E; PLANNING</span></span></span></div>
+  <div class="sds-eyebrow"><span class="sds-line1"><a href="../../concept-overview.html">SaaS Plane</a> &middot; <a href="../apps-overview.html">Claude Marketplace</a> &middot; Scripts</span><span class="sds-line"><span class="sds-label">Type:</span> <span class="sds-badge sds-type">Construct</span><span class="sds-separator">|</span><span class="sds-label">For:</span> <span class="sds-audience"><span class="sds-badge sds-lens">Backend developer</span><span class="sds-badge sds-lens">Web developer</span></span><span class="sds-state"><span class="sds-label">Status:</span> <span class="sds-badge sds-status sds-implementing">&#x1F6A7; IMPLEMENTING</span></span></span></div>
   <h1>Scripts</h1>
   <p class="sds-subtitle">Every file this plugin runs, sorted by what calls it and what stack it serves.</p>
   <p class="sds-standfirst">Scripts holds everything this plugin executes, divided by what calls each file — the wiring, the gate the wiring asks, the tools a person or agent runs by typing their path, and the libraries the others read. Read this page before you add a script here, or when you want to know which file runs a given command. It explains how the gate resolves a write to the declared stack without naming one, and what the commands over this domain's own registers do.</p>
@@ -41,7 +41,7 @@
       <tr><td><strong>a row</strong></td><td><code>cellsOf</code></td><td>one behaviour: who does what, what they see, its kind, the tier that proves it, its status and when that was found</td></tr>
       <tr><td><strong>the tier</strong></td><td><code>tier</code></td><td>the rung a row is proven at; a run matches itself against this and leaves the other rungs alone</td></tr>
       <tr><td><strong>the results file</strong></td><td></td><td>what a test runner wrote about one run, read by behaviour id and by tier</td></tr>
-      <tr><td><strong>an action</strong></td><td><code>@SPAPIRouteCommand</code></td><td>one published thing a caller can perform, found by its declaration rather than by a folder shape</td></tr>
+      <tr><td><strong>an action</strong></td><td><code>@route</code></td><td>one published thing a caller can perform, found by its declaration rather than by a folder shape</td></tr>
       <tr><td><strong>a hand-checked row</strong></td><td><code>MANUAL</code></td><td>a row a person proves, which no run ever writes over</td></tr>
     </tbody>
   </table></div>

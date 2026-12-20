@@ -7,7 +7,7 @@ description: Prove SaaS Plane TS work is sound by running gates. Use when the as
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "21f019f6"
+      "seen": "bd119954"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
@@ -72,9 +72,9 @@ No running stack required. Run the cheapest gate first, so a failure stops the r
 | --- | --- |
 | `SUPPORT_*` · `MODULE_SERVER` | validator + barrel freshness, `validate`, build, check, unit tests |
 | `MODULE_WEB` | barrel freshness, `validate`, build, check, unit tests — journeys belong to the app that mounts it |
+| `CLIENT_API` | regenerate from the emitted OpenAPI document (`spnutils apps codegen api-client`) and diff — **a diff is the finding**, never a fix-up |
 | `APP_SERVER` | the above, plus migrations applying cleanly and the integration suite |
 | `APP_WEB` | the above, plus the production build; journeys run in `app` mode |
-| `CLIENT_API` | regenerate from the emitted OpenAPI document (`spnutils apps codegen api-client`) and diff — **a diff is the finding**, never a fix-up |
 | `APP_UTILITY` | build, check, tests |
 
 Report per gate: the command run and its **actual output**. Report the test count, not just the color — a suite that silently stopped collecting is green. **Never report a gate you did not run**, and never infer one gate from another: a passing build says nothing about kind conformance.

@@ -4,7 +4,7 @@
   "variant": "construct",
   "title": "Hooks",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
-  "status": "PLANNING",
+  "status": "IMPLEMENTING",
   "dependsOn": ["plugin-set"],
   "description": "A hook is how a rule gets asked again, every single time, instead of trusted from memory.",
   "summary": "A hook is code a plugin wires to a moment a session offers, so the runtime calls it and the rule is asked again on every single call.",
@@ -14,7 +14,7 @@
 
 # Hooks
 
-`For: Architect · Backend developer` · `Status: 🔮 PLANNING`
+`For: Architect · Backend developer` · `Status: 🚧 IMPLEMENTING`
 
 A hook is code a plugin wires to a moment a session offers, so the runtime calls it and the rule is asked again on every single call. Read this page to learn the whole frame a hook works inside: the file that declares the wiring, the moments a session offers, and the shape a hook is handed and hands back. The last section states the two promises every hook keeps.
 

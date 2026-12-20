@@ -1,3 +1,32 @@
 {
-  "categories": []
+  "categories": [
+    {
+      "code": "DEVEX",
+      "slug": "devex",
+      "status": "PUBLISHED",
+      "label": "DevEx",
+      "description": "The Devex domain — the plugin every repository loads: its hooks, agents, skills, scripts and references, and the tests that prove them."
+    },
+    {
+      "code": "SURFACE",
+      "slug": "surface",
+      "status": "PUBLISHED",
+      "label": "Surface",
+      "description": "The Surface domain — the plugin for what a person sees and touches: the Figma guard, the design skill and the surface references."
+    },
+    {
+      "code": "APPS",
+      "slug": "apps",
+      "status": "PUBLISHED",
+      "label": "Apps",
+      "description": "The Apps domain — the plugin for the apps world made concrete for TypeScript: its write-time guards, scripts, skills and providers."
+    },
+    {
+      "code": "INFRA",
+      "slug": "infra",
+      "status": "PUBLISHED",
+      "label": "Infra",
+      "description": "The Infra domain — the plugin every estate repository loads: the guard over estate files, and the skills that change an estate."
+    }
+  ]
 }

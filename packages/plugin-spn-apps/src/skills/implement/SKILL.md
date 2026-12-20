@@ -7,7 +7,7 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "21f019f6"
+      "seen": "bd119954"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
@@ -60,7 +60,7 @@ The platform's capabilities are wired onto by **reading the installed contract s
 
 - **contract step** — read sibling contracts of the owning module for state/command shape prior-art before adding new ones. Those are the `node_modules/@saasplane/module-server-<mod>-ts` contract exports, or the module's `src/contract/` when working inside the platform repo.
 - **service step** — read the **contract services** of every module you must call (interfaces, commands/states, permission codes, queue topics). In-process contract calls for installed modules; the API client for remote ones. Never wire onto a method you have not read.
-- **ui step** — read the API client's surface for the services the UI consumes, and the UI module package's (`MODULE_WEB`) exports for plug-in points.
+- **ui step** — read the API client's entry for each module whose services the UI consumes (`@saasplane/client-<x>-api-ts/<code>`), and the UI module package's (`MODULE_WEB`) exports for plug-in points.
 
 Scope reads to what the step needs — the inventory tells you which packages exist; open only the relevant ones.
 
@@ -377,3 +377,4 @@ Three more that decide whether a symbol appears at all:
 - **A command is published the way a route is, and its compatibility is read from `cli/commands.json`** (`RULE.SUPPORT.APPS.311` · MUST · skill:spn-apps/implement)
 - **A module draws a link to a page only by asking the app's rows for its address, and draws none when the app does not list the page** (`RULE.SUPPORT.APPS.312` · MUST · skill:spn-apps/implement)
 - **An app gives each mount the module's setup as data, written beside the base, and the module reads its own setup through a hook it exports** (`RULE.SUPPORT.APPS.313` · MUST · skill:spn-apps/implement)
+- **A generated client has one entry for each module, and each operation in it is named by its contract method** (`RULE.SUPPORT.APPS.314` · MUST · skill:spn-apps/implement)

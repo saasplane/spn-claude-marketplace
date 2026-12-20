@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/01-shape.md",
-      "seen": "fcadb92e"
+      "seen": "59376e1a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-analytics/01-shape/",
@@ -70,6 +70,6 @@ A **block** is analytics data that one design-system unit draws, and its kind sa
 
 ## Where it stops
 
-No analytics module exists in 042: everything here is a contract shape, and a module's counts of now already work without one. The Analytics platform module is planned beside Search, and neither is built.
+No Analytics module (ANL) exists in 042: everything here is a contract shape, and a module's counts of now already work without one. The Analytics module (ANL) is planned beside Search, and neither is built.
 
 It does not say what a record's change reports (`events.md`), what may be counted about a person (`consent.md`) nor which measures exist (`measures.md`).

@@ -4,7 +4,7 @@
   "variant": "construct",
   "title": "Skills",
   "lenses": ["ARCHITECT", "LEAD"],
-  "status": "PLANNING",
+  "status": "IMPLEMENTING",
   "dependsOn": ["plugin-set"],
   "description": "A skill only loads when the work in front of you actually matches it.",
   "summary": "A skill is a named unit of work a session can be asked for — a folder holding a description that is matched against the work at hand, and the instructions that load only once that description matches.",
@@ -14,7 +14,7 @@
 
 # Skills
 
-`For: Architect · Engineering leader` · `Status: 🔮 PLANNING`
+`For: Architect · Engineering leader` · `Status: 🚧 IMPLEMENTING`
 
 A skill is a named unit of work a session can be asked for — a folder holding a description that is matched against the work at hand, and the instructions that load only once that description matches. Read this page before you write a new skill, or when you want to know why one did not fire. It explains what a skill's description must do, and the rule that a skill carries steps and never a rule of its own.
 

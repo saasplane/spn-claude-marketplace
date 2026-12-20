@@ -7,7 +7,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "21f019f6"
+      "seen": "bd119954"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
@@ -36,7 +36,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
       "section": "The selective loop — what runs while work is under way",
-      "seen": "ff61b1eb"
+      "seen": "a0eec55c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/13-tests.md",
@@ -61,7 +61,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
       "section": "When a whole tier runs",
-      "seen": "f4f652fa"
+      "seen": "3d482850"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/README.md",
-      "seen": "10f7803b"
+      "seen": "6487855c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/",
@@ -152,7 +152,7 @@ None of this is speculative. If you have never heard of `@saasplane/module-serve
 Two more modules are planned beside the seven, and neither is built yet. Do not adopt or promise either: a platform that needs a search box or a trend today uses the owning module's own list and live count.
 
 - **Search** will let a person, or an agent on the same terms, find records across every module they may read from one place, with an administrator tuning which kinds of record are indexed. It keeps no engine of its own: it reads through the estate's search family and never returns a record its reader may not read.
-- **Analytics** will keep the history of what happened in every module, on dashboards a module ships and a person saves. It answers how many and how much over time, where Search answers which records; a live figure stays with its owner and its owner's gate. It reads the warehouse through the analytics domain's seam, never holds a field classed PII, PHI or RESTRICTED, and never shows a cell from fewer than 5 records above an organization.
+- **The Analytics module (ANL)** will keep the history of what happened in every module, on dashboards a module ships and a person saves. It answers how many and how much over time, where Search answers which records; a live figure stays with its owner and its owner's gate. It reads the warehouse through the analytics domain's seam, never holds a field classed PII, PHI or RESTRICTED, and never shows a cell from fewer than 5 records above an organization.
 
 ## What this does not cover
 

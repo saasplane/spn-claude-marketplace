@@ -4,7 +4,7 @@
   "variant": "construct",
   "title": "Scripts",
   "lenses": ["SERVER_DEV", "WEB_DEV"],
-  "status": "PLANNING",
+  "status": "IMPLEMENTING",
   "dependsOn": ["apps-hooks", "checks"],
   "description": "Every file this plugin runs, sorted by what calls it and what stack it serves.",
   "summary": "Scripts holds everything this plugin executes, divided by what calls each file — the wiring, the gate the wiring asks, the tools a person or agent runs by typing their path, and the libraries the others read.",
@@ -14,7 +14,7 @@
 
 # Scripts
 
-`For: Backend developer · Web developer` · `Status: 🔮 PLANNING`
+`For: Backend developer · Web developer` · `Status: 🚧 IMPLEMENTING`
 
 Scripts holds everything this plugin executes, divided by what calls each file — the wiring, the gate the wiring asks, the tools a person or agent runs by typing their path, and the libraries the others read. Read this page before you add a script here, or when you want to know which file runs a given command. It explains how the gate resolves a write to the declared stack without naming one, and what the commands over this domain's own registers do.
 

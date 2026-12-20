@@ -24,6 +24,10 @@ By the end of this you have the plugins your repository declares, installed, cur
 
 Everything below is a terminal command.
 
+## Overview
+
+The guide runs in four parts: know which source you install from, register the marketplace once, install the plugins the repository declares, and then prove the result with a clean reset and a verify. You finish with a live session whose plugins you have read back from the command line rather than assumed.
+
 ## Before you start
 
 Run the `claude plugin` commands **from the workspace root**, because the install is recorded against the directory you ran it in.
@@ -31,6 +35,8 @@ Run the `claude plugin` commands **from the workspace root**, because the instal
 ## Step 1 — Install source — know which source you are installing from
 
 A marketplace is either a folder on your machine or a repository you fetch, and which one you have decides almost everything that follows.
+
+### Read your source
 
 | Source | You are a | What installs |
 | --- | --- | --- |
@@ -54,6 +60,8 @@ claude plugin marketplace list
 ## Step 2 — Marketplace — register the marketplace, once
 
 A marketplace is registered before any plugin in it can be installed. **`spnutils workspace init` does this for you** as part of minting a workspace, writing the entry into the workspace's `.claude/settings.local.json`. That is the path to prefer, because it also writes the permission tiers and the plugin union in the same pass.
+
+### Register by hand
 
 Registering by hand is the same act, one level lower:
 
@@ -189,3 +197,7 @@ Every one of these has cost somebody a day, so they are worth reading before you
 **The scope defaults to `user`.** An uninstall without `--scope project` reports success against a scope holding nothing, and the project install it was meant to clear is still there. Pass `--scope project` to the uninstall as well as the install.
 
 **The cache path carries a version.** The installed path ends in the version, and an uninstalled version can survive beside the live one carrying an orphan marker. Never type a cache path with a version in it; ask the CLI which directory is live.
+
+## Where to go next
+
+Once the plugins are installed and proven, [Run the Suites](../prove/02-run-the-hooks-tests.md) shows how to run the suites that prove the plugins themselves. The [guides home](../home.md) lists every guide here.

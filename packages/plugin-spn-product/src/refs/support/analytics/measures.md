@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/05-measures.md",
-      "seen": "28a43904"
+      "seen": "1e3a9e42"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-analytics/05-measures/",
@@ -35,7 +35,7 @@ Read this before you write a goal, a lens file or a report. Teams use words like
 
 **A measure's catalogue entry states its unit, its direction and how it is counted** (`RULE.SUPPORT.ANALYTICS.021` · MUST). Two units are never added: every figure in a metric's column shares one unit, and rows held in different currencies are split by currency or converted to one reporting currency before they are counted.
 
-**A measure whose source has not landed reads not measured yet and raises no card, as `RULE.DEVEX.FUNCTION.110` says** (`RULE.SUPPORT.ANALYTICS.022` · MUST). No analytics module exists in 042, so a measure whose numbers wait for one reads not measured yet too; the module is planned, not built.
+**A measure whose source has not landed reads not measured yet and raises no card, as `RULE.DEVEX.FUNCTION.110` says** (`RULE.SUPPORT.ANALYTICS.022` · MUST). No Analytics module (ANL) exists in 042, so a measure whose numbers wait for one reads not measured yet too; the module is planned, not built.
 
 **A target lives in goals, as `RULE.SUPPORT.PRODUCT.021` says, and never in a measure's definition** (`RULE.SUPPORT.ANALYTICS.023` · MUST).
 

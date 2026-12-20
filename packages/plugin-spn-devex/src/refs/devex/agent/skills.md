@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "21f019f6"
+      "seen": "bd119954"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
@@ -47,6 +47,18 @@ packages/plugin-spn-infra/src/skills/implement/     →  INFRA_IMPLEMENT
 **The folder name stays bare.** A plugin shipping into a shared vocabulary needs the prefix so nothing collides and so every value says who answers for it, but writing the prefix into the folder too would put one fact in two places, and the copy is the one that drifts.
 
 **So conformance here is a three-way check: the folder, the value derived from it, and the plugin that ships it must agree.** A value with no folder, or a folder with no value, is a defect a listing finds. The prefix names the owning domain, never a stage.
+
+**The rule is wider than skills. Where an enum names something on disk, the two agree exactly.**
+
+| Enum | Names |
+| --- | --- |
+| `SPDevExAgentLensType` | one lens file per value |
+| `SPDevExAgentSkillType` | one skill folder per value: the folder bare, the value starting with the plugin's domain |
+| `SPDocTemplateType` | the templates the `report` skill covers: one skill taking a template argument, never one skill per template (`RULE.DEVEX.AGENT.071`) |
+| `SPAppsKindType` | one scaffold per value |
+| `SPDevExDocSeatType` · `SPAppsSymbolGroupType` · `SPAppsTestTierType` | the folders those values name |
+
+**Every template is realized by a skill.** The skill owns the sections, the page and, for the derived reports, the sources it must read first. Mechanics that need determinism are scripts or commands, and the skill reads their output rather than reasoning about it.
 
 ## The mappings are many-to-one
 

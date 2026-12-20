@@ -46,7 +46,10 @@
   "pages": null,
   "categories": null,
   "picks": {
-    "featured": [],
+    "featured": [
+      "INSTALL_THE_PLUGINS",
+      "RUN_THE_HOOKS_TESTS"
+    ],
     "popular": []
   }
 }

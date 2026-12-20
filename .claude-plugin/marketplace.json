@@ -16,7 +16,7 @@
     {
       "name": "spn-product",
       "source": "./packages/plugin-spn-product/src",
-      "description": "SaaS Plane product domain \u2014 what a product is, written before any code, stack-agnostic. Three skills in the Ideate stage: brief (researches a partner's industry lens by lens from named, dated sources into the purpose part), shape (writes a product's purpose, people, domains, journeys, requirements and goals in the workspace repository) and review (reads the shape back against the book before Build takes the approved pages). The Product refs and the few Analytics refs a goal's measure leans on. No commands and no hooks: the docs tooling stays spn-devex's.",
+      "description": "SaaS Plane product domain \u2014 what a product is, written before any code, stack-agnostic. Three skills in the Ideate stage: brief (researches a partner's industry lens by lens from named, dated sources into the purpose part), shape (writes a product's purpose, people, domains, journeys, requirements and goals in the workspace repository) and review (reads the shape back against the book before Build takes the approved pages). The Product refs and the Analytics references a goal's measure leans on: how a product counts what happens in it, for the people using it every day and for the team after each change ships. No commands and no hooks: the docs tooling stays spn-devex's.",
       "author": {
         "name": "SaaS Plane"
       }
