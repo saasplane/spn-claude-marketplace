@@ -1,7 +1,7 @@
 <!-- spn:restates
 {
   "docs": [
-    { "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md", "section": "Evolution — the change classification", "seen": "1a43822e" }
+    { "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md", "section": "Evolution — the change classification", "seen": "6cae03ca" }
   ],
   "decisions": []
 }
@@ -148,7 +148,7 @@ A method with a public route says so in its own JSDoc with one tag, `@route METH
 
 ### The contract package, and the pure contract
 
-A module's contract is a package of its own (`RULE.SUPPORT.APPS.304` · MUST · skill:spn-apps/implement): `module-contract-<code>-ts`, kind `MODULE_UNIVERSAL`, with `src/contract/` (`constants.ts`, `states/`, `services/`, and the produced `methods/` and `validators/`) and `openapi/openapi.json` beside the barrel. Scaffold it with `spnutils apps scaffold kind module-universal -c <CODE>`. The server half and the web half import it, and `module-server-<code>-ts` stops holding `src/contract/`; a web module still takes its types from the generated API client.
+A module's contract is a package of its own (`RULE.SUPPORT.APPS.304` · MUST · skill:spn-apps/implement): `module-contract-<code>-ts`, kind `CONTRACT` (the one contract kind, DEC.SUPPORT.APPS.285: `support-contract{-usecase}-ts` for Support's own or a shared contract, whose `config.code` is `null` and which carries no `@route`), with `src/contract/` (`constants.ts`, `states/`, `services/`, and the produced `methods/` and `validators/`), `openapi/openapi.json` and, where a method carries `@cli`, `cli/commands.json` beside the barrel. It holds no function and imports only `CONTRACT` packages, with no cycle. Scaffold it with `spnutils apps scaffold kind contract -c <CODE>`. The server half and the web half import it, and `module-server-<code>-ts` stops holding `src/contract/`; a web module still takes its types from the generated API client.
 
 **The contract holds no function** (`RULE.SUPPORT.APPS.305` · MUST · skill:spn-apps/implement): data and types only, with no `utils/`, and it imports nothing but `support-contract-ts`. A helper, a mapper or a queue-name builder lives in the app layer or in a support package (a Support function in `support-ts`).
 
@@ -161,7 +161,7 @@ To move an existing module: create the package; move `constants.ts`, `states/` a
 Ask **one question first: is this surface published?** — released as a package, or deployed where another team can call it.
 
 - **Draft** (never released, never deployed to a shared setup): rename, retype, restructure, delete — freely, and keep iterating until the shape is right. A long-lived branch is still a draft; publication is release, not merge. This is where design belongs, and hard iteration here is what makes the published shape worth committing to.
-- **Published**: the classification applies in full. Additive ships in place — a new optional field, a new state or method, a new enum value or error code, *loosened* validation. Breaking stops the work and reroutes through the `ideate` skill for a version and migration path. Breaking means removing/renaming/retyping a field, *tightening* validation, or flipping optional to required. It also means removing or reusing an enum value, permission code or error code, and changing an error's category.
+- **Published**: the classification applies in full. Additive ships in place — a new optional field, a new state or method, a new enum value or error code, *loosened* validation. Breaking stops the work and reroutes through the `ideate` skill for a version and migration path. Breaking means removing/renaming/retyping a field, *tightening* validation, or flipping optional to required. It also means removing or reusing an enum value, permission code or error code, and changing an error's category. A command in `cli/commands.json` follows the same split: a new optional option is additive, and removing or renaming a command, an option, an option's value or a positional is breaking, because a script or an agent's permission rule names it.
 
 Two traps: a field is published even when **no known consumer calls it** — publishing puts the surface outside the estate's knowledge, so "nothing imports it" is not evidence. And the dangerous class is the **semantic** change — same shape, moved meaning — which no diff catches. A meaning that must change gets a **new name**, with the old one `@deprecated`, never a quiet rewrite.
 

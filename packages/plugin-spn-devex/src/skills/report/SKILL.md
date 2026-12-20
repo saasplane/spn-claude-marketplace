@@ -11,7 +11,7 @@ description: Write one of the five reports on a repository — coverage (how muc
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-      "seen": "b5fb637a"
+      "seen": "060eb370"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -74,7 +74,7 @@ The block names the type with one `SPDevExDocReportType` value: `COVERAGE` · `T
 
 ## Where it lands, and how it is handed over
 
-**A report is written in the workspace, never in the repository it is about.** Its pages sit in the workspace repo under `docs/05-reports/`: `01-products/<product>/overview.md` and `01-products/<product>/<function>.md` and `02-teams/<team>.md` (DASHBOARD pages), and `03-repos/<repo>/<family>.md` (REPORT pages: `coverage`, `tests`, `audit`, `code`, `docs`). Words and blocks only: **a page never holds a number, a unit or a band.** A block names a source (`DVX.*`, or a product module's code) and a query, and the docs build fills the number from the run lines. No repository keeps its own `content/reports/` or private reports site. A report kept because the moment mattered is a new page of its own and is never overwritten. A report may link into `public/`, and no public page links into a report (RULE.DEVEX.WORKSPACE.555, .556).
+**A report is written in the workspace, never in the repository it is about.** Its pages sit in the workspace repo under `docs/05-reports/`: `01-products/<product>/overview.md` (a PRODUCT dashboard), `02-teams/<team>.md` (a TEAM dashboard), `03-repos/<repo>/overview.md` (a REPO dashboard, its five reports each opening its page) and `05-functions/<function>.md` (a FUNCTION dashboard, one for each function whose groups hold measures), all DASHBOARD pages, and `03-repos/<repo>/<family>.md` (REPORT pages: `coverage`, `tests`, `audit`, `code`, `docs`); `04-measures.md` is a dashboard with no type, the measures every page reads by product and by function. Words and blocks only: **a page never holds a number, a unit or a band.** A block names a source (`DVX.*`, or a product module's code) and a query, and the docs build fills the number from the run lines. No repository keeps its own `content/reports/` or private reports site. A report kept because the moment mattered is a new page of its own and is never overwritten. A report may link into `public/`, and no public page links into a report (RULE.DEVEX.WORKSPACE.555, .556).
 
 **Write it as an analytics page** (`RULE.DEVEX.WORKSPACE.641` · MUST · skill:spn-devex/report). Before you write a report or a dashboard page, read the rule in `05-pages.md` § How a report looks, and where it goes, and the stat's fields in the components chapter. Each figure stands in a widget on an arrange. A stat names its total as `targetMetricCode` and draws it as `SHARE`, *3 / 40* and a bar, never as a gap, shows `changeDisplay` against `PREVIOUS_PERIOD` and the runs as a sparkline. A ranking of packages is an inline `STATS` list, worst first, a split by state is one stacked bar, and a figure with no reading gives its `emptyText`.
 

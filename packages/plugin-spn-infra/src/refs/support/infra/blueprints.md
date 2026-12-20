@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/03-blueprints/",
-      "seen": "1ecc7167"
+      "seen": "e4ce0514"
     }
   ]
 }

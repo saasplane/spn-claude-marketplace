@@ -7,11 +7,11 @@
     },
     {
       "path": "spn-foundation/docs/registers/conformance.md",
-      "seen": "9f0ed40d"
+      "seen": "77da5c55"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
-      "seen": "208f7662"
+      "seen": "754ee1ea"
     }
   ]
 }
@@ -61,8 +61,8 @@ A contract is a chain of six constructs: **Contract** → **Services** → **Met
 
 ## Evolution and versioning
 
-- **Additive by default.** New optional command fields, new state fields, new enum values, new events, new methods — an additive change must not break any existing consumer.
-- **Breaking** = removing/renaming a field, changing a type, changing the meaning of a published field or code, tightening validation on an existing command field.
+- **Additive by default.** New optional command fields, new state fields, new enum values, new events, new methods, a new optional option on a command in `cli/commands.json` — an additive change must not break any existing consumer.
+- **Breaking** = removing or renaming a command, option, option value or positional in `cli/commands.json` (`RULE.SUPPORT.APPS.311` · MUST · skill:spn-apps/implement), removing/renaming a field, changing a type, changing the meaning of a published field or code, tightening validation on an existing command field.
 - Treat a breaking change as a **planned, versioned event**: announced ahead, shipped alongside the old version, documented with a migration path, removed only after consumers move. Semantic versioning governs every contract artifact; compatibility is enforced in CI, not remembered.
 
 ## The generation chain

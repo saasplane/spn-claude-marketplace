@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/04-documents/",
-      "seen": "e614236d"
+      "seen": "5dc4d67c"
     }
   ]
 }
@@ -25,6 +25,8 @@
 **The key's first segment is the access class**, and everything after the first slash is this module's business. **Only the two roots are the foundation's.**
 
 **A key is derived, never authored, and carries no application segment.** A key somebody typed is a key that will disagree with the record it names.
+
+**The store is the platform's default store, `app`, and Documents is a module in it like any other.** Its files sit under `{root}/doc/…`, written and read with the app's credentials, and the `public/` root is served through the store host. A module reading or writing a file never names the store it is in.
 
 **A file's class is stamped when the record is created and never changes.** Re-classifying a stored file would move it, and a moved file is one every existing reference stops finding.
 

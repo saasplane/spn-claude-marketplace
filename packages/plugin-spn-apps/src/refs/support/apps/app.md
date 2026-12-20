@@ -3,16 +3,16 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/03-apps/05-app.md",
-      "seen": "87be2997"
+      "seen": "f2cfc434"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/05-app/",
-      "seen": "9532f02a"
+      "seen": "91483b5a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/03-entry/01-pages.md",
       "section": "The address of a screen",
-      "seen": "d095f950"
+      "seen": "029d68ac"
     }
   ]
 }
@@ -150,7 +150,6 @@ What a runtime manager also answers:
 | `getQueueListeners` | queue consumers | queue entry start |
 | `getTransactionHandlers` | the handlers the module registers for every transaction the framework closes; an empty list for none | boot phase 2, once; the framework calls each handler before every commit |
 | `getTransactionCollectHandlers` | the collect handlers the module registers for every transaction the framework closes; required, and an empty list for none | boot phase 2, once; the framework runs each one after the transaction's handlers before every commit |
-| `getContractSchemas` | validator namespaces published as named OpenAPI schemas | before HTTP entry start |
 | `getOpenAPIDocument` | the OpenAPI document its contract package carries (`./openapi.json`), which Support merges for the mounted modules and serves at `/docs/json` | before HTTP entry start |
 
 What a remote manager also answers, which is one thing:
@@ -200,6 +199,8 @@ Modules come in two flavors, distinguished by ownership and schema, never by API
 | App-owned module | the application itself | `product` schema |
 
 One app-owned module is the platform's product module, which declares the pools, categories and apps the platform sells.
+
+**An app-owned module's contract is still a package of its own, and only its halves live in the app** (`RULE.SUPPORT.APPS.307` · MUST · skill:spn-apps/implement). The server half moves to a `module-server-<code>-ts` package when a second app mounts it, and the web half to a `module-web-<code>-ts` package when a second app shows its pages; boot and pages that have no contract stay in the app. `spnutils apps promote <app>/<module> --half server|web` moves one half and keeps every name.
 
 ## The commands a node answers, derived rather than listed
 
@@ -262,7 +263,7 @@ Release a change and every node's output goes one of three ways, decided by its 
 | `APP_WEB` | a deployed static bundle behind declared entries |
 | `APP_UTILITY` | published and installed, never deployed |
 
-**Delivery follows the dependency direction**: toolchain, then support, then modules, then the clients regenerated from what those services publish, then the applications that compose them. Invert that order and an application ships against a package that does not exist yet. **A task mode runs before a serving mode**, so migrations complete before any entry accepts traffic. **A client is downstream of its service by construction** and cannot be released first. And **a module living inside an application ships inside its host** — it has no delivery of its own.
+**Delivery follows the dependency direction**: toolchain, then the contracts (a contract publishes before anything that imports it), then support (universal first, then server and web), then modules, then the clients regenerated from what those services publish, then the applications that compose them. Invert that order and an application ships against a package that does not exist yet. **A task mode runs before a serving mode**, so migrations complete before any entry accepts traffic. **A client is downstream of its service by construction** and cannot be released first. And **a module living inside an application ships inside its host** — it has no delivery of its own.
 
 A repository releases as one version, and every project it holds carries that version. Any two artifacts on the same version were built and tested together, which is what makes a client regeneration safe and a partner's report reproducible.
 
@@ -311,11 +312,15 @@ public/   copies verbatim → dist root     stable names — the author's chrome
 
 `_assets/` is reserved so the cache contract can depend on only hashed names living there; `public/` is chrome — well-known files and small media — never product content, which belongs to the platform's own document store.
 
-**The bundle carries its environment.** It is built once per environment, and the values its app declares are build-time values. A module states what it needs when an app uses it, and the app declares those values in its own config; the platform's modules need three, `apiBaseUrl` (the surface's backend), `authBaseUrl` (the platform's auth service) and `authHubUrl` (the platform's auth hub). They sit in one committed file per environment, holding no credentials, which a value from the shell or the pipeline overrides. **Everything built in is public by definition**, so a secret never reaches the bundle. A required value that is missing, whether the platform's or one a module states, stops the page at start and names the key, rather than falling back to a plausible default. The cost is stated in `DEC.SUPPORT.APPS.063`: the bundle that passed non-production is not the bundle production runs. A deployed web application builds no image at all: its artifact is the bundle, whole, delivered as a copy into the environment's release store and a pointer move — never a second horizontal-scaling decision, because static serving scales by the host rather than by the app.
+**The bundle carries its environment.** It is built once per environment, and the values its app declares are build-time values. A module states what it needs when an app uses it, and the app declares those values in its own config; the platform's modules need three, `apiBaseUrl` (the surface's backend), `authBaseUrl` (the platform's auth service) and `authHubUrl` (the platform's auth hub). They sit in one committed file per environment, holding no credentials, which a value from the shell or the pipeline overrides. **Everything built in is public by definition**, so a secret never reaches the bundle. A required value that is missing, whether the platform's or one a module states, stops the page at start and names the key, rather than falling back to a plausible default. The cost is stated in `DEC.SUPPORT.APPS.063`: the bundle that passed non-production is not the bundle production runs. A deployed web application builds no image at all: its artifact is the bundle, whole, delivered as a copy into the environment's static bucket, under `public/webapps/{app}/releases/{hash}/`, and a pointer move — never a second horizontal-scaling decision, because static serving scales by the host rather than by the app.
 
 ### An app mounts a module's pages, writes its menu, and answers links
 
-**An app lists each module it mounts with a base it picks, and every page it serves is one full row** (`RULE.SUPPORT.APPS.289` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.290` · MUST · skill:spn-apps/implement). `APP_MOUNTS` is `[{ mount: IAM_WEB_PAGES, path: 'people' }]`; `prepareAppPages(translate)` writes each row as `{ page, path, label, icon, load? }` with the full address, a translate call for the label and no default; `prepareAppNav(translate)` is the app's own menu, an entry naming a page it lists. A page the app does not list is not mounted. The app stops at start-up when a row misses a value or lists a page whose `load` is `null` (`RULE.SUPPORT.APPS.291` · MUST · skill:spn-apps/implement), and six fixed rules hold (`RULE.SUPPORT.APPS.292` · MUST · skill:spn-apps/implement): module pages under their mount's base; no two mounts share a base; no own page under a mount's base; no two pages share an address; a gate adds and never removes; `/link` is reserved. Labels are translate calls (`RULE.SUPPORT.APPS.300` · MUST · skill:spn-apps/implement). The category of a page comes from the app: its router wraps each group of rows sharing a category once in `DSPageCategory`.
+**An app composes the modules it uses, and every part of that composition is data the app writes and start-up checks**: the mounts and their bases, the pages it lists, its own pages and its own `load` for a module's page, its menu and links, its extra gates on a mount and on a row, its redirects, and each mounted module's setup (`RULE.SUPPORT.APPS.313` · MUST · skill:spn-apps/implement), which is written beside the base as two fields on the mount, `setup` (the module's own setup type, what it needs to run, such as its providers) and `config` (the values the app hands it), and which the module reads with `useWebModuleConfig(code)`, so a module takes no value from a global.
+
+**An app lists each module it mounts with a base it picks, and every page it serves is one full row** (`RULE.SUPPORT.APPS.289` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.290` · MUST · skill:spn-apps/implement). `APP_MOUNTS` is `[{ mount: IAM_WEB_PAGES, path: 'people' }]`; `prepareAppPages(translate)` writes each row as `{ page, path, label, icon, load?, needs? }` with the full address, a translate call for the label and no default; `prepareAppNav(translate)` is the app's own menu, an entry naming a page it lists. A page the app does not list is not mounted. The app stops at start-up when a row misses a value or lists a page whose `load` is `null` (`RULE.SUPPORT.APPS.291` · MUST · skill:spn-apps/implement), and seven fixed rules hold (`RULE.SUPPORT.APPS.292` · MUST · skill:spn-apps/implement): module pages under their mount's base; no two mounts share a base; no own page under a mount's base; no two pages share an address; a gate adds and never removes, and it is three parts added together, the module's `needs` for the page, the mount's and the row's `needs` (a row `needs` naming a permission or an enablement no mounted module declares stops start-up, and a menu entry whose gate the person does not meet is absent); `/link` is reserved; and a redirect is a `{ from, page }` entry of the list the app passes, which start-up refuses when `from` equals or falls under a live address or under `/link`, when `page` is one the app does not list, or when `from`'s params do not cover the page's. Labels are translate calls (`RULE.SUPPORT.APPS.300` · MUST · skill:spn-apps/implement). The category of a page comes from the app: its router wraps each group of rows sharing a category once in `DSPageCategory`.
+
+**A module links to a page only by asking the app's rows for its address** (`RULE.SUPPORT.APPS.312` · MUST · skill:spn-apps/implement): the app root provides the resolved rows, `useAppPageAddress(page, params)` returns the full address or `null` when the app does not list the page, and `prepareAppPageAddress(rows, page, params)` is the pure form. A link whose address is `null` is absent, not disabled; a param the page declares and the call omits is an error in development and draws no link; there is no global register of addresses. A page's own address stays the module's `<MOD>_WEB_PAGES` entry, and an address that changes answers with a redirect from the app's list.
 
 **A link names a record, and the app decides what opens** (`RULE.SUPPORT.APPS.293` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.294` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.295` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.296` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.297` · MUST · skill:spn-apps/implement). Open is `/link/<record-code>/<id>`; act is `/link/<record-code>/<id>/<verb>#token=…`, the token after `#` and sent in a body after one click, `values` for display only. `APP_LINKS` maps each record and verb of a mounted module to a page or declines it with `null`, and an app stops at start-up when one is neither. Codes, verbs and value names are never renamed or reused. A notification template writes `{{link.<name>}}`.
 

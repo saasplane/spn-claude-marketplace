@@ -3,12 +3,12 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/01-shape/02-coordinates.md",
-      "seen": "381ea215"
+      "seen": "e154fad5"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/06-modules/02-config.md",
       "section": "The published vocabulary",
-      "seen": "efbace3b"
+      "seen": "8be5fa8d"
     },
     {
       "path": "spn-foundation/docs/02-constructs/02-support/04-infra/06-modules.md",
@@ -36,7 +36,7 @@
 3. Use typed separators: `-` joins coordinates, `_` joins data-plane tokens, `/` nests. The substrate picks the rendering; coordinates and order never change.
 4. A coordinate drops **only inside a sealed substrate** (namespace, broker, database interior). A cloud account is not sealed — cloud resources always carry full coordinates.
 
-Worked examples: network `spn-dmo-in-dev` · NP cluster `spn-dmo-np-in` · bucket `spn-dmo-in-live-s3-storage` (every bucket composes `…-s3-{name}`: the default store's word is `storage`, a named store takes its own, such as `docs`; the word is derived, never typed) · KMS alias `spn-dmo-in-live`. More of them: IAM role `spn-dmo-in-dev-splt` · log group `/spn-dmo-in-dev/prd/splt` · registry pair `spn-infra-public|-private`. Note the governance seats: `spn-mgmt` · `spn-internal-cc` · `spn-internal-log` · `spn-internal-audit`.
+Worked examples: network `spn-dmo-in-dev` · NP cluster `spn-dmo-np-in` · bucket `spn-dmo-in-live-s3-app` (every bucket composes `…-s3-{name}`: the default store's word is `app`, a named store takes its own, such as `ledger`, and the static pair is `static` and `static-private`; the word is derived, never typed) · KMS alias `spn-dmo-in-live`. More of them: IAM role `spn-dmo-in-dev-splt` · log group `/spn-dmo-in-dev/prd/splt` · registry pair `spn-infra-public|-private`. Note the governance seats: `spn-mgmt` · `spn-internal-cc` · `spn-internal-log` · `spn-internal-audit`.
 
 **A namespace is the sealed substrate rule 4 names, so it drops `{env}` entirely — plain `{ns}`, never `{env}-{ns}`.** One cluster per environment already seals it, so the coordinate would be redundant rather than merely dropped: `prd` · `plt` · `vnd`, never `in-dev-prd`. A `CLUSTER`-hosted engine inside that namespace is one `StatefulSet` and one `Service`, named `{world}-{family}` — `dmo-database` · `sas-cache` · `dmo-storage` — because a world holds its own engines and the name already carries it.
 
@@ -44,21 +44,24 @@ Worked examples: network `spn-dmo-in-dev` · NP cluster `spn-dmo-np-in` · bucke
 
 ```text
 internal service   {env}-{ns}-{app}-{stype}.internal.{domain}
-engine records     {env}-{world}-{engine}.internal.{spd}   database · cache · queue — low TTL
+engine records     {env}-{world}-{engine}.internal.{spd}   database · cache · queue, the family's default engine — low TTL
+named engine       {env}-{world}-{engine}-{name}.internal.{spd}   a cache or a broker the world declares beside its default, such as cache-throttle
 consumer app       {env}-{app}.{domain}         every environment — PROD included
 remote port        {env}-{app}-remote.internal.{spd}   {app} = the application's kindCode — the platform's private zone, always
 gateway            {env}-gateway.{spd} · {env}-gateway.internal.{spd}   each gateway's own host; a route's host points at it
 module services    {env}-{module}-{service}.{spd}   the estate owns the namespace; the module names its services
-platform documents {env}-{world}-docs.{spd}
+store              {env}-{world}-storage-{store}.{spd}   a store's public root, the default store's being storage-app; locally {world}-storage-app.lc-{domain}
+platform static    {env}-{spc}-static.{spd} · {env}-{spc}-static.internal.{spd}   the environment's static pair: the CDN, and the internal load balancer
+organization static static.{company domain} · static.internal.{company domain}   the organization's static pair
 storage API        {env}-{world}-storage.{spd}  CLUSTER only — the engine's S3 API, a route on a gateway, TLS from the zone wildcard
 tenant             {env}-{tenant}.{spd}         canonical; a pretty name is a site entry; a route, never a record
 custom domain      customer-owned               outside the zone, its own certificate
 ```
 
-- **`{domain}` is the zone an app's row binds** — `{spd}` unless the row's required `domain` code names another of the organization's domains. Engine records, the documents host and the storage API belong to a **world**, and a world has no domain: they stay on `{spd}` however many service domains the platform declares.
+- **`{domain}` is the zone an app's row binds** — `{spd}` unless the row's required `domain` code names another of the organization's domains. Engine records, the store host and the storage API belong to a **world**, and a world has no domain: they stay on `{spd}` however many service domains the platform declares.
 - **Every declared domain stands a public zone `{domain}` and a private zone `internal.{domain}`, and the private zone is always a child name — never the apex** (`RULE.SUPPORT.INFRA.086` · MUST · skill:spn-infra/implement). A private zone takes precedence for its whole namespace inside every network it joins, so a private zone on the apex would make the platform's own public hosts unresolvable from inside the cluster.
 - **One world-marking rule covers every service hostname class** (`RULE.SUPPORT.INFRA.052` · MUST · skill:spn-infra/implement): the world token is the platform's `{spc}`, a space's code, or a module's code — **no unmarked default world exists**. A space that stands its own engine gets its own records (`in-dev-sas-database…`), which is why unmarked records would be ambiguous, not merely inconsistent. The world token always matches the key prefix of the facts carrying the hostname.
-- **Locally** (`RULE.SUPPORT.INFRA.079` · MUST · skill:spn-infra/implement): `{world}-{service}.{lc-domain}` for every service, engines included — `dmo-docs` · `dmo-sas-docs` · `idp-auth` · `dmo-database.lc-spndemo.app:9000` · `dmo-sas-cache.lc-spndemo.app:9011`. The machine's resolver answers the host with `127.0.0.1`, so nothing is proxied and no engine protocol is intercepted. The port still tells transports apart, and the hostname carries the world. Each port comes from the five hundred the platform declares (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement); see `../providers/local/04-addressing.md`. Server certificates are minted per `{world}-{family}`, so an engine presents a certificate for the name you dial.
+- **Locally** (`RULE.SUPPORT.INFRA.079` · MUST · skill:spn-infra/implement): `{world}-{service}.{lc-domain}` for every service, engines included — `dmo-storage-app` · `dmo-sas-storage-app` · `idp-auth` · `dmo-database.lc-spndemo.app:9000` · `dmo-sas-cache.lc-spndemo.app:9011`. The machine's resolver answers the host with `127.0.0.1`, so nothing is proxied and no engine protocol is intercepted. The port still tells transports apart, and the hostname carries the world. Each port comes from the five hundred the platform declares (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement); see `../providers/local/04-addressing.md`. Server certificates are minted per `{world}-{family}`, so an engine presents a certificate for the name you dial.
 - **A module is addressed like an application**: its row's code is the purpose word, and it answers at `{env}-{code}.internal.{spd}` in an environment, `{code}.internal.{spd}` for a platform and `{code}.internal.{company domain}` for the organization; a further surface is `{code}-{surface}` in the same places. Locally its compose project is `{org}-{spc}-mod-{code}` and its main address `{code}.{local domain}`.
 - **Module namespaces are validated** (`RULE.SUPPORT.INFRA.056` · MUST · skill:spn-infra/implement): no kindCode may equal a declared module code or begin with one plus a hyphen.
 - **Two labels belong to the grammar and never to a deployment** (`RULE.SUPPORT.INFRA.119` · MUST · skill:spn-infra/implement): `gateway`, which is each gateway's own host, and any label that ends `-remote`, which is an application's remote port. `spnutils infra validate` refuses a deployment whose `subdomains` hold either, and names the row; the blueprint refuses a deployment label `gateway` as well, because it would take the record every route's host points at.
@@ -78,7 +81,7 @@ Written by blueprints into each **resource world's own seat**. **Every configura
 {SPC}_PLATFORM_*                                    {SPC}_PLATFORM_CODE · _NAME · _DOMAIN · _ENV · _WORKLOAD (`PROD` or `NP`, derived from the environment's declared workload) · _APPS_{APP}_SUBDOMAIN · _OWNER_EMAIL (the owner's email alone: the estate publishes no legal fact and no other name of the owner; an app seeds its own, from `{PLATFORM}_SEED_*` keys)
 {SPC}_RESOURCE_{FAM}_{WORLD}_ENDPOINTS              per connection block (RULE.SUPPORT.INFRA.055): DB_APP · DB_MIGRATION ·
                                                     DB_{SCHEMA} · CACHE_{NAME} · QUEUE_{NAME} · STORAGE_{NAME}
-                                                    (one block per engine, `APP` the default; a `PUBLIC` store adds _PUBLIC_ENDPOINTS)
+                                                    (one block per engine, `APP` the default; the default store and a `PUBLIC` store add _PUBLIC_ENDPOINTS; the static pairs publish {SPC}_PLATFORM_STATIC_… and {SPC}_ORGANIZATION_STATIC_…)
 {SPC}_RESOURCE_{FAM}_{WORLD}_PROVIDER               connection worlds: APP everywhere (`app` is the one reserved engine name); db adds MIGRATION + one {SCHEMA} block per custom schema
 {SPC}_RESOURCE_{FAM}_{WORLD}_{PROVIDER}_{FACT}      e.g. DMO_RESOURCE_DB_APP_POSTGRESQL_HOST · _SCHEMAS · _USER_RW
 {SPC}_{MODULE}_{FACT}                               module boundary fact, plain half — DMO_IDP_URL

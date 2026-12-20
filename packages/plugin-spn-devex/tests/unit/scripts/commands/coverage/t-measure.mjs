@@ -70,6 +70,22 @@ const levelOf = (result, path) => [...result.packages, ...result.apps].find((lev
 console.log("=== coverage measure — the three sides");
 
 {
+  // A CONTRACT package is a node of the measurement: its chapter's Where path resolves against its `src/contract/states/` seats.
+  const root = repo({
+    ...APPS, ...node("packages/module-contract-iam", "CONTRACT"),
+    ...code("packages/module-contract-iam/src/contract/states/Role.ts"),
+    ...code("packages/module-contract-iam/src/contract/states/Principal.ts"),
+    ...construct("01-role", ["IAM.ROLE.01", "SUCCESS"]),
+    ...chapter("module-contract-iam", "01-role", "src/contract/states/Role.ts"),
+  });
+  const contract = levelOf(json(root), "packages/module-contract-iam");
+  ok("a CONTRACT package is counted: its rows are written, its construct built, its row proved",
+    contract?.written.rows === 1 && contract.built.constructs === 1 && contract.proved.rows === 1, JSON.stringify(contract));
+  ok("a state file of a CONTRACT no chapter names is a seat not yet built",
+    JSON.stringify(contract?.builtNotStated ?? contract?.statedNotBuilt ?? contract).includes("Principal"), JSON.stringify(contract));
+}
+
+{
   const root = repo({
     ...APPS, ...node("packages/store", "MODULE_SERVER"),
     ...code("packages/store/src/app/services/StoreService.ts"),

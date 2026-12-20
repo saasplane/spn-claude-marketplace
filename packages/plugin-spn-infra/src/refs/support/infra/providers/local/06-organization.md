@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/06-organization.md",
-      "seen": "165d53b9"
+      "seen": "acff5c30"
     }
   ]
 }
@@ -32,6 +32,8 @@
 **On a machine one principal owns every layer, so `platform up` converges this one beneath it.** In the cloud each layer has its own principals, so a platform apply meeting a missing organization layer is refused by name ([blueprints](../../blueprints.md)).
 
 ## What is not here
+
+**The organization's static pair is a MinIO in the `spn` compose project (it was `spn-storage`).** The project stands the container `spn-minio` and the one-shot `spn-minio-init`, with the buckets `spn-s3-static` and `spn-s3-static-private`, and the public host `static.lc-saasplane.ai` answers through the machine ingress. A bucket's name is the cloud name without `{env}`, and a clean reset of local storage stands both empty.
 
 **Accounts, guardrails and the trust graph are absent, not stubbed.** A machine has no account tree to build, no policy to deny anything, and no cross-account relationship to deny in one direction.
 

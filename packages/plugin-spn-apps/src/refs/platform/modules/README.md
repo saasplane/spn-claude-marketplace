@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/",
-      "seen": "7ce9b4fa"
+      "seen": "47e40467"
     }
   ]
 }
@@ -90,7 +90,7 @@ The table above compresses each module to one commitment. Here is what actually 
 - Sensitivity and access class are different questions, both stated on the record. Do not derive one from the other.
 - Every object key leads with `public/` or `private/`, stamped at creation and never changed. A module's own area in the app store is `private/<module>/…`, formed by `prepareStorageModuleAreaKey`. Do not reclassify a file, compose a key yourself, or let a key name a bucket.
 - Generate variants from the original; do not accept an uploaded one. Carry each variant's own processing state.
-- Reach the configured store through the seam. Do not name a storage vendor at a call site.
+- The store is the platform's default store, `app`, and Documents sits in it under `{root}/doc/…` like any module; its `public/` root is served through the store host. Reach the configured store through the seam. Do not name a storage vendor at a call site.
 
 **Records**
 - What a record type accepts is declared once, in the Reference Data registry. Do not re-declare the opt-in per pattern.

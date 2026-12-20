@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/02-naming.md",
-      "seen": "ee67fee8"
+      "seen": "9a3476f2"
     }
   ]
 }
@@ -269,7 +269,7 @@ A field's name says whether it holds a person's data, as `_id` and `_at` say wha
 
 ## Packages
 
-**A package is `@saasplane/{scope}-ts`**, with a kebab-case scope name and the stack suffix. The folder matches the package name without the scope. The name families map onto the kind registry.
+**A package is `@saasplane/{scope}-ts`**, with a kebab-case scope name and the stack suffix. The folder matches the package name without the scope. The name families map onto the kind registry: `support-*-ts` (`SUPPORT_*`), `support-contract{-usecase}-ts` and `module-contract-<code>-ts` (`CONTRACT`), `module-server-<code>-ts`, `module-web-<code>-ts`, `service-*-ts`, `web-*-ts` and `service-*-api-client-ts`.
 
 ## Codes and keys
 

@@ -21,6 +21,6 @@ Every row below is declared and none is claimed: a run writes the last two cells
 
 | Id | Who | Does | Sees | Type | Tier | Status | Updated at |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MKT.REFS.25 | Partner / integrator | read a Surface rule with no copy of the book beside them | Every Surface ref is a self-contained leaf, written out rather than linked to | POSITIVE | UNIT | PLANNED | — |
-| MKT.REFS.26 | Web developer | start a screen or a section from a spec that is the book's own | The spec folders are byte-identical to the book's, and an index lists each with the hash of its contents | POSITIVE | UNIT | PLANNED | — |
+| MKT.REFS.25 | Partner Integrator | read a Surface rule with no copy of the book beside them | Every Surface ref is a self-contained leaf, written out rather than linked to | POSITIVE | UNIT | PLANNED | — |
+| MKT.REFS.26 | Web Developer | start a screen or a section from a spec that is the book's own | The spec folders are byte-identical to the book's, and an index lists each with the hash of its contents | POSITIVE | UNIT | PLANNED | — |
 | MKT.REFS.27 | Architect | tell a Surface rule from a rule about a stack | A ref about how a block is built in TypeScript sits in the apps plugin, and a Surface ref names it rather than linking to it | NEGATIVE | UNIT | PLANNED | — |

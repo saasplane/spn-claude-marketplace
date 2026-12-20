@@ -21,10 +21,10 @@ The plugins' own suites are the runner for this repository, and a case whose tit
 
 | Id | Who | Does | Sees | Type | Tier | Status | Updated at |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MKT.PLUGIN.01 | Partner / integrator | reach every standard the plane ships without being granted anything | The whole marketplace is public, and publishing it is pushing the repository | POSITIVE | UNIT | PLANNED | — |
+| MKT.PLUGIN.01 | Partner Integrator | reach every standard the plane ships without being granted anything | The whole marketplace is public, and publishing it is pushing the repository | POSITIVE | UNIT | PLANNED | — |
 | MKT.PLUGIN.02 | Architect | find every plugin this repository ships from one file | One entry per plugin, naming its folder and its description, at the repository root | POSITIVE | UNIT | PLANNED | — |
-| MKT.PLUGIN.03 | Engineering leader | tell which published bytes a session is running | An installed copy is found by the plugin's name together with the version its manifest carries | POSITIVE | UNIT | PLANNED | — |
-| MKT.PLUGIN.04 | Backend developer | move one plugin's version without moving the other two | Each manifest carries its own number, and no file derives one number from another | POSITIVE | UNIT | PLANNED | — |
-| MKT.PLUGIN.05 | Backend developer | install a plugin and have every wired path still resolve | Each wired command is written against the plugin root rather than against a path in this checkout | POSITIVE | UNIT | PLANNED | — |
+| MKT.PLUGIN.03 | Engineering Leader | tell which published bytes a session is running | An installed copy is found by the plugin's name together with the version its manifest carries | POSITIVE | UNIT | PLANNED | — |
+| MKT.PLUGIN.04 | Backend Developer | move one plugin's version without moving the other two | Each manifest carries its own number, and no file derives one number from another | POSITIVE | UNIT | PLANNED | — |
+| MKT.PLUGIN.05 | Backend Developer | install a plugin and have every wired path still resolve | Each wired command is written against the plugin root rather than against a path in this checkout | POSITIVE | UNIT | PLANNED | — |
 | MKT.PLUGIN.06 | Architect | be told when a marketplace entry has fallen behind its own manifest | The two descriptions are compared, and the manifest is named as the current side | NEGATIVE | UNIT | PLANNED | — |
-| MKT.PLUGIN.20 | Engineering leader | be told when a skill or ref names a path the installed plugin does not carry | `spn-devex plugin paths check` refuses a `${CLAUDE_PLUGIN_ROOT}` path that does not resolve inside that plugin's own `src/`, naming the file and the path — proven in `tests/unit/scripts/commands/plugin/t-paths.mjs` | NEGATIVE | UNIT | PLANNED | — |
+| MKT.PLUGIN.20 | Engineering Leader | be told when a skill or ref names a path the installed plugin does not carry | `spn-devex plugin paths check` refuses a `${CLAUDE_PLUGIN_ROOT}` path that does not resolve inside that plugin's own `src/`, naming the file and the path — proven in `tests/unit/scripts/commands/plugin/t-paths.mjs` | NEGATIVE | UNIT | PLANNED | — |

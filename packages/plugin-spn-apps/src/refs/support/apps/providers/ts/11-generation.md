@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/11-generation.md",
-      "seen": "d609d6e3"
+      "seen": "4db28a8b"
     }
   ]
 }
@@ -20,6 +20,7 @@
 | --- | --- | --- |
 | `spnutils apps gen-validators <package>` | anything under `contract/states/` changed | the matching schemas under `contract/validators/` |
 | `spnutils apps gen-validators <package>` | anything under `contract/services/` changed, or a `@route` tag | each contract interface's methods as data under `contract/methods/`, each routed method with its `route: { method, path }`, and the package's `openapi/openapi.json` (committed) |
+| `spnutils apps gen-validators <package>` | a `@cli` tag, or a command's state or its comments, changed | `cli/commands.json` in a contract package where a method carries `@cli` (committed): each command's words, positionals in order, options, secret fields and result schema |
 | `spnutils apps openapi emit <service>` | a service's modules or their documents changed | the service's merged OpenAPI document from its `src/modules.ts`, with no `servers` |
 | `spnutils apps openapi diff <old> <new>` | a contract review | what breaks a consumer: a removed path, method, field or enum value, a type change, a field made required |
 | `spnutils apps gen-barrel <package>` | the package's public surface changed | the barrel — what the package exports |
@@ -28,7 +29,9 @@
 | `spnutils apps codegen <target> <package>` | a service's published API changed | the typed client for it, from the document `openapi emit` writes |
 | `spnutils repo agent-sync` | the repository's own manifests changed | the agent wiring |
 
-**`contract/methods/` follows `contract/services/` file for file**, as `validators/` follows `states/`. Each file holds one object, typed `SPServiceMethods<I<MOD><Entity>Service>`, that lists the methods of one contract interface and the two validators of each: what goes in and what comes out. The command reads each method's signature and names the validators `validators/` exports for it; a method that is not one command in and one state out is refused, naming the method. It writes inside the contract package, `src/contract/` and `openapi/openapi.json`, and nowhere else — **MUST**; the `remote/` folder and the managers are written by hand. The object is what both ends of a call between services read: the runtime manager hands it to the API entry, the remote manager hands it to the proxy, and the type refuses an object that misses a method or names one the interface does not have. Never hand-edit `contract/methods/**`; edit `contract/services/**` and re-run `gen-validators`.
+**`contract/methods/` follows `contract/services/` file for file**, as `validators/` follows `states/`. Each file holds one object, typed `SPServiceMethods<I<MOD><Entity>Service>`, that lists the methods of one contract interface and the two validators of each: what goes in and what comes out. The command reads each method's signature and names the validators `validators/` exports for it; a method that is not one command in and one state out is refused, naming the method. It writes inside the contract package, `src/contract/`, `openapi/openapi.json` and `cli/commands.json`, and nowhere else — **MUST**; the `remote/` folder and the managers are written by hand. The object is what both ends of a call between services read: the runtime manager hands it to the API entry, the remote manager hands it to the proxy, and the type refuses an object that misses a method or names one the interface does not have. Never hand-edit `contract/methods/**`; edit `contract/services/**` and re-run `gen-validators`.
+
+**A method carries its route and its command in its JSDoc.** A `@route METHOD /path/{field}` tag gives the method data `route: { method, path }` and the method its place in `openapi/openapi.json` (an OpenAPI 3.1.0 document of every routed method, committed, exported as the door `./openapi.json`); a method with no tag is internal. A `@cli <words…> {field}…` tag gives it `cli: { words, positionals }` and its entry in `cli/commands.json` (exported as `./commands.json`). The command refuses, naming the method: a `{field}` that is not a field of the command, `:field` written in a route tag, two methods with the same method and path, two with the same command words, a field whose kebab name collides with a global flag, a routed method that is not one command in and one state out, a rule JSON Schema cannot hold, and a `@route` tag or an `openapi/openapi.json` in a contract whose `config.code` is `null`. Never hand-edit `cli/commands.json` or `openapi/openapi.json`: edit the tag, the state or the interface and re-run `gen-validators`. `spnutils apps openapi diff <old> <new>` names what breaks a consumer between two documents, `commands.json` files included.
 
 **Run `gen-validators` and `gen-barrel` before you commit**, not at the end of the day. A stale validator does not fail quietly — it takes the service down at boot, and the failure names a schema rather than the edit that caused it.
 

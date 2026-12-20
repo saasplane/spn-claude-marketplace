@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/04-infra/04-resources.md",
-      "seen": "a2ee85c5"
+      "seen": "4b3dbe37"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/04-resources/",
-      "seen": "d1843a3a"
+      "seen": "4a61f255"
     }
   ]
 }
@@ -122,7 +122,7 @@ A module's resources are its own engine instances, in its own world, under the m
 | cache | the world's cache | `caches` | its own user | `PERSISTENT` · `ISOLATED` | keys |
 | queue | the world's broker | `brokers` | its own user | `ISOLATED` · `REGION` | topics |
 
-**Both stores take the two roots `private/` and `public/`** (`RULE.SUPPORT.INFRA.125` · MUST · skill:spn-infra/implement). A module's area in the default store sits under a root (`private/<module>/…`) and is formed only by Support's `prepareStorageModuleAreaKey(root, moduleCode, areaKey)` over `prepareStorageKey(root, segments)`; a module writes only in its own area and composes no key in another's. The default store's `public/` is not served until a public endpoint is declared, so enabling it moves no data. The platform's default `STORAGE` provider row is seeded from its own keys, and the document module reaches the docs store through it.
+**The default store takes the two roots `private/` and `public/`, and so does a named store** (`RULE.SUPPORT.INFRA.125` · MUST · skill:spn-infra/implement). A module's area in the default store sits under a root (`private/<module>/…`) and is formed only by Support's `prepareStorageModuleAreaKey(root, moduleCode, areaKey)` over `prepareStorageKey(root, segments)`; a module writes only in its own area and composes no key in another's. The default store's `public/` root is served through the store host, so serving it moves no data. The platform's default `STORAGE` provider row is seeded from its own keys, and the document module reaches the default store through it, writing `{root}/doc/…` with the app's credentials like every module; it has no store of its own.
 
 **A named engine is the same four fields in every family:** `name` (lowercase, never `app`, unique in its family); `dedicated` (always written — true gives its own credentials the default group cannot reach, false shares the app's pair); `need` (from the family's set); `region` (an organization `regions[]` code, only with `REGION`, else null). Storage adds `lifecycle`. A named engine is added only for what the default cannot give — a need an area, a key prefix or a topic can meet gets no engine.
 
@@ -130,9 +130,9 @@ A module's resources are its own engine instances, in its own world, under the m
 
 **A `users` entry is a group beyond the app's own, scoped by engine:** its group, purposes (`RO`/`RW`), the engines of its family it reaches (`app` is the default) and, for storage, the key prefixes. It gets its own credentials inside the blocks it reaches; people never receive them.
 
-**One config block per engine:** `{SPC}_RESOURCE_{FAM}_{NAME}_…`, read in code as `providers.storages.{name}` (and `caches`, `queues`). Only a `PUBLIC` store adds the public endpoints and stands the documents host. A platform composing DOC registers a `docs` store, dedicated, need `PUBLIC`; a world with no DOC has the default store alone.
+**One config block per engine:** `{SPC}_RESOURCE_{FAM}_{NAME}_…`, read in code as `providers.storages.{name}` (and `caches`, `queues`). The default store and a `PUBLIC` named store add `_PUBLIC_ENDPOINTS`, and each stands a store host `{env}-{world}-storage-{store}.{spd}` that serves its bucket scoped to `public/`. A resource's host reads family, then name: the bare family word is the default engine and a named entry adds its name (`cache-throttle`, `storage-app`). A store named `docs`, or the earlier `DOCS` and `APP` list, is refused with the new form in the refusal.
 
-**Never declared:** what code creates at runtime — tables, folders, keys, topics — and a bucket's name, which is derived from the world's code and the store (`spn-dmo-storage`; in a cloud `…-s3-storage`, `…-s3-docs`).
+**Never declared:** what code creates at runtime — tables, folders, keys, topics — and a bucket's name, which is derived from the world's code and the store (`spn-dmo-s3-app`; in a cloud `…-s3-app`, and a named store's own word, such as `…-s3-ledger`); `infra validate` refuses a declaration whose longest derived bucket name passes 63 characters, naming the bucket, and no bucket name takes a random suffix (`RULE.SUPPORT.INFRA.170` · MUST · skill:spn-infra/implement).
 
 **Caches and brokers are stated and built at first need.** Storage and the database are built now: contract, validators, a config block per store, the local realization.
 
@@ -218,6 +218,19 @@ Not everything a platform runs is something SaaS Plane wrote, and third parties 
 
 Try it: `spnutils infra config render dmo in-dev api` — it composes one application's environment and masks every secret.
 
-## Artifacts are stored in a pair at each level, and no declaration names it
+## The static pair stands at each level, and no declaration names it
 
-**The organization and each platform environment hold a public and a private artifact store as each level's default, and nothing declares them** (`RULE.SUPPORT.INFRA.166` · MUST · skill:spn-infra/implement). The organization's pair is `{org}-s3-storage` (CDN at `storage.{company domain}`) and `{org}-s3-storage-private` (internal load balancer at `storage.internal.{company domain}`); a platform environment's is `{org}-{spc}-{env}-s3-artifacts` and `…-artifacts-private`. An artifact is a path inside the organization's general storage, `{public|private}/artifacts/{sites|datasets}/{repo}/{code}/{version}/`, never a bucket of its own. Storage follows ownership and cost, never exposure, so the organization's buckets are not counted under a platform's cost; no network fronts another estate's bucket; locally the store is the organization's MinIO, `{org}-storage`. Each store's endpoint is a configuration fact of the platform's own prefix, such as `HRG_ORG_STORAGE_PUBLIC_ENDPOINTS` and `HRG_RESOURCE_STORAGE_ARTIFACTS_ENDPOINTS`, each also with the `VITE_` prefix for a web app.
+**The organization and each platform environment hold a static pair, a public bucket and a private one, as each level's default, and nothing declares them** (`RULE.SUPPORT.INFRA.166` · MUST · skill:spn-infra/implement). No `need` is written, and the pair is the infra's and not a resource, so its keys sit in the estate's `ORGANIZATION` and `PLATFORM` scopes and no declaration, family or `providers.storages` entry names it. A platform's web apps and its artifacts share the environment's pair, and the environment's `app` bucket stays the default store of its services.
+
+| Level | Bucket | Read by | Holds |
+| --- | --- | --- | --- |
+| Organization | `{org}-s3-static` | anyone, through its CDN at `static.{company domain}` | `public/artifacts/…` |
+| | `{org}-s3-static-private` | staff on the organization's VPN, through the internal load balancer at `static.internal.{company domain}` | `private/artifacts/…` |
+| Platform environment | `{org}-{spc}-{env}-s3-static` | anyone, through its CDN at `{env}-{spc}-static.{spd}` | `public/webapps/…`, `public/artifacts/…` |
+| | `{org}-{spc}-{env}-s3-static-private` | staff and apps on the platform network, through the internal load balancer at `{env}-{spc}-static.internal.{spd}` | `private/webapps/…`, `private/artifacts/…` |
+| | `{org}-{spc}-{env}-s3-app` | the platform's services, and its `public/` root through the store host at `{env}-{world}-storage-app.{spd}` | every module's files, DOC included |
+| Each space | `{org}-{spc}-{space}-{env}-s3-app` | that space's services | its modules' files |
+
+Inside a static bucket a folder says what an object is, and every key leads with its root (`public` or `private`): `{root}/webapps/{app}/releases/{hash}/**` (retention: the last 10), `{root}/artifacts/sites/{repo}/{code}/{version}/**`, `{root}/artifacts/datasets/{repo}/{code}/{version}/**` and `{root}/artifacts/releases/{env}/{repo}/{code}` for the pointers. An artifact is a path inside a static bucket, never a bucket of its own. A web app's pointer stays in the platform's route store (`{spc}-routes`, `releases/{env}/{app}`); only the origin changes, to the environment's `-s3-static` with the origin path `/public/webapps`, and under `CLUSTER` the storage route with the path `/<the static bucket>/public/webapps`.
+
+Storage follows ownership and cost, never exposure: the organization's buckets are not counted under a platform's cost, a platform's own sites stay in its pair, and no network fronts another estate's bucket. The infra stands both pairs by default, and the public bucket is read only through its CDN's origin identity, never anonymously. Every bucket call names the owning account: the blueprints set the expected bucket owner on each bucket resource and the storage provider passes `ExpectedBucketOwner` on every read and write (`RULE.SUPPORT.INFRA.169` · MUST · skill:spn-infra/implement). Locally the pair is the machine's own MinIO, one for the organization (`spn-minio`) and one for each platform (`spn-dmo-minio`), answering at `static.lc-{company domain}` and `{spc}-static.lc-{domain}` with `.internal.` twins. Each bucket's endpoint is a configuration fact of the platform's own prefix: `{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS` and `_STATIC_ENDPOINTS`, `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS` and `_STATIC_ENDPOINTS`, and the app bucket's `{SPC}_RESOURCE_STORAGE_APP_…` with `_PUBLIC_ENDPOINTS`; a web app adds `VITE_` before each. The `_DOCS_` keys and `providers.storages.docs` are gone. Nothing migrates: stored data is reset, and the new buckets start empty.

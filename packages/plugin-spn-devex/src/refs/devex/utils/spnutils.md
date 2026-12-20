@@ -7,12 +7,12 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "e4e2e4e2"
+      "seen": "feeacb34"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "section": "`infra` — the estate",
-      "seen": "3391afe5"
+      "seen": "6d69424d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -56,6 +56,13 @@ matches the installed release. Read it before you run a command in a repository.
 - **`<x>` is required and `[x]` is optional**, in `rules.md` and in `help` alike.
 - **A command this file names in prose is an example of the grammar**, never its signature. The
   signature is whatever `help` prints.
+- **The commands are declared in the contract**: `spnutils` declares its commands in
+  `support-contract-utility-ts` with `@cli` tags, and the generated `cli/commands.json` is the manifest
+  (`RULE.SUPPORT.APPS.309` · MUST · skill:spn-apps/implement). In the first release `apps validate` checks
+  the manifest against the commands the program registers and reports each difference; in the release after
+  it the program reads the manifest, and `help --json`, the agent's `rules.md` and the plugins' permission
+  rules move onto the same file. Until then they read the assembled program, as above. A command's
+  compatibility is read from two manifests as a route's is from two documents.
 
 ## Why one CLI
 

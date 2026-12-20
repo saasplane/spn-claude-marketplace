@@ -54,6 +54,14 @@
       "signature": "spnutils apps migrate [options] <operation> <package>"
     },
     {
+      "command": "apps openapi",
+      "signature": "spnutils apps openapi [options] <action> <first> [second]"
+    },
+    {
+      "command": "apps promote",
+      "signature": "spnutils apps promote [options] <target>"
+    },
+    {
       "command": "apps release",
       "signature": "spnutils apps release [options] [version]"
     },
@@ -92,6 +100,14 @@
     {
       "command": "infra app up",
       "signature": "spnutils infra app up [options] <package>"
+    },
+    {
+      "command": "infra artifacts deploy",
+      "signature": "spnutils infra artifacts deploy [options] <spc> <env>"
+    },
+    {
+      "command": "infra artifacts rollback",
+      "signature": "spnutils infra artifacts rollback [options] <spc> <env>"
     },
     {
       "command": "infra bases publish",
@@ -255,7 +271,15 @@
     },
     {
       "command": "repo artifacts add",
-      "signature": "spnutils repo artifacts add [options] <code>"
+      "signature": "spnutils repo artifacts add [options] [command] [code]"
+    },
+    {
+      "command": "repo artifacts add dataset",
+      "signature": "spnutils repo artifacts add dataset [options] <code>"
+    },
+    {
+      "command": "repo artifacts add site",
+      "signature": "spnutils repo artifacts add site [options] <code>"
     },
     {
       "command": "repo artifacts check",
@@ -268,6 +292,14 @@
     {
       "command": "repo artifacts list",
       "signature": "spnutils repo artifacts list [options]"
+    },
+    {
+      "command": "repo artifacts publish",
+      "signature": "spnutils repo artifacts publish [options] [code]"
+    },
+    {
+      "command": "repo artifacts readers",
+      "signature": "spnutils repo artifacts readers [options] [code]"
     },
     {
       "command": "repo backmerge",
@@ -284,6 +316,10 @@
     {
       "command": "workspace agent-sync",
       "signature": "spnutils workspace agent-sync [options]"
+    },
+    {
+      "command": "workspace artifacts serve",
+      "signature": "spnutils workspace artifacts serve [options] [code]"
     },
     {
       "command": "workspace clock",
