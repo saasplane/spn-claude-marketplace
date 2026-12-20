@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/01-kinds.md",
-      "seen": "ece23857"
+      "seen": "d58410d5"
     }
   ]
 }
@@ -23,16 +23,16 @@
 | Kind | Runtime | Folder | Name grammar | Publishes | Barrel |
 | --- | --- | --- | --- | --- | --- |
 | `TOOLCHAIN` | universal | `packages/` | `toolchain-ts` — one per stack | files, consumed by path | none |
+| `CONTRACT` | universal | `packages/` | `support-contract{-usecase}-ts` · `module-contract-{mod}-ts` | a library | generated |
 | `SUPPORT_UNIVERSAL` | universal | `packages/` | `support{-usecase}-ts` | a library | generated |
 | `SUPPORT_SERVER` | server | `packages/` | `support-server{-usecase}-ts` | a library | generated |
 | `SUPPORT_WEB` | web | `packages/` | `support-web{-usecase}-ts` | a library | generated |
-| `CONTRACT` | universal | `packages/` | `support-contract{-usecase}-ts` · `module-contract-{mod}-ts` | a library | generated |
 | `MODULE_SERVER` | server | `packages/` | `module-server-{mod}-ts` | a library | generated |
 | `MODULE_WEB` | web | `packages/` | `module-web-{mod}-ts` | a library | generated |
+| `CLIENT_API` | universal | `packages/` | `client-{usecase}-api-ts` | a library | hand-written over `src/generated/` |
 | `APP_SERVER` | server | `apps/` | `service-{usecase}-ts` | nothing — deploys as an image | none; `src/index.ts` boots it |
 | `APP_WEB` | web | `apps/` | `web-{usecase}-ts` | nothing — deploys as an image | none; `src/index.tsx` boots it |
 | `APP_UTILITY` | server | `apps/` | `utility{-usecase}-ts` | a library and a binary — installed, never deployed | none; `src/index.ts` is the executable |
-| `CLIENT_API` | universal | `packages/` | `client-{usecase}-api-ts` | a library | hand-written over `src/generated/` |
 
 **The family leads the name, and the runtime follows it.** Standing on a folder name you know the kind before opening anything, and the sort order groups the family rather than the use case.
 
@@ -82,9 +82,9 @@ So a release touches no manifest in git, and what the repository holds is the co
 | Kind | Seams its pseudologic may name |
 | --- | --- |
 | `TOOLCHAIN` · `CLIENT_API` | none |
+| `CONTRACT` | `CONTRACT` packages only, and the graph between them has no cycle — the floor everything else stands on |
 | `SUPPORT_UNIVERSAL` | `CONTRACT` packages |
 | `SUPPORT_SERVER` · `SUPPORT_WEB` | the universal support family and `CONTRACT` packages |
-| `CONTRACT` | `CONTRACT` packages only, and the graph between them has no cycle — the floor everything else stands on |
 | `MODULE_SERVER` | `CONTRACT` packages, the universal and server support families, plus the platform's shared kernel |
 | `MODULE_WEB` | `CONTRACT` packages, the universal and web support families, plus the platform's UI kernel and the service's generated client |
 | `APP_SERVER` · `APP_WEB` | `CONTRACT` packages and every support package of its runtime, plus the modules it composes |
@@ -111,9 +111,9 @@ So a release touches no manifest in git, and what the repository holds is the co
 | `TOOLCHAIN` | one construct: the paved road | what a developer never has to decide | one mirror per published configuration group |
 | `SUPPORT_*` · a `CONTRACT` with code `null` | one construct per seam — its guarantee and its refusals | rows for a developer, an operator and a partner | one mirror per source folder that earns one |
 | a `CONTRACT` with a code · `MODULE_SERVER` · `MODULE_WEB` | the domain's constructs, never one per contract state | area files for that domain | mirrors under the domain's server or web half, plus `data-model.md` and `schema.sql` where it owns storage |
+| `CLIENT_API` | nothing | nothing | nothing — a generated surface is documented by the service that generates it |
 | `APP_SERVER` · `APP_WEB` | nothing of its own | the rows for arriving, leaving and getting lost | one mirror naming what it mounts |
 | `APP_UTILITY` | one construct per command group | rows for whoever types the command | mirrors of `app/` and `entry/`; its commands' shapes are its own `CONTRACT` package's, `support-contract-utility-ts` for `spnutils` |
-| `CLIENT_API` | nothing | nothing | nothing — a generated surface is documented by the service that generates it |
 
 **A node `README.md` reads the same in every kind**: about twenty-five lines saying what this node is, with links into the seats it realizes, and none of the book's house words.
 

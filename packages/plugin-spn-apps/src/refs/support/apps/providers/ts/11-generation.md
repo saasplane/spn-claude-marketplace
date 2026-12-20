@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/11-generation.md",
-      "seen": "4db28a8b"
+      "seen": "28598a5d"
     }
   ]
 }
@@ -47,3 +47,11 @@
 **The stack is never typed on an `apps` command.** The node's own manifest declares it, and a flag that repeats a declaration is a second source for it.
 
 **The API client is the one generation somebody types**, because it is the one generation that crosses from a service to its consumer. `spnutils apps codegen api-client <client>` (or `pnpm codegen api-client` in the client) runs `spnutils apps openapi emit` for the client's service into the client package's `openapi.json` and generates from that file, so no service runs and no address is read; it is the same code on both paths. Each client names the service it is the client of in the node's own `openapi-ts.config.ts`; the command names no service, port or variable of its own, so a client with no configuration is refused. The client's release carries a copy of the document it was generated from, and a breaking change is read from two documents with `spnutils apps openapi diff`. Everything else is derived from files already on disk.
+
+**The client is published as one subpath for each module** (`RULE.SUPPORT.APPS.314` · MUST · skill:spn-apps/implement). `@saasplane/client-<x>-api-ts/<code>` (the module's code in lower case: `iam`, `mdm`) exports that module's operations as **plain functions**, named exactly as the contract's method, so `import { searchRoles } from '@saasplane/client-platform-api-ts/iam'` and `import * as iam from '…/iam'` both stay tree-shaken. There are no generated classes. Types and enums stay on the package root.
+
+- The document does not change. The operation id stays `<code>_<method>`; `codegen api-client` reads the module from the operation's tag, strips the `<code>_` prefix, and splits the generator's `sdk.gen.ts` into `src/generated/<code>.gen.ts`, one file for each module. A route with no tag is filed under `framework`.
+- Two operations of one module with one method name are refused, naming both.
+- The document names each schema the contract exports (`export const <Name>Schema`, in a contract's validators and in the shared contract's) under `components/schemas/<Name>` and refers to it, so the generated `types.gen.ts` exports `Order`, `OrderStatus` and the rest by those names, and no client package holds a hand-written file. Both emit paths do it with one registry (`prepareSchemaNames` and `prepareNamedJSONSchema` in `support-ts`): the contract package's `openapi.json` and the service's merged document.
+- The package's `exports` names each door (source in `exports`, the built files in `distExports`, `typesVersions` for a `node` resolver), and the build makes every door in one bundle so the fetch `client` is one instance. `modules.json` beside the manifest maps each function to its module.
+- For one release the package root keeps today's flat function names as `@deprecated` aliases, each naming the module entry; they go at the next major. `client-per-module.cjs` (the Support repo, `apps/utility-ts/scripts/`) moves a repository's imports to the entries.

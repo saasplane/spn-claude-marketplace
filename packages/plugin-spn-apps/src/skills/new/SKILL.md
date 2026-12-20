@@ -7,7 +7,7 @@ description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "21f019f6"
+      "seen": "14cd85a7"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
@@ -43,15 +43,15 @@ Then:
 | Kind | `unit/` | `component/` | `integration/` | `contract/` | journeys |
 | --- | :--: | :--: | :--: | :--: | :--: |
 | `TOOLCHAIN` | ● (`node:test`, mirrors `src/`) | — | — | — | — |
+| `CONTRACT` | ● | — | — | — | — |
 | `SUPPORT_UNIVERSAL` | ● | — | — | — | — |
 | `SUPPORT_SERVER` | ● | — | ○ | — | — |
 | `SUPPORT_WEB` | ● | ● | — | — | — |
-| `CONTRACT` | ● | — | — | — | — |
 | `MODULE_SERVER` | ● | — | — | — | — |
 | `MODULE_WEB` | ● (jsdom, and a browser where only paint shows it) | — | — | — | cited from the composing app |
+| `CLIENT_API` | ● | — | — | ● | — |
 | `APP_SERVER` | ● | — | ● | — | — |
 | `APP_WEB` | ● | ● | — | — | ● over its own surfaces |
-| `CLIENT_API` | ● | — | — | ● | — |
 | `APP_UTILITY` | ● | — | ● | — | — |
 
 **A domain module ships no shell, so it proves at unit and cites the application above it.** A server module cites the composing application's contract suite; a web module cites its journey. **An application owns both faces of what it composes**: the API face through its published client, the UI face in a browser. Neither substitutes for the other.
@@ -60,16 +60,16 @@ Then:
 | --- | --- | --- | --- | --- |
 | `repo` | `sprepo.json` `{ type: APPS }` — a repo type, not a kind | — | The workspace root — see **Target: repo** above | — |
 | `toolchain` | `TOOLCHAIN` | universal | `packages/toolchain-ts` — the tsconfig bases, flat lint config, test presets, bundler factory, release bins. Publishes **files consumed by path**, so no barrel and no symbol index. Singleton, one per stack | — |
+| `contract` | `CONTRACT` | universal | `packages/support-contract{-usecase}-ts` or `packages/module-contract-<mod>-ts` — a contract as a package of its own: `spkind.json` (`config.code` the module's code, or `null` for Support's or a shared contract), the barrel and an `openapi/` folder, with `src/contract/{constants.ts, states/, services/}` written by hand and `methods/`, `validators/`, `openapi/openapi.json` and, where a method carries `@cli`, `cli/commands.json` produced. Pure: no function, imports only `CONTRACT` packages. Run `spnutils apps scaffold kind contract -c <CODE>` | `spnutils apps gen-validators <pkg>` · `gen-barrel <pkg>` |
 | `support-universal` | `SUPPORT_UNIVERSAL` | universal | Capability-group package under `packages/`, runtime-agnostic (`src/<group>/…`, root barrel) | `spnutils apps gen-barrel <pkg>` |
 | `support-server` | `SUPPORT_SERVER` | server | Same shape, server-only | `spnutils apps gen-barrel <pkg>` |
 | `support-web` | `SUPPORT_WEB` | web | Same shape, browser-only; `ui/` sits at the **source root**, because there it is the published surface rather than a module's adapter to it | `spnutils apps gen-barrel <pkg>` |
-| `contract` | `CONTRACT` | universal | `packages/support-contract{-usecase}-ts` or `packages/module-contract-<mod>-ts` — a contract as a package of its own: `spkind.json` (`config.code` the module's code, or `null` for Support's or a shared contract), the barrel and an `openapi/` folder, with `src/contract/{constants.ts, states/, services/}` written by hand and `methods/`, `validators/`, `openapi/openapi.json` and, where a method carries `@cli`, `cli/commands.json` produced. Pure: no function, imports only `CONTRACT` packages. Run `spnutils apps scaffold kind contract -c <CODE>` | `spnutils apps gen-validators <pkg>` · `gen-barrel <pkg>` |
 | `module-server` | `MODULE_SERVER` | server | `packages/module-server-<mod>-ts` — the contract/app/entry triad (the contract moves to the module's `module-contract-<mod>-ts` package where it has one) + `migrations/` + module wiring (`interface.ts`, `<mod>Module.ts`, `<MOD>ModuleManager.ts`) + a `README.md`; its mirrors, `data-model.md` and `schema.sql` land in the repository's own tree under its domain (see **Target: app-module § Docs**) | `spnutils apps gen-validators <pkg>` (after states) · `gen-barrel <pkg>` |
 | `module-web` | `MODULE_WEB` | web | `packages/module-web-<mod>-ts` — `src/entry/ui/{components,hooks,pages,utils}` (the browser is a transport, so the UI is the module's **entry**; `contract/` and `app/` arrive beside it only once the module owns client-side rules), named exports only | `spnutils apps gen-barrel <pkg>` |
+| `client-api` | `CLIENT_API` | universal | `packages/client-<usecase>-api-ts` — the **shell** is scaffolded like any kind (manifest, tsconfigs, lint, tests, generator config, hand-written barrel). Only `src/generated/` is emitted, from the document `spnutils apps openapi emit` writes for the service; hand edits there are lost by design | `pnpm --filter <app> gen:client` |
 | `app-server` | `APP_SERVER` | server | `apps/service-<usecase>-ts` — bootstrap `index.ts`, `<CODE>AppManager.ts`, `interface.ts`, `modules/`, `envs/` (`local.env`, `cloud.env` — no secrets), the platform declaration's `apps[]` row | `spnutils infra app up <app>` · `pnpm migrate:up` |
 | `app-web` | `APP_WEB` | web | `apps/web-<usecase>-ts` — root holds only `index.tsx` · `interface.ts` · `<code>App.ts` · `<CODE>AppManager.ts`, with its stylesheets in `src/assets/styles/` (the entry is `assets/styles/index.css`); the shell (`AppRouter`, `nav`, app context) lives in `src/modules/boot/entry/ui/`, and vite carries per-module `manualChunks` | `spnutils infra app up <app>` |
 | `app-utility` | `APP_UTILITY` | server | `apps/utility<-usecase>-ts` — the layers of a module, the frame of an app; `src/index.ts` is the executable a user invokes (`#!/usr/bin/env node`), so **never run `gen-barrel` against it** | — |
-| `client-api` | `CLIENT_API` | universal | `packages/client-<usecase>-api-ts` — the **shell** is scaffolded like any kind (manifest, tsconfigs, lint, tests, generator config, hand-written barrel). Only `src/generated/` is emitted, from the document `spnutils apps openapi emit` writes for the service; hand edits there are lost by design | `pnpm --filter <app> gen:client` |
 | `app-module` | (the module's own) | — | A module folder inside an app — see **Target: app-module** below | |
 
 **Targets are kebab-case, and derived rather than tabled**: a target is its kind lowercased with `_` → `-`, so `MODULE_SERVER` is `module-server`. A superseded spelling is an **unknown** target, never a mapped one (`RULE.SUPPORT.APPS.027` · MUST · skill:spn-apps/implement) — it fails at the door.

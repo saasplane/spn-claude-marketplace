@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/04-plugins.md",
-      "seen": "c141e121"
+      "seen": "ed55f0cd"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md",
@@ -191,11 +191,28 @@ The listing is the only file that knows all four plugins exist, and nothing gene
 
 **The two modes differ in what you may edit and in nothing else.** A partner's workspace is a full workspace, worked the same way — its repositories carry their own concept, their own documents, their own code and their own tests. What it does not hold is the book and the marketplace, so the book is cited by name and the plugins arrive installed.
 
-**A partner reports a standard that is wrong or missing; they never edit the plugin they installed — MUST.** That edit sits in one plugin cache, reaches nobody else, and the next install replaces it. The ask crosses upward instead, as a written request, because a rule you cannot get from a plugin or a package is a gap in what the foundation publishes — and naming it is how it closes.
+**A partner extends by adding, and reports a standard that is wrong or missing; they never edit the plugin they installed — MUST.** That edit sits in one plugin cache, reaches nobody else, and the next install replaces it. The ask crosses upward instead, as a written request, because a rule you cannot get from a plugin or a package is a gap in what the foundation publishes, which makes the partner stage the conformance test of the whole model. Naming the gap is how it closes.
+
+**The plugin version is the standards version.** A repository states which Foundation it conforms to, so *the agent generated it differently* always has an answer.
 
 **A lesson for the agent goes into the book and the plugin, never only into memory** (`RULE.DEVEX.AGENT.143` · GUIDE). A memory reaches one person's windows on one machine. The book and the plugin reach every window, the builder's and every partner's, and the next install keeps them.
 
 **On a partner workspace the install fetches over the network**, and what it fetches is executable: hooks and the scripts behind them. The workspace floor allows that without asking, because the act writes a plugin cache and the workspace's own settings rather than publishing anything.
+
+## Repository wiring — never typed by a person
+
+A repository wires four things, and `spnutils repo agent-sync` writes them; a person writes none.
+
+| Piece | Holds | Written by |
+| --- | --- | --- |
+| Installed plugins | the standards and the provider renderings | the marketplace |
+| The repository's own instruction file, `CLAUDE.md` | what the repository declares about itself, the plugins it loads, and imports of its concept, its docs map and its inventory | `spnutils repo agent-sync` |
+| A generated file of the rules beside it | the rules that travel, what this repository currently contains, and the commands you run here | `spnutils repo agent-sync` |
+| Settings and hooks | permissions, and the guard that denies hand-edits to generated files | scaffolded once |
+
+**The instruction file states nothing itself.** A rule travels in a plugin and a fact lives in the repository's docs. The file imports the repository's own context, so the agent holds it the moment it first works in that repository, and nothing in the file can drift.
+
+**The inventory is generated; you never maintain it.** A builder's checkout holds the standards on disk and no packages; a partner gets both as installs.
 
 ## The set a repository gets is derived from its own claim
 
