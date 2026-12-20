@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/01-shape.md",
-      "seen": "4f8cb655"
+      "seen": "fcadb92e"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-analytics/01-shape/",
@@ -69,5 +69,7 @@ A **stat** is one metric's figure with its change against the comparison, a targ
 A **block** is analytics data that one design-system unit draws, and its kind says its family. Figures: STAT, STATS, CHART, RECORDS, EXTENSION. Layout: TABS, ARRANGE. Boxes: CARD (one block, which may lead somewhere), WIDGET (blocks under a head with actions and its own filters, with no `href`) and CONTAINER (blocks in a section of the page with the same). Filters stand in a chain, the page's, then a container's, then a widget's; a widget holds no box, a container holds no container, and a tab holds no TABS. A page is a head, a body of filters said once and its blocks, and a block runs alone or on a page with the same query either way.
 
 ## Where it stops
+
+No analytics module exists in 042: everything here is a contract shape, and a module's counts of now already work without one. The Analytics platform module is planned beside Search, and neither is built.
 
 It does not say what a record's change reports (`events.md`), what may be counted about a person (`consent.md`) nor which measures exist (`measures.md`).
