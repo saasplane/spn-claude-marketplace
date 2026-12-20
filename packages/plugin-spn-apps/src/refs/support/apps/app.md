@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/03-apps/05-app.md",
-      "seen": "87be2997"
+      "seen": "f2cfc434"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/05-app/",
-      "seen": "c3c13b85"
+      "seen": "91483b5a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/03-entry/01-pages.md",
@@ -263,7 +263,7 @@ Release a change and every node's output goes one of three ways, decided by its 
 | `APP_WEB` | a deployed static bundle behind declared entries |
 | `APP_UTILITY` | published and installed, never deployed |
 
-**Delivery follows the dependency direction**: toolchain, then support, then modules, then the clients regenerated from what those services publish, then the applications that compose them. Invert that order and an application ships against a package that does not exist yet. **A task mode runs before a serving mode**, so migrations complete before any entry accepts traffic. **A client is downstream of its service by construction** and cannot be released first. And **a module living inside an application ships inside its host** — it has no delivery of its own.
+**Delivery follows the dependency direction**: toolchain, then the contracts (a contract publishes before anything that imports it), then support (universal first, then server and web), then modules, then the clients regenerated from what those services publish, then the applications that compose them. Invert that order and an application ships against a package that does not exist yet. **A task mode runs before a serving mode**, so migrations complete before any entry accepts traffic. **A client is downstream of its service by construction** and cannot be released first. And **a module living inside an application ships inside its host** — it has no delivery of its own.
 
 A repository releases as one version, and every project it holds carries that version. Any two artifacts on the same version were built and tested together, which is what makes a client regeneration safe and a partner's report reproducible.
 
@@ -316,7 +316,7 @@ public/   copies verbatim → dist root     stable names — the author's chrome
 
 ### An app mounts a module's pages, writes its menu, and answers links
 
-**An app composes the modules it uses, and every part of that composition is data the app writes and start-up checks**: the mounts and their bases, the pages it lists, its own pages and its own `load` for a module's page, its menu and links, its extra gates on a mount and on a row, its redirects, and each mounted module's setup (`RULE.SUPPORT.APPS.313` · MUST · skill:spn-apps/implement), which the module reads through a hook it exports and which is written beside the base, so a module takes no value from a global.
+**An app composes the modules it uses, and every part of that composition is data the app writes and start-up checks**: the mounts and their bases, the pages it lists, its own pages and its own `load` for a module's page, its menu and links, its extra gates on a mount and on a row, its redirects, and each mounted module's setup (`RULE.SUPPORT.APPS.313` · MUST · skill:spn-apps/implement), which is written beside the base as two fields on the mount, `setup` (the module's own setup type, what it needs to run, such as its providers) and `config` (the values the app hands it), and which the module reads with `useWebModuleConfig(code)`, so a module takes no value from a global.
 
 **An app lists each module it mounts with a base it picks, and every page it serves is one full row** (`RULE.SUPPORT.APPS.289` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.290` · MUST · skill:spn-apps/implement). `APP_MOUNTS` is `[{ mount: IAM_WEB_PAGES, path: 'people' }]`; `prepareAppPages(translate)` writes each row as `{ page, path, label, icon, load?, needs? }` with the full address, a translate call for the label and no default; `prepareAppNav(translate)` is the app's own menu, an entry naming a page it lists. A page the app does not list is not mounted. The app stops at start-up when a row misses a value or lists a page whose `load` is `null` (`RULE.SUPPORT.APPS.291` · MUST · skill:spn-apps/implement), and seven fixed rules hold (`RULE.SUPPORT.APPS.292` · MUST · skill:spn-apps/implement): module pages under their mount's base; no two mounts share a base; no own page under a mount's base; no two pages share an address; a gate adds and never removes, and it is three parts added together, the module's `needs` for the page, the mount's and the row's `needs` (a row `needs` naming a permission or an enablement no mounted module declares stops start-up, and a menu entry whose gate the person does not meet is absent); `/link` is reserved; and a redirect is a `{ from, page }` entry of the list the app passes, which start-up refuses when `from` equals or falls under a live address or under `/link`, when `page` is one the app does not list, or when `from`'s params do not cover the page's. Labels are translate calls (`RULE.SUPPORT.APPS.300` · MUST · skill:spn-apps/implement). The category of a page comes from the app: its router wraps each group of rows sharing a category once in `DSPageCategory`.
 

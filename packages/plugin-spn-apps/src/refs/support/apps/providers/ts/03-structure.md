@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/03-structure.md",
-      "seen": "78301730"
+      "seen": "89e6cddc"
     }
   ]
 }
@@ -69,7 +69,7 @@ packages/<name>/
 
 ### One server module, one package, two doors
 
-A server module is one folder, one kind and one published package, and the package has two doors; a service chooses a door by what it imports. The main door, `import { IAMRuntimeModuleManager } from '@saasplane/module-server-iam-ts'`, reaches the whole of `src/` and is used by the service that mounts the module. The `/remote` door, `import { IAMRemoteModuleManager } from '@saasplane/module-server-iam-ts/remote'`, reaches `src/contract/` and `src/remote/` and nothing else, and gives the contract, the remote manager and `<code>Module` typed with the contract only; a service that calls the module in another service uses it.
+A server module is one folder, one kind and one published package, and the package has two doors; a service chooses a door by what it imports. The main door, `import { IAMRuntimeModuleManager } from '@saasplane/module-server-iam-ts'`, reaches the whole of `src/` and is used by the service that mounts the module. The `/remote` door, `import { IAMRemoteModuleManager } from '@saasplane/module-server-iam-ts/remote'`, reaches `src/remote/` and the contract package `module-contract-iam-ts` and nothing else, and gives the remote manager and `<code>Module` typed with the contract only; a service that calls the module in another service uses it, and a service that needs only the module's types takes them from the contract package. The main door reaches the whole of `src/` and the contract package it imports.
 
 ```
 packages/module-server-iam-ts/
@@ -77,7 +77,6 @@ packages/module-server-iam-ts/
 ├── rollup.config.js                    one line that asks the toolchain for the build
 ├── remote/package.json                 three lines, for the type checker: its entry is ../src/remote/index.ts
 └── src/
-    ├── contract/                       data only: constants.ts (IAM_MODULE_CODE and IAM_MODULE_CONFIG: the module names itself), states/ (with migration.ts: IAMMigrationContribution, what other modules hand this one) and services/ by hand, validators/ and methods/ produced
     ├── remote/                         by hand: index.ts, interface.ts, IAMRemoteModuleManager.ts, iamModule.ts
     ├── app/  entry/
     ├── migrations/                     migration files only, and support/ (contributions.ts: IAM_MIGRATION_CONTRIBUTIONS, what this module hands to others; hooks.ts: the three hooks, for a module that owns tables others contribute to; IAMContributionStore.ts: the store the hooks write through; utils/audit.ts: the contribution audit)
@@ -86,13 +85,13 @@ packages/module-server-iam-ts/
     └── index.ts                        the main door
 ```
 
-- **The command produces validators and methods inside `src/contract/`, and nothing outside it — MUST.** Everything else, the `remote/` folder too, is written by hand.
-- **`src/contract/` and `src/remote/` MUST NOT import from the rest of the module**, so the second door loads no implementation. The toolchain's check refuses such an import, as it refuses logic in `src/contract/`.
+- **The command produces validators and methods inside the contract package's `src/contract/`, and nothing outside it — MUST.** Everything in the server package, the `remote/` folder too, is written by hand.
+- **The contract package and `src/remote/` MUST NOT import from the rest of the module**, so the second door loads no implementation. The toolchain's check refuses such an import, as it refuses logic in `src/contract/`.
 - **`remote/interface.ts` MUST NOT import the module's own `src/interface.ts`**, which names the inner services and repositories. A mounted module has to fit the contract type where the framework hands it out, so the two cannot drift apart unseen.
 - **A contract that uses another module's types imports them from that module's remote door**, never the main door.
 - **A module that may run in a service where another module is remote imports that module's `<code>Module` from its remote door.** There `services.impl` does not exist, so the compiler holds the rule that a module's inner services are reachable in the same process only.
 - **The scaffold gives a new server module its `remote/` folder and its door.**
-- **`src/migrations/` holds migration files only.** `src/migrations/support/` holds what supports them: `contributions.ts`, which hands the module's contributions to other modules; `hooks.ts`, only if the module owns tables that others contribute to; the contribution store, named for its class (`IAMContributionStore.ts`), because a file with one class is named for it; and `utils/audit.ts`. The contribution state sits in `src/contract/states/migration.ts`, because the validator generator reads states only from `contract/states/`. `src/contract/constants.ts` holds `<MOD>_MODULE_CODE` and `<MOD>_MODULE_CONFIG`.
+- **`src/migrations/` holds migration files only.** `src/migrations/support/` holds what supports them: `contributions.ts`, which hands the module's contributions to other modules; `hooks.ts`, only if the module owns tables that others contribute to; the contribution store, named for its class (`IAMContributionStore.ts`), because a file with one class is named for it; and `utils/audit.ts`. The contribution state sits in the contract package's `src/contract/states/migration.ts`, because the validator generator reads states only from `contract/states/`. The contract package's `src/contract/constants.ts` holds `<MOD>_MODULE_CODE` and `<MOD>_MODULE_CONFIG`.
 - **The door is a folder** because a module's manifest carries no entry-point map and server code resolves a package by path: inside the repository it points at the source, in the published package at the built files. A package's dependencies belong to the package and not to a door, so a module's manifest lists the libraries the module imports and no others.
 
 **What each layer folder may hold is a rule, not a habit.**
