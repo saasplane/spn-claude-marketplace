@@ -74,7 +74,7 @@ function print(rows: CostRow[]): void {
 
 /** What a call was: the six, which are the columns the report prints (Reading, Thinking, Changing, Running, Bookkeeping, Waiting). */
 const CLASSES = ["reading", "thinking", "change", "proof", "managing", "waiting"] as const;
-type Kind = (typeof CLASSES)[number];
+export type Kind = (typeof CLASSES)[number];
 const KINDS: readonly Kind[] = CLASSES;
 /** The name each class prints under. */
 const COLUMNS: Record<Kind, string> = { reading: "Reading", thinking: "Thinking", change: "Changing", proof: "Running", managing: "Bookkeeping", waiting: "Waiting" };
@@ -100,7 +100,7 @@ const GIT_MANAGING = /^(add|commit|push|pull|merge|rebase|checkout|switch|branch
  * hooks record is reading. A plugin command with a subgroup writes it into the action (`docs cycles write` is group `docs`, action
  * `cycles write`).
  */
-function classOfCommand(call: Record<string, unknown>): Kind {
+export function classOfCommand(call: Record<string, unknown>): Kind {
   const program = text(call.program) ?? "", group = text(call.group) ?? "", action = text(call.action) ?? "";
   const words = action.split(" ").filter(Boolean), sub = words.length > 1 ? words[0] : "";
   if (TEST_RUNNERS.includes(program) || program === "nx" || group === "test") return "proof";

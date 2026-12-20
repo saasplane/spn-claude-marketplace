@@ -21,7 +21,7 @@ function rootOf(): string {
 }
 
 /** The window whose command is this invocation: the newest start file, under any window's `pending/`, that reads as `debug window show this`. */
-function windowRunning(root: string): string {
+export function windowRunning(root: string): string {
   const sessions = dirname(sessionDir(root, "-"));
   let best: { session: string; at: number } | null = null;
   try {

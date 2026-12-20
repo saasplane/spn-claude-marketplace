@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/03-apps/05-app.md",
-      "seen": "f2cfc434"
+      "seen": "ba2e8600"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/05-app/",
-      "seen": "91483b5a"
+      "seen": "43768849"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/03-entry/01-pages.md",
@@ -344,6 +344,7 @@ A public address differs from a module's signed-in address in one way: the signe
 - **A sitemap lists the canonical addresses.** robots.txt controls crawling and `noindex` controls indexing, and the two are not used on one address. A demo site, a preview environment and any signed-in page are never indexed.
 - **A closed job** carries a past `validThrough` or answers 404 or 410; **a sold-out item that will return** stays with `OutOfStock`; **one that will not return** answers 410 or redirects to its nearest page, never the home page.
 - **The shell holds the default head, and each public page sets its own through the stack's one head hook when it loads** (`RULE.SUPPORT.APPS.269` · MUST · skill:spn-apps/implement). The shell carries the language, the default title and description, the theme colours, the icons, the share preview, `robots` and the content policy the build writes, and the structured data, and carries no canonical link and no `og:url`. A page sets its title, description, canonical link and share preview, and `noindex` off production; a public site ships `robots.txt` and `sitemap.xml`, and a privacy notice where it states a privacy commitment.
+- **The app shell and its server host mount the one head context, an artifact page sets its head through the same hook, and one head builder serves the viewer and the build of a published site** (`RULE.SUPPORT.APPS.315` · MUST · skill:spn-apps/implement). Every artifact page carries its own title, description, canonical address and share tags both in the browser and in the built file, and a site stores no base address.
 - **How the app serves the page to a crawler is not settled.** A web app is a static bundle with one `index.html`, one title and one description for every address, so a public page that must carry its own title, markup and status needs a server answer that the deployment chapter does not provide yet. The choice between pre-rendering at build, a rendering edge and a rendering service is the product's to make.
 
 ## What an application owns that a module never does

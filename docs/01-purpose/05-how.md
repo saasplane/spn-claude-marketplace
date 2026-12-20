@@ -5,7 +5,7 @@
   "title": "How",
   "lenses": ["ARCHITECT"],
   "status": "DONE",
-  "description": "How the marketplace works: the foundation states and this repository delivers, an instrument restates a chapter and names it, and a change reaches a session in four moves.",
+  "description": "How the marketplace works: the foundation states, this repository delivers, and an instrument restates a chapter and names it.",
   "summary": "How the marketplace works: the foundation states and this repository delivers, an instrument restates a chapter and names it, and a change reaches a session in four moves from an edit to a fresh window.",
   "keywords": ["purpose", "how", "way", "restate", "install", "release"]
 }

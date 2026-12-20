@@ -7,7 +7,7 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "bd119954"
+      "seen": "d79ccbd3"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
@@ -15,7 +15,7 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
-      "seen": "210c0b6f"
+      "seen": "eb31b12b"
     }
   ]
 }
@@ -175,7 +175,7 @@ A page is decided in four steps, in this order (`RULE.SUPPORT.SURFACE.052` · MU
 **A site's page is built from its app's design language, and that is read first** (`RULE.SUPPORT.SURFACE.440` · GUIDE). A design language is the app's choices of page templates, section style, interaction style, media style and density, made from the design system's units and tokens; `refs/support/surface/design-languages.md` states it, and `refs/support/surface/design-languages/` holds the starting list, Stone, Daylight and a dense technical one, each as data with a sample. Before any section is chosen:
 
 - **Read the app's guide in its own docs and its data file in its code, and follow them.** Each app of a repository has its own, because they serve different people. Where the app has none, make one by the method before the page: ask who the app is for and which two or three sites the developer likes and one they dislike; read those sites live in a headless browser with its own profile, never by a fetch alone; map each technique to a choice of the language's parts (Shared, then each category's Structure and Style, eight parts each); propose two or three design languages, the nearest of the starting list and its variations, each drawn on a real stretch of the app in its own brand, at a desktop and a phone, light and dark, side by side; record the pick as a guide page in the app's docs, with the references by address and date, and as the data file. With no references, start from the audience and the starting list. When a choice changes, change the guide and the data together.
-- **Outside sites are read and never copied** (`RULE.SUPPORT.SURFACE.441` · MUST · skill:spn-surface/design). No words, pictures, code or branding reach the app; only techniques do, each mapped to a choice.
+- **Outside sites are read and never copied** (`RULE.SUPPORT.SURFACE.441` · MUST · skill:spn-surface/language). No words, pictures, code or branding reach the app; only techniques do, each mapped to a choice.
 - **Each section takes one emphasis and never two** (`RULE.SUPPORT.SURFACE.438` · GUIDE): the page's ground, its own fill, the emphasis band of the hero or the closing call, or the one highlight. Answer the Highlight, Gradient and Shape tests in `site-patterns.md` for each section, and the design language says how that emphasis looks.
 - **Each section gets its case line, and the reply shows it** (`RULE.SUPPORT.SURFACE.439` · GUIDE): each answer, the test that decided it, and what the other answer would cost. The developer corrects a test's answer, and the section follows.
 - **A technique no choice covers, and a class written on a unit to get a look, is a gap for the design system** (`RULE.SUPPORT.SURFACE.442` · GUIDE). Record the missing choice or prop, and never style it over on the page.
@@ -414,9 +414,9 @@ A tree is complete with no drawing. Draw it where the window holds the Figma con
 
 The page is a use case, composed from the published library in a file that is not a library file. It is never put into a library file. Where the drawing needs a block or a value the library lacks, that is a change of the library, which the `library` skill makes through the connector (`refs/support/surface/delivery-library.md`, under "A developer's hands are two, and you change the library through the connector"; before a connector write, read its heading "The connector's facts"). Read `skills/library/steps/change-library.md` (the `library` skill) and follow its walk, which is the record path: the plan from the snapshot, `spnutils apps surface record`, the drawing from the records by the plugin's code through the connector, `spnutils apps surface gaps` and its fixes in the drawing, and the read-back of each page. Name the developer's next step, and show the result. A child agent that sends `use_figma` cannot read the connector's own skill, so give a writer of one page `skills/library/steps/writer-brief.md` with its order, and any other child `skills/library/steps/connector-rules.md`. Never ask a developer to draw, rebind or confirm anything in Figma: a developer's hands are two, saving a named version before the connector's first change in a library file, which the connector cannot save, and publishing a file. Nothing else is asked.
 
-**Of units, the library draws the core units only** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design). The book does not name a unit that a stack provides on its own, so the library holds no published component for one, and the order of a change does not bind it. Surface's core composites are `DSDataTable`, `DSFilterBar`, `DSFilterFacets`, `DSComparison`, `DSQuote` and `DSFeature`, and its core widget is `DSCardWidget`. The unit that places a list beside the detail of its chosen row is the web stack's own, `DSListDetail`, so the library holds none for it (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design).
+**Of units, the library draws the core units only** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design). The book does not name a unit that a stack provides on its own, so the library holds no published component for one, and the order of a change does not bind it. Surface's core composites are `DSDataTable`, `DSFilterBar`, `DSFilterFacets`, `DSComparison`, `DSQuote` and `DSFeature`, and its core widget is `DSCardWidget`. The unit that places a list beside the detail of its chosen row is the web stack's own, `DSListDetail`, so the library holds none for it (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library).
 
-**The library draws nothing of a pattern** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design). It holds the core units with their properties and their cases, the icons, and the places of the layout. It holds no task pattern, no app page kind, no skeleton and no sample page: a page or a pattern is composed from the published units on request. A stack's own unit that every stack should build joins the book first, and the library draws it then.
+**The library draws nothing of a pattern** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library). It holds the core units with their properties and their cases, the icons, and the places of the layout. It holds no task pattern, no app page kind, no skeleton and no sample page: a page or a pattern is composed from the published units on request. A stack's own unit that every stack should build joins the book first, and the library draws it then.
 
 ## 8. Draw it as skeletons — a mock, with no Figma
 
@@ -441,7 +441,17 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A footer holds at most four columns, in one order: the site's own columns, then More from the product, then Company, and under them the legal bar** (`RULE.DEVEX.WORKSPACE.645` · MUST · skill:spn-surface/design)
 - **A column's heading is the one word its site type uses for that kind** (`RULE.DEVEX.WORKSPACE.646` · MUST · skill:spn-surface/design)
 - **A docs home opens with a Start here section, then the categories, then the popular and the latest pages** (`RULE.DEVEX.WORKSPACE.649` · MUST · skill:spn-surface/design)
-- **For each app, the site holds one sidebar group of three parts, Overview, Flows and Screens** (`RULE.DEVEX.WORKSPACE.653` · MUST · skill:spn-surface/design)
+- **For each app, the site holds one sidebar group that follows the app: Overview, the app's own menu, Other pages and Flows** (`RULE.DEVEX.WORKSPACE.653` · MUST · skill:spn-surface/design)
+- **The guides site and the changelog site each open on a landing page, never on their first page** (`RULE.DEVEX.WORKSPACE.660` · MUST · skill:spn-surface/design)
+- **A screen is drawn, never described** (`RULE.DEVEX.WORKSPACE.661` · MUST · skill:spn-surface/design)
+- **A record unit is picked by lookup, never written on a page** (`RULE.DEVEX.WORKSPACE.662` · MUST · skill:spn-surface/design)
+- **A page's readers stand at the top of its side column, in a *Who it's for* widget** (`RULE.DEVEX.WORKSPACE.663` · MUST · skill:spn-surface/design)
+- **A home's hero stands on the design language's backdrop, and takes a picture beside its words where the home's file names one** (`RULE.DEVEX.WORKSPACE.664` · MUST · skill:spn-surface/design)
+- **A top bar groups its entries into dropdowns and never folds them under a More menu** (`RULE.DEVEX.WORKSPACE.665` · MUST · skill:spn-surface/design)
+- **A changelog item carries its code names and its links as parts and never as raw Markdown** (`RULE.DEVEX.WORKSPACE.666` · MUST · skill:spn-surface/design)
+- **A goal's work is one inline strip under its KPI tiles** (`RULE.DEVEX.WORKSPACE.670` · MUST · skill:spn-surface/design)
+- **A stat's facts are metrics only** (`RULE.DEVEX.WORKSPACE.671` · MUST · skill:spn-surface/design)
+- **A dashboard's Work section shows five tiles that carry seven metrics, and a workstream page shows five tiles** (`RULE.DEVEX.WORKSPACE.672` · MUST · skill:spn-surface/design)
 - **A panel holds one or more content parts. It can hold one header and one footer** (`RULE.SUPPORT.APPS.147` · MUST · skill:spn-surface/design)
 - **The card stays a separate block beside the panel** (`RULE.SUPPORT.APPS.148` · MUST · skill:spn-surface/design)
 - **A frame is drawn once on any part of a page** (`RULE.SUPPORT.APPS.149` · MUST · skill:spn-surface/design)
@@ -724,3 +734,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **An app may retune the seed of a hue by overriding its token in its own stylesheet, and never sets a role; the theme carries no hue.** (`RULE.SUPPORT.SURFACE.700` · MUST · skill:spn-surface/design)
 - **The edge of a box is neutral unless it is told otherwise.** (`RULE.SUPPORT.SURFACE.701` · MUST · skill:spn-surface/design)
 - **A colour is picked by what it means, and the meaning is fixed in the unit.** (`RULE.SUPPORT.SURFACE.702` · MUST · skill:spn-surface/design)
+- **Launching a product's website is a flow of its own** (`RULE.SUPPORT.SURFACE.703` · MUST · skill:spn-surface/design)
+- **A record's tick box and menu stand once on each form of its unit** (`RULE.SUPPORT.SURFACE.704` · MUST · skill:spn-surface/design)
+- **A record's units are one `<State>Item` and one `<State>Feature` for each state, with variants named `<JOB>_<FORM>` for where they stand, and no `<State>Widget`** (`RULE.SUPPORT.SURFACE.705` · MUST · skill:spn-surface/design)
+- **A chart's look belongs to the theme, and a chart states only what it changes** (`RULE.SUPPORT.SURFACE.706` · MUST · skill:spn-surface/design)

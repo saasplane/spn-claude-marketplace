@@ -4,7 +4,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "5f7fff24"
+      "seen": "1a2606fb"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -65,20 +65,20 @@ disagree, the chapter wins and this file is wrong.
 
 ## The masthead comes first, and it is three levels
 
-**A page opens on its Title, its Subtitle and its Description, and nothing else sits above the
+**A page opens on its Title, its Summary and its Description, and nothing else sits above the
 first heading.** In a construct seat you type them in three places:
 
 | Level | What you type in the seat | What it holds |
 | --- | --- | --- |
 | **Title** | the `# Title` line, matching the block's `title` | the construct's own name, in full |
-| **Description** | a `description` field in the `spn:doc` block (one sentence of at most 160 characters; a `subtitle` is refused, and a paragraph only the page draws is the `summary` field). Never a paragraph in the body, because `docs page` reads the first lead paragraph as the standfirst | one plain sentence: the construct's one-line promise |
+| **Description** | a `description` field in the `spn:doc` block (one sentence of at most 160 characters, the line a list, a card and a search row read; a `subtitle` is refused, and the sentence the page shows under its title is the `summary` field). Never a paragraph in the body, because `docs page` reads the first lead paragraph as the standfirst | one plain sentence: the construct's one-line promise |
 | **Description** | the first paragraph after the tag line, and only one | what it is · why read this page · at most two short sentences on how the page runs |
 
 **All three are plain language** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check): everyday
 words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same
-sentence does not explain. The block's `summary` is the Description's first sentence, word for word.
-**Show a new Title or Subtitle to the developer before you write it.** The only exemption is the
-foundation Concept page's Title and Subtitle, fixed by `DEC.DEVEX.WORKSPACE.143`. What each level holds on the
+sentence does not explain. The block's `summary` is the sentence the page shows under its title.
+**Show a new Title or Summary to the developer before you write it.** The only exemption is the
+foundation Concept page's Title and Summary, fixed by `DEC.DEVEX.WORKSPACE.143`. What each level holds on the
 other page kinds is [`doc-sets.md`](doc-sets.md) § Every page opens on a masthead of three levels.
 
 ## Most of a page is not a block

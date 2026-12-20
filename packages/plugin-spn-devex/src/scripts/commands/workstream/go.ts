@@ -24,7 +24,7 @@ import {
 import { PLUGIN_TEMPLATES } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { passFindingOf, passTableOf } from "../../lib/passes.ts";
 import { refFile } from "../../lib/work-map.ts";
-import { arcDataDir, arcIdsOf, logEvent, logFileOf, notesDirOf, readArc, readJson, readJsonl, readSheet, workspaceOf, writeWhole } from "../../lib/workstream.ts";
+import { arcDataDir, arcIdsOf, logEvent, logFileOf, notesDirOf, readArc, readJson, readJsonl, readSheet, unlandedItems, workspaceOf, writeWhole } from "../../lib/workstream.ts";
 import { DONE_STATES, GO_PART_SETTLED, renameDataToWork, type ArcData, type GoPart, type GoPlan, type SheetEntry } from "../../lib/workstream-schema.ts";
 import { arcNamed, listOf, workstreamNamed } from "./_shared.ts";
 import { layoutFindings, readLayout } from "./layout.ts";
@@ -472,6 +472,7 @@ export function checkGo(args: string[]): number {
   const plan = planOf(ws, arc);
   const scope = planScope(ws, plan);
   const findings = unheldEntries(plan, scope).map((ref) => `${ref} is held by no part`);
+  for (const name of unlandedItems(ws, arc)) findings.push(`${name} is decided and names no line of the docs that took it (RULE.DEVEX.WORKSPACE.676)`);
   let marked = false;
   const parts = plan.parts.map((part) => {
     const moved = staleEntries(part, plan, scope);

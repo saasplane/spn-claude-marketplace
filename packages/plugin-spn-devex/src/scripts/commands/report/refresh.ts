@@ -28,6 +28,7 @@ import { dirname, join, resolve } from "node:path";
 import { type Action, VALUE, readWords, repositoryOf, UsageFault } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { constructsDir, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { withOffset } from "../../lib/clock.ts";
+import { checkRows, describeNotes, ledgerReachable, ledgerRows, lastDayIn, readLines } from "../../lib/work-ledger.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
 import { foundationAbsence as coverageAbsence, levelRows, measure as measureCoverage } from "../coverage/measure.ts";
 
@@ -513,11 +514,28 @@ function run(args: string[], write: boolean): number {
   }
   if (measured.length === 0) { console.error("no repo was measured"); return 1; }
   lines.push({ file: join(runs, "audit.jsonl"), line: { caller, at, repos: measured, command: `report refresh ${write ? "write" : "check"}` } });
+  // THE TIME LEDGER, `DVX.WORK`: the days of the hooks' telemetry after the last day the file holds, written only where the Support checkout reads them.
+  const workFile = join(workspace, "content", "reports", "data", "devex", "work", "DVX.WORK.jsonl");
+  const unreachable = ledgerReachable(workspace);
+  const workNotes: string[] = [];
+  if (unreachable !== null) workNotes.push(`! DVX.WORK: not written; ${unreachable}`);
+  else {
+    const today = at.slice(0, 10), after = lastDayIn(workFile);
+    const { rows, notes } = ledgerRows(readLines(workspace));
+    const fresh = rows.filter((row) => row.dimensions.DAY < today && (after === null || row.dimensions.DAY > after));
+    const refused = checkRows(fresh);
+    if (refused.length) workNotes.push(`! DVX.WORK: not written; ${refused[0]}`);
+    else if (fresh.length) {
+      const note = describeNotes(notes);
+      lines.push({ file: workFile, line: { source: "DVX.WORK", measuredAt: at, caller, rows: fresh, note } });
+    } else workNotes.push("! DVX.WORK: no finished day to add");
+  }
   console.log(`${write ? "appending" : "would append"} ${lines.length} line(s) under ${runs}`);
   for (const one of lines) {
-    console.log(`  ${one.file.slice(runs.length + 1)}: ${JSON.stringify(one.line)}`);
+    console.log(`  ${one.file.startsWith(runs) ? one.file.slice(runs.length + 1) : one.file.slice(workspace.length + 1)}: ${JSON.stringify(one.line)}`);
     if (write) { mkdirSync(dirname(one.file), { recursive: true }); appendFileSync(one.file, `${JSON.stringify(one.line)}\n`, "utf8"); }
   }
+  for (const note of workNotes) console.log(note);
   if (write) console.log("  appended; the developer's commit puts the lines in the workspace repo");
   return 0;
 }

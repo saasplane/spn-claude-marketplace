@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/05-standards-names/",
-      "seen": "ae543006"
+      "seen": "08002f55"
     }
   ]
 }
@@ -91,6 +91,8 @@ These yes-or-no props each belong to one block or two. Each is no when it is not
 | `DSSectionContainer` | `flush` | the section draws no room of its own on any side, above, below or at the sides, so that the child runs to the edges of the section's place. Its words then line up with the box by `--section-box-inset` |
 | `DSCard` | `divided` | a line is drawn between each two parts of the card |
 | `DSSheet` | `modal` | the sheet takes the page over, with a scrim. Otherwise it stands beside the page, and the page stays usable. Yes by default |
+| `DSBadge` | `beam` | a moving line round the badge's border in that colour, for a badge that should catch the eye; the same prop stands on the box look, so a card, a box and a stored content box take it |
+| `DSArtifactFooterContainer` · `DSArtifactPageCardWidget` · `DSArtifactPagerWidget` · `DSArtifactCategoryPagesWidget` | the contract's own shapes | the artifact pack's footer, related-page card, previous and next links and a category's pages; each reads the contract's shapes and keeps none of its own |
 | `DSToolbar` | `bordered` | a frame is drawn around the row of controls. Yes by default |
 | `DSColorPicker` | `showValue` | the code of the colour is shown beside the swatch, in a field a person may type in. Yes by default |
 | `DSColorPicker` | `clearable` | an action that empties the picker is offered while it holds a colour. Yes by default |

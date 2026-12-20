@@ -14,7 +14,7 @@
 
 # Hooks
 
-`For: DevOps / SRE · DevSecOps / Security` · `Status: 🔮 PLANNING`
+`For: DevOps engineer · Security engineer` · `Status: 🔮 PLANNING`
 
 This plugin wires exactly one moment of a session — the point just before a write happens — because every rule it holds is about what a file contains. Read this page to see why one moment and two calls are enough to cover it. It explains the command this plugin names against the plugin root, and why no other moment is needed.
 

@@ -6,7 +6,7 @@
 // Input takes either case (`q28`, `Q28`, `036/Q28`); a stored id stays lowercase and everything printed or logged names the card with the capital.
 //
 //   spn-devex workstream suggestion add <workstream>[/<arc>] "<title>" [--preview …]        raise the next one, against the arc it names
-//   spn-devex workstream suggestion state <workstream> S<n> <state> [--words "…"] [--arc <arc>] [--changes-work]   move it on; shaped or decided with --arc sets or moves its arc; parked with --changes-work marks that it changes how you work
+//   spn-devex workstream suggestion state <workstream> S<n> <state> [--words "…"] [--arc <arc>] [--changes-work] [--landed-in <doc>[#line]]   move it on; shaped or decided with --arc sets or moves its arc; parked with --changes-work marks that it changes how you work
 //   spn-devex workstream suggestion edit <workstream> S<n> [--title …] [--preview …]         change its title or its preview
 
 import { basename } from "node:path";
@@ -119,7 +119,7 @@ function add(args: string[]): number {
 
 function state(args: string[]): number {
   refuseFlags(args, ["title", "preview"], (name) => `does not take \`--${name}\`: it is the suggestion's own — \`suggestion edit <workstream> S<n> --${name} …\` changes it.`);
-  const words = readWords(args, { words: VALUE, arc: VALUE, "changes-work": FLAG });
+  const words = readWords(args, { words: VALUE, arc: VALUE, "changes-work": FLAG, "landed-in": VALUE });
   const [ref, id, to, ...more] = words.paths;
   if (!id || !to || more.length) throw new UsageFault(`takes a workstream, a suggestion and a state: \`suggestion state <workstream> S<n> <${MOVES.join(" · ")}> [--words "…"]\`.`);
   if (!(MOVES as readonly string[]).includes(to)) throw new UsageFault(`reads \`${to}\` as no state to move to — one of ${MOVES.join(" · ")}. (A suggestion is raised by \`suggestion add\`.)`);
@@ -138,9 +138,28 @@ function state(args: string[]): number {
     if (to !== "parked") throw new UsageFault(`takes \`--changes-work\` only with \`parked\`: ${cardName(record.id)} moves to ${to}, and the mark is what a parked suggestion carries to the next window's start.`);
     record.changesWork = true;
   }
+  const landed = words.value("landed-in");
+  if (landed !== null) {
+    if (to !== "decided") throw new UsageFault(`takes \`--landed-in\` only with \`decided\`: ${cardName(record.id)} moves to ${to}, and only a decision names the line of the docs that took it.`);
+    record.landedIn = landed.trim();
+  }
   record.state = to as Suggestion["state"];
   const said = words.value("words");
   if (said !== null) record.words = said;
+  return save(file, records, record);
+}
+
+/** `suggestion land <workstream> S<n> --in <doc>[#line]`: record the document and line that took a decided suggestion (RULE.DEVEX.WORKSPACE.676). */
+function land(args: string[]): number {
+  const words = readWords(args, { in: VALUE });
+  const [ref, id, ...more] = words.paths;
+  if (!id || more.length) throw new UsageFault("takes a workstream and one suggestion: `suggestion land <workstream> S<n> --in <doc>[#line]`.");
+  const where = words.value("in");
+  if (!where || !where.trim()) throw new UsageFault("needs `--in <doc>[#line]`: the document, and the line, that states the decision.");
+  const { file, records } = load(ref);
+  const record = find(records, id);
+  if (record.state !== "decided") throw new UsageFault(`records where a decision landed, and ${cardName(record.id)} is ${record.state}.`);
+  record.landedIn = where.trim();
   return save(file, records, record);
 }
 
@@ -182,6 +201,7 @@ function write(args: string[]): number {
 
 export const actions: Record<string, Action> = {
   add: { describe: "raise a suggestion: the next number, raised; it also prints the decisions and rules that already speak to its title", usage: "<workstream>[/<arc>] \"<title>\" [--preview …] [--about CODE|FLOW|OTHER] [--file card.json]", run: add },
+  land: { describe: "record the document and line that took a decided suggestion (RULE.DEVEX.WORKSPACE.676)", usage: "<workstream> S<n> --in <doc>[#line]", run: land },
   state: { describe: "move it on: shaped, decided, parked or dropped, with the words beside the move", usage: "<workstream> S<n> <state> [--words \"…\"] [--arc <arc>] [--changes-work]", run: state },
   edit: { describe: "change its title or its preview, never its state", usage: "<workstream> S<n> [--title …] [--preview …]", run: edit },
   write: { describe: "retired: refuses, and names the command that fits what it was typed with", usage: "<workstream> [S<n>] …", hidden: true, run: write },

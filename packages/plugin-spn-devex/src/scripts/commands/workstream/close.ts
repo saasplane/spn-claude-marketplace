@@ -20,7 +20,7 @@ import { isTestCommand } from "../../checks/test-run.ts";
 import { closeValueRefusals } from "../../checks/workstream-state.ts";
 import { goFileOf } from "../../lib/go-plan.ts";
 import { USAGE_LOG } from "../../lib/usage.ts";
-import { approachOf, arcIdsOf, logFileOf, readJson, readJsonl, suggestionName, suggestionOpen, suggestionsFileOf, suggestionsOf, workspaceOf, writeJsonl, writeWhole } from "../../lib/workstream.ts";
+import { approachOf, arcIdsOf, logFileOf, readJson, readJsonl, suggestionName, suggestionOpen, suggestionsFileOf, suggestionsOf, unlandedItems, workspaceOf, writeJsonl, writeWhole } from "../../lib/workstream.ts";
 import { OUTCOMES, cardName, suggestionFaults, type Suggestion } from "../../lib/workstream-schema.ts";
 import { readSplit, type SplitRow } from "../debug/cost.ts";
 import { checkGo, renameGo } from "./go.ts";
@@ -313,6 +313,10 @@ export function run(args: string[]): number {
   // A SUGGESTION LEFT OPEN IS A CHOICE NOBODY MADE (RULE.DEVEX.WORKSPACE.489): the close names each one, before anything is stamped, raised or moved.
   const undecided = openRefusal(ws);
   if (undecided) return refuse(undecided);
+
+  // A DECISION IS MADE ONCE, IN A DOCUMENT (RULE.DEVEX.WORKSPACE.676): a decided card or suggestion with no `landedIn` refuses the close.
+  const unlanded = unlandedItems(ws);
+  if (unlanded.length) return refuse(`${unlanded.length === 1 ? "an item is" : `${unlanded.length} items are`} decided and name no line of the docs that took ${unlanded.length === 1 ? "it" : "them"}: ${unlanded.join(" · ")}. Record each with \`workstream question land\` or \`workstream suggestion land\` (RULE.DEVEX.WORKSPACE.676)`);
 
   // WHAT THE WORK WAS FOR IS SAID BEFORE IT CLOSES (RULE.DEVEX.WORKSPACE.624): no KPI and no `noKpi`, a code the catalogue lacks, an arc KPI the workstream lacks, and a KPI change after DECIDED with no words refuse.
   const unsaid = closeValueRefusals(ws);

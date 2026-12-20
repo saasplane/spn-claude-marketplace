@@ -1644,6 +1644,25 @@ export function suggestionName(one: { id: string; title: string }): string {
   return `${cardName(one.id)} "${title}"`;
 }
 
+/**
+ * The decided items that name no line of the docs (RULE.DEVEX.WORKSPACE.676): a question answered or a suggestion decided with no `landedIn`.
+ * `arc` bounds it to the items of one arc. A withdrawn question and a parked or dropped suggestion decided nothing and are not read.
+ */
+export function unlandedItems(ws: string, arc?: string): string[] {
+  const landed = (one: Record<string, unknown>, own: unknown): boolean => (arc !== undefined && own !== arc) || (typeof one.landedIn === "string" && one.landedIn.trim() !== "");
+  const out: string[] = [];
+  for (const one of readQuestions(ws)) {
+    const answer = (one.answer ?? {}) as Record<string, unknown>;
+    if (one.state === "answered" && !landed(answer, one.arc)) out.push(cardName(one.id));
+  }
+  for (const line of readJsonl(suggestionsFileOf(ws))) {
+    if (!line || typeof line !== "object") continue;
+    const one = line as Record<string, unknown>;
+    if (one.state === "decided" && !landed(one, one.arc)) out.push(cardName(String(one.id)));
+  }
+  return out;
+}
+
 /** Whether a suggestion is still open: raised, or shaped but not yet decided, parked or dropped. */
 export const suggestionOpen = (one: { state: string }): boolean => one.state === "raised" || one.state === "shaped";
 

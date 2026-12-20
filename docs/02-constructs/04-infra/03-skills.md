@@ -14,7 +14,7 @@
 
 # Skills
 
-`For: DevOps / SRE · Architect` · `Status: 🔮 PLANNING`
+`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
 
 The skills here are how an estate — the infrastructure a product runs on — gets changed: by editing what it declares itself to be, then letting a tool render and apply that declaration. Read this page before you make a change, or when you want to know which skill covers which step. It covers saying what the estate is, reading a rendering before anyone approves it, writing a new piece for it to run, and publishing a finished piece.
 

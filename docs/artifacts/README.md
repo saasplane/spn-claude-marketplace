@@ -4,7 +4,7 @@
   "title": "Artifacts — What This Repository Authors",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "IMPLEMENTING",
-  "description": "The pocket of this repository: the concept hub that gives CONCEPT.md a readable face, the construct pages produced from the model's seat files, and the reports somebody asked for.",
+  "description": "The pocket of this repository: the Concept page, the construct pages produced from the seat files, and the reports somebody asked for.",
   "keywords": ["artifacts", "pocket", "overview", "hub", "constructs", "reports", "marketplace", "plugins"]
 }
 -->

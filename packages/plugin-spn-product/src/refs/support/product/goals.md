@@ -33,7 +33,7 @@ Write or check a product's Goals page. A purpose says where a product is going. 
 
 **A goal refers to a measure by the word and definition Analytics gives it, and does not define one itself, and a target lives in goals, never inside a measure's definition** (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief). The business part of Ideate, how the product earns and the measures that say it works, ends here as goals.
 
-**A goal is written in the words a leader would use to describe where the product stands** (`RULE.SUPPORT.PRODUCT.022` · GUIDE · skill:spn-product/brief).
+**A goal is written in the words a leader would use to describe where the product stands** (`RULE.SUPPORT.PRODUCT.022` · GUIDE).
 
 ## The scorecard and the bet
 

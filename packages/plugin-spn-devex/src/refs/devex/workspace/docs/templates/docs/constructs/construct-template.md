@@ -95,7 +95,7 @@
 } -->
 <!-- THE ONLY FILE AN AGENT AUTHORS for a construct. `docs page write` produces the HTML page from it — one block per
      `##`, no block is forced and none is numbered. The block keeps eight keys: `id`, `variant`, `title`, `lenses`,
-     `status`, `dependsOn`, `subtitle`, `summary`. `subtitle` is the page's Subtitle, the construct's one-line promise; `docs page`
+     `status`, `dependsOn`, `description`, `summary`. `summary` is the page's Summary, the construct's one-line promise; `docs page`
      renders it under the h1, and it is plain language, like the Description. `dependsOn` is the reading order and the only record of what this construct
      needs; the domain face renders it. `status` is rolled up by `docs status write` from the behaviour rows at this
      construct's own path — `03-behaviors/<same relative path>` — and is never typed. IN A `FOUNDATION` REPOSITORY THERE

@@ -130,7 +130,7 @@ export const SIGNS = ["CROSSES_REPO", "CHANGES_PARTNER_SURFACE", "SETS_PATTERN"]
 export const VIEW_MADE = ["FRESH", "SPOKEN"] as const;
 export const SCOPES = ["CORE", "PERIPHERY"] as const;
 /** `entries` is what the card is cited in, and `[]` records that the answer changes no repository file. */
-export type Answer = { key?: string | null; words: string; at: string; entries?: string[] };
+export type Answer = { key?: string | null; words: string; at: string; entries?: string[]; landedIn?: string };
 /** `raisedBy` is the session id of the window that raised the card; a card raised before it was recorded has none. */
 export type Question = { v?: number; id: string; arc: string; title: string; state: string; raised: string; raisedBy?: string; shownIn: string[]; card: Card; answer: Answer | null; [field: string]: unknown };
 

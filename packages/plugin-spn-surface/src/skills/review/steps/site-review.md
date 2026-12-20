@@ -27,7 +27,7 @@ Read this when the developer asks to review a site that is running, and at an ar
    `node site-walk.mjs --base <https://host> --routes-file <routes.txt> --out <folder> --shots`
    It visits every route at a phone (390), a tablet (834), the narrowest side-by-side width (1024) and a desktop (1440), in light and in dark, and reads computed values.
 3. **Read what it reports**, by page:
-   - **Media.** Each medium's scale and its smallest rendered text. A drawing under scale 0.5, or text under 11 px, is redrawn for its column (`RULE.SUPPORT.SURFACE.589` · MUST · skill:spn-surface/design).
+   - **Media.** Each medium's scale and its smallest rendered text. A drawing under scale 0.5, or text under 11 px, is redrawn for its column (`RULE.SUPPORT.SURFACE.589` · MUST · skill:spn-surface/language).
    - **Hidden at rest.** Parts of a medium still at opacity 0 or hidden after every reveal played.
    - **Sideways scroll.** Any page wider than its window.
    - **The head.** Title, description, canonical link, share preview, language, one `h1` (`RULE.SUPPORT.APPS.269` · MUST · skill:spn-apps/implement).

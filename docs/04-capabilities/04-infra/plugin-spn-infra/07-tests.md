@@ -4,7 +4,7 @@
 
 # Tests in spn-infra
 
-`For: DevOps / SRE · Quality engineer` · `Status: ✅ DONE` · `Realizes: Tests`
+`For: DevOps engineer · Quality engineer` · `Status: ✅ DONE` · `Realizes: Tests`
 
 `packages/plugin-spn-infra/tests/` holds a runner, a harness and one tier. **The tier comes first and the mirror second**: `unit/` says what kind of proof a suite is, and the path under it repeats the path of the file being proven. The refusals this plugin ships are regular expressions over text somebody is about to write, so each rule is asserted against what it must refuse **and** against what it must let through — a rule tested only on known-bad input cannot tell you it is conservative.
 
