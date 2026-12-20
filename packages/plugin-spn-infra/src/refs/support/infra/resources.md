@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/04-infra/04-resources.md",
-      "seen": "4b3dbe37"
+      "seen": "3156b271"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/04-resources/",
-      "seen": "4a61f255"
+      "seen": "a2af66ed"
     }
   ]
 }
@@ -30,7 +30,7 @@ A resource is a backing service that holds state: a database, a cache, a queue, 
 | `QUEUE` | a broker, auto-create off | topics `{owner}-{noun}`, created by its own migrations |
 | `STORAGE` | the default store `app`, a bucket private with no exception | an area for each module code under a root of the default store (`private/<module>/…`); documents through the one document system, never a key prefix |
 
-**The secret store is on no row, because nobody declares it — every environment has one, so asking for it would be asking for something already there.** The set of four is closed and total: a fifth engine is a contract change, exactly the ceremony a baseline set should demand.
+**The secret store is on no row, because nobody declares it — every environment has one, so asking for it would be asking for something already there.** The set of four is closed and total: a fifth engine is a contract change, exactly the ceremony a baseline set should demand. Two more families are decided and not built yet (`RULE.SUPPORT.INFRA.163` · MUST · skill:spn-infra/implement): a columnar analytics store, ClickHouse by default, and a search engine, OpenSearch by default. Each is stood like the database, its default engine named `app` and never written, its tables or indexes carrying the module's prefix, with a restore proof and an owner's rebuild; an app never names an engine and reads through the stack's search and warehouse providers. They land in the estate's repositories with the next change to them, and the planned Search and Analytics platform modules are what will read them.
 
 **An environment also stands a key for stored secrets, and nobody declares that either** (`RULE.SUPPORT.INFRA.109` · MUST · skill:spn-infra/implement). A product stores some secrets it must read back, such as a provider key an organization brings, and its service encrypts each one before it saves the row. That needs a master key held where the data is not, so the environment's blueprint creates one in each environment, at apply. **It is a key of its own** — not the key that encrypts the engines' data, so reading the data and opening a stored secret are two separate rights. **It carries a policy of its own**: only the role of an application whose row lists the `SEAL` grant may use it; the role that provisions the account may not, and no database role can. **It is one for each environment** — the platform and its spaces share it, so an application in a space that lists the grant seals with the same key. **The declaration gains nothing for it** — no row to write and no engine family to name. **The key service renews it every year.** The key is built and released in the blueprints. It has not been stood on a real cloud account yet.
 

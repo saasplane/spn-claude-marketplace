@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "1a6df06e"
+    "commit": "aff16fdd"
   },
   "rules": [
     {
@@ -28624,7 +28624,13 @@
       "chapter": "02-constructs/02-support/04-infra/04-resources.md",
       "heading": "Analytics and search",
       "decision": "DEC.SUPPORT.INFRA.163",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/resources.md",
+          "heading": "What a resource is"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.INFRA.164",

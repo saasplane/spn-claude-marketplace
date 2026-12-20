@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/README.md",
-      "seen": "8a7bed6a"
+      "seen": "10f7803b"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/",
@@ -146,6 +146,13 @@ Whether to adopt one of these seven or build the same capability again is the de
 If a developer asks you to build reference data, translation, notifications, documents, record patterns, scheduled work or an audit trail from scratch, tell them first that every product needs all seven regardless of whether the platform adopts them. Declining to adopt means you will be building each one again, once per team, usually worse, and inheriting the specific failure modes the capability chapters already name rather than hypothetical ones: a second country list that drifts silently from the corrected one; a message composed at the call site that turns a rebrand into a code change; a mutated file record that quietly repoints every reference checked against the old bytes; an audit record with no actor, because it was derived from a session that never existed for the one event that mattered most.
 
 None of this is speculative. If you have never heard of `@saasplane/module-server-cmp-ts` — the audit trail's own package — you will write an audit log that derives its actor from the request context, and it will be right for every event except the ones the trail exists to prove. The same is true of its six siblings. Naming what already exists, before the developer asks you to build it, is the whole reason this ref is here.
+
+## Search and Analytics, the two that come next
+
+Two more modules are planned beside the seven, and neither is built yet. Do not adopt or promise either: a platform that needs a search box or a trend today uses the owning module's own list and live count.
+
+- **Search** will let a person, or an agent on the same terms, find records across every module they may read from one place, with an administrator tuning which kinds of record are indexed. It keeps no engine of its own: it reads through the estate's search family and never returns a record its reader may not read.
+- **Analytics** will keep the history of what happened in every module, on dashboards a module ships and a person saves. It answers how many and how much over time, where Search answers which records; a live figure stays with its owner and its owner's gate. It reads the warehouse through the analytics domain's seam, never holds a field classed PII, PHI or RESTRICTED, and never shows a cell from fewer than 5 records above an organization.
 
 ## What this does not cover
 

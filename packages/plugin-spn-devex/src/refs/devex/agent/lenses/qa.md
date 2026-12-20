@@ -8,7 +8,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
-      "seen": "c52755fd"
+      "seen": "eaba8a21"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
@@ -108,6 +108,7 @@
   - **While work is under way, a run covers what the change touched** (`RULE.DEVEX.WORKSPACE.207` · MUST · check:doc-check): rows counted through the capability page, the selection written in the order and passed after `--`, one freshly named run, acceptance read as `SUCCESS` from the run file.
   - **A whole tier runs before a push, in an arc's `PROOF` row, before a release, or in one of five named cases** (`RULE.DEVEX.WORKSPACE.245` · GUIDE). The `PROOF` row is the arc's one final re-check, where the whole tiers, the walks and the look run once, and no order runs them. The five cases: a published package changed and outsiders import it; a test configuration changed; a file was renamed, moved or deleted; a dependency moved; the developer asks. The release's dry run is the full pass: it runs every tier the release can run by itself and lists every failure, so the agent runs only the tier it names as not run, a client's contract tier, with the service up. A tier proven for the exact inputs the release ships is not run again: a past green verdict on the same key stands in for a run, integration and contract verdicts expire after 24 hours, and the tag names the run behind each tier (`RULE.SUPPORT.APPS.228` · MUST · skill:spn-apps/implement).
   - **Before a push, each tier the change touches runs whole for its node, once per batch**, since a batch of orders is pushed together: unit, component and integration without its live cases, and for an infra node its offline contract tier too. A source change touches every owed tier of its node, a case file its own tier, a document none. A check refuses the push when no whole, green run covers exactly the tree at the pushed commit, for each node the commits in `origin/develop..HEAD` touch, an apps node and an infra node alike. The commit runs no test check of the agent's; the tiers that need a running stack run in the pull request into `develop`.
+  - **A release runs from a clean tree at the commit it tags, with the tool installed globally; the one exception is the release that adds a kind**, which is made once with the tool built from its source, says so in its release record, and is followed by a patch with the same code made by the installed tool.
   - **A pipeline publishes evidence and never writes a document.**
   - **Keep each claim at one tier.** A gate is not a test, and no gate is inferred from another.
   - **Suites group by actor where the consumer is people, and by capability where it is a system.** **Leave the system as the tests found it.**

@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/02-events.md",
-      "seen": "6941fe3e"
+      "seen": "cd3e27ed"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-analytics/02-events/",
-      "seen": "c9338815"
+      "seen": "828aa537"
     }
   ]
 }
@@ -40,4 +40,4 @@ History cannot be counted from a table that only holds today, so each module say
 
 **An event is sent after commit and is safe to send twice** (`RULE.SUPPORT.ANALYTICS.011` · MUST). Delivery is at least once, and the event's id lets a reader drop a repeat. A service marks a save with `publishRecordChangeOnTransactionCommit`, and the collect handler, `SPRecordChangeCollectHandler`, installed in every service, publishes the folded event when the transaction commits.
 
-The envelope's types are decided and the framework's collect handler and helpers are built. No analytics module exists in 042 to read these events.
+The envelope's types are decided and the framework's collect handler and helpers are built. No analytics module exists in 042 to read these events; the Analytics platform module is planned, and not built.
