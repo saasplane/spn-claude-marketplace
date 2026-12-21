@@ -735,7 +735,7 @@ export function checkHold(root: string, mine: Set<string>, reply: string, presen
 // the one that starts, or the plain words for handing over. A handover block with no such sentence is
 // the shape a stop for a question owes, and it is not read as passing work on.
 const SESSION = new RegExp(
-  String.raw`\b(?:open|start|launch|use|continue|resume|carry on|paste|pick (?:this|it|that|the work) up)\b[^.?!\n]{0,24}?\b(?:new|fresh|another|next)\s+(?:window|session)\b` +
+  String.raw`\b(?:open|start|launch|use|continue|resume|carry on|paste|pick (?:this|it|that|the work) up)\b[^.?!\n]{0,48}?\b(?:new|fresh|another|next)\s+(?:window|session|chat)\b` +
   String.raw`|\bthe\s+next\s+(?:window|session)\s+(?:starts|begins|continues|resumes|picks)\b` +
   String.raw`|\bhand(?:ing)?\s+(?:this |it )?over\b`, "gi");
 const NOT_YET = /\b(?:will|would|'ll|once|after|before|until|when|going to|about to|then|may|might|could|if)\b[^.?!]{0,80}$/i;
@@ -1060,8 +1060,9 @@ export function checkHandover(reply: string, root: string, mine: Set<string>, gi
   const opening = openingOf(reply);
   if (opening)
     return [{ check: "handover", message:
-      `This ${handing ? "handover" : "close"} opens with ${opening}. Open with what was delivered and what was learned, ` +
-      `in short paragraphs, then the ask (RULE.DEVEX.WORKSPACE.206).` }];
+      (handing
+        ? `This handover opens with ${opening}. Open it with \`## ✈️ Handing over <arc> (<title>)\`, then what was delivered and what was learned, then the block (RULE.DEVEX.WORKSPACE.206).`
+        : `This close opens with ${opening}. Open with what was delivered and what was learned, in short paragraphs, then the ask (RULE.DEVEX.WORKSPACE.206).`) }];
   if (!handing) return [];
 
   // THE BLOCK IS OWED ONCE (RULE.DEVEX.WORKSPACE.189). A later reply names the handover in one line, and
@@ -1137,9 +1138,13 @@ export function checkHandover(reply: string, root: string, mine: Set<string>, gi
   const refusal = continueRefusal(lines.get("continue") ?? "");
   if (refusal)
     return [{ check: "handover", message: `the handover block's \`continue:\` line cannot start the next window: ${refusal}. Open it with the workstream folder and its arc, as \`continue:     <NNN-subject>/<arc> — <what the next window does>\`. The next window finds everything else from those two.` + WHOLE_AGAIN }];
-  // A REPLY THAT OPENS WITH THE HANDOVER'S HEADING IS HELD TO ITS SHAPE (S136): the title, the block between two \`&nbsp;\` lines, one closing paragraph.
+  // EVERY REPLY THAT GIVES THE BLOCK IS HELD TO THE HANDOVER'S SHAPE (S136), whatever it opens with: the title, what was
+  // delivered and learned, the block between two \`&nbsp;\` lines, one closing paragraph. On 12-21 a handover that opened
+  // with plain sentences slipped past a check that held only replies opening on the heading.
   const shape = shapeOf("handover");
-  if (shapeByTitle(reply, true)?.moment !== "handover") return [];
+  // A block given alone, with no words of the reply's own around it, is a sample of the block and is read for its lines only.
+  const wrapped = shaped.some((fence) => !quotesTemplate(fence)) && withoutFences(reply).trim() !== "";
+  if (shapeByTitle(reply, true)?.moment !== "handover" && !wrapped) return [];
   const problems = closingProblems(reply, shape);
   if (!problems.length) return [];
   return [{ check: "handover", message:
@@ -1837,7 +1842,7 @@ export const CLOSING_SHAPES: readonly ClosingShape[] = [
   { moment: "arc", icon: "🏁", size: 2, title: "<arc> (<title>) has landed", titleText: /^\S.* \(.+\) has landed$/u, sectionSize: 3,
     sections: ["📦 What we delivered", "🧠 What we learned"], optional: ["🔭 What's next"], thanks: false, retire: false },
   { moment: "handover", icon: "✈️", size: 2, title: "Handing over <arc> (<title>)", titleText: /^Handing over \S.* \(.+\)$/u, sectionSize: 3,
-    sections: [], thanks: true, retire: true },
+    sections: ["📦 What we delivered", "🧠 What we learned"], thanks: true, retire: true },
   { moment: "window", icon: "🛬", size: 2, title: "This window's handover is done", titleText: /^This window's handover is done$/u, sectionSize: 3,
     sections: ["📦 What we delivered", "🧠 What we learned"], thanks: true, retire: true },
   { moment: "workstream", icon: "🚀", size: 1, title: "<workstream> (<title>) is closed", titleText: /^\S.* \(.+\) is closed$/u, sectionSize: 3,
@@ -1859,7 +1864,7 @@ function shapeByTitle(reply: string, anySize = false): ClosingShape | null {
 function shapeText(shape: ClosingShape): string {
   const head = `\`${"#".repeat(shape.size)} ${shape.icon} ${shape.title}\``;
   if (shape.moment === "handover")
-    return `${head}, a line reading \`${NBSP}\`, the fenced handover block, a line reading \`${NBSP}\`, then one short paragraph that says where the next window picks up, says thanks and says this window can be retired`;
+    return `${head}, a line reading \`${NBSP}\`, ${shape.sections.map((one) => `\`${"#".repeat(shape.sectionSize)} ${one}\` with bullets, a line reading \`${NBSP}\``).join(", ")}, the fenced handover block, a line reading \`${NBSP}\`, then one closing paragraph that says where the next window picks up, ends on \`Thank you 👍\` and asks the developer to retire this window`;
   return [head, `a line reading \`${NBSP}\``, "one warm paragraph",
     ...shape.sections.map((one) => `a line reading \`${NBSP}\` and \`${"#".repeat(shape.sectionSize)} ${one}\``),
     ...(shape.optional ?? []).map((one) => `optionally a line reading \`${NBSP}\` and \`${"#".repeat(shape.sectionSize)} ${one}\``),
@@ -1881,11 +1886,25 @@ export function closingProblems(reply: string, shape: ClosingShape): string[] {
   if (!heading || !shape.titleText.test(heading[1])) out.push(`a title \`${"#".repeat(shape.size)} ${shape.icon} ${shape.title}\``);
   const isProse = (line: string | undefined): boolean => !!line && !/^#{1,6}[ \t]/.test(line) && line !== NBSP && line !== FENCE_MARK && !/^\s*\|/.test(line);
   if (shape.moment === "handover") {
+    // THE CLOSE COMES BEFORE THE BLOCK, in the same reply (the developer, 12-21: "it gave closing after i said and not before
+    // giving hanover block"): what was delivered and learned, then the block, then thanks and the ask to retire the window.
     if (lines[1] !== NBSP) out.push(`a \`${NBSP}\` line under the title`);
-    if (lines[2] !== FENCE_MARK) out.push("the fenced handover block");
-    if (lines[3] !== NBSP) out.push(`a \`${NBSP}\` line after the block`);
-    const closing = lines.slice(4).join(" ");
-    if (!isProse(lines[4]) || !/\bthank/i.test(closing) || !/\bretire/i.test(closing)) out.push("one closing paragraph that says where the next window picks up, says thanks and says this window can be retired");
+    const block = lines.indexOf(FENCE_MARK);
+    let from = 1;
+    for (const section of shape.sections) {
+      const want = `${"#".repeat(shape.sectionSize)} ${section}`;
+      const found = lines.findIndex((line, i) => i >= from && line.trim() === want);
+      if (found < 0 || (block >= 0 && found > block)) { out.push(`\`${want}\` before the block`); continue; }
+      from = found + 1;
+    }
+    if (block < 0) out.push("the fenced handover block");
+    else {
+      if (lines[block - 1] !== NBSP) out.push(`a \`${NBSP}\` line before the block`);
+      if (lines[block + 1] !== NBSP) out.push(`a \`${NBSP}\` line after the block`);
+      const closing = lines.slice(block + 2).join(" ");
+      if (!isProse(lines[block + 2]) || !/Thank you 👍/u.test(closing) || !/\bretire/i.test(closing))
+        out.push("one closing paragraph after the block that says where the next window picks up, ends on `Thank you 👍` and asks the developer to retire this window");
+    }
   } else {
     if (lines[1] !== NBSP) out.push(`a \`${NBSP}\` line under the title`);
     if (!isProse(lines[2])) out.push("one warm paragraph under the title");
