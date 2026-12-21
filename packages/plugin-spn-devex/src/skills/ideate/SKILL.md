@@ -21,7 +21,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "1a2606fb"
+      "seen": "64a3c9f7"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",

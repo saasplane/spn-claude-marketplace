@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/14-delivery-library.md",
-      "seen": "52be664b"
+      "seen": "a6722845"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/14-delivery-library/",

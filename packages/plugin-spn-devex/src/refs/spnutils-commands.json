@@ -394,8 +394,16 @@
       "signature": "spnutils workspace worktree add [options] <number>"
     },
     {
+      "command": "workspace worktree list",
+      "signature": "spnutils workspace worktree list [options]"
+    },
+    {
       "command": "workspace worktree remove",
       "signature": "spnutils workspace worktree remove [options] <number>"
+    },
+    {
+      "command": "workspace worktree sweep",
+      "signature": "spnutils workspace worktree sweep [options]"
     }
   ]
 }

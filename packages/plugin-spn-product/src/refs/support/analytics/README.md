@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/README.md",
-      "seen": "0c67f132"
+      "seen": "1664892c"
     }
   ]
 }

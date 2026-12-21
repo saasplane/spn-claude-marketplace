@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/02-naming.md",
-      "seen": "9a3476f2"
+      "seen": "96c9367b"
     }
   ]
 }

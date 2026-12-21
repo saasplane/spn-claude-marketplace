@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/03-apps/01-shape.md",
-      "seen": "3ade52fe"
+      "seen": "2dffec4a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/01-shape/",
@@ -207,7 +207,7 @@ Hold a web module to these rules when you write or review one. A rule marked pro
 | A partner places a SaaS Plane container by mounting one small provider beside the design system's context. It has no router, no layout and no sign-in screen | `RULE.SUPPORT.APPS.199` | decided |
 | The provider finds the signed-in person itself, keeps the answer fresh, and tells its containers when nobody is signed in | `RULE.SUPPORT.APPS.200` | decided |
 | A page, a container and a hook reach a service through that service's client. A second service means a second client | `RULE.SUPPORT.APPS.201` | decided |
-| An app picks one base for each module it mounts, and every page of the module stands under it | `RULE.SUPPORT.APPS.204` | decided |
+| An app picks one base for each module it mounts, and every page of the module stands under it, a public page excepted | `RULE.SUPPORT.APPS.204` | decided |
 | The app's router wraps each category's group of rows once in `DSPageCategory`, and no page or module names a category | `RULE.SUPPORT.APPS.270` | decided |
 | A page publishes its key, its needs and its values, and its surface is advisory | `RULE.SUPPORT.APPS.288` | decided |
 | An app lists each module it mounts with the base it picks for it | `RULE.SUPPORT.APPS.289` | decided |
@@ -216,6 +216,7 @@ Hold a web module to these rules when you write or review one. A rule marked pro
 | Seven rules about addresses hold in every app: the base, no shared base, no own page under a base, no shared address, a gate that only adds (module, mount and row), redirects as the app's checked list, and `/link` reserved | `RULE.SUPPORT.APPS.292` | decided |
 | A module links to a page only through the app's address reader, and draws no link when the app does not list the page | `RULE.SUPPORT.APPS.312` | decided |
 | An app gives each mount the module's setup as data, which the module reads through a hook it exports | `RULE.SUPPORT.APPS.313` | decided |
+| A module's page may declare itself public with an address of its own outside its mount's base, and an app lists it in its public group | `RULE.SUPPORT.APPS.316` | decided |
 | A module's contract is a package of its own, of the kind `CONTRACT`, holds `src/contract/` and no function, and imports only other `CONTRACT` packages, with no cycle between them | `RULE.SUPPORT.APPS.304` · `RULE.SUPPORT.APPS.305` · `RULE.SUPPORT.APPS.308` | decided |
 | A method's command-line form is one `@cli` tag in its contract comment, and a contract's `cli/commands.json` is generated, committed and shipped beside its OpenAPI document and refused stale or missing; removing or renaming a command, option, value or positional is breaking, and a new optional option is additive | `RULE.SUPPORT.APPS.309` · `RULE.SUPPORT.APPS.310` · `RULE.SUPPORT.APPS.311` | decided |
 

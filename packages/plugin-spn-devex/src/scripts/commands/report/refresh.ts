@@ -28,7 +28,7 @@ import { dirname, join, resolve } from "node:path";
 import { type Action, VALUE, readWords, repositoryOf, UsageFault } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { constructsDir, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { withOffset } from "../../lib/clock.ts";
-import { checkRows, describeNotes, ledgerReachable, ledgerRows, lastDayIn, readLines } from "../../lib/work-ledger.ts";
+import { KPI_METRICS, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, lastDayIn, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
 import { foundationAbsence as coverageAbsence, levelRows, measure as measureCoverage } from "../coverage/measure.ts";
 
@@ -503,6 +503,7 @@ function run(args: string[], write: boolean): number {
   const lines: Array<{ file: string; line: unknown }> = [];
   const runs = join(workspace, "content", "reports", "data", "devex", "runs");
   const measured: string[] = [];
+  const roots: string[] = [];
   for (const repo of repos) {
     const root = resolve(dirname(workspace), repo);
     if (!existsSync(join(root, "sprepo.json"))) { console.log(`! ${repo}: no sibling checkout at ${root}, so it is not measured`); continue; }
@@ -510,25 +511,39 @@ function run(args: string[], write: boolean): number {
       FAMILIES.map((family) => ({ file: join(runs, repo, `DVX.${family}.jsonl`), line: measureRepo(folder, repo, family, catalogue, at, commit, branch, teamsDigest, caller, repo) })));
     if (made === null) { console.log(`! ${repo}: no default branch found, so it is not measured`); continue; }
     measured.push(repo);
+    roots.push(root);
     lines.push(...made);
   }
   if (measured.length === 0) { console.error("no repo was measured"); return 1; }
   lines.push({ file: join(runs, "audit.jsonl"), line: { caller, at, repos: measured, command: `report refresh ${write ? "write" : "check"}` } });
   // THE TIME LEDGER, `DVX.WORK`: the days of the hooks' telemetry after the last day the file holds, written only where the Support checkout reads them.
+  // The ledger and the Support checkout sit at the workspace root, one folder above the workspace repository, found the way every command finds it.
+  // Beside the ledger's rows go the KPI readings that the ledger and the release tags answer (`KPI_METRICS`); a KPI with no such source writes nothing.
   const workFile = join(workspace, "content", "reports", "data", "devex", "work", "DVX.WORK.jsonl");
-  const unreachable = ledgerReachable(workspace);
+  const ledgerFolder = ledgerRoot(workspace);
+  const unreachable = ledgerReachable(workspace) ?? (ledgerFolder === null ? "no workspace root (a folder with the workspace's `.spndevex`) above the workspace repository, so there is no ledger to read" : null);
   const workNotes: string[] = [];
-  if (unreachable !== null) workNotes.push(`! DVX.WORK: not written; ${unreachable}`);
+  if (unreachable !== null || ledgerFolder === null) workNotes.push(`! DVX.WORK: not written; ${unreachable}`);
   else {
     const today = at.slice(0, 10), after = lastDayIn(workFile);
-    const { rows, notes } = ledgerRows(readLines(workspace));
-    const fresh = rows.filter((row) => row.dimensions.DAY < today && (after === null || row.dimensions.DAY > after));
+    const all = ledgerRows(readLines(ledgerFolder));
+    const fresh = all.rows.filter((row) => row.dimensions.DAY < today && (after === null || row.dimensions.DAY > after));
     const refused = checkRows(fresh);
     if (refused.length) workNotes.push(`! DVX.WORK: not written; ${refused[0]}`);
     else if (fresh.length) {
-      const note = describeNotes(notes);
+      const note = describeNotes(all.notes);
       lines.push({ file: workFile, line: { source: "DVX.WORK", measuredAt: at, caller, rows: fresh, note } });
     } else workNotes.push("! DVX.WORK: no finished day to add");
+    const last = (code: string) => lastDayIn(workFile, [code]);
+    const kpis = [
+      ...releaseRows(readReleaseTags(roots), { releases: last("KPI.RELEASES"), rework: last("KPI.REWORK") }, today),
+      ...provingRows(all.rows.filter((row) => row.dimensions.DAY < today), last("KPI.PROVING_SHARE")),
+    ];
+    const bad = checkRows(kpis);
+    if (bad.length) workNotes.push(`! DVX.WORK: KPI readings not written; ${bad[0]}`);
+    else if (kpis.length) lines.push({ file: workFile, line: { source: "DVX.WORK", measuredAt: at, caller, rows: kpis, note: `KPI readings from the ledger and the release tags: ${KPI_METRICS.filter((code) => kpis.some((row) => row.metricCode === code)).join(", ")}` } });
+    const unread = KPI_METRICS.filter((code) => !kpis.some((row) => row.metricCode === code) && last(code) === null);
+    if (unread.length) workNotes.push(`! DVX.WORK: no reading yet for ${unread.join(", ")}; they stay "Not measured yet"`);
   }
   console.log(`${write ? "appending" : "would append"} ${lines.length} line(s) under ${runs}`);
   for (const one of lines) {

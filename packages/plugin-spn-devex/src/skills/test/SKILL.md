@@ -11,7 +11,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "e36e37af"
+      "seen": "a86cfb07"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",

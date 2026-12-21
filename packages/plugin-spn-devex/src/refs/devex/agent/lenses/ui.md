@@ -8,7 +8,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
-      "seen": "eb31b12b"
+      "seen": "2c8f3785"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/14-delivery-library/01-common/01-library.md",
@@ -23,7 +23,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/11-architecture-app/01-common/02-settings-and-theme.md",
       "section": "The theme",
-      "seen": "204dd2c0"
+      "seen": "002f854e"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/04-standards-patterns/01-common/01-task-patterns.md",

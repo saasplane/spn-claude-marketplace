@@ -14,9 +14,11 @@
 // one of Ideate, Build, Test, Deliver or `NONE`, which a page shows as Outside a stage. The telemetry's other stages
 // (Bootstrap, Measure, Operate) have no row in Support's set, so they count as `NONE` and are noted, never dropped.
 
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { logFiles, telemetryFolder } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
+import { workspaceRoot } from "../../../../plugin-support-lib/src/lib/timing.ts";
 
 /** The Support release that reads this ledger. */
 export const LEDGER_SUPPORT_VERSION = "25.3.0";
@@ -28,6 +30,13 @@ export const LEDGER_NONE = "NONE";
 /** The metrics of the source, each summed over a range of days. */
 export const LEDGER_METRICS = ["DVX.WORK.COMMAND_MINUTES", "DVX.WORK.AGENT_MINUTES", "DVX.WORK.TOKENS"] as const;
 const [COMMAND_MINUTES, AGENT_MINUTES, TOKENS] = LEDGER_METRICS;
+
+/** The KPIs the ledger and git answer, each a reading of a day and a value in the work source. A KPI with no source here stays "Not measured yet". */
+export const KPI_METRICS = ["KPI.RELEASES", "KPI.REWORK", "KPI.PROVING_SHARE"] as const;
+const [RELEASES, REWORK, PROVING_SHARE] = KPI_METRICS;
+
+/** A KPI reading: a day and a value, with no workstream and no stage. */
+export type KpiRow = { metricCode: string; value: number; dimensions: { DAY: string }; labels: null };
 
 export type LedgerRow = { metricCode: string; value: number; dimensions: { DAY: string; WORKSTREAM: string; STAGE: string }; labels: null };
 
@@ -51,21 +60,55 @@ export function atLeast(version: string | null, wanted: string = LEDGER_SUPPORT_
   return true;
 }
 
-/** The version of the Support checkout beside the workspace, or null where there is none. */
-export function supportVersion(workspace: string): string | null {
+/**
+ * The folder that holds the ledger: the workspace root, the one folder with a `.spndevex` of the workspace's own, found by walking up from
+ * the workspace repository the way every other command finds it (`SPN_WORKSPACE` first). The repository itself holds no ledger.
+ */
+export function ledgerRoot(workspace: string): string | null {
+  return workspaceRoot(resolve(process.env.SPN_WORKSPACE ?? workspace));
+}
+
+/** The highest `v<a>.<b>.<c>` tag of a git checkout, or null where it has none or is no checkout. */
+function highestTag(checkout: string): string | null {
   try {
-    const file = join(workspace, "spn-support-ts", "package.json");
+    if (!existsSync(join(checkout, ".git"))) return null;
+    const names = execFileSync("git", ["-C", checkout, "tag", "--list", "v[0-9]*.[0-9]*.[0-9]*"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
+      .split("\n").map((name) => name.trim().replace(/^v/, "")).filter((name) => parts(name) !== null && /^\d+\.\d+\.\d+$/.test(name));
+    names.sort((a, b) => { const x = parts(a) as number[], y = parts(b) as number[]; return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+    return names.at(-1) ?? null;
+  } catch { return null; }
+}
+
+/** The `version` a `package.json` names, or null. */
+function versionIn(file: string): string | null {
+  try {
     if (!existsSync(file)) return null;
     const version = (JSON.parse(readFileSync(file, "utf8")) as { version?: unknown }).version;
     return typeof version === "string" ? version : null;
   } catch { return null; }
 }
 
+/**
+ * The version of Support the workspace stands on, or null where none can be read. Support's `package.json` says 0.0.1 and takes its
+ * version from the release tag, so the order is: the latest version tag of the `spn-support-ts` checkout (beside the workspace
+ * repository, or at the workspace root), then the installed `@saasplane/utility-ts` (in the repository's `node_modules` or the root's), then the checkout's
+ * own `package.json`.
+ */
+export function supportVersion(workspace: string): string | null {
+  const here = resolve(workspace), root = ledgerRoot(workspace);
+  const places = [dirname(here), root, here].filter((one): one is string => one !== null);
+  const checkouts = [...new Set(places.map((place) => join(place, "spn-support-ts")))];
+  for (const checkout of checkouts) { const tag = highestTag(checkout); if (tag) return tag; }
+  for (const place of [here, ...places]) { const installed = versionIn(join(place, "node_modules", "@saasplane", "utility-ts", "package.json")); if (installed) return installed; }
+  for (const checkout of checkouts) { const own = versionIn(join(checkout, "package.json")); if (own) return own; }
+  return null;
+}
+
 /** Why the source is not written now, or null where Support reads it. */
 export function ledgerReachable(workspace: string): string | null {
   const version = supportVersion(workspace);
-  if (version === null) return `no Support checkout beside the workspace, so the version that reads the ledger (${LEDGER_SUPPORT_VERSION}) cannot be confirmed`;
-  return atLeast(version) ? null : `the Support checkout is ${version} and the ledger is read from ${LEDGER_SUPPORT_VERSION}`;
+  if (version === null) return `no Support checkout beside the workspace, and no installed utility-ts, so the version that reads the ledger (${LEDGER_SUPPORT_VERSION}) cannot be confirmed`;
+  return atLeast(version) ? null : `Support is ${version} and the ledger is read from ${LEDGER_SUPPORT_VERSION}`;
 }
 
 /** The telemetry lines of a workspace, `hooks` and `usage` with their rotated copies; a line that does not read is skipped. */
@@ -128,26 +171,30 @@ export function describeNotes(notes: LedgerNotes): string | null {
   return `the ledger holds ${notes.outsideStage} timed line(s) with no stage${foreign} and ${notes.outsideWorkstream} with no workstream; they count as Outside a stage and No workstream`;
 }
 
+/** The rows a check reads: a ledger row, or a KPI reading (a day and a value, with no workstream and no stage). */
+type AnyRow = { metricCode: string; dimensions: { DAY: string; STAGE?: string } };
+
 /** What refuses a row, the way Support's check does: no day, a metric the source does not name, a stage outside the set. */
-export function checkRows(rows: LedgerRow[]): string[] {
+export function checkRows(rows: AnyRow[]): string[] {
   const errors: string[] = [];
   const stages = new Set<string>([...LEDGER_STAGES, LEDGER_NONE]);
+  const named = new Set<string>([...LEDGER_METRICS, ...KPI_METRICS]);
   rows.forEach((row, at) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(row.dimensions.DAY)) errors.push(`row ${at} (${row.metricCode}) is undated`);
-    if (!(LEDGER_METRICS as readonly string[]).includes(row.metricCode)) errors.push(`row ${at} names the metric ${row.metricCode}, which the source does not hold`);
-    if (!stages.has(row.dimensions.STAGE)) errors.push(`row ${at} (${row.metricCode}) names the stage ${row.dimensions.STAGE}`);
+    if (!named.has(row.metricCode)) errors.push(`row ${at} names the metric ${row.metricCode}, which the source does not hold`);
+    if (row.dimensions.STAGE !== undefined && !stages.has(row.dimensions.STAGE)) errors.push(`row ${at} (${row.metricCode}) names the stage ${row.dimensions.STAGE}`);
   });
   return errors;
 }
 
-/** The last day a source file already holds, so a write appends only the days after it; null for a file with none. */
-export function lastDayIn(file: string): string | null {
+/** The last day a source file already holds for the metrics named (the ledger's by default), so a write appends only the days after it; null for a file with none. */
+export function lastDayIn(file: string, metrics: readonly string[] = LEDGER_METRICS): string | null {
   if (!existsSync(file)) return null;
   let last: string | null = null;
   for (const raw of readFileSync(file, "utf8").split("\n")) {
     if (!raw.trim()) continue;
     try {
-      for (const row of (JSON.parse(raw) as { rows?: LedgerRow[] }).rows ?? []) if (last === null || row.dimensions.DAY > last) last = row.dimensions.DAY;
+      for (const row of (JSON.parse(raw) as { rows?: LedgerRow[] }).rows ?? []) if (metrics.includes(row.metricCode) && (last === null || row.dimensions.DAY > last)) last = row.dimensions.DAY;
     } catch { /* a torn line is skipped */ }
   }
   return last;
@@ -155,3 +202,66 @@ export function lastDayIn(file: string): string | null {
 
 /** The names a folder holds, or none; kept here so a caller needs no `fs` of its own. */
 export const namesIn = (dir: string): string[] => { try { return readdirSync(dir); } catch { return []; } };
+
+/** One release: a version tag of a repository and the UTC day it was cut. */
+export type ReleaseTag = { version: string; day: string };
+
+/** The release tags of the checkouts, `v<a>.<b>.<c>`, each with the UTC day of its tag (or its commit, for a lightweight tag). */
+export function readReleaseTags(checkouts: string[]): ReleaseTag[] {
+  const out: ReleaseTag[] = [];
+  for (const checkout of checkouts) {
+    let text = "";
+    try {
+      text = execFileSync("git", ["-C", checkout, "for-each-ref", "--format=%(refname:short)|%(creatordate:iso-strict)", "refs/tags/v[0-9]*"],
+        { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    } catch { continue; }
+    for (const row of text.split("\n")) {
+      const [name, date] = row.trim().split("|");
+      const stamp = Date.parse(date ?? "");
+      if (!name || !/^v\d+\.\d+\.\d+$/.test(name) || Number.isNaN(stamp)) continue;
+      out.push({ version: name.slice(1), day: new Date(stamp).toISOString().slice(0, 10) });
+    }
+  }
+  return out;
+}
+
+/**
+ * The release readings from the tags, for each finished day after the last one written: `KPI.RELEASES` is the tags cut that day and
+ * `KPI.REWORK` the ones among them that are patches (a Z above 0). A day with no tag has no row; the tags are the whole record of releases.
+ */
+export function releaseRows(tags: ReleaseTag[], after: { releases: string | null; rework: string | null }, today: string): KpiRow[] {
+  const days = new Map<string, { releases: number; rework: number }>();
+  for (const tag of tags) {
+    if (tag.day >= today) continue;
+    const held = days.get(tag.day) ?? { releases: 0, rework: 0 };
+    held.releases += 1;
+    if ((parts(tag.version)?.[2] ?? 0) > 0) held.rework += 1;
+    days.set(tag.day, held);
+  }
+  const rows: KpiRow[] = [];
+  for (const [day, held] of days) {
+    if (after.releases === null || day > after.releases) rows.push({ metricCode: RELEASES, value: held.releases, dimensions: { DAY: day }, labels: null });
+    if (held.rework > 0 && (after.rework === null || day > after.rework)) rows.push({ metricCode: REWORK, value: held.rework, dimensions: { DAY: day }, labels: null });
+  }
+  return rows.sort((a, b) => `${a.dimensions.DAY}${a.metricCode}`.localeCompare(`${b.dimensions.DAY}${b.metricCode}`));
+}
+
+/**
+ * `KPI.PROVING_SHARE` from the ledger's rows: for a day, the percent of its minutes (command and agent) that fall in the Test stage. It is
+ * read only from the first day that holds a Test-stage command, since a test run carried the stage Test only from then, and a day before
+ * that would read near zero for want of a tag; those days stay unmeasured. A day after `after` only.
+ */
+export function provingRows(ledger: LedgerRow[], after: string | null): KpiRow[] {
+  const days = new Map<string, { all: number; test: number; tagged: boolean }>();
+  for (const row of ledger) {
+    if (row.metricCode !== COMMAND_MINUTES && row.metricCode !== AGENT_MINUTES) continue;
+    const held = days.get(row.dimensions.DAY) ?? { all: 0, test: 0, tagged: false };
+    held.all += row.value;
+    if (row.dimensions.STAGE === "TEST") { held.test += row.value; if (row.metricCode === COMMAND_MINUTES) held.tagged = true; }
+    days.set(row.dimensions.DAY, held);
+  }
+  const first = [...days].filter(([, held]) => held.tagged).map(([day]) => day).sort()[0];
+  if (first === undefined) return [];
+  return [...days].filter(([day, held]) => day >= first && held.all > 0 && (after === null || day > after)).sort(([a], [b]) => a.localeCompare(b))
+    .map(([day, held]) => ({ metricCode: PROVING_SHARE, value: Math.round((held.test / held.all) * 1000) / 10, dimensions: { DAY: day }, labels: null }));
+}

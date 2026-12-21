@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/10-architecture-layouts.md",
-      "seen": "47d69056"
+      "seen": "0966d1ef"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/10-architecture-layouts/",
-      "seen": "16000d36"
+      "seen": "d527d3a9"
     }
   ]
 }
