@@ -115,6 +115,14 @@ function one(label, root, expect, { says, reply = "done", parity = true, why = "
 const F17 = "the Python matches the article `a` as option A; the port is case-sensitive on the letter";
 const F18 = "the Python fires on `option B` used as a reference; the port needs it to open a clause";
 
+// A handover reply in the shape the book owes (12-21): the title, what was delivered and learned, the block between two `&nbsp;` lines, one closing paragraph.
+// Takes any text that holds a fenced block and returns the reply that gives that block in the shape.
+const inShape = (text) => {
+  const fence = /```[a-z]*\n[\s\S]*?\n```/.exec(text)?.[0] ?? text;
+  const NBSP = "&nbsp;";
+  return `## ✈️ Handing over N011 (Agent improvements)\n\n${NBSP}\n\n### 📦 What we delivered\n\n- the probe\n\n${NBSP}\n\n### 🧠 What we learned\n\n- it works\n\n${NBSP}\n\n${fence}\n\n${NBSP}\n\nThe next window picks up at the page. Thank you 👍 Please retire this window.`;
+};
+
 console.log("\n=== stop — an arc is read from its data: state.json, log.jsonl and questions.jsonl (030 N004 row 17)");
 // EVERY CASE HERE BUILDS A WORKSTREAM KEPT AS DATA (`dataWorkspace`: `031-probe`, arc N001 DECIDED, row 2
 // waiting on row 1), whole, so `workstream state check` finds nothing until a case breaks it. A write is
@@ -424,7 +432,7 @@ console.log("\n=== the handover check — what counts as saying a window is need
     ["saying a reply carries no block", "This reply carries no handover block."],
     ["an ordinary report", "I fixed the drawer and committed it."],
     ["the word window in another sense", "The browser window is not involved here."],
-    ["a window needed, and the block given", `Pick this up in a new window.\n${BLOCK}`],
+    ["a window needed, and the block given", inShape(`Pick this up in a new window.\n${BLOCK}`)],
   ]) { n += 1; const ok = !says(reply); if (!ok) failed += 1;
        console.log(`  ${ok ? "PASS" : "FAIL"}  silent — ${what}`); }
 
@@ -622,7 +630,7 @@ console.log("\n=== handover — the template's fields, and a fence that quotes t
     ["a diff of the template is not a pass-on", passingOn(DIFF), false],
     ["no [handover] finding on the diff preview", checkHandover(DIFF, ROOT, everyone(ROOT)).length, 0],
     ["no [handover] finding on a card fence holding {{", checkHandover(CARD_FENCE, ROOT, everyone(ROOT)).length, 0],
-    ["the filled-in template, in the aligned layout with wrapped values, is a whole handover", checkHandover(`Pick this up in a new window.\n\n${FILLED}`, ROOT, everyone(ROOT)).length, 0],
+    ["the filled-in template, in the aligned layout with wrapped values, is a whole handover", checkHandover(inShape(FILLED), ROOT, everyone(ROOT)).length, 0],
   ]) {
     n += 1;
     const ok = got === expected;
@@ -660,7 +668,7 @@ console.log("\n=== handover — the template's fields, and a fence that quotes t
     // Its placeholders filled in as the writer would, every value left where the template puts it.
     const filled = own.replace(/\{\{next NNN-subject\}\}/g, "032-next").replace(/\{\{NNN-subject\}\}/g, "031-probe").replace(/N\{\{nnn\}\}|\{\{arc\}\}/g, "N001").replace(/\{\{[^}]*\}\}/g, "x");
     const labelsOf = filled.split("\n").filter((line) => /^[a-z ]+:/.test(line)).map((line) => line.split(":")[0]);
-    const passes = checkHandover(`Pick this up in a new window.\n\n\`\`\`text\n${filled}\n\`\`\``, ROOT, everyone(ROOT));
+    const passes = checkHandover(inShape(`\`\`\`text\n${filled}\n\`\`\``), ROOT, everyone(ROOT));
     const whole = labelsOf.join("|") === "continue|model|read first|pins|state|live now|done when|do not touch|open" && passes.length === 0;
     if (!whole) failed += 1;
     console.log(`  ${whole ? "PASS" : "FAIL"}  [MKT.HOOKS.438] the template's own block, filled in, carries the nine labels in order and passes${whole ? "" : ` — ${labelsOf.join("|")} ${JSON.stringify(passes)}`}`);
@@ -695,7 +703,7 @@ console.log("\n=== handover — the template's fields, and a fence that quotes t
   // THE ARC IS NAMED WITH THE DIGITS ITS FILE WRITES: three, two or one.
   for (const arc of ["N001", "N15", "N1"]) {
     n += 1;
-    const got = checkHandover(`Pick this up in a new window.\n\n${FILLED.replace("`N116`", `\`${arc}\``)}`, ROOT, everyone(ROOT));
+    const got = checkHandover(inShape(FILLED.replace("`N116`", `\`${arc}\``)), ROOT, everyone(ROOT));
     const ok = got.length === 0;
     if (!ok) failed += 1;
     console.log(`  ${ok ? "PASS" : "FAIL"}  a \`continue:\` line naming arc ${arc} is a whole handover${ok ? "" : ` — got ${JSON.stringify(got)}`}`);
@@ -1088,11 +1096,11 @@ console.log("\n=== handover — the labels are read as one column, the one `do n
     oneOff.length === 1 && /`model:`/.test(oneOff[0].message) && !/`pins:`/.test(oneOff[0].message), JSON.stringify(oneOff));
 
   // UNTOUCHED: the template's layout, its values filled in, a wrapped value indented to the column.
-  check("[MKT.HOOKS.37] every value in the column passes", checkHandover(block(aligned), ROOT, everyone(ROOT)).length === 0, JSON.stringify(checkHandover(block(aligned), ROOT, everyone(ROOT))));
+  check("[MKT.HOOKS.37] every value in the column passes", checkHandover(inShape(block(aligned)), ROOT, everyone(ROOT)).length === 0, JSON.stringify(checkHandover(inShape(block(aligned)), ROOT, everyone(ROOT))));
   const wrapped = aligned.flatMap((line) => line.startsWith("pins:") ? [line, `${" ".repeat(14)}re-run the plan's stale check first`] : [line]);
-  check("[MKT.HOOKS.37] a wrapped value indented to that column passes", checkHandover(block(wrapped), ROOT, everyone(ROOT)).length === 0);
+  check("[MKT.HOOKS.37] a wrapped value indented to that column passes", checkHandover(inShape(block(wrapped)), ROOT, everyone(ROOT)).length === 0);
   check("[MKT.HOOKS.37] a continuation line is not read as a label, whatever it starts with",
-    checkHandover(block(aligned.flatMap((line) => line.startsWith("state:") ? [line, `${" ".repeat(14)}open: this is the value going on`] : [line])), ROOT, everyone(ROOT)).length === 0);
+    checkHandover(inShape(block(aligned.flatMap((line) => line.startsWith("state:") ? [line, `${" ".repeat(14)}open: this is the value going on`] : [line]))), ROOT, everyone(ROOT)).length === 0);
   check("the column each label's value starts in is read from the block",
     JSON.stringify([...handoverColumns(["continue:     a", "model: b", "              c"].join("\n"))]) === JSON.stringify([["continue", 14], ["model", 7]]));
 }
@@ -1408,7 +1416,7 @@ ${tableOf(cyclesOf(folder))}
   {
     const carded = workspace("n009-handover-card", { [`.spndevex/${WORKSTREAMS}/open/001-a-subject/approach.html`]: page({ cards: CARD }) });
     const mine = everyone(carded);
-    const named = checkHandover(`${PASS_ON}\n\n${WHOLE.replace("open:         none", "open:         Q1 · a real question, on the approach page")}`, carded, mine);
+    const named = checkHandover(inShape(`${PASS_ON}\n\n${WHOLE.replace("open:         none", "open:         Q1 · a real question, on the approach page")}`), carded, mine);
     check("a handover that names the open card in one line on its `open:` line is whole", named.length === 0, JSON.stringify(named));
     const unnamed = checkHandover(`${PASS_ON}\n\n${WHOLE}`, carded, mine);
     check("a handover that leaves an open card out is told to name it in one line",
@@ -1423,7 +1431,7 @@ ${tableOf(cyclesOf(folder))}
   {
     // THE HOOK REMEMBERS THE BLOCK. Turn 1 gives it; turn 2 directs the work on again with no block.
     const root = await built("n009-handover-once", { state: "landed" });
-    const first = stop(root, "ho-once", `${PASS_ON}\n\n${WHOLE}`);
+    const first = stop(root, "ho-once", inShape(`${PASS_ON}\n\n${WHOLE}`));
     const second = stop(root, "ho-once", PASS_ON);
     check("the hook: the reply that gives the whole block is silent", first === "", first);
     check("the hook: a later reply in the same window that passes the work on again is not asked for a second block", !/\[handover\]/.test(second), second);
@@ -1435,7 +1443,7 @@ ${tableOf(cyclesOf(folder))}
     // A FINDING ON A HANDOVER REPLY IS ANSWERED WITHOUT THE BLOCK. The page does not carry the arc, so
     // the handover reply draws the state check. The answer mentions the new window and prints no block.
     const root = await built("n009-handover-answer", { named: false, state: "landed" });
-    const first = stop(root, "ho-answer", `${PASS_ON}\n\n${WHOLE}`);
+    const first = stop(root, "ho-answer", inShape(`${PASS_ON}\n\n${WHOLE}`));
     check("the hook: a handover reply with a whole block is told only about the page", /\[state\]/.test(first) && !/\[handover\]/.test(first), first);
     const answer = stop(root, "ho-answer", "The page now carries the arc. The handover block above still holds: open a new window from it.",
       { stop_hook_active: true });
@@ -2130,7 +2138,7 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
     const releaseShape = rowShape.replace("✅ The probe is in", "🚢 Version 1.2.0 shipped");
     const arcShape = `## 🏁 N011 (Agent improvements) has landed\n\n${NB}\n\n${warm}\n\n${NB}\n\n### 📦 What we delivered\n\n- the probe\n\n${NB}\n\n### 🧠 What we learned\n\n- it works\n\n${NB}\n\n### 🔭 What's next\n\n- the page`;
     const BLOCK = "```text\ncontinue:     workstream `031-probe`, arc `N011`, row 2\nmodel:        Opus 5.5, effort high\nread first:   `approach.html#N011`\npins:         spn-x abc1234\nstate:        row 1 landed\nlive now:     no reload\ndone when:    the suite passes\ndo not touch: the templates\nopen:         none\n```";
-    const handoverShape = `## ✈️ Handing over N011 (Agent improvements)\n\n${NB}\n\n${BLOCK}\n\n${NB}\n\nThe next window picks up at the page. Thank you, and this window can be retired.`;
+    const handoverShape = `## ✈️ Handing over N011 (Agent improvements)\n\n${NB}\n\n### 📦 What we delivered\n\n- the probe\n\n${NB}\n\n### 🧠 What we learned\n\n- it works\n\n${NB}\n\n${BLOCK}\n\n${NB}\n\nThe next window picks up at the page. Thank you 👍 Please retire this window.`;
     const windowShape = `## 🛬 This window's handover is done\n\n${NB}\n\n${warm}\n\n${NB}\n\n### 📦 What we delivered\n\n- the probe\n\n${NB}\n\n### 🧠 What we learned\n\n- it works\n\n${NB}\n\nThank you 👍\n\nThis window can be retired.`;
     const closed = (name, results) => {
       const file = join(BASE, `${name}.jsonl`);
@@ -2188,6 +2196,11 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
     };
     badHandover("a handover with no `&nbsp;` lines", (t) => t.replaceAll(`${NB}\n\n`, ""));
     badHandover("a handover with no closing paragraph", (t) => t.slice(0, t.lastIndexOf("The next window")));
+    badHandover("a handover with no What we delivered or What we learned before the block", (t) => t.replace(/### 📦[\s\S]*?(?=```text)/u, ""));
+    badHandover("a handover whose closing says no `Thank you 👍`", (t) => t.replace("Thank you 👍", "Thanks"));
+    const prosed = stopModule.checkHandover(`Everything from tonight is saved.\n\nPaste this as the first message of a new chat:\n\n${BLOCK}`, build("n011-handover-prose"), new Set(), true);
+    check("[MKT.HOOKS.474] known-bad: a handover that opens with plain sentences is held to the ✈️ shape too (12-21)",
+      prosed.length === 1 && prosed[0].check === "handover" && prosed[0].message.includes("✈️") && prosed[0].message.includes("What we delivered"), JSON.stringify(prosed));
 
     // WHICH SHAPE IS OWED is read from the command's result, never from a Read.
     check("[MKT.HOOKS.475] `<arc> reads LANDED` in the results owes the arc shape, and `<arc> <row> landed` the row shape",

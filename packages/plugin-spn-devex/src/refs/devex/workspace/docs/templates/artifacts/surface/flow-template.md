@@ -1,4 +1,4 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The sources of a site — content, data and artifacts · § The templates — the pages, and the two seat files behind them
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface content site — an authored site per repository
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
@@ -33,16 +33,16 @@
       },
       "blocks": [
         "PARAGRAPH",
-        "SURFACE_PREVIEW"
+        "SURFACE_SCREEN",
+        "SURFACE_TREE"
       ]
     }
   ]
 } -->
 <!-- A SURFACE FLOW PAGE: the screens a person walks in order, one step each. A written page of a SURFACE site. Read
-     this outline, collect, then write content/<code>/pages/<flow>.md, a TOPIC page; `repo artifacts gen <code>`
-     builds it.
-     Placeholders: {{FLOW}} the flow's name · {{STEP}} a step's name · {{CATEGORY.KIND}} the category and the
-     catalogue page kind a step draws · {{DATASET}} the dataset link the step reads. -->
+     this outline, collect, then write content/surface/pages/language/flows/<flow>.md or apps/<app package>/flows/<task>.md, a TOPIC page;
+     `repo artifacts check` refuses a broken block.
+     Placeholders: {{FLOW}} the flow's name · {{STEP}} a step's name · {{PAGE_KEY}} the page key a step draws. -->
 # Surface flow page
 
 ## Head
@@ -60,8 +60,8 @@
 
 | Read | Gives |
 | --- | --- |
-| the catalogue's page kinds | the kind of each step, written {{CATEGORY.KIND}} |
-| the linked datasets' `records/` | the records each step shows |
+| the app's menu and page entries | the page key of each step, written {{PAGE_KEY}} |
+| the dataset's `login` rows | who walks each step |
 
 ## Body
 
@@ -73,4 +73,4 @@
 
 ### Each step
 
-<!-- Heading: {{STEP}}, level 2, one for each step in the order walked. Blocks: a paragraph of what the person does here, then one preview, `::surface-preview{page={{CATEGORY.KIND}} records="{{DATASET}}"}`. Reader gets: the screen as it will look. -->
+<!-- Heading: {{STEP}}, level 2, one for each step in the order walked. Blocks: a paragraph of what the person does here, then one `::surface-screen{app=… page={{PAGE_KEY}}}` where the step is built, or one `::surface-tree{src=assets/trees/<step>.tree.json}` where it is not. Reader gets: the screen as it will look. -->

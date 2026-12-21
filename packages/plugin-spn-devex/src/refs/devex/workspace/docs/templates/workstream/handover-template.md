@@ -20,9 +20,9 @@
     }
   ]
 } -->
-<!-- The reply that hands over is `## ✈️ Handing over <arc> (<title>)`, a literal `&nbsp;` line, this block in a fence, a literal
-     `&nbsp;` line, then one short paragraph that says where the next window picks up, says thanks, and says this window can be
-     retired. The nine labels, their order (`open:` last), the column and the fenced block stay as they are. On `continue:`, a row
+<!-- The reply that hands over is `## ✈️ Handing over <arc> (<title>)`, `### 📦 What we delivered`, `### 🧠 What we learned`, a
+     literal `&nbsp;` line, this block in a fence, a literal `&nbsp;` line, then one short paragraph that says where the next
+     window picks up, ends on `Thank you 👍`, and asks the developer to retire this window. The nine labels, their order (`open:` last), the column and the fenced block stay as they are. On `continue:`, a row
      and a part are named by what they do, never by number. On `open:`, each card is named by its title in a few words, beside
      its number.
      The handover: written into the arc's log AND given in the reply as a fenced block (02-workstream/01-workstream.md).
