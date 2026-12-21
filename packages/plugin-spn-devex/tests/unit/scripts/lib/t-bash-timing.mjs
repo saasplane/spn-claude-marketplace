@@ -333,5 +333,21 @@ console.log("\n=== a FILE row names the entry the file serves in the call's part
     [["code-spn-infra-ts-1", "N013/E2"], ["code-spn-infra-ts-1", null]]);
 }
 
+console.log("\n=== a test run carries the Test stage whatever the window's stage");
+{
+  const root = workspace("2p-test-stage", ON);
+  // The window works in the Build stage (a Skill call names it), then runs a command that is no test and two that are.
+  hook("pretooluse", { session_id: "sess-2p", tool_name: "Skill", cwd: join(root, "spn-infra-ts"), tool_input: { skill: "spn-devex:build" }, hook_event_name: "PreToolUse" });
+  for (const [id, command] of [["toolu_ts1", "spnutils infra platform up dmo"], ["toolu_ts2", "spnutils apps test unit full-x utility-ts -- a.spec.ts"], ["toolu_ts3", "npx vitest run a.spec.ts"]]) {
+    const before = call(root, id, command);
+    hook("pretooluse", { ...before, hook_event_name: "PreToolUse" });
+    hook("closed", { ...before, hook_event_name: "PostToolUse", tool_response: { stdout: "", stderr: "" } });
+  }
+  const rows = commands(root);
+  same("[MKT.HOOKS.41] a command that is no test keeps the window's stage", rows.find((one) => one.call.action === "platform up")?.stage, "BUILD");
+  same("[MKT.HOOKS.41] a `spnutils apps test` run is stage TEST in a Build window", rows.find((one) => one.call.action === "test")?.stage, "TEST");
+  same("[MKT.HOOKS.41] a test runner is stage TEST in a Build window", rows.filter((one) => one.stage === "TEST").length, 2);
+}
+
 console.log(failed ? `\n  ${failed} of ${total} FAILED — bash timing` : `\n  all ${total} passed — bash timing`);
 process.exit(failed ? 1 : 0);

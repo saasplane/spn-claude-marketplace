@@ -7,12 +7,12 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/05-app/",
-      "seen": "43768849"
+      "seen": "224183a2"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/03-entry/01-pages.md",
       "section": "The address of a screen",
-      "seen": "029d68ac"
+      "seen": "0783abd4"
     }
   ]
 }
@@ -333,7 +333,7 @@ public/   copies verbatim → dist root     stable names — the author's chrome
 | A person of the organization, every day | Yes | `/<base>/<rest>`, under the base of a mounted module |
 | Anyone, found by a search engine or a shared link | No | `/<plain word of the site>/<rest>`, the app's own page |
 
-A public address differs from a module's signed-in address in one way: the signed-in address begins with the module's base, and a public address begins with the site's own plain word, so no page of the app's own stands under the base of a mount. Its words come from the site's information architecture, and it uses a module's units (its states, reads and components). The app picks each base (`RULE.SUPPORT.APPS.204` · MUST · skill:spn-apps/implement), an address never carries its menu place (`RULE.SUPPORT.APPS.192` · MUST · skill:spn-apps/implement), and a changed address answers with a redirect (`RULE.SUPPORT.APPS.193` · MUST · skill:spn-apps/implement).
+A public address differs from a module's signed-in address in one way: the signed-in address begins with the module's base, and a public address begins with the site's own plain word, so no page of the app's own stands under the base of a mount. A module's page may declare itself public with an address of its own, outside its mount's base, such as a sign-in or a reset page whose address an email or a vendor fixes; its entry in the module's pages is marked public and carries that absolute address and no `needs`, and the app lists it by key in its public group and nowhere else (`RULE.SUPPORT.APPS.316` · MUST · skill:spn-apps/implement). Its words come from the site's information architecture, and it uses a module's units (its states, reads and components). The app picks each base (`RULE.SUPPORT.APPS.204` · MUST · skill:spn-apps/implement), an address never carries its menu place (`RULE.SUPPORT.APPS.192` · MUST · skill:spn-apps/implement), and a changed address answers with a redirect (`RULE.SUPPORT.APPS.193` · MUST · skill:spn-apps/implement).
 
 **You state the site's hierarchy and the use case first, and you propose an address only after.** Name the site's levels, such as portal, collection, record; name what a person is doing there (browsing, searching, following a link); decide which levels earn a page; and only then choose the words. The public-sites chapter of the web app seat covers six uses, each with its own hierarchy and addresses: a job portal, a careers site on a company's own host, an ecommerce store, a marketplace, a content or help site, and a directory of listings.
 

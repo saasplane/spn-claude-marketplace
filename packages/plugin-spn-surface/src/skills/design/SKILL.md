@@ -15,7 +15,7 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
-      "seen": "eb31b12b"
+      "seen": "2c8f3785"
     }
   ]
 }
@@ -81,7 +81,7 @@ The same list is built one way for a trained team that works in it all day, and 
 **An app is designed whole before any of its pages is built** (`RULE.SUPPORT.PRODUCT.040` · MUST · skill:spn-product/shape): its menus, the page each entry opens, and the links it answers. A page drawn alone fits its own screen and no menu, so draw the app's menus (levels, groups, entries), the page each entry opens, and the record and verb of each link it answers (`APP_LINKS`) together, and then the page this ask names.
 
 - **A screen names a page key**, such as `IAM_WEB_PAGES.PRINCIPAL_LIST`, the one name a journey step, a module's pages and an app's screens share (`RULE.SUPPORT.PRODUCT.041` · MUST · skill:spn-product/shape). A page that no menu entry, no entry's page and no link reaches is named as a gap, and so is an entry whose page does not exist.
-- **The team reviews the design on the app's Surface content site, before the build and after it** (`RULE.DEVEX.WORKSPACE.653` · MUST · skill:spn-surface/design). The repository's Surface site holds one sidebar group for each app, of three parts: **Overview** (what the app is, its menus as a map, what each email or notification opens), **Flows** (each journey the app serves, each step naming a page key) and **Screens** (one for each page the app uses, a menu entry or a page an entry opens). Only the base site groups its pages by the catalogue's categories.
+- **The team reviews the design on the app's Surface content site, before the build and after it** (`RULE.DEVEX.WORKSPACE.653` · MUST · skill:spn-surface/design). The repository's Surface site groups its pages by the layer of the surface they show, and the owner comes second: **Pages** by app, then **Containers**, **Widgets** and **Components** by module (or by an app that owns units of its own), then **Language**, in three sidebar levels at most. An app's group in Pages holds **Overview** (what the app is, its menus as a map, what each email or notification opens), **Flows** (each journey the app serves, each step naming a page key) and its screens (one for each page the app uses, a menu entry or a page an entry opens). Only the base site groups its pages by the catalogue's categories.
 - **A screen is drawn from the page kind's standard layout** (the catalogue's tree for the kind), filled with the dataset's records of the page's record codes, in the app's own frame, theme and words. It carries no built or planned mark, because build status belongs to the coverage report. A module page appears in every app that uses it, and identity's screens split into Before sign-in and After sign-in.
 - **The site's pages are written from the templates home, group, flow and page** (`refs/devex/workspace/docs/templates/artifacts/surface/` in spn-devex). A screen page is a surface page that names the page key and the app; its kind, records and frame come from the app's symbol file (`APP_MOUNTS`, `prepareAppPages`, `prepareAppNav` and `APP_LINKS` as written) and the module's `PAGE` entry, so nothing is copied.
 
@@ -441,7 +441,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A footer holds at most four columns, in one order: the site's own columns, then More from the product, then Company, and under them the legal bar** (`RULE.DEVEX.WORKSPACE.645` · MUST · skill:spn-surface/design)
 - **A column's heading is the one word its site type uses for that kind** (`RULE.DEVEX.WORKSPACE.646` · MUST · skill:spn-surface/design)
 - **A docs home opens with a Start here section, then the categories, then the popular and the latest pages** (`RULE.DEVEX.WORKSPACE.649` · MUST · skill:spn-surface/design)
-- **For each app, the site holds one sidebar group that follows the app: Overview, the app's own menu, Other pages and Flows** (`RULE.DEVEX.WORKSPACE.653` · MUST · skill:spn-surface/design)
+- **A repository's Surface site groups its pages by the layer of the surface they show, and the owner comes second: Pages, Containers, Widgets, Components, then Language** (`RULE.DEVEX.WORKSPACE.653` · MUST · skill:spn-surface/design)
 - **The guides site and the changelog site each open on a landing page, never on their first page** (`RULE.DEVEX.WORKSPACE.660` · MUST · skill:spn-surface/design)
 - **A screen is drawn, never described** (`RULE.DEVEX.WORKSPACE.661` · MUST · skill:spn-surface/design)
 - **A record unit is picked by lookup, never written on a page** (`RULE.DEVEX.WORKSPACE.662` · MUST · skill:spn-surface/design)
@@ -452,6 +452,8 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A goal's work is one inline strip under its KPI tiles** (`RULE.DEVEX.WORKSPACE.670` · MUST · skill:spn-surface/design)
 - **A stat's facts are metrics only** (`RULE.DEVEX.WORKSPACE.671` · MUST · skill:spn-surface/design)
 - **A dashboard's Work section shows five tiles that carry seven metrics, and a workstream page shows five tiles** (`RULE.DEVEX.WORKSPACE.672` · MUST · skill:spn-surface/design)
+- **Owners stand in dependency order, and items in the owner's own order** (`RULE.DEVEX.WORKSPACE.678` · MUST · skill:spn-surface/design)
+- **A container, a widget or a component page shows only its unit, and every item is found by name or key** (`RULE.DEVEX.WORKSPACE.679` · MUST · skill:spn-surface/design)
 - **A panel holds one or more content parts. It can hold one header and one footer** (`RULE.SUPPORT.APPS.147` · MUST · skill:spn-surface/design)
 - **The card stays a separate block beside the panel** (`RULE.SUPPORT.APPS.148` · MUST · skill:spn-surface/design)
 - **A frame is drawn once on any part of a page** (`RULE.SUPPORT.APPS.149` · MUST · skill:spn-surface/design)

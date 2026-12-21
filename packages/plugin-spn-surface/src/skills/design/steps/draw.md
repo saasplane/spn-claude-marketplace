@@ -11,11 +11,11 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/09-architecture-containers/",
-      "seen": "c6785f76"
+      "seen": "2727873d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/10-architecture-layouts/",
-      "seen": "16000d36"
+      "seen": "d527d3a9"
     }
   ]
 }

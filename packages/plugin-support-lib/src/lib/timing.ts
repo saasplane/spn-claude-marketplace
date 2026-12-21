@@ -509,7 +509,8 @@ export function writeTest(root: string | null, facts: Facts, row: {
       event: SPDevExWorkspaceTelemetryEventType.COMMAND,
       session: facts.session ?? null, agent: facts.agent ?? null,
       ...workHead(work.workstream, work.arc), part: held(work.part, PART_PATTERN),
-      skill: known(SPDevExAgentSkillType, work.skill), stage: known(SPDevExStageType, work.stage),
+      // A test run is the Test stage whatever stage the window is in.
+      skill: known(SPDevExAgentSkillType, work.skill), stage: SPDevExStageType.TEST,
       work: SPDevExWorkstreamWorkType.TEST, retryOf: null,
       call: row.call, status: row.status === "SUCCESS" ? SPAppsTestBehaviourStatusType.SUCCESS : SPAppsTestBehaviourStatusType.FAILED,
       test: { node, run, tier, tests: { passed: count(row.test.tests.passed), failed: count(row.test.tests.failed), skipped: count(row.test.tests.skipped) } },

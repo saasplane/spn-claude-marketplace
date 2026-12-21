@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-      "seen": "546935db"
+      "seen": "171b7bcb"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "9d293d38"
+      "seen": "7d0972e2"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -222,8 +222,8 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 - **The set needs no new permission.** The workspace's settings already allow reads and edits under the root.
 - **The main checkouts stay on `develop`, fetched, and the agent never commits in one — MUST.** A release is the one time a main checkout is switched to `main`.
 - **`spnutils workspace worktree remove <NNN>` removes the set and refuses work that is not on origin — MUST.** It refuses while any worktree holds a commit that is not on origin or a change that is not committed. Once the repository's pull requests are merged, it deletes the branch on origin too.
-- **A worktree has an owner, is counted at the start of a window, and goes when its work lands** (`RULE.DEVEX.WORKSPACE.673` · MUST · skill:spn-devex/execute). `spnutils workspace worktree add` records the workstream, the arc and the branch, and a hook refuses a raw `git worktree add`. `workspace status` lists every copy as merged, unpushed or dirty and shows the count at the start of a window, and the close gate refuses a workstream whose merged worktrees still stand.
-- **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver). In a consumer, `spnutils workspace local on <repo>` links each package of a sibling checkout, or of one of its worktrees, that the consumer depends on to that package's built `dist/`, marked unreleased; while it is on, commit, push, release and CI are refused.
+- **A worktree has an owner, is counted at the start of a window, and goes when its work lands** (`RULE.DEVEX.WORKSPACE.673` · MUST · skill:spn-devex/execute). `spnutils workspace worktree add` records the workstream, the arc and the branch, and a hook refuses a raw `git worktree add`. `workspace status` lists every copy as merged, unpushed or dirty and shows the count at the start of a window, and the close gate refuses a workstream whose merged worktrees still stand. A copy is merged as of the last fetch, so a branch that no commit has left yet is never swept as merged. `spnutils workspace worktree` is the group, with `worktrees` as an alias; its `list` shows the copies and its `sweep` removes the clean, merged and unused ones.
+- **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver). In a consumer, `spnutils workspace local on <repo>` links each package of a sibling checkout, or of one of its worktrees, that the consumer depends on to that package's built `dist/`, marked unreleased; while it is on, commit, push, release and CI are refused. A test run made while linked is stamped as not whole, so the push gate refuses it too, and the Support packages that both sides pin are one copy while linked, so both sides must pin one version of them.
 - **The set is removed before its workstream closes, and a set left behind is named at session start** (`RULE.DEVEX.WORKSPACE.325` · MUST · check:split-plan). The close gate refuses while the set is on disk, and the session's status line names each set whose workstream is in `closed/`, or whose name no workstream folder carries, with the command that removes it.
 
 **The folder is a git repository with no remote, and that is what makes a mistake survivable.** `workspace init` starts its history; the record keeps its own versions locally and is never pushed anywhere. So a script that rewrote an arc wrongly can be read back with `git -C .spndevex diff`, and a line somebody deleted is still there in the last commit. **Nothing else tracks this folder** — it sits above every checkout, so without that repository there is no yesterday to ask about. Its `.gitignore` carries two lines, `.debug/` and `.state.*`, so neither the machinery's notes nor the state file's lock and temporary file reach the history, and a re-run of `workspace init` adds a line it finds missing. `state.json` is in the history on purpose: a record of when telemetry was on is worth having beside the cost figures it explains. No command commits, so a change to it is in whatever commit is made there next.

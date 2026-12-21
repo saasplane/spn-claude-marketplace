@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "5299a046"
+    "commit": "3fa04bf9"
   },
   "rules": [
     {
@@ -4142,6 +4142,44 @@
         {
           "plugin": "spn-devex",
           "path": "skills/test/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.125",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A command that runs a test is recorded with the stage Test, whatever stage the window is in",
+      "chapter": "02-constructs/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Goals, sources and the time ledger",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.126",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "The KPI readings a refresh derives, such as releases, rework and the proving share, sit in the work source as one row for each day and value",
+      "chapter": "02-constructs/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Goals, sources and the time ledger",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -16539,10 +16577,10 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "For each app, the site holds one sidebar group that follows the app: Overview, the app's own menu, Other pages and Flows",
+      "sentence": "A repository's Surface site groups its pages by the layer of the surface they show, and the owner comes second: Pages, Containers, Widgets, Components, then Language",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface content site — an ordinary site per app",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.653",
       "restated": [
         {
           "plugin": "spn-surface",
@@ -17043,6 +17081,44 @@
         {
           "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.678",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "Owners stand in dependency order, and items in the owner's own order",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The Surface content site — an ordinary site per app",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.679",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A container, a widget or a component page shows only its unit, and every item is found by name or key",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The Surface content site — an ordinary site per app",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -23406,7 +23482,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "An app picks one base for each module it mounts, and every page of the module stands under it",
+      "sentence": "An app picks one base for each module it mounts, and every page of the module stands under it, a public page excepted",
       "chapter": "04-capabilities/02-support/03-apps/03-module/02-web/03-entry/01-pages.md",
       "heading": "The address of a screen",
       "decision": "DEC.SUPPORT.APPS.204",
@@ -25916,6 +25992,30 @@
       "chapter": "04-capabilities/02-support/03-apps/05-app/02-web/03-public-pages.md",
       "heading": "9 · The head every public page carries",
       "decision": "DEC.SUPPORT.APPS.315",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/app.md",
+          "heading": "The public pages of a web app are its own pages"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.316",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A module's page may declare itself public with an address of its own, outside the base of its mount, and the app lists it in its public group",
+      "chapter": "04-capabilities/02-support/03-apps/03-module/02-web/03-entry/01-pages.md",
+      "heading": "A module's public pages stand at their own address",
+      "decision": "DEC.SUPPORT.APPS.316",
       "restated": [
         {
           "plugin": "spn-apps",

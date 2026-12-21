@@ -11,7 +11,7 @@ description: Publishing an estate package - bump the version field in spinfrapkg
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-      "seen": "52cc4b44"
+      "seen": "492f430e"
     }
   ]
 }

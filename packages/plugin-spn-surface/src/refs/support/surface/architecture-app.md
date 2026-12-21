@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-surface/11-architecture-app.md",
-      "seen": "9ea0b85a"
+      "seen": "7bc59f28"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/11-architecture-app/",
-      "seen": "42378151"
+      "seen": "7bc42c50"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/08-web.md",
@@ -204,6 +204,10 @@ the app's own setting
 | Frame | a part of a container or of a card that has `flush` | to the block that uses it. A card and an overlay stop the setting that comes from outside them |
 
 Only these blocks pass their size on. `DSApp` passes the theme's size to every block no box or composite above gave one to. A box, `DSPanelContainer`, `DSSectionContainer`, `DSCard`, `DSCardWidget`, `DSDialog`, `DSSheet` or `DSDrawer`, passes its `density` to every block inside it, never its own `size` (`RULE.SUPPORT.SURFACE.114` · MUST · skill:spn-surface/design). A composite passes its size to its own parts: a data table to its table and its pager, a form to its fields, a button group to its buttons, a filter bar to its controls. A `density` written on a box, or a `size` written on a composite, by the page reaches everything in that region. No other block passes its size on: a card's and a widget's size sets their own spacing alone (`architecture-containers.md`, the card), and a dialog, a drawer, a sheet, an alert, tabs, a tooltip, a menu, a popover and a collapsible do not. A block that does not pass its size on changes nothing for what is inside it. A popover draws its own surface: the fill, the edge, the radius and the shadow. A frame is drawn once on any part of a page (`architecture-containers.md`); a block reacts to one thing only: sitting in a `flush` part, of a panel or of a card. A `flush` part of a card sets the frame setting again for what that part holds.
+
+**Density sizes a control and a row's room, and never a unit's own scale.** A control takes its height, its padding and its words from the density, and a row takes its room. A unit that has a page level takes its words from the level, and a reading page takes them from the reading density, so a page head, an item card, a data unit, an empty state, an alert and a chart tooltip keep the scale their level gives them whatever the density is.
+
+**On a docs site the theme's size is the one density: compact is `SM`, normal is `MD`, roomy is `LG`, and a docs site defaults to normal.** Every block takes one of three roles from the theme's size: reading text one step up, dense blocks (a table, a tile, a card, tabs, an accordion head, code) at the size, and small parts (the rail, a badge, an eyebrow, progress) one step down. Padding, gaps and control heights come from the same step as the text.
 
 ## What only a browser needs — ✅
 
