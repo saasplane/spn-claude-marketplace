@@ -23,7 +23,7 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/09-architecture-containers/",
-      "seen": "c6785f76"
+      "seen": "2727873d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/07-comments/01-intent.md",
@@ -322,7 +322,7 @@ Three more that decide whether a symbol appears at all:
 - **A page, a container and a hook reach a service through that service's client** (`RULE.SUPPORT.APPS.201` · MUST · skill:spn-apps/implement)
 - **Every unit of a web module ends in the word for where it is placed or what it is, and only a plain component needs none** (`RULE.SUPPORT.APPS.202` · MUST · skill:spn-apps/implement)
 - **A module's page keys are one enum, `<Mod>PageType`, and its pages are one constant, `<MOD>_WEB_PAGES`** (`RULE.SUPPORT.APPS.203` · MUST · skill:spn-apps/implement)
-- **An app picks one base for each module it mounts, and every page of the module stands under it** (`RULE.SUPPORT.APPS.204` · MUST · skill:spn-apps/implement)
+- **An app picks one base for each module it mounts, and every page of the module stands under it, a public page excepted** (`RULE.SUPPORT.APPS.204` · MUST · skill:spn-apps/implement)
 - **An app or a module prefixes every CSS custom property it defines with its own code, and the design system's variables stay unprefixed** (`RULE.SUPPORT.APPS.208` · MUST · skill:spn-apps/implement)
 - **Every published package carries the repository's licence notice, and the notices of code it ships from others** (`RULE.SUPPORT.APPS.214` · MUST · skill:spn-apps/implement)
 - **A shared shape that is a unit of its own is an attribute, and is extended only where a unit is that shape plus more** (`RULE.SUPPORT.APPS.215` · MUST · skill:spn-apps/implement)
@@ -380,3 +380,4 @@ Three more that decide whether a symbol appears at all:
 - **An app gives each mount the module's setup as data, written beside the base, and the module reads its own setup through a hook it exports** (`RULE.SUPPORT.APPS.313` · MUST · skill:spn-apps/implement)
 - **A generated client has one entry for each module, and each operation in it is named by its contract method** (`RULE.SUPPORT.APPS.314` · MUST · skill:spn-apps/implement)
 - **The design system's app shell and its server host mount the one head context, and an artifact page sets its head through the same hook** (`RULE.SUPPORT.APPS.315` · MUST · skill:spn-apps/implement)
+- **A module's page may declare itself public with an address of its own, outside the base of its mount, and the app lists it in its public group** (`RULE.SUPPORT.APPS.316` · MUST · skill:spn-apps/implement)

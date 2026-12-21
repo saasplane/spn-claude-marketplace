@@ -12,7 +12,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-      "seen": "3117cb35"
+      "seen": "0f92b6f1"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/03-surfaces/03-service-namespaces.md",

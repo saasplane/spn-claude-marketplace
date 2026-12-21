@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/03-apps/04-resources.md",
-      "seen": "b4f24a29"
+      "seen": "907b6fdb"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/04-resources/",

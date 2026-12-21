@@ -11,17 +11,17 @@ description: Write one of the five reports on a repository — coverage (how muc
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-      "seen": "b627f1d1"
+      "seen": "bd19613e"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The masthead, and the opening",
-      "seen": "1a2606fb"
+      "seen": "64a3c9f7"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "Reports and templates",
-      "seen": "29c0492a"
+      "seen": "190bc5ed"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -356,6 +356,8 @@ Developers and leaders who have not learned the book's words read a report, so i
 - **A goal sits at a product or a function, never at a team or a person, and a KPI has one owner and sits in at most one goal in a period** (`RULE.DEVEX.FUNCTION.121` · MUST · skill:spn-devex/report)
 - **Every report source is a dated series, and each metric states how it rolls up** (`RULE.DEVEX.FUNCTION.122` · MUST · skill:spn-devex/report)
 - **The time ledger records how long each command took and in which stage, and a report reads it** (`RULE.DEVEX.FUNCTION.123` · MUST · skill:spn-devex/report)
+- **A command that runs a test is recorded with the stage Test, whatever stage the window is in** (`RULE.DEVEX.FUNCTION.125` · MUST · skill:spn-devex/report)
+- **The KPI readings a refresh derives, such as releases, rework and the proving share, sit in the work source as one row for each day and value** (`RULE.DEVEX.FUNCTION.126` · MUST · skill:spn-devex/report)
 - **The Agent stewards artifacts and never manufactures them** (`RULE.DEVEX.WORKSPACE.104` · MUST · skill:spn-devex/report)
 - **A report says where a repository stands at one moment, for two readers** (`RULE.DEVEX.WORKSPACE.149` · MUST · skill:spn-devex/report)
 - **The header names the report and says when its numbers were true** (`RULE.DEVEX.WORKSPACE.192` · MUST · skill:spn-devex/report)

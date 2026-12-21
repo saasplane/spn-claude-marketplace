@@ -11,7 +11,7 @@ description: Run the estate's gates - spnutils infra validate for the build, spn
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "e36e37af"
+      "seen": "a86cfb07"
     }
   ]
 }

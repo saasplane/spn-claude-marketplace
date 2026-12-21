@@ -215,7 +215,9 @@ export function finishCommand(payload: Payload, failed: boolean): number {
     const exit = background && !failed ? null : exitOf(payload, failed);
     const call = started.found[0].call;
     const tags = tagsOf(payload);
-    const head = headOf(root, payload, tags);
+    // A command that runs a test tier (`spnutils apps test`, `nx test`, a runner) is the Test stage whatever stage the window is in, so the proving share reads from the stage.
+    const proving = started.found.some((one) => one.suite === true);
+    const head = proving ? { ...headOf(root, payload, tags), stage: SPDevExStageType.TEST } : headOf(root, payload, tags);
     // A background `spnutils apps test` is written as one TEST row per tier and node when its verdicts land, not as a command.
     if (background && !failed && isTestRunCall(call)) {
       const folder = join(sessionDir(root, session), MARKERS);
@@ -345,7 +347,7 @@ export function landTests(root: string, session: string, cwd: string): void {
       appendLog(join(dir, HOOKS_LOG), JSON.stringify({
         v: SPDevExWorkspaceTelemetryVersionType.V1, mtype: SPDevExWorkspaceTelemetryRowType.TEST, id,
         at: `${new Date(Date.parse(String(verdict.at)) - ms).toISOString().slice(0, 19)}Z`, ms,
-        event: SPDevExWorkspaceTelemetryEventType.COMMAND, ...marker.head, work: SPDevExWorkstreamWorkType.TEST, retryOf: held(was, ID_PATTERN),
+        event: SPDevExWorkspaceTelemetryEventType.COMMAND, ...marker.head, stage: SPDevExStageType.TEST, work: SPDevExWorkstreamWorkType.TEST, retryOf: held(was, ID_PATTERN),
         call: marker.call, status: failed ? SPAppsTestBehaviourStatusType.FAILED : SPAppsTestBehaviourStatusType.SUCCESS,
         test: { node, run, tier, tests },
       }));

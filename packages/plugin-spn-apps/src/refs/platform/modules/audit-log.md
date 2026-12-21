@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/07-audit-log.md",
-      "seen": "042d6609"
+      "seen": "10c107c1"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/07-audit-log/",
