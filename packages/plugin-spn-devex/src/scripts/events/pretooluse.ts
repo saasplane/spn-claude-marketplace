@@ -31,6 +31,7 @@ import { basename, resolve } from "node:path";
 import { emit, eventWorkspace, readPayload, type Payload, type Verdict } from "../lib/payload.ts";
 import { arcIdsOf, logEvent, readArc, readSheet, writeWhole } from "../lib/workstream.ts";
 import { changedEntries, goFileOf, readGo, type ScopeSheet } from "../lib/go-plan.ts";
+import { runbookNote } from "../lib/runbooks.ts";
 import { alreadyTold, commandWrites, fromWorkspace, recordGoes, recordWrites } from "../lib/window.ts";
 import { checkSaasplaneEnv } from "../checks/saasplane-env.ts";
 import { checkDoc, bashWrites } from "../checks/doc-check.ts";
@@ -647,6 +648,7 @@ export function dispatch(payload: Payload): Verdict {
   }
   // THE WORK NOTE only advises: it is added after every check has passed and never refuses.
   try { const work = workNote(payload); if (work) notes.push(work); } catch { /* a note that cannot be made is a window that hears less */ }
+  try { const book = runbookNote(payload); if (book) notes.push(book); } catch { /* a note that cannot be made is a window that hears less */ }
   if (asked) return { ask: asked, ...(notes.length ? { note: notes.join("\n\n") } : {}) };
   return notes.length ? { note: notes.join("\n\n") } : null;
 }

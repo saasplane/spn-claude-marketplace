@@ -152,6 +152,10 @@ spn-devex restates files check <book> — report each copy that is behind the bo
 
 spn-devex restates files write <book> — copy the book's templates into this plugin, and remove each copy the book no longer holds
 
+spn-devex runbook list [--json] — every runbook the installed plugins carry: id, title, stage and triggers
+
+spn-devex runbook show <id|trigger> — one runbook's steps, each with its command or rule, and its done-when
+
 spn-devex workstream arc edit <workstream>/<arc> [--proposes <arc>,…] [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] [--decides …] [--repos …] [--cycle …] [--follows …] [--model …] [--note …] | <workstream>/<arc> --kpis <CODE>,… [--add] [--words "<the developer's words>"] — open an arc, or change any field of its header and its status; --note writes a log line
 
 spn-devex workstream arc stamp write <workstream>/<arc> — write: restamp an arc's Plan row once its part of the page is current

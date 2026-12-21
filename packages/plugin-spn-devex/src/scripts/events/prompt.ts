@@ -49,6 +49,7 @@ import { ARCS, DEVEX, WORKSTREAM_STATES, workstreamsDir } from "../../../../plug
 import { sessionDir } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
 import { begin, end, span, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { WORKSTREAM_NAME, handoverLines } from "./stop.ts";
+import { releaseGoOf, runbookFor, runbookLine } from "../lib/runbooks.ts";
 import { ARC_AFTER, ARC_PART, opensWithWorkstream, workstreamFolder, workstreamOfNumber, workstreamsOfLine } from "../lib/handover-continue.ts";
 import { bindNamed, bindVisited, noteStay, readWindow, windowSet } from "../lib/window.ts";
 import { clockLine, deliveredPrompt, nextState, presenceWords, readNode, stampMessage, staysInWindow, writeState } from "../lib/presence.ts";
@@ -304,7 +305,7 @@ export function answerFor(payload: Payload, start: string): string {
     try { mkdirSync(dirname(areaFile), { recursive: true }); writeFileSync(areaFile, JSON.stringify(areas), "utf8"); } catch { /* a window that cannot keep them is checked without them */ }
   }
   // The mid-run reminder leads: while a go runs, what a message changes is read first.
-  const reminder = [back, midRunReminder(root, windowSet(root, session)), areaReminder(areas)].filter(Boolean).join("\n\n");
+  const reminder = [back, midRunReminder(root, windowSet(root, session)), areaReminder(areas), releaseGoReminder(prompt)].filter(Boolean).join("\n\n");
   const file = recordFile(root, session);
   let give = file ? nameToGive(sessionName(prompt, root), readRecord(file)) : null;
   if (file && give) {
@@ -313,6 +314,12 @@ export function answerFor(payload: Payload, start: string): string {
   if (!give && !reminder) return "";
   return JSON.stringify({ hookSpecificOutput: { hookEventName: "UserPromptSubmit",
     ...(give ? { sessionTitle: give.name } : {}), ...(reminder ? { additionalContext: reminder } : {}) } });
+}
+
+/** The runbook line for a prompt that gives the go for a release, or an empty string: the moment is the developer's go, so it is named when the go is heard. */
+export function releaseGoReminder(prompt: string): string {
+  const one = runbookFor(releaseGoOf(prompt));
+  return one ? runbookLine(one) : "";
 }
 
 const AREAS: Array<AreaViews & { pattern: RegExp }> = [
