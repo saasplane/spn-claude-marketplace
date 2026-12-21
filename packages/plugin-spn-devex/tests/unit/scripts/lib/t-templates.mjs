@@ -56,7 +56,7 @@ console.log("\n=== the templates are laid out by where the made file lives, and 
   const folders = new Set(files.map((file) => file.split(/[\\/]/)[0]));
   // THE FOLDERS ARE THE BOOK'S TEMPLATE FOLDERS: artifacts (the Markdown pages of a site), docs, plugin, surface and workstream. The old pages,
   // seat-files and agent folders are gone.
-  const bookFolders = ["artifacts", "docs", "plugin", "surface", "workstream"];
+  const bookFolders = ["artifacts", "docs", "plugin", "runbook", "surface", "workstream"];
   ok("[MKT.SCRIPTS.407] the folders are the book's template folders (artifacts, docs, plugin, surface and workstream), and the old pages, seat-files and agent folders are gone",
     [...folders].sort().join() === bookFolders.join() && !folders.has("pages") && !folders.has("seat-files") && !folders.has("agent") && files.some((file) => file.startsWith(join("docs", "pages"))) && files.some((file) => file.startsWith(join("docs", "constructs"))), [...folders].join());
   const pages = files.filter((file) => file.endsWith(".html"));

@@ -55,3 +55,5 @@ A reading that must be able to block is a fresh `spn-panel` convened with the PR
 - **Build starts from approved pages, as [RULE.DEVEX.FUNCTION.114](../../../01-devex/01-lifecycle/02-ideate.md#the-products-whole-shape) says.** (`RULE.SUPPORT.PRODUCT.024` · MUST · skill:spn-product/review)
 - **A page is reviewed in the workspace repository by the deciders the organization model seats for its area.** (`RULE.SUPPORT.PRODUCT.025` · MUST · skill:spn-product/review)
 - **No measure, tile or dashboard is split by person** (`RULE.SUPPORT.PRODUCT.038` · MUST · skill:spn-product/review)
+- **A reading names the source it came from, which is the work ledger, Analytics, Payments, a CRM, a tagged bill or monitoring, and the date it was read; a figure with no source is never stated on a page.** (`RULE.SUPPORT.PRODUCT.050` · MUST · skill:spn-product/review)
+- **A business document never states revenue, traction, a customer name, a market size without a dated source, a forecast, runway, a valuation, a competitor's figures or a legal or securities claim that the pages and readings do not hold.** (`RULE.SUPPORT.PRODUCT.053` · MUST · skill:spn-product/review)
