@@ -1,0 +1,55 @@
+<!-- spn:runbook
+{
+  "id": "candidate-and-release",
+  "title": "Cut a candidate and release with consumer proof",
+  "stage": "deliver",
+  "owner": "spn-apps",
+  "version": 1,
+  "triggers": ["the developer gives the go for a release", "a candidate is due before a release"],
+  "steps": [
+    { "id": "go", "do": "Confirm the developer's go for the release, and for a major in particular", "command": null, "rule": "RULE.DEVEX.FUNCTION.067" },
+    { "id": "symbols", "do": "Generate the symbols for each node before the dry run, since the dry run does not", "command": "spnutils apps gen-symbols", "rule": null },
+    { "id": "showcase", "do": "For every design-system unit or prop added in the release, confirm the showcase has a case that shows it", "command": null, "rule": "RULE.SUPPORT.SURFACE.408" },
+    { "id": "dry-run", "do": "Run the release as a dry run and read what it would publish", "command": "spnutils apps release --dry-run", "rule": "RULE.DEVEX.FUNCTION.075" },
+    { "id": "candidate", "do": "Publish a candidate and prove it in a consumer that pins it", "command": "spnutils apps release --candidate", "rule": null },
+    { "id": "release", "do": "Release, with NX_DAEMON=false", "command": "NX_DAEMON=false spnutils apps release", "rule": null },
+    { "id": "artifact", "do": "Check every package published at one version and none is empty", "command": null, "rule": null },
+    { "id": "milestone", "do": "Log the milestone", "command": null, "rule": "RULE.DEVEX.WORKSPACE.275" }
+  ],
+  "doneWhen": { "check": null, "artifact": "the published packages, each at the one version and none empty" },
+  "blocking": true,
+  "trust": true
+}
+-->
+# Cut a candidate and release with consumer proof
+
+`Runbook: deliver · spn-apps · v1`
+
+A release publishes every releasable project together, after a candidate has been proved by a consumer that pins it. The stack supplies the commands; this page orders the steps. An estate package is released by the `spn-infra` plugin's own release skill.
+
+## Trigger
+
+The developer has said go for a release, or a candidate is due before one. A major version waits for the developer's go and the check `release-go` refuses it without.
+
+## Steps
+
+1. Confirm the go. Never begin a release the developer has not asked for.
+2. Run `spnutils apps gen-symbols` per node before anything publishes.
+3. For a design-system unit or prop the release adds, find its showcase case, and add the case before the dry run where there is none: a unit joins the showcase, and a prop is shown by a case.
+4. Run `spnutils apps release --dry-run` and read what it would publish.
+5. Publish a candidate with `--candidate`, and prove it in a consumer that pins it.
+6. Release with `NX_DAEMON=false`, since the daemon hangs the build.
+7. Look at what was published: every package at one version, none empty.
+8. Log the [milestone](milestone.md).
+
+Never `npm publish` or `pnpm publish`; `publish-lockstep` refuses both.
+
+## Done when
+
+`release-go` reads the go, `publish-lockstep` reads the publishing, and `plugin-landed` reads a plugin release. No check reads the published artifact for emptiness or for one version across packages yet.
+
+## Why
+
+SPNHiring 1.10.0 was half published on 12-21. `apps release` publishes package by package, `gen-symbols` failed after six, and the dry run had not run the step that failed. The book says every releasable project publishes together or none does; step 2 is how the tool is brought to that.
+
+The developer, 12-22: "why agent missed showcase for units updates and went for release". Step 3 is the answer: a unit or prop added in the release has its showcase case before the dry run, and not after the release. The rule is [RULE.SUPPORT.SURFACE.408](../../../02-support/02-surface/15-delivery-showcase/01-common/01-showcase.md).

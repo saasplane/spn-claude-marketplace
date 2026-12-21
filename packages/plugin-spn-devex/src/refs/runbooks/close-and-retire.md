@@ -1,0 +1,57 @@
+<!-- spn:runbook
+{
+  "id": "close-and-retire",
+  "title": "Close or retire a window",
+  "stage": "window",
+  "owner": "spn-devex",
+  "version": 1,
+  "triggers": ["the developer says to retire this window", "a workstream is closed", "a window ends with its work delivered"],
+  "steps": [
+    { "id": "shape", "do": "Pick the closing shape from the closing moments table", "command": null, "rule": "RULE.DEVEX.WORKSPACE.206" },
+    { "id": "close-gate", "do": "For a workstream, run the close; it checks the gate, stamps DONE and moves the folder", "command": "spn-devex workstream close", "rule": "RULE.DEVEX.WORKSPACE.313" },
+    { "id": "worktree", "do": "Remove the worktree set before the close, never after", "command": "spnutils workspace worktree remove", "rule": "RULE.DEVEX.WORKSPACE.325" },
+    { "id": "message", "do": "Write the closing message in its shape", "command": null, "rule": "RULE.DEVEX.WORKSPACE.452" }
+  ],
+  "doneWhen": { "check": "close-message", "artifact": "the reply after a close command's success text" },
+  "blocking": true,
+  "trust": false
+}
+-->
+# Close or retire a window
+
+`Runbook: window · spn-devex · v1`
+
+A window ends in one of six shapes, and each has its own closing message. This runbook picks the shape and writes the message.
+
+## Trigger
+
+The developer tells you to retire this window, or a workstream is closed, or the work of the window is delivered. The six shapes are in the construct's closing moments table; a retire on request is one of them.
+
+## Steps
+
+1. Pick the shape from the closing moments table in the [agent construct](../../../../../02-constructs/01-devex/03-agent/01-agent.md).
+2. For a workstream, remove its worktree set with `spnutils workspace worktree remove <NNN>`, then run `spn-devex workstream close`.
+3. Write the message in the shape below. The close command names it as the next step.
+4. If rows still stand, this is a [handover](handover.md) and not a close.
+
+## Message shape
+
+A title with the rocket, what was delivered, what was learned, thanks, and the retire line, each named and short.
+
+```text
+## 🚀 Runbooks written
+Delivered: the runbook template and nine runbook pages.
+Learned: a moment that recurs belongs in one file with its check beside it.
+Thank you for the steady direction.
+This window can be retired.
+```
+
+**Not when** the window is stopping mid-work. That is the handover, and it carries no thanks for finished work.
+
+## Done when
+
+The `close-message` check fires only when a close command's success text is in the turn's results. A free-text request to retire has no command, so no check reads it; the shape is yours to apply.
+
+## Why
+
+On 12-21 "retiring you" was answered in two lines instead of the close shape. Nothing triggered the shape table, because no command had run.
