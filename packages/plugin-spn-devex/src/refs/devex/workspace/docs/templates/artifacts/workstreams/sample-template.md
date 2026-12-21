@@ -19,7 +19,7 @@
         "from": "one case of the kind, by its code"
       },
       "blocks": [
-        "SURFACE_PREVIEW",
+        "SURFACE_TREE",
         "FILE"
       ],
       "divide": {
@@ -65,6 +65,6 @@
 
 ### Each case
 
-<!-- Heading: {{CASE}}, level 2. Blocks: a SURFACE_PREVIEW of the case's tree, from the set's assets/trees/ (`url`, with `tree` null);
+<!-- Heading: {{CASE}}, level 2. Blocks: a SURFACE_TREE of the case's tree, from the set's assets/trees/ (`url`, with `tree` null);
      a `::file[Title]{src=…}` line where the reader downloads the case. Divide: one case is one section and never splits or merges; the cases run in the order the language's samples.json lists them.
      Reader gets: the case as it will look, with its notes. -->

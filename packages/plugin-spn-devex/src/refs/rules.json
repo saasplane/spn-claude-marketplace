@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "3fa04bf9"
+    "commit": "5cc9341f"
   },
   "rules": [
     {
@@ -2627,6 +2627,110 @@
       ]
     },
     {
+      "id": "RULE.DEVEX.AGENT.193",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/bootstrap"
+      },
+      "class": "stated in a skill",
+      "sentence": "A new platform starts in two to three short workstreams, and the partner plans the rest",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+      "heading": "The ground, the stage and the order of design",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.194",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "The design of a page comes after the contract, in real units",
+      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "heading": "Design landing — what the design lands as",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.195",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every term a construct page defines has its term in the contract, and the contract holds nothing a construct did not decide",
+      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "heading": "Construct to contract — The Contract term column is the bridge",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.196",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "The ground is two kinds, checked and decided, and each turn starts from what is decided",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+      "heading": "The ground, the stage and the order of design",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.197",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "The agent reads the organization's stage from its record, and the business steps follow the stage",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+      "heading": "The ground, the stage and the order of design",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.198",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "The seats of a partner's leadership speak by stage, each only on decided ground",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+      "heading": "The ground, the stage and the order of design",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.199",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "Nothing in the business is invented, and every figure carries one of four source marks",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+      "heading": "The ground, the stage and the order of design",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.200",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "02-constructs/01-devex/02-team/02-roles.md",
+      "heading": "Team tools are roles",
+      "decision": null,
+      "restated": []
+    },
+    {
       "id": "RULE.DEVEX.FUNCTION.007",
       "level": "MUST",
       "params": {
@@ -3809,7 +3913,7 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "A new platform's first workstream is written whole from bootstrap's layout data after a few questions in chat — the path, the workspace's name, who the platform is for and the product in one sentence — so every round, section and arc is on the page from the first minute, each section Pending with what it knows, needs and waits on",
+      "sentence": "A new platform's first workstream, the organization, is written from bootstrap's layout data after a few questions in chat — the path, the workspace's name, who the platform is for and the product in one sentence — and the next one or two, one product's shape and its first build, are written from the same data when the partner takes them; the partner plans the rest",
       "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
       "heading": "The foundation workstream",
       "decision": null,
@@ -16558,9 +16662,9 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A SURFACE site is an ordinary content site, and its pages are written, never built by a generator",
+      "sentence": "A SURFACE site is an authored content site, and its pages are written and kept true by the agent, never built by a generator",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an ordinary site per app",
+      "heading": "The Surface content site — an authored site per repository",
       "decision": "DEC.DEVEX.WORKSPACE.652",
       "restated": [
         {
@@ -16577,9 +16681,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A repository's Surface site groups its pages by the layer of the surface they show, and the owner comes second: Pages, Containers, Widgets, Components, then Language",
+      "sentence": "The sidebar is three captions in a fixed order, and each is the rule that makes it",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an ordinary site per app",
+      "heading": "The Surface content site — an authored site per repository",
       "decision": "DEC.DEVEX.WORKSPACE.653",
       "restated": [
         {
@@ -16604,7 +16708,7 @@
       "sentence": "A link to another bundle is written `site:{repo}/{code}/{page}` or `dataset:{repo}/{code}/{file}`, with no version and no host, and a link inside one bundle is relative",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "Links bind a site to a site or a dataset by an environment key",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.654",
       "restated": [
         {
           "plugin": "spn-devex",
@@ -16708,7 +16812,7 @@
       "class": "stated in a skill",
       "sentence": "A pull request is previewed as a bundle, privately, and the preview goes with the request",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "Versions and delivery",
+      "heading": "A release copies its candidate, package by package",
       "decision": null,
       "restated": [
         {
@@ -16746,7 +16850,7 @@
       "class": "stated in a skill",
       "sentence": "A screen is drawn, never described",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an ordinary site per app",
+      "heading": "The Surface content site — an authored site per repository",
       "decision": null,
       "restated": [
         {
@@ -16763,9 +16867,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A record unit is picked by lookup, never written on a page",
+      "sentence": "A record unit in a screen is picked by lookup, and a unit's own page names the unit",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an ordinary site per app",
+      "heading": "The Surface content site — an authored site per repository",
       "decision": null,
       "restated": [
         {
@@ -17094,7 +17198,7 @@
       "class": "stated in a skill",
       "sentence": "Owners stand in dependency order, and items in the owner's own order",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an ordinary site per app",
+      "heading": "The Surface content site — an authored site per repository",
       "decision": null,
       "restated": [
         {
@@ -17111,9 +17215,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A container, a widget or a component page shows only its unit, and every item is found by name or key",
+      "sentence": "A page of a unit or a screen draws it by name and lists no screen that uses it",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an ordinary site per app",
+      "heading": "The Surface content site — an authored site per repository",
       "decision": null,
       "restated": [
         {
@@ -17122,6 +17226,175 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.680",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A dataset is finished rows, a table for each type of record, each row a valid contract state",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The sources of a site — content, data and artifacts",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.681",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "The base language's Surface site is Support's, and the foundation builds none",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The sites by kind",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.682",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A candidate stamps its verdict key into each package it publishes, and a release publishes the candidate whose key matches",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "A release copies its candidate, package by package",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.683",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A Compass is a page kind of a workspace's docs site: one for the organization, and one under each product's page",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The Compass — where every address of an organization or a product is",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.684",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A Compass has one tab for each environment the estate declares, and each tab has its own address",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The Compass — where every address of an organization or a product is",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.685",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A Compass is prepared from declarations, so it is full before anything runs, and it is filled in by the site's build and never copied",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The Compass — where every address of an organization or a product is",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.687",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A Surface site has one folder layout, and a folder exists only where it holds something",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The Surface content site — an authored site per repository",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.688",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A Surface page is of one of four kinds, HOME, LANGUAGE, TOPIC or CUSTOM, named without a prefix as the guides' are",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The Surface content site — an authored site per repository",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.689",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "The agent follows six rules, and no repository states them again",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The Surface content site — an authored site per repository",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.690",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "`::surface-unit`, `::surface-screen` and `::surface-tree` draw a built unit, a routed screen and a design not built yet, and they are written once here",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+      "heading": "The Surface blocks",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.691",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "The layer of a unit decides its frame, and a block refuses an attribute its layer does not take",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The frame each layer gets",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.692",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A Surface block takes its data only from the dataset, and an ask the dataset cannot answer adds a row to it",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "What a Surface block takes from the dataset",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.693",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A Surface block of one repository never names another repository's units, and a design may stand anywhere",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "What a Surface block takes from the dataset",
+      "decision": null,
+      "restated": []
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
@@ -26030,6 +26303,19 @@
       ]
     },
     {
+      "id": "RULE.SUPPORT.APPS.317",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "02-constructs/02-support/03-apps/05-app.md",
+      "heading": "One stamped version",
+      "decision": null,
+      "restated": []
+    },
+    {
       "id": "RULE.SUPPORT.INFRA.001",
       "level": "MUST",
       "params": {
@@ -30747,6 +31033,123 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.045",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "The full scorecard exists from day one, as a blueprint",
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "The blueprint",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.046",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every KPI of the blueprint carries a definition, a direction, an owner, the stage it becomes active and its source",
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "The blueprint",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.047",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "The stage decides what is measured and in front, not what exists",
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "The blueprint",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.048",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "SaaS Plane decides and records the business tied to a product and measures what the product and its team do; it never operates it. Payments, books, CRM, campaigns, legal and the support desk are run by other tools that connect through seams and return readings.",
+      "chapter": "04-capabilities/02-support/01-product/11-offer/01-offer.md",
+      "heading": "SaaS Plane decides and records the business, and never operates it",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.049",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A product's offer, who pays, its plans, what each includes and what each costs, is written once in its pages, and every plan, price and claim elsewhere is read from it.",
+      "chapter": "04-capabilities/02-support/01-product/11-offer/01-offer.md",
+      "heading": "An offer is written once, as the commercial spine",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.050",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/review"
+      },
+      "class": "stated in a skill",
+      "sentence": "A reading names the source it came from, which is the work ledger, Analytics, Payments, a CRM, a tagged bill or monitoring, and the date it was read; a figure with no source is never stated on a page.",
+      "chapter": "04-capabilities/02-support/01-product/12-readings/01-readings.md",
+      "heading": "A reading names its source and its date",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.051",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "What runs returns as readings, and a missed measure raises a question whose answer joins the decided ground; each turn of work starts from what is decided and never asks twice or contradicts it.",
+      "chapter": "04-capabilities/02-support/01-product/12-readings/01-readings.md",
+      "heading": "What runs returns to the decided ground",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.052",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A business document is rendered from the product's offer and its readings by the `document` skill, carries its date, and names the source of each figure; it is drawn again when a source changes and is never edited apart.",
+      "chapter": "04-capabilities/02-support/01-product/13-documents/01-documents.md",
+      "heading": "A business document is rendered, never written apart",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.053",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/review"
+      },
+      "class": "stated in a skill",
+      "sentence": "A business document never states revenue, traction, a customer name, a market size without a dated source, a forecast, runway, a valuation, a competitor's figures or a legal or securities claim that the pages and readings do not hold.",
+      "chapter": "04-capabilities/02-support/01-product/13-documents/01-documents.md",
+      "heading": "A business document never invents",
+      "decision": null,
+      "restated": []
     },
     {
       "id": "RULE.SUPPORT.SURFACE.002",
@@ -45706,7 +46109,7 @@
         "skill": "spn-surface/language"
       },
       "class": "stated in a skill",
-      "sentence": "A surface page's `page`, written `<CATEGORY>.<KIND>`, names the category whose person the page is drawn for",
+      "sentence": "A category case's `page`, written `<CATEGORY>.<KIND>`, names the category whose person the case is drawn for",
       "chapter": "04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
       "heading": "The parts",
       "decision": null,
@@ -45725,7 +46128,7 @@
         "skill": "spn-surface/language"
       },
       "class": "stated in a skill",
-      "sentence": "A surface page holds `kind` SURFACE, `title`, `description`, `page` and `records`, and a Surface site holds no navigation or sections records",
+      "sentence": "A Surface site holds no navigation or sections records, and its pages are written in the four page kinds",
       "chapter": "04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
       "heading": "The parts",
       "decision": null,
