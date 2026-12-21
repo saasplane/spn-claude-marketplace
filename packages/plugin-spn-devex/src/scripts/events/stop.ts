@@ -108,8 +108,16 @@ import { recordUsage, windowSize } from "../lib/usage.ts";
 import { outsideStageNote } from "../lib/person.ts";
 import { arcsWrittenSince, fromWorkspace, named, noteCompactOffered, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
 import { type PresenceState, readPresence } from "../lib/presence.ts";
+import { runbookFor, runbookLine } from "../lib/runbooks.ts";
 
 type Warning = { check: string; message: string };
+
+/** A finding that is a runbook's moment (a handover, a close) also names the runbook to follow, when an installed plugin carries it. */
+export function withRunbook(found: Warning[], id: string): Warning[] {
+  if (!found.length) return found;
+  const one = runbookFor(id);
+  return one ? found.map((warning) => ({ ...warning, message: `${warning.message} ${runbookLine(one)}` })) : found;
+}
 
 // The labels the handover template carries (`templates/workstream/handover-template.md`, which the build copies from the book), in its
 // order, as the chapter's table and `workstream handover` hold them (RULE.DEVEX.WORKSPACE.394). Every handover owes all nine: a line that has
@@ -2276,7 +2284,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "migration" }, () => checkMigrations(root)),
     ...span({ group: "stop", action: "runnable" }, () => checkRunnable(root, baseline?.at ?? 0, baseline?.steps ?? {}, wrote, mine, reply)),
     ...span({ group: "stop", action: "hold" }, () => checkHold(root, mine, reply, presence.state)),
-    ...span({ group: "stop", action: "close-message" }, () => checkCloseMessage(reply, event.transcript_path ? toolResultsOf(event.transcript_path) : [])),
+    ...span({ group: "stop", action: "close-message" }, () => withRunbook(checkCloseMessage(reply, event.transcript_path ? toolResultsOf(event.transcript_path) : []), "close-and-retire")),
     ...span({ group: "stop", action: "card-case" }, () => checkCardCase(reply)),
     // A MAIN WINDOW ONLY: a helper's hand-back ends its run, and waits on nothing.
     ...span({ group: "stop", action: "in-flight" }, () => {
@@ -2285,7 +2293,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     }),
     ...span({ group: "stop", action: "proposal-record" }, () => checkProposalRecorded(reply, root, mine)),
     ...span({ group: "stop", action: "area-views" }, () => checkAreaViews(reply, readAreas(root, session))),
-    ...span({ group: "stop", action: "handover" }, () => checkHandover(reply, root, mine, given, turn.earlier)),
+    ...span({ group: "stop", action: "handover" }, () => withRunbook(checkHandover(reply, root, mine, given, turn.earlier), "handover")),
     ...span({ group: "stop", action: "how-it-runs" }, () => checkHowItRuns(withoutFences(reply), root)),
     ...span({ group: "stop", action: "partner-words" }, () => checkPartnerWords(withoutFences(reply), root, turn.prompt)),
     ...span({ group: "stop", action: "page-path" }, () => checkPagePath(withoutFences(reply))),
@@ -2299,7 +2307,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
         const transcript = readFileSync(event.transcript_path, "utf8");
         const stays = windowStays(root, session);
         const sized = checkWindow(root, transcript, mine, running, presence.state, stays);
-        if (sized.length) return sized;
+        if (sized.length) return withRunbook(sized, "new-window-offer");
         const offer = checkCompactOffer(root, transcript, mine, running, presence.state, stays, windowCompactOffered(root, session));
         if (offer.length) noteCompactOffered(root, session);
         return offer;

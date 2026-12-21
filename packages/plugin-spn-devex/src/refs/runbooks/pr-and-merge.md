@@ -1,0 +1,43 @@
+<!-- spn:runbook
+{
+  "id": "pr-and-merge",
+  "title": "Open a pull request and merge it",
+  "stage": "deliver",
+  "owner": "spn-devex",
+  "version": 1,
+  "triggers": ["a pushed branch needs a pull request", "a green pull request is ready to merge"],
+  "steps": [
+    { "id": "name-both", "do": "Open the pull request with the repository and the head branch named, never the working folder's guess", "command": "gh pr create -R <repo> --head <branch>", "rule": "RULE.DEVEX.WORKSPACE.616" },
+    { "id": "diff", "do": "Compare the pull request's files with the tested commit before it merges", "command": "spnutils repo promote", "rule": "RULE.DEVEX.WORKSPACE.617" },
+    { "id": "merge", "do": "Merge only once the checks are green, then remove the branch's worktree set", "command": "gh pr merge", "rule": "RULE.DEVEX.WORKSPACE.659" },
+    { "id": "milestone", "do": "Log the milestone", "command": null, "rule": "RULE.DEVEX.WORKSPACE.275" }
+  ],
+  "doneWhen": { "check": null, "artifact": "the pull request's changed files, equal to the tested commit's" },
+  "blocking": true,
+  "trust": true
+}
+-->
+# Open a pull request and merge it
+
+`Runbook: deliver · spn-devex · v1`
+
+A pull request carries exactly the commit that was tested, into the branch the ladder names, and is merged once.
+
+## Trigger
+
+A branch is pushed and its change should reach `develop`, or a promotion should move up one rung. The developer's grant to merge a green pull request stands for the repository, and a refusal is reported once, never routed round.
+
+## Steps
+
+1. Name the repository and the head branch on `gh pr create`: `-R <repo> --head <branch>`. Without them the command takes the working folder's current branch.
+2. Read the files the pull request changes and compare them with the tested commit. `spnutils repo promote <to>` opens one pull request, merges by merge commit, and says whether the files equal the tested commit; stop on a mismatch.
+3. Merge when the checks are green, then remove the worktree set once the branch is on origin.
+4. Log the [milestone](milestone.md).
+
+## Done when
+
+No check reads `gh pr create`: the pretooluse hook opens the work-map row as a hint and refuses nothing. The artifact that counts is the list of changed files equal to the tested commit's, and it is yours to read.
+
+## Why
+
+Support 26.0.2 shipped empty on 12-21. The ship scripts ran `gh pr create` with no `-R` and no `--head`, and the merge script merged whatever number it was given; `repo promote` reported that the files did not match, and nothing stopped on it.

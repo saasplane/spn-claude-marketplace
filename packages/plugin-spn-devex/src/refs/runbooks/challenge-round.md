@@ -1,0 +1,43 @@
+<!-- spn:runbook
+{
+  "id": "challenge-round",
+  "title": "Run the challenge round before proposing a shape",
+  "stage": "ideate",
+  "owner": "spn-devex",
+  "version": 1,
+  "triggers": ["a shape is about to be proposed in chat", "a go's first plan is about to be written"],
+  "steps": [
+    { "id": "frame", "do": "Write the problem and the nearest constructs, and no proposal", "command": "spn-devex workstream question brief", "rule": "RULE.DEVEX.FUNCTION.115" },
+    { "id": "panel", "do": "Convene the fresh lenses and wait for their first answers", "command": null, "rule": "RULE.DEVEX.FUNCTION.116" },
+    { "id": "cut", "do": "Cut the draft from what the lenses said, then propose once", "command": null, "rule": "RULE.DEVEX.AGENT.124" },
+    { "id": "record", "do": "End the proposal as a card or a suggestion, and keep one proposal current", "command": "spn-devex workstream question raise", "rule": "RULE.DEVEX.AGENT.185" }
+  ],
+  "doneWhen": { "check": "split-plan", "artifact": "a panel verdict on record before a go's first plan" },
+  "blocking": false,
+  "trust": false
+}
+-->
+# Run the challenge round before proposing a shape
+
+`Runbook: ideate · spn-devex · v1`
+
+Fresh readers answer the problem first, and only then is the shape drafted and cut.
+
+## Trigger
+
+You are about to put a shape in chat, or to write a go's first plan. Fresh panels answer first, and the draft is cut afterwards; it is not run after many turns of one view.
+
+## Steps
+
+1. Write the problem and the constructs nearest to it. `spn-devex workstream question brief` prints a fresh view's brief.
+2. Convene the lenses with the `spn-panel` agent, one lens each, and read their first answers before any proposal is written.
+3. Draft from what they said, and cut it.
+4. Propose once, and end it as a card or a suggestion so the proposal is kept current in one place.
+
+## Done when
+
+`split-plan` refuses a go's first plan with no panel verdict on record. That reads the plan after the shape is shown, so no check reads a chat proposal; the order of steps 1 to 3 is yours to keep.
+
+## Why
+
+The round ran only when asked, on 12-19 and again on 12-21. The only enforcement came after the shape was written and shown, and the reminder sat in memory, where nothing opened it at the moment of proposing.

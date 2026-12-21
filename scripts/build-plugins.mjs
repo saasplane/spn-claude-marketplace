@@ -49,6 +49,9 @@
 // THE TEMPLATES ARE COPIED HERE TOO (RULE.DEVEX.WORKSPACE.490): every file of the book's `04-docs/templates/` folder is copied into
 // spn-devex's `refs/devex/workspace/docs/templates/`, subfolders kept, from the same book. A template is changed in the book and nowhere
 // else; a file only the plugin holds is reported and never deleted, and with no book beside the checkout the plugin's copy stays as committed.
+//
+// THE RUNBOOKS ARE COPIED HERE TOO (07-operate.md § Runbooks): each `runbooks/*.md` page of the book goes, byte for byte, into the plugin its head's
+// `owner` names, under `refs/runbooks/` (`scripts/lib/runbooks.mjs`). A trigger two runbooks claim stops the build, naming both.
 
 import * as esbuild from "esbuild";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -56,6 +59,7 @@ import { execFileSync } from "node:child_process";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { bannerFor, pluginSourceHash } from "./lib/source-hash.mjs";
+import { copyRunbooks } from "./lib/runbooks.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
@@ -359,6 +363,13 @@ async function buildOnce() {
     console.log(`  ok    templates  (${copied.written.length} copied from the book)`);
     for (const file of copied.written) console.log(`          ${file}`);
     for (const file of copied.pluginOnly) console.log(`  note  ${file} is only in the plugin's templates, so it is kept`);
+  }
+  const runbooks = copyRunbooks(rules?.book ?? null, PACKAGES);
+  if (runbooks === null) console.log("  keep  refs/runbooks — no book runbooks beside this checkout");
+  else {
+    console.log(`  ok    runbooks  (${runbooks.written.length} copied from the book)`);
+    for (const file of runbooks.written) console.log(`          ${file}`);
+    for (const file of runbooks.pluginOnly) console.log(`  note  ${file} is only in the plugin's runbooks, so it is kept`);
   }
   const specs = await copySpecs(rules?.book ?? null);
   if (specs === null) console.log("  keep  plugin-spn-surface refs/specs/surface — no book specs beside this checkout");
