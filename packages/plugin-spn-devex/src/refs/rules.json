@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "5cc9341f"
+    "commit": "4d580c14"
   },
   "rules": [
     {
@@ -2637,7 +2637,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "The ground, the stage and the order of design",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.194",
@@ -2650,7 +2656,13 @@
       "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
       "heading": "Design landing — what the design lands as",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.195",
@@ -2663,7 +2675,13 @@
       "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
       "heading": "Construct to contract — The Contract term column is the bridge",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.196",
@@ -2676,7 +2694,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "The ground, the stage and the order of design",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.197",
@@ -2689,7 +2713,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "The ground, the stage and the order of design",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.198",
@@ -2702,7 +2732,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "The ground, the stage and the order of design",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.199",
@@ -2715,7 +2751,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "The ground, the stage and the order of design",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.200",
@@ -17238,7 +17280,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The sources of a site — content, data and artifacts",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.681",
@@ -17251,7 +17299,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The sites by kind",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.682",
@@ -17264,7 +17318,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "A release copies its candidate, package by package",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.683",
@@ -17277,7 +17337,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Compass — where every address of an organization or a product is",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.684",
@@ -17290,7 +17356,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Compass — where every address of an organization or a product is",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.685",
@@ -17302,6 +17374,23 @@
       "sentence": "A Compass is prepared from declarations, so it is full before anything runs, and it is filled in by the site's build and never copied",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Compass — where every address of an organization or a product is",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.686",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": null,
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+      "heading": "Every block has a rule",
       "decision": null,
       "restated": []
     },
@@ -17316,7 +17405,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface content site — an authored site per repository",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.688",
@@ -17329,7 +17424,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface content site — an authored site per repository",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.689",
@@ -17342,7 +17443,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface content site — an authored site per repository",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.690",
@@ -17355,7 +17462,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "The Surface blocks",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.691",
@@ -17368,7 +17481,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The frame each layer gets",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.692",
@@ -17381,7 +17500,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "What a Surface block takes from the dataset",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.693",
@@ -17394,7 +17519,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "What a Surface block takes from the dataset",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
@@ -31045,7 +31176,13 @@
       "chapter": "02-constructs/02-support/01-product/08-goals.md",
       "heading": "The blueprint",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.046",
@@ -31058,7 +31195,13 @@
       "chapter": "02-constructs/02-support/01-product/08-goals.md",
       "heading": "The blueprint",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.047",
@@ -31071,7 +31214,13 @@
       "chapter": "02-constructs/02-support/01-product/08-goals.md",
       "heading": "The blueprint",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.048",
@@ -31084,7 +31233,13 @@
       "chapter": "04-capabilities/02-support/01-product/11-offer/01-offer.md",
       "heading": "SaaS Plane decides and records the business, and never operates it",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.049",
@@ -31097,7 +31252,13 @@
       "chapter": "04-capabilities/02-support/01-product/11-offer/01-offer.md",
       "heading": "An offer is written once, as the commercial spine",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.050",
@@ -31110,7 +31271,13 @@
       "chapter": "04-capabilities/02-support/01-product/12-readings/01-readings.md",
       "heading": "A reading names its source and its date",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.051",
@@ -31123,7 +31290,13 @@
       "chapter": "04-capabilities/02-support/01-product/12-readings/01-readings.md",
       "heading": "What runs returns to the decided ground",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.052",
@@ -31136,7 +31309,13 @@
       "chapter": "04-capabilities/02-support/01-product/13-documents/01-documents.md",
       "heading": "A business document is rendered, never written apart",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.053",
@@ -31149,7 +31328,13 @@
       "chapter": "04-capabilities/02-support/01-product/13-documents/01-documents.md",
       "heading": "A business document never invents",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.002",
