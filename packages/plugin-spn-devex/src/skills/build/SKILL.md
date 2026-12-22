@@ -251,7 +251,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **An app's construct page says what the app is, and its capability chapter holds the code of its addresses** (`RULE.DEVEX.WORKSPACE.650` · MUST · skill:spn-devex/build)
 - **A repository's sites and datasets are built from folders that each hold one thing, and read nothing else** (`RULE.DEVEX.WORKSPACE.651` · MUST · skill:spn-devex/build)
 - **A SURFACE site is an authored content site, and its pages are written and kept true by the agent, never built by a generator** (`RULE.DEVEX.WORKSPACE.652` · MUST · skill:spn-devex/build)
-- **A link to another bundle is written `site:{repo}/{code}/{page}` or `dataset:{repo}/{code}/{file}`, with no version and no host, and a link inside one bundle is relative** (`RULE.DEVEX.WORKSPACE.654` · MUST · skill:spn-devex/build)
+- **A link to another bundle is written `site:{repo}/{code}/{page}` or `dataset:{repo}/{code}/{record-type}/{id}`, with no version and no host, and a link inside one bundle is relative** (`RULE.DEVEX.WORKSPACE.654` · MUST · skill:spn-devex/build)
 - **Every repository that keeps a docs tree, other than the foundation and the workspace, builds a private DOCS site** (`RULE.DEVEX.WORKSPACE.656` · MUST · skill:spn-devex/build)
 - **A docs site draws the reader's pages and never the engineering ones** (`RULE.DEVEX.WORKSPACE.657` · MUST · skill:spn-devex/build)
 - **The artifact capability owns every site, and the workspace capability keeps only the pages it builds from a repository's files** (`RULE.DEVEX.WORKSPACE.658` · MUST · skill:spn-devex/build)

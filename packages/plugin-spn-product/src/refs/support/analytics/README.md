@@ -2,8 +2,8 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/README.md",
-      "seen": "1664892c"
+      "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/README.md",
+      "seen": "b7ddfc58"
     }
   ]
 }

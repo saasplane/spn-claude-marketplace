@@ -2,12 +2,12 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/02-surface/02-standards-interaction.md",
-      "seen": "aac86a10"
+      "path": "spn-foundation/docs/02-constructs/02-support/05-surface/02-standards-interaction.md",
+      "seen": "fdbd8226"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/02-standards-interaction/",
-      "seen": "0f722fc9"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/02-standards-interaction/",
+      "seen": "8a7d4eac"
     }
   ]
 }
@@ -15,7 +15,7 @@
 
 # Interaction — How a Task Runs on Every Page
 
-Source of truth: the foundation's Interaction construct (`docs/02-constructs/02-support/02-surface/02-standards-interaction.md`) and its capability chapters (`docs/04-capabilities/02-support/02-surface/02-standards-interaction/`).
+Source of truth: the foundation's Interaction construct (`docs/02-constructs/02-support/05-surface/02-standards-interaction.md`) and its capability chapters (`docs/04-capabilities/02-support/05-surface/02-standards-interaction/`).
 
 Interaction is the second of sixteen Surface constructs, after the first standard of this folder.
 

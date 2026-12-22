@@ -2,16 +2,16 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md",
-      "seen": "0970574b"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md",
+      "seen": "71ba6cab"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/02-web/02-site-container-kinds.md",
-      "seen": "27808572"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/02-web/02-site-container-kinds.md",
+      "seen": "c0fde4f2"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
-      "seen": "7ed73449"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
+      "seen": "2bf4842d"
     }
   ]
 }
@@ -19,7 +19,7 @@
 
 # Site Container Kinds — One Shape for Each Section of a Site
 
-Source of truth: the foundation's container kinds chapter (`docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md`), the web's part of it (`docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/02-web/02-site-container-kinds.md`), and the chapter of the site page kinds (`docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md`), chapters of the Surface Catalogue. The specs of the container kinds are the book's `site-container-kinds/` folder, which this plugin carries as a copy in `refs/support/surface/site-patterns/`.
+Source of truth: the foundation's container kinds chapter (`docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md`), the web's part of it (`docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/02-web/02-site-container-kinds.md`), and the chapter of the site page kinds (`docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md`), chapters of the Surface Catalogue. The specs of the container kinds are the book's `site-container-kinds/` folder, which this plugin carries as a copy in `refs/support/surface/site-patterns/`.
 
 A section of a site's page is a site category's container kind, and the page kinds of a site each order their sections. Container kinds belong to the surface categories MARKETING, RESOURCES and MARKETPLACE, the sites. An app's screens take app page kinds, which `standards-patterns.md` restates; the flow patterns are `flow-patterns.md`.
 
