@@ -36,6 +36,8 @@ description: Ideate stage - research a partner's industry lens by lens from name
 5. **Write it once, in the partner's purpose part:** the industry, its people and buyers, its workflows and words, its data and exchange standards, its rules and its usual systems. **Each fact names its source and the date it was read** (`RULE.SUPPORT.PRODUCT.028` · MUST · skill:spn-product/brief).
 6. **Refresh, never rewrite.** When a part is stale, refresh the part your lens owns, keep the older source beside the newer one where they differ, and say what moved.
 
+**A partner's own lists map to CUSTOM record types.** When the brief names the lists the partner keeps for itself (suppliers, assets, members), record each as a candidate CUSTOM record type, beside the standard workflows that become journeys; `shape` places it by the SYSTEM or CUSTOM rule (`refs/support/data/records.md`, spn-apps) and never makes a module of it.
+
 ## What the parts must hold
 
 - **A title, a description and a statement for the org and each product, in the owners' words** (`RULE.SUPPORT.PRODUCT.004` · MUST · skill:spn-product/brief). Propose; never replace what the partner chose.

@@ -36,6 +36,12 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 7. **Goals** — each a bet that names its measures by Analytics' word and a wrong-if, with a target only where a number is held (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief) (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape).
 8. **Website and legal pages** — walk the founder's site pages and write the legal facts file the scaffold reads (the next section). It comes last, because the pages follow from the brief and the people, domains and journeys already agreed.
 
+## A partner's own lists, and the data a screen shows
+
+**A list the partner keeps for itself, such as suppliers, assets or members, is a CUSTOM record type** and not a module of its own. In the domains step, place each record by the one rule (`refs/support/data/records.md`, spn-apps): SYSTEM where the product's own code or promise depends on its fields, CUSTOM where only the partner knows the shape. Say which in the page, and that the partner's organization makes the type from its own dataset.
+
+**Sample data for the partner is written in the partner's own domain, as a dataset with a timeline.** Set its `referenceDate`; write each story date as a `ref` stamp (`ref-24d`, `ref+2d@10:00`) and keep real days fixed; write history with a script; give every record its `id` and `isActive`; and finish with `spnutils repo dataset check` (Support 27.1.0). The dataset's form and commands are the Data refs' (`refs/support/data/datasets.md`, spn-apps).
+
 ## The website and its legal pages
 
 **A founder's site holds a fixed set of pages, and all of them are written before launch** (`RULE.SUPPORT.PRODUCT.042` · MUST · skill:spn-product/shape). Walk them one at a time, as every other page: home, product, pricing, about, contact, then the legal pages: Terms, Privacy, Cookies, Acceptable Use and Security, and a Data Processing Agreement where the product sells to businesses. A founder who runs it alone is named as a person and as the operator; never invent a company for the pages.
