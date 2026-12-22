@@ -5,10 +5,11 @@
 //
 // A workstream's value file and the reads of it. The file is
 //
-//   { "kpis": ["KPI.ACTIVATION"], "noKpi": null, "why": "…", "arcs": { "N003": { "kpis": ["KPI.ACTIVATION"] } } }
+//   { "kpis": [{ "kpi": "KPI.ACTIVATION", "how": "A … so …", "expected": 5, "basis": "…" }], "noKpi": null, "why": "…", "arcs": { "N003": { "kpis": ["KPI.ACTIVATION"] } } }
 //
-// A workstream names its KPIs, or `noKpi` says in words why it moves none; never both. An arc's KPIs are a subset of the workstream's. The codes come from the
-// workspace's KPI catalogue (`lib/kpis.ts`).
+// A workstream names its KPIs, or `noKpi` says in words why it moves none; never both. Each KPI line carries `kpi` (the code) and `how` (one "A … so …" sentence on how
+// the work moves it) always; `expected` (a number in the KPI's unit) or `expectedText` (words), one at most, only with a `basis`; no date, and the direction is the
+// catalogue's. An arc's `kpis` stay a list of codes, a subset of the workstream's. The codes come from the workspace's KPI catalogue (`lib/kpis.ts`).
 //
 // WHO WROTE IT IS READ BACK FROM THE LOG, NOT FROM THE FILE. Each write of the file logs a `value` line on the workstream's first arc, holding
 // the hash of the file as written; a file whose hash no `value` line holds was edited by hand (RULE.DEVEX.WORKSPACE.623). A change of one arc's KPIs
@@ -22,13 +23,35 @@ import { arcIdsOf, everDecided, logEvent, logFileOf, readArc, readJsonl, writeWh
 
 export const VALUE_FILE = "value.json";
 export type ArcKpis = { kpis: string[] };
-export type Value = { kpis: string[]; noKpi: string | null; why: string; arcs: Record<string, ArcKpis> };
+export type KpiLine = { kpi: string; how: string; expected?: number; expectedText?: string; basis?: string };
+export type Value = { kpis: KpiLine[]; noKpi: string | null; why: string; arcs: Record<string, ArcKpis> };
 
 export const valueFileOf = (ws: string): string => join(ws, VALUE_FILE);
 const hashOf = (text: string): string => createHash("sha256").update(text).digest("hex");
 const isObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
 const words = (value: unknown): value is string => typeof value === "string" && value.trim() !== "";
 const listOfWords = (value: unknown): value is string[] => Array.isArray(value) && value.every(words);
+const isKpiLine = (value: unknown): value is KpiLine => isObject(value) && words(value.kpi);
+
+/** The codes of a value's KPI lines. */
+export const codesOf = (kpis: readonly KpiLine[] | undefined): string[] => (Array.isArray(kpis) ? kpis.filter(isKpiLine).map((line) => line.kpi) : []);
+
+/** What is wrong with one KPI line, each fault as a phrase; none where it says its code and how, and an estimate carries its basis. */
+export function kpiLineFaults(line: unknown): string[] {
+  if (!isObject(line)) return ["is not an object of `kpi` and `how`"];
+  const name = words(line.kpi) ? line.kpi : "a KPI";
+  const out: string[] = [];
+  if (!words(line.kpi)) out.push("a KPI line has no `kpi` code");
+  if (!words(line.how)) out.push(`${name} has no \`how\` (one "A … so …" sentence on how the work moves it)`);
+  const hasNumber = line.expected !== undefined, hasText = line.expectedText !== undefined;
+  if (hasNumber && (typeof line.expected !== "number" || !Number.isFinite(line.expected))) out.push(`${name} has an \`expected\` that is not a number`);
+  if (hasText && !words(line.expectedText)) out.push(`${name} has an \`expectedText\` that is not words`);
+  if (hasNumber && hasText) out.push(`${name} has \`expected\` and \`expectedText\` both: it is one or the other`);
+  if ((hasNumber || hasText) && !words(line.basis)) out.push(`${name} gives an estimate with no \`basis\``);
+  if (line.basis !== undefined && !words(line.basis)) out.push(`${name} has a \`basis\` that is not words`);
+  if (!hasNumber && !hasText && line.basis !== undefined) out.push(`${name} gives a \`basis\` with no estimate`);
+  return out;
+}
 
 /** The file's text, or null where the workstream has none. */
 export const valueText = (ws: string): string | null => {
@@ -39,18 +62,21 @@ export const valueText = (ws: string): string | null => {
 export function valueFaults(value: unknown): string[] {
   if (!isObject(value)) return ["is not a JSON object"];
   const out: string[] = [];
-  if (!listOfWords(value.kpis)) out.push("names no `kpis` list (a list of KPI codes, empty where `noKpi` says why none)");
+  const lines = Array.isArray(value.kpis) ? value.kpis : null;
+  if (!lines) out.push("names no `kpis` list (a list of `{ kpi, how }` lines, empty where `noKpi` says why none)");
+  else for (const line of lines) out.push(...kpiLineFaults(line));
   const noKpi = value.noKpi === undefined ? null : value.noKpi;
   if (noKpi !== null && !words(noKpi)) out.push("has a `noKpi` that is not words or null");
-  else if (listOfWords(value.kpis) && !value.kpis.length && noKpi === null) out.push("names no KPI and has no `noKpi`: a workstream moves a KPI, or says in words why it moves none");
-  else if (listOfWords(value.kpis) && value.kpis.length && noKpi !== null) out.push("names KPIs and a `noKpi` both: it is one or the other");
+  else if (lines && !lines.length && noKpi === null) out.push("names no KPI and has no `noKpi`: a workstream moves a KPI, or says in words why it moves none");
+  else if (lines && lines.length && noKpi !== null) out.push("names KPIs and a `noKpi` both: it is one or the other");
   if (!words(value.why)) out.push("carries no one line of `why`");
   if (value.arcs !== undefined) {
     if (!isObject(value.arcs)) out.push("has `arcs` that is not a map of an arc to its KPIs");
     else for (const [arc, held] of Object.entries(value.arcs)) {
       if (!isObject(held) || !listOfWords(held.kpis)) out.push(`has an entry for ${arc} that names no \`kpis\` list`);
-      else if (listOfWords(value.kpis)) {
-        const outside = held.kpis.filter((code) => !(value.kpis as string[]).includes(code));
+      else if (lines) {
+        const own = codesOf(lines as KpiLine[]);
+        const outside = held.kpis.filter((code) => !own.includes(code));
         if (outside.length) out.push(`has ${arc} naming ${outside.join(", ")}, which the workstream's \`kpis\` does not hold`);
       }
     }
@@ -94,7 +120,9 @@ export function writeValue(ws: string, value: Value, note: string | null): void 
   if (faults.length) throw new Error(`the value ${faults.join("; ")}`);
   const arc = logArcOf(ws);
   if (!arc) throw new Error("the workstream holds no arc to log the value on");
-  const ordered = { kpis: value.kpis, noKpi: value.noKpi ?? null, why: value.why, arcs: value.arcs ?? {} };
+  const kpis = value.kpis.map((line) => ({ kpi: line.kpi, how: line.how, ...(line.expected !== undefined ? { expected: line.expected } : {}),
+    ...(line.expectedText !== undefined ? { expectedText: line.expectedText } : {}), ...(line.basis !== undefined ? { basis: line.basis } : {}) }));
+  const ordered = { kpis, noKpi: value.noKpi ?? null, why: value.why, arcs: value.arcs ?? {} };
   const text = `${JSON.stringify(ordered, null, 2)}\n`;
   writeWhole(valueFileOf(ws), text);
   logEvent(ws, arc, "value", null, note, { sha: hashOf(text) });
@@ -123,7 +151,7 @@ export function closeValueFindings(ws: string): string[] {
   const value = readValue(ws);
   if (!value) return ["names no KPI: it has no readable `value.json`, and the close gate refuses a workstream with no KPI and no `noKpi` (RULE.DEVEX.WORKSPACE.624)"];
   const out: string[] = [];
-  const kpis = Array.isArray(value.kpis) ? value.kpis : [];
+  const kpis = codesOf(value.kpis);
   const noKpi = value.noKpi ?? null;
   if (!kpis.length && !words(noKpi)) out.push("names no KPI and has no `noKpi` (RULE.DEVEX.WORKSPACE.624)");
   const catalogue = kpiCatalogue(rootOfWs(ws));
@@ -154,21 +182,28 @@ export function assertKpis(root: string, codes: readonly string[]): void {
  * cannot: no value file, no such arc, a code the catalogue lacks or has retired, a code outside the workstream's list without `add`, or a change to an arc
  * that was decided (or, with `add`, to a workstream any arc of which was decided) with no words from the developer.
  */
-export function setArcKpis(ws: string, arc: string, kpis: string[], add: boolean, wordsGiven: string | null): void {
+export function setArcKpis(ws: string, arc: string, kpis: string[], add: boolean, wordsGiven: string | null, lines: KpiLine[] = []): void {
   const data = readArc(ws, arc);
   if (!data) throw new Error(`finds no arc ${arc}`);
   const value = readValue(ws);
   if (!value) throw new Error("finds no `value.json` to name KPIs against: `workstream value set` writes the workstream's KPIs first");
   assertKpis(rootOfWs(ws), kpis);
   const held = Array.isArray(value.kpis) ? value.kpis : [];
-  const outside = kpis.filter((code) => !held.includes(code));
+  const heldCodes = codesOf(held);
+  const outside = kpis.filter((code) => !heldCodes.includes(code));
   if (outside.length && !add) throw new Error(`keeps ${arc}: ${outside.join(", ")} ${outside.length > 1 ? "are" : "is"} not among the workstream's KPIs, so an arc's KPIs are a subset of them — add \`--add\` to put ${outside.length > 1 ? "them" : "it"} on the workstream too`);
+  const added: KpiLine[] = [];
+  for (const code of outside) {
+    const line = lines.find((one) => one.kpi === code);
+    if (!line) throw new Error(`keeps ${arc}: ${code} goes on the workstream too, and a KPI line says how — add \`--how ${code}="A … so …"\``);
+    added.push(line);
+  }
   const decided = everDecided(data, readJsonl(logFileOf(ws, arc)));
   const anyDecided = arcIdsOf(ws).some((one) => { const other = readArc(ws, one); return other ? everDecided(other, readJsonl(logFileOf(ws, one))) : false; });
   if ((decided || (outside.length > 0 && anyDecided)) && !words(wordsGiven))
     throw new Error(`keeps ${arc}: its KPIs change after DECIDED, so the change carries the developer's words — add \`--words "<the developer's words>"\` (RULE.DEVEX.WORKSPACE.624)`);
   const was = value.arcs?.[arc]?.kpis ?? [];
-  writeValue(ws, { ...value, kpis: outside.length ? [...held, ...outside] : held, noKpi: outside.length ? null : value.noKpi ?? null,
+  writeValue(ws, { ...value, kpis: outside.length ? [...held, ...added] : held, noKpi: outside.length ? null : value.noKpi ?? null,
     arcs: { ...(value.arcs ?? {}), [arc]: { kpis } } }, wordsGiven);
   logEvent(ws, arc, "kpis", null, wordsGiven, { from: was, to: kpis, added: outside, afterDecided: decided });
 }

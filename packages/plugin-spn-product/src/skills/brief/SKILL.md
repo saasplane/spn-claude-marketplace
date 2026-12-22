@@ -44,7 +44,7 @@ description: Ideate stage - research a partner's industry lens by lens from name
 - **A vision, the goals it hopes to reach and the outcomes a person would notice** (`RULE.SUPPORT.PRODUCT.005` · MUST · skill:spn-product/brief).
 - **Brand, legal and contact facts read from the org's node in the estate, never retyped** (`RULE.SUPPORT.PRODUCT.006` · MUST · skill:spn-product/brief).
 - **The industry, each audience and the job each comes to do** (`RULE.SUPPORT.PRODUCT.007` · MUST · skill:spn-product/brief), and **the deciders seated per function in the organization model, by GitHub login** (`RULE.SUPPORT.PRODUCT.008` · MUST · skill:spn-product/brief).
-- **A goal that is a bet naming its measures, their direction and a wrong-if, with a target where a number is held** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief), the measure by the word `refs/support/analytics/measures.md` gives it (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief), in words a leader would use (`RULE.SUPPORT.PRODUCT.022` · GUIDE).
+- **A goal that names its measures, their direction and a wrong-if, with a target where a number is held** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief), the measure by the word `refs/support/analytics/measures.md` gives it (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief), in words a leader would use (`RULE.SUPPORT.PRODUCT.022` · GUIDE).
 
 ## Never
 

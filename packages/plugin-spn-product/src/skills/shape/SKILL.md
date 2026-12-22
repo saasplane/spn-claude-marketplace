@@ -33,7 +33,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 4. **Journeys** — one journey for one audience naming its surfaces (`RULE.SUPPORT.PRODUCT.013` · MUST · skill:spn-product/shape); each step reaches a behaviour row (`RULE.SUPPORT.PRODUCT.014` · MUST · skill:spn-product/shape).
 5. **Requirements** — the original words kept beside the planned rows they became (`RULE.SUPPORT.PRODUCT.015` · MUST · skill:spn-product/shape), and what counts as accepted, stated by the product (`RULE.SUPPORT.PRODUCT.016` · MUST · skill:spn-product/shape).
 6. **Design** — a screen new or changed is designed first (`RULE.SUPPORT.PRODUCT.017` · MUST · skill:spn-product/shape) (`RULE.SUPPORT.PRODUCT.018` · MUST · skill:spn-product/shape); the drawing itself is the surface plugin's `design` skill.
-7. **Goals** — each a bet that names its measures by Analytics' word and a wrong-if, with a target only where a number is held (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief) (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape).
+7. **Goals** — each a goal that names its measures by Analytics' word and a wrong-if, with a target only where a number is held (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief) (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape).
 8. **Website and legal pages** — walk the founder's site pages and write the legal facts file the scaffold reads (the next section). It comes last, because the pages follow from the brief and the people, domains and journeys already agreed.
 
 ## A partner's own lists, and the data a screen shows

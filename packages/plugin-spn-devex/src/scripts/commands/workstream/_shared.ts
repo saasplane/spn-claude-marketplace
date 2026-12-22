@@ -5,6 +5,7 @@
 
 import { basename } from "node:path";
 import { UsageFault, type Words } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { type KpiLine, kpiLineFaults } from "../../lib/workstream-value.ts";
 import { checkWorkstream } from "../../checks/workstream-state.ts";
 import { refreshViews } from "../docs/cycles.ts";
 import { arcIdsOf, arcStatus, findWorkstream, leafRows, readArc, resolveArc, stateOfRow, workspaceOf, writePreviewStatus, writeProgress } from "../../lib/workstream.ts";
@@ -34,6 +35,40 @@ export function listOf(words: Words, name: string): string[] | null {
   if (!words.given(name)) return null;
   const items = words.values(name).flatMap((value) => value.split(",")).map((item) => item.trim()).filter(Boolean);
   return items.length === 1 && items[0] === "none" ? [] : items;
+}
+
+/**
+ * The KPI lines of `codes` (or of `only`), from the `--how`, `--expected`, `--expected-text` and `--basis` options, each typed once per code as `CODE=value`. A code with no `--how` has no line: the lines of the codes given are what comes back, and a missing `how`,
+ * an estimate with no basis or a stray option for a code not named is a fault, said as a usage fault.
+ */
+export function kpiLinesFrom(words: Words, codes: readonly string[], only?: readonly string[]): KpiLine[] {
+  const read = (name: string): Map<string, string> => {
+    const out = new Map<string, string>();
+    for (const item of words.given(name) ? words.values(name) : []) {
+      const at = item.indexOf("=");
+      const code = at > 0 ? item.slice(0, at).trim() : "";
+      if (!code || !item.slice(at + 1).trim()) throw new UsageFault(`takes \`--${name}\` as \`CODE=value\`, once for each KPI.`);
+      if (!codes.includes(code)) throw new UsageFault(`has \`--${name} ${code}=…\` for a KPI not named in \`--kpis\`.`);
+      out.set(code, item.slice(at + 1).trim());
+    }
+    return out;
+  };
+  const how = read("how"), expected = read("expected"), text = read("expected-text"), basis = read("basis");
+  const out: KpiLine[] = [];
+  for (const code of only ?? codes) {
+    const line: KpiLine = { kpi: code, how: how.get(code) ?? "" };
+    if (expected.has(code)) {
+      const number = Number(expected.get(code));
+      if (!Number.isFinite(number)) throw new UsageFault(`takes \`--expected ${code}=<number>\`, a number in the KPI's unit; words go in \`--expected-text\`.`);
+      line.expected = number;
+    }
+    if (text.has(code)) line.expectedText = text.get(code);
+    if (basis.has(code)) line.basis = basis.get(code);
+    const faults = kpiLineFaults(line);
+    if (faults.length) throw new UsageFault(`writes no KPI line: ${faults.join("; ")}.`);
+    out.push(line);
+  }
+  return out;
 }
 
 /** After a write: the progress block refreshed, each preview's status written, and the workstream's check, each finding on a line. */
