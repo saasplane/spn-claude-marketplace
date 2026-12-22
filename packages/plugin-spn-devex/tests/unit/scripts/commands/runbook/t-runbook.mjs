@@ -1,0 +1,73 @@
+// `spn-devex runbook list|show`, and the moments the hooks name a runbook at: a commit or push, a pull request, a release, a handover, a close,
+// the go for a release, a reply that is a handover or a close message. The installed plugins are a temporary config folder this file builds.
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { PLUGIN } from "../../../../helpers/harness.mjs";
+
+const BASE = mkdtempSync(join(tmpdir(), "t-runbook-"));
+process.on("exit", () => rmSync(BASE, { recursive: true, force: true }));
+let total = 0, failed = 0;
+const ok = (label, condition, detail = "") => {
+  total += 1;
+  if (condition) { console.log(`  PASS  ${label}`); return; }
+  failed += 1;
+  console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`);
+};
+
+const head = (id, triggers, steps = [{ id: "s", do: "Do the thing", command: "spnutils do", rule: "RULE.X.1" }]) =>
+  `<!-- spn:runbook\n${JSON.stringify({ id, title: `Title of ${id}`, stage: "deliver", owner: "spn-devex", version: 1, triggers, steps, doneWhen: { check: "my-check", artifact: null }, blocking: true, trust: false }, null, 2)}\n-->\n# ${id}\n`;
+const config = join(BASE, "config"), install = join(BASE, "install", "spn-devex");
+mkdirSync(join(install, "refs", "runbooks"), { recursive: true });
+mkdirSync(join(config, "plugins"), { recursive: true });
+for (const [id, triggers] of [["commit-and-push", ["a change is ready to commit"]], ["pr-and-merge", ["a pushed branch needs a pull request"]], ["candidate-and-release", ["the developer gives the go for a release"]],
+  ["handover", ["the window must stop"]], ["close-and-retire", ["a workstream is closed"]], ["new-window-offer", ["the window's context has grown long"]]])
+  writeFileSync(join(install, "refs", "runbooks", `${id}.md`), head(id, triggers));
+writeFileSync(join(config, "plugins", "installed_plugins.json"), JSON.stringify({ plugins: { "spn-devex@saasplane": [{ installPath: install }] } }));
+process.env.CLAUDE_CONFIG_DIR = config;
+
+const { loadRunbooks, findRunbook, momentOf, releaseGoOf, runbookFor, runbookNote } = await import("../../../../../src/scripts/lib/runbooks.ts");
+const { withRunbook } = await import("../../../../../src/scripts/events/stop.ts");
+const { releaseGoReminder } = await import("../../../../../src/scripts/events/prompt.ts");
+
+const cli = (...words) => spawnSync(process.execPath, [join(PLUGIN, "src", "scripts", "cli.ts"), ...words], { encoding: "utf8", cwd: BASE, env: { ...process.env, CLAUDE_CONFIG_DIR: config } });
+
+console.log("=== runbook list and show read the heads of the installed plugins");
+{
+  const list = cli("runbook", "list");
+  ok("list names each id, its title and its triggers", list.status === 0 && list.stdout.includes("handover") && list.stdout.includes("when: the window must stop"), list.stdout + list.stderr);
+  const json = JSON.parse(cli("runbook", "list", "--json").stdout);
+  ok("list --json gives one row per runbook", json.length === 6 && json.every((row) => row.id && row.triggers.length));
+  const show = cli("runbook", "show", "candidate-and-release");
+  ok("show prints the steps with their command and rule, and the done-when", show.status === 0 && show.stdout.includes("1. Do the thing") && show.stdout.includes("run: spnutils do") && show.stdout.includes("rule: RULE.X.1") && show.stdout.includes("done when: check my-check"), show.stdout + show.stderr);
+  ok("show finds a runbook by the words of its trigger", cli("runbook", "show", "gives the go for a release").stdout.startsWith("candidate-and-release"));
+  const none = cli("runbook", "show", "nothing like it");
+  ok("an unknown key exits 1 and names the ids", none.status === 1 && none.stdout.includes("handover"));
+  ok("findRunbook takes an id before a trigger and refuses an ambiguous phrase", findRunbook(loadRunbooks(), "handover")?.id === "handover" && findRunbook(loadRunbooks(), "the window") === null);
+}
+
+console.log("=== the moments the hooks recognise");
+{
+  const cases = [["git commit -m x -- a", "commit-and-push"], ["git -C /w push origin b", "commit-and-push"], ["gh pr create -R a/b --head c", "pr-and-merge"], ["gh pr merge 3 --admin", "pr-and-merge"],
+    ["NX_DAEMON=false spnutils apps release", "candidate-and-release"], ["spn-devex workstream handover 042", "handover"], ["spn-devex workstream close 042", "close-and-retire"], ["ls -la", null], ["git status", null]];
+  for (const [command, id] of cases) ok(`${command} is ${id ?? "no moment"}`, momentOf(command) === id, String(momentOf(command)));
+  ok("the go for a release is heard in a prompt, and a plain one is not", releaseGoOf("go, release Support now") === "candidate-and-release" && releaseGoOf("fix the sidebar") === null);
+  ok("a plugin without the runbook says nothing", runbookFor("helper-order") === null);
+}
+
+console.log("=== a hook names the runbook at its moment");
+{
+  const payload = (command, session) => ({ tool_name: "Bash", tool_input: { command }, cwd: BASE, session_id: session });
+  const note = runbookNote(payload("gh pr create -R a/b --head c", "s1"));
+  ok("a pull request is told pr-and-merge and the command that shows its steps", note?.includes("`pr-and-merge`") && note.includes("spn-devex runbook show pr-and-merge"), String(note));
+  ok("a command that is no moment gets none", runbookNote(payload("ls", "s1")) === null);
+  ok("a release the developer asked for is named at the prompt", releaseGoReminder("go for the release").includes("candidate-and-release") && releaseGoReminder("hello") === "");
+  const warning = [{ check: "handover", message: "the block is missing lines." }];
+  const told = withRunbook(warning, "handover");
+  ok("a handover finding at the stop hook also names the handover runbook", told[0].message.startsWith("the block is missing lines.") && told[0].message.includes("spn-devex runbook show handover"));
+  ok("a finding of a runbook no plugin carries is left as it was", withRunbook(warning, "helper-order")[0].message === "the block is missing lines." && withRunbook([], "handover").length === 0);
+}
+
+console.log(failed ? `\n  ${failed} of ${total} FAILED — t-runbook` : `\n  all ${total} passed — t-runbook`);
+process.exit(failed ? 1 : 0);

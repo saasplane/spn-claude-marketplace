@@ -1025,12 +1025,18 @@ console.log("\n=== orientation — the fetch, the behind-develop clause and the 
   ]);
   says("past the ceiling the router is left out first and named, and the head, the debug lines and the short rules stay",
     fitted.startsWith(head) && !fitted.includes("R") && fitted.includes("D".repeat(1500)) && fitted.includes("S".repeat(1500))
-      && fitted.includes("read on asking: `refs/devex/agent/way.md`") && fitted.length <= SESSION_START_CEILING + 120);
+      && fitted.includes("read on asking: `refs/devex/agent/way.md`") && fitted.length <= SESSION_START_CEILING);
   const tight = fitSessionStart(head, [
     { text: "D".repeat(2500), rank: 2, readAt: "`refs/commands.md`" },
     { text: "R".repeat(1800), rank: 3, readAt: "`refs/devex/agent/way.md`" },
     { text: "S".repeat(1500), rank: 1, readAt: "the short rules" },
   ]);
+  // THE LINE NAMING WHAT WENT COUNTS: a start that fits only without that line leaves one more part out.
+  const edge = fitSessionStart("H".repeat(SESSION_START_CEILING - 1000), [
+    { text: "D".repeat(500), rank: 2, readAt: "`refs/commands.md`" },
+    { text: "R".repeat(1000), rank: 3, readAt: "`refs/devex/agent/way.md`" },
+  ]);
+  says("the start with its left-out line stays under the ceiling", edge.length <= SESSION_START_CEILING, String(edge.length));
   says("and when that is not enough the debug lines go next, the short rules last",
     !tight.includes("R") && !tight.includes("D") && tight.includes("S".repeat(1500)) && tight.includes("`refs/devex/agent/way.md` · `refs/commands.md`"));
   says("and still carries the welcome lead and the status line in its first 2,000 bytes",
