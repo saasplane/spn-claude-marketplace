@@ -7,7 +7,7 @@ description: Ideate stage - read a product's shape back against the book before 
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/09-ships/",
