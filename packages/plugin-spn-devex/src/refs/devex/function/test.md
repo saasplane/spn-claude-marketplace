@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "a86cfb07"
+      "seen": "8fef7ef3"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/04-test.md",
@@ -47,6 +47,8 @@
 ## Two distinctions people collapse
 
 **Static gates are not tests.** A linter, a type-check and a write-time refusal all prove something, and none of them is evidence for a behaviour row. Counting them as tests inflates a number nobody can act on.
+
+**A case that needs sample records does not make a fixture of them: it reads a dataset through the seam, and treats the dataset's `referenceDate` as now.** 
 
 **Harness, fixture and helper are kept apart.** A harness runs cases, a fixture is data, a helper is shared code. Merging them makes a failure in one read as a failure in another.
 

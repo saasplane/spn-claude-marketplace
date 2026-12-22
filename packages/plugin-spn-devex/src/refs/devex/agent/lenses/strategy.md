@@ -8,7 +8,7 @@
     },
     {
       "path": "spn-foundation/docs/01-purpose/05-how.md",
-      "seen": "766bc73e"
+      "seen": "84e07838"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/05-lifecycle/01-lifecycle.md",

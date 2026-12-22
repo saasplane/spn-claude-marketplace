@@ -7,11 +7,11 @@ description: What proves a behaviour, at which tier, and what a passing suite do
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "a86cfb07"
+      "seen": "8fef7ef3"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
@@ -51,7 +51,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
       "section": "Guides — the site beside the tree",
-      "seen": "811ce98e"
+      "seen": "d17b41c2"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",

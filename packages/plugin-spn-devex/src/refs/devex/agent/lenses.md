@@ -3,16 +3,16 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
-      "seen": "fcbf8b12"
+      "seen": "d9563d63"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "seen": "cd09f26a"
+      "seen": "e01dd864"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The agent loads what the work needs",
-      "seen": "368887a2"
+      "seen": "ea88a470"
     }
   ]
 }
@@ -69,6 +69,23 @@
 **A panel reports; the writing context acts.** It names the consumer and the stage first, speaks as the lens's persona, does not edit, and does not decide what happens next. **A panel never invents a rule.** A finding with no owning chapter behind it is a suggestion, reported as one, and a gap the book does not cover becomes a drafted book change the developer decides.
 
 **A sweep is a report, run before a major release or when a lead asks, never per change** (`RULE.DEVEX.AGENT.101` · MUST · skill:spn-devex/report). Each lens file names its sweep.
+
+## Leadership seats speak by stage
+
+The lenses that sit at a partner's leadership table are read as seats, and each speaks by the organization's stage and only on decided ground.
+
+| Seat | Lenses |
+| --- | --- |
+| CEO | `STRATEGY`, `PARTNER` |
+| CPO | `PRODUCT`, `UX`, `UI` |
+| CTO | `LEAD`, `ARCHITECT`, `SERVER_DEV`, `WEB_DEV`, `QA` |
+| CFO | `FINANCE`, `BUSINESS` |
+| CMO and CRO | `MARKETING`, `VOICE`, `GROWTH`, `SALES` |
+| COO | `SUPPORT`, `INFRA` |
+| CISO | `TRUST` |
+| Data and AI | `DATA`, `AI` |
+
+**Ask the stage first, and read it from the organization's record where it is recorded.** At alpha a seat speaks to the north star, the goals and activation. A seat asked about a thing the partner has not decided says so and raises the question, and never fills the gap. Every figure a seat gives carries one of the four source marks, and none is invented.
 
 ## The challenge round
 

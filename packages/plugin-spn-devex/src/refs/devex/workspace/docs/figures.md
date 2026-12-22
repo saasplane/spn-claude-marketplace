@@ -4,12 +4,12 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
       "section": "The figures — what sits inside a block, and the closed set of them",
-      "seen": "cecc0e74"
+      "seen": "2e4ea664"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
       "section": "A rendered unit is written as a tree",
-      "seen": "32c40aee"
+      "seen": "82887bca"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",

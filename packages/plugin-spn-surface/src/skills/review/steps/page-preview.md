@@ -4,7 +4,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The surface preview",
-      "seen": "0c37b7a6"
+      "seen": "5c40c59f"
     }
   ]
 }
@@ -36,7 +36,7 @@ A page that exists only as a design is rendered from its tree; a page that runs 
 
 - **A group has one layout sample, `00-layout`**, that shows the app's top navigation and footer once, with the menus open and the phone drawer. Every other page of the group shows its own content only, and a page shown alone keeps its layout.
 - **A few surface pages are linked from the arc's page.** Many go in a samples group under the one index, which `spn-devex docs index write <samples folder>` produces from the pages on disk, and the arc's page links the index alone.
-- **A design language's samples are pages of the repository's Surface site, and the language holds none.** The language is a spec in `docs/specs/surface/languages/<name>/`, and the site that draws it is an ordinary content site, each sample in a surface page. The home has no sidebar of its own: it is the index page, and a rail entry opens the sample's surface page. Every language presents the one standard outline, Shared (Brand, Drawing, Motion, Voice), then Site and App, each category run through Overview, Layouts, Pages, Containers, Widgets, Media, Motion and Words (`RULE.SUPPORT.SURFACE.643` · MUST · skill:spn-surface/language). A sample the language leaves out, or takes whole from another language, keeps its entry as a short page marked *None* or *Inherited*, with the reason, and a language may add its own cases after the standard entries, tagged *Extra*. The list of samples is the Surface site's pages, so no file beside the spec lists them.
+- **A design language's samples are pages of the repository's Surface site, and the language holds none.** The language is a spec in `docs/specs/surface/languages/<name>/`, and the site that draws it is an authored content site, each sample in a surface page (a `::surface-tree` or a `::surface-screen` of a LANGUAGE page). The home has no sidebar of its own: it is the index page, and a rail entry opens the sample's surface page. Every language presents the one standard outline, Shared (Brand, Drawing, Motion, Voice), then Site and App, each category run through Overview, Layouts, Pages, Containers, Widgets, Media, Motion and Words (`RULE.SUPPORT.SURFACE.643` · MUST · skill:spn-surface/language). A sample the language leaves out, or takes whole from another language, keeps its entry as a short page marked *None* or *Inherited*, with the reason, and a language may add its own cases after the standard entries, tagged *Extra*. The list of samples is the Surface site's pages, so no file beside the spec lists them.
 
 ## Traps
 

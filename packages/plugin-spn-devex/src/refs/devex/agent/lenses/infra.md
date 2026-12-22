@@ -8,7 +8,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/README.md",
-      "seen": "c86b3f28"
+      "seen": "44fe4b2b"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
@@ -16,7 +16,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-      "seen": "55e64a74"
+      "seen": "5ded06a0"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
