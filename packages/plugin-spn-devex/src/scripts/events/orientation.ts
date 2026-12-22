@@ -594,14 +594,15 @@ type StartPart = { text: string; rank: number; readAt: string };
 export function fitSessionStart(head: string, parts: StartPart[]): string {
   const kept = [...parts];
   const left: string[] = [];
-  const size = () => head.length + kept.reduce((sum, part) => sum + part.text.length, 0);
+  // The line naming what was left out counts too: measured without it, a start that just fits went 23 past the ceiling.
+  const tail = () => (left.length ? `Left out to stay inline, read on asking: ${left.join(" · ")}.\n` : "");
+  const size = () => head.length + kept.reduce((sum, part) => sum + part.text.length, 0) + tail().length;
   while (kept.length && size() > SESSION_START_CEILING) {
     const lowest = kept.reduce((worst, part) => (part.rank > worst.rank ? part : worst));
     kept.splice(kept.indexOf(lowest), 1);
     left.push(lowest.readAt);
   }
-  const tail = left.length ? `Left out to stay inline, read on asking: ${left.join(" · ")}.\n` : "";
-  return head + kept.map((part) => part.text).join("") + tail;
+  return head + kept.map((part) => part.text).join("") + tail();
 }
 
 /** The parts below the head, in page order, each ranked by how much a first reply needs it. */
