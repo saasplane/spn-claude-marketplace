@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "85f96def"
+    "commit": "14bf7ad5"
   },
   "rules": [
     {
@@ -4027,7 +4027,7 @@
         "skill": "spn-devex/report"
       },
       "class": "stated in a skill",
-      "sentence": "After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one card for each miss, a miss being a reading past a target or past a bet's wrong-if",
+      "sentence": "After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one card for each miss, a miss being a reading past a target or past a goal's wrong-if",
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "The read-back after a change ships",
       "decision": null,
@@ -4199,7 +4199,7 @@
         "skill": "spn-devex/report"
       },
       "class": "stated in a skill",
-      "sentence": "Freshness is by commit",
+      "sentence": "Freshness is by commit, and a page shows it as a measured date",
       "chapter": "02-constructs/01-devex/01-lifecycle/06-measure.md",
       "heading": "Measuring from the workspace",
       "decision": null,
@@ -9098,25 +9098,6 @@
       ]
     },
     {
-      "id": "RULE.DEVEX.WORKSPACE.251",
-      "level": "MUST",
-      "params": {
-        "check": "confirmed"
-      },
-      "class": "checked",
-      "sentence": "An arc proposed, or one whose goal, title or repositories changed, brings the approach page's `Why`, `What` and `How` current in the same step",
-      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "The approach page keeps up with its arcs",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/workstream.md",
-          "heading": "The approach page stays current, and part of it is produced"
-        }
-      ]
-    },
-    {
       "id": "RULE.DEVEX.WORKSPACE.252",
       "level": "MUST",
       "params": {
@@ -9661,7 +9642,7 @@
       "class": "checked",
       "sentence": "A write that changes an arc's status, or a row's state, refreshes every view of it in the same command",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "The approach page keeps up with its arcs",
+      "heading": "The approach page follows its arcs",
       "decision": null,
       "restated": [
         {
@@ -11693,7 +11674,7 @@
       "class": "stated in a skill",
       "sentence": "The progress block shows what is built",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "The approach page keeps up with its arcs",
+      "heading": "The approach page follows its arcs",
       "decision": null,
       "restated": [
         {
@@ -17099,7 +17080,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A dashboard's Work section shows five tiles that carry seven metrics, and a workstream page shows five tiles",
+      "sentence": "A dashboard's Work section is five stat tiles and then the page's breakdown cards, and a workstream page shows five tiles",
       "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
       "heading": "The Work on a dashboard and a goal",
       "decision": null,
@@ -17526,6 +17507,201 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.694",
+      "level": "MUST",
+      "params": {
+        "check": "doc-check"
+      },
+      "class": "checked",
+      "sentence": "A workstream has four pages on a workstreams site, and each is a Markdown page file in three zones",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The four pages of a workstream",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.695",
+      "level": "MUST",
+      "params": {
+        "check": "doc-check"
+      },
+      "class": "checked",
+      "sentence": "A heading is a noun of one or two words, never a sentence",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The four pages of a workstream",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.696",
+      "level": "MUST",
+      "params": {
+        "check": "doc-check"
+      },
+      "class": "checked",
+      "sentence": "A part's domains are its content headings, and the approach's domains are their union",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The four pages of a workstream",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.697",
+      "level": "MUST",
+      "params": {
+        "check": "doc-check"
+      },
+      "class": "checked",
+      "sentence": "The pages are written for a developer, who reads them to understand, decide and approve",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The four pages of a workstream",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.698",
+      "level": "MUST",
+      "params": {
+        "check": "doc-check"
+      },
+      "class": "checked",
+      "sentence": "The approach's *How*, *Deferred* and *Plan* are drawn from the records and never rewritten when a part moves",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The four pages of a workstream",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.699",
+      "level": "MUST",
+      "params": {
+        "check": "doc-check"
+      },
+      "class": "checked",
+      "sentence": null,
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The four pages of a workstream",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.700",
+      "level": "MUST",
+      "params": {
+        "check": "doc-check"
+      },
+      "class": "checked",
+      "sentence": "The data comes only from the devex repository and the workspace's private dataset, read by path",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The four pages of a workstream",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.701",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A reports page runs Goals, then Work, then its evidence, each its own `##`, and fills the whole width",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "The Work on a dashboard and a goal",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.702",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each dashboard covers the goals its node holds",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "The Work on a dashboard and a goal",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.703",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A goal is a container whose item header holds the code as the eyebrow, the title, the facts and the description, and whose body is its KPI cards and then its work strip",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "The Work on a dashboard and a goal",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.704",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "No goal is typed into report Markdown, and the build draws goals from the records",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "The Work on a dashboard and a goal",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.706",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "On every site kind a name with a tooltip renders as plain text, and an ⓘ goes only on a fact key or a column heading",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+      "heading": "Names, tags and print",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.707",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "On every site kind the FOR line is a facts grid under the description, its readers drawn as tags; on the Workstreams, Reports and Surface sites every set-valued name in a facts grid is a tag too",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+      "heading": "Names, tags and print",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.708",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "The Workstreams, Reports and Surface sites print by one set of rules",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+      "heading": "Names, tags and print",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.709",
+      "level": "MUST",
+      "params": {
+        "check": "doc-check"
+      },
+      "class": "checked",
+      "sentence": "Status is a floating bar at the bottom of a workstream page, and the side column holds only the *Contents* rail",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The four pages of a workstream",
+      "decision": null,
+      "restated": []
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
@@ -19573,6 +19749,11 @@
         },
         {
           "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/review/SKILL.md",
           "heading": "Mode: code"
         }
@@ -19594,6 +19775,11 @@
           "plugin": "spn-apps",
           "path": "refs/platform/modules/reference-data.md",
           "heading": "A type is system or custom by one rule"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -19613,6 +19799,11 @@
           "plugin": "spn-apps",
           "path": "refs/platform/modules/reference-data.md",
           "heading": "A field says how sensitive it is"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -19632,6 +19823,11 @@
           "plugin": "spn-apps",
           "path": "refs/platform/modules/records.md",
           "heading": "An organization's own record types are Records"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -20510,7 +20706,13 @@
       "chapter": "04-capabilities/02-support/06-analytics/04-sources/01-sources.md",
       "heading": "A record handler declares no capability list",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.001",
@@ -26566,6 +26768,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/fields.md",
           "heading": "Inactive and fixed"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26585,6 +26792,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/datasets.md",
           "heading": "What a dataset holds"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26604,6 +26816,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/datasets.md",
           "heading": "Nothing is deleted"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26628,6 +26845,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/fields.md",
           "heading": "Inactive and fixed"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26652,6 +26874,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/fields.md",
           "heading": "Inactive and fixed"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26671,6 +26898,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/datasets.md",
           "heading": "The seam and its providers"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26690,6 +26922,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/datasets.md",
           "heading": "The folder form"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26709,6 +26946,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/datasets.md",
           "heading": "Sites read; content sites keep pages"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26728,6 +26970,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/values.md",
           "heading": "Two forms and one mapping"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26747,6 +26994,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/values.md",
           "heading": "Compound values"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26766,6 +27018,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/values.md",
           "heading": "Nesting"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26785,6 +27042,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/fields.md",
           "heading": "The field types are one closed list"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-apps",
@@ -26809,6 +27071,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/fields.md",
           "heading": "A definition holds what a list and a form need"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26828,6 +27095,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/records.md",
           "heading": "Custom values stand beside the State"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26847,6 +27119,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/records.md",
           "heading": "Search answers active records by default"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26866,6 +27143,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/shapes.md",
           "heading": "The rule that places a shape"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -26885,6 +27167,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/shapes.md",
           "heading": "Chart data"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -30419,7 +30706,13 @@
       "chapter": "04-capabilities/02-support/04-infra/08-operate/01-deployments.md",
       "heading": "Artifacts are an estate row",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.001",
@@ -30994,15 +31287,15 @@
         "skill": "spn-product/brief"
       },
       "class": "stated in a skill",
-      "sentence": "A goal is a bet that names the measures that read it, which way each is better, and the reading that proves it wrong; it holds a target where a number is held.",
+      "sentence": "A goal is what a product aims for in a period, judged by its KPIs with their direction, a target where a number is held, and a wrong-if reading.",
       "chapter": "04-capabilities/02-support/01-product/08-goals/01-goals.md",
-      "heading": "A goal is a bet that names its measures and a wrong-if reading",
+      "heading": "A goal is judged by its KPIs and a wrong-if reading",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-product",
           "path": "refs/support/product/goals.md",
-          "heading": "A goal and its measure"
+          "heading": "A goal and its KPIs"
         },
         {
           "plugin": "spn-product",
@@ -31036,7 +31329,7 @@
         {
           "plugin": "spn-product",
           "path": "refs/support/product/goals.md",
-          "heading": "A goal and its measure"
+          "heading": "A goal and its KPIs"
         },
         {
           "plugin": "spn-product",
@@ -31068,7 +31361,7 @@
         {
           "plugin": "spn-product",
           "path": "refs/support/product/goals.md",
-          "heading": "A goal and its measure"
+          "heading": "A goal and its KPIs"
         },
         {
           "plugin": "spn-product",
@@ -31334,15 +31627,15 @@
         "skill": "spn-product/shape"
       },
       "class": "stated in a skill",
-      "sentence": "A product's bets live only in its Goals page, as one `:::records` block",
+      "sentence": "A product's goals are records in the workspace's goals dataset, and its Goals page shows them in a part the docs build generates from those records, never retyped",
       "chapter": "02-constructs/02-support/01-product/08-goals.md",
-      "heading": "A bet",
+      "heading": "A goal",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-product",
           "path": "refs/support/product/goals.md",
-          "heading": "The scorecard and the bet"
+          "heading": "The scorecard and the goals"
         },
         {
           "plugin": "spn-product",
@@ -31363,15 +31656,15 @@
         "skill": "spn-product/shape"
       },
       "class": "stated in a skill",
-      "sentence": "A bet is not graded, and a page holds no number in its prose",
+      "sentence": "A goal is not graded, and a page holds no number in its prose",
       "chapter": "02-constructs/02-support/01-product/08-goals.md",
-      "heading": "A bet",
+      "heading": "A goal",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-product",
           "path": "refs/support/product/goals.md",
-          "heading": "The scorecard and the bet"
+          "heading": "The scorecard and the goals"
         },
         {
           "plugin": "spn-product",
@@ -31395,7 +31688,7 @@
         {
           "plugin": "spn-product",
           "path": "refs/support/product/goals.md",
-          "heading": "The scorecard and the bet"
+          "heading": "The scorecard and the goals"
         }
       ]
     },
@@ -31788,6 +32081,63 @@
           "plugin": "spn-product",
           "path": "skills/review/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.054",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A goal's title is a noun of one to three words, its `aim` is one sentence, and its `level` is `ORGANIZATION` or `INTERNAL`",
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "A goal",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "The scorecard and the goals"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.055",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A KPI's code is `<PRODUCT>.<WORD>`, and its name, description, direction and unit are required",
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "A goal",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "The scorecard and the goals"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.056",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A health measure is an INTERNAL goal that keeps, with a bound as its target, and a node holds one to three of them",
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "A goal",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "The scorecard and the goals"
         }
       ]
     },
