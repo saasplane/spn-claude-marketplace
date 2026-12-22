@@ -100,7 +100,7 @@ The agent works on datasets through `spnutils repo dataset`, which runs on `SPDa
 | `repo dataset definition create <dataset> <code> [--from-state <State>]` | adds a definition; with a State, its fields are written once from it |
 | `repo dataset definition update`, `activate`, `deactivate` | a definition's name, description and line view |
 | `repo dataset field create`, `update`, `activate`, `deactivate` | a definition's fields, never a field's type |
-| `repo dataset record search`, `get`, `create`, `update`, `activate`, `deactivate` | records, typed by their definition and written raw; `get --raw` shows a stamp as written |
+| `repo dataset record search`, `get`, `create`, `update`, `activate`, `deactivate` | records, typed by their definition and written raw; a relative date is written by editing the file, then `repo dataset check` |
 | `repo dataset asset list`, `add`, `update`, `activate`, `deactivate` | assets and their sources; `update` changes a path, a source or a licence |
 | `repo dataset check [<code>]` | everything the seam refuses, hand edits too, writing each file back in its fixed form |
 
