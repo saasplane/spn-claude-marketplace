@@ -1719,16 +1719,28 @@ export function waitsOnRun(reply: string): boolean {
 }
 
 // A background shell the window started, as the harness answers it, and the notices that end one.
-const STARTED_IN_BACKGROUND = /(?:running in background with ID|moved to the background \(ID): ([A-Za-z0-9]+)/g;
-const ENDED_IN_BACKGROUND = /<task-id>([A-Za-z0-9]+)<\/task-id>.{0,600}?<status>(?!running)\w+<\/status>|Successfully stopped task: ([A-Za-z0-9]+)/g;
+// A helper launched in the background is a run in flight too: on 12-22 a full run went on inside a helper for four hours, and the window
+// idled on its notices because only shells were counted.
+const STARTED_IN_BACKGROUND = /(?:running in background with ID|moved to the background \(ID): ([A-Za-z0-9]+)|Async agent launched successfully\.[\s\S]{0,400}?agentId: ([A-Za-z0-9]+)/g;
+const STOPPED_IN_BACKGROUND = /Successfully stopped task: ([A-Za-z0-9]+)/g;
+const TASK_NOTICE = /<task-id>([A-Za-z0-9]+)<\/task-id>((?:(?!<task-id>)[\s\S]){0,1200})/g;
+// A helper's notice that it is still waiting on work of its own: the notice says completed, and the run is still going.
+const STILL_WAITING = /waiting on its own background work|has not reported yet/i;
 
 /**
- * The background shells a transcript started that no completion notice or stop has ended yet: the runs in flight. Read from the
- * transcript's own text, so a script run in the background counts as much as a test command does.
+ * The background shells and helpers a transcript started that no completion notice or stop has ended yet: the runs in flight. Read from
+ * the transcript's own text, so a script run in the background counts as much as a test command or a helper does. A helper's notice that
+ * it is still waiting on its own work leaves it open.
  */
 export function backgroundRunsOpen(transcript: string): string[] {
-  const started = [...transcript.matchAll(STARTED_IN_BACKGROUND)].map((found) => found[1]);
-  const ended = new Set([...transcript.matchAll(ENDED_IN_BACKGROUND)].map((found) => found[1] ?? found[2]));
+  const started = [...transcript.matchAll(STARTED_IN_BACKGROUND)].map((found) => found[1] ?? found[2]);
+  const ended = new Set([...transcript.matchAll(STOPPED_IN_BACKGROUND)].map((found) => found[1]));
+  for (const notice of transcript.matchAll(TASK_NOTICE)) {
+    const status = /<status>(\w+)<\/status>/.exec(notice[2])?.[1];
+    if (!status || status === "running") continue;
+    if (STILL_WAITING.test(notice[2])) ended.delete(notice[1]);
+    else ended.add(notice[1]);
+  }
   return [...new Set(started)].filter((id) => !ended.has(id));
 }
 

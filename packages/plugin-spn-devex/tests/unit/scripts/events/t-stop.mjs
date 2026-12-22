@@ -2293,6 +2293,16 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
     ].join("\n");
     check("[MKT.HOOKS.490] a run is in flight while its background shell has no completion notice and no stop",
       JSON.stringify(stopModule.backgroundRunsOpen(transcript)) === JSON.stringify(["ccc333"]), JSON.stringify(stopModule.backgroundRunsOpen(transcript)));
+    const helpers = [
+      '{"content":"Async agent launched successfully. (This tool result is internal metadata)\\nagentId: ddd444 (internal ID)"}',
+      '{"content":"Async agent launched successfully.\\nagentId: eee555 (internal ID)"}',
+      '{"content":"<task-notification>\\n<task-id>ddd444</task-id>\\n<status>completed</status>\\n<summary>Agent is waiting on its own background work</summary>\\n<result>This agent has not reported yet</result>\\n</task-notification>"}',
+      '{"content":"<task-notification>\\n<task-id>eee555</task-id>\\n<status>completed</status>\\n<result>Report written.</result>\\n</task-notification>"}',
+    ].join("\n");
+    check("[MKT.HOOKS.533] a helper launched in the background is a run in flight until a notice ends it, and a notice that it still waits on its own work does not",
+      JSON.stringify(stopModule.backgroundRunsOpen(helpers)) === JSON.stringify(["ddd444"]), JSON.stringify(stopModule.backgroundRunsOpen(helpers)));
+    check("[MKT.HOOKS.533] a reply that ends on a helper's run is sent back while the helper is out",
+      stopModule.checkInFlight("Merged.\n\nThe helper reports when the run ends and the failures are read.", stopModule.backgroundRunsOpen(helpers)).length === 1);
   }
 
   // A CARD IS NAMED WITH A CAPITAL (RULE.DEVEX.WORKSPACE.486).
