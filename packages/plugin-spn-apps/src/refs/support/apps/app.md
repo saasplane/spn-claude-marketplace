@@ -3,16 +3,16 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/03-apps/05-app.md",
-      "seen": "ba2e8600"
+      "seen": "fab451d4"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/05-app/",
-      "seen": "224183a2"
+      "seen": "44854d54"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/03-entry/01-pages.md",
       "section": "The address of a screen",
-      "seen": "0783abd4"
+      "seen": "38333dc5"
     }
   ]
 }
@@ -264,6 +264,8 @@ Release a change and every node's output goes one of three ways, decided by its 
 | `APP_UTILITY` | published and installed, never deployed |
 
 **Delivery follows the dependency direction**: toolchain, then the contracts (a contract publishes before anything that imports it), then support (universal first, then server and web), then modules, then the clients regenerated from what those services publish, then the applications that compose them. Invert that order and an application ships against a package that does not exist yet. **A task mode runs before a serving mode**, so migrations complete before any entry accepts traffic. **A client is downstream of its service by construction** and cannot be released first. And **a module living inside an application ships inside its host** — it has no delivery of its own.
+
+**A build marks its output.** Every build writes `dist/spn-build.json`, in every stack, holding the flavour, the environment and `builtAt`, the one stamp a release sets aside when it compares a build with its candidate (`RULE.SUPPORT.APPS.317` · MUST · skill:spn-apps/implement).
 
 A repository releases as one version, and every project it holds carries that version. Any two artifacts on the same version were built and tested together, which is what makes a client regeneration safe and a partner's report reproducible.
 

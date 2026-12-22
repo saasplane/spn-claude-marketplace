@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-data/04-datasets.md",
-      "seen": "86bcd18d"
+      "seen": "4c34f198"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-data/04-datasets/",
@@ -40,15 +40,15 @@ A definition's **schema is always its fields and it names nothing outside its da
 
 ## The seam and its providers
 
-**Every reader reads a dataset through `ISPDatasetProvider`, and only a store that writes implements `ISPDatasetManageProvider`** (`RULE.SUPPORT.APPS.323` · MUST · skill:spn-apps/implement). Both interfaces are typed and are declared in `support-ts` beside the providers, none in the contract. `ISPDatasetProvider` has the six reads: the dataset list, a dataset's details, a schema view, a record search, one record and the asset list. `ISPDatasetManageProvider` extends it with every write.
+**Every reader reads a dataset through `ISPDatasetProvider`, and only a store that writes implements `ISPDatasetManageProvider`** (`RULE.SUPPORT.APPS.323` · MUST · skill:spn-apps/implement). Both interfaces are typed and are declared in `support-ts` beside the providers, none in the contract. `ISPDatasetProvider` has the six reads: the dataset list, a dataset's details, a schema view, a record search, one record and the asset list. `ISPDatasetManageProvider` extends it with every write. The two hold typed reads and typed writes and nothing else: no raw record method and no check.
 
 | Provider | Package | What it does |
 | --- | --- | --- |
-| `SPDatasetProviderFile` | `support-server-ts` | reads and manages the folder form on disk, built with its `root`; it has its own `checkDataset`; the agent's commands, the check, the build, local development and tests use it |
+| `SPDatasetProviderFile` | `support-server-ts` | reads and manages the folder form on disk, built with its `root`; beside the interfaces it has one public method of its own, `checkDataset(code)`, which validates every file and writes each back in its fixed form (sorted by id, stable keys, `ref` stamps kept); the agent's commands, the check, the build, local development and tests use it |
 | `SPDatasetProviderFetch` | `support-ts` | reads the same layout by fetch in a browser, from the files a site build copies beside its pages, built with its `base`; it has no write |
 | `SPDatasetProviderMemory` | `support-ts`, its test door | holds files in a map, for specs |
 
-**The raw-file helpers belong to `SPDatasetProviderFile` only**, so both interfaces stay typed. Every provider shares one engine inside `support-ts`, not exported: it parses, validates against definitions, maps raw to typed, resolves relative dates, and searches, filters, sorts and pages in memory. A provider supplies only where the text lives. **A provider adds nothing on a write**: ids are given, `isActive` is data, and no audit stamp is made. In a tenant, REC has its own service ([below](#a-tenants-own-record-types)). A storage or index provider comes later, if a dataset outgrows a served folder.
+**The public surface is the two interfaces and the three provider classes, with no exported base class.** Every provider shares one engine inside `support-ts`, reached by the file provider through a package-internal entry and composed, not extended: it parses, validates against definitions, maps raw to typed, resolves relative dates, and searches, filters, sorts and pages in memory. A provider supplies only where the text lives. **A provider adds nothing on a write**: ids are given, `isActive` is data, and no audit stamp is made. In a tenant, REC has its own service ([below](#a-tenants-own-record-types)). A storage or index provider comes later, if a dataset outgrows a served folder.
 
 **A static site only reads.** No provider in a browser keeps a change, and a write route a site's client calls is answered as one it cannot answer.
 
@@ -67,7 +67,7 @@ data/<code>/
 
 `CANDIDATE` gives `records/candidate.json`; `HIR_CANDIDATE` gives the address segment `hir-candidate`, so a link reads `dataset:spn-hiring-ts/spnhiring/candidate/hannah-weiss`. Codes stay as they are in JSON, registries and commands. A command writes the folder, the check refuses anything outside it, and a hand edit ends with the check.
 
-A record on disk is a plain object, member to raw value ([`values.md`](values.md) has each field type's raw form). **Every record carries its `id` and `isActive`**; a record may carry `"isActive": false`. The check refuses a missing required member, a value of the wrong raw form, an option code not among its options, a linked id its record type does not hold, an asset id not in `assets.json` or a file that does not exist, and a member the definition does not know.
+A record on disk is a plain object, member to raw value ([`values.md`](values.md) has each field type's raw form). **Every record carries its `id` and `isActive`**, true or false: a file that leaves `isActive` out is refused, and the same holds for each definition, each field entry and each asset. The check refuses a missing required member, a value of the wrong raw form, an option code not among its options, a linked id its record type does not hold, an asset id not in `assets.json` or a file that does not exist, and a member the definition does not know.
 
 ## Timelines: `referenceDate` and `ref` stamps
 
@@ -99,9 +99,9 @@ The agent works on datasets through `spnutils repo dataset`, which runs on `SPDa
 | `repo dataset create`, `update`, `activate`, `deactivate <code>` | writes a dataset; `update <code> --reference-date <date>` moves a timeline |
 | `repo dataset definition create <dataset> <code> [--from-state <State>]` | adds a definition; with a State, its fields are written once from it |
 | `repo dataset definition update`, `activate`, `deactivate` | a definition's name, description and line view |
-| `repo dataset field create`, `update`, `activate`, `deactivate` | a definition's fields, never a field's type |
-| `repo dataset record search`, `get`, `create`, `update`, `activate`, `deactivate` | records, typed by their definition and written raw; a relative date is written by editing the file, then `repo dataset check` |
-| `repo dataset asset list`, `add`, `update`, `activate`, `deactivate` | assets and their sources; `update` changes a path, a source or a licence |
+| `repo dataset field create`, `update`, `activate`, `deactivate` | a definition's fields (`--group` names the field's `groupName`), never a field's type |
+| `repo dataset record search`, `get`, `create`, `update`, `activate`, `deactivate` | records, typed by their definition and written in the fixed form; a command writes real values and needs the id, and a relative date is written by editing the file, then `repo dataset check` |
+| `repo dataset asset list`, `add`, `update`, `activate`, `deactivate` | assets and their sources; `add` takes `--id` or defaults it from the file name before the provider is called; `update` changes the path, source, licence and caption and never the id |
 | `repo dataset check [<code>]` | everything the seam refuses, hand edits too, writing each file back in its fixed form |
 
 A definition or a field changes by command, because definitions, codes and links must stay consistent. Records change either way: a command for a few, a hand edit or a script for many. **Finish every hand edit and every script with `repo dataset check`.**

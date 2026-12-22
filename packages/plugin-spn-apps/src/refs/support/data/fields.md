@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-data/02-fields.md",
-      "seen": "edd1d1fe"
+      "seen": "d780b10a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-data/02-fields/",
@@ -27,7 +27,7 @@ A field is one named member of a record type: a title, a price, a status. Withou
 | Field | `SPDataField` | what a form reads: required and its message, a placeholder, a default value |
 | Definition | `SPDataFieldDefinition` | what a list does with it: its filter, whether it sorts, whether it starts as a column |
 
-Each depth adds to the one before, so a list never needs what only a form needs. A **field group** (`SPDataFieldGroup`) is a heading over some fields, a section of the form and the record page, and it is never empty.
+Each depth adds to the one before, so a list never needs what only a form needs. A **field group** (`SPDataFieldGroup`) is a heading over some fields, a section of the form and the record page, and it is never empty. In a dataset a group is not an object: each field entry names its `groupName`, the fields stay a flat list, fields with the same name stand together and a null name is the default group; the provider builds the groups of the schema view and the form from the names, and moving a field is updating it with a new `groupName`.
 
 ## The field types are one closed list
 

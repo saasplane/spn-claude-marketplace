@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/01-shape/",
-      "seen": "30765189"
+      "seen": "f34e0abc"
     }
   ]
 }
@@ -86,6 +86,8 @@ Every node you build from `contract` / `app` / `entry` follows the same three la
 If you invoke `release` on a node, expect a refusal — versioning is lockstep within a repository: every publishable project releases at one version, the source carries a placeholder, and the real number is stamped at publish. A node's own release line is the repository's per-package step; do not invoke it alone.
 
 **Every published package carries the repository's licence notice, and the notices of code it ships from others** (`RULE.SUPPORT.APPS.214` · MUST · skill:spn-apps/implement). The release writes the repository's `LICENSE` into every package it publishes, and the repository's `THIRD-PARTY-NOTICES.md` into each package whose folder a `Where:` line of that file names. It verifies both as it verifies the version, and refuses a repository with publishable packages and no `LICENSE`, or a `Where:` path that is no folder.
+
+**Every build writes `dist/spn-build.json`, whatever the stack** (`RULE.SUPPORT.APPS.317` · MUST · skill:spn-apps/implement). The build writes it, never a person or a later step, and each stack's provider writes it from its own build. It holds `flavour` (so a tier cannot run against a build made for something else), `env` and `builtAt`, the one stamp a release sets aside when it compares a build with its candidate. A flavour is still an argument to `build`, never a second command.
 
 ### Test tiers
 

@@ -7,7 +7,7 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
@@ -15,15 +15,15 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/",
-      "seen": "96ec9f3e"
+      "seen": "6ca3431e"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/08-architecture-widgets/",
-      "seen": "ad74f8a0"
+      "seen": "f67ddea9"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/09-architecture-containers/",
-      "seen": "2727873d"
+      "seen": "bb8afef1"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/07-comments/01-intent.md",
