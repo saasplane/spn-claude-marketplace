@@ -312,7 +312,7 @@
 
 | Field | Holds |
 | --- | --- |
-| `title` | {{NODE}}, plainly, such as `Platform: where the bets stand` |
+| `title` | {{NODE}}, plainly, such as `Platform: where the goals stand` |
 | `description` | one sentence saying what the page reads and for whom, with no number in it |
 | `name` | the page's kind, such as `Leadership dashboard` |
 | `dashboardType` | `ORG`, `FUNCTION`, `TEAM`, `PRODUCT` or `REPO`; left out on the Measures page |
