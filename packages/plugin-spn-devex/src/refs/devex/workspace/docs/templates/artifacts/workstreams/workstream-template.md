@@ -101,7 +101,11 @@
 <!-- Keys of the head, `<!-- spn:page { "mtype": "APPROACH", "code": … } -->`. The head is drawn, never written: the
      breadcrumb, the kind eyebrow, the title and summary (the workstream record's `name` and `goal`), the badges
      (status, owner, opened, questions), then a second band with the facts grid (Products, Areas, Functions,
-     Updated, Repositories) and GOALS, set apart by the design language's section gap. Areas are read from the
+     Updated, Repositories) and GOALS, set apart by the design language's section gap. GOALS is one card for each
+     goal (two across on a wide screen, stacked on a phone): the code eyebrow, the noun title, the aim and a
+     Dashboard link, then a row for each KPI with its name and direction, the expected change in bold and one
+     short basis line with the full basis in a tooltip, then one closed How fold for each goal. Status is not in
+     the head or the side column: it is a floating bar at the bottom of the page, and the side holds only Contents. Areas are read from the
      arcs' content headings. There is no Done when in the head; it is shown once, in the follow-ups Close. -->
 
 | Field | Holds |
@@ -133,7 +137,7 @@
 | what will be true when it is done | the decided ideas and answered cards | each What heading |
 
 <!-- Write Why, then What. The header, GOALS, How, Deferred, Plan and Questions are drawn from the records:
-     How from the parts' repositories in release order, Deferred from the parked ideas and the backlog
+     How from the parts' repositories in release order, one table (repository, kind, parts, steps, ships), Deferred from the parked ideas and the backlog
      leftovers by domain, Plan from the parts and steps, Questions from the open cards. Write nothing into them. -->
 
 ## Body
