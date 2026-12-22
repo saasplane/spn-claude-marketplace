@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/README.md",
-      "seen": "6487855c"
+      "seen": "f4352d66"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/",
-      "seen": "47e40467"
+      "seen": "c0d4e9fa"
     }
   ]
 }
@@ -31,11 +31,11 @@ The seven are numbered in dependency order in the foundation's own construct cha
 
 | Module | Depends on, within the set | What it is |
 | --- | --- | --- |
-| Reference Data | nothing else in the set | the base catalog of countries, currencies, languages and labels, plus the registry of which record types exist and which cross-cutting patterns each one accepts |
+| Reference Data | nothing else in the set | the base catalog of countries, currencies, languages and labels, plus the registry of which record types exist, whether each is SYSTEM or CUSTOM and which cross-cutting patterns each one accepts |
 | Translation | Reference Data | a layer over the base catalog — a label the platform translates once for everybody, and a record's own attributes the owning organization translates for itself |
 | Notifications | Tenancy, Identity (outside the set) | one catalog of actions a module fires by name, configured per organization, delivered through a vendor seam, and answered by a delivery record for every send |
 | Documents | Data and Trust, Tenancy (outside the set) | a file's record kept apart from its bytes, uploaded through a lifecycle that survives an interrupted transfer, and derived into variants that are generated rather than uploaded |
-| Records | Reference Data, Documents | the patterns almost every record needs — custom fields, tags, metadata, comments, attachments, activity history, per-record sharing — attached to any record by its type and its identifier |
+| Records | Reference Data, Documents | the patterns almost every record needs — custom fields, tags, metadata, comments, attachments, activity history, per-record sharing — attached to any record by its type and its identifier, and an organization's own record types, served from its own datasets |
 | Jobs | Tenancy (outside the set) | scheduled work the platform fires on its own, delivered to one or more destinations in order, each with its own retry policy and its own recorded outcome |
 | Audit Log | Data and Trust (outside the set) | the append-only trail that proves what happened, written only through a queue seam and never editable once written |
 
@@ -67,6 +67,7 @@ The table above compresses each module to one commitment. Here is what actually 
 - Read countries, currencies, languages and base labels from the catalog. Do not declare a second copy anywhere, even a small one.
 - A currency's symbol position and a language's reading direction are properties of the value, not of a screen. Do not hard-code either into a layout.
 - The record-type registry is open — any module may register a type, naming itself as owner. The capability set a type may opt into is closed: `CUSTOM_FIELDS`, `TAGS`, `LOOKUP` and `DATA_SCOPE`, `LOOKUP` making the type a data source a field may pick from and `DATA_SCOPE` letting its records narrow what one person sees. Do not invent a new capability name to describe what a type accepts. Register a type when a feature uses it, and opt it only into what it supports.
+- A record type is SYSTEM or CUSTOM by one rule ([`../../support/data/records.md`](../../support/data/records.md)), and the registry holds both kinds, a custom one carrying its organization as a plain marker. Every field carries a data class, and a personal, health or restricted field never leaves the record.
 - Reference Data depends on nothing else in the standard library, and nothing in the standard library may become a dependency of it. Do not add one, even a small one — it removes the bottom of every other module's dependency chain.
 
 **Translation**
@@ -94,6 +95,7 @@ The table above compresses each module to one commitment. Here is what actually 
 
 **Records**
 - What a record type accepts is declared once, in the Reference Data registry. Do not re-declare the opt-in per pattern.
+- **Use Records before a module builds its own tags, comments, attachments, custom fields or change history**, and make a partner's own lists (suppliers, assets) CUSTOM record types in an organization's dataset instead of a module of their own ([`../../support/data/records.md`](../../support/data/records.md)).
 - Keep a field or tag definition separate from the values written against it, so either can be renamed without touching every record that carries one.
 - An attachment links to a file; it does not hold bytes. Leave the bytes to Documents.
 - Activity is a closed vocabulary and a product feature. Do not read it as the audit trail, and do not show the trail as activity — they answer different questions for different readers.
@@ -125,7 +127,7 @@ Every module leaves exactly one door open for you to extend it through, and it i
 - schedule jobs against their own destinations and retry policies, through Jobs
 - configure which vendor provider a channel or a store uses, per organization — that is estate configuration, never code
 
-**Do not extend a closed enum.** Not one of these is yours to grow: `EntityCapabilityType`, `NotificationChannelType`, `DocVariantType`, `DocFileAccessClassType`, `JobScheduleDestinationType`, `AuditLogCategoryType`, `AuditLogSeverityType`, `AuditLogResultType`, `NtfBlacklistReasonType`. `RecActivityActionType` ships an explicit `OTHER` value for exactly this reason — reach for it rather than inventing a verb. Each of these vocabularies is declared once and read everywhere; add a private value to one and you have made a cross-cutting pattern need a special case, and the next module that touches it needs two.
+**Do not extend a closed enum.** Not one of these is yours to grow: `RecordCapabilityType`, `NotificationChannelType`, `DocVariantType`, `DocFileAccessClassType`, `JobScheduleDestinationType`, `AuditLogCategoryType`, `AuditLogSeverityType`, `AuditLogResultType`, `NtfBlacklistReasonType`. `RecActivityActionType` ships an explicit `OTHER` value for exactly this reason — reach for it rather than inventing a verb. Each of these vocabularies is declared once and read everywhere; add a private value to one and you have made a cross-cutting pattern need a special case, and the next module that touches it needs two.
 
 ## How you consume one
 
