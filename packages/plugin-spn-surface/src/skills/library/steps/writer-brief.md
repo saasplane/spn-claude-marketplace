@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/16-delivery-providers/01-figma/04-drawing.md",
-      "seen": "c4a0b852"
+      "seen": "a262d22b"
     }
   ]
 }

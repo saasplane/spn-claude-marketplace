@@ -7,15 +7,15 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "294f676d"
+      "seen": "c31f4e55"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
-      "seen": "2c8f3785"
+      "seen": "4486d728"
     }
   ]
 }
@@ -452,7 +452,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A changelog item carries its code names and its links as parts and never as raw Markdown** (`RULE.DEVEX.WORKSPACE.666` · MUST · skill:spn-surface/design)
 - **A goal's work is one inline strip under its KPI tiles** (`RULE.DEVEX.WORKSPACE.670` · MUST · skill:spn-surface/design)
 - **A stat's facts are metrics only** (`RULE.DEVEX.WORKSPACE.671` · MUST · skill:spn-surface/design)
-- **A dashboard's Work section shows five tiles that carry seven metrics, and a workstream page shows five tiles** (`RULE.DEVEX.WORKSPACE.672` · MUST · skill:spn-surface/design)
+- **A dashboard's Work section is five stat tiles and then the page's breakdown cards, and a workstream page shows five tiles** (`RULE.DEVEX.WORKSPACE.672` · MUST · skill:spn-surface/design)
 - **Owners stand in dependency order, and items in the owner's own order** (`RULE.DEVEX.WORKSPACE.678` · MUST · skill:spn-surface/design)
 - **A page of a unit or a screen draws it by name and lists no screen that uses it** (`RULE.DEVEX.WORKSPACE.679` · MUST · skill:spn-surface/design)
 - **A Surface site has one folder layout, and a folder exists only where it holds something** (`RULE.DEVEX.WORKSPACE.687` · MUST · skill:spn-surface/design)
@@ -462,6 +462,11 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **The layer of a unit decides its frame, and a block refuses an attribute its layer does not take** (`RULE.DEVEX.WORKSPACE.691` · MUST · skill:spn-surface/design)
 - **A Surface block takes its data only from the dataset, and an ask the dataset cannot answer adds a row to it** (`RULE.DEVEX.WORKSPACE.692` · MUST · skill:spn-surface/design)
 - **A Surface block of one repository never names another repository's units, and a design may stand anywhere** (`RULE.DEVEX.WORKSPACE.693` · MUST · skill:spn-surface/design)
+- **A reports page runs Goals, then Work, then its evidence, each its own `##`, and fills the whole width** (`RULE.DEVEX.WORKSPACE.701` · MUST · skill:spn-surface/design)
+- **A goal is a container whose item header holds the code as the eyebrow, the title, the facts and the description, and whose body is its KPI cards and then its work strip** (`RULE.DEVEX.WORKSPACE.703` · MUST · skill:spn-surface/design)
+- **On every site kind a name with a tooltip renders as plain text, and an ⓘ goes only on a fact key or a column heading** (`RULE.DEVEX.WORKSPACE.706` · MUST · skill:spn-surface/design)
+- **On every site kind the FOR line is a facts grid under the description, its readers drawn as tags; on the Workstreams, Reports and Surface sites every set-valued name in a facts grid is a tag too** (`RULE.DEVEX.WORKSPACE.707` · MUST · skill:spn-surface/design)
+- **The Workstreams, Reports and Surface sites print by one set of rules** (`RULE.DEVEX.WORKSPACE.708` · MUST · skill:spn-surface/design)
 - **A panel holds one or more content parts. It can hold one header and one footer** (`RULE.SUPPORT.APPS.147` · MUST · skill:spn-surface/design)
 - **The card stays a separate block beside the panel** (`RULE.SUPPORT.APPS.148` · MUST · skill:spn-surface/design)
 - **A frame is drawn once on any part of a page** (`RULE.SUPPORT.APPS.149` · MUST · skill:spn-surface/design)
