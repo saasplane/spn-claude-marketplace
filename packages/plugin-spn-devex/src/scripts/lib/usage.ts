@@ -28,6 +28,7 @@ import {
 } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 import { workstreamPrefixSource } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { windowSet } from "./window.ts";
+import { stageOfTurn, type ToolUse } from "./stage-of-work.ts";
 
 export const USAGE_LOG = "usage.jsonl";
 const OFFSETS = "usage-offsets.json";
@@ -40,7 +41,21 @@ const HEAD_BYTES = 256 * 1024;
  * back, to the reply's own stamp.
  */
 export type Turn = { id: string; at: string | null; model: string | null; ms: number | null;
-                     tokens: { in: number; out: number; cacheRead: number; cacheWrite: number } };
+                     tokens: { in: number; out: number; cacheRead: number; cacheWrite: number }; tools?: ToolUse[] };
+
+/** The tool calls an assistant message's content holds. */
+function toolsOf(content: unknown): ToolUse[] {
+  if (!Array.isArray(content)) return [];
+  const out: ToolUse[] = [];
+  for (const block of content) {
+    const one = block as { type?: string; name?: unknown; input?: { command?: unknown; file_path?: unknown; notebook_path?: unknown } };
+    if (one?.type !== "tool_use" || typeof one.name !== "string") continue;
+    const input = one.input ?? {};
+    const file = typeof input.file_path === "string" ? input.file_path : typeof input.notebook_path === "string" ? input.notebook_path : undefined;
+    out.push({ name: one.name, ...(typeof input.command === "string" ? { command: input.command } : {}), ...(file ? { file } : {}) });
+  }
+  return out;
+}
 
 const count = (value: unknown): number => (typeof value === "number" && Number.isFinite(value) ? value : 0);
 
@@ -54,7 +69,7 @@ export function turnsIn(text: string, before: number | null = null): Turn[] {
   for (const line of text.split("\n")) {
     if (!line.includes('"user"') && !line.includes('"assistant"')) continue;
     try {
-      const entry = JSON.parse(line) as { type?: string; timestamp?: string; message?: { id?: string; model?: string; usage?: Record<string, unknown> } };
+      const entry = JSON.parse(line) as { type?: string; timestamp?: string; message?: { id?: string; model?: string; content?: unknown; usage?: Record<string, unknown> } };
       if (entry.type !== "assistant" && entry.type !== "user") continue;
       const stamp = Date.parse(String(entry.timestamp ?? ""));
       const was = latest;
@@ -67,7 +82,8 @@ export function turnsIn(text: string, before: number | null = null): Turn[] {
                      model: first ? first.model : typeof entry.message?.model === "string" ? entry.message.model : null,
                      ms: first ? first.ms : !Number.isNaN(stamp) && was !== null ? Math.max(0, stamp - was) : null,
                      tokens: { in: count(usage.input_tokens), out: count(usage.output_tokens), cacheRead: count(usage.cache_read_input_tokens),
-                               cacheWrite: count(usage.cache_creation_input_tokens) } });
+                               cacheWrite: count(usage.cache_creation_input_tokens) },
+                     tools: [...(first?.tools ?? []), ...toolsOf(entry.message?.content)] });
     } catch { /* a torn line is skipped, not a crash */ }
   }
   return [...byId.values()];
@@ -146,18 +162,19 @@ export function recordUsage(root: string | null, facts: Facts, transcript: strin
     const event = facts.agent ? SPDevExWorkspaceTelemetryEventType.SUBAGENT_STOP : SPDevExWorkspaceTelemetryEventType.STOP;
     const skill = known(SPDevExAgentSkillType, tags.skill);
     const work = known(SPDevExWorkstreamWorkType, facts.work) ?? workOfPart(part);
-    // The stage the skill and work give first, else the one the window last carried.
-    const stage = stageOf(skill, work) ?? known(SPDevExStageType, tags.stage) ?? null;
-    const head = {
+    // A TURN'S STAGE COMES FROM WHAT THE TURN DID, never from the skill the window loaded (the skill stays its own field).
+    // A helper that carries no work of its own keeps the stage its window carried.
+    const arcStage = stageOf(null, work) ?? (facts.agent ? known(SPDevExStageType, tags.stage) : null);
+    const headFor = (stage: string) => ({
       session, agent: facts.agent ?? null, ...workHead(tags.workstream, tags.arc), part,
       skill, stage, work, retryOf: null,
-    };
+    });
     appendLog(join(dir, USAGE_LOG), turns.map((one) => {
       const ms = one.ms ?? 0;
       const ended = one.at ? Date.parse(one.at) : Date.now();
       return JSON.stringify({
         v: SPDevExWorkspaceTelemetryVersionType.V1, mtype: SPDevExWorkspaceTelemetryRowType.TURN, id: one.id,
-        at: `${new Date(ended - ms).toISOString().slice(0, 19)}Z`, ms, event, ...head, model: one.model, tokens: one.tokens });
+        at: `${new Date(ended - ms).toISOString().slice(0, 19)}Z`, ms, event, ...headFor(stageOfTurn(one.tools, root, arcStage)), model: one.model, tokens: one.tokens });
     }).join("\n"));
   } catch { /* a tool never fails because timing failed */ }
 }

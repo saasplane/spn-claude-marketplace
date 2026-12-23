@@ -110,5 +110,32 @@ try {
   same("no line carries a person: the local log belongs to one person", readFileSync(log, "utf8").includes("person"), false);
 } finally { rmSync(root, { recursive: true, force: true }); }
 
+console.log("\n=== a turn's stage comes from what the turn did, never from the last skill (RULE.DEVEX.FUNCTION.123, 125)");
+{
+  const withTools = (at, id, tools) => JSON.stringify({ type: "assistant", timestamp: at, message: { id, model: "claude-opus-5-5", role: "assistant",
+    content: tools.map(([name, input]) => ({ type: "tool_use", name, input })),
+    usage: { input_tokens: 1, output_tokens: 1, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 } } });
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "usage-stage-")));
+  try {
+    mkdirSync(join(dir, ".spndevex", ".debug"), { recursive: true });
+    writeFileSync(join(dir, ".spndevex", ".debug", "switches.json"), "{\"telemetry\": true}\n");
+    const file = join(dir, "s.jsonl");
+    const cases = [
+      ["t_edit", [["Edit", { file_path: `${dir}/spn-x/src/a.ts` }]], "BUILD"],
+      ["t_note", [["Write", { file_path: `${dir}/.spndevex/workstreams/open/001-x/notes/ideate/plan.md` }]], "IDEATE"],
+      ["t_read", [["Read", { file_path: `${dir}/spn-x/src/a.ts` }], ["Grep", { pattern: "x" }]], "IDEATE"],
+      ["t_talk", [], "IDEATE"],
+      ["t_test", [["Edit", { file_path: `${dir}/spn-x/src/a.ts` }], ["Bash", { command: "SPN_TELEMETRY=off npx vitest run a.test.ts" }]], "TEST"],
+      ["t_push", [["Bash", { command: "git push origin feat/x" }]], "DELIVER"],
+      ["t_commit", [["Bash", { command: "git commit -m x -- a.ts" }]], "BUILD"],
+      ["t_release", [["Bash", { command: "spnutils apps release --apply" }]], "DELIVER"],
+    ];
+    writeFileSync(file, lines(user("2026-12-23T10:00:00.000Z"), ...cases.map(([id, tools], i) => withTools(`2026-12-23T10:0${i + 1}:00.000Z`, id, tools))));
+    recordUsage(dir, { session: "w9", agent: null, workstream: "036-x", arc: "ideate", part: null, skill: "DEVEX_IDEATE" }, file);
+    const got = Object.fromEntries(readFileSync(join(dir, ".spndevex", ".debug", "telemetry", "usage.jsonl"), "utf8").split("\n").filter(Boolean).map((one) => JSON.parse(one)).map((row) => [row.id, [row.stage, row.skill]]));
+    for (const [id, , want] of cases) same(`[MKT.SCRIPTS.472] ${id}: the turn is ${want}, with the loaded skill kept as its own field`, got[id], [want, "DEVEX_IDEATE"]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
 console.log(failed ? `\n  ${failed} of ${total} FAILED — usage` : `\n  all ${total} passed — usage`);
 process.exit(failed ? 1 : 0);

@@ -29,8 +29,8 @@ import {
   SPDevExWorkspaceTelemetryRowType, SPDevExWorkspaceTelemetryToolType, SPDevExWorkspaceTelemetryVersionType, SPDevExWorkstreamWorkType, SPAppsTestBehaviourStatusType, SPAppsTestTierType,
   SPDevExStageType, held, known, workHead,
 } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
-import { isTestCommand } from "../checks/test-run.ts";
-import { loadPrograms, readCommand, type Reading } from "./command-reader.ts";
+import { readingsOf, runsTests, stageOfReadings } from "./stage-of-work.ts";
+import { loadPrograms, type Reading } from "./command-reader.ts";
 import { readGo } from "./go-plan.ts";
 import { eventWorkspace, type Payload } from "./payload.ts";
 import { findWorkstream, readSheet } from "./workstream.ts";
@@ -50,7 +50,11 @@ export type Call = { program: string; group: string | null; action: string | nul
 export type StartedReading = { repo: string | null; call: Call; suite: boolean };
 
 /** The start file: when the call began, whether it runs in the background, and every program the filter matched in it. */
-export type Started = { at: number; background: boolean; found: StartedReading[] };
+export type Started = { at: number; background: boolean; found: StartedReading[];
+  /** The stage the command itself gives (TEST, DELIVER or BUILD), null where it gives none. */
+  stage?: string | null;
+  /** When a permission prompt was shown and when it was answered (ms), where a hook saw both: the wait is not run time. */
+  askedAt?: number; grantedAt?: number };
 
 /** A reading as the call it names: `docs cycles write` is group `docs`, action `cycles write`. */
 export function callOfReading(found: Pick<Reading, "script" | "group" | "subgroup" | "action">): Call {
@@ -76,12 +80,13 @@ export function startCommand(payload: Payload): void {
     const dir = telemetryDir(root);
     if (!dir) return;
     if (!root) return;
-    const found = readCommand(command, cwd, loadPrograms(root), root);
+    const found = readingsOf(command, cwd, loadPrograms(root), root);
     if (!found.length) return;
     const pending = join(sessionDir(root, session), PENDING);
     mkdirSync(pending, { recursive: true });
     const started: Started = { at: Date.now(), background: payload.tool_input?.run_in_background === true,
-      found: found.map((one) => ({ repo: one.repo, call: callOfReading(one), suite: isTestCommand(one) })) };
+      found: found.map((one) => ({ repo: one.repo, call: callOfReading(one), suite: runsTests(one) })),
+      stage: stageOfReadings(found) };
     writeFileSync(join(pending, file), JSON.stringify(started), "utf8");
   } catch { /* a tool never fails because timing failed */ }
 }
@@ -210,14 +215,19 @@ export function finishCommand(payload: Payload, failed: boolean): number {
     if (!dir) return out;
     try { landTests(root, session, payload.cwd ?? process.cwd()); } catch { /* a verdict that does not read waits for the next call */ }
     if (!Array.isArray(started.found) || !started.found.length || typeof started.at !== "number") return out;
-    const ms = Math.max(0, Math.round(Date.now() - started.at));
+    // Time spent waiting on a permission prompt is not the command's run time.
+    const waited = typeof started.askedAt === "number" && typeof started.grantedAt === "number" && started.grantedAt > started.askedAt
+      ? Math.round(started.grantedAt - started.askedAt) : 0;
+    const ms = Math.max(0, Math.round(Date.now() - started.at) - waited);
     const background = started.background || payload.tool_input?.run_in_background === true;
     const exit = background && !failed ? null : exitOf(payload, failed);
     const call = started.found[0].call;
     const tags = tagsOf(payload);
     // A command that runs a test tier (`spnutils apps test`, `nx test`, a runner) is the Test stage whatever stage the window is in, so the proving share reads from the stage.
     const proving = started.found.some((one) => one.suite === true);
-    const head = proving ? { ...headOf(root, payload, tags), stage: SPDevExStageType.TEST } : headOf(root, payload, tags);
+    // The command's own stage comes first (TEST over DELIVER over BUILD), else the window's.
+    const own = proving ? SPDevExStageType.TEST : known(SPDevExStageType, started.stage ?? null);
+    const head = own ? { ...headOf(root, payload, tags), stage: own } : headOf(root, payload, tags);
     // A background `spnutils apps test` is written as one TEST row per tier and node when its verdicts land, not as a command.
     if (background && !failed && isTestRunCall(call)) {
       const folder = join(sessionDir(root, session), MARKERS);
@@ -229,7 +239,7 @@ export function finishCommand(payload: Payload, failed: boolean): number {
     const was = retryOf(join(sessionDir(root, session), RETRIES), tags.agent, callKey(call), id, exit !== null && exit !== 0);
     appendLog(join(dir, HOOKS_LOG), JSON.stringify({
       ...COMMAND_ROW, id, at: utcNow(ms), ms, event: SPDevExWorkspaceTelemetryEventType.COMMAND, ...head,
-      retryOf: held(was, ID_PATTERN), call, exit, refusal: refusalOf(payload, exit),
+      retryOf: held(was, ID_PATTERN), call, exit, refusal: refusalOf(payload, exit), ...(waited > 0 ? { waitedMs: waited } : {}),
     }));
   } catch { /* a tool never fails because timing failed */ }
   return out;
@@ -278,7 +288,9 @@ export function finishFile(payload: Payload): void {
     }
     const took = Number((payload as { duration_ms?: unknown }).duration_ms);
     const ms = Number.isFinite(took) && took > 0 ? Math.round(took) : 0;
-    const head = headOf(root, payload, tagsOf(payload));
+    // An edit of source or docs is Build; a read, or a note under `.spndevex/`, keeps the window's stage.
+    const editing = tool !== SPDevExWorkspaceTelemetryToolType.READ && !/(?:^|\/)\.spndevex\//.test(String(raw ?? ""));
+    const head = editing ? { ...headOf(root, payload, tagsOf(payload)), stage: SPDevExStageType.BUILD } : headOf(root, payload, tagsOf(payload));
     appendLog(join(dir, HOOKS_LOG), JSON.stringify({
       v: SPDevExWorkspaceTelemetryVersionType.V1, mtype: SPDevExWorkspaceTelemetryRowType.FILE, id: rowId(), at: utcNow(ms), ms,
       event: SPDevExWorkspaceTelemetryEventType.POST_TOOL_USE, ...head, tool, file, entry: entryOf(root, head, file),
