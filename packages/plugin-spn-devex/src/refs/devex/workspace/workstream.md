@@ -9,15 +9,15 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The reply while work runs shows what needs you, then what moved",
-      "seen": "9b7d929e"
+      "seen": "39f8910c"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "c035e823"
+      "seen": "e0628946"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "seen": "2d1468bc"
+      "seen": "121b1070"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -702,9 +702,9 @@ them this way:
 
 **The views a card carries are the ones its signs call for, made fresh and on record** (`RULE.DEVEX.WORKSPACE.492` · MUST · check:questions). The repository sign is worked out from the paths the card cites, never taken from you. Two signs or more need that many fresh views, and the partner sign a Partner view among them. A view counts as fresh only when its whole words are in the arc's `work/` folder and a panel's launch for that lens is on record. Write a fresh view's brief from the card's why, what, nearest construct and signs, so it reads the problem before any proposal, and show it the proposals only after it has answered.
 
-**A proposal in chat ends as a card or a suggestion, or names the cards it covers** (`RULE.DEVEX.WORKSPACE.493` · MUST · check:stop). A suggestion may be put in chat with its `S<n>`. The approach page's questions part draws open questions only, never a suggestion, and a suggestion that needs the developer's call becomes a question card. A question put to the developer is a card, raised on the approach page before the reply ends, and the reply names its `Q<n>`: in full, or, when the reply shows a proposal that decides it, in the proposal's closing line (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). The turn-end check sends back a reply that puts a choice to the developer without an open `Q<n>` or a recorded `S<n>`, a choice being lettered options or a question between ways, and one that names a number no record holds.
+**A proposal in chat ends as a card or a suggestion, or carries its cards in full in its Open questions section** (`RULE.DEVEX.WORKSPACE.493` · MUST · check:stop). A suggestion may be put in chat with its `S<n>`. The approach page's questions part draws open questions only, never a suggestion, and a suggestion that needs the developer's call becomes a question card. A question put to the developer is a card, raised on the approach page before the reply ends, and the reply names its `Q<n>`: in full, or, when the reply shows a proposal, in full in the proposal's Open questions section at its end (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). The turn-end check sends back a reply that puts a choice to the developer without an open `Q<n>` or a recorded `S<n>`, a choice being lettered options or a question between ways, and one that names a number no record holds.
 
-**A proposal shown to the developer carries its decisions inside it, and approving it answers the cards it covers** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). Write each choice in the proposal as *decided in this proposal: X, because …*, with what was weighed in one line. Whatever it truly cannot decide, ask once, at its end, with the approval. The cards are still recorded as `Q<n>` by `workstream question raise`. The reply shows the proposal and names the cards it covers, as in *Approving it answers Q240 and Q241*, and it does not set each card out in full under **Needs you** or put a separate list of open questions beside the proposal. On approval, answer each covered card with the developer's words. A card with no proposal beside it keeps its full form. The developer, 23 December 2026: *"dont show me open questions, proposal should cover open questions such if reviewed and apporved it covers"*; *"or one shuold ask open question with porposal at end"*; and *"make sure agent note this for proposal in plugin"*.
+**A proposal shown to the developer carries the choices the agent settled and ends with its open questions in full** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). Write each choice the agent settled in the body as *decided in this proposal: X, because …*, with what was weighed in one line. End the proposal with an **Open questions** section that holds each card the developer must answer, in full: its `Q<n>`, why, the views, the lettered options with what each does and costs, and the recommendation with its reason. Close with the question asked once. Approving the recommendations answers every listed card, or the developer picks a letter per card; answer each card with the developer's words. The cards are still raised first as `Q<n>` by `workstream question raise`. There is no separate open-questions list beside the proposal, and no card is reduced to a one-line mention. A card with no proposal beside it keeps its full form under **Needs you** at the top. The turn-end check passes a reply when every raised card is in full (its `Q<n>`, lettered options and a recommendation) under an **Open questions** heading near its end. The developer, 23 December 2026: *"dont show me open questions, proposal should cover open questions such if reviewed and apporved it covers"*; *"or one shuold ask open question with porposal at end"*; and *"why ur not showing open questions in details at end of proposal then only dev can answer"*.
 
 **An answer lands in the card and the arc in the same turn, and in a preview only where the preview
 shows that card — MUST.** An answer to a card, or any point the developer makes in review, lands
@@ -737,11 +737,11 @@ cost, are stated once, in `refs/devex/agent/agent.md`.**
 **A reply opens with Needs you only when a new question arrives in it, or when the work is done or
 blocked and you now wait for the developer** (`RULE.DEVEX.WORKSPACE.189` · MUST · check:orientation). A progress reply says
 what moved while the work still runs. It carries no such part, and it does not repeat an open card.
-The milestone line between batches is a progress reply. A reply that shows a proposal and names, at its end, the cards that approving it answers (*Approving it answers Q240 and Q241*) does not open with each card in full: the proposal carries the decisions, and that line is the card's place in the reply (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). A card with no proposal beside it keeps the full form.
+The milestone line between batches is a progress reply. A reply that shows a proposal puts each card in full in the proposal's **Open questions** section at its end, and that section is the card's place in the reply (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). A card with no proposal beside it keeps the full form under Needs you at the top.
 
 | The reply | Opens with **Needs you** | What the part holds |
 | --- | --- | --- |
-| raises a new question | yes | the new card in full, in markdown, once; when the reply shows a proposal that names the cards it covers, the proposal and its closing line stand for it |
+| raises a new question | yes | the new card in full, in markdown, once; when the reply shows a proposal, the card is set out in full in the proposal's Open questions section at its end instead |
 | ends the work, or says it is blocked, and you now wait | yes | each open card in one line: its number, its question, and where it is |
 | says what moved while work still runs | no | nothing. The reply holds the progress only |
 

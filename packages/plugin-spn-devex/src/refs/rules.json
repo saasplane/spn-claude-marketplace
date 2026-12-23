@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "340ef3af"
+    "commit": "56fea8e1"
   },
   "rules": [
     {
@@ -13692,7 +13692,7 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "A proposal in chat ends as a card or a suggestion, or names the cards it covers",
+      "sentence": "A proposal in chat ends as a card or a suggestion, or carries its cards in full in its Open questions section",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A card is only for what the rules leave open",
       "decision": null,
@@ -17886,7 +17886,7 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "A proposal shown to the developer carries its decisions inside it, and approving it answers the cards it covers",
+      "sentence": "A proposal shown to the developer carries the choices the agent settled and ends with its open questions in full",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A card is only for what the rules leave open",
       "decision": null,
