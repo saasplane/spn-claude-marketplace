@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "14bf7ad5"
+    "commit": "bfe06427"
   },
   "rules": [
     {
@@ -2641,6 +2641,11 @@
         {
           "plugin": "spn-devex",
           "path": "skills/bootstrap/SKILL.md",
+          "heading": "A new platform — a short bootstrap, and the partner plans the rest"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -2657,6 +2662,16 @@
       "heading": "Design landing — what the design lands as",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/ideate.md",
+          "heading": "What the design lands as"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "Hand off by naming the next skill"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
@@ -2676,6 +2691,16 @@
       "heading": "Construct to contract — The Contract term column is the bridge",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/ideate.md",
+          "heading": "Construct to contract — the Contract term column is the bridge"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "Hand off by naming the next skill"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
@@ -3881,7 +3906,7 @@
         {
           "plugin": "spn-devex",
           "path": "skills/bootstrap/SKILL.md",
-          "heading": "bootstrap — an empty folder becomes a partner's foundation"
+          "heading": "bootstrap — an empty folder becomes a partner's first workstream"
         },
         {
           "plugin": "spn-devex",
@@ -3960,11 +3985,6 @@
       "heading": "The foundation workstream",
       "decision": null,
       "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/function/bootstrap.md",
-          "heading": "The door, the ground, the foundation, the joining path"
-        },
         {
           "plugin": "spn-devex",
           "path": "skills/bootstrap/SKILL.md",
@@ -5282,6 +5302,11 @@
       "heading": "workspace — the folder your day runs in",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/bootstrap.md",
+          "heading": "The door, the ground, the foundation, the joining path"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/bootstrap/SKILL.md",
@@ -16710,6 +16735,11 @@
       "decision": "DEC.DEVEX.WORKSPACE.653",
       "restated": [
         {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sources of a site — content, data and artifacts"
+        },
+        {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "An app is designed whole, and reviewed on its Surface content site"
@@ -16781,6 +16811,11 @@
       "heading": "The sites by kind",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sites by kind"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -17283,6 +17318,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sites by kind"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -17321,6 +17361,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sources of a site — content, data and artifacts"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -17340,6 +17385,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sources of a site — content, data and artifacts"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -17357,6 +17407,11 @@
       "heading": "The Compass — where every address of an organization or a product is",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sources of a site — content, data and artifacts"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -17393,6 +17448,11 @@
       "heading": "The Surface content site — an authored site per repository",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sources of a site — content, data and artifacts"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -17451,6 +17511,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sources of a site — content, data and artifacts"
+        },
+        {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
@@ -17488,6 +17553,11 @@
       "heading": "What a Surface block takes from the dataset",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sources of a site — content, data and artifacts"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -17557,7 +17627,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The four pages of a workstream",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The approach page stays current, and part of it is produced"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.697",
@@ -17583,7 +17659,28 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The four pages of a workstream",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "The card"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workspace.md",
+          "heading": "The two gates a workstream carries"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The state a row carries"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The approach page stays current, and part of it is produced"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.699",
@@ -31998,6 +32095,11 @@
         {
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
+          "heading": "The order, one page at a time"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -32014,6 +32116,11 @@
       "heading": "The blueprint",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The order, one page at a time"
+        },
         {
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
@@ -32036,6 +32143,11 @@
         {
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
+          "heading": "The order, one page at a time"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -32052,6 +32164,16 @@
       "heading": "SaaS Plane decides and records the business, and never operates it",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/README.md",
+          "heading": "The offer, the readings and the documents"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The order, one page at a time"
+        },
         {
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
@@ -32073,6 +32195,16 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/README.md",
+          "heading": "The offer, the readings and the documents"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The order, one page at a time"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -32092,8 +32224,18 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/README.md",
+          "heading": "The offer, the readings and the documents"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/review/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The order, one page at a time"
         }
       ]
     },
@@ -32109,6 +32251,16 @@
       "heading": "What runs returns to the decided ground",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/README.md",
+          "heading": "The offer, the readings and the documents"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The order, one page at a time"
+        },
         {
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
@@ -32130,6 +32282,16 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/README.md",
+          "heading": "The offer, the readings and the documents"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The order, one page at a time"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -32149,8 +32311,18 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/README.md",
+          "heading": "The offer, the readings and the documents"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/review/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The order, one page at a time"
         }
       ]
     },
