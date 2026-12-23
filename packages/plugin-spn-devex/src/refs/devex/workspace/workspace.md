@@ -3,15 +3,15 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-      "seen": "171b7bcb"
+      "seen": "5e507213"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "7d0972e2"
+      "seen": "b9f18d8c"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "9271bce7"
+      "seen": "f8ed775a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -61,7 +61,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "section": "DevEx Workspace — One Window, Laws by Declaration",
-      "seen": "e2ac65d2"
+      "seen": "95ade0d0"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -487,7 +487,7 @@ Both read one thing: the **split plan**, which is the step rows of every arc rea
 
 **An approach page reads Why, What, Plan, How, Open, Deferred, and Plan lists the arcs** (`RULE.DEVEX.WORKSPACE.487` · MUST · check:doc-check). After `What` comes a section of its own, `<section id="arcs">` under the `h2` *Plan*, so `approach.html#arcs` opens the table from anywhere. An open or backlog page that still ends `How` in an older *Cycles* subsection has it moved into *Plan* by the plugin's migration (011), and a closed page keeps the shape it closed with.
 
-**The arcs carry the rows, and the approach page does not.** The page argues the change, and a *Plan* section after `What` holds a table with one row per arc, written from each arc's data, with the generated progress block under it. Each *Plan* row carries a stamp of its arc's goal, title and repositories, so a check refuses a turn that leaves the page behind an arc proposed or moved to a new goal or repository; adding a row never does, and the places of `How` are produced from the rows' `repo`. Where the page and an arc disagree, the arc is right.
+**The arcs carry the rows, and the approach page does not.** The page argues the change, and a *Plan* section after `What` holds a table with one row per arc, written from each arc's data, with the generated progress block under it. No stamp is kept on a *Plan* row: *Plan*, *How* and *Deferred* are drawn from the records, so an arc proposed or moved to a new goal or repository never puts the page behind (`RULE.DEVEX.WORKSPACE.698`), and the places of `How` are produced from the rows' `repo`. Where the page and an arc disagree, the arc is right.
 
 **The close gate reads every step row of every arc as one split plan**, so a documentation row is held exactly as a code row is. Park one in a note beside the page and no gate can see it.
 
@@ -633,3 +633,18 @@ Guidance lives in three instrument layers, and they are not interchangeable: the
 - **Conventions.** Naming, layout, comment style, doc grammar — each repo's own, selected by its manifests.
 - **Identifiers into a stack-agnostic surface.** A repo that documents capabilities and contracts must not acquire another repo's tables, columns, or framework symbols.
 - **Links out of a standalone repo.** A relative path into a sibling is a broken link for everyone outside the workspace; reference by name instead. Dependencies between repos point one way, and that direction is stated by the repos themselves.
+
+## The workspace's data
+
+The organization model and the sample data for planned modules are datasets: the workspace keeps them in the fixed folder form of the Data chapter on datasets (`dataset.json`, `definitions.json`, `records/<record-type>.json` and `assets.json`), with their values, fields and records as the Data chapter states them. Machine state is not data in that sense: workstream state, logs, change sheets, facts, questions, suggestions, run files and the time ledger stay behind the commands that write them. A command that needs the organization's model reads the dataset through Support's file provider, as the workstream commands read the KPI catalogue.
+
+## Runbooks: the moments of a window
+
+A window has moments that recur, and each is written once as a runbook, the construct *Operate* states and the runbook template shapes. **A window moment is a runbook file, and the chapter holds no steps of its own**; the rules that decide a step stay where they are stated, and the runbook names them. A runbook does not replace the check beside it: the check reads an artifact after the fact, and the runbook is what the agent opens at the start of the moment.
+
+| Moment | Runbook | The check that reads it |
+| --- | --- | --- |
+| Start of a window | the welcome, status and pending migrations the session opens with (`spnutils workspace status`, `spn-devex plugin migration show`); no page of its own yet | `welcome`, `orientation` |
+| A new window offered as the conversation grows | `new-window-offer` | `window` |
+| A handover | `handover` | `handover` |
+| A window closed or retired | `close-and-retire` | `close-message` |
