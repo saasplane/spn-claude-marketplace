@@ -573,6 +573,15 @@ console.log("\n=== the push gate asks `spnutils repo prove --plan` where the rep
   plan(narrowAsk, table(row("pkg", "component", "run", 1, 0)));
   ok("[MKT.HOOKS.93] a single file reads in the singular", denial(checkPushTiers(push(narrowAsk))).includes("`pkg`, component: 1 file would run"), denial(checkPushTiers(push(narrowAsk))));
 
+  // Until the speed work keys every file, the gate asks for the tiers of what the push ships, not every node the plan reaches (the developer, 12-23).
+  const reach = proveRepo("prove-reach");
+  plan(reach, table(row("pkg", "unit", "reused (unchanged inputs)", 0, 6), row("other", "unit", "run", 3, 0), row("pkg", "journey", "run", 2, 0)));
+  const reachPass = checkPushTiers(push(reach));
+  ok("[MKT.HOOKS.93] a package the plan reaches that the push does not change, and a tier the push does not touch, are not asked for", reachPass === null, JSON.stringify(reachPass));
+  const shipped = proveRepo("prove-shipped");
+  plan(shipped, table(row("other", "unit", "run", 3, 0), row("pkg", "unit", "run", 4, 0)));
+  ok("[MKT.HOOKS.93] the changed package's own tier is still asked for, and only it", denial(checkPushTiers(push(shipped))).includes("`pkg`, unit: 4 files") && !denial(checkPushTiers(push(shipped))).includes("`other`"), denial(checkPushTiers(push(shipped))));
+
   const docs = proveRepo("prove-docs", { change: false });
   write(docs, { "pkg/README.md": "# pkg\n\nmore\n" });
   land(docs, "pkg/README.md");

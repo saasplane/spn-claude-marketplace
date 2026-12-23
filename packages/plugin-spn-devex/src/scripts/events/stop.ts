@@ -108,7 +108,7 @@ import { recordUsage, windowSize } from "../lib/usage.ts";
 import { outsideStageNote } from "../lib/person.ts";
 import { arcsWrittenSince, fromWorkspace, named, noteCompactOffered, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
 import { type PresenceState, readPresence } from "../lib/presence.ts";
-import { runbookFor, runbookLine } from "../lib/runbooks.ts";
+import { runbookFor, runbookLine, unmetMoments } from "../lib/runbooks.ts";
 
 type Warning = { check: string; message: string };
 
@@ -2324,6 +2324,8 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "runnable" }, () => checkRunnable(root, baseline?.at ?? 0, baseline?.steps ?? {}, wrote, mine, reply)),
     ...span({ group: "stop", action: "hold" }, () => checkHold(root, mine, reply, presence.state)),
     ...span({ group: "stop", action: "close-message" }, () => withRunbook(checkCloseMessage(reply, event.transcript_path ? toolResultsOf(event.transcript_path) : []), "close-and-retire")),
+    // A RUNBOOK WHOSE MOMENT PASSED AND WHOSE DONE-WHEN IS UNMET STOPS THE REPLY AND NAMES IT. A main window only: a helper's hand-back waits on nothing.
+    ...span({ group: "stop", action: "runbook-unmet" }, () => event.agent_id ? [] : unmetMoments(root, session)),
     ...span({ group: "stop", action: "card-case" }, () => checkCardCase(reply)),
     // A MAIN WINDOW ONLY: a helper's hand-back ends its run, and waits on nothing.
     ...span({ group: "stop", action: "in-flight" }, () => {

@@ -11,7 +11,7 @@
 
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { emit, read, readPayload, runAlone, workspaceRoot, type Payload, type Verdict } from "../lib/payload.ts";
 import { arcIdsOf, readArc, readSheet, workstreamsOf } from "../lib/workstream.ts";
@@ -400,6 +400,9 @@ export function checkPushTiers(payload: Payload): Verdict {
   const proved: string[] = [];
     const notes: string[] = [];
   const toRun: string[] = [];
+  // UNTIL THE SPEED WORK KEYS EVERY FILE, THE GATE ASKS FOR THE TIERS OF WHAT THE PUSH SHIPS (the developer, 12-23: "this is only till we have speed things in place"):
+  // a plan row counts only for a package the push changes, in a tier the push touches there. A package the plan reaches only through what it depends on is not asked for.
+  const shipped = new Map<string, Set<string>>();
   let proveCommand = "";
   let fallback = false;
   let absent = false;
@@ -444,6 +447,11 @@ export function checkPushTiers(payload: Payload): Verdict {
       else { fallback = fallback || manifest === "spinfrapkg.json"; byStamps(folder, manifest, tiers); }
     }
     if (!forPlan.length) continue;
+    for (const one of forPlan) {
+      const names = new Set<string>([basename(one.folder === "." ? carried.top : one.folder)]);
+      try { const pkg = JSON.parse(readFileSync(join(carried.top, one.folder, "package.json"), "utf8")) as { name?: string }; if (pkg.name) names.add(pkg.name); } catch { /* a node with no package.json is named by its folder */ }
+      for (const name of names) shipped.set(name, new Set([...(shipped.get(name) ?? []), ...one.tiers]));
+    }
     const base = pushBase(carried.top);
     const planned = askPlan(carried.top, base);
     if ("absent" in planned) {
@@ -456,7 +464,7 @@ export function checkPushTiers(payload: Payload): Verdict {
       repo = basename(carried.top);
       proveCommand = `spnutils repo prove --base ${base}`;
       for (const row of planned.rows)
-        if (row.would === "run") toRun.push(`- \`${row.project}\`, ${row.tier}: ${row.ran} ${row.ran === 1 ? "file would run" : "files would run"}.`);
+        if (row.would === "run" && shipped.get(row.project)?.has(row.tier)) toRun.push(`- \`${row.project}\`, ${row.tier}: ${row.ran} ${row.ran === 1 ? "file would run" : "files would run"}.`);
     }
   }
   const refusals: string[] = [];
