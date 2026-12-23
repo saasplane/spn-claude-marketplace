@@ -4,7 +4,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The approach document — a workstream's, never a repository's",
-      "seen": "651544e9"
+      "seen": "de9cf20d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
