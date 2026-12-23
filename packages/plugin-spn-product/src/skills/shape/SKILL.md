@@ -7,11 +7,11 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/",
-      "seen": "05f28dfc"
+      "seen": "b2ce3bc2"
     }
   ]
 }
@@ -19,7 +19,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 
 # shape — write a product down before any code
 
-**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** Then read `refs/support/product/README.md` (this plugin) and the ref of the page you write: `purpose.md`, `people.md`, `domains.md`, `journeys.md`, `requirements.md`, `design.md`, `goals.md`, `ships.md` and `providers.md`. The `ideate` skill hands the product parts here.
+**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** Then read `refs/support/product/README.md` (this plugin) and the ref of the page you write: `purpose.md`, `people.md`, `domains.md`, `journeys.md`, `requirements.md`, `design.md`, `goals.md`, `ships.md`, `providers.md`, `offer.md`, `readings.md` and `documents.md`. The `ideate` skill hands the product parts here.
 
 **An org holds its products, and each product is written as a set of pages, one for each kind of decision** (`RULE.SUPPORT.PRODUCT.001` · MUST · skill:spn-product/shape). A product's purpose lives in its lead repository, and the org's workspace repository holds the organization's purpose and a map of its products (`RULE.SUPPORT.PRODUCT.002` · MUST · skill:spn-product/shape). **Each decision is written at one page and every other page cites it** (`RULE.SUPPORT.PRODUCT.003` · MUST · skill:spn-product/shape).
 
@@ -33,8 +33,11 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 4. **Journeys** — one journey for one audience naming its surfaces (`RULE.SUPPORT.PRODUCT.013` · MUST · skill:spn-product/shape); each step reaches a behaviour row (`RULE.SUPPORT.PRODUCT.014` · MUST · skill:spn-product/shape).
 5. **Requirements** — the original words kept beside the planned rows they became (`RULE.SUPPORT.PRODUCT.015` · MUST · skill:spn-product/shape), and what counts as accepted, stated by the product (`RULE.SUPPORT.PRODUCT.016` · MUST · skill:spn-product/shape).
 6. **Design** — a screen new or changed is designed first (`RULE.SUPPORT.PRODUCT.017` · MUST · skill:spn-product/shape) (`RULE.SUPPORT.PRODUCT.018` · MUST · skill:spn-product/shape); the drawing itself is the surface plugin's `design` skill.
-7. **Goals** — each a goal that names its measures by Analytics' word and a wrong-if, with a target only where a number is held (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief) (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape).
-8. **Website and legal pages** — walk the founder's site pages and write the legal facts file the scaffold reads (the next section). It comes last, because the pages follow from the brief and the people, domains and journeys already agreed.
+7. **Goals** — each a goal, what the product aims for in a period, judged by KPIs named by Analytics' word, each with a direction, and a wrong-if, with a target only where a number is held (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief); written as records in the workspace's goals dataset, which the Goals page shows (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape). The full scorecard exists from day one as a blueprint (`RULE.SUPPORT.PRODUCT.045` · MUST · skill:spn-product/shape): every KPI carries a definition, a direction, an owner, the stage it becomes active (alpha, beta or open) and its source (`RULE.SUPPORT.PRODUCT.046` · MUST · skill:spn-product/shape), and one that is not active yet shows when and from where it starts, never an empty cell (`RULE.SUPPORT.PRODUCT.047` · MUST · skill:spn-product/shape).
+8. **Offer** — who pays, which plans exist, what each includes and what each costs, written once as the product's commercial spine and read everywhere else (`RULE.SUPPORT.PRODUCT.049` · MUST · skill:spn-product/shape). SaaS Plane decides and records the business and never operates it (`RULE.SUPPORT.PRODUCT.048` · MUST · skill:spn-product/shape): no page claims a plan is billed, because Subscriptions is planned, not built. Propose plans and prices with the reason and the brief's dated sources; the developer or partner decides.
+9. **Readings** — what comes back from the running product and its business: each reading names its source and the date it was read, and a figure with no source is never stated (`RULE.SUPPORT.PRODUCT.050` · MUST · skill:spn-product/review). A missed measure raises a question whose answer joins the decided ground, and each turn of work starts from what is decided (`RULE.SUPPORT.PRODUCT.051` · MUST · skill:spn-product/shape).
+10. **Documents** — a business document is rendered from the offer and the readings, carries its date and names the source of each figure, and is drawn again when a source changes, never edited apart (`RULE.SUPPORT.PRODUCT.052` · MUST · skill:spn-product/shape). It never states revenue, traction, a customer name, an undated market size, a forecast, runway, a valuation, a competitor's figures or a legal or securities claim the pages and readings do not hold; where they lack the fact, leave it out and ask (`RULE.SUPPORT.PRODUCT.053` · MUST · skill:spn-product/review). The book names a `document` skill for the rendering; this plugin ships none, so until one exists write the document by hand from the same sources and keep to these two rules.
+11. **Website and legal pages** — walk the founder's site pages and write the legal facts file the scaffold reads (the next section). It comes last, because the pages follow from the brief and the people, domains and journeys already agreed.
 
 ## A partner's own lists, and the data a screen shows
 
