@@ -10,7 +10,9 @@
     "datasets": {
       "workspace": null
     },
-    "reads": [],
+    "reads": [
+      "spn-workspace/saasplane"
+    ],
     "referenceDate": null,
     "guard": {
       "privateOnly": true

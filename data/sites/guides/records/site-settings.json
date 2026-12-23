@@ -10,7 +10,9 @@
     "datasets": {
       "items": "spn-claude-marketplace/foundation-guides"
     },
-    "reads": [],
+    "reads": [
+      "spn-workspace/saasplane"
+    ],
     "referenceDate": null,
     "guard": {
       "privateOnly": false
