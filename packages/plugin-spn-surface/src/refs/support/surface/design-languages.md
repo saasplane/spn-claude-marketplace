@@ -247,7 +247,7 @@ A language is one spec file, `docs/specs/surface/languages/<name>/spdl.json`, ho
 | `records/<record-type>.json` | the records of one definition, each with an `id`; a reference is the other record's id |
 | `assets/` and `assets.json` | `brand/`, `pictures/<record-type>/<key>.webp` and `drawings/`; one entry for each file that exists, with its id, source and licence |
 
-`spn-surface language resolve <name>` finds a language live, in one order: the repository's own, then an installed package's (`spnutils apps installed`), then the `base` this plugin carries, and prints each step (`RULE.SUPPORT.SURFACE.640` · MUST · skill:spn-surface/language). `spn-surface language check <name>` keeps its language checks and calls `spnutils repo dataset check` for the data, and reads the language against its contract states and the catalogue, and `spn-surface language diff <name>` refuses a break against the chain at the branch's base.
+`spn-surface language resolve <name>` finds a language live, in one order: the repository's own, then an installed package's (`spnutils apps installed`), then the `base` this plugin carries, and prints each step (`RULE.SUPPORT.SURFACE.640` · MUST · skill:spn-surface/language). `spn-surface language check <name>` keeps its language checks and calls `spnutils data dataset check` for the data, and reads the language against its contract states and the catalogue, and `spn-surface language diff <name>` refuses a break against the chain at the branch's base.
 
 ## What is not checked yet
 

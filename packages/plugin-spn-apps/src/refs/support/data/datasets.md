@@ -52,7 +52,7 @@ A definition's **schema is always its fields and it names nothing outside its da
 
 ## Known datasets, and a command's output
 
-**A known dataset has a folder of record States named `{Owner}DST{Dataset}{Record}` with record-type codes `{DATASET}_{RECORD}`, one typed reader each, and is made with `spnutils repo dataset add <code> --known <dataset>`; the known datasets are organization, product, workspace and insights** (`RULE.SUPPORT.APPS.348` · MUST · skill:spn-apps/implement). The States sit in `states/saasplane/datasets/<dataset>/` of `support-contract-ts` (a partner's own in `datasets/<dataset>/` of its contract package, with its own prefix in place of `SPDST`), such as `SPDSTInsightsReportRun` with the code `INSIGHTS_REPORT_RUN`. A site, a check or a refresh reads a known dataset by its typed reader, which reads through the dataset provider and casts each record to its State, and never by opening a file. `dataset add --known` is the book's command; Support 27.2.0 does not carry it yet, so a known dataset is made with `dataset create` and its definitions until it does.
+**A known dataset has a folder of record States named `{Owner}DST{Dataset}{Record}` with record-type codes `{DATASET}_{RECORD}`, one typed reader each, and is made with `spnutils data dataset add <code> --known <dataset>`; the known datasets are organization, product, workspace and insights** (`RULE.SUPPORT.APPS.348` · MUST · skill:spn-apps/implement). The States sit in `states/saasplane/datasets/<dataset>/` of `support-contract-ts` (a partner's own in `datasets/<dataset>/` of its contract package, with its own prefix in place of `SPDST`), such as `SPDSTInsightsReportRun` with the code `INSIGHTS_REPORT_RUN`. A site, a check or a refresh reads a known dataset by its typed reader, which reads through the dataset provider and casts each record to its State, and never by opening a file. `dataset add --known` is the book's command; Support 27.2.0 does not carry it yet, so a known dataset is made with `dataset create` and its definitions until it does.
 
 **A command's output, such as `SPAppsTestRun` or `SPDevExReportRun`, stays a raw contract apart from the dataset record that holds a reading of it, and the insights dataset composes the raw contract** (`RULE.SUPPORT.APPS.349` · MUST · skill:spn-apps/implement). The command can change its output without the dataset's readers noticing. A data section, which a page kind of an Insights site lists, asks the typed reader for the records it draws.
 
@@ -115,20 +115,21 @@ An organization's custom types live in Platform's REC, its own service in its ow
 
 ## The agent's commands
 
-The agent works on datasets through `spnutils repo dataset`, which runs on `SPDatasetProviderFile`, the seam the sites read, so a command never writes what a site cannot read. These names are the ones Support 27.1.0 ships.
+The agent works on datasets through `spnutils data` (`dataset`, `definition`, `field`, `record`, `asset`), which runs on `SPDatasetProviderFile`, the seam the sites read, so a command never writes what a site cannot read. These are the names `spnutils data` ships; the group was `repo dataset` before.
 
 | Command | Does |
 | --- | --- |
-| `repo dataset list`, `show <code>` | lists the datasets, or shows one dataset's details |
-| `repo dataset create`, `update`, `activate`, `deactivate <code>` | writes a dataset; `update <code> --reference-date <date>` moves a timeline |
-| `repo dataset definition create <dataset> <code> [--from-state <State>]` | adds a definition; with a State, its fields are written once from it |
-| `repo dataset definition update`, `activate`, `deactivate` | a definition's name, description and line view |
-| `repo dataset field create`, `update`, `activate`, `deactivate` | a definition's fields (`--group` names the field's `groupName`), never a field's type |
-| `repo dataset record search`, `get`, `create`, `update`, `activate`, `deactivate` | records, typed by their definition and written in the fixed form; a command writes real values and needs the id, and a relative date is written by editing the file, then `repo dataset check` |
-| `repo dataset asset list`, `add`, `update`, `activate`, `deactivate` | assets and their sources; `add` takes `--id` or defaults it from the file name before the provider is called; `update` changes the path, source, licence and caption and never the id |
-| `repo dataset check [<code>]` | everything the seam refuses, hand edits too, writing each file back in its fixed form |
+| `data dataset list`, `show <code>` | lists the datasets, or shows one dataset's details |
+| `data dataset add`, `update`, `activate`, `deactivate <code>` | writes a dataset; `update <code> --reference-date <date>` moves a timeline |
+| `data definition add <dataset> <code> [--from-state <State>]` | adds a definition; with a State, its fields are written once from it |
+| `data definition update`, `activate`, `deactivate` | a definition's name, description and line view |
+| `data field add`, `update`, `activate`, `deactivate` | a definition's fields (`--group` names the field's `groupName`), never a field's type |
+| `data record search`, `get`, `add`, `update`, `activate`, `deactivate` | records, typed by their definition and written in the fixed form; a command writes real values and needs the id, and a relative date is written by editing the file, then `data dataset check` |
+| `data record append <dataset> <type> --file <json|jsonl>` | adds records to a LOG record type, a part file for each value of its `partitionBy`; an id already held is refused and nothing is written on a refusal |
+| `data asset list`, `add`, `update`, `activate`, `deactivate` | assets and their sources; `add` takes `--id` or defaults it from the file name before the provider is called; `update` changes the path, source, licence and caption and never the id |
+| `data dataset check [<code>]` | everything the seam refuses, hand edits too, writing each file back in its fixed form |
 
-A definition or a field changes by command, because definitions, codes and links must stay consistent. Records change either way: a command for a few, a hand edit or a script for many. **Finish every hand edit and every script with `repo dataset check`.**
+A definition or a field changes by command, because definitions, codes and links must stay consistent. Records change either way: a command for a few, a hand edit or a script for many. **Finish every hand edit and every script with `data dataset check`.**
 
 ## Boundary
 

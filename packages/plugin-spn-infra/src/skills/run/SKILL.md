@@ -97,3 +97,4 @@ When a layer will not come up, `show` first: a path ref that resolves on one mac
 - **A cloud act's check reads the provider the estate declared, expects that provider's session values, and refuses by naming that provider when they are absent** (`RULE.SUPPORT.INFRA.141` · MUST · skill:spn-infra/run)
 - **Production is gated by a tag, and the gate is a ruleset** (`RULE.SUPPORT.INFRA.156` · MUST · skill:spn-infra/run)
 - **One space or one module of a platform comes up or goes down alone** (`RULE.SUPPORT.INFRA.171` · MUST · skill:spn-infra/run)
+- **Locally, one machine-only host, `workspace-static.lc-{company domain}`, maps the workspace root and answers only the paths the workspace's rules allow, after a fixed deny list that no rule lifts, and iterating writes nothing to a bucket** (`RULE.SUPPORT.INFRA.174` · MUST · skill:spn-infra/run)

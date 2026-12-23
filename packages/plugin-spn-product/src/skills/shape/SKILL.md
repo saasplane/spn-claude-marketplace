@@ -43,7 +43,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 
 **A list the partner keeps for itself, such as suppliers, assets or members, is a CUSTOM record type** and not a module of its own. In the domains step, place each record by the one rule (`refs/support/data/records.md`, spn-apps): SYSTEM where the product's own code or promise depends on its fields, CUSTOM where only the partner knows the shape. Say which in the page, and that the partner's organization makes the type from its own dataset.
 
-**Sample data for the partner is written in the partner's own domain, as a dataset with a timeline.** Set its `referenceDate`; write each story date as a `ref` stamp (`ref-24d`, `ref+2d@10:00`) and keep real days fixed; write history with a script; give every record its `id` and `isActive`; and finish with `spnutils repo dataset check` (Support 27.1.0). The dataset's form and commands are the Data refs' (`refs/support/data/datasets.md`, spn-apps).
+**Sample data for the partner is written in the partner's own domain, as a dataset with a timeline.** Set its `referenceDate`; write each story date as a `ref` stamp (`ref-24d`, `ref+2d@10:00`) and keep real days fixed; write history with a script; give every record its `id` and `isActive`; and finish with `spnutils data dataset check`. The dataset's form and commands are the Data refs' (`refs/support/data/datasets.md`, spn-apps).
 
 ## The website and its legal pages
 
@@ -103,7 +103,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 - **A goal is not graded, and a page holds no number in its prose** (`RULE.SUPPORT.PRODUCT.034` · MUST · skill:spn-product/shape)
 - **A repository belongs to the product that builds it, and any other product uses it by installing it** (`RULE.SUPPORT.PRODUCT.036` · MUST · skill:spn-product/shape)
 - **A team, a function and a domain are separate things, and none stands in for another** (`RULE.SUPPORT.PRODUCT.037` · MUST · skill:spn-product/shape)
-- **An app is designed whole before any of its pages is built: its menus, the page each entry opens, and the links it answers. The team reviews that design on the app's Surface content site before the build.** (`RULE.SUPPORT.PRODUCT.040` · MUST · skill:spn-product/shape)
+- **An app is designed whole before any of its pages is built: its menus, the page each entry opens, and the links it answers. The team reviews that design on the app's Surface site before the build.** (`RULE.SUPPORT.PRODUCT.040` · MUST · skill:spn-product/shape)
 - **Each step of a journey names the page key it lands on, such as `IAM_WEB_PAGES.PRINCIPAL_LIST`.** (`RULE.SUPPORT.PRODUCT.041` · MUST · skill:spn-product/shape)
 - **A product's website holds a fixed set of pages, and a founder gets all of them written before launch** (`RULE.SUPPORT.PRODUCT.042` · MUST · skill:spn-product/shape)
 - **The legal pages start from defaults that SaaS Plane writes from the product brief, by industry** (`RULE.SUPPORT.PRODUCT.043` · MUST · skill:spn-product/shape)

@@ -189,8 +189,8 @@ core half (`sprepo.json`) reads no stack's file and always runs; the node invent
 stack half runs only where the claim names that stack. A `∗`-door command reaching past those three
 is broken rather than fussy.
 
-**`repo dataset` keeps a repository's datasets under `data/` through commands, and `repo dataset check` is what the dataset seam
-refuses.** `list`, `show`, `create`, `update`, `activate` and `deactivate` act on a dataset (name, description, reference date,
+**`data` keeps a repository's datasets under `data/` through commands, and `data dataset check` is what the dataset seam
+refuses.** `list`, `show`, `add`, `update`, `activate` and `deactivate` act on a dataset (name, description, reference date,
 `privateOnly`); `definition` and `field` take the same verbs for a dataset's record definitions and their fields
 (`definition create --from-state <State>` writes the fields once from a contract State; a field's type never changes);
 `record search|get|create|update|activate|deactivate` act on records, active only unless `--all`, and a date relative to the
