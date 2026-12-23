@@ -8,6 +8,7 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { resolve } from "node:path";
+import { workstreamsDir } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { closing, moves } from "../checks/split-plan.ts";
 import { eventWorkspace, type Payload } from "./payload.ts";
 import { alreadyTold, windowFile } from "./window.ts";
@@ -163,7 +164,7 @@ function recordMoment(root: string, session: string | undefined, id: string): vo
 /** The newest write to any arc's log under the open workstreams, in milliseconds; 0 where none. */
 function newestLog(root: string): number {
   let newest = 0;
-  const open = join(root, ".spndevex", "workstreams", "open");
+  const open = workstreamsDir(root, "open");
   let streams: string[] = [];
   try { streams = readdirSync(open); } catch { return 0; }
   for (const stream of streams) {
