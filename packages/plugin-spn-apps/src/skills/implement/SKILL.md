@@ -50,7 +50,7 @@ If the `ideate` skill ran, the design is already in the owning module's docs as 
 
 Gates before starting:
 
-- **Gate check.** Where the change adds or moves an authorization gate, settle what varies the answer before you write it. A rule that changes per person is a permission. A rule that changes per org category is an enablement. A rule that changes per plan is billing. None substitutes for another, and an enablement never gates a read. `refs/platform/core/tenancy/permission-vs-enablement.md` in this plugin carries the question, the grammar and the traps. This plugin's enablement check refuses the mistakes it can see as you write them.
+- **Gate check, for every new capability and page.** Before you build it, settle what varies the answer: per person is a permission, per org category is an enablement written in the page's `needs.enablements` and the module's definitions, and by amount is a limit on an enablement; a capability that varies by none says so in one line (`RULE.PLATFORM.CORE.081` · MUST · skill:spn-apps/implement). A rule that changes per plan is billing. None substitutes for another, and an enablement never gates a read. `refs/platform/core/tenancy/permission-vs-enablement.md` in this plugin carries the question, the grammar and the traps. This plugin's enablement check refuses the mistakes it can see as you write them.
 - **Additive check.** If the change removes/renames/retypes a published field, changes a meaning, or tightens validation on an existing command field, it is **breaking**. Stop and reroute through the `ideate` skill (decision + versioning path). Additive by default is the rule, not a preference.
 - **Ownership check.** The change lands in the module that owns the capability (its package, or the app-owned module). Cross-module needs go through the other module's **contract** services — or a request queue for writes — never its internals.
 
@@ -198,6 +198,7 @@ Three more that decide whether a symbol appears at all:
 - **A module records beside its real send, and one audited read returns the value once** (`RULE.PLATFORM.CORE.078` · MUST · skill:spn-apps/implement)
 - **An org chooses only fields of the product's catalog, and it never edits or removes a platform row** (`RULE.PLATFORM.CORE.079` · MUST · skill:spn-apps/implement)
 - **A customer of every child category always opens on a details page of its own, in every console** (`RULE.PLATFORM.CORE.080` · MUST · skill:spn-apps/implement)
+- **Every new module capability or page answers the gate check at design, before it is built** (`RULE.PLATFORM.CORE.081` · MUST · skill:spn-apps/implement)
 - **A module reads the platform's countries, currencies, languages and base labels; it never declares its own.** (`RULE.PLATFORM.MODULES.001` · MUST · skill:spn-apps/implement)
 - **A currency carries where its symbol sits, and a language carries which way it reads.** (`RULE.PLATFORM.MODULES.002` · MUST · skill:spn-apps/implement)
 - **A module registers its own record types in its MDM contribution, and a registered type may opt only into capabilities the closed set names.** (`RULE.PLATFORM.MODULES.003` · MUST · skill:spn-apps/implement)
@@ -284,6 +285,7 @@ Three more that decide whether a symbol appears at all:
 - **On the server, `await` is how you sequence work** (`RULE.SUPPORT.APPS.106` · MUST · skill:spn-apps/implement)
 - **You never choose which commands your node answers** (`RULE.SUPPORT.APPS.112` · MUST · skill:spn-apps/implement)
 - **A line moves when the kind decides something about it** (`RULE.SUPPORT.APPS.113` · MUST · skill:spn-apps/implement)
+- **The kind table above is the only list of what a kind owes, and every other reader of it keeps no copy** (`RULE.SUPPORT.APPS.114` · MUST · skill:spn-apps/implement)
 - **TypeScript honours an `extends` into a package; esbuild does not** (`RULE.SUPPORT.APPS.115` · MUST · skill:spn-apps/implement)
 - **A standard the book states and the toolchain does not perform is a contradiction, and not a gap in a node** (`RULE.SUPPORT.APPS.116` · MUST · skill:spn-apps/implement)
 - **A node declares one script per command, and a variant is an argument rather than a second command** (`RULE.SUPPORT.APPS.118` · MUST · skill:spn-apps/implement)
@@ -333,8 +335,9 @@ Three more that decide whether a symbol appears at all:
 - **Each family of label has one key form** (`RULE.SUPPORT.APPS.216` · MUST · skill:spn-apps/implement)
 - **A record looks the same wherever a person meets it, so a module makes the item line specific for each record it owns, as `<State>Item`. Every record a person picks, lists or opens has one, and a place can only leave out its parts.** (`RULE.SUPPORT.APPS.218` · MUST · skill:spn-apps/implement)
 - **A form's own state is `I<what it edits>FormState`** (`RULE.SUPPORT.APPS.220` · MUST · skill:spn-apps/implement)
+- **The dry run is the release's question asked before the release** (`RULE.SUPPORT.APPS.222` · MUST · skill:spn-apps/implement)
 - **A type registered with `LOOKUP` owes its web module two exports** (`RULE.SUPPORT.APPS.223` · MUST · skill:spn-apps/implement)
-- **A release is proven when every tier is proven for the exact inputs it ships** (`RULE.SUPPORT.APPS.228` · MUST · skill:spn-apps/implement)
+- **A release is proven when every owed file of every owed tier has a verdict for the exact key it ships** (`RULE.SUPPORT.APPS.228` · MUST · skill:spn-apps/implement)
 - **Encryption is the default: a database, cache or queue connection is encrypted unless its key says otherwise** (`RULE.SUPPORT.APPS.231` · MUST · skill:spn-apps/implement)
 - **Code never branches on the name of an environment, and it reads a setting named for what it does** (`RULE.SUPPORT.APPS.233` · MUST · skill:spn-apps/implement)
 - **A polymorphic contract type is a base interface that carries `mtype`, extended by one interface for each variant, and never a TypeScript union alias** (`RULE.SUPPORT.APPS.234` · MUST · skill:spn-apps/implement)
@@ -393,6 +396,29 @@ Three more that decide whether a symbol appears at all:
 - **Every reader reads a dataset through `ISPDatasetProvider`, and only a store that writes implements `ISPDatasetManageProvider`.** (`RULE.SUPPORT.APPS.323` · MUST · skill:spn-apps/implement)
 - **A dataset is a folder of `dataset.json`, `definitions.json`, `records/<record-type>.json`, `assets/` and `assets.json`, and a record type's file name and address segment is its code in lowercase with dashes.** (`RULE.SUPPORT.APPS.324` · MUST · skill:spn-apps/implement)
 - **An artifact site reads a dataset only through the seam, by `dataset:{repo}/{code}/{record-type}/{id}`, and keeps its sign-ins and its own lists as its own data.** (`RULE.SUPPORT.APPS.325` · MUST · skill:spn-apps/implement)
+- **One proving contract binds every repository and every stack** (`RULE.SUPPORT.APPS.326` · MUST · skill:spn-apps/implement)
+- **A test file's verdict is stored under one key, and the key has the same contract in every world** (`RULE.SUPPORT.APPS.327` · MUST · skill:spn-apps/implement)
+- **A run already made may seed the store, and a seed is never trusted further than its inputs** (`RULE.SUPPORT.APPS.328` · MUST · skill:spn-apps/implement)
+- **A change is proven in three loops, write, change and release, and one command serves the change loop** (`RULE.SUPPORT.APPS.329` · MUST · skill:spn-apps/implement)
+- **A release proves its candidate in a real consumer, and copies the candidate and never rebuilds it** (`RULE.SUPPORT.APPS.330` · MUST · skill:spn-apps/implement)
+- **A cold run runs every file with every verdict ignored, and compares it with what the store says** (`RULE.SUPPORT.APPS.331` · MUST · skill:spn-apps/implement)
+- **One machine runs one proving command at a time, and the command shares the machine's budget among its packages** (`RULE.SUPPORT.APPS.332` · MUST · skill:spn-apps/implement)
+- **A verdict and a run report are two things kept apart: a verdict decides, and a report only records** (`RULE.SUPPORT.APPS.334` · MUST · skill:spn-apps/implement)
+- **A verdict is one record for each test file, with no expiry, and it names what the file proved and who made it** (`RULE.SUPPORT.APPS.335` · MUST · skill:spn-apps/implement)
+- **The store has one interface and a provider for each place, and no provider writes to a branch** (`RULE.SUPPORT.APPS.336` · MUST · skill:spn-apps/implement)
+- **A reader recomputes the key from its own checkout, and reuses a verdict only on an exact key, a valid signature and a signer the repository lists** (`RULE.SUPPORT.APPS.337` · MUST · skill:spn-apps/implement)
+- **Whose verdict a reader may count depends on who signed it and what the reader is deciding, and a release never counts a teammate's** (`RULE.SUPPORT.APPS.338` · MUST · skill:spn-apps/implement)
+- **A disagreement is a key fault, and an open key fault stops releases** (`RULE.SUPPORT.APPS.339` · MUST · skill:spn-apps/implement)
+- **A verdict records the runner and the environment its test ran in, and the environment is part of the key only for the stack-bound tiers** (`RULE.SUPPORT.APPS.340` · MUST · skill:spn-apps/implement)
+- **Where a test imports through a barrel, its key follows the names the test uses to the modules that define them, and never takes the whole barrel** (`RULE.SUPPORT.APPS.341` · MUST · skill:spn-apps/implement)
+- **Every run is recorded in one shape that every stack's toolchain writes, and the contract ships a JSON Schema for it** (`RULE.SUPPORT.APPS.342` · MUST · skill:spn-apps/implement)
+- **A run report is written once for each run as `summary.json`, `report.json` and its attachments, and the workspace's run list holds one pointer line for each run** (`RULE.SUPPORT.APPS.343` · MUST · skill:spn-apps/implement)
+- **A dataset holds record definitions of one of two types, CONTRACT or FIELD, in one of three layouts, ARRAY, FILES or LOG, and it carries no kind of its own.** (`RULE.SUPPORT.APPS.344` · MUST · skill:spn-apps/implement)
+- **A LOG definition is append-only: its records live in `records/<record-type>/<part>.jsonl`, split by one `partitionBy` field, each part sorted by id, and an update or a delete of one is refused.** (`RULE.SUPPORT.APPS.345` · MUST · skill:spn-apps/implement)
+- **Only a list of things with identity is its own record type; a value stays inline at any depth.** (`RULE.SUPPORT.APPS.346` · MUST · skill:spn-apps/implement)
+- **An entity carries a required `id` as its one key, and a value never carries one; a store adds `id` and `isActive` to a record through `SPDatasetKnownRecord`; a pointer is `<name>Id` and a list of pointers `<name>Ids`; a site's content keeps `code` and `slug`.** (`RULE.SUPPORT.APPS.347` · MUST · skill:spn-apps/implement)
+- **A known dataset has a folder of record States named `{Owner}DST{Dataset}{Record}` with record-type codes `{DATASET}_{RECORD}`, built from the domain's States, read through the dataset provider by one typed reader each, and made with `spnutils repo dataset add <code> --known <dataset>`; the known datasets are organization, product, workspace and insights.** (`RULE.SUPPORT.APPS.348` · MUST · skill:spn-apps/implement)
+- **A command's output, such as `SPAppsTestRun` or `SPDevExReportRun`, stays a raw contract apart from the dataset record that holds a reading of it, and the insights dataset composes the raw contract.** (`RULE.SUPPORT.APPS.349` · MUST · skill:spn-apps/implement)
 - **Every field type has one typed form for a reader and one raw form on disk, joined by one mapping that lives once, and no reader parses a raw value or builds a typed one by hand.** (`RULE.SUPPORT.DATA.001` · MUST · skill:spn-apps/implement)
 - **A money value carries its currency and two amounts in different currencies are never added.** (`RULE.SUPPORT.DATA.002` · MUST · skill:spn-apps/implement)
 - **A value groups fields one level deep or repeats one field, and anything deeper or with a life of its own is its own record type linked by id.** (`RULE.SUPPORT.DATA.003` · MUST · skill:spn-apps/implement)

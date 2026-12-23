@@ -15,6 +15,7 @@ const BUNDLES = [
   join(DIST, "events", "pretooluse.mjs"),
   join(DIST, "events", "closed.mjs"),
   join(DIST, "events", "rebased.mjs"),
+  join(DIST, "events", "written.mjs"),
   join(DIST, "events", "stop.mjs"),
 ];
 

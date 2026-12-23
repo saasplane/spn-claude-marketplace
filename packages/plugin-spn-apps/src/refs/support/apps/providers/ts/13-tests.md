@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/13-tests.md",
-      "seen": "467f61fc"
+      "seen": "c29456f0"
     }
   ]
 }
@@ -11,6 +11,10 @@
 # Tests — which runner per tier, and where a case lives
 
 **Source of truth:** the foundation's `10-providers/ts/13-tests.md`. Read this as the restatement; that chapter governs.
+
+## The ground and the five answers
+
+The book's proving contract asks a stack five questions, and the TypeScript toolchain, `toolchain-ts`, answers them: which packages exist and what each depends on (Nx's project graph), how each tier is run (Vitest, Jest and Playwright), which files a test loaded (the runner's module graph, plus the file reads a test declares), how a package is built (the build target of the kind, through Nx with Vite), and what a run did in the contract's one shape (the runner's own JSON output, mapped to `SPAppsTestRun` and written into the package's `tests/.output/`). The tools behind the first four are replaceable; Fastify, behind the server framework, is effectively permanent. `spnutils repo prove` reads the answers, recomputes the key of each test file, and decides what to reuse; the toolchain never signs, stores or decides reuse. Nx's cache serves builds, and the one verdict store decides which test files are proven; the two never compete.
 
 **Read this before you write anything**, because the tier map decides where a case lives.
 

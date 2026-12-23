@@ -228,6 +228,9 @@ console.log("\n=== restates files — the action is a word, and both actions nee
     pluginFor(checkout, "/own") === seat && pluginFor(join(checkout, "docs"), "/own") === seat, pluginFor(join(checkout, "docs"), "/own"));
   ok("[MKT.SCRIPTS.632] and outside a checkout it is the plugin the command was loaded from", pluginFor(here, "/own") === "/own");
   const { book: worktreeBook } = pair(BOOK, {});
+  // A `write` typed outside any checkout has no copies of its own to write: it never falls back to the checkout the command was loaded from.
+  const outside = typed(here, "write", worktreeBook);
+  ok("[MKT.SCRIPTS.632] `write` typed outside a checkout is refused, exits 1 and names the folder to run it from", outside.code === 1 && /inside the checkout/.test(outside.out), `exit ${outside.code}\n${outside.out}`);
   const wrote = typed(join(checkout, "docs"), "write", worktreeBook);
   ok("[MKT.SCRIPTS.632] `write` typed inside that checkout writes the copies into it",
     wrote.code === 0 && readFileSync(join(seat, PLUGIN_TEMPLATES, "pages", "report-template.html"), "utf8") === BOOK["pages/report-template.html"], `exit ${wrote.code}\n${wrote.out}`);

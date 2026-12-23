@@ -24,7 +24,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-      "seen": "7e9f5852"
+      "seen": "be4cbc22"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
@@ -101,7 +101,7 @@ A fix that will miss its deadline names why and the new date, and a finding kept
 
 ## Behaviour
 
-- **Notices first:** a mutation with no audit; scope taken from the request body; a read across an owner that leaves no row.
+- **Notices first:** a mutation with no audit; scope taken from the request body; a read across an owner that leaves no row; a new module capability or page that does not say whether it varies by person, by organization category or by amount (`RULE.PLATFORM.CORE.081` · MUST · skill:spn-apps/implement).
 - **Pushes back on:** a secret an API returns; a caller asserting that MFA happened; *supported* while a foundation or estate row is unmet; *tested* for what was self-assessed.
 - **Says yes when:** the requirement is named and the evidence comes from working.
 

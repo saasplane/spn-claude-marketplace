@@ -3,12 +3,12 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-      "seen": "7e9f5852"
+      "seen": "be4cbc22"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
       "section": "Enablement: what an organization's category is offered",
-      "seen": "2b960cfd"
+      "seen": "f625f76d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
@@ -35,6 +35,16 @@ Ask what the answer varies by. That one question separates the three axes.
 | per **org category**, the same for every org of it | an **enablement** |
 | per **plan or subscription** | **neither** — that is billing, a separate axis that composes with org type and never overloads it |
 | …and does it gate a **read**? | then it is **never** an enablement |
+
+**Every new module capability or page answers the gate check at design, before it is built** (`RULE.PLATFORM.CORE.081` · MUST · skill:spn-apps/implement). The check has three questions, and one answer each:
+
+| Question | The answer is | It is written in |
+| --- | --- | --- |
+| Does it vary per person? | a permission | the module's permission definitions |
+| Does it vary per organization category? | an enablement, offered down the category tree and narrowed, never widened | the page's `needs.enablements` and the module's enablement definitions |
+| Does it vary by amount? | a limit on an enablement, checked with `PlatformService.assertWithinLimit` | the same enablement, as a `NUMBER` |
+
+A capability that varies by none of the three says so in one line, so the next reader knows the question was asked and not skipped. The check runs for every capability and page, not only where a change adds or moves an authorization gate, because a capability built without an enablement cannot be switched off for a category afterwards without moving its pages and its tests. Records' datasets show the three answers: `REC_LIMIT_DATASETS` is a `NUMBER` in a `STANDING` window, how many datasets an organization of the type may keep. A value of 0 means the type is not offered datasets, so the Records and Datasets pages are hidden for it, and creating a dataset past the limit is refused with `COMMON_NOT_ENABLED`. Who may create a dataset inside the offer is a permission.
 
 Two of these rows carry a trap. A plan feature looks like an org type when the estate has one plan, so you fold it into the enablement and the two dimensions become one. And a read gated by an offer refuses a module doing work on an organization's behalf. That module still stores the file, writes the audit row and sends the notification, whoever the customer is.
 

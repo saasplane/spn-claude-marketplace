@@ -11,7 +11,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "8fef7ef3"
+      "seen": "467e16ab"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
@@ -36,7 +36,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
       "section": "The selective loop — what runs while work is under way",
-      "seen": "a0eec55c"
+      "seen": "9d1be8e0"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/13-tests.md",
@@ -56,12 +56,12 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "An order is one delegated execution, and every order follows the same rules",
-      "seen": "c46137ef"
+      "seen": "85c801c8"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
       "section": "When a whole tier runs",
-      "seen": "3d482850"
+      "seen": "6ad4a20a"
     }
   ]
 }
@@ -186,7 +186,9 @@ A **double** stands in for a collaborator and belongs to the unit tier only; a *
 
 ## The selective loop: run the cases of what you touched
 
-**While work is under way, run the cases of what you touched, and no whole tier** (`RULE.DEVEX.WORKSPACE.207` · MUST · check:doc-check). A whole tier answers a question about every row a node holds, and a change to one module asks about a few of them. At the end of the step the tiers it touched run whole for the nodes it touched, once, and the push is refused without them. The loop holds for unit, component, contract and integration, in every kind. Journeys stay outside it, because they need a quiesced running stack.
+**While work is under way, the agent runs the files of what it touched, and no whole tier** (`RULE.DEVEX.WORKSPACE.712` · MUST · skill:spn-devex/execute). A whole tier answers a question about every row a node holds, and a change to one module asks about a few of them. With a verdict for each file, the files the change did not reach are not run again, so the question the loop asks is which files lack a verdict. The loop holds for the unit, component, contract and integration tiers, in every kind. Journeys are not part of it, because they need a quiesced running stack.
+
+**The plugin runs the loop on every write.** After the agent writes a source file, the post-write hook runs `spnutils repo prove --suite <that file's tests>` in the background and says the outcome in one line, on the next write. A file with no tests is skipped without a word, and the hook never blocks a write. The verdict a green file leaves is the same verdict the push gate and the release read, so a file proven here is not run again there.
 
 **An order's gate is `spnutils apps check` on each node it touched, and a part runs no test** (rule RULE.DEVEX.WORKSPACE.207 · MUST · check:doc-check). Documents come first, and then source. Then the agent type-checks each node it touched and stops. It runs no spec, no whole tier, no browser walk and no probe, because a tier run between passes repeats minutes of work for each defect it shows; every tier runs once, in the repository's full run, and a new case is shown red as the workstream chapter's Red-first tests section says. The arc's `PROOF` row keeps its place as the final re-check.
 
@@ -200,14 +202,29 @@ A **double** stands in for a collaborator and belongs to the unit tier only; a *
 | a contract state | those rows, and the cases of every caller of the state |
 | a generated client | the cases of every node that calls through the client |
 
-**Write the selection in the order, by hand, from the plan's list of files.** No command derives it. Pass it to the runner after `--`:
+**Select by the command's own narrowing, and by the plan's list of files only where the command cannot.** `spnutils repo prove` names the packages the change reaches, reads each package's owed tiers from the kind table, runs only the test files whose key has no verdict, and reuses the rest. Four flags narrow it, each picking whole files, so a file that passed counts later:
+
+| Flag | Picks |
+| --- | --- |
+| `--tier` | the files of one tier |
+| `--node` | the files of one package |
+| `--id <behaviour>` | the files whose cases carry that behaviour |
+| `--suite` | the files of one named suite |
+
+```bash
+spnutils repo prove --plan                         # what would run, be reused or not be affected; runs nothing
+spnutils repo prove --node <package> --tier <tier> # the files of one package and tier that lack a verdict
+spnutils repo prove -t "<case name>"               # cases only: proves no file and writes no verdict
+```
+
+A case filter (`-t`) runs only those cases, so it proves no file, and the report says *cases only*. Where a selection needs the runner's own words, they follow `--` and reach the runner unchanged:
 
 ```bash
 spnutils apps test <tier> <run> <package> -- <the runner's own selection>
 spnutils infra test <run> <package>          # an estate package is selected whole
 ```
 
-Everything after `--` reaches the runner unchanged, so the words are the runner's own, and the stack's plugin says what they are. A path given to the runner is allowed here, because the node's own configuration has already decided which cases the node owns. The selection only picks, among those, the ones this change touched.
+A path given to the runner is allowed here, because the node's own configuration has already decided which cases the node owns. The selection only picks, among those, the ones this change touched.
 
 **Use two run names for a step.**
 
@@ -222,30 +239,50 @@ Everything after `--` reaches the runner unchanged, so the words are the runner'
 
 ## When a whole tier runs
 
-**A whole tier runs before a push, in an arc's `PROOF` row, before a release, or in one of five named cases** (`RULE.DEVEX.WORKSPACE.245` · GUIDE).
+**A whole tier is a state, and no run is made to reach it** (`RULE.DEVEX.WORKSPACE.245` · MUST · skill:spn-devex/execute). A tier is whole when every file it owes has a verdict for its exact key. The command runs the files that lack one and reuses the others, so a whole tier costs what changed. The state is asked for at a push, at a pull request, at the final re-check of an arc, at the dry run and at the release, and each asks the same question of the same store. **A tier cannot be made whole by narrowing:** a run narrowed by id, by files or by case names proves only the files it ran, and it never counts as proof of a tier or of a release.
 
-**Before a push, each tier the change touches runs whole for its node, once per batch.** A batch of orders is pushed together, so the run is not repeated per order. These are the tiers that need nothing running: unit, component and integration without its live cases, and for an infra node its offline contract tier too. A source change touches every owed tier of its node, a case file its own tier, a document none. A check refuses an agent's push when no whole, green run covers exactly the tree at the pushed commit, for each node the commits in `origin/develop..HEAD` touch, an apps node and an infra node alike. The commit itself runs no test check of the agent's.
-
-**The dry run is the full pass before a release.** It runs every tier the release can run by itself and lists every failure at once. Run only the tier it names as not run, a client's contract tier, with the service up, and ask for the release go after both. The release command starts no service and releases every library, a generated client among them, so a client's contract tier, which calls a running service, is named as not run. The dry run runs the component and integration tiers side by side, each with its own log, because neither needs the other.
-
-**A release is proven when every tier is proven for the exact inputs it ships** (`RULE.SUPPORT.APPS.228` · MUST · skill:spn-apps/implement). A tier is proven by a run made now or by a past green verdict on the same key, and the push check, the dry run and the release itself each reuse a verdict before they run a tier, so one change pays for one real run of each tier and not three. The key is computed from git every time and names the inputs of one project and one tier: the hash of the project's own tree, the tree of each workspace project it builds on, the lock file, the versions of the toolchain and of `spnutils`, and the tier. A commit is not a key, because merging `develop` into `main` makes a new commit over the same files. Only a green run on a clean tree writes a verdict, and a run on a tree with uncommitted changes writes nothing reusable. Unit and component verdicts never expire; integration and contract verdicts expire after 24 hours, because they also depend on what sits outside the repository, and an expired verdict is not reused. A release may skip a project whose exact inputs a past green verdict covers, the previous release's included; no verdict for the key, an expired one or a changed input runs the tier, and `--run-gates` runs every tier anyway. The tag of a release names the run behind each tier.
-
-The one exception is the release that adds a kind: the installed tool does not know the new kind, and a release keeps only the packages whose kind the running tool knows. That release is made once with the tool built from its source, says so in its release record, and is followed by a patch with the same code, made by the tool it installed (Support 25.0.0, which added `CONTRACT`, was made this way).
-
-**Outside a release, a push and an arc's `PROOF` row, run a whole tier only in these five cases:**
-
-| The case | Why a selection is not enough |
-| --- | --- |
-| what the changed package publishes changed, and nodes outside the order import it | their cases can break, and the order's selection does not name them. A change that stays behind what the package publishes is proved by the package's own cases |
-| a test configuration, a global setup or a runner file changed | every case of the tier stands on it |
-| a spec or a source file was renamed, moved or deleted | a selection written from the old names can match nothing, and a stale build can fail a case nobody touched |
-| the version of a dependency moved | every case that reaches the dependency last passed against the old version |
-| the developer asks | the developer's word needs no second reason |
+**The five cases that used to force a whole run are the key's work.** A changed test configuration, a global setup or a runner file, a renamed, moved or deleted file, a new version of a dependency and a changed export of a package other nodes import each change the key of every file they reach, so those files lose their verdict and run, and no list of cases has to name them. Two cases remain outside any key: a cold run, and the developer's word.
 
 - **A failure that points outside the touched area is your judgement.** Say what you saw, and say that the choice to widen the run was yours.
 - **A flake stays a finding until it is proven environmental.** A wider run is never the way to set one aside.
-- **For a partner, a whole tier means a whole tier of their own nodes.** A failure that points into a published package is a report to the platform, and not a wider run. A version move of the platform or of the toolchain runs every tier of every node, under one run name.
-- **An arc's `PROOF` row is its one final re-check.** It runs again, on clean trees, what the arc's rows touched, and the whole tiers of each touched node, the browser walks and the look run there, once for the arc. No order runs them.
+- **For a partner, a whole tier means a whole tier of their own nodes.** A failure that points into a published package is a report to the platform, and not a wider run. A version move of the platform or of the toolchain changes every key and so reruns the files of every node, under one run name.
+
+**An arc's `PROOF` row is the one place inside an arc where the whole tiers are asked for** (`RULE.DEVEX.WORKSPACE.714` · MUST · skill:spn-devex/execute). It asks, on clean trees, that every tier of each node the arc touched is whole, so it runs only the files the arc's commits left without a verdict. The browser walks and the look run there too, once for the arc. An order runs none of them.
+
+**Before a push, each node the commits touch must have a verdict for every offline file it owes, at the tree being pushed.** The offline tiers are unit, component and integration without its live cases, and for an infra node its offline contract tier too. A source change touches every owed tier of its node, a case file touches its own tier, and a document touches none. A check refuses an agent's push when an owed file has no verdict for its key at `HEAD` (`RULE.DEVEX.WORKSPACE.281` · MUST · check:push-tiers): it asks `spnutils repo prove --plan` against the base, and the push passes only when the plan has nothing to run. On a refusal it names the packages and tiers whose files would run, and the command to prove them, `spnutils repo prove --base <base>`. A repository whose world has no `repo prove` yet, an estate node among them, keeps the older check, a whole, green run stamped on the tree at `HEAD`, and the refusal says so. The commit itself runs no test check of the agent's.
+
+**The dry run is the release's question asked before the release** (`RULE.SUPPORT.APPS.222` · MUST · skill:spn-apps/implement). It asks, for every package and tier the release ships or reaches, whether every owed file has a verdict for its exact key, runs those that have none, and lists every failure at once. It starts the service a contract tier calls, so a client's contract tier is run and never named as not run. A tier the machine cannot stand up is reported as *skipped (why)*, and the release go waits on it. Ask for the release go after the dry run is whole.
+
+**A release is proven when every owed file of every owed tier has a verdict for the exact key it ships** (`RULE.SUPPORT.APPS.228` · MUST · skill:spn-apps/implement). A verdict is a past green run on that key, and the push check, the dry run and the release each read the same store before they run a file, so one change pays for one real run of each file. The key is computed from the checkout every time, and it holds what the file loaded, the dependencies it reaches, the versions of the toolchain and the runner, the env it reads and, for a tier that stands on a stack, the stack's identity. A commit is not a key, because merging `develop` into `main` makes a new commit over the same files. Only a green run on a clean tree writes a verdict a release may count, and a verdict has no expiry: its key is what bounds it. `--run-gates` runs every tier anyway. The tag of a release names the evidence behind each tier.
+
+The one exception is the release that adds a kind: the installed tool does not know the new kind, and a release keeps only the packages whose kind the running tool knows. That release is made once with the tool built from its source, says so in its release record, and is followed by a patch with the same code, made by the tool it installed (Support 25.0.0, which added `CONTRACT`, was made this way).
+
+### The one command, the three places and whose verdict counts
+
+**Prove with `spnutils repo prove`, and read what it says.** It is the one proving command of every world: it conducts what exists, `apps test`, `infra test`, the plugin suites and the book's checks, and it keeps no result of its own (`RULE.DEVEX.UTILS.542` · MUST · skill:spn-devex/test). Its prints say, for each package and tier, one of four things: **ran**, **reused (unchanged inputs)**, **not affected**, or **skipped (why)**, and a skipped tier is never a pass.
+
+| Command | Does |
+| --- | --- |
+| `spnutils repo prove [--base] [--tier] [--node] [--id] [--suite] [-t]` | proves a change, narrowed by whole files |
+| `spnutils repo prove --plan` | prints what would run and what would be reused, and runs nothing |
+| `spnutils repo prove --report` | also keeps the run's two files on this machine, the last 50, to read as files; they never reach a bucket |
+| `spnutils repo prove --cold` | runs every owed file, reuses nothing, and compares each outcome with the verdict held for the same key; a different outcome is a **key fault**, that file always runs and releases stop until the key holds the missing input |
+| `spnutils repo prove show <commit>` | prints what is proven at that commit, by whom, and any open key fault |
+| `spnutils repo prove push` | pushes your own team-notes ref, and no other; pushing notes is your act |
+| `spnutils repo prove seed --from <run>` | seeds verdicts from a clean run already made, for a file whose key is unchanged since that run's commit |
+
+**Verdicts live in three places, behind one interface.** The machine's cache is written and read by that machine. The team's notes are git notes, one ref for each developer (`refs/notes/spn-proof/<login>`), written signed on push and read on pull. The cloud's store 🔮 is the organization's private bucket, written by the cloud runner only. A reader recomputes the key from its own checkout and reuses a verdict only on an exact key, a valid signature and a signer the repository's `allowed-signers` file lists (`RULE.SUPPORT.APPS.337` · MUST · skill:spn-apps/implement).
+
+**Whose verdict counts depends on who signed it and what is being decided** (`RULE.SUPPORT.APPS.338` · MUST · skill:spn-apps/implement). A release never counts a teammate's.
+
+| Signed by | Push gate | Promotion | Release |
+| --- | --- | --- | --- |
+| The cloud runner | counts | counts | counts |
+| Your own machine | counts | no | counts, for your own release |
+| A teammate's machine | counts | no | no |
+| A deployed environment (dev, qa, uat) | only the runner's | only the runner's | only the runner's |
+
+**A verdict and a run report are two things.** A verdict says one test file passed or failed at one key, and it decides reuse, the gates and the stamps. A run report is the whole run as data, and it only records (`RULE.SUPPORT.APPS.334` · MUST · skill:spn-apps/implement). Where a page says what a test proved, it says verdict, or ran and reused.
 
 ## After a run: stamp the rows
 
@@ -254,7 +291,7 @@ The one exception is the release that adds a kind: the installed tool does not k
 ```bash
 spn-devex behaviours stamp check <run> .        # what it would change
 spn-devex behaviours stamp write <run> .        # Status and Updated at, from that run
-spn-devex behaviours coverage show . --json     # the tests report's measurement
+spn-devex behaviours coverage show . --json     # the Progress report's measurement
 ```
 
 The writer reads only the run you name, `<run>.json` and every `<run>.<phase>.json` in every node, and refuses a stamp that names none, listing the newest runs it found. It writes a row only where its status changed, and `Updated at` as `<time> · <run>`, so a row names the run that moved it. It stamps a row only from a result at the row's own `Tier`, never writes over `MANUAL`, and leaves a row the run did not mention alone unless `--reach repository` says the run is the whole of its tiers. It reads a register by its headings, so an eight-, nine- or ten-cell row is stamped alike. A repository's one root journey run is read wherever it wrote its file, so the rows of every web application it drove are stamped from it (`RULE.SUPPORT.APPS.135` · MUST · skill:spn-apps/implement). The run's name in `Updated at` is a label: it tells a reader which run last moved the row's status, and when. A run file is temporary output, so nothing requires it to be kept and you may delete it at any time. Nothing checks a row against its run file after the stamp. The coverage measurement and the reports read the stamped rows only, and open no run file. A stack's plugin adds what knows the stack — where a case lives, for the join.
@@ -289,6 +326,8 @@ Fix each one, run that tier again, and then write the report. Anything the run c
 <!-- Generated by the plugins build from `spn-devex/src/refs/rules.json`. Change the book, never these lines. -->
 
 - **Behaviors are written as tables of `«Persona» can «behavior»` rows, each with an id, and every `✅` row cites at least one test** (`RULE.DEVEX.FUNCTION.008` · MUST · skill:spn-devex/test)
-- **One repository's test calls run one after another, never in parallel Bash calls, and each output is read for the run file it names** (`RULE.DEVEX.FUNCTION.082` · MUST · skill:spn-devex/test)
-- **A run keeps a verdict for each test file, keyed by the files that file loaded, and runs again only the files whose loaded files changed** (`RULE.DEVEX.FUNCTION.124` · MUST · skill:spn-devex/test)
+- **One proving command runs against a repository at a time, and the packages inside it run in parallel within the machine's budget** (`RULE.DEVEX.FUNCTION.082` · MUST · skill:spn-devex/test)
+- **A run keeps a verdict for each test file, keyed by the files that file loaded, and runs again only the files whose key has no verdict** (`RULE.DEVEX.FUNCTION.124` · MUST · skill:spn-devex/test)
+- **`repo prove` is the one proving command of every world, and it conducts what exists and keeps no result of its own** (`RULE.DEVEX.UTILS.542` · MUST · skill:spn-devex/test)
+- **For tests, the contract, the stack's toolchain, spnutils and the plugins each have one job, and none does another's** (`RULE.DEVEX.UTILS.543` · MUST · skill:spn-devex/test)
 - **While a re-check or a sweep runs against a served API, nothing that API imports is edited** (`RULE.DEVEX.WORKSPACE.447` · MUST · skill:spn-devex/test)

@@ -100,6 +100,7 @@
 - **A language's samples show none of the gaps of a thin page** (`RULE.SUPPORT.SURFACE.649` · MUST · skill:spn-surface/language)
 - **A part is typed as `{ source, why, values, kinds }`, and a category's part holds its kinds as `isPickAll`, `pick`, `customize`, `add` and `notUsed`** (`RULE.SUPPORT.SURFACE.664` · MUST · skill:spn-surface/language)
 - **What a language leaves open is three typed gaps, and a reference is read into notes for each part** (`RULE.SUPPORT.SURFACE.665` · MUST · skill:spn-surface/language)
+- **A page kind states its sections, and a data section joins them: it names the known dataset it reads and draws what that dataset's typed reader returns** (`RULE.SUPPORT.SURFACE.711` · MUST · skill:spn-surface/language)
 
 Read this before a page of a site or an app is drawn, and while a partner's design language is being made. 
 

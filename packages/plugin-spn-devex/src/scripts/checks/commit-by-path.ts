@@ -18,6 +18,7 @@
 //   called by: events/pretooluse.ts, on a Bash call
 
 import { execFileSync } from "node:child_process";
+import { resolve } from "node:path";
 import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
 
 /** A `git` word and the subcommand that follows it, past the options git takes before it. */
@@ -116,6 +117,27 @@ function namesEveryDeletion(command: string, cwd: string): boolean {
   return deleted.every((path) => words.has(path));
 }
 
+const IN_SPNDEVEX = /(?:^|[\s"'\\/])\.spndevex(?:[\s"'\\/]|$)/;
+
+/**
+ * Whether a push or remote add runs inside `.spndevex`, judged by the folder the command runs in: the session's folder moved by each `cd` before it,
+ * and a `git -C <folder>` on the command itself. The folder the session started in does not decide: a helper started from the workstream notes
+ * pushes from a repository worktree. A `-C` folder in quotes cannot be read from the parts, so the words of the whole command decide there.
+ */
+function remoteOutInSpndevex(parts: string[], command: string, cwd: string): boolean {
+  let dir = cwd || process.cwd();
+  for (const part of parts) {
+    const cd = /^(?:\w+=\S*\s+)*cd\s+(\S+)/.exec(part);
+    if (cd && cd[1] !== '""') { dir = resolve(dir, cd[1]); continue; }
+    if (!REMOTE_OUT.test(part)) continue;
+    const named = /\bgit\s+-C\s+(?:"([^"]*)"|'([^']*)'|(\S+))/.exec(part);
+    const given = named ? (named[3] ?? "") : "";
+    if (named && !given) { if (IN_SPNDEVEX.test(command)) return true; continue; }
+    if (IN_SPNDEVEX.test(given ? resolve(dir, given) : dir)) return true;
+  }
+  return false;
+}
+
 /** The refusal for a command, or null. */
 export function refusal(command: string, cwd: string): string | null {
   const parts = partsOf(command);
@@ -126,7 +148,7 @@ export function refusal(command: string, cwd: string): string | null {
   const commits = parts.map((part) => COMMIT.exec(part)).filter((found): found is RegExpExecArray => found !== null);
   if (commits.some((found) => !commitNamesPaths(found[1])) && !namesEveryDeletion(command, cwd))
     return "A `git commit` with no path commits whatever is staged, and a peer window may have staged it. Name your files on the commit itself: `git commit -m \"…\" -- <path> …` (RULE.DEVEX.WORKSPACE.314).";
-  if (parts.some((part) => REMOTE_OUT.test(part)) && /(?:^|[\s"'\\/])\.spndevex(?:[\s"'\\/]|$)/.test(`${cwd} ${command}`))
+  if (remoteOutInSpndevex(parts, command, cwd))
     return "`.spndevex` is local git: commit there by path, and never add a remote to it or push it (RULE.DEVEX.WORKSPACE.213).";
   return null;
 }

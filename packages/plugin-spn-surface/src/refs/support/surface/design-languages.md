@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md",
-      "seen": "c6625f31"
+      "seen": "a6284541"
     }
   ]
 }
@@ -40,7 +40,7 @@ A design language is described for each surface category it states, in the same 
 | --- | --- |
 | **Shared** | Brand, how the brand is used: its marks and where they stand, never a colour; Drawing, the scale, the line weights and how blocks meet; Motion, speed and easing; Voice, how the product speaks |
 | **Layouts** | The layouts the category takes from the catalogue, and the room a page gets: how much a section says, how long its lines run, and how much room a section takes above and below. Tablet and phone |
-| **Pages** | The page kinds it picks, customises or adds, and for each kind of a site its sections in order, or for each kind of an app its arrangement of units |
+| **Pages** | The page kinds it picks, customises or adds, and for each kind of a site its sections in order, each written or data, or for each kind of an app its arrangement of units |
 | **Containers** | The container kinds it picks, customises or adds, and how a section is built: its ground, its two layers and its scene. The form of each kind: the hero beside a product screen or over a backdrop, the proof beside its points or under them |
 | **Widgets** | The units inside a container, its cards, items and buttons, and their states and alignment |
 | **Media** | How a product screen is framed, how a diagram is drawn with its node, line and accent, how photos and illustrations meet the ground, what stands behind a picture, and where media go and at what size |
@@ -103,7 +103,7 @@ Before a medium is made, pick the step from its placement and read the language'
 
 ## How a page is built from it — 🔮
 
-The page of a site is the hero and then a run of sections, in the order of the reader's questions, from the sections its page kind lists (`site-patterns.md`).
+The page of a site is the hero and then a run of sections, in the order of the reader's questions, from the sections its page kind lists (`site-patterns.md`). **A page kind states its sections, and a data section names the known dataset it reads and draws what that dataset's typed reader returns** (`RULE.SUPPORT.SURFACE.711` · MUST · skill:spn-surface/language): a written section is words and blocks a writer chose, and a kind whose sections are all data has no Markdown and no template, as an Insights site's report and dashboard pages show.
 
 - **Each section takes one emphasis and never two** (`RULE.SUPPORT.SURFACE.438` · GUIDE): the page's ground, its own fill where the kind of reading changes, the emphasis band of the hero or the closing call, or the one highlight. `site-patterns.md` gives the tests, as the container kinds' what-holds-across states.
 - **A section holds one feature, or several of one claim.** The page sets them side by side or one under another with layout classes, spaced by the section's own gap; the section itself does not change.

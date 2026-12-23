@@ -13,11 +13,11 @@
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "e0628946"
+      "seen": "ff935d81"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "seen": "121b1070"
+      "seen": "01a7c49d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -27,7 +27,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "A step row says where, what work, and how",
-      "seen": "d78cf1f9"
+      "seen": "0a1a369e"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -37,7 +37,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "section": "An order is one delegated execution, and every order follows the same rules",
-      "seen": "c46137ef"
+      "seen": "85c801c8"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -61,7 +61,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "5db4a0fd"
+      "seen": "d3f6a3d7"
     }
   ]
 }
@@ -330,7 +330,7 @@ The map is workspace state and never a rule. It is rebuilt from these files on e
 | `APPS` | baseline, book, pins, then the stack's layers in dependency order, then server tests, web tests, the commit, the full run and the release. Where its book holds design-system units, the library's draw runs beside the code passes and its publish beside the release |
 | `INFRA` | book, pins, then estate nodes in the order they name each other (`SUPPORT`, `MODULE`, `ORGANIZATION`, `PLATFORM`), then their tests, the commit, validate and the test tiers once, and the release. A cloud apply only on the developer's approval |
 
-**The devex plugin stays stack-agnostic: it asks the plugin that serves each repository's world for that world's passes** (`RULE.DEVEX.WORKSPACE.509` · MUST · skill:spn-devex/execute). A new stack brings its own passes and the plan needs no change. A pass with no entries in a go does not run. A step runs in the pass whose layer it builds: a validator or a barrel right after its source, and codegen as the client pass. A pass splits into parts by files that do not overlap, so its parts still run side by side.
+**The devex plugin stays stack-agnostic: it asks the plugin that serves each repository's world for that world's passes** (`RULE.DEVEX.WORKSPACE.509` · MUST · skill:spn-devex/execute). A new stack brings its own passes and the plan needs no change. Every world declares its passes, the repositories of the book, the workspace and devex included, and a passes list that is empty is a finding, because the one proving command has nothing to conduct there. A pass with no entries in a go does not run. A step runs in the pass whose layer it builds: a validator or a barrel right after its source, and codegen as the client pass. A pass splits into parts by files that do not overlap, so its parts still run side by side.
 
 **The go's scope runs as one set of passes, derived by `workstream go write` from the scope's sheets and the measured times** (`RULE.DEVEX.WORKSPACE.455` · MUST · skill:spn-devex/execute). The scope is every arc the go covers, and each of them has its preview filled and its sheet whole. The command groups the entries by repository, in the map's order, and then by pass. Each pass splits into parts, and a part is what one helper carries out. Parts in the same pass run side by side, because no two of them touch the same file.
 
@@ -378,7 +378,7 @@ Refused: orders/code-plugins.md names no go, and 036's go has a plan.
 A helper is briefed from a part: run `workstream go show 036/N004` and launch the part's own brief.
 ```
 
-**A whole suite runs only in a baseline run, a full run or a proof run of the plan** (`RULE.DEVEX.WORKSPACE.458` · MUST · check:test-run). A part runs no test. A full run keeps the runner's reuse, so a tier whose exact inputs a past green verdict covers stands in and says so (`RULE.SUPPORT.APPS.228` · MUST · skill:spn-apps/implement), and only what changed runs; `--no-reuse` is passed only for one package whose verdict there is a reason to distrust, never for a whole full run. `workstream go start` marks a baseline or full run as running, and only then does the test-run check let the whole suite run:
+**A whole suite is asked for only in a baseline run, a full run or a proof run of the plan** (`RULE.DEVEX.WORKSPACE.458` · MUST · check:test-run). A part runs no test. A full run is the one command, `spnutils repo prove`, and it keeps reuse by key, so a file whose exact key a verdict covers stands in and says so (`RULE.SUPPORT.APPS.228` · MUST · skill:spn-apps/implement), and only what changed runs; reuse is switched off only for one package whose verdict there is a reason to distrust, never for a whole full run, because the cold run (`repo prove --cold`) is what checks the keys. `workstream go start` marks a baseline or full run as running, and only then does the test-run check let the whole suite run:
 
 ```text
 Refused: `node packages/plugin-spn-devex/tests/run.mjs` runs the whole suite, and no full run of 036's go is running.
@@ -1138,7 +1138,7 @@ comes back on its event, and wrong or unneeded work has none. `workstream row di
 the words and the row's *What*. Discarded is no state, so no page shows it and the close never sees it.
 Only a waiting, ready or deferred row goes. A row running, stopped, landed or carried is refused, and so
 is a row with rows under it or a row another row waits on, until those are discarded or rewritten. The
-page moves only where the arc's goal or repositories moved with it, and then only its written *Why* and *What* are owed (`RULE.DEVEX.WORKSPACE.698`).
+page moves only where the arc's goal or repositories moved with it, and then only its written *Why* and *What* are owed (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check).
 
 **A row with rows under it takes its state from them**, and never has one written. **A row that waits
 on a card names it in `blockedBy`** (`q<n>`): it is not ready while the card is open, nobody picks it
@@ -1249,7 +1249,7 @@ command, and it does not list processes with `pgrep -f` or `ps -f`, since both p
 **A comment states what is true now.** It never says *moved from*, *used to* or *was*. The history
 lives in the arc's Log and in the commit.
 
-**The report is at most 15 lines, and the hand-back at most 8** (`RULE.DEVEX.WORKSPACE.211` · MUST · short).
+**The report is at most 15 lines, and the hand-back at most 8** (`RULE.DEVEX.WORKSPACE.713` · MUST · short).
 An order's report is saved beside the order as `orders/<row>.report.md`, its front matter first —
 `row`, `outcome` (`landed` · `stopped` · `needs-you`), `proof`, `commits`, `followUps`, `cost` — so
 `workstream report write <workstream> <report>` folds it into the arc's rows. It says:
@@ -1285,36 +1285,18 @@ MUST.** The order names the ids its change must prove. A part runs no test, so r
 when a selection matches no case. A count of a whole tier is not acceptance either, because only a
 whole run can meet it. Report an id the full run does not name in these words: *nothing proves this*.
 
-**A whole tier runs before a commit, in an arc's `PROOF` row, before a release, or in one of five
-named cases** (`RULE.DEVEX.WORKSPACE.245` · GUIDE). Before a commit, each tier a change touches runs whole
-for the node it touched, once per batch: commit a batch of orders as one commit, so the commit gate's
-run happens once for the batch and not once per order (`RULE.DEVEX.WORKSPACE.281` · MUST · check:push-tiers). That push is refused when no
-whole, green run covers exactly the tree at the pushed commit, or when a changed file is not formatted. Before a release, the full pass is a named step: run the owed tiers of
-the nodes the release publishes, whole and once, with the services up, and ask for the release go only
-after it. The release command runs every tier it can run by itself and releases every library, a
-generated client among them; it does not run a client's contract tier, which calls a running
-service, and it names that tier as not run. Outside a release, a commit and an arc's `PROOF` row, run
-a whole tier only when one of these holds:
-
-- what the changed package publishes changed, and nodes outside the order import it;
-- a test configuration, a global setup or a runner file changed;
-- a spec or a source file was renamed, moved or deleted;
-- the version of a dependency moved;
-- the developer asks.
+**A whole tier is a state, and no run is made to reach it** (`RULE.DEVEX.WORKSPACE.245` · MUST · skill:spn-devex/execute). A tier is whole when every file it owes has a verdict for its exact key, and `spnutils repo prove` runs the files that lack one and reuses the others, so a whole tier costs what changed. It is asked for at a push, at a pull request, at an arc's final re-check, at the dry run and at the release, each of which asks the same question of the same store. A run narrowed by id, by files or by case names proves only the files it ran, and never counts as proof of a tier. Before a push, each node the commits touch must have a verdict for every offline file it owes, at the tree being pushed: commit a batch of orders as one commit, so the question is asked once for the batch and not once per order (`RULE.DEVEX.WORKSPACE.281` · MUST · check:push-tiers). The push gate asks `spnutils repo prove --plan` against the base, refuses the push while the plan has files to run, names them, and names the command that proves them; it refuses too when a changed file is not formatted. The five cases that once forced a whole run, a changed test configuration or runner file, a renamed, moved or deleted file, a moved dependency and a changed export of a package other nodes import, now change the key of every file they reach, so those files run on their own. Two remain: the cold run (`repo prove --cold`), and the developer's word. Before a release, the dry run asks the release's question first: it runs the owed files that have no verdict, with the services up, and the release go is asked for only after it is whole.
 
 A failure that points outside the touched area is your judgement: say what you saw, and say that the
 choice was yours. A flake stays a finding until it is proven environmental.
 
-**An arc's `PROOF` row is its one final re-check, and the heavy checks run there, once — MUST.** Once
-every other row has landed, it runs again, on clean trees, what the arc's rows touched, as its repository's proof part of the go, after the releases. The whole tiers
-of each touched node, the browser walks and the look run in this row, once for the arc, and in no order
-before it. **Show the developer the look of each batch as soon as it lands**, not only at the close.
+**An arc's `PROOF` row is its one final re-check, and the heavy checks run there, once** (`RULE.DEVEX.WORKSPACE.714` · MUST · skill:spn-devex/execute). Once every other row has landed, it asks again, on clean trees, that what the arc's rows touched is proven, as its repository's proof part of the go, after the releases. Every owed tier of each node the arc touched is asked for as a whole through the one command, which runs only the files that lack a verdict for their key, and the browser walks and the look run in this row, once for the arc, and in no order before it. **Show the developer the look of each batch as soon as it lands**, not only at the close.
 
 **An order takes no baseline of its own where a run on the same commit exists — MUST.** The arc's
 `facts.jsonl` holds what each gate printed at the pin, and the *Before* number comes from there, named
 by the fact's id. Where
 no run on that commit exists, run the gate once before you change anything. **Run the gates once, at
-the end of each step.** Inside a step, run only the specs of what you touched.
+the end of each step.** Inside a step, run only the files of what you touched (`RULE.DEVEX.WORKSPACE.712` · MUST · skill:spn-devex/execute): `spnutils repo prove --node <package> --tier <tier>`, and the write loop already runs the tests of each file you write.
 
 **An agent launches no child agent — MUST.** A child can go on writing after its parent has reported,
 so the coordinator reads a tree that is still moving. Every order says so under *Never*.
@@ -1652,9 +1634,9 @@ colour appears only when the arc's steps work out `LANDED`.
 
 **A part that moves never puts the approach page behind** (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check). The
 page's *Plan*, *How* and *Deferred* are drawn from the arcs' and the suggestions' records, so a part proposed,
-re-goaled or widened to a new repository changes them with no edit, and no stamp is kept on a *Plan* row. A workstream has four pages, each in three zones and written for a developer (`RULE.DEVEX.WORKSPACE.694`, `RULE.DEVEX.WORKSPACE.697`): the approach, the ideate part, each build part and the follow-ups part. Only what
+re-goaled or widened to a new repository changes them with no edit, and no stamp is kept on a *Plan* row. A workstream has four pages, each in three zones and written for a developer (`RULE.DEVEX.WORKSPACE.694` · MUST · check:doc-check) and (`RULE.DEVEX.WORKSPACE.697` · MUST · skill:spn-devex/build): the approach, the ideate part, each build part and the follow-ups part. Only what
 judgement writes, *Why* and *What*, is the agent's to keep true, and a part's domains are its content headings: the
-approach's domains are their union (`RULE.DEVEX.WORKSPACE.696`). `workstream state check` fails an arc with no preview
+approach's domains are their union (`RULE.DEVEX.WORKSPACE.696` · MUST · check:artifact-workstream-outline.spec.ts). `workstream state check` fails an arc with no preview
 and an arc whose own *Plan* row does not link it, and the Stop hook refuses to end a turn on it. A `What` or `How` subsection that has a preview ends in a *Read the
 preview →* line. The subsection says the decision in two or three sentences, and the preview holds
 the detail. The page never states a preview's tables, trees or lists a second time, and one section

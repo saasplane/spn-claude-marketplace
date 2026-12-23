@@ -1,14 +1,17 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation RULE.DEVEX.WORKSPACE.281 — a check refuses an agent's push when no whole, green run covers exactly the tree it pushes.
+// RESTATES: spn-foundation RULE.DEVEX.WORKSPACE.281 and RULE.DEVEX.UTILS.542 — a check refuses an agent's push when an owed test file at the pushed tree has no verdict.
 //
-// Refuses a `git push` that carries changes to a node whose offline tiers have no whole, green run, stamped by
-// spnutils, on the tree at HEAD, or that carries a changed file of a TypeScript node the repository's own pinned
-// Prettier would reformat. What a push carries is the nodes of `origin/<base>..HEAD`, where `<base>` is
-// `develop` unless the branch's git config records another (`branch.<name>.spnBase`). It reads files and runs git only.
+// Refuses a `git push` that carries changes to a node whose owed test files have no verdict at HEAD, or that carries a
+// changed file of a TypeScript node the repository's own pinned Prettier would reformat. WHAT HAS A VERDICT IS
+// `spnutils repo prove`'S ANSWER, never this check's own: it runs `repo prove --plan` against the base, and the push
+// passes only when the plan has no file to run. A repository whose world has no `repo prove` yet (an estate node, or an
+// installed spnutils without the command) keeps the older question: a whole, green run stamped by spnutils on the tree at
+// HEAD, and the refusal says so. What a push carries is the nodes of `origin/<base>..HEAD`, where `<base>` is `develop`
+// unless the branch's git config records another (`branch.<name>.spnBase`). It reads files and runs git and `spnutils` only.
 
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { emit, read, readPayload, runAlone, workspaceRoot, type Payload, type Verdict } from "../lib/payload.ts";
 import { arcIdsOf, readArc, readSheet, workstreamsOf } from "../lib/workstream.ts";
@@ -175,7 +178,7 @@ export function nodeKindOf(folder: string): { manifest: string; kind: string } |
  * manifest inside another node's `tests/` folder is a fixture that node's cases read, never a node, so its files
  * count toward the node whose tests hold it.
  */
-function nodeOf(top: string, path: string): { folder: string; manifest: string } | null {
+export function nodeOf(top: string, path: string): { folder: string; manifest: string } | null {
   const found: { folder: string; manifest: string }[] = [];
   let folder = dirname(join(top, path));
   for (;;) {
@@ -259,7 +262,7 @@ function refusalOf(runFile: string, tier: Tier, content: string, hasCase: boolea
 }
 
 /** The stack the repository's `sprepo.json` claims, or null. */
-function stackOf(top: string): string | null {
+export function stackOf(top: string): string | null {
   try { return JSON.parse(read(join(top, "sprepo.json"))).config?.stack ?? null; } catch { return null; }
 }
 
@@ -344,6 +347,48 @@ function fullRunOf(top: string): string | null {
   return null;
 }
 
+/** One row of the plan `repo prove --plan` prints: a package and tier, and what would happen to it. */
+export type PlanRow = { project: string; tier: string; would: string; ran: number; reused: number };
+
+/**
+ * The rows of the table `repo prove` prints (`--plan` heads its third column `would`, a run `result`), read by the column offsets of its header line, or null where no
+ * header is found. The table is padded to its widest cell, so a cell never moves from its header's offset. The lines
+ * before the header (`· plan …`, `· starts first: …`) and any after the table (a line that starts with `·`) are not rows.
+ */
+export function readPlanRows(text: string): PlanRow[] | null {
+  const lines = text.split("\n");
+  const at = lines.findIndex((line) => /^package\s+tier\s+(?:would|result)\s+ran\s+reused\b/.test(line));
+  if (at < 0) return null;
+  const head = lines[at];
+  const tier = head.indexOf("tier"), would = head.search(/\b(?:would|result)\b/), ran = head.indexOf("ran", would), reused = head.indexOf("reused", ran);
+  const rows: PlanRow[] = [];
+  for (const line of lines.slice(at + 2)) {
+    if (!line.trim() || line.startsWith("·")) break;
+    rows.push({
+      project: line.slice(0, tier).trim(), tier: line.slice(tier, would).trim(), would: line.slice(would, ran).trim(),
+      ran: Number(line.slice(ran, reused).trim()) || 0, reused: Number(line.slice(reused, reused + 8).trim().split(/\s+/)[0]) || 0,
+    });
+  }
+  return rows;
+}
+
+/** What asking `repo prove --plan` came to: its rows, that the command is not there, or why it could not answer. */
+export type Planned = { rows: PlanRow[] } | { absent: true } | { failed: string };
+
+/** Asks `spnutils repo prove --plan` against a base, from the repository's top. It runs nothing and writes no verdict. */
+export function askPlan(top: string, base: string): Planned {
+  const ran = spawnSync("spnutils", ["repo", "prove", "--plan", "--base", base], { cwd: top, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 120_000 });
+  // No `spnutils` at all, or one whose `repo` has no `prove`: the world has no `repo prove` yet.
+  if (ran.error && (ran.error as NodeJS.ErrnoException).code === "ENOENT") return { absent: true };
+  const said = `${ran.stdout ?? ""}\n${ran.stderr ?? ""}`;
+  if (ran.status !== 0) {
+    if (/unknown command|too many arguments|unknown option/i.test(said)) return { absent: true };
+    return { failed: said.split("\n").map((line) => line.trim()).find((line) => line && !line.startsWith("·")) ?? `exit ${ran.status ?? "unknown"}` };
+  }
+  const rows = readPlanRows(ran.stdout ?? "");
+  return rows ? { rows } : { failed: "its table could not be read" };
+}
+
 /** One finding: a node, a tier and why no run covers it. */
 type Gap = { folder: string; manifest: string; tier: Tier; reason: string };
 
@@ -353,6 +398,14 @@ export function checkPushTiers(payload: Payload): Verdict {
   const gaps: Gap[] = [];
   const warnings: string[] = [];
   const proved: string[] = [];
+    const notes: string[] = [];
+  const toRun: string[] = [];
+  // UNTIL THE SPEED WORK KEYS EVERY FILE, THE GATE ASKS FOR THE TIERS OF WHAT THE PUSH SHIPS (the developer, 12-23: "this is only till we have speed things in place"):
+  // a plan row counts only for a package the push changes, in a tier the push touches there. A package the plan reaches only through what it depends on is not asked for.
+  const shipped = new Map<string, Set<string>>();
+  let proveCommand = "";
+  let fallback = false;
+  let absent = false;
   let fullRun: string | null = null;
   const unformatted: string[] = [];
   let prettierMissing = false;
@@ -374,17 +427,44 @@ export function checkPushTiers(payload: Payload): Verdict {
       for (const tier of tiersTouched(inside, owed)) entry.tiers.add(tier);
       touched.set(node.folder, entry);
     }
+    // The apps nodes of a TypeScript repository are asked of `repo prove`; every other node keeps the stamps' question.
+    const proving = stackOf(carried.top) === "TS";
+    const forPlan: { folder: string; manifest: string; tiers: Set<Tier> }[] = [];
+    const byStamps = (folder: string, manifest: string, tiers: Set<Tier>): void => {
+      const blobs = carried!.blobsUnder(folder);
+      const content = contentHash(blobs, folder);
+      for (const tier of TIERS.filter((one) => tiers.has(one as Tier)) as Tier[]) {
+        const proof = proofOf(carried!.top, folder, tier, content, carriesCase(blobs, folder, tier));
+        if (!proof.ok) { gaps.push({ folder, manifest, tier, reason: proof.reason }); repo = basename(carried!.top); fullRun = fullRunOf(carried!.top); }
+        else if (proof.warning) warnings.push(`- \`${folder}\` ${proof.warning}.`);
+      }
+    };
     for (const [folder, { manifest, tiers }] of touched) {
       if (!tiers.size) continue;
       const later = provedLater(carried.top, folder, carried.changed);
       if (later) { proved.push(`- \`${folder}\`: proved by ${later}, as the landing gate reads it.`); continue; }
-      const blobs = carried.blobsUnder(folder);
-      const content = contentHash(blobs, folder);
-      for (const tier of TIERS.filter((one) => tiers.has(one as Tier)) as Tier[]) {
-        const proof = proofOf(carried.top, folder, tier, content, carriesCase(blobs, folder, tier));
-        if (!proof.ok) { gaps.push({ folder, manifest, tier, reason: proof.reason }); repo = basename(carried.top); fullRun = fullRunOf(carried.top); }
-        else if (proof.warning) warnings.push(`- \`${folder}\` ${proof.warning}.`);
-      }
+      if (proving && manifest === "spkind.json") forPlan.push({ folder, manifest, tiers });
+      else { fallback = fallback || manifest === "spinfrapkg.json"; byStamps(folder, manifest, tiers); }
+    }
+    if (!forPlan.length) continue;
+    for (const one of forPlan) {
+      const names = new Set<string>([basename(one.folder === "." ? carried.top : one.folder)]);
+      try { const pkg = JSON.parse(readFileSync(join(carried.top, one.folder, "package.json"), "utf8")) as { name?: string }; if (pkg.name) names.add(pkg.name); } catch { /* a node with no package.json is named by its folder */ }
+      for (const name of names) shipped.set(name, new Set([...(shipped.get(name) ?? []), ...one.tiers]));
+    }
+    const base = pushBase(carried.top);
+    const planned = askPlan(carried.top, base);
+    if ("absent" in planned) {
+      fallback = true;
+      absent = true;
+      for (const one of forPlan) byStamps(one.folder, one.manifest, one.tiers);
+    } else if ("failed" in planned) {
+      notes.push(`This push could not ask \`spnutils repo prove --plan\` (${planned.failed}), so it is allowed; prove the change with \`spnutils repo prove\` before it lands.`);
+    } else {
+      repo = basename(carried.top);
+      proveCommand = `spnutils repo prove --base ${base}`;
+      for (const row of planned.rows)
+        if (row.would === "run" && shipped.get(row.project)?.has(row.tier)) toRun.push(`- \`${row.project}\`, ${row.tier}: ${row.ran} ${row.ran === 1 ? "file would run" : "files would run"}.`);
     }
   }
   const refusals: string[] = [];
@@ -400,13 +480,25 @@ export function checkPushTiers(payload: Payload): Verdict {
       `${unformatted.map((file) => `- \`${file}\``).join("\n")}\n` +
       `Run \`pnpm exec prettier --write ${quoted.join(" ")}\`, commit the result, then push again.`);
   }
+  if (toRun.length) {
+    refusals.push(
+      `Denied: this push carries changes to packages whose owed test files have no verdict at HEAD, and \`spnutils repo prove --plan\` would run them ` +
+      `(RULE.DEVEX.WORKSPACE.281, RULE.DEVEX.UTILS.542).\n${toRun.join("\n")}\n` +
+      `Run \`${proveCommand}\` from \`${repo}\`, which runs only those files and keeps a verdict for each that passes, then push again. ` +
+      `A verdict counts for its key alone: a file another window left in the package, or a test that read a changed file, changes the key.`);
+  }
+  const fellBack = fallback
+    ? "This repository's world has no `repo prove` yet for its estate nodes, or the installed spnutils lacks the command, so those nodes keep the older check: a whole, green run stamped on the tree at HEAD."
+    : "";
   if (!gaps.length) {
     if (refusals.length) return { deny: refusals.join("\n\n") };
-    const notes = [
+    const said = [
+      ...notes,
+      ...(absent ? [fellBack] : []),
       ...(warnings.length ? [`This push carries nodes that owe a tier and carry no case of it yet; a whole run on this tree stands in, and proof is still to write (RULE.SUPPORT.APPS.114).\n${warnings.join("\n")}`] : []),
       ...(proved.length ? [`This push carries nodes whose changed rows a later arc proves.\n${proved.join("\n")}`] : []),
     ];
-    return notes.length ? { note: notes.join("\n\n") } : null;
+    return said.length ? { note: said.join("\n\n") } : null;
   }
   const lines: string[] = [];
   const infraDone = new Set<string>();
@@ -425,6 +517,7 @@ export function checkPushTiers(payload: Payload): Verdict {
     deny: [
       `Denied: this push carries changes to a node whose offline tiers have no whole, green run on the tree at HEAD ` +
       `(RULE.DEVEX.WORKSPACE.281).\n${lines.join("\n")}\n` +
+      (fellBack ? `${fellBack}\n` : "") +
       (fullRun
         ? `Run the go's full run: \`${fullRun}\`, whose stamped runs on this tree prove every node named above. A run `
         : `Run each command from \`${repo}\`, then push again. A run `) +

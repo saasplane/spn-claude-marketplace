@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-      "seen": "5ded06a0"
+      "seen": "a33129ff"
     }
   ]
 }
@@ -136,17 +136,17 @@ Every repository carries three files that make its delivery path evidence: what 
 
 ### Where each check runs
 
-A check runs at the first step that can run it and at no later one.
+A check is answered at the first step that can answer it, and every later step reads that answer from the verdict store and runs only what has no verdict, so a change pays for each test file once. The store has three places, and a release counts only verdicts it may: never a teammate's, and never while a key fault is open.
 
 | Step | What runs | Who runs it |
 | --- | --- | --- |
 | Commit | the typecheck and lint of the projects the change touches; a commit on a permanent branch is refused | the repository's own commit hook, and the agent's hook for the refusal |
-| Push | the offline test tiers of each node the pushed commits touch, on the tree at the pushed commit; and for a TypeScript node, every added or modified file Prettier handles passes the repository's own `prettier --check`; the check never writes, and a refusal names the file and the command that formats it | the agent's hook on its own push |
+| Push | a verdict for the key of every file of the offline test tiers of each node the pushed commits touch, on the tree at the pushed commit, asked of `spnutils repo prove --plan`; and for a TypeScript node, every added or modified file Prettier handles passes the repository's own `prettier --check`; the check never writes, and a refusal names the file and the command that formats it | the agent's hook on its own push |
 | Pull request into `develop` | every required check of the repository's world, on a clean runner | GitHub Actions |
 | Pull request from a `hotfix/*` back into its source branch | every required check of the world, on a clean runner, against the code that is running | GitHub Actions |
 | Back-merge pull request into `develop` | develop's checks | GitHub Actions |
 | Promotion | nothing; the pull request's head already passed its checks on `develop` | `spnutils repo promote` |
-| Release | the clean tree, the tree at `origin/main` and the release gate's full pass | the release command |
+| Release | the clean tree, the tree at `origin/main`, and the verdict for the shipped key of every owed file: those that exist are reused and the rest run, and the tag records each tier's key, its run and whether it ran or was reused | the release command |
 
 **Which runners carry those checks depends on the repository** (RULE.DEVEX.FUNCTION.104). A platform's application repository runs every workflow job on the build runner pool the platform layer stands in the platform's control account, so its checks spend none of the host's included minutes. Every other repository runs on the host's own runners, and the organization's Actions budget for paid minutes is zero, so a check that would bill stops instead.
 

@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/03-structure.md",
-      "seen": "5994afce"
+      "seen": "a826ce5e"
     }
   ]
 }
@@ -191,7 +191,7 @@ apps/<app>-ts/src/
 | `APP_SERVER` · `APP_WEB` | the app folder, so a path begins `src/` | the bootstrap files at the top of `src/` · each module under `src/modules/`, read by its own kind's seats. Naming the module folder whole declares its whole tree |
 | `APP_UTILITY` | the app folder | each file under `src/app/services/` and `src/contract/states/` · each feature folder under `src/app/support/` · each transport folder under `src/entry/` · the bootstrap files at the top of `src/` |
 
-**A file row always declares that file. A row naming `src/` or a layer folder, such as `src/app/services/` or `src/ui/components/`, declares nothing**, and the coverage report names it. **Generated code is never a seat**: a `generated/` or `validators/` folder, and a package's generated root barrel. A private folder directly under `src/`, such as a vendored `_shadcn/`, is a seat of its own.
+**A file row always declares that file. A row naming `src/` or a layer folder, such as `src/app/services/` or `src/ui/components/`, declares nothing**, and the Progress report names it. **Generated code is never a seat**: a `generated/` or `validators/` folder, and a package's generated root barrel. A private folder directly under `src/`, such as a vendored `_shadcn/`, is a seat of its own.
 
 ## Where new code goes
 
@@ -211,7 +211,7 @@ apps/<app>-ts/src/
 
 | Pass | What it holds | Its proof |
 | --- | --- | --- |
-| 0 Baseline | the repository's full suite on the base, once, recording what already fails | its own run |
+| 0 Baseline | the repository's owed tiers on the base through the one proving command, once, recording what already fails | its own run |
 | 1 Book | the repository's own docs entries | the docs checks the hooks demand |
 | 2 Pins | every pin an upstream release moves; it sits right before the first pass that reads the upstream change | `pnpm install --frozen-lockfile` |
 | 3 Universal | `TOOLCHAIN`, `SUPPORT_UNIVERSAL` and `CONTRACT` | type-check |
@@ -221,7 +221,7 @@ apps/<app>-ts/src/
 | 7 Server tests | unit, integration, and the clients' contract specs | type-check |
 | 8 Web tests | unit, component, and a journey for each new page, tab, section and sheet | type-check, then each new case's red first |
 | 9 Commit | one commit per repository | none |
-| 10 Full run | a clean reset, then every tier once; a red case is fixed and rerun on only what its fix reaches | the run |
+| 10 Full run | a clean reset, then every owed tier once through the one proving command, which runs only the files with no verdict for their key; a red case is fixed and rerun on only what its fix reaches | the run |
 | 11 Release | files generated from the run, then the repository's release | the release's own gate |
 
 The plan reads the same passes from the declaration below, by its header names (U23): each row's `Holds` names the kinds or the

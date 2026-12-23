@@ -115,7 +115,7 @@ export function readTemplates(dir: string | null = templatesDir()): Template[] {
 export function kindOf(siteType: string | null, head: string): string | null {
   const byHead: Record<string, string | null> = {
     CUSTOM: "COMMON_CUSTOM", TOPIC: siteType ? `${siteType}_TOPIC` : null, POST: "BLOG_TOPIC", RELEASE: "CHANGELOG_TOPIC",
-    REPORT: "REPORTS_REPORT", DASHBOARD: "REPORTS_DASHBOARD", APPROACH: "WORKSTREAMS_WORKSTREAM", ARC: "WORKSTREAMS_ARC",
+    REPORT: "INSIGHTS_REPORT", DASHBOARD: "INSIGHTS_DASHBOARD", APPROACH: "WORKSTREAMS_WORKSTREAM", ARC: "WORKSTREAMS_ARC",
   };
   return byHead[head] ?? null;
 }
@@ -371,7 +371,8 @@ export function pageSeat(path: string): Seat | null {
   if (/\/notes\/[^/]+\/orders\/(?!.*\.report\.md$)[^/]+\.md$/.test(norm)) return { place: "files", files: ["workstream/order-template.md"] };
   // Book and docs seats.
   if (/(?:^|\/)CONCEPT\.md$/.test(norm)) return { place: "files", files: ["docs/concept/concept-template.md"] };
-  if (/(?:^|\/)docs\/05-reports\/.+\.md$/.test(norm) && !/(?:^|\/)README\.md$/.test(norm)) return { place: "kind", kind: "REPORTS_REPORT", drawn: false };
+  // A report is a data page of the Insights site, drawn from records: it has no Markdown template to hold it to (RULE.DEVEX.WORKSPACE.719).
+  if (/(?:^|\/)docs\/05-reports\/.+\.md$/.test(norm) && !/(?:^|\/)README\.md$/.test(norm)) return null;
   const docs = new RegExp(`(?:^|/)${DOCS}/(0[1-5]-[^/]+|${POCKET.registers})/(.+\\.md)$`).exec(norm);
   if (!docs) return null;
   const [, seat, rest] = docs;
