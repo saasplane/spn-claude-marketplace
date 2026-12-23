@@ -158,8 +158,6 @@ spn-devex runbook show <id|trigger> — one runbook's steps, each with its comma
 
 spn-devex workstream arc edit <workstream>/<arc> [--proposes <arc>,…] [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] [--decides …] [--repos …] [--cycle …] [--follows …] [--model …] [--note …] | <workstream>/<arc> --kpis <CODE>,… [--add [--how <CODE>="A … so …"]] [--words "<the developer's words>"] — open an arc, or change any field of its header and its status; --note writes a log line
 
-spn-devex workstream arc stamp write <workstream>/<arc> — write: restamp an arc's Plan row once its part of the page is current
-
 spn-devex workstream arc delete <workstream>/<arc> --note "…" — delete an arc never decided, on the developer's words
 
 spn-devex workstream close <workstream> — close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/
@@ -194,7 +192,7 @@ spn-devex workstream go wait <workstream>/<arc> <part> (--on "…" | --clear) �
 
 spn-devex workstream handover <workstream> [--continue "…"] [--do-not-touch "…"] — the handover block, written from the rows, the cards, the live orders and the pins into the arc's log, and printed
 
-spn-devex workstream layout write <workstream> [--known <section>=<words> …] [--layout <file>] — write the workstream's sections from bootstrap's layout data, every one Pending, and print the arcs to open
+spn-devex workstream layout write <workstream> [--part <organization|product-shape|first-build>] [--known <section>=<words> …] [--layout <file>] — write the workstream's sections from bootstrap's layout data, every one Pending, and print the arcs to open
 
 spn-devex workstream layout answer <workstream> <section>[,<section>…] --said "…" [--known "…"] — record the founder's answer once, as a decision every named section cites, each then Proposed
 
