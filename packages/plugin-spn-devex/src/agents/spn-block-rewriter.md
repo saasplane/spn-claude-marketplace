@@ -20,7 +20,7 @@ Every block is written in the one dialect `refs/devex/workspace/docs/blocks.md` 
 write-time check reads as retired (rules 626 and 627). **A mermaid fence is never kept**: it becomes a `dg` figure of one
 kind, or an authored SVG (rules 628 and 629).
 
-- **A table becomes records** where each row is a name and a sentence a reader scans: `:::records{view=grid}` for short
+- **A table becomes records** where each row is a name and a sentence a reader scans: `:::items{view=grid}` for short
   items, `view=rows` for long ones, `view=table` for two to four things compared fact by fact. Records become a table
   where the reader compares columns or the first column is a condition (rule 549).
 - **A fact is a sub-bullet** under its item (`  - Key: value`). `facts=end` is for up to three short facts as columns at the
@@ -34,7 +34,7 @@ kind, or an authored SVG (rules 628 and 629).
 - **A named set that needs a head becomes a panel** (rule 565): `:::panel[Name]{description="…" count=auto}` over one `records`
   for a set of items or one `tabs` for a set split into two to six sub-sets. A box that leads somewhere is
   `:::panel[Name]{frame=card href="page.md"}`. A list with nothing above it to name stays plain `records`.
-- **Doors and the pager** are `:::records{view=grid}` over links and `:::records{view=pager}` (a `cards` fence reads as the same block).
+- **Doors and the pager** are `:::items{view=grid}` over links and `:::items{view=pager}` (a `cards` fence reads as the same block).
 - **A callout is `> [!NOTE]`**, with `TIP`, `IMPORTANT`, `WARNING` or `CAUTION`: one name for each tone (rule 627).
 - **Code is an excerpt read from its file** (rule 573): `file=<path> lines=a-b`, an empty body, `mark=a-b` on the lines that matter;
   never paste code the file holds. Two forms of one thing are `tabs`. A command is a `sh` fence, one `$ command` a line with its

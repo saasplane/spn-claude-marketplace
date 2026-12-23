@@ -165,11 +165,11 @@ A container opens on a line of three or more colons and closes on a line of the 
 | Callout | a rule, a warning or a note | `> [!IMPORTANT]` then the text; the words after the marker on that first line (`> [!NOTE] Title words`) are its title; the names are `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION` |
 | Divider | a change of subject in one section | `---` |
 | List | loose points, or steps in order | `- item`, `1. item` (a start number is kept), `- [ ]` and `- [x]`, `- ❌` |
-| Records | a set of things with a name, a line and facts | `:::records{view=rows\|grid\|table\|facts\|pager}` over bullets |
+| Records | a set of things with a name, a line and facts | `:::items{view=rows\|grid\|table\|facts\|pager}` over bullets |
 | Table | conditions, five or more things, numbers | a pipe table; `:---:` aligns a column; a line `Table: caption words` directly under it is its caption |
-| Facts | a record's head: status, owner, date | `:::records{view=facts display=line}` over `- Key: value` |
-| Doors | pages a reader might go to next | `:::records{view=grid}` over `- [**Title**](page.md) — line`; a `cards` fence (`Title \| line \| link`) reads as the same block |
-| Pager | the page before and after | `:::records{view=pager}` over `- [Previous: Title](a.md)`, `- [Next: Title](b.md)` |
+| Facts | a record's head: status, owner, date | `:::items{view=facts display=line}` over `- Key: value` |
+| Doors | pages a reader might go to next | `:::items{view=grid}` over `- [**Title**](page.md) — line`; a `cards` fence (`Title \| line \| link`) reads as the same block |
+| Pager | the page before and after | `:::items{view=pager}` over `- [Previous: Title](a.md)`, `- [Next: Title](b.md)` |
 | Panel | a named set with a head; a box that leads somewhere | `:::panel[Name]{description="…" count=auto}`; `frame=card href="page.md"` for a door; `frame=widget` over `::::group[Name]` parts |
 | Card | a question or decision marked by its state | `:::card[Title]{accent=warning}`, no `accent` for none |
 | Tabs | whole alternatives, or one block in several forms | `::::tabs{look=pill\|line\|switch}` over `:::tab[Label]` |

@@ -180,14 +180,13 @@
 <section id="s3">
   <div class="sds-section-head"><h2>Parts</h2></div>
   <h3 id="three-folders-three-folders-and-what-dec">Three folders — three folders, and what decides which one a file goes in</h3>
-  <div class="sds-tiles" data-layout="LIST">
-    <div class="sds-tile"><div class="sds-tile-body"><h4><code>events/</code></h4><p>what the wiring calls, and there is one such file because there is one wired moment</p>
-      </div></div>
-    <div class="sds-tile"><div class="sds-tile-body"><h4><code>checks/</code></h4><p>the gate, which knows which subjects exist and how to reach a provider's parse of each</p>
-      </div></div>
-    <div class="sds-tile"><div class="sds-tile-body"><h4><code>lib/</code></h4><p>everything more than one of them needs: the rule bodies, the event shape, the timing recorder</p>
-      </div></div>
-  </div>
+  <p>:::items{view=rows}</p>
+  <ul>
+    <li><strong><code>events/</code></strong> — what the wiring calls, and there is one such file because there is one wired moment</li>
+    <li><strong><code>checks/</code></strong> — the gate, which knows which subjects exist and how to reach a provider's parse of each</li>
+    <li><strong><code>lib/</code></strong> — everything more than one of them needs: the rule bodies, the event shape, the timing recorder</li>
+  </ul>
+  <p>:::</p>
   <p><strong>The axis is what the file is for, not what it is about</strong>, which is why a rule about secrets and a rule about built output sit side by side.</p>
   <h3 id="unsure-allows-unsure-means-allow-and-eve">Unsure allows — unsure means allow, and every exit is zero</h3>
   <p>Unreadable input, or a call naming no file, ends the run in silence with the call allowed. A refusal prints the documented decision and still exits zero, because a hook that fails loudly takes every other gate down with it. The dispatcher returns as soon as it finds no file path, and the whole run is wrapped so nothing reaches the harness as a failure.</p>

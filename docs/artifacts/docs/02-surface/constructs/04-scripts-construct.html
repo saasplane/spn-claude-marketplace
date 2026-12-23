@@ -29,14 +29,13 @@
     <li>the read advice.</li>
   </ul>
   <p><strong>The command line ships these commands</strong>:</p>
-  <div class="sds-tiles" data-layout="LIST">
-    <div class="sds-tile"><div class="sds-tile-body"><h4><code>check scan</code></h4><p>reads Surface code whole for every note the check gives</p>
-      </div></div>
-    <div class="sds-tile"><div class="sds-tile-body"><h4><code>unit find</code></h4><p>names the units a task's words point to</p>
-      </div></div>
-    <div class="sds-tile"><div class="sds-tile-body"><h4><code>unit show</code></h4><p>prints one unit from the CONSTRUCT snapshot the plugin carries, or a unit beyond the core from the symbol index of the repository it runs in, or, from a workspace's root, of each repository in it</p>
-      </div></div>
-  </div>
+  <p>:::items{view=rows}</p>
+  <ul>
+    <li><strong><code>check scan</code></strong> — reads Surface code whole for every note the check gives</li>
+    <li><strong><code>unit find</code></strong> — names the units a task's words point to</li>
+    <li><strong><code>unit show</code></strong> — prints one unit from the CONSTRUCT snapshot the plugin carries, or a unit beyond the core from the symbol index of the repository it runs in, or, from a workspace's root, of each repository in it</li>
+  </ul>
+  <p>:::</p>
   <p><code>--repo</code> narrows either lookup to one repository. The entry refuses an unknown group by name, and a command added later is a file under <code>commands/</code> and reachable as soon as it exists. The helpers a check needs, the masker that blanks comments and strings, the text a pending write would leave, and the stack of the repository that owns a path, live in the shared support folder and are bundled into each plugin that reads them, so no plugin reads a neighbour's file.</p>
   <p>This construct realizes the book's <code>01-devex/02-agent/04-plugins</code>.</p>
 </section>
