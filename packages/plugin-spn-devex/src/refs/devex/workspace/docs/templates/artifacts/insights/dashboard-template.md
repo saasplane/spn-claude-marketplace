@@ -4,7 +4,7 @@
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
   "kinds": [
-    "REPORTS_DASHBOARD"
+    "INSIGHTS_DASHBOARD"
   ],
   "head": "DASHBOARD",
   "rail": false,
@@ -243,7 +243,7 @@
 <!-- A DASHBOARD PAGE: one node of the organization or of its work at one glance. Its head names the node's type,
      `dashboardType` (ORG, FUNCTION, TEAM, PRODUCT or REPO), and the node's code, `node`, and the sections below are the
      ones that type holds, never another's. Read this outline, collect, then write the page in the WORKSPACE repository
-     under docs/05-reports/ as a DASHBOARD page (the sections of each type are the `variants` of the header above) of the workspace's reports site; the Measures page is a dashboard with
+     under docs/05-reports/ as a DASHBOARD page (the sections of each type are the `variants` of the header above) of the workspace's Insights site; the Measures page is a dashboard with
      no type. Words and blocks only: never a number, a unit or a band. A block names a source and a query; the build
      fills the number from the run lines that feed dashboards, and shows "Not measured yet" where there is none. The
      page has no rail: tiles, charts and tables are read as one screen. A dashboard is one node and its children are
@@ -289,7 +289,7 @@
 | `data/<org>-workspace/records/` | the organization's tree: the functions, each team's `under`, the people seated, the goals and the standards bars |
 | `data/<org>-workspace/records/products/` | each product's repositories, the team of each and the parts of a shared repository |
 | `data/<org>-workspace/records/catalogue.json` | the measures, their versions, and which function answers for each |
-| `content/reports/data/` | which sources have run lines, and the stamps of those runs |
+| `content/insights/data/` | which sources have run lines, and the stamps of those runs |
 
 ## Body
 

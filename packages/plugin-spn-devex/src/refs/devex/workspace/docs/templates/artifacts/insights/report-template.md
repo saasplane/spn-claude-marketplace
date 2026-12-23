@@ -4,7 +4,7 @@
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
   "kinds": [
-    "REPORTS_REPORT"
+    "INSIGHTS_REPORT"
   ],
   "head": "REPORT",
   "rail": false,
@@ -172,8 +172,8 @@
 } -->
 <!-- A REPORT PAGE: one repository, one question, one moment. Read this outline, collect, then write
      docs/05-reports/03-repos/<repo>/<family>.md in the workspace repository, a REPORT page of the workspace's
-     private reports site (artifacts/private/reports/). Each run of a family writes its page again, and
-     `repo artifacts gen` builds it. The numbers a run measured sit in content/reports/data/.
+     private Insights site (artifacts/private/insights/). Each run of a family writes its page again, and
+     `repo artifacts gen` builds it. The numbers a run measured sit in content/insights/data/.
      Placeholders: {{VERDICT}} the finding in one plain sentence, with the headline number and its unit ·
      {{SUBJECT}} what was measured and on which repository · {{AXIS}} one of the type's axes · {{CAUSE}}
      one cause of records. -->
