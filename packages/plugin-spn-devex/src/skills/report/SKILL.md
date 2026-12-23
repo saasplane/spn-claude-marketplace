@@ -21,7 +21,7 @@ description: Write one of the five reports on a repository — coverage (how muc
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "Reports and templates",
-      "seen": "8cb4b129"
+      "seen": "8853d6f9"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -332,6 +332,7 @@ Developers and leaders who have not learned the book's words read a report, so i
 - **What it never does**: edit a page file, or write a number into one. A record holding anything but a rule, a location and a severity is refused. A run that stopped is `partial: true`.
 - **A family it cannot measure yet** (today audit, code and docs, and a repo that owes no coverage or tests report) is listed in the line's `skipped`, never guessed. Read those by the steps above; the run line stays the place the build reads.
 - **What it leaves to you**: every sentence of every page.
+- **A page draws no stale notice**: the evidence names the day each repository was measured, and only a run from the default branch or a release, taken from a clean tree, feeds a dashboard; any other run shows only on its own report page, labelled with the reason (`RULE.DEVEX.WORKSPACE.705` · MUST · skill:spn-devex/report).
 
 ## What this skill never does
 
