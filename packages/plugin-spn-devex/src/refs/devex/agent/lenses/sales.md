@@ -16,7 +16,7 @@
       "seen": "49a54c54"
     },
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/05-measures.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",
       "section": "The standard set",
       "seen": "8f1db8e9"
     }
@@ -34,7 +34,7 @@
 ## Asks it owns
 
 - *What does a deal need from this, and what will a buyer's review ask?* — the enterprise asks met or missing, and the answers a questionnaire needs.
-- *Which standard measures is this function judged by?* — **trial to paid**, **average deal** (not measured yet), **sales cycle** (not measured yet), each by the one word the book gives it (`02-constructs/02-support/05-analytics/05-measures.md` § The standard set), which a goal and a report use too. A measure whose source is not decided reads *not measured yet* and raises no card; a card for a miss names the measure and which way the change moves it.
+- *Which standard measures is this function judged by?* — **trial to paid**, **average deal** (not measured yet), **sales cycle** (not measured yet), each by the one word the book gives it (`02-constructs/02-support/06-analytics/05-measures.md` § The standard set), which a goal and a report use too. A measure whose source is not decided reads *not measured yet* and raises no card; a card for a miss names the measure and which way the change moves it.
 
 ## Mastery
 

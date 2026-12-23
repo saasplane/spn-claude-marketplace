@@ -2,22 +2,22 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md",
       "section": "How one is made",
       "seen": "38d29b36"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md",
       "section": "Media size by placement",
       "seen": "cadf3c0f"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md",
       "section": "Text alignment and items",
       "seen": "6f371de1"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md",
       "section": "One source for the platform's look",
       "seen": "7617209f"
     }
@@ -78,13 +78,13 @@
 - **No part holds a pointer in place of its rule, and a part with nothing of the app's own names the design system's default it follows** (`RULE.SUPPORT.SURFACE.590` · MUST · skill:spn-surface/language)
 - **A sample page draws each drawing in a frame that scales it whole and carries the app's own tokens** (`RULE.SUPPORT.SURFACE.591` · MUST · skill:spn-surface/language)
 - **A design language is a spec and nothing else: `docs/specs/surface/languages/<name>/spdl.json`** (`RULE.SUPPORT.SURFACE.628` · MUST · skill:spn-surface/language)
-- **A dataset holds its records as one JSON file for each kind, and `types.json` says what each kind is** (`RULE.SUPPORT.SURFACE.629` · MUST · skill:spn-surface/language)
+- **A dataset is a folder of record definitions, records and assets, in the fixed form [Datasets](../../../02-data/04-datasets/01-datasets.md) states** (`RULE.SUPPORT.SURFACE.629` · MUST · skill:spn-surface/language)
 - **A design language, its data and the catalogue are never versioned; they only grow** (`RULE.SUPPORT.SURFACE.630` · MUST · skill:spn-surface/language)
 - **A child names its parent alone, `extends: "base"`, and what it inherits is the vocabulary** (`RULE.SUPPORT.SURFACE.631` · MUST · skill:spn-surface/language)
 - **Specs sit under `docs/specs/`, in the folder of the domain that states them, and Surface's are `docs/specs/surface/catalogue/`, `docs/specs/surface/tokens/` and `docs/specs/surface/languages/<name>/`** (`RULE.SUPPORT.SURFACE.632` · MUST · skill:spn-surface/language)
 - **A category case's `page`, written `<CATEGORY>.<KIND>`, names the category whose person the case is drawn for** (`RULE.SUPPORT.SURFACE.633` · MUST · skill:spn-surface/language)
 - **A Surface site holds no navigation or sections records, and its pages are written in the four page kinds** (`RULE.SUPPORT.SURFACE.634` · MUST · skill:spn-surface/language)
-- **A dataset's `assets/` holds what its pictures are made from, and `sources.json` says where each came from** (`RULE.SUPPORT.SURFACE.635` · MUST · skill:spn-surface/language)
+- **A dataset's `assets/` holds what its pictures are made from, and `assets.json` says where each came from** (`RULE.SUPPORT.SURFACE.635` · MUST · skill:spn-surface/language)
 - **A language's samples draw the tenancy, so one dataset shows B2C, B2B, B2B2B, B2B2C and a marketplace** (`RULE.SUPPORT.SURFACE.636` · MUST · skill:spn-surface/language)
 - **A web module's pages keep the structure their owner designed, and the host app gives them its frame, menu, theme, words and records** (`RULE.SUPPORT.SURFACE.637` · MUST · skill:spn-surface/language)
 - **A design comes before its build, and the repository is where it is made** (`RULE.SUPPORT.SURFACE.638` · MUST · skill:spn-surface/language)
@@ -93,7 +93,7 @@
 - **A web package says what it ships: `shippedLanguages` in its `spsurface.json` names each language its build carries for whoever installs it** (`RULE.SUPPORT.SURFACE.641` · MUST · skill:spn-surface/language)
 - **A language is described for each surface category it states, in the same seven parts, in the groups Structure and Style, beside one Shared group** (`RULE.SUPPORT.SURFACE.642` · MUST · skill:spn-surface/language)
 - **The base site is laid out by the catalogue's categories, in one shape: Shared, then each category's Layouts, Pages, Containers, Widgets, Media, Motion and Words** (`RULE.SUPPORT.SURFACE.643` · MUST · skill:spn-surface/language)
-- **A record carries the media its type has, as pictures listed in `assets/sources.json`, and a proof strip draws a logo image or a wide logo alone** (`RULE.SUPPORT.SURFACE.645` · MUST · skill:spn-surface/language)
+- **A record carries the media its definition has, as IMAGE fields holding asset ids listed in `assets.json`, and a proof strip draws a logo image or a wide logo alone** (`RULE.SUPPORT.SURFACE.645` · MUST · skill:spn-surface/language)
 - **A language's samples carry the record counts that make a page read as real** (`RULE.SUPPORT.SURFACE.646` · MUST · skill:spn-surface/language)
 - **A language's samples carry the marketing words by section, each item with its icon, picture and link** (`RULE.SUPPORT.SURFACE.647` · MUST · skill:spn-surface/language)
 - **The base site's pages, containers and widgets draw from the site's datasets and never from placeholder words, and a section is composed from design-system components where no one unit fits** (`RULE.SUPPORT.SURFACE.648` · MUST · skill:spn-surface/language)
@@ -113,6 +113,15 @@ A language is kept as the repository's design language, a construct over its `sp
 1. **Read the repository's design language, the construct, and the app's capability chapter.** The construct holds how the brand's marks are used and each category's decisions, and no colour or theme value; the chapter names where the app's drawings live. Read the construct and never a data file.
 2. **Find a choice by its part and subsection.** A language is the book's Shared, Structure and Style model: Shared holds Brand, Drawing, Motion and Voice, and each of the four categories (MARKETING, RESOURCES, DASHBOARD, PORTAL) the language sets holds seven parts, Layouts, Pages, Containers and Widgets (Structure), Media, Motion and Words (Style). Find a choice at its category and part, and read the category's row for the page: a site page reads its category's Pages for its page kind, and DASHBOARD and PORTAL Pages state no kinds, so an app page's shape comes from the skill's patterns. A part is OWN, INHERITED or NONE, and a choice the language does not make is listed under its Gaps, where the agent asks and never invents it. A language holds no samples: they are pages of the repository's Surface site, and a language built from a reference is a spec that picks, customises and adds kinds of the catalogue, never a free list of choices.
 3. **Where the app has no language yet, start with intake below.** A page is drawn only after the language says how.
+
+## The language's data is a dataset, written as a timeline
+
+**A language's records are a dataset beside the repository's sites, never a folder of the language** (`refs/support/data/datasets.md`, spn-apps, holds the folder form and the seam; this skill restates none of it). Write the sample data the way the Data refs say:
+
+- **Set the dataset's `referenceDate`** and write each story date, such as a post, an order or a review, as a `ref` stamp (`ref-24d`, `ref+2d@10:00`); a real day such as a launch stays fixed. The samples then read as current on any day, and one command moves the whole timeline: `spnutils repo dataset update <code> --reference-date <date>`.
+- **Write history with a script**, such as months of readings or dozens of rows, and not by hand.
+- **Every record carries its `id` and `isActive`**, and a record's picture is an IMAGE field holding an asset id listed in `assets.json`; a picture still awaited is no asset yet and its field stays empty.
+- **Finish with `spnutils repo dataset check`**, and `spn-surface language check <name>` calls it for the data half. A language's samples never import a record file: they read records through the seam, with `referenceDate` as now.
 
 ## Intake
 

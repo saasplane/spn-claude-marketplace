@@ -3,15 +3,15 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
-      "seen": "4b2443f2"
+      "seen": "4d19f9db"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
-      "seen": "64b333f3"
+      "seen": "f87445cb"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "9271bce7"
+      "seen": "f8ed775a"
     }
   ]
 }
@@ -19,26 +19,33 @@
 
 # Bootstrap — Empty Folder to First Feature
 
-**Source of truth:** the foundation's `02-constructs/01-devex/01-lifecycle/01-bootstrap.md` and `04-capabilities/01-devex/01-lifecycle/01-bootstrap.md` for the stage, the foundation's guide site (`content/guides/`) for the walk itself, and `04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md` for `workspace init <name>`. This file restates them for use inside a wired workspace and adds nothing; where the two disagree, the book wins and this file is regenerated.
+**Source of truth:** the foundation's `02-constructs/01-devex/01-lifecycle/01-bootstrap.md` and `04-capabilities/01-devex/01-lifecycle/01-bootstrap.md` for the stage, the foundation's guide site (`content/guides/`) for the walk itself, and `04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md` for `workspace init`. This file restates them for use inside a wired workspace and adds nothing; where the two disagree, the book wins and this file is regenerated.
 
 Follow this walk from an empty folder to one sample platform answering on the laptop, then a first feature in flight. Every step names the command or skill that carries it; statuses are honest — ✅ runs today, 🚧 the step works but by hand, or with the agent improvising more than it should. No cloud account is needed: AWS is only for standing environments in the cloud, and that walk comes later.
 
 ## The door, the ground, the foundation, the joining path
 
-**Getting started and bootstrap are one journey.** The person does the install (the container runtime, node, `gh` and `spnutils`, signed in to GitHub and the registry), runs `spnutils workspace init <name>` in an empty folder, opens VS Code with Claude Code there, and talks with the agent. From then on every skill and every `spnutils` command is the agent's; the walk below is what the agent runs, never a list the person types.
+**Getting started and bootstrap are one journey.** The person does the install (the container runtime, node, `gh` and `spnutils`, signed in to GitHub and the registry), runs `spnutils workspace init <code> --name "<Name>"` in an empty folder, opens VS Code with Claude Code there, and talks with the agent. From then on every skill and every `spnutils` command is the agent's; the walk below is what the agent runs, never a list the person types.
 
-- **The door has three paths, and only two create anything** (`RULE.DEVEX.FUNCTION.105` · MUST · skill:spn-devex/bootstrap). *Start a new platform* writes the foundation workstream; *join an existing platform* takes the joining path; *just look around* creates nothing.
-- **The ground is checked, never decided** (`RULE.DEVEX.FUNCTION.106` · MUST · skill:spn-devex/bootstrap). The accounts and sign-ins no tool can create — the toolchain, the GitHub organization and sign-in, the registry sign-in, the domain and its zone, the mail records, the cloud account with Organizations, the quota case and the identity seat, and the provider keys — are the foundation workstream's Ground, each with its already-done check and what it blocks (the go, or the cloud walk). An item is Done only when its check passes, and a cloud read runs only on the developer's approval at that step. The steps M1 to M5 of the manual minimum are its cloud items.
-- **A new platform's first workstream is written whole from bootstrap's layout data** (`RULE.DEVEX.FUNCTION.108` · MUST · skill:spn-devex/bootstrap) after a few chat questions: the path, the workspace's name, who it is for, the product in one sentence. Every round (vision and phases, domains, product, surface, runtime, estate, the read-back), every section and every decide-only arc is on the page from the first minute, each section Pending with Known, Needed and Waits on. The data is `refs/devex/workspace/foundation-layout.json`, and `spn-devex workstream layout` writes and keeps it (`refs/devex/workspace/workstream.md` § Written from a layout). The go builds skeletons only and runs the stack; a module's inside is its own workstream's.
+- **The door has three paths, and only two create anything** (`RULE.DEVEX.FUNCTION.105` · MUST · skill:spn-devex/bootstrap). *Start a new platform* writes the organization workstream; *join an existing platform* takes the joining path; *just look around* creates nothing.
+- **The ground is checked, never decided** (`RULE.DEVEX.FUNCTION.106` · MUST · skill:spn-devex/bootstrap). The accounts and sign-ins no tool can create — the toolchain, the GitHub organization and sign-in, the registry sign-in, the domain and its zone, the mail records, the cloud account with Organizations, the quota case and the identity seat, and the provider keys — are the ground, each with its already-done check and what it blocks (the first build, or the cloud walk), checked when the work first needs each one. The organization and a product's shape need Node and `spnutils` only; Docker, keys and the local stack are checked at the first build. An item is Done only when its check passes, and a cloud read runs only on the developer's approval at that step. The steps M1 to M5 of the manual minimum are its cloud items.
+- **A new platform starts short, and the partner plans the rest** (`RULE.DEVEX.FUNCTION.108` and `RULE.DEVEX.AGENT.193` · MUST · skill:spn-devex/bootstrap). After a few chat questions (the path, the workspace's name, who it is for, the product in one sentence) the first workstream, the organization, is written from bootstrap's layout data; the next one or two, one product's shape and its first build, are written from the same data when the partner takes them. The agent suggests each next workstream and never lays the whole foundation out ahead of the answers.
+  - **The organization is always made.** It holds the purpose, the map of products with each one's planned repository, the industry brief, the brand basics, the team, the goals blueprint, and who pays with the model options. It is a conversation and needs no Docker. It leaves the workspace repository's docs, the infra repository declaring the organization layer without standing it up, and the Workspace docs site opening on its Concept page.
+  - **The second is optional and holds one product's shape**, in three chunks: A the high level, B the domains and the contract, C real units. The third is that product's first build, where Docker and the keys are checked, the dataset is swapped for the service behind the same client, and release 0.1 feeds the Changelog, the Guides and the Reports.
+  - **Each workstream takes its own part of the layout data**, which is `refs/devex/workspace/foundation-layout.json`; `spn-devex workstream layout` writes and keeps it (`refs/devex/workspace/workstream.md` § Written from a layout). A module's states, contract, schema and journeys are decided when that module's product is shaped.
+  - **Sites start private.** The agent advises when a site turns public, and by stage: customer-facing sites open at beta, with sign-up closed until the partner decides otherwise.
+  - **The brand is asked in the organization's workstream**, and every answer may be *not yet*.
 - **Each web app's surface categories are named** (`RULE.DEVEX.FUNCTION.109` · MUST · skill:spn-devex/bootstrap), `MARKETING`, `RESOURCES`, `MARKETPLACE`, `DASHBOARD` or `PORTAL`, and never only `SITE` or `APP`. They are read from the person the app is for, which the first questions already ask, so no new question is asked at day 0; the scaffold writes the app's `spsurface.json` naming the partner's language, and its `src/spn.surface.json` with a theme for each category, the app's own and never written from the language.
 - **The joining path asks one question, where the team lives** (`RULE.DEVEX.FUNCTION.107` · MUST · skill:spn-devex/bootstrap), then mints the workspace, clones and wires the repositories the estate declares, walks the sign-ins and the team's keys, runs the stack from the pinned versions, and closes on an onboarding read at the newcomer's first task. It asks no estate question and creates nothing beyond the local workspace.
+
+**`spnutils workspace init <code> --name "<Name>" [--github <org>]` takes a code and a name on every run, and `--github` only to share** (`RULE.DEVEX.UTILS.537`). It makes or clones the three repositories every organization has, infra, workspace and devex, and refuses a joiner whose facts differ from the organization node. Without `--github` the repositories stay on this machine and it says so on its first line. Bootstrap also writes the organization's Compass, the page that links every address the organization has, and each product's Compass appears with the product.
 
 **Before step 1, the machine**, in the order one thing depends on the next: **node** at the version
 the repositories pin, a version manager that reads that pin (`fnm` or `nvm`), **pnpm**, **OpenTofu**
 (`tofu`, never `terraform` — every infra node is OpenTofu, and its tests plan with `tofu test`),
 **`jq`** — an infra node's contract cases read its declaration with it — a **container runtime** —
 the local estate is real containers rather than mocks — then a **browser**, **VS Code with the Claude
-extension**, and the CLI last, **because it is what turns the rest on**: step 2 is `workspace init <name>`,
+extension**, and the CLI last, **because it is what turns the rest on**: step 2 is `workspace init <code> --name "<Name>"`,
 which wires the agent to the versions actually installed, so whatever is on the machine when the CLI
 arrives is what the agent gets. **`tofu -v` reporting OpenTofu, `jq --version` answering and
 `spnutils --version` answering are the whole test**, and if all three do, the machine is ready.
@@ -65,7 +72,7 @@ install nothing for that.
 | # | Step | Where | Runs | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Install the CLI | Terminal | `npm install -g @saasplane/utility-ts` | ✅ |
-| 2 | Mint the workspace and name it — marketplace, plugin union, permission tiers, `~/.spnenv`, `.spndevex/` with its `state.json`; every repository inside wired. The name is lower-case letters, digits and hyphens, given once | Terminal | `spnutils workspace init <name>` | ✅ |
+| 2 | Mint the workspace and name it — marketplace, plugin union, permission tiers, `~/.spnenv`, `.spndevex/` with its `state.json`; every repository inside wired, and the infra, workspace and devex repositories made or cloned. The code and the name are required on every run; the name is lower-case letters, digits and hyphens, given once | Terminal | `spnutils workspace init <code> --name "<Name>" [--github <org>]` | ✅ |
 | 3 | Open the folder in VS Code and Claude | Terminal · Claude in VS Code | `code .` | ✅ |
 | 4 | Read the orientation, and fill the GitHub token in the saasplane env | Terminal | `spnutils workspace status` | ✅ |
 

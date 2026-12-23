@@ -1,6 +1,10 @@
 // `commands/workstream/` — the only writers of what a script owns, run as the agent types them, in a
 // throwaway workspace. Each command is shown answering in its line, writing its file, and refusing what
 // it is typed with wrongly.
+//
+// No stamp is kept on a Plan row: f9ad155ff (RULE.DEVEX.WORKSPACE.694–700, .709) retired it, so there is no `arc stamp write`
+// (the case that ran it is gone, and the help no longer lists it), no "behind" line in the state check, and a Plan row is
+// written and rewritten without `data-arc-stamp`. What remains here asserts that.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -38,7 +42,7 @@ const log = join(ws, "arcs", "N001", "log.jsonl");
 console.log("=== help lists the group");
 {
   const help = cli(root, ["help"]);
-  for (const words of ["workstream state show", "workstream state check", "workstream rows show", "workstream arc edit", "workstream row add", "workstream row state", "workstream row note", "workstream row edit", "workstream row discard", "workstream arc stamp",
+  for (const words of ["workstream state show", "workstream state check", "workstream rows show", "workstream arc edit", "workstream row add", "workstream row state", "workstream row note", "workstream row edit", "workstream row discard",
     "workstream report write", "workstream fact write", "workstream suggestion add", "workstream suggestion state", "workstream suggestion edit", "workstream progress write",
     "workstream question raise", "workstream question show", "workstream question answer", "workstream question cite", "workstream question withdraw",
     "workstream sheet write", "workstream sheet edit", "workstream sheet drop", "workstream sheet show", "workstream sheet check"])
@@ -69,7 +73,7 @@ console.log("\n=== arc edit and the row commands — open an arc, change its hea
   ok("a row is added with the arc's next number, and the line prints it", added.code === 0 && /row 3 added/.test(added.out), added.out);
   const three = json(arcFile).rows.find((row) => row.id === "3");
   ok("with its lists read at commas, its repo and work, and its state ready by default", three.state === "ready" && three.repo === "spn-x" && three.work === "DOCS" && three.touches.join() === "marketplace:b,foundation:c" && three.blockedBy.join() === "2");
-  ok("a row added never puts the page behind", !/N001's part on the approach page is behind/.test(added.out), added.out);
+  ok("a row added never puts the page behind: no stamp is kept, so nothing is behind", !/behind/.test(added.out) && !/stamp/.test(added.out), added.out);
   const moved = cli(root, ["workstream", "row", "state", "031/N001", "1", "running"]);
   ok("a row's state moves, the log says from where, and no status line follows: RUNNING is worked out", moved.code === 0 && lines(log).at(-1).kind === "running" && lines(log).at(-1).note === "waiting → running" && /N001 reads RUNNING/.test(moved.out), `${moved.out}${JSON.stringify(lines(log).slice(-2))}`);
   const wrongKind = cli(root, ["workstream", "row", "add", "031/N001", "x", "--kind", "chore", "--repo", "spn-x", "--work", "CODE"]);
@@ -218,20 +222,16 @@ console.log("\n=== suggestion add, state and edit — raised, moved on, reworded
   ok("write wrote nothing", lines(join(ws, "suggestions.jsonl")).length === 2);
 }
 
-console.log("\n=== progress write, and arc stamp write");
+console.log("\n=== progress write, and no `arc stamp` command");
 {
   const progress = cli(root, ["workstream", "progress", "write", "031"]);
   ok("the progress block is current after every write", progress.code === 0 && progress.out.trim() === "progress current", progress.out);
   ok("it reads the rows done and the arcs", /<span>0 of 2 arcs closed<\/span>/.test(readFileSync(join(ws, "approach.html"), "utf8")));
-  const wrong = cli(root, ["workstream", "arc", "stamp", "031/N001"]);
-  ok("red: `arc stamp` with no `write` is refused in the chapter's words", wrong.code === 2 && wrong.out.includes("is typed `arc stamp write <arc>`."), wrong.out);
+  const gone = cli(root, ["workstream", "arc", "stamp", "write", "031/N001"]);
+  ok("red: `arc stamp write` is gone, so the command is refused and writes no stamp", gone.code !== 0 && !/data-arc-stamp/.test(readFileSync(join(ws, "approach.html"), "utf8")), gone.out);
   cli(root, ["workstream", "arc", "edit", "031/N003", "--title", "an unlisted arc", "--subject", "unlisted", "--goal", "the unlisted outcome", "--note", "the developer: open it beside N002"]);
   // The opening write puts the arc's row on the page; this arc is the one whose row was taken off by hand.
   put(ws, "approach.html", readFileSync(join(ws, "approach.html"), "utf8").replace(/\s*<tr id="N003"[^\n]*<\/tr>/, ""));
-  const noRow = cli(root, ["workstream", "arc", "stamp", "write", "031/N003"]);
-  ok("red: an arc with no Plan row is not stamped, and names `docs cycles write`", noRow.code === 1 && noRow.out.includes("docs cycles write"), noRow.out);
-  const stamped = cli(root, ["workstream", "arc", "stamp", "write", "031/N001"]);
-  ok("the arc is stamped", stamped.code === 0 && /N001 · stamped [0-9a-f]{12}/.test(stamped.out), stamped.out);
 }
 
 console.log("\n=== question — raise, show, answer, withdraw");
@@ -469,7 +469,7 @@ console.log("\n=== arc edit — an arc opens whole: its data, its preview, its W
   ok("and each piece's place, as drawn", opened.out.includes("  arcs/N002/state.json       written, with its log line and its name file, evidence-export.md\n")
     && opened.out.includes("  notes/N002/arc.html        written from the template: the masthead, the PROPOSED badge, the back link to #N002, four sections to fill\n")
     && opened.out.includes("  approach.html · What       #N002-what written under d1, Platform · Data and trust: the title, the goal, and the link to notes/N002/arc.html\n")
-    && opened.out.includes("  approach.html · Plan       row N002 written and stamped, its preview linked\n"), opened.out);
+    && opened.out.includes("  approach.html · Plan       row N002 written, its preview linked\n"), opened.out);
   ok("the data holds the goal, PROPOSED, and the fixed preview", json(join(arcOf("N002"), "state.json")).goal === goal && json(join(arcOf("N002"), "state.json")).status === "PROPOSED");
   const preview = readFileSync(noteOf("N002"), "utf8");
   ok("the preview is the template with its masthead filled: title, the eyebrow's breadcrumb, title, arc, badge",
@@ -480,7 +480,7 @@ console.log("\n=== arc edit — an arc opens whole: its data, its preview, its W
   const after = readFileSync(page, "utf8");
   const entry = '  <h4 id="N002-what">Evidence export</h4>\n  <p>Each control\'s evidence leaves as one file an auditor can read, named for the control.</p>\n  <p>Read the arc page &rarr; <a href="notes/N002/arc.html">Evidence export</a></p>\n  <h3 id="d2">';
   ok("the What entry stands at the end of d1's part, before d2, with the title, the goal and the link", after.includes(entry), after);
-  ok("the Plan row is there, stamped", /<tr id="N002" data-arc="arcs\/N002\/state.json" data-arc-stamp="[0-9a-f]{12}">/.test(after) && after.includes('href="notes/N002/arc.html"'));
+  ok("the Plan row is there, with no stamp", /<tr id="N002" data-arc="arcs\/N002\/state.json">/.test(after) && !after.includes("data-arc-stamp") && after.includes('href="notes/N002/arc.html"'));
   const check = cli(whole.root, ["workstream", "state", "check", "031"]);
   ok("the workstream passes its own check at once", onlyUnfilled(check), check.out);
 
@@ -504,19 +504,18 @@ console.log("\n=== arc edit — an arc opens whole: its data, its preview, its W
   writeFileSync(page, bytes.replace(/\s*<h4 id="N003-what">[^]*?<\/p>\n  <p>Read the arc page[^\n]*N003[^\n]*<\/p>/, "").replace(/\s*<tr id="N003"[^\n]*<\/tr>/, ""));
   const both = write("031/N003");
   ok("a bare write writes the entry and the row it finds missing, and keeps the preview",
-    both.code === 0 && both.out.includes("What entry: #N003-what written at the end of What") && both.out.includes("Plan row written and stamped") && both.out.includes("preview kept"), both.out);
+    both.code === 0 && both.out.includes("What entry: #N003-what written at the end of What") && both.out.includes("Plan row written") && both.out.includes("preview kept"), both.out);
   ok("and the workstream passes its check again", onlyUnfilled(cli(whole.root, ["workstream", "state", "check", "031"])));
 
   // A page told by construct has no entry for an arc: the opening writes the preview and the Plan row, and the row is the arc's address.
   const told = await dataWorkspace("commands-opening-shaped");
   const toldPage = join(told.ws, "approach.html");
-  const { arcStamp } = await import(resolve(PLUGIN, "src", "scripts", "lib", "workstream.ts"));
-  writeFileSync(toldPage, shapedApproachPage(arcStamp(json(join(told.ws, "arcs", "N001", "state.json")))));
+  writeFileSync(toldPage, shapedApproachPage());
   const second = cli(told.root, ["workstream", "arc", "edit", "031/N002", "--title", "Evidence export", "--subject", "evidence-export", "--goal", goal]);
   ok("on a page told by construct the opening names the preview and the Plan row, and no What entry", second.code === 0
     && second.out.startsWith("ok · N002 0/0 · N002 opened · PROPOSED · preview · Plan row\n") && !second.out.includes("approach.html · What"), second.out);
   const toldAfter = readFileSync(toldPage, "utf8");
-  ok("and the page holds no entry for the arc, only its Plan row, which links its page", !toldAfter.includes("N002-what") && /<tr id="N002" data-arc="arcs\/N002\/state.json" data-arc-stamp="[0-9a-f]{12}">/.test(toldAfter) && toldAfter.includes('href="notes/N002/arc.html"'));
+  ok("and the page holds no entry for the arc, only its Plan row, which links its page", !toldAfter.includes("N002-what") && /<tr id="N002" data-arc="arcs\/N002\/state.json">/.test(toldAfter) && !toldAfter.includes("data-arc-stamp") && toldAfter.includes('href="notes/N002/arc.html"'));
   ok("and the workstream passes its own check", onlyUnfilled(cli(told.root, ["workstream", "state", "check", "031"])), cli(told.root, ["workstream", "state", "check", "031"]).out);
 
   // An existing arc takes the anchor on a subject heading.

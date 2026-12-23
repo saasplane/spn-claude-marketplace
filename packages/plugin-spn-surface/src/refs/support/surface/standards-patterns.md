@@ -2,25 +2,25 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/02-surface/04-standards-patterns.md",
-      "seen": "5cea1832"
+      "path": "spn-foundation/docs/02-constructs/02-support/05-surface/04-standards-patterns.md",
+      "seen": "2428149a"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/04-standards-patterns/",
-      "seen": "e81a654f"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/04-standards-patterns/",
+      "seen": "c3c21161"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/03-app-page-kinds.md",
-      "seen": "7040e580"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/03-app-page-kinds.md",
+      "seen": "fb146f6e"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/02-web/01-app-page-kinds.md",
-      "seen": "db3e968e"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/02-web/01-app-page-kinds.md",
+      "seen": "b9cfd887"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
       "section": "`SKELETON` — a mock of a layout",
-      "seen": "e7fa707f"
+      "seen": "82ccbc41"
     }
   ]
 }
@@ -28,7 +28,7 @@
 
 # Surface Patterns — Tasks, App Page Kinds and Flows
 
-Source of truth: the foundation's Patterns construct (`docs/02-constructs/02-support/02-surface/04-standards-patterns.md`) and its capability chapters (`docs/04-capabilities/02-support/02-surface/04-standards-patterns/`), which hold the task patterns and the flow patterns; and the Surface Catalogue's app page kinds (`docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/03-app-page-kinds.md`, with the web's part in `02-web/01-app-page-kinds.md`), which hold what were the app page kinds, each in a common folder with what only a browser has in a web folder, and the two folders of specs that this plugin carries a copy of.
+Source of truth: the foundation's Patterns construct (`docs/02-constructs/02-support/05-surface/04-standards-patterns.md`) and its capability chapters (`docs/04-capabilities/02-support/05-surface/04-standards-patterns/`), which hold the task patterns and the flow patterns; and the Surface Catalogue's app page kinds (`docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/03-app-page-kinds.md`, with the web's part in `02-web/01-app-page-kinds.md`), which hold what were the app page kinds, each in a common folder with what only a browser has in a web folder, and the two folders of specs that this plugin carries a copy of.
 
 This ref restates the two groups of patterns, the task patterns, and the rules that choose among the app page kinds of the Surface Catalogue; the kinds themselves are read with `spn-surface catalogue show`. The rules of the site page and container kinds and the flow patterns have refs of their own beside this one, `site-patterns.md` and `flow-patterns.md`.
 

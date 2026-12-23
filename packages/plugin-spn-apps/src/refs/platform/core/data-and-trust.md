@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-      "seen": "5441ec3f"
+      "seen": "7da1e142"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/",
@@ -16,6 +16,8 @@
 # Data and Trust
 
 What the platform already gives you: an ownership rule for every piece of data, a classification taxonomy that dictates handling, an authorization check that runs before every mutation, and an append-only trail that records the result either way. Do not add a second permission check inside a service body, a bespoke audit table, or your own sensitivity tagging scheme — call the platform's, and read this before you decide where a new store's data lives.
+
+What a value, a field and a record are, and which look hints and shapes a record carries, is stated once in the Data refs ([`../../support/data/`](../../support/data/README.md)). This ref says only what the platform adds to them: where data may reach, and what evidence a change leaves.
 
 ## Every piece of data has exactly one owner
 

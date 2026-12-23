@@ -7,15 +7,15 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "294f676d"
+      "seen": "c31f4e55"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
-      "seen": "2c8f3785"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
+      "seen": "4486d728"
     }
   ]
 }
@@ -83,6 +83,7 @@ The same list is built one way for a trained team that works in it all day, and 
 - **A screen names a page key**, such as `IAM_WEB_PAGES.PRINCIPAL_LIST`, the one name a journey step, a module's pages and an app's screens share (`RULE.SUPPORT.PRODUCT.041` · MUST · skill:spn-product/shape). A page that no menu entry, no entry's page and no link reaches is named as a gap, and so is an entry whose page does not exist.
 - **The team reviews the design on the app's Surface content site, before the build and after it** (`RULE.DEVEX.WORKSPACE.653` · MUST · skill:spn-surface/design). The repository's Surface site groups its pages by the layer of the surface they show, and the owner comes second: **Pages** by app, then **Containers**, **Widgets** and **Components** by module (or by an app that owns units of its own), then **Language**, in three sidebar levels at most. An app's group in Pages holds **Overview** (what the app is, its menus as a map, what each email or notification opens), **Flows** (each journey the app serves, each step naming a page key) and its screens (one for each page the app uses, a menu entry or a page an entry opens). Only the base site groups its pages by the catalogue's categories.
 - **A screen is drawn from the page kind's standard layout** (the catalogue's tree for the kind), filled with the dataset's records of the page's record codes, in the app's own frame, theme and words. It carries no built or planned mark, because build status belongs to the coverage report. A module page appears in every app that uses it, and identity's screens split into Before sign-in and After sign-in.
+- **The records a screen is filled with are a dataset written as a timeline** (`refs/support/data/datasets.md`, spn-apps). Set the dataset's `referenceDate`; write each story date as a `ref` stamp (`ref-24d`, `ref+2d@10:00`) and keep a real day fixed; write history, such as months of readings or rows, with a script; give every record its `id` and `isActive`; and finish with `spnutils repo dataset check`. A screen that asks for what the dataset cannot answer adds a record or a definition to it, and a timeline moves with `spnutils repo dataset update <code> --reference-date <date>`. A partner's dataset is drafted from the partner's own domain, never from another brand's records.
 - **The site's pages are written from the templates home, group, flow and page** (`refs/devex/workspace/docs/templates/artifacts/surface/` in spn-devex). A screen page is a surface page that names the page key and the app; its kind, records and frame come from the app's symbol file (`APP_MOUNTS`, `prepareAppPages`, `prepareAppNav` and `APP_LINKS` as written) and the module's `PAGE` entry, so nothing is copied.
 
 ## Before the first layout — say what the page is for
@@ -451,7 +452,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A changelog item carries its code names and its links as parts and never as raw Markdown** (`RULE.DEVEX.WORKSPACE.666` · MUST · skill:spn-surface/design)
 - **A goal's work is one inline strip under its KPI tiles** (`RULE.DEVEX.WORKSPACE.670` · MUST · skill:spn-surface/design)
 - **A stat's facts are metrics only** (`RULE.DEVEX.WORKSPACE.671` · MUST · skill:spn-surface/design)
-- **A dashboard's Work section shows five tiles that carry seven metrics, and a workstream page shows five tiles** (`RULE.DEVEX.WORKSPACE.672` · MUST · skill:spn-surface/design)
+- **A dashboard's Work section is five stat tiles and then the page's breakdown cards, and a workstream page shows five tiles** (`RULE.DEVEX.WORKSPACE.672` · MUST · skill:spn-surface/design)
 - **Owners stand in dependency order, and items in the owner's own order** (`RULE.DEVEX.WORKSPACE.678` · MUST · skill:spn-surface/design)
 - **A page of a unit or a screen draws it by name and lists no screen that uses it** (`RULE.DEVEX.WORKSPACE.679` · MUST · skill:spn-surface/design)
 - **A Surface site has one folder layout, and a folder exists only where it holds something** (`RULE.DEVEX.WORKSPACE.687` · MUST · skill:spn-surface/design)
@@ -461,6 +462,11 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **The layer of a unit decides its frame, and a block refuses an attribute its layer does not take** (`RULE.DEVEX.WORKSPACE.691` · MUST · skill:spn-surface/design)
 - **A Surface block takes its data only from the dataset, and an ask the dataset cannot answer adds a row to it** (`RULE.DEVEX.WORKSPACE.692` · MUST · skill:spn-surface/design)
 - **A Surface block of one repository never names another repository's units, and a design may stand anywhere** (`RULE.DEVEX.WORKSPACE.693` · MUST · skill:spn-surface/design)
+- **A reports page runs Goals, then Work, then its evidence, each its own `##`, and fills the whole width** (`RULE.DEVEX.WORKSPACE.701` · MUST · skill:spn-surface/design)
+- **A goal is a container whose item header holds the code as the eyebrow, the title, the facts and the description, and whose body is its KPI cards and then its work strip** (`RULE.DEVEX.WORKSPACE.703` · MUST · skill:spn-surface/design)
+- **On every site kind a name with a tooltip renders as plain text, and an ⓘ goes only on a fact key or a column heading** (`RULE.DEVEX.WORKSPACE.706` · MUST · skill:spn-surface/design)
+- **On every site kind the FOR line is a facts grid under the description, its readers drawn as tags; on the Workstreams, Reports and Surface sites every set-valued name in a facts grid is a tag too** (`RULE.DEVEX.WORKSPACE.707` · MUST · skill:spn-surface/design)
+- **The Workstreams, Reports and Surface sites print by one set of rules** (`RULE.DEVEX.WORKSPACE.708` · MUST · skill:spn-surface/design)
 - **A panel holds one or more content parts. It can hold one header and one footer** (`RULE.SUPPORT.APPS.147` · MUST · skill:spn-surface/design)
 - **The card stays a separate block beside the panel** (`RULE.SUPPORT.APPS.148` · MUST · skill:spn-surface/design)
 - **A frame is drawn once on any part of a page** (`RULE.SUPPORT.APPS.149` · MUST · skill:spn-surface/design)

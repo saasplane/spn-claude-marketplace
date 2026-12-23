@@ -2,12 +2,12 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/05-analytics/01-shape.md",
-      "seen": "7df2820b"
+      "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/01-shape.md",
+      "seen": "8bc9f40d"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-analytics/01-shape/",
-      "seen": "d60cd72f"
+      "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/01-shape/",
+      "seen": "199a1385"
     }
   ]
 }

@@ -156,9 +156,7 @@ spn-devex runbook list [--json] — every runbook the installed plugins carry: i
 
 spn-devex runbook show <id|trigger> — one runbook's steps, each with its command or rule, and its done-when
 
-spn-devex workstream arc edit <workstream>/<arc> [--proposes <arc>,…] [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] [--decides …] [--repos …] [--cycle …] [--follows …] [--model …] [--note …] | <workstream>/<arc> --kpis <CODE>,… [--add] [--words "<the developer's words>"] — open an arc, or change any field of its header and its status; --note writes a log line
-
-spn-devex workstream arc stamp write <workstream>/<arc> — write: restamp an arc's Plan row once its part of the page is current
+spn-devex workstream arc edit <workstream>/<arc> [--proposes <arc>,…] [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] [--decides …] [--repos …] [--cycle …] [--follows …] [--model …] [--note …] | <workstream>/<arc> --kpis <CODE>,… [--add [--how <CODE>="A … so …"]] [--words "<the developer's words>"] — open an arc, or change any field of its header and its status; --note writes a log line
 
 spn-devex workstream arc delete <workstream>/<arc> --note "…" — delete an arc never decided, on the developer's words
 
@@ -194,7 +192,7 @@ spn-devex workstream go wait <workstream>/<arc> <part> (--on "…" | --clear) �
 
 spn-devex workstream handover <workstream> [--continue "…"] [--do-not-touch "…"] — the handover block, written from the rows, the cards, the live orders and the pins into the arc's log, and printed
 
-spn-devex workstream layout write <workstream> [--known <section>=<words> …] [--layout <file>] — write the workstream's sections from bootstrap's layout data, every one Pending, and print the arcs to open
+spn-devex workstream layout write <workstream> [--part <organization|product-shape|first-build>] [--known <section>=<words> …] [--layout <file>] — write the workstream's sections from bootstrap's layout data, every one Pending, and print the arcs to open
 
 spn-devex workstream layout answer <workstream> <section>[,<section>…] --said "…" [--known "…"] — record the founder's answer once, as a decision every named section cites, each then Proposed
 
@@ -208,7 +206,7 @@ spn-devex workstream layout check <workstream> — refuse the go while a section
 
 spn-devex workstream layout show <workstream> [--json] — print each section's state, Known or Needed, and the decisions
 
-spn-devex workstream open --file <block.json> --note "<the developer's words>" (--kpis <CODE>,… | --no-kpi "<why none>") [--backlog "<the blocker>"] — open a workstream from the six-things block: the next number, its folder, its approach page, its ideate arc and its follow-up arc
+spn-devex workstream open --file <block.json> --note "<the developer's words>" (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>") [--backlog "<the blocker>"] — open a workstream from the six-things block: the next number, its folder, its approach page, its ideate arc and its follow-up arc
 
 spn-devex workstream progress write <workstream> — regenerate the progress block in the approach page's Plan
 
@@ -272,6 +270,6 @@ spn-devex workstream suggestion edit <workstream> S<n> [--title …] [--preview 
 
 spn-devex workstream usage roll <workstream> — roll this machine's usage into the workstream's day rows for the Git user, leaving every other person's rows
 
-spn-devex workstream value set <workstream> (--kpis <CODE>,… | --no-kpi "…") --why "…" [--words "…"] — write the workstream's KPIs (or why none) and one line of why
+spn-devex workstream value set <workstream> (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "…") --why "…" [--words "…"] — write the workstream's KPIs (or why none) and one line of why
 
 spn-devex workstream work write — rename altitude and pass to work in every open workstream, one log line for each arc

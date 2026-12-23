@@ -3,15 +3,15 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/README.md",
-      "seen": "1d4d004b"
+      "seen": "113c8f30"
     },
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/01-shape.md",
-      "seen": "37eb536a"
+      "seen": "1b07e031"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/README.md",
-      "seen": "0dbd1fb0"
+      "seen": "83996c81"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/01-shape/",
@@ -55,11 +55,14 @@ Write, read back or check any page of a product. This is the entry to the Produc
 | design | [`design.md`](design.md) | `shape`, then the surface plugin's `design` |
 | goals | [`goals.md`](goals.md) | `shape` |
 | the repository, review and Build's gate | [`ships.md`](ships.md) | `review` |
-| trackers and research | [`providers.md`](providers.md) | `brief` |
+| trackers, research and operating tools | [`providers.md`](providers.md) | `brief` |
+| offer | `offer.md` | `shape` |
+| readings | `readings.md` | `shape` |
+| documents | `documents.md` | `shape` |
 
 Each shapes something Build, Test and Measure read without asking again. The Ideate stage is the work that writes them; the Product domain is the model it fills in.
 
-not decided yet: where a product's plans (what each plan unlocks, what is billed) and its category tree and apps are written. The sources name them as parts of Ideate, and no chapter holds them yet.
+not decided yet: where a product's plans (what each plan unlocks, what is billed) and its category tree and apps are written beyond the offer. The sources name them as parts of Ideate, and no chapter holds them yet.
 
 ## A product's pages sit in its lead repository's seats
 
@@ -73,6 +76,20 @@ Each kind of product page has one seat in the product's lead repository, and the
 
 **A legal page is a default for counsel to review, and it invents no fact** (`RULE.SUPPORT.PRODUCT.044` · MUST · skill:spn-product/shape). Each page opens with a review note, an unknown fact stays a named placeholder, and a page that still holds one is refused when the site is published. The pages are read from the product's own file, so every site of the product links the same policies in its footer.
 
+## The offer, the readings and the documents
+
+**SaaS Plane decides and records the business of a product and never operates it** (`RULE.SUPPORT.PRODUCT.048` · MUST · skill:spn-product/shape). Taking a payment, keeping the books and running a campaign belong to the tools built for them, which connect through a seam and return readings. Subscriptions, recurring billing on top of Payments, are a planned module, optional and not built.
+
+**A product's offer is written once, as its commercial spine, and read everywhere else** (`RULE.SUPPORT.PRODUCT.049` · MUST · skill:spn-product/shape). The offer says what the product sells, to whom, in which plans and at what price. Plans, entitlements and every business document read from that one place, and until Subscriptions exists the offer only records the plans and prices a product intends, so no page claims a plan is billed. The agent briefs a pricing lens from named, dated sources before a price is proposed and proposes plans and prices as sourced proposals; the developer or partner decides.
+
+**A reading names its source and the date it was read, and a figure with no source is never stated** (`RULE.SUPPORT.PRODUCT.050` · MUST · skill:spn-product/review). A reading is a figure that came back from a running product or its business: the work ledger returns delivery, Analytics usage, Payments revenue, a CRM customers, a tagged bill cost and monitoring availability and speed.
+
+**What runs returns as readings to the decided ground, and each turn of work starts from what is decided** (`RULE.SUPPORT.PRODUCT.051` · MUST · skill:spn-product/shape). A missed measure raises a question, its answer joins the ground, and no turn contradicts what is decided or asks twice.
+
+**A business document is rendered from the offer and the readings, dated and sourced, and never written apart** (`RULE.SUPPORT.PRODUCT.052` · MUST · skill:spn-product/shape). Change a source and the document is drawn again; it is never edited apart. The book names a `document` skill as the one that renders it, and says the shape step gains an offer step and a readings step, brief a pricing lens, and review a sweep that refuses a figure carrying no mark of its source.
+
+**A business document never states a figure, name or claim the pages and readings do not hold** (`RULE.SUPPORT.PRODUCT.053` · MUST · skill:spn-product/review). It invents no revenue, traction, customer name, undated market size, forecast, runway, valuation, competitor figure, or legal or securities claim; where the pages lack the fact it leaves it out and the agent asks.
+
 ## Where it stops
 
-It does not say how a page is written (the Ideate stage and the three skills of this plugin), what a measure is (`../analytics/measures.md`) nor how a screen is built (the surface plugin).
+It does not say how a page is written (the Ideate stage and the three skills of this plugin), how a payment is taken or a plan billed (a payments provider and the planned Subscriptions module), what a measure is (`../analytics/measures.md`) nor how a screen is built (the surface plugin).

@@ -11,7 +11,7 @@ import { PLUGIN } from "./harness.mjs";
 
 export const CLI = resolve(PLUGIN, "src", "scripts", "cli.ts");
 
-/** The approach page, its Plan row carrying `stamp`. */
+/** The approach page. A Plan row keeps no stamp (f9ad155ff, RULE.DEVEX.WORKSPACE.698); `stamp` is for migrations 001, 002 and 005, whose pages were written with one. */
 export function approachPage(stamp = "") {
   return [
     `<meta charset="utf-8">`,
@@ -116,15 +116,14 @@ export function writeRoleArcs(ws, { subject = "probe", title = "the probe", idea
 
 /**
  * Gives the role arcs (or any arc folders already written under `ws`) their place on the approach page: a Plan row carrying
- * `data-arc`, `id` and the arc's stamp, and a What entry, `<arc>-what`, linking the arc's own preview.
+ * `data-arc` and `id` (no stamp, RULE.DEVEX.WORKSPACE.698), and a What entry, `<arc>-what`, linking the arc's own preview.
  */
 export async function writeRolePageParts(ws, arcs = ["ideate", "follow-ups"]) {
-  const { arcStamp } = await import(resolve(PLUGIN, "src", "scripts", "lib", "workstream.ts"));
   const page = join(ws, "approach.html");
   let text = readFileSync(page, "utf8");
   for (const arc of arcs) {
     const data = JSON.parse(readFileSync(join(ws, "arcs", arc, "state.json"), "utf8"));
-    const row = `      <tr id="${arc}" data-arc="arcs/${arc}/state.json" data-arc-stamp="${arcStamp(data)}"><td><p><strong>${arc} &mdash; ${data.title}</strong></p><span class="sds-small">Preview: <a href="notes/${arc}/preview.html">preview.html</a></span></td><td><span class="sds-badge sds-status sds-${String(data.status).toLowerCase()}">${data.status}</span></td></tr>\n`;
+    const row = `      <tr id="${arc}" data-arc="arcs/${arc}/state.json"><td><p><strong>${arc} &mdash; ${data.title}</strong></p><span class="sds-small">Preview: <a href="notes/${arc}/preview.html">preview.html</a></span></td><td><span class="sds-badge sds-status sds-${String(data.status).toLowerCase()}">${data.status}</span></td></tr>\n`;
     const what = `  <h4 id="${arc}-what">The ${arc} arc</h4>\n  <p>Read the preview &rarr; <a href="notes/${arc}/preview.html">the ${arc}</a></p>\n`;
     // `arc edit` already writes the What entry of an arc it opened, so each part is added only where the page lacks it
     if (!text.includes(`data-arc="arcs/${arc}/state.json"`)) text = text.replace("    </tbody>", `${row}    </tbody>`);
@@ -145,15 +144,15 @@ export const CARD = {
 
 /**
  * A workspace holding one open workstream, `031-probe`, kept as data and whole, and a git checkout
- * `spn-x` beside it. The stamp on the page is the arc's own unless `stamp` says otherwise.
+ * `spn-x` beside it. The page carries no stamp unless `stamp` gives one (migrations 001, 002 and 005 read pages written with it).
  */
 /** `placed` puts spn-x on the workspace map as a GENERAL repository (sprepo.json, package.json): `go write` refuses a repository it cannot place (MKT.SCRIPTS.566). */
 export async function dataWorkspace(name, { stamp = null, rows = undefined, placed = false } = {}) {
-  const { arcStamp, writeNameFile } = await import(resolve(PLUGIN, "src", "scripts", "lib", "workstream.ts"));
+  const { writeNameFile } = await import(resolve(PLUGIN, "src", "scripts", "lib", "workstream.ts"));
   const data = arcData(rows);
   const ws = `.spndevex/workstreams/open/031-probe`;
   const root = workspace(name, {
-    [`${ws}/approach.html`]: approachPage(stamp ?? arcStamp(data)),
+    [`${ws}/approach.html`]: approachPage(stamp ?? ""),
     [`${ws}/arcs/N001/state.json`]: `${JSON.stringify(data, null, 2)}\n`,
     [`${ws}/notes/N001/preview.html`]: PREVIEW,
     [`${ws}/notes/N001/plan.md`]: "# N001 plan\n",
@@ -227,4 +226,37 @@ export function ownPlugins() {
     if (before === undefined) delete process.env.CLAUDE_CONFIG_DIR; else process.env.CLAUDE_CONFIG_DIR = before;
     rmSync(dir, { recursive: true, force: true });
   };
+}
+
+/**
+ * The workspace's KPI catalogue as the reader reads it: the dataset folder `spn-ws/data/<org>-workspace/` with `dataset.json`, `definitions.json` (the real
+ * workspace's, copied from `fixtures/workspace-dataset-definitions.json`) and the two record files a KPI code stands on, `catalogue-metric-field` (the field of an
+ * organization measure, its `code`) and `product-catalogue-metric` (a product's measure, its `field.code`). `kpis` is `{ code, retired?, product? }`: a `product`
+ * one is a product-catalogue record, the others are fields; `retired` sets `isActive: false`. Only the fixture's own records are written, and the three parents the
+ * provider's reference check refuses the dataset without (`catalogue`, `catalogue-metric` and `product-catalogue`, one record each).
+ */
+let catalogues = 0;
+export function writeCatalogue(root, kpis, { org = `fixture${catalogues += 1}` } = {}) {
+  // A catalogue is read once for a dataset (the reader memoizes by repository and dataset code), so each write takes a dataset of its own and replaces the last.
+  const repo = join(root, "spn-ws");
+  rmSync(join(repo, "data"), { recursive: true, force: true });
+  const dir = join(repo, "data", `${org}-workspace`);
+  mkdirSync(join(dir, "records"), { recursive: true });
+  writeFileSync(join(repo, "sprepo.json"), JSON.stringify({ type: "WORKSPACE" }));
+  writeFileSync(join(dir, "dataset.json"), `${JSON.stringify({ code: `${org}-workspace`, name: "Fixture workspace", description: "The fixture's KPI catalogue.", referenceDate: null, privateOnly: true, isActive: true }, null, 2)}\n`);
+  writeFileSync(join(dir, "definitions.json"), readFileSync(join(import.meta.dirname, "..", "fixtures", "workspace-dataset-definitions.json"), "utf8"));
+  const words = (code) => code.split(".").pop().toLowerCase();
+  const fields = kpis.filter((one) => !one.product).map((one, at) => ({
+    id: `FX-${String(at + 1).padStart(2, "0")}`, isActive: !one.retired, catalogueMetricId: "FX-01", mtype: "NUMBER", code: one.code, label: words(one.code), description: `The fixture's ${words(one.code)}.` }));
+  const products = kpis.filter((one) => one.product).map((one, at) => ({
+    id: `FXP-${String(at + 1).padStart(2, "0")}`, isActive: !one.retired, productCatalogueId: "FXP", position: at + 1, type: "VALUE",
+    field: { mtype: "NUMBER", code: one.code, label: words(one.code), description: `The fixture's ${words(one.code)}.`, display: "TEXT" },
+    better: "UP", aggregation: "COUNT_DISTINCT", aggregations: [], dimensionCodes: [], reaches: [], groupCode: "FXP", isAdvanced: false }));
+  const one = (name, record) => writeFileSync(join(dir, "records", `${name}.json`), `${JSON.stringify([record], null, 2)}\n`);
+  one("catalogue", { id: "FX", isActive: true, title: "Fixture measures", groups: [{ code: "FX", title: "Fixture" }] });
+  one("catalogue-metric", { id: "FX-01", isActive: true, catalogueId: "FX", position: 1, type: "VALUE", better: "UP", aggregation: "SUM", aggregations: [], dimensionCodes: [], reaches: [], groupCode: "FX", isAdvanced: false });
+  one("product-catalogue", { id: "FXP", isActive: true, title: "Fixture product measures", groups: [{ code: "FXP", title: "Fixture product" }], dimensions: [] });
+  writeFileSync(join(dir, "records", "catalogue-metric-field.json"), `${JSON.stringify(fields, null, 2)}\n`);
+  writeFileSync(join(dir, "records", "product-catalogue-metric.json"), `${JSON.stringify(products, null, 2)}\n`);
+  return dir;
 }

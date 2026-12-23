@@ -9,15 +9,15 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The reply while work runs shows what needs you, then what moved",
-      "seen": "ab1a7c2e"
+      "seen": "39f8910c"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "7d0972e2"
+      "seen": "e0628946"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "seen": "348ede87"
+      "seen": "121b1070"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -61,7 +61,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "27bff256"
+      "seen": "5db4a0fd"
     }
   ]
 }
@@ -121,7 +121,7 @@ conflicts are declared once.
 | **the `spn-devex workstream` commands** | `suggestions.jsonl` and `questions.jsonl`; each arc's `arcs/<arc>/state.json`, `log.jsonl`, `facts.jsonl`, `sheet.json` and its name file `<subject>.md`; the `progress` and `open` blocks inside the pages |
 
 **A file a command owns is never edited by hand**: the PreToolUse hook refuses a direct write to it, an
-edit that touches a `progress` or `open` block, and a hand edit of an arc's `data-arc-stamp`. A page you
+edit that touches a `progress` or `open` block. A page you
 write may hold a region a command writes, and then the region's owner is the command. A generated kind
 is added only with the developer's approval, and these two have it. The folder is drawn in
 [`workspace.md`](workspace.md).
@@ -151,8 +151,8 @@ write the `row` commands name, in a `note:` line, a build row with no `repo` or 
 **The `workstream` commands are the only writers of what a script owns — MUST.** Every `show` takes
 `--json`. Each write appends its event to the arc's log, refreshes the progress block, and prints any
 finding of `state check` for its workstream. The grammar reads at most three words after the plugin's
-name, so `workstream arc stamp write` is the group `workstream`, the subject `arc` and the action
-`stamp`, and `write` is the first word that action takes.
+name, so `workstream progress write` is the group `workstream`, the subject `progress` and the action
+`write`, the first word that action takes.
 
 | Command | What it does, and what it answers |
 | --- | --- |
@@ -165,7 +165,6 @@ name, so `workstream arc stamp write` is the group `workstream`, the subject `ar
 | `row note <arc> <row> "<text>"` | writes one line on a row's log and changes nothing else |
 | `row edit <arc> <row> [--title …] [--kind …] [--repo …] [--work …] [--model …] [--blocked-by …] [--touches …] [--position …]` | changes the fields of a row the arc holds; a row it does not hold is refused, and `row add` is named |
 | `row discard <arc> <row> --note "…"` | takes a waiting, ready or deferred row found invalid or not needed out of `state.json`; its `discarded` log line carries the developer's words and the row's *What* |
-| `arc stamp write <arc>` | restamps the arc's *Plan* row, once its part of the page is current |
 | `arc delete <arc> --note "…"` | deletes an arc never decided, both its folders, on the developer's words; an arc ever decided is refused, and becomes `DROPPED` instead |
 | `report write <workstream> <notes/N<nnn>/orders/<row>.report.md>` | folds a child's hand-back in from its front matter: state, proof, cost, commits, follow-ups. `ok · N007 18/19 · 57b added · 58 ready` |
 | `fact write <arc> --source <repository>/<path>[:<line>] --fact "…"` | one fact, its source's current commit pinned: `f12 · pinned 8b99ae92` |
@@ -184,7 +183,7 @@ backlog workstream holds it.
 
 **`state check` reads every open and backlog workstream, and never a closed one.** It validates each
 arc's data; an arc with no preview, and no second preview beside the one by its fixed name; the stamp of
-each arc's *Plan* row, a hash of the arc's goal, title and repositories; the arc's own *Plan* row (or, on an older page, its `What` entry,
+the arc's own *Plan* row (or, on an older page, its `What` entry,
 `<arc>-what`), which links its preview, and an entry or a preview that links another arc's preview;
 a `{{…}}` slot left in the preview of a decided arc; the cards against
 their records; the report of each landed row with an order; and each status against
@@ -202,7 +201,7 @@ files it writes, and a file a command owns is written only by that command.
 | Step | Files it writes |
 | --- | --- |
 | shape | `suggestions.jsonl`, by command; nothing else moves |
-| open the arc, as the plan becomes clear | `state.json`, `log.jsonl` and `<subject>.md`, by command (`arc edit <arc> --title … --subject … --goal …`); the preview from the template; a place in `How`; the *Plan* row (`docs cycles write`), then `arc stamp write` |
+| open the arc, as the plan becomes clear | `state.json`, `log.jsonl` and `<subject>.md`, by command (`arc edit <arc> --title … --subject … --goal …`); the preview from the template; a place in `How`; the *Plan* row (`docs cycles write`), which keeps no stamp |
 | preview and cards | the preview, filled by planning jobs, which record no step, while the arc reads `PROPOSED`; the cards in `Open`, by `question raise`; each fact read, by `fact write` |
 | decide | the developer's go on the preview, written with their words: `arc edit <arc> --status DECIDED --note "<the developer's words>"`, with `--wait` where they said wait; the answers folded into `What` and the preview, and each line the write lists as still saying proposed brought current; the register rows owed |
 | plan | the rows, by `row add`, each with its kind, model, `blockedBy` and `touches`; `plan.md` where the arc has traps, a set or a move table; the one line of each new place in the page's `How` |
@@ -703,7 +702,9 @@ them this way:
 
 **The views a card carries are the ones its signs call for, made fresh and on record** (`RULE.DEVEX.WORKSPACE.492` · MUST · check:questions). The repository sign is worked out from the paths the card cites, never taken from you. Two signs or more need that many fresh views, and the partner sign a Partner view among them. A view counts as fresh only when its whole words are in the arc's `work/` folder and a panel's launch for that lens is on record. Write a fresh view's brief from the card's why, what, nearest construct and signs, so it reads the problem before any proposal, and show it the proposals only after it has answered.
 
-**A proposal in chat ends as a card or a suggestion** (`RULE.DEVEX.WORKSPACE.493` · MUST · check:stop). A suggestion may be put in chat with its `S<n>`. The approach page's questions part draws open questions only, never a suggestion, and a suggestion that needs the developer's call becomes a question card. A question put to the developer is a card, raised on the approach page before the reply ends, and the reply names its `Q<n>`. The turn-end check sends back a reply that puts a choice to the developer without an open `Q<n>` or a recorded `S<n>`, a choice being lettered options or a question between ways, and one that names a number no record holds.
+**A proposal in chat ends as a card or a suggestion, or carries its cards in full in its Open questions section** (`RULE.DEVEX.WORKSPACE.493` · MUST · check:stop). A suggestion may be put in chat with its `S<n>`. The approach page's questions part draws open questions only, never a suggestion, and a suggestion that needs the developer's call becomes a question card. A question put to the developer is a card, raised on the approach page before the reply ends, and the reply names its `Q<n>`: in full, or, when the reply shows a proposal, in full in the proposal's Open questions section at its end (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). The turn-end check sends back a reply that puts a choice to the developer without an open `Q<n>` or a recorded `S<n>`, a choice being lettered options or a question between ways, and one that names a number no record holds.
+
+**A proposal shown to the developer carries the choices the agent settled and ends with its open questions in full** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). Write each choice the agent settled in the body as *decided in this proposal: X, because …*, with what was weighed in one line. End the proposal with an **Open questions** section that holds each card the developer must answer, in full: its `Q<n>`, why, the views, the lettered options with what each does and costs, and the recommendation with its reason. Close with the question asked once. Approving the recommendations answers every listed card, or the developer picks a letter per card; answer each card with the developer's words. The cards are still raised first as `Q<n>` by `workstream question raise`. There is no separate open-questions list beside the proposal, and no card is reduced to a one-line mention. A card with no proposal beside it keeps its full form under **Needs you** at the top. The turn-end check passes a reply when every raised card is in full (its `Q<n>`, lettered options and a recommendation) under an **Open questions** heading near its end. The developer, 23 December 2026: *"dont show me open questions, proposal should cover open questions such if reviewed and apporved it covers"*; *"or one shuold ask open question with porposal at end"*; and *"why ur not showing open questions in details at end of proposal then only dev can answer"*.
 
 **An answer lands in the card and the arc in the same turn, and in a preview only where the preview
 shows that card — MUST.** An answer to a card, or any point the developer makes in review, lands
@@ -736,11 +737,11 @@ cost, are stated once, in `refs/devex/agent/agent.md`.**
 **A reply opens with Needs you only when a new question arrives in it, or when the work is done or
 blocked and you now wait for the developer** (`RULE.DEVEX.WORKSPACE.189` · MUST · check:orientation). A progress reply says
 what moved while the work still runs. It carries no such part, and it does not repeat an open card.
-The milestone line between batches is a progress reply.
+The milestone line between batches is a progress reply. A reply that shows a proposal puts each card in full in the proposal's **Open questions** section at its end, and that section is the card's place in the reply (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). A card with no proposal beside it keeps the full form under Needs you at the top.
 
 | The reply | Opens with **Needs you** | What the part holds |
 | --- | --- | --- |
-| raises a new question | yes | the new card in full, in markdown, once |
+| raises a new question | yes | the new card in full, in markdown, once; when the reply shows a proposal, the card is set out in full in the proposal's Open questions section at its end instead |
 | ends the work, or says it is blocked, and you now wait | yes | each open card in one line: its number, its question, and where it is |
 | says what moved while work still runs | no | nothing. The reply holds the progress only |
 
@@ -849,7 +850,7 @@ swept whole fourteen days after its newest write. It lists the workstream folder
 the time it last wrote each arc, and the last finding of each note it was told. No person reads it, and it never says which state a workstream is
 in: the folder tree says that. A window writes an arc when a write goes inside the arc's
 `arcs/<arc>/` or `notes/<arc>/`, or when it runs a `workstream` command that writes the arc's data:
-`arc edit`, `row add`, `row state`, `row note`, `row edit` or `row discard` on the arc, `fact write`, `arc stamp write`, `question raise` on it,
+`arc edit`, `row add`, `row state`, `row note`, `row edit` or `row discard` on the arc, `fact write`, `question raise` on it,
 `question show`, `answer` or `withdraw` on one of its cards, and `report write` with a report under its
 notes.
 
@@ -976,9 +977,9 @@ plain questions at a time until you can say these back in one block.
 | **what they want to see first**, and in what form | the `ideate` arc and its preview |
 | **the limits**: what must not change, and what a release may be | the traps, and the steps that are never written |
 
-Before it opens, propose the KPIs the work expects to move, taken from the active goals' KPI lists, and ask the developer which stand; a
-workstream that moves none says why in words (`--no-kpi`). You never pick them quietly: `workstream open` takes `--kpis <CODE>,…` or `--no-kpi "<why>"`,
-and refuses neither, both, or a code the workspace's catalogue lacks or has retired.
+Before it opens, propose the KPIs the work expects to move, taken from the active goals' KPI lists, and ask the developer which stand, each with one how sentence, "A … so …", saying how the work moves it, and an estimate (`--expected` or `--expected-text`) only where the developer or the research gives one, always with its basis; a
+workstream that moves none says why in words (`--no-kpi`). You never pick them quietly: `workstream open` takes `--kpis <CODE>,…` with `--how <CODE>="…"` for each, or `--no-kpi "<why>"`,
+and refuses neither, both, a KPI with no how, an estimate with no basis, or a code the workspace's catalogue lacks or has retired.
 
 You do not need the arcs, the steps or the sizes: shaping finds those. At the yes, run `workstream open`, which takes
 the six things as one block and refuses a block with one missing. A new workstream stays the developer's call, so
@@ -1019,12 +1020,13 @@ section, with no report file.
 which bootstrap writes — opens all its arcs at once, and none is empty.
 
 - **The layout data is the shape, read-only** (`RULE.DEVEX.WORKSPACE.540` · MUST · skill:spn-devex/bootstrap):
-  `refs/devex/workspace/foundation-layout.json` holds `questions`, `ground`, `rounds` (each with `startsWith`,
-  `joinsWhen` and its `sections`: `id`, `title`, `needed`, `waitsOn`, `lands`) and `arcs` (`id`, `title`,
-  `subject`, `goal`, `landsIn`, `tree`). Never add, drop or reorder one in a workstream; a struck part is
-  struck by the founder's words.
+  `refs/devex/workspace/foundation-layout.json` holds `questions`, `ground` and `parts`, one for each short workstream of a
+  new platform (the organization, one product's shape, that product's first build), each with its `rounds` (each with
+  `startsWith`, `joinsWhen` and its `sections`: `id`, `title`, `needed`, `waitsOn`, `lands`) and its `arcs` (`id`, `title`,
+  `subject`, `goal`, `landsIn`, `tree`). A workstream reads only its own part. Never add, drop or reorder one in a
+  workstream; a struck part is struck by the founder's words.
 - **The workstream keeps the answers in `arcs/ideate/layout.json`**, written by `spn-devex workstream layout
-  write <NNN> [--known <section>=<words> …]` and changed only by the layout commands. A section is `PENDING`
+  write <NNN> [--part <part>] [--known <section>=<words> …]` and changed only by the layout commands. A section is `PENDING`
   until answered, `PROPOSED` once its Known is filled, `DECIDED` on the founder's yes, or `STRUCK`.
 - **An answer is recorded once and cited where it lands** (`RULE.DEVEX.WORKSPACE.541` · MUST · skill:spn-devex/bootstrap):
   `layout answer <NNN> <section>[,<section>…] --said "…"` records one decision every named section cites;
@@ -1136,7 +1138,7 @@ comes back on its event, and wrong or unneeded work has none. `workstream row di
 the words and the row's *What*. Discarded is no state, so no page shows it and the close never sees it.
 Only a waiting, ready or deferred row goes. A row running, stopped, landed or carried is refused, and so
 is a row with rows under it or a row another row waits on, until those are discarded or rewritten. The
-page moves only where the arc's goal or repositories moved with it, and then `arc stamp write` follows.
+page moves only where the arc's goal or repositories moved with it, and then only its written *Why* and *What* are owed (`RULE.DEVEX.WORKSPACE.698`).
 
 **A row with rows under it takes its state from them**, and never has one written. **A row that waits
 on a card names it in `blockedBy`** (`q<n>`): it is not ready while the card is open, nobody picks it
@@ -1621,7 +1623,7 @@ which the `workstream question` commands write from `questions.jsonl`. The table
 an item cell with the title, the line and one line of Key: value facts (the preview first, then each sample, by
 kind, linked, with no state; a CARRIED or DROPPED reason, or a decided arc's wait, as a fact), and Status, the word as its
 badge. Each row carries the arc's address as its id, `id="<arc>"`, then `data-arc="arcs/<arc>/state.json"`
-and the arc's stamp. **`How`'s places come from the rows' `repo`**: each repository the rows name has
+(no stamp: `RULE.DEVEX.WORKSPACE.698`). **`How`'s places come from the rows' `repo`**: each repository the rows name has
 its `h3`, which the command adds where `How` has none, and a facts line `Arcs:` naming the arcs whose
 rows reach it. The one line under the heading, what changes there and what ships, is yours.
 
@@ -1648,14 +1650,12 @@ shows, so the two never disagree: `PLANNING` until the first step of any arc sta
 which says *waiting for your review* once every arc has landed, and `DONE` on the word to close. The done
 colour appears only when the arc's steps work out `LANDED`.
 
-**The rest of the page is yours to bring current in the same step** (`RULE.DEVEX.WORKSPACE.251` · MUST · check:confirmed). A
-new arc, or an arc whose goal, title or repositories changed, owes the page its `Why`, its `What` and
-its `How`, and a Summary and a Description that still cover what the page plans. The stamp holds it:
-each *Plan* row carries `data-arc-stamp`, a hash of its arc's goal, its title and its repositories
-(its `repos` and each row's `repo`), never of its rows; `workstream state check` fails a stamp behind
-them, and the Stop hook refuses to end a turn on it. **Adding a row never puts the page behind.**
-Once the page is current, `workstream arc stamp write <arc>` writes the new stamp, and it is the
-stamp's only writer. A `What` or `How` subsection that has a preview ends in a *Read the
+**A part that moves never puts the approach page behind** (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check). The
+page's *Plan*, *How* and *Deferred* are drawn from the arcs' and the suggestions' records, so a part proposed,
+re-goaled or widened to a new repository changes them with no edit, and no stamp is kept on a *Plan* row. A workstream has four pages, each in three zones and written for a developer (`RULE.DEVEX.WORKSPACE.694`, `RULE.DEVEX.WORKSPACE.697`): the approach, the ideate part, each build part and the follow-ups part. Only what
+judgement writes, *Why* and *What*, is the agent's to keep true, and a part's domains are its content headings: the
+approach's domains are their union (`RULE.DEVEX.WORKSPACE.696`). `workstream state check` fails an arc with no preview
+and an arc whose own *Plan* row does not link it, and the Stop hook refuses to end a turn on it. A `What` or `How` subsection that has a preview ends in a *Read the
 preview →* line. The subsection says the decision in two or three sentences, and the preview holds
 the detail. The page never states a preview's tables, trees or lists a second time, and one section
 of the page never repeats another (`RULE.DEVEX.WORKSPACE.223` · GUIDE).
@@ -1808,10 +1808,10 @@ Nothing above is enforced by good intentions. Every transition that can be check
 | a page keeps its shape and its voice, and its Plan section holds a table that matches the arcs | `doc-check.ts`, on every write |
 | the outline folds | `doc-check.ts` |
 | an answered card does not sit in `Open` | `split-plan.ts`, on every write |
-| every row accounted for, and the page stamped, before a close — a row still waiting, ready, running or stopped refuses | `split-plan.ts --gate close` |
-| a file a script owns, a `progress` or `open` block, and an arc's stamp written only by its command | `workstream-owner.ts`, on every write |
+| every row accounted for before a close — a row still waiting, ready, running or stopped refuses | `split-plan.ts --gate close` |
+| a file a script owns, and a `progress` or `open` block | `workstream-owner.ts`, on every write |
 | a card on a page that is its record rendered, and never typed | `questions.ts`, on every write to a page |
-| each open and backlog workstream whole: its data, one preview per arc, each arc's `What` entry linking its own preview and no other, each arc's row in Plan and its stamp current with its goal, title and repositories, an approach page to stand on, a stored `LANDED` arc with every step landed, every card equal to its record, the report of each landed row with an order | `workstream state check`; the Stop hook refuses a turn while it fails for this window's workstream |
+| each open and backlog workstream whole: its data, one preview per arc, each arc's `What` entry linking its own preview and no other, each arc's row in Plan, an approach page to stand on, a stored `LANDED` arc with every step landed, every card equal to its record, the report of each landed row with an order | `workstream state check`; the Stop hook refuses a turn while it fails for this window's workstream |
 | a step started before the go or against a wait, a stored status moved without the developer's words, `RUNNING` written, and a step added to an arc that reads `LANDED` | `workstream arc edit`, `row add` and `row state` refuses it; `workstream state check` names a step running on an arc not `DECIDED` or holding a wait |
 | an arc ever decided deleted, or one never decided dropped | `workstream arc delete` and `arc edit`, which name the other |
 | a close while an arc is `PROPOSED` or `DECIDED`, or before the `follow-ups` arc has landed, while `go check` finds anything, or while a part of the plan has not landed and was not dropped on the developer's words by `go drop` | `split-plan.ts --gate close` |

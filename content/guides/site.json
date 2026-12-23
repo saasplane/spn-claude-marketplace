@@ -1,6 +1,8 @@
 {
   "mtype": "GUIDE",
-  "expose": "PUBLIC",
+  "privateOnly": false,
+  "datasets": [],
+  "referenceDate": null,
   "product": null,
   "app": {
     "themes": {
@@ -47,8 +49,8 @@
   "categories": null,
   "picks": {
     "featured": [
-      "INSTALL_THE_PLUGINS",
-      "RUN_THE_HOOKS_TESTS"
+      "SET_UP_INSTALL_THE_PLUGINS",
+      "PROVE_RUN_THE_HOOKS_TESTS"
     ],
     "popular": []
   }

@@ -102,6 +102,8 @@ export const DEFAULT_PROGRAMS: Program[] = [
   { script: "spn-infra", matches: pluginCli("spn-infra"), levels: 2, deeper: PLUGIN_SUBJECTS["spn-infra"] },
   { script: "nx", matches: named("nx"), levels: 1 },
   { script: "git", matches: named("git"), levels: 1, valued: ["C", "c", "git-dir", "work-tree", "namespace"] },
+  { script: "gh", matches: named("gh"), levels: 2 },
+  { script: "tofu", matches: named("tofu"), levels: 1 },
   { script: "docker", matches: named("docker"), levels: 1,
     deeper: Object.fromEntries(DOCKER_GROUPS.map((group) => [group, true as const])),
     valued: ["context", "H", "host", "config", "l", "log-level", "f", "file", "p", "project-name", "env-file", "profile",

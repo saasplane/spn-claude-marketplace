@@ -1,6 +1,8 @@
 {
   "mtype": "DOCS",
-  "expose": "PRIVATE",
+  "privateOnly": true,
+  "datasets": [],
+  "referenceDate": null,
   "product": null,
   "app": {
     "themes": {

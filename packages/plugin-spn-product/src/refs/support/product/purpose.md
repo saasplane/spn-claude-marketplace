@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/02-purpose.md",
-      "seen": "d482a5fa"
+      "seen": "99e2f8a4"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/02-purpose/",
@@ -36,10 +36,12 @@ Write or check a purpose page: the one every other page of a product leans on, w
 
 **Brand, legal and contact facts are held once, in the org's node in the estate, and a page reads them** (`RULE.SUPPORT.PRODUCT.006` · MUST · skill:spn-product/brief). Legal name, address, contacts and social profiles are never retyped on a page.
 
+A purpose also says what sets the product apart from what a person could use instead, and who pays for it, which may differ from who uses it. Map the partner's industry onto these words from named, dated sources and propose them. What is sold, in which plans and at what price is not written here: it is the product's offer, which the Product domain's Offer chapter holds.
+
 ## The org page
 
 The org's purpose is the six pages of `docs/01-purpose/` in the workspace repository (`ships.md`): the problem, the vision, the way, the approach, the people and the goals. They say who the org is and who it serves; who decides each area is the workspace's organization model.
 
 ## Where it stops
 
-It does not say who the product serves (`people.md`) nor how a goal is measured (`goals.md`).
+It does not say who the product serves (`people.md`) nor how a goal is measured (`goals.md`), nor what it sells and for how much (the Offer chapter).

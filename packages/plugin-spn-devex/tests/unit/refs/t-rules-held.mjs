@@ -55,6 +55,8 @@ ok("[MKT.SCRIPTS.436] every rule held by a check names a check the plugins regis
   unregistered.map((rule) => `${rule.id} → check:${rule.params.check}`).join("\n        "));
 
 const unproved = held.filter((rule) => {
+  // A rule held by a repository's own test file (`check:<name>.spec.ts`) is proved in that repository, by that file, so the plugins owe it no case.
+  if (isTestHolder(rule.params.check)) return false;
   if (tests.includes(rule.id)) return false;
   return !rows.filter((row) => cites(row, rule.id)).some((row) => tests.includes(`[${idOf(row)}]`));
 });

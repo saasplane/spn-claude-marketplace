@@ -349,5 +349,58 @@ console.log("\n=== a test run carries the Test stage whatever the window's stage
   same("[MKT.HOOKS.41] a test runner is stage TEST in a Build window", rows.filter((one) => one.stage === "TEST").length, 2);
 }
 
+console.log("\n=== a command's stage comes from the command (RULE.DEVEX.FUNCTION.123, 125)");
+{
+  const root = workspace("2p-stage", { ...ON, "spn-infra-ts/full-run.sh": "#!/bin/zsh\nspnutils apps test --tier unit\n", "spn-infra-ts/rerun-nodes.sh": "echo hi\n", "spn-infra-ts/tidy.sh": "echo hi\n" });
+  const run = (id, command) => {
+    const before = call(root, id, command);
+    hook("pretooluse", { ...before, hook_event_name: "PreToolUse" });
+    hook("closed", { ...before, hook_event_name: "PostToolUse", tool_response: { stdout: "", stderr: "" } });
+  };
+  const cases = [
+    ["jest", "npx jest a.test.ts", "TEST"], ["tofu test", "tofu test", "TEST"],
+    ["push", "git push origin feat/x", "DELIVER"], ["pr create", "gh pr create --fill", "DELIVER"], ["pr merge", "gh pr merge 3 --merge", "DELIVER"],
+    ["promote", "spnutils repo promote uat", "DELIVER"], ["release", "spnutils apps release --apply", "DELIVER"], ["publish", "spnutils repo artifacts publish docs", "DELIVER"],
+    ["commit", "git commit -m x -- a.ts", "BUILD"], ["nx build", "nx run spn-x:build", "BUILD"], ["apps build", "spnutils apps build", "BUILD"], ["artifacts gen", "spnutils repo artifacts gen", "BUILD"],
+  ];
+  cases.forEach(([, command], i) => run(`toolu_s${i}`, command));
+  const rows = commands(root);
+  cases.forEach(([label, command, want], i) => same(`[MKT.HOOKS.41] ${label}: ${command} is stage ${want}`, rows[i]?.stage, want));
+  run("toolu_full", "zsh full-run.sh");
+  run("toolu_rerun", "bash ./rerun-nodes.sh");
+  run("toolu_tidy", "bash tidy.sh");
+  const after = commands(root);
+  same("[MKT.HOOKS.41] a shell script that runs tests is one COMMAND row, stage TEST, named by the script", after.slice(cases.length).map((one) => [one.call.program, one.stage]), [["full-run.sh", "TEST"], ["rerun-nodes.sh", "TEST"]]);
+  same("[MKT.HOOKS.41] a shell script that runs no test is not recorded", after.length, cases.length + 2);
+}
+
+console.log("\n=== every command class, read without a hook");
+{
+  const { stageOfCommand } = await import("../../../../src/scripts/lib/stage-of-work.ts");
+  for (const [command, want] of [["npx playwright test", "TEST"], ["spnutils infra test unit", "TEST"], ["spnutils apps test --tier unit", "TEST"], ["node tests/run.mjs", "TEST"],
+    ["npx vitest run", "TEST"], ["spnutils infra release", "DELIVER"], ["git commit -m x && git push", "DELIVER"], ["spnutils apps release && npx vitest run a", "TEST"],
+    ["spnutils repo artifacts gen docs", "BUILD"], ["spnutils apps gen-barrel", "BUILD"], ["git status", null]])
+    same(`[MKT.HOOKS.41] ${command} is ${want}`, stageOfCommand(command, tmpdir()), want);
+}
+
+console.log("\n=== time waiting on a permission prompt is not run time");
+{
+  const root = workspace("2p-wait", ON);
+  const before = call(root, "toolu_wait", "spnutils apps release --apply");
+  hook("pretooluse", { ...before, hook_event_name: "PreToolUse" });
+  const file = join(pendingOf(root), "toolu_wait.json");
+  const started = JSON.parse(readFileSync(file, "utf8"));
+  const now = Date.now();
+  writeFileSync(file, JSON.stringify({ ...started, at: now - 3_600_000, askedAt: now - 3_590_000, grantedAt: now - 10_000 }));
+  hook("closed", { ...before, hook_event_name: "PostToolUse", tool_response: { stdout: "", stderr: "" } });
+  const row = commands(root)[0];
+  same("[MKT.HOOKS.41] the row holds waitedMs, and an ms without it", [row?.waitedMs, row?.ms >= 20_000 && row?.ms < 60_000], [3_580_000, true]);
+  const plain = workspace("2p-nowait", ON);
+  const again = call(plain, "toolu_p", "git push");
+  hook("pretooluse", { ...again, hook_event_name: "PreToolUse" });
+  hook("closed", { ...again, hook_event_name: "PostToolUse", tool_response: { stdout: "", stderr: "" } });
+  same("[MKT.HOOKS.41] a call that waited on nothing carries no waitedMs", "waitedMs" in commands(plain)[0], false);
+}
+
 console.log(failed ? `\n  ${failed} of ${total} FAILED — bash timing` : `\n  all ${total} passed — bash timing`);
 process.exit(failed ? 1 : 0);

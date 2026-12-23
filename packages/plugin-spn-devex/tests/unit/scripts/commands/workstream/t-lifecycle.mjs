@@ -2,7 +2,7 @@
 // close gate. Run as the agent types the commands, in a throwaway workspace.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { writeClosingBlock, cli, ownPlugins, dataWorkspace } from "../../../../helpers/workstream-fixture.mjs";
+import { writeClosingBlock, cli, ownPlugins, dataWorkspace, writeCatalogue } from "../../../../helpers/workstream-fixture.mjs";
 import { workspace } from "../../../../helpers/fixture.mjs";
 
 // `go write` finds the passes through installed_plugins.json: this repository's own refs speak, never the installed copy.
@@ -31,11 +31,8 @@ console.log("=== open: a block with one of the six things missing is refused");
   }, [".spndevex/workstreams/closed/012-old-work", ".spndevex/workstreams/open", ".spndevex/workstreams/backlog"]);
   const put = (name, block) => { const file = join(root, name); writeFileSync(file, JSON.stringify(block)); return file; };
   // THE WORKSPACE'S KPI CATALOGUE: a workstream opens naming KPIs from it, or why it moves none.
-  mkdirSync(join(root, "spn-ws", "data", "company"), { recursive: true });
-  writeFileSync(join(root, "spn-ws", "sprepo.json"), JSON.stringify({ type: "WORKSPACE" }));
-  writeFileSync(join(root, "spn-ws", "data", "company", "catalogue.data.json"), JSON.stringify({ metrics: [
-    { field: { code: "KPI.ACTIVATION" } }, { field: { code: "KPI.CHURN" } }, { field: { code: "KPI.OLD" }, retired: true }] }));
-  const open = (...args) => cli(root, ["workstream", "open", ...args, ...(args.includes("--kpis") || args.includes("--no-kpi") ? [] : ["--kpis", "KPI.ACTIVATION"])]);
+  writeCatalogue(root, [{ code: "KPI.ACTIVATION" }, { code: "KPI.CHURN", product: true }, { code: "KPI.OLD", retired: true }]);
+  const open = (...args) => cli(root, ["workstream", "open", ...args, ...(args.includes("--kpis") || args.includes("--no-kpi") ? [] : ["--kpis", "KPI.ACTIVATION", "--how", "KPI.ACTIVATION=A partner reads it so activation rises"])]);
   const opened = (state) => join(root, ".spndevex", "workstreams", state);
 
   const { limits, ...short } = BLOCK;
@@ -55,13 +52,18 @@ console.log("=== open: a block with one of the six things missing is refused");
   const retired = open("--file", put("whole.json", BLOCK), "--note", WORDS, "--kpis", "KPI.OLD");
   ok("[MKT.SCRIPTS.309] red: a retired KPI code is refused by name", retired.code !== 0 && retired.out.includes("KPI.OLD") && retired.out.includes("retired") && !existsSync(join(opened("open"), "041-probe-reach")), retired.out);
 
+  const noHow = open("--file", put("whole.json", BLOCK), "--note", WORDS, "--kpis", "KPI.CHURN");
+  ok("[MKT.SCRIPTS.309] red: a KPI with no how is refused and nothing is written", noHow.code !== 0 && /no `how`/.test(noHow.out) && !existsSync(join(opened("open"), "041-probe-reach")), noHow.out);
+  const noBasis = open("--file", put("whole.json", BLOCK), "--note", WORDS, "--kpis", "KPI.CHURN", "--how", "KPI.CHURN=A x so y", "--expected", "KPI.CHURN=4");
+  ok("[MKT.SCRIPTS.309] red: an estimate with no basis is refused", noBasis.code !== 0 && /no `basis`/.test(noBasis.out) && !existsSync(join(opened("open"), "041-probe-reach")), noBasis.out);
+
   const made = open("--file", put("whole.json", BLOCK), "--note", WORDS);
   const folder = join(opened("open"), "041-probe-reach");
   ok("[MKT.SCRIPTS.309] the next number is taken above the recorded one and the folder is made", made.code === 0 && existsSync(join(folder, "approach.html")), made.out);
   ok("[MKT.SCRIPTS.309] the number is recorded, and the other nodes of the state file are kept",
     json(join(root, ".spndevex", "state.json")).workstreams.lastNumber === 41 && json(join(root, ".spndevex", "state.json")).debug.telemetry === false);
   const written = existsSync(join(folder, "value.json")) ? json(join(folder, "value.json")) : {};
-  ok("[MKT.SCRIPTS.309] the value file is written at open with the KPIs given, no noKpi and no stream", JSON.stringify(written.kpis) === '["KPI.ACTIVATION"]' && written.noKpi === null && !("stream" in written), JSON.stringify(written));
+  ok("[MKT.SCRIPTS.309] the value file is written at open with the KPIs given, no noKpi and no stream", JSON.stringify(written.kpis) === '[{"kpi":"KPI.ACTIVATION","how":"A partner reads it so activation rises"}]' && written.noKpi === null && !("stream" in written), JSON.stringify(written));
   const page = existsSync(join(folder, "approach.html")) ? readFileSync(join(folder, "approach.html"), "utf8") : "";
   ok("[MKT.SCRIPTS.309] the approach page is written from the block", page.includes("041 Probe Reach") && page.includes(BLOCK.whyNow) && page.includes(BLOCK.limits) && page.includes(BLOCK.reaches), page.slice(0, 200));
   ok("[MKT.SCRIPTS.402] the new page reads Why, What, Plan, How, Open, with the arcs table and the progress block in the Plan section between What and How",

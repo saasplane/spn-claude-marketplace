@@ -1,10 +1,14 @@
 // The workspace's KPI catalogue, as a workstream's value names its KPIs from it (RULE.DEVEX.WORKSPACE.623).
 //
-// The catalogue is the workspace repository's `data/company/catalogue.data.json` (the repository whose `sprepo.json` says `WORKSPACE`): its `metrics`, each
-// metric's code being `field.code` (`KPI.ACTIVATION`). A metric with `retired: true` is retired. Where the workspace has no such file there is no catalogue.
+// The catalogue is read from the workspace's dataset, `data/<org>-workspace` of the workspace repository (the repository whose `sprepo.json` says `WORKSPACE`), through
+// Support's file provider (`SPDatasetProviderFile` of `@saasplane/support-server-ts`, 27.1.0 and after), never by a path into its files. A KPI code is `<PRODUCT>.<WORD>`
+// (RULE.SUPPORT.PRODUCT.055) and stands on two record types: the field of an organization measure (`CATALOGUE_METRIC_FIELD`, its `code`) and a product's measure
+// (`PRODUCT_CATALOGUE_METRIC`, its `field.code`). A record out of use (`isActive: false`), or a field whose measure is, is retired. Where no workspace dataset is there, or no
+// provider of 27.1.0 is installed, there is no catalogue, and a check that needs one says so and never refuses.
 
-import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
+import { delimiter, dirname, join } from "node:path";
 
 const json = (path: string): any => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } };
 
@@ -24,13 +28,83 @@ export const devexRepoOf = (root: string): string | null => repoOfType(root, "DE
 
 export type Catalogue = Map<string, { retired: boolean }>;
 
-/** Every KPI the catalogue holds, by code; null where the workspace has no catalogue file. */
+/** The Support version that ships the dataset provider. */
+const PROVIDER_FROM = [27, 1, 0] as const;
+const PROVIDER_PACKAGE = join("node_modules", "@saasplane", "support-server-ts");
+
+const versionAtLeast = (version: unknown): boolean => {
+  const parts = String(version).split(/[.-]/).slice(0, 3).map(Number);
+  if (parts.length < 3 || parts.some((n) => !Number.isFinite(n))) return false;
+  for (let i = 0; i < 3; i++) if (parts[i] !== PROVIDER_FROM[i]) return parts[i] > PROVIDER_FROM[i];
+  return true;
+};
+
+/** The installed `@saasplane/support-server-ts` of 27.1.0 or after: the workspace's own, then the one the `spnutils` on the path carries. Null where none. */
+function providerPackage(workspaceRepo: string, root: string): string | null {
+  const places = [join(workspaceRepo, PROVIDER_PACKAGE), join(root, PROVIDER_PACKAGE)];
+  for (const dir of (process.env.PATH ?? "").split(delimiter)) {
+    if (!dir || !existsSync(join(dir, "spnutils"))) continue;
+    try {
+      let at = dirname(realpathSync(join(dir, "spnutils")));
+      for (let hops = 0; hops < 8; hops++, at = dirname(at)) {
+        places.push(join(at, PROVIDER_PACKAGE), join(at, "node_modules", "@saasplane", "utility-ts", PROVIDER_PACKAGE));
+        if (dirname(at) === at) break;
+      }
+    } catch { /* an unreadable link is no place */ }
+  }
+  for (const place of places) if (existsSync(join(place, "package.json")) && versionAtLeast(json(join(place, "package.json"))?.version)) return place;
+  return null;
+}
+
+/** What runs in a child process: the provider of the installed package reads both record types and prints their codes, with whether each is in use. Synchronous callers wait on it. */
+const READER = `
+const { createRequire } = require("node:module");
+const [pkg, data, dataset] = process.argv.slice(1);
+const { SPDatasetProviderFile } = createRequire(pkg + "/package.json")("./index.cjs");
+const provider = new SPDatasetProviderFile({ root: data });
+const read = async (recordType) => (await provider.searchDatasetRecords({ dataset, recordType, fieldCodes: [], facetCodes: [], parts: ["RECORDS"], page: { page: 1, records: null },
+  filter: { activeState: "ALL", fields: [], ids: [] }, sorts: [] })).records;
+(async () => {
+  const measures = new Map((await read("CATALOGUE_METRIC")).map((one) => [one.id, one.isActive]));
+  const out = [];
+  for (const one of await read("CATALOGUE_METRIC_FIELD")) {
+    const code = one.fields.code?.value, metric = one.fields.catalogueMetricId?.option?.code ?? one.fields.catalogueMetricId?.value;
+    if (typeof code === "string") out.push({ code, retired: !one.isActive || measures.get(metric) === false });
+  }
+  for (const one of await read("PRODUCT_CATALOGUE_METRIC")) {
+    const code = one.fields.field?.values?.code?.value;
+    if (typeof code === "string") out.push({ code, retired: !one.isActive });
+  }
+  process.stdout.write(JSON.stringify(out));
+})().catch((fault) => { process.stderr.write(String(fault && fault.message || fault)); process.exit(1); });
+`;
+
+const memo = new Map<string, Catalogue | null>();
+
+/** The workspace's dataset folder: `data/<org>-workspace` of the workspace repository. Null where there is none. */
+const workspaceDataset = (repo: string): string | null => {
+  const names = (() => { try { return readdirSync(join(repo, "data")); } catch { return []; } })();
+  return names.sort().find((name) => name.endsWith("-workspace") && existsSync(join(repo, "data", name, "dataset.json"))) ?? null;
+};
+
+/** Every KPI the catalogue holds, by code, read from the workspace's dataset through `SPDatasetProviderFile`; null where the workspace has no dataset or Support 27.1.0 is not installed. */
 export function kpiCatalogue(root: string): Catalogue | null {
   const repo = workspaceRepoOf(root);
-  const metrics = repo ? json(join(repo, "data", "company", "catalogue.data.json"))?.metrics : null;
-  if (!Array.isArray(metrics)) return null;
-  const out: Catalogue = new Map();
-  for (const one of metrics) if (typeof one?.field?.code === "string") out.set(one.field.code, { retired: one.retired === true });
+  if (!repo) return null;
+  const dataset = workspaceDataset(repo);
+  if (!dataset) return null;
+  const key = `${repo}\n${dataset}`;
+  if (memo.has(key)) return memo.get(key) ?? null;
+  const pkg = providerPackage(repo, root);
+  let out: Catalogue | null = null;
+  if (pkg) {
+    try {
+      const text = execFileSync(process.execPath, ["-e", READER, pkg, join(repo, "data"), dataset], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60000 });
+      out = new Map();
+      for (const one of JSON.parse(text) as Array<{ code: string; retired: boolean }>) out.set(one.code, { retired: one.retired });
+    } catch { out = null; }
+  }
+  memo.set(key, out);
   return out;
 }
 

@@ -7,7 +7,7 @@ description: Ideate stage - read a product's shape back against the book before 
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/09-ships/",
@@ -35,7 +35,7 @@ Read each page against the ref that states it, and report a finding only where a
 | journeys | one audience each; surfaces named; each step reaches a behaviour row |
 | requirements | original words beside the planned rows; acceptance stated by the product |
 | design | each new or changed screen has an approved tree |
-| goals | each is a bet naming its measures by Analytics' word, which way each is better and a wrong-if; a target only where a number is held; none defines a measure |
+| goals | each is what the product aims for in a period, naming its measures by Analytics' word, which way each is better and a wrong-if; a target only where a number is held; none defines a measure |
 | repository | the starting files are there; the pages sit in the workspace repository and no code repository holds a purpose |
 
 Every decision is written at one page and cited elsewhere: a decision repeated on two pages is a finding (`RULE.SUPPORT.PRODUCT.003` · MUST · skill:spn-product/shape).

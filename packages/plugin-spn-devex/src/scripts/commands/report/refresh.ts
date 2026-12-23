@@ -1,5 +1,5 @@
 // RESTATES: spn-foundation docs/02-constructs/01-devex/01-lifecycle/06-measure.md
-//           docs/02-constructs/02-support/05-analytics/05-measures.md
+//           docs/02-constructs/02-support/06-analytics/05-measures.md
 // The chapters are the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // Decided shape: workstream 042-restructure N025, work/s173-final.md § Measuring and storing and § Contracts.

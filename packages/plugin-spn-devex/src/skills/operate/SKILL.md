@@ -7,11 +7,11 @@ description: How a running platform is observed, responded to, and maintained - 
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/07-operate.md",
-      "seen": "1e3b9727"
+      "seen": "63d62d11"
     }
   ]
 }
@@ -39,6 +39,8 @@ description: How a running platform is observed, responded to, and maintained - 
 - **An alert names its dashboard, its runbook and the version it concerns.** An alert that arrives without them sends whoever is paged to look for the three, at the moment each minute counts.
 
 ## During an incident
+
+**An incident follows a runbook, and the runbook is one construct for every recurring moment.** A handover, a commit and push, a pull request and a release are runbooks too; an incident is one use. A runbook orders the steps and names the command and check for each, and it states no rule of its own: what decides a step is the rule it names. It is one Markdown file with a JSON head, shaped by `refs/devex/workspace/docs/templates/runbook/runbook-template.md`.
 
 **The incident order names no one.** The order below says what is done; the estate holds no declaration of who is on call yet, and declaring one is proposed, so the team says who is reached.
 

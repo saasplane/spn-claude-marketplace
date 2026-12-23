@@ -146,6 +146,14 @@
       "signature": "spnutils infra config set [options] <spc> <entries...>"
     },
     {
+      "command": "infra console down",
+      "signature": "spnutils infra console down [options] <console> [spc] [env]"
+    },
+    {
+      "command": "infra console up",
+      "signature": "spnutils infra console up [options] <console> [spc] [env]"
+    },
+    {
       "command": "infra deployments status",
       "signature": "spnutils infra deployments status [options] <spc>"
     },
@@ -310,6 +318,110 @@
       "signature": "spnutils repo create [options] <name>"
     },
     {
+      "command": "repo dataset activate",
+      "signature": "spnutils repo dataset activate [options] <dataset>"
+    },
+    {
+      "command": "repo dataset asset activate",
+      "signature": "spnutils repo dataset asset activate [options] <dataset> <id>"
+    },
+    {
+      "command": "repo dataset asset add",
+      "signature": "spnutils repo dataset asset add [options] <dataset>"
+    },
+    {
+      "command": "repo dataset asset deactivate",
+      "signature": "spnutils repo dataset asset deactivate [options] <dataset> <id>"
+    },
+    {
+      "command": "repo dataset asset list",
+      "signature": "spnutils repo dataset asset list [options] <dataset>"
+    },
+    {
+      "command": "repo dataset asset update",
+      "signature": "spnutils repo dataset asset update [options] <dataset> <id>"
+    },
+    {
+      "command": "repo dataset check",
+      "signature": "spnutils repo dataset check [options] [dataset]"
+    },
+    {
+      "command": "repo dataset create",
+      "signature": "spnutils repo dataset create [options] <dataset>"
+    },
+    {
+      "command": "repo dataset deactivate",
+      "signature": "spnutils repo dataset deactivate [options] <dataset>"
+    },
+    {
+      "command": "repo dataset definition activate",
+      "signature": "spnutils repo dataset definition activate [options] <dataset> <definition>"
+    },
+    {
+      "command": "repo dataset definition create",
+      "signature": "spnutils repo dataset definition create [options] <dataset> <definition>"
+    },
+    {
+      "command": "repo dataset definition deactivate",
+      "signature": "spnutils repo dataset definition deactivate [options] <dataset> <definition>"
+    },
+    {
+      "command": "repo dataset definition update",
+      "signature": "spnutils repo dataset definition update [options] <dataset> <definition>"
+    },
+    {
+      "command": "repo dataset field activate",
+      "signature": "spnutils repo dataset field activate [options] <dataset> <definition> <field>"
+    },
+    {
+      "command": "repo dataset field create",
+      "signature": "spnutils repo dataset field create [options] <dataset> <definition> <field>"
+    },
+    {
+      "command": "repo dataset field deactivate",
+      "signature": "spnutils repo dataset field deactivate [options] <dataset> <definition> <field>"
+    },
+    {
+      "command": "repo dataset field update",
+      "signature": "spnutils repo dataset field update [options] <dataset> <definition> <field>"
+    },
+    {
+      "command": "repo dataset list",
+      "signature": "spnutils repo dataset list [options]"
+    },
+    {
+      "command": "repo dataset record activate",
+      "signature": "spnutils repo dataset record activate [options] <dataset> <definition> <id>"
+    },
+    {
+      "command": "repo dataset record create",
+      "signature": "spnutils repo dataset record create [options] <dataset> <definition>"
+    },
+    {
+      "command": "repo dataset record deactivate",
+      "signature": "spnutils repo dataset record deactivate [options] <dataset> <definition> <id>"
+    },
+    {
+      "command": "repo dataset record get",
+      "signature": "spnutils repo dataset record get [options] <dataset> <definition> <id>"
+    },
+    {
+      "command": "repo dataset record search",
+      "signature": "spnutils repo dataset record search [options] <dataset> <definition>"
+    },
+    {
+      "command": "repo dataset record update",
+      "signature": "spnutils repo dataset record update [options] <dataset> <definition> <id>"
+    },
+    {
+      "command": "repo dataset show",
+      "signature": "spnutils repo dataset show [options] <dataset>"
+    },
+    {
+      "command": "repo dataset update",
+      "signature": "spnutils repo dataset update [options] <dataset>"
+    },
+    {
       "command": "repo promote",
       "signature": "spnutils repo promote [options] <to>"
     },
@@ -320,6 +432,10 @@
     {
       "command": "workspace artifacts serve",
       "signature": "spnutils workspace artifacts serve [options] [code]"
+    },
+    {
+      "command": "workspace artifacts watch",
+      "signature": "spnutils workspace artifacts watch [options] [code]"
     },
     {
       "command": "workspace clock",

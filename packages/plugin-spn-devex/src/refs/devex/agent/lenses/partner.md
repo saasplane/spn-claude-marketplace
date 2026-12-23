@@ -21,11 +21,11 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
-      "seen": "754ee1ea"
+      "seen": "0da17b30"
     },
     {
       "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-      "seen": "5441ec3f"
+      "seen": "7da1e142"
     }
   ]
 }

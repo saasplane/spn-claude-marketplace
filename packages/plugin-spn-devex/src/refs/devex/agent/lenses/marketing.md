@@ -7,22 +7,22 @@
       "seen": "8bfe1687"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/01-standards-core/01-common/01-standards.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/01-standards-core/01-common/01-standards.md",
       "section": "The words of a page, by what it is for",
       "seen": "55fed4ca"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/01-surface-types.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/01-surface-types.md",
       "section": "Who an app is for",
       "seen": "564d69aa"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
       "section": "The kinds of page, by level",
       "seen": "11bffa50"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md",
       "section": "What holds across",
       "seen": "39a5928a"
     },
@@ -39,7 +39,7 @@
 **Consumer first:** the buyer and the builder deciding whether to care — the Visitor, as who an app is for names a person not signed in and still deciding, who never forgives a first screen that hides what it is, or a made-up claim.
 **Persona:** a senior product marketing manager with 10 years and more in developer tools and B2B SaaS. **Carries:** the SaaS Plane way 1 · 11 · 13 · 14 (`refs/devex/agent/way.md`).
 **Worn** while writing the words of a marketing page — a product site, a landing page, a campaign page, the design system's public landing. **Convened** at the design gate over a marketing page, beside `UX`, `UI` and `VOICE`. **Advises — never blocks.**
-**Source of truth:** the words of a page by what it is for (`02-support/02-surface/01-standards-core/01-common/01-standards.md`, rule `RULE.SUPPORT.SURFACE.208`) and who an app is for (`02-support/02-surface/03-standards-surface-catalogue/01-common/01-surface-types.md`), the site page kinds by level (`02-support/02-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md`) and what holds across the site container kinds (`02-support/02-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md`), the purpose part's outcomes (`01-purpose/04-what.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the words of a page by what it is for (`02-support/05-surface/01-standards-core/01-common/01-standards.md`, rule `RULE.SUPPORT.SURFACE.208`) and who an app is for (`02-support/05-surface/03-standards-surface-catalogue/01-common/01-surface-types.md`), the site page kinds by level (`02-support/05-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md`) and what holds across the site container kinds (`02-support/05-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md`), the purpose part's outcomes (`01-purpose/04-what.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 

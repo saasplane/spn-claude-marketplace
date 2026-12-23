@@ -3,55 +3,65 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/08-goals.md",
-      "seen": "8f01378c"
+      "seen": "ea5c8104"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/08-goals/",
-      "seen": "01f93769"
+      "seen": "bc9d7c96"
     }
   ]
 }
 -->
 
-# Goals — a scorecard of bets
+# Goals — a scorecard
 
-Write or check a product's Goals page. A purpose says where a product is going. Goals read the way a leader presents a quarter: one north star, three to five bets in order, and the measures that say whether each bet works, so a miss is a fact and never an argument.
+Write or check a product's Goals page. A purpose says where a product is going. Goals read the way a leader presents a quarter: one north star, a few goals in order, and the KPIs that say whether each goal is working, so a miss is a fact and never an argument. A goal is data: a record in the workspace's goals dataset, shown on the product's Goals page by a part the docs build generates.
 
 ## Terms
 
 | Term | Contract term | What it means |
 | --- | --- | --- |
-| Goal | — | a bet the product makes: one belief with the measures that read it |
+| KPI | — | a standing measure owned by one product or function, defined once in the catalogue |
+| Goal | `SPOrgGoal` | what a product or a function aims for in a period, judged by its KPIs, each with a target, and by a wrong-if reading; a KPI sits in at most one goal a period; its title is a noun and its `aim` is one sentence |
+| Level | `SPOrgGoal.level` | `ORGANIZATION` or `INTERNAL`: whether the goal reaches the organization's dashboard or stays with the node that holds it |
+| Health goal | — | an INTERNAL goal that keeps a measure inside a bound, such as a failure rate under a ceiling; the bound is its target |
 | North star | — | the one measure the product exists to move |
-| Wrong-if | — | the reading that says a bet is wrong, such as a lead KPI flat for two releases |
+| Wrong-if | — | the reading that says a goal is wrong, such as a lead KPI flat for two releases after the work ships; people read it at the sync, no machine grades it and no card is raised on it |
 | Measure | — | the number that says whether a goal is met; its word and definition are in `../analytics/measures.md` |
-| Target | — | the value a measure should reach, and by when; held only where a number is promised, and always on cost and margin |
+| Target | — | the value a measure should reach, and by when; written once, on the goal's record, and nowhere else; held only where a number is promised, and always on cost and margin |
+| Tile | — | a dashboard stat on a KPI that a goal judges; the docs build copies that KPI's target from the goal into the stat's `target` |
 
-## A goal and its measure
+## A goal and its KPIs
 
-**A goal is a bet that names the measures that read it, which way each is better, and the reading that proves it wrong; it holds a target where a number is held** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief).
+**A goal is what a product aims for in a period, judged by its KPIs with their direction, a target where a number is held, and a wrong-if reading** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief).
 
 **A goal refers to a measure by the word and definition Analytics gives it, and does not define one itself, and a target lives in goals, never inside a measure's definition** (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief). The business part of Ideate, how the product earns and the measures that say it works, ends here as goals.
 
 **A goal is written in the words a leader would use to describe where the product stands** (`RULE.SUPPORT.PRODUCT.022` · GUIDE).
 
-## The scorecard and the bet
+## The scorecard and the goals
 
 Start from seven areas, in the order a leader reads them: the north star, growth (reach, activation, retention, trial to paid), revenue (recurring revenue, net revenue retention, expansion, churn), efficiency (cost to serve, gross margin, value share, agent cost per value), customers (tickets per customer, time to resolve, satisfaction), delivery (lead time, releases, change failure rate, time to restore) and reliability (availability, latency, error rate). Define only what the standard measures do not cover: the measures the product adds, the events behind them, the commercial lines they divide by and the cost tags.
 
-**A product's bets live only in its Goals page, as one `:::records` block** (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape). Owner is a seat, or a team code once the workspace declares teams.
+**A product's goals are records in the workspace's goals dataset, and its Goals page shows them in a part the docs build generates from those records, never retyped** (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape). The workspace repository's `data/<org>-workspace` dataset holds them under the record type `GOAL`, in the shape `SPOrgGoal`, read through Support's dataset providers and written once. The page's Markdown holds only the written parts.
 
-**A bet is not graded, and a page holds no number in its prose** (`RULE.SUPPORT.PRODUCT.034` · MUST · skill:spn-product/shape). A page names a source and a query, and the build fills the number. A bet's Lead KPI is written as the KPI's name in the organisation's catalogue, found in the product's own group first and then in the organisation's own groups, never in another product's group. A dashboard tile on that KPI takes the bet's target into the stat's `target`.
+A goal's record holds `node` (the product or function it sits at), `owner` (the function that answers for it), `period` (such as `2027-Q1`), `title`, `aim` and `why`, `kpis` (each with a target where a number is held), `wrongIf`, and `level` and `state` (DRAFT, ACTIVE, MET, MISSED or DROPPED).
 
-**The organisation's Goals page is an index of its products and holds no bet of its own** (`RULE.SUPPORT.PRODUCT.035` · MUST · skill:spn-product/shape). For each product it links the product's Goals page and its Leadership dashboard.
+**A goal's title is a noun of one to three words, its `aim` is one sentence, and its `level` is `ORGANIZATION` or `INTERNAL`** (`RULE.SUPPORT.PRODUCT.054` · MUST · skill:spn-product/shape). A Goals page and a dashboard show the title with the aim beneath it. An INTERNAL goal never reaches the organization's dashboard.
 
-The page holds one north star, three to five bets in order, and a line for what the product is not betting on. Each bet carries its belief, why, journey and persona, lead KPI with drivers, counter KPI, the plan it moves or *free on purpose*, an owner, who may say it in public, the claims it backs, its wrong-if and, only where a number is promised, a target.
+**A KPI's code is `<PRODUCT>.<WORD>`, and its name, description, direction and unit are required** (`RULE.SUPPORT.PRODUCT.055` · MUST · skill:spn-product/shape). The word is one word; a second joins with `_` only against a clash, and at most 12 letters stand after the dot. Goals and KPIs are records in datasets and are never written into the book: a page names a code, and the build reads the record.
+
+**A health measure is an INTERNAL goal that keeps, with a bound as its target, and a node holds one to three of them** (`RULE.SUPPORT.PRODUCT.056` · MUST · skill:spn-product/shape). A KPI sits in at most one goal in a period, so a health measure and a growth goal never share a KPI. A catalogue KPI that no active goal uses is a soft finding of the check, never a failure.
+
+**A goal is not graded, and a page holds no number in its prose** (`RULE.SUPPORT.PRODUCT.034` · MUST · skill:spn-product/shape). A page names a source and a query, and the build fills the number. A goal's KPIs are written as the KPI's code in the organisation's catalogue, found in the product's own group first and then in the organisation's own groups, never in another product's group; a KPI the catalogue does not hold, or two goals of one period judged by the same KPI, fails the build. A dashboard tile on that KPI takes the goal's target into the stat's `target`.
+
+**The organisation's Goals page is an index of its products and holds no goal of its own** (`RULE.SUPPORT.PRODUCT.035` · MUST · skill:spn-product/shape). For each product it links the product's Goals page and its Leadership dashboard.
+
+The page's Markdown holds one north star, what the product refuses, and where the goals read; the generated part shows each goal's title and aim, its KPIs beside their targets, its why and its wrong-if.
 
 ## Read back
 
-After a change ships, the Measure stage reads each measure back and raises a card on a miss: a reading past a target. A wrong-if raises no card; people read it at the sync. A measure with no source yet reads "not measured yet". The dashboards hold the readings, and a Goals page links to the product's Leadership dashboard in place of stating a reading.
-
-not decided yet: the contract shape of a bet; `SPProduct` holds no goals today.
+After a change ships, the Measure stage reads each KPI back and raises a card on a miss: a reading past a target. A wrong-if raises no card; people read it at the sync. A KPI with no source yet reads "not measured yet". The dashboards hold the readings, and a Goals page links to the product's Leadership dashboard in place of stating a reading.
 
 ## Where it stops
 

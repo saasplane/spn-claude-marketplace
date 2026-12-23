@@ -7,7 +7,7 @@ description: Review SaaS Plane TS changes against the standards. Use when the us
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
@@ -47,6 +47,13 @@ The TypeScript standards, as this skill carries them. **Treat this restatement a
 **Service layer** — the one-screen rule summary: one terminal cached bulk reader per (entity, level); `_prepare*` pure, reached only via cached readers. Mutations return via `get<X>ById`, never `_prepare(saved)`; create takes no purge, update an exact-key purge; search hydrates repo ids in order. `@SPAuthorize` sits on every contract method at the right tier, and pre-auth methods stay bare; decorator order is Authorize → Reauth → Cache → Transactional. Cross-module writes go via request queues with requestKey; audit lands after the fresh read; active toggle not delete; null-skip updates; wholesale junction replacement. Repos take tenant scope first, throw on missing ids, never call services; secrets are masked at the mapper; 404 anti-enumeration.
 
 **Database** — org_id leads indexes; ulid CHAR(26) service-assigned; column order (audit tail last); `active` flag, no `deleted_at`. Migrations pure, epoch-ms versioned, DDL/seed split; jsonb required-field additions handled across every literal/builder/fixture.
+
+**Data** — a change that declares a State or a table is read against what Support and the platform already hold (`refs/support/data/`, `refs/platform/modules/records.md`). Each of these is a finding, with the rule's id and the file:line:
+- **A module that declares its own tags, comments, attachments or custom-field tables** — should-fix, and blocking where the record type already opts into Records' capabilities in the registry (`RULE.PLATFORM.MODULES.034`); Records builds each of them once.
+- **A module that keeps its own field-type list** — should-fix; a new type is added to the one closed list `SPDataFieldType` and never beside it (`RULE.SUPPORT.DATA.004`).
+- **A handler that carries a capability list** — should-fix; registering a record handler makes its type served and searchable, and writing `getEventFields` makes it send change events.
+- **A delete of a record, a definition, a field, a dataset or an asset** — blocking; each goes inactive and back, and a search answers active records by default (`RULE.SUPPORT.APPS.318`, `RULE.SUPPORT.DATA.007`).
+- **A State that holds custom values inside it, or a record type placed SYSTEM or CUSTOM against the rule** — should-fix (`RULE.SUPPORT.DATA.006`, `RULE.PLATFORM.MODULES.035`).
 
 **Surface** — a change to a page's code, a `.tsx` file of a web module, is read against the Surface rules through the spn-surface plugin's entry ref, `refs/support/surface/README.md`, by its route 4, *Review or verify a page*: the page beside its design tree, its pattern, its panels and its task states, and each closed prop it writes against its unit's choice table. A value the case leaves to the place or the level written by hand, a value the index marks never, and a second `SOLID` button in one view are each a finding, with the rule's id.
 
