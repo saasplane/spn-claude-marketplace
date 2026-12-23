@@ -1531,7 +1531,7 @@ export function checkWorkstreamState(root: string, mine: Set<string>): Warning[]
   const shown = findings.slice(0, 8).map((one) => `${one.workstream}${one.arc ? ` ${one.arc}` : ""}: ${one.message}`);
   return [{ check: "state", message:
     `\`spn-devex workstream state check\` fails — ${shown.join(" · ")}${findings.length > shown.length ? ` · and ${findings.length - shown.length} more` : ""}. ` +
-    `Mend each before the turn ends: the page's parts by hand, then \`workstream arc stamp write <arc>\`; the data through ` +
+    `Mend each before the turn ends: the page's parts by hand; the data through ` +
     `the \`workstream\` commands, which are its only writers.` }];
 }
 

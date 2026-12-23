@@ -16,7 +16,7 @@ import { isDir, isFile, listdir } from "../lib/payload.ts";
 import { linksSharedStyles } from "../../../../plugin-support-lib/src/lib/page-styles.ts";
 import {
   DATA_FILES, FACTS_FILE, findingsFileOf, SHEET_FILE, LOG_FILE, NOTES, ARC_FILE, PREVIEW_FILE, arcPageNameOf, approachOf, arcStatus, stepsMayStart, arcDataDir, arcIdsOf, factsFileOf, sheetFileOf, readSheet, firstOpenArc, leafRows, isDataLayout, logFileOf, markdownArcsOf,
-  NO_REPO, arcStamp, markdownIn, nameFileHolds, nameFileOf, notesDirOf, previewOf, questionsFileOf, readJsonl, readQuestions, stampsOn, stateFileOf,
+  NO_REPO, markdownIn, nameFileHolds, nameFileOf, notesDirOf, previewOf, questionsFileOf, readJsonl, readQuestions, stampsOn, stateFileOf,
   strayLevels, strayNotes, suggestionsFileOf, readJson, readArc, workstreamsOf, previewWithStatus, builtOf,
   holdsArcEntries, localLinks, planRowOf, previewHrefOf, previewOwners, slotsIn, whatEntryOf, whatId, whatRange, workstreamName,
 } from "../lib/workstream.ts";
@@ -267,7 +267,7 @@ export function findingsFindings(ws: string, arc: string, data: ArcData): string
 }
 
 /**
- * S7: the arc's row in Plan under its address, its stamp against its goal, title and repositories, and the place that links
+ * S7: the arc's row in Plan under its address (no stamp is kept on it: Plan, How and Deferred are drawn from the records, RULE.DEVEX.WORKSPACE.698), and the place that links
  * its preview and no other arc's (RULE.DEVEX.WORKSPACE.254): its Plan row, and, on a page written before What was told by
  * construct, its own What entry, `<arc>-what`.
  */
@@ -278,8 +278,6 @@ export function pageFindings(ws: string, arc: string, data: ArcData, page: strin
   if (!row) out.push(`${arc} has no row in Plan carrying \`data-arc="arcs/${arc}/state.json"\``);
   else if (!/\bid="([^"]*)"/.test(row.tag) || /\bid="([^"]*)"/.exec(row.tag)![1] !== arc)
     out.push(`${arc}'s row in Plan carries no \`id="${arc}"\`, so \`approach.html#${arc}\` opens nothing — \`spn-devex docs cycles write\` writes it`);
-  else if (row.stamp !== arcStamp(data))
-    out.push(`${arc}'s part on the approach page is behind its goal, title or repositories — bring Why, What and How current, then \`workstream arc stamp write ${arc}\``);
   // A page told by construct has no entry per arc: the Plan row is the arc's address and links its page. A page that still tells What by arc is read as it was.
   const entry = whatEntryOf(text, arc) ?? planRowOf(text, arc);
   if (!entry) {

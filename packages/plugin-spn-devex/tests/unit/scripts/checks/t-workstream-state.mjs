@@ -34,13 +34,7 @@ console.log("\n=== S7 — the stamp on each arc's Plan row: its goal, title and 
   ok("green: a row added inside the arc's repositories never puts the page behind", !has(checkWorkstream(ws), "stamp", /behind/), said(checkWorkstream(ws)));
   data.goal = "another outcome";
   writeFileSync(file, JSON.stringify(data, null, 2));
-  const red = checkWorkstream(ws);
-  ok("red: the goal changed with the page left behind fails", has(red, "stamp", /N001's part on the approach page is behind its goal, title or repositories/), said(red));
-  ok("the finding names the command that restamps", has(red, "stamp", /workstream arc stamp write N001/));
-  cli(root, ["docs", "cycles", "write", "031"]);
-  const stamped = cli(root, ["workstream", "arc", "stamp", "write", "031/N001"]);
-  ok("`arc stamp write` restamps the row", stamped.code === 0 && /N001 · stamped [0-9a-f]{12}/.test(stamped.out), stamped.out);
-  ok("green: after the restamp the check passes", checkWorkstream(ws).length === 0, said(checkWorkstream(ws)));
+  ok("green: a changed goal never puts the page behind, since no stamp is kept (RULE.DEVEX.WORKSPACE.698)", !has(checkWorkstream(ws), "stamp", /behind/), said(checkWorkstream(ws)));
   data.rows[0].state = "landed";
   writeFileSync(file, JSON.stringify(data, null, 2));
   ok("green: a row's state moving leaves the stamp current", !has(checkWorkstream(ws), "stamp", /behind/));

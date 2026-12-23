@@ -2,12 +2,11 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //   spn-devex workstream arc edit <workstream>/<arc> [--proposes <arc>,…] [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] …
-//   spn-devex workstream arc stamp write <workstream>/<arc>
 //   spn-devex workstream arc delete <workstream>/<arc> --note "<the developer's words>"
 //
 // `arc edit` is the one writer of an arc's header; a row's field is `row edit`'s. Given an arc that does not exist, it opens it as PROPOSED with
 // `--title`, `--subject` and `--goal`, and leaves the page whole (RULE.DEVEX.WORKSPACE.254). The stored status is the developer's words
-// (RULE.DEVEX.WORKSPACE.307, .311): every move of it, a wait and a start need `--note`. `stamp` is the stamp's only writer, and `delete` takes
+// (RULE.DEVEX.WORKSPACE.307, .311): every move of it, a wait and a start need `--note`. `delete` takes
 // out an arc never decided; one ever decided is dropped (RULE.DEVEX.WORKSPACE.311). An arc's address is its kind: `N<nnn>` a build arc,
 // `ideate` the ideate arc and `follow-ups` the follow-up arc; no option names a kind, and a new numbered arc opens only at the next free number.
 
@@ -18,8 +17,8 @@ import { STORED_STATUSES, raisedSuggestions } from "../../checks/arc-status.ts";
 import { stepRowFindings } from "../../checks/workstream-state.ts";
 import { mapOrderOf } from "../../lib/go-plan.ts";
 import {
-  NOTES, ARC_FILE, arcPageNameOf, approachOf, arcDataDir, arcIdsOf, arcStamp, arcStatus, doneOf, everDecided, logEvent, logLinesOf, newArc, nextBuildArc, notesDirOf, previewFromTemplate, previewHrefOf, previewOf,
-  previewPathFault, proposedLines, readArc, readJsonl, restamped, sheetFileOf, stampsOn, suggestionsFileOf, whatEntryOf, whatId, holdsArcEntries, withEntryLink, withWhatEntry, workspaceOf, writeArc, writeJsonl, writeWhole,
+  NOTES, ARC_FILE, arcPageNameOf, approachOf, arcDataDir, arcIdsOf, arcStatus, doneOf, everDecided, logEvent, logLinesOf, newArc, nextBuildArc, notesDirOf, previewFromTemplate, previewHrefOf, previewOf,
+  previewPathFault, proposedLines, readArc, readJsonl, sheetFileOf, stampsOn, suggestionsFileOf, whatEntryOf, whatId, holdsArcEntries, withEntryLink, withWhatEntry, workspaceOf, writeArc, writeJsonl, writeWhole,
 } from "../../lib/workstream.ts";
 import { isFile } from "../../lib/payload.ts";
 import { setArcKpis } from "../../lib/workstream-value.ts";
@@ -29,7 +28,7 @@ import { ARC_ID, ROW_KINDS, SHEET_SCHEMA_VERSION, cardId, cardName, subjectFault
 import { sheetFindings } from "./sheet.ts";
 import { ROW_FLAGS, afterWrite, arcNamed, arcSignatures, kpiLinesFrom, listOf, refreshIfMoved, refuseFlags, typed } from "./_shared.ts";
 
-export const describe = "an arc's header written, opened or changed; the stamp an arc's Plan row carries, written once the page is current with its goal, title and repositories; or an arc never decided, deleted";
+export const describe = "an arc's header written, opened or changed; or an arc never decided, deleted";
 
 const HEADER_TEXT = ["title", "subject", "goal", "reason", "decides", "cycle", "follows", "model"] as const;
 
@@ -241,12 +240,7 @@ function leavePageWhole(ws: string, data: ArcData, under: string | null): Pieces
   const hadRow = stampsOn(text).get(arc);
   if (pieces.entry !== "kept" && pieces.entry !== "none") writeFileSync(page, text, "utf8");
   if ((pieces.entry !== "kept" && pieces.entry !== "none") || pieces.preview === "written" || !hadRow) refreshViews(ws);
-  const row = stampsOn(readFileSync(page, "utf8")).get(arc);
-  if (row && !row.stamp) {
-    const stamped = restamped(readFileSync(page, "utf8"), arc, arcStamp(data));
-    if (stamped !== null) writeFileSync(page, stamped, "utf8");
-    pieces.cycles = hadRow ? "stamped" : "written";
-  }
+  if (!hadRow && stampsOn(readFileSync(page, "utf8")).get(arc)) pieces.cycles = "written";
   return pieces;
 }
 
@@ -397,28 +391,6 @@ function previewProposals(ws: string, arc: string): string[] {
     ...found.map((one) => `  ${NOTES}/${arc}/${arcPageNameOf(ws, arc)}:${one.line}  ${shown(one.text)}`)];
 }
 
-function stamp(args: string[]): number {
-  const words = readWords(args);
-  const [verb, ref, ...more] = words.paths;
-  if (verb !== "write") throw new UsageFault("is typed `arc stamp write <arc>`.");
-  if (more.length) throw new UsageFault("takes one arc.");
-  const { ws, arc } = arcNamed(ref);
-  const data = readArc(ws, arc)!;
-  const page = approachOf(ws);
-  if (!page) throw new UsageFault(`finds no approach page beside ${arc}'s workstream.`);
-  const value = arcStamp(data);
-  const text = readFileSync(page, "utf8");
-  const next = restamped(text, arc, value);
-  if (next === null) {
-    console.error(`${arc} has no row in Plan carrying \`data-arc="arcs/${arc}/state.json"\` — run \`spn-devex docs cycles write\` first. Nothing was written.`);
-    return 1;
-  }
-  if (next !== text) writeFileSync(page, next, "utf8");
-  logEvent(ws, arc, "stamped", null, value);
-  console.log(`${arc} · stamped ${value}`);
-  return 0;
-}
-
 /** Deletes an arc never decided: its data and its notes folders, and its row on the page with the views refreshed. */
 function remove(args: string[]): number {
   const words = readWords(args, { note: VALUE });
@@ -445,6 +417,5 @@ export const actions: Record<string, Action> = {
     usage: "<workstream>/<arc> [--proposes <arc>,…] [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] [--decides …] [--repos …] [--cycle …] [--follows …] [--model …] [--note …] | <workstream>/<arc> --kpis <CODE>,… [--add [--how <CODE>=\"A … so …\"]] [--words \"<the developer's words>\"]",
     run: edit,
   },
-  stamp: { describe: "write: restamp an arc's Plan row once its part of the page is current", usage: "write <workstream>/<arc>", run: stamp },
   delete: { describe: "delete an arc never decided, on the developer's words", usage: "<workstream>/<arc> --note \"…\"", run: remove },
 };
