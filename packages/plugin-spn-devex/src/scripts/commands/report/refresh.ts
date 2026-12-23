@@ -2,27 +2,35 @@
 //           docs/02-constructs/02-support/06-analytics/05-measures.md
 // The chapters are the source of truth; a rule change is edited there first, then here, in the same change.
 //
-// Decided shape: workstream 042-restructure N025, work/s173-final.md § Measuring and storing and § Contracts.
+// Decided shape: workstream 042-restructure N031, notes/N031/work/insights-units-map.md (the report families and the test run report).
 //
-// Measure every repo of the workspace's products and append the run to the workspace's data.
+// Measure every repo of the workspace's products and append the readings to the workspace's insights dataset.
 //
-//     spn-devex report refresh check [--repo <repo>]     print the lines a write would append
+//     spn-devex report refresh check [--repo <repo>]     print the records a write would append
 //     spn-devex report refresh write [--repo <repo>]     append them
 //
 // RUN FROM THE WORKSPACE REPO, and nowhere else. It reads the product map from each product page under
 // `docs/02-constructs/01-products/` (a file, or a folder's `README.md`): the Repository column of its
 // `## Realized by` table, the first row being the lead repo. Each repo is a sibling folder of the workspace.
-// For each repo it measures the families it can reach (coverage, tests) and lists the rest in `skipped`;
-// a family it cannot measure is never guessed.
+// The report families are PROGRESS, SETUP, CODE and DOCS; it measures the one it can reach (PROGRESS: what is written, built and
+// proved) and lists the rest in `skipped`; a family it cannot measure is never guessed.
 //
-// `write` appends one `SPArtifactReportRun` JSON line per family to
-// `content/reports/data/devex/runs/<repo>/DVX.<FAMILY>.jsonl` and one audit line to `.../runs/audit.jsonl`.
-// Data is append-only and private: the developer's commit puts the lines in the workspace repo, never this
-// command. It never edits a page file and never writes a number into one.
+// `write` appends every reading to the workspace's `<org>-insights` dataset through `spnutils data record append`, one call for each
+// record type, and never writes a file of the dataset, `content/reports/` or a JSONL line itself:
+//   INSIGHTS_REPORT_RUN       one for each repo and family;
+//   INSIGHTS_REFRESH          one for the run;
+//   INSIGHTS_WORK_READING     the ledger's finished days (`DVX.WORK`);
+//   INSIGHTS_KPI_READING      one for each KPI and finished day the ledger and the release tags answer;
+//   INSIGHTS_DELIVERY_READING the releases of each repo (`DVX.DELIVERY`);
+//   INSIGHTS_RELEASE          each release tag a repo holds, with the cold run that proved it where one was kept;
+//   INSIGHTS_TEST_RUN         one for each `repo prove` run file that carries a stamp, built from that file alone.
+// A record whose id the dataset already holds is left out, so a second refresh appends only what is new. Data is append-only and
+// private: the developer's commit puts the records in the workspace repo, never this command. It never edits a page file and never
+// writes a number into one.
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { type Action, VALUE, readWords, repositoryOf, UsageFault } from "../../../../../plugin-support-lib/src/lib/command.ts";
@@ -32,12 +40,12 @@ import { KPI_METRICS, checkRows, describeNotes, ledgerReachable, ledgerRoot, led
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
 import { foundationAbsence as coverageAbsence, levelRows, measure as measureCoverage } from "../coverage/measure.ts";
 
-export const describe = "measure the repos of the workspace's products and append the run lines to the workspace's data";
+export const describe = "measure the repos of the workspace's products and append the readings to the workspace's insights dataset";
 
-/** The five families of a run, and the ones this command can measure today. */
-const FAMILIES = ["COVERAGE", "TESTS", "AUDIT", "CODE", "DOCS"] as const;
+/** The four report families of a run (the Test run report is its own record, one for each prove run), and the ones this command can measure today. */
+const FAMILIES = ["PROGRESS", "SETUP", "CODE", "DOCS"] as const;
 type Family = (typeof FAMILIES)[number];
-const MEASURED: Family[] = ["COVERAGE", "TESTS"];
+const MEASURED: Family[] = ["PROGRESS"];
 
 /** The statuses a tests report counts, and the ones a record is written for. */
 const STATUSES = ["SUCCESS", "FAILED", "PENDING", "PLANNED"] as const;
@@ -111,7 +119,7 @@ function recordWriter(family: string, repo: string) {
     const short = CAUSES[gap]?.short ?? "FIND";
     const next = (numbers.get(short) ?? 0) + 1;
     numbers.set(short, next);
-    const id = `${family === "TESTS" ? "TESTS" : "COV"}.${short}.${String(next).padStart(3, "0")}`;
+    const id = `${family === "PROGRESS" ? "PROG" : family}.${short}.${String(next).padStart(3, "0")}`;
     records.push({
       id, groupCode: "DEVEX", severity: one.severity ?? "FAIR", decider: "AGENT", dimensions: { REPO: repo, ...one.dimensions },
       item: item(id, one.title), where: one.where, gap, state: one.state, reason: null, link: null, facts: one.facts,
@@ -190,7 +198,7 @@ function testsNumbers(root: string, repo: string): Numbers {
   });
 
   // Records: one for each row a test has not yet proved, FAILED first.
-  const writer = recordWriter("TESTS", repo);
+  const writer = recordWriter("PROGRESS", repo);
   for (const status of OPEN_STATUSES) {
     for (const row of rows.filter((one) => one.status === status)) {
       const node = nodeOf.get(row.id) ?? null;
@@ -239,7 +247,7 @@ function coverageNumbers(root: string, repo: string): Numbers {
   try { rows = (measureTests(root) as Record<string, any>).rows ?? []; } catch { /* a record then names its id alone */ }
   const rowOf = new Map(rows.map((row) => [row.id, row]));
 
-  const writer = recordWriter("COVERAGE", repo);
+  const writer = recordWriter("PROGRESS", repo);
   const notBuilt = "Not built: a Where path resolves to nothing";
   for (const level of levels) {
     for (const missing of level.statedNotBuilt?.items ?? []) {
@@ -429,6 +437,26 @@ function productRepos(workspace: string): string[] {
   return repos;
 }
 
+/**
+ * A progress report's numbers and records: how much is written, built and proved (`coverage measure`), and beside them the behaviours
+ * a test fails, has not run, or does not name (`behaviours coverage show`), each as the records of one family.
+ */
+function progressNumbers(root: string, repo: string): Numbers {
+  const coverage = coverageNumbers(root, repo);
+  let tests: Numbers | null = null;
+  if (testsAbsence(root) === null) { try { tests = testsNumbers(root, repo); } catch { /* the tests measure is the second source: progress stands without it */ } }
+  if (tests === null) return coverage;
+  const open = Object.fromEntries(OPEN_STATUSES.map((status) => [status, tests.repo[status] ?? 0]));
+  return {
+    ...coverage,
+    repo: { ...coverage.repo, ...open },
+    records: [...coverage.records, ...tests.records],
+    groups: { ...coverage.groups, ...tests.groups },
+    reasons: { ...coverage.reasons, ...tests.reasons },
+    source: { ...coverage.source, code: "PROGRESS", kind: "progress", command: `${coverage.source.command} && ${tests.source.command}` },
+  };
+}
+
 /** The workspace a command was run from, or the refusal naming the workspace. */
 function workspaceOf(): string {
   const here = repositoryOf(process.cwd());
@@ -445,17 +473,18 @@ function measureRepo(root: string, repo: string, family: Family, catalogue: any,
   const run: Run = { reportType: family, repo, commit, branch, measuredAt: at, teamsDigest, counting: {}, caller, partial: false, rows: [], records: [],
     commands: [`spn-devex report refresh write --repo ${repo}`], scope, skipped: [], source: null, facts: null, reasons: null, groups: null };
   if (!MEASURED.includes(family)) { run.skipped.push(item(family, `the ${family.toLowerCase()} measure is not reachable by this command yet`)); return run; }
-  const absence = (family === "TESTS" ? testsAbsence(root) : coverageAbsence(root)) as { absence?: string } | null;
+  const absence = coverageAbsence(root) as { absence?: string } | null;
   if (absence !== null) { run.skipped.push(item(family, String(absence.absence ?? "nothing to measure here"))); return run; }
   try {
-    const numbers = family === "TESTS" ? testsNumbers(root, repo) : coverageNumbers(root, repo);
+    const numbers = progressNumbers(root, repo);
     const code = (label: string) => `DVX.${family}.${label.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}`;
     const missing = new Set<string>();
     const put = (label: string, value: number, dimensions: Record<string, string>, labels: Labels) => {
+      // A measure the catalogue does not hold yet is still read: its counting rule is then the code alone.
       const metric = metricOf(catalogue, code(label));
-      if (metric === null) { missing.add(code(label)); return; }
-      run.rows.push({ metricCode: metric.field.code, value, dimensions, labels });
-      run.counting[metric.field.code] = countingOf(metric);
+      if (metric === null) missing.add(code(label));
+      run.rows.push({ metricCode: code(label), value, dimensions, labels });
+      run.counting[code(label)] = metric === null ? digestOf({ code: code(label) }) : countingOf(metric);
     };
     const putAll = (counts: Counts, dimensions: Record<string, string>, labels: Labels) => {
       for (const [column, count] of Object.entries(counts)) if (count !== null) put(column, count, dimensions, labels);
@@ -464,7 +493,7 @@ function measureRepo(root: string, repo: string, family: Family, catalogue: any,
     for (const table of numbers.tables) {
       for (const row of [...table.rows, table.total]) putAll(row.counts, { REPO: repo, [table.dimension]: row.member }, row.labels);
     }
-    for (const code of missing) run.skipped.push(item(code, `the catalogue holds no metric ${code}, so it is not written`));
+    if (missing.size > 0) run.facts = { catalogue: `the catalogue holds no metric ${[...missing].sort().join(", ")} yet; each is read with the counting rule of its code alone` };
     run.source = numbers.source;
     run.records = numbers.records;
     run.groups = numbers.groups;
@@ -477,14 +506,127 @@ function measureRepo(root: string, repo: string, family: Family, catalogue: any,
   return run;
 }
 
+// ---------------------------------------------------------------------------- the insights dataset
+
+/** The insights dataset's record types, and the names their folders carry under `records/`. */
+const REPORT_RUN = "INSIGHTS_REPORT_RUN", REFRESH = "INSIGHTS_REFRESH", WORK_READING = "INSIGHTS_WORK_READING", KPI_READING = "INSIGHTS_KPI_READING",
+  DELIVERY_READING = "INSIGHTS_DELIVERY_READING", RELEASE = "INSIGHTS_RELEASE", TEST_RUN = "INSIGHTS_TEST_RUN";
+/** Written in this order: a release names the run that proved it, so the runs go first. */
+const APPEND_ORDER = [TEST_RUN, REPORT_RUN, RELEASE, DELIVERY_READING, KPI_READING, WORK_READING, REFRESH];
+const typeFolder = (code: string): string => code.toLowerCase().replace(/_/g, "-");
+
+/** A record id: letters, digits and `. _ -`, the rest of a name made into `-`. */
+const idOf = (...parts: string[]): string => parts.join("-").replace(/[^A-Za-z0-9._-]+/g, "-");
+/** A moment as an id carries it: `2026-12-16T17:54+05:30` is `2026-12-16T17-54-0530`. */
+const stampOf = (at: string): string => at.replace(/[+-](\d\d):(\d\d)$/, "-$1$2").replace(/:/g, "-");
+
+/** The workspace's insights dataset: the folder `<org>-insights` of `data/datasets/`, or of `data/` before the folders moved. Null where there is none. */
+function insightsDataset(workspace: string): { code: string; folder: string } | null {
+  for (const base of [join(workspace, "data", "datasets"), join(workspace, "data")]) {
+    const name = existsSync(base) ? readdirSync(base).sort().find((one) => one.endsWith("-insights") && existsSync(join(base, one, "dataset.json"))) : undefined;
+    if (name !== undefined) return { code: name, folder: join(base, name) };
+  }
+  return null;
+}
+
+/** The lines of every part file of a record type, read to know what the dataset already holds (never to change it). */
+function heldRecords(folder: string, type: string): any[] {
+  const at = join(folder, "records", typeFolder(type));
+  const out: any[] = [];
+  for (const name of existsSync(at) ? readdirSync(at).sort() : []) {
+    if (!name.endsWith(".jsonl")) continue;
+    for (const line of readFileSync(join(at, name), "utf8").split("\n")) { if (line.trim()) { try { out.push(JSON.parse(line)); } catch { /* a torn line holds nothing */ } } }
+  }
+  return out;
+}
+
+/** The latest day a KPI holds a reading for, or null. */
+const lastKpiDay = (held: any[], kpi: string): string | null =>
+  held.filter((one) => one.kpi === kpi).map((one) => String(one.dimensions?.DAY ?? "")).filter(Boolean).sort().pop() ?? null;
+
+// ---------------------------------------------------------------------------- what a repo holds beyond its measure
+
+type Tag = { tag: string; commit: string; releasedAt: string };
+
+/** The release tags `v<a>.<b>.<c>` of a checkout, each with the commit it names and the moment it was cut. */
+function releaseTagsOf(root: string): Tag[] {
+  const text = git(root, "for-each-ref", "--format=%(refname:short)|%(objectname)|%(*objectname)|%(creatordate:iso-strict)", "refs/tags/v[0-9]*");
+  const tags: Tag[] = [];
+  for (const row of text.split("\n")) {
+    const [tag, object, peeled, date] = row.trim().split("|");
+    if (!tag || !/^v\d+\.\d+\.\d+$/.test(tag) || !date) continue;
+    tags.push({ tag, commit: peeled || object, releasedAt: date });
+  }
+  return tags.sort((a, b) => a.releasedAt.localeCompare(b.releasedAt));
+}
+
+/** The run files of `repo prove` that carry a stamp, from the checkout and each of its worktrees; a plan, which ran nothing, is left out. */
+function runFilesOf(root: string): any[] {
+  const places = [root, ...git(root, "worktree", "list", "--porcelain").split("\n").filter((line) => line.startsWith("worktree ")).map((line) => line.slice(9))];
+  const byRun = new Map<string, any>();
+  for (const place of places) {
+    const folder = join(place, "tests", ".output", "prove");
+    for (const name of existsSync(folder) ? readdirSync(folder).sort() : []) {
+      if (!name.endsWith(".json")) continue;
+      const file = readJSON(join(folder, name));
+      if (file?.stamp && typeof file.run === "string" && file.isPlan !== true && !byRun.has(file.run)) byRun.set(file.run, file);
+    }
+  }
+  return [...byRun.values()];
+}
+
+/** The reading of one prove run, from its run file alone: the run's own report and its stamp, and the link to the file. */
+function testRunRecord(file: any): Record<string, unknown> {
+  const { stamp, ...report } = file;
+  return {
+    // The contract's moment carries milliseconds (`2026-12-23T23:39:57.000Z`); a run file written by the runner may omit them.
+    id: idOf(file.run), isActive: true, ...report, ranAt: Number.isNaN(Date.parse(file.ranAt)) ? file.ranAt : new Date(file.ranAt).toISOString(),
+    repo: stamp.repo, link: `${stamp.repo}/tests/.output/prove/${file.run}.json`, branch: stamp.branch ?? null, commit: stamp.commit ?? null,
+    trigger: stamp.trigger ?? null, environment: stamp.environment ?? null, runner: stamp.runner ?? null, isCold: stamp.isCold === true,
+    counts: stamp.counts ?? [], verdicts: stamp.verdicts ?? [], failures: stamp.failures ?? [],
+  };
+}
+
+/** The files a run ran and the files it reused, counted over its rows. */
+const filesOf = (file: any, outcome: string): number =>
+  sum((file.rows ?? []).filter((row: any) => row.outcome === outcome).map((row: any) => (row.files ?? []).length));
+
+/** The report run's record: the measure, stamped with the checkout it read. */
+function reportRunRecord(run: Run, at: string, tags: Tag[], root: string, dataCommit: string): Record<string, unknown> {
+  const latest = tags[tags.length - 1] ?? null;
+  const gitDir = git(root, "rev-parse", "--absolute-git-dir"), common = git(root, "rev-parse", "--git-common-dir");
+  const ahead = latest === null ? null : Number(git(root, "rev-list", "--count", `${latest.commit}..${run.commit}`));
+  return {
+    id: idOf(run.repo, run.reportType, stampOf(at)), isActive: true, reportType: run.reportType, repo: run.repo, commit: run.commit, branch: run.branch,
+    measuredAt: run.measuredAt, teamsDigest: run.teamsDigest, counting: run.counting, caller: run.caller, partial: run.partial, rows: run.rows,
+    records: run.records, commands: run.commands, scope: run.scope, skipped: run.skipped, source: run.source, facts: run.facts, reasons: run.reasons, groups: run.groups,
+    // The measure is taken in a clean detached worktree of the default branch's head, so the tree is clean.
+    checkout: gitDir !== "" && common !== "" && resolve(root, common) !== gitDir ? "WORKTREE" : "MAIN", release: latest?.tag ?? null,
+    ahead: ahead !== null && Number.isFinite(ahead) ? ahead : null, clean: true, tools: null, dataCommit: dataCommit || null,
+    verdict: null, recommendations: null, note: null,
+  };
+}
+
+/** Appends one record type's records through `spnutils data record append`, from a file the command makes and removes. */
+function append(workspace: string, dataset: string, type: string, records: unknown[]): void {
+  const folder = mkdtempSync(join(tmpdir(), "spn-insights-"));
+  try {
+    const file = join(folder, `${typeFolder(type)}.json`);
+    writeFileSync(file, JSON.stringify(records), "utf8");
+    execFileSync("spnutils", ["data", "record", "append", dataset, type, "--file", file], { cwd: workspace, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  } finally { rmSync(folder, { recursive: true, force: true }); }
+}
+
 function run(args: string[], write: boolean): number {
   const words = readWords(args, { repo: VALUE });
   if (words.paths.length > 0) throw new UsageFault("takes no path; it runs from the workspace and reads the product map.");
   const workspace = workspaceOf();
+  const insights = insightsDataset(workspace);
+  if (insights === null) { console.error("the workspace holds no insights dataset (a folder `<org>-insights` under `data/datasets/`): make it with `spnutils data dataset create`, then refresh"); return 1; }
   // The organization model: the catalogue, the teams and each product's repositories sit in the records of the private
-  // `data/<org>-workspace/` dataset (the one data folder whose name ends in `-workspace`).
-  const dataDir = join(workspace, "data");
-  const datasetName = existsSync(dataDir) ? readdirSync(dataDir).filter((name) => name.endsWith("-workspace") && existsSync(join(dataDir, name, "records"))).sort()[0] : undefined;
+  // `<org>-workspace` dataset (the one dataset folder whose name ends in `-workspace`), beside the insights dataset.
+  const dataDir = dirname(insights.folder);
+  const datasetName = readdirSync(dataDir).filter((name) => name.endsWith("-workspace") && existsSync(join(dataDir, name, "records"))).sort()[0];
   const records = join(dataDir, datasetName ?? "-workspace", "records");
   const catalogue = readJSON(join(records, "catalogue.json"));
   const productsDir = join(records, "products");
@@ -492,7 +634,7 @@ function run(args: string[], write: boolean): number {
     ? readdirSync(productsDir).filter((name) => name.endsWith(".json") && !name.endsWith(".catalogue.json")).sort()
         .map((name) => { const product = readJSON(join(productsDir, name)); return { code: product?.code ?? null, repos: product?.repos ?? [] }; })
     : [];
-  // A run line is read for the teams and products as they stood when it was measured; the digest says which.
+  // A reading is read for the teams and products as they stood when it was measured; the digest says which.
   const teamsDigest = digestOf({ teams: readJSON(join(records, "teams.json"))?.teams ?? [], products });
   const map = productRepos(workspace);
   const named = words.value("repo");
@@ -500,69 +642,95 @@ function run(args: string[], write: boolean): number {
   const repos = named === null ? map : [named];
   const at = withOffset(new Date());
   const caller = git(workspace, "config", "user.name") || process.env.USER || "unknown";
-  const lines: Array<{ file: string; line: unknown }> = [];
-  const runs = join(workspace, "content", "reports", "data", "devex", "runs");
+  const dataCommit = git(workspace, "rev-parse", "HEAD");
+  const held = Object.fromEntries(APPEND_ORDER.map((type) => [type, heldRecords(insights.folder, type)]));
+  const heldIds = (type: string): Set<string> => new Set(held[type].map((one) => String(one.id)));
+  const pending: Record<string, any[]> = Object.fromEntries(APPEND_ORDER.map((type) => [type, []]));
+  const add = (type: string, ...more: any[]) => { const ids = heldIds(type); for (const one of more) if (!ids.has(one.id) && !pending[type].some((other) => other.id === one.id)) pending[type].push(one); };
+  const notes: string[] = [];
   const measured: string[] = [];
   const roots: string[] = [];
+  const tagsOf = new Map<string, Tag[]>();
   for (const repo of repos) {
     const root = resolve(dirname(workspace), repo);
     if (!existsSync(join(root, "sprepo.json"))) { console.log(`! ${repo}: no sibling checkout at ${root}, so it is not measured`); continue; }
+    const tags = releaseTagsOf(root);
     const made = atDefaultHead(root, (folder, commit, branch) =>
-      FAMILIES.map((family) => ({ file: join(runs, repo, `DVX.${family}.jsonl`), line: measureRepo(folder, repo, family, catalogue, at, commit, branch, teamsDigest, caller, repo) })));
+      FAMILIES.map((family) => reportRunRecord(measureRepo(folder, repo, family, catalogue, at, commit, branch, teamsDigest, caller, repo), at, tags, root, dataCommit)));
     if (made === null) { console.log(`! ${repo}: no default branch found, so it is not measured`); continue; }
     measured.push(repo);
     roots.push(root);
-    lines.push(...made);
+    tagsOf.set(repo, tags);
+    add(REPORT_RUN, ...made);
+    // The test runs of `repo prove`, each read from its run file alone; a cold run is the proof of the release at its commit.
+    const files = runFilesOf(root);
+    add(TEST_RUN, ...files.map(testRunRecord));
+    const cold = files.filter((file) => file.stamp.isCold === true && file.stamp.commit);
+    add(RELEASE, ...tags.map((tag) => {
+      const proof = cold.find((file) => file.stamp.commit === tag.commit);
+      return { id: idOf(repo, tag.tag), isActive: true, repo, tag: tag.tag, commit: tag.commit, releasedAt: tag.releasedAt, caller, title: null,
+        proof: proof === undefined ? null : { run: idOf(proof.run), ran: filesOf(proof, "RAN"), reused: filesOf(proof, "REUSED") } };
+    }));
   }
   if (measured.length === 0) { console.error("no repo was measured"); return 1; }
-  lines.push({ file: join(runs, "audit.jsonl"), line: { caller, at, repos: measured, command: `report refresh ${write ? "write" : "check"}` } });
-  // THE TIME LEDGER, `DVX.WORK`: the days of the hooks' telemetry after the last day the file holds, written only where the Support checkout reads them.
+  const stamp = stampOf(at);
+  // The releases, cut by repository: the tags are the whole record of them. The lead time and the failed releases name no source here, so they are not read.
+  const releaseRowsOf = measured.filter((repo) => (tagsOf.get(repo) ?? []).length > 0)
+    .map((repo) => ({ metricCode: "DVX.DELIVERY.RELEASES", value: (tagsOf.get(repo) ?? []).length, dimensions: { REPO: repo }, labels: null }));
+  if (releaseRowsOf.length > 0) add(DELIVERY_READING, { id: idOf("DVX.DELIVERY", stamp), isActive: true, source: "DVX.DELIVERY", measuredAt: at, caller, rows: releaseRowsOf });
+  add(REFRESH, { id: idOf(caller, stamp), isActive: true, caller, at, repos: measured, command: `report refresh ${write ? "write" : "check"}` });
+  // THE TIME LEDGER, `DVX.WORK`: the days of the hooks' telemetry after the last day the dataset holds, written only where the Support checkout reads them.
   // The ledger and the Support checkout sit at the workspace root, one folder above the workspace repository, found the way every command finds it.
-  // Beside the ledger's rows go the KPI readings that the ledger and the release tags answer (`KPI_METRICS`); a KPI with no such source writes nothing.
-  const workFile = join(workspace, "content", "reports", "data", "devex", "work", "DVX.WORK.jsonl");
+  // Beside the ledger go the KPI readings that the ledger and the release tags answer (`KPI_METRICS`); a KPI with no such source writes nothing.
+  const workFile = join(insights.folder, "records", typeFolder(WORK_READING), "DVX.WORK.jsonl");
   const ledgerFolder = ledgerRoot(workspace);
   const unreachable = ledgerReachable(workspace) ?? (ledgerFolder === null ? "no workspace root (a folder with the workspace's `.spndevex`) above the workspace repository, so there is no ledger to read" : null);
-  const workNotes: string[] = [];
-  if (unreachable !== null || ledgerFolder === null) workNotes.push(`! DVX.WORK: not written; ${unreachable}`);
+  if (unreachable !== null || ledgerFolder === null) notes.push(`! DVX.WORK: not written; ${unreachable}`);
   else {
     const today = at.slice(0, 10), after = lastDayIn(workFile);
     const all = ledgerRows(readLines(ledgerFolder));
     const fresh = all.rows.filter((row) => row.dimensions.DAY < today && (after === null || row.dimensions.DAY > after));
     const refused = checkRows(fresh);
-    if (refused.length) workNotes.push(`! DVX.WORK: not written; ${refused[0]}`);
-    else if (fresh.length) {
-      const note = describeNotes(all.notes);
-      lines.push({ file: workFile, line: { source: "DVX.WORK", measuredAt: at, caller, rows: fresh, note } });
-    } else workNotes.push("! DVX.WORK: no finished day to add");
-    const last = (code: string) => lastDayIn(workFile, [code]);
+    if (refused.length) notes.push(`! DVX.WORK: not written; ${refused[0]}`);
+    else if (fresh.length) add(WORK_READING, { id: idOf("DVX.WORK", stamp), isActive: true, source: "DVX.WORK", measuredAt: at, caller, rows: fresh, note: describeNotes(all.notes) });
+    else notes.push("! DVX.WORK: no finished day to add");
+    const last = (code: string) => lastKpiDay(held[KPI_READING], code);
     const kpis = [
       ...releaseRows(readReleaseTags(roots), { releases: last("KPI.RELEASES"), rework: last("KPI.REWORK") }, today),
       ...provingRows(all.rows.filter((row) => row.dimensions.DAY < today), last("KPI.PROVING_SHARE")),
     ];
     const bad = checkRows(kpis);
-    if (bad.length) workNotes.push(`! DVX.WORK: KPI readings not written; ${bad[0]}`);
-    else if (kpis.length) lines.push({ file: workFile, line: { source: "DVX.WORK", measuredAt: at, caller, rows: kpis, note: `KPI readings from the ledger and the release tags: ${KPI_METRICS.filter((code) => kpis.some((row) => row.metricCode === code)).join(", ")}` } });
+    if (bad.length) notes.push(`! KPI readings not written; ${bad[0]}`);
+    else add(KPI_READING, ...kpis.map((row) => ({ id: idOf(row.metricCode, row.dimensions.DAY), isActive: true, kpi: row.metricCode, measuredAt: at, caller, value: row.value, dimensions: { DAY: row.dimensions.DAY } })));
     const unread = KPI_METRICS.filter((code) => !kpis.some((row) => row.metricCode === code) && last(code) === null);
-    if (unread.length) workNotes.push(`! DVX.WORK: no reading yet for ${unread.join(", ")}; they stay "Not measured yet"`);
+    if (unread.length) notes.push(`! KPI: no reading yet for ${unread.join(", ")}; they stay "Not measured yet"`);
   }
-  console.log(`${write ? "appending" : "would append"} ${lines.length} line(s) under ${runs}`);
-  for (const one of lines) {
-    console.log(`  ${one.file.startsWith(runs) ? one.file.slice(runs.length + 1) : one.file.slice(workspace.length + 1)}: ${JSON.stringify(one.line)}`);
-    if (write) { mkdirSync(dirname(one.file), { recursive: true }); appendFileSync(one.file, `${JSON.stringify(one.line)}\n`, "utf8"); }
+  const total = sum(APPEND_ORDER.map((type) => pending[type].length));
+  console.log(`${write ? "appending" : "would append"} ${total} record(s) to the dataset ${insights.code}`);
+  for (const type of APPEND_ORDER) {
+    if (pending[type].length === 0) continue;
+    console.log(`  ${type}: ${pending[type].length} (${pending[type].slice(0, 3).map((one) => one.id).join(", ")}${pending[type].length > 3 ? ", …" : ""})`);
+    if (!write) continue;
+    try { append(workspace, insights.code, type, pending[type]); }
+    catch (error) {
+      console.error(`${type}: \`spnutils data record append\` refused: ${String((error as { stderr?: unknown }).stderr ?? (error as Error).message).trim()}`);
+      console.error("  nothing of this type was written; the types before it were, and a second refresh appends only what is missing");
+      return 1;
+    }
   }
-  for (const note of workNotes) console.log(note);
-  if (write) console.log("  appended; the developer's commit puts the lines in the workspace repo");
+  for (const note of notes) console.log(note);
+  if (write) console.log("  appended; the developer's commit puts the records in the workspace repo");
   return 0;
 }
 
 export const actions: Record<string, Action> = {
   check: {
-    describe: "print the run lines a write would append for the repos of the workspace's products",
+    describe: "print the records a write would append to the insights dataset for the repos of the workspace's products",
     usage: "[--repo <repo>]",
     run: (args) => run(args, false),
   },
   write: {
-    describe: "measure the repos of the workspace's products and append one run line per family, and one audit line",
+    describe: "measure the repos of the workspace's products and append the readings to the insights dataset through `spnutils data record append`",
     usage: "[--repo <repo>]",
     run: (args) => run(args, true),
   },

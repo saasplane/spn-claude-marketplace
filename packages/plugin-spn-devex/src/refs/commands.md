@@ -134,9 +134,9 @@ spn-devex presence show [--json] — presence as read now: the state, how it was
 
 spn-devex presence watching [--said "<words>"] — record that the developer is watching this session from elsewhere, with the words that said so
 
-spn-devex report refresh check [--repo <repo>] — print the run lines a write would append for the repos of the workspace's products
+spn-devex report refresh check [--repo <repo>] — print the records a write would append to the insights dataset for the repos of the workspace's products
 
-spn-devex report refresh write [--repo <repo>] — measure the repos of the workspace's products and append one run line per family, and one audit line
+spn-devex report refresh write [--repo <repo>] — measure the repos of the workspace's products and append the readings to the insights dataset through `spnutils data record append`
 
 spn-devex restates check [<book>] — all four spn:restates kinds at once, plugins against the book — the release gate
 
