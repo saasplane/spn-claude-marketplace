@@ -4,6 +4,5 @@
   "description": "The guides site of spn-claude-marketplace: its settings and its own pages. Its items are in foundation-guides.",
   "referenceDate": null,
   "privateOnly": false,
-  "isAppendOnly": false,
   "isActive": true
 }

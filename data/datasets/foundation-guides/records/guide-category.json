@@ -1,20 +1,28 @@
 [
   {
-    "id": "set-up",
-    "isActive": true,
-    "code": "SET_UP",
-    "slug": "set-up",
-    "status": "PUBLISHED",
-    "label": "Set up",
-    "description": "Put the plugin set into a workspace and prove which bytes a session is running."
-  },
-  {
     "id": "prove",
     "isActive": true,
     "code": "PROVE",
     "slug": "prove",
     "status": "PUBLISHED",
     "label": "Prove",
-    "description": "Run the plugins' own suites and read what a run is allowed to write."
+    "look": null,
+    "parentId": null,
+    "description": "Run the plugins' own suites and read what a run is allowed to write.",
+    "image": null,
+    "banner": null
+  },
+  {
+    "id": "set-up",
+    "isActive": true,
+    "code": "SET_UP",
+    "slug": "set-up",
+    "status": "PUBLISHED",
+    "label": "Set up",
+    "look": null,
+    "parentId": null,
+    "description": "Put the plugin set into a workspace and prove which bytes a session is running.",
+    "image": null,
+    "banner": null
   }
 ]

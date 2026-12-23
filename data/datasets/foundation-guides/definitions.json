@@ -6,7 +6,6 @@
     "isActive": true,
     "mtype": "CONTRACT",
     "contract": "SPDSTGuideTask",
-    "layout": "ARRAY",
     "item": {
       "titleFieldCode": "title",
       "descriptionFieldCode": "description",
@@ -15,7 +14,8 @@
       ],
       "mediaFieldCode": null,
       "sortFieldCode": null
-    }
+    },
+    "fields": []
   },
   {
     "code": "GUIDE_CATEGORY",
@@ -24,13 +24,13 @@
     "isActive": true,
     "mtype": "CONTRACT",
     "contract": "SPDSTGuideCategory",
-    "layout": "ARRAY",
     "item": {
       "titleFieldCode": "label",
       "descriptionFieldCode": "description",
       "factFieldCodes": [],
       "mediaFieldCode": null,
       "sortFieldCode": null
-    }
+    },
+    "fields": []
   }
 ]

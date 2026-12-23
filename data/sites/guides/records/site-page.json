@@ -2,7 +2,7 @@
   {
     "id": "home",
     "isActive": true,
-    "kind": "HOME",
+    "mtype": "HOME",
     "slug": "",
     "title": "Marketplace guides",
     "description": "Each guide is named for the task it carries out.",

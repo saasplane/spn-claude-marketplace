@@ -6,14 +6,14 @@
     "isActive": true,
     "mtype": "CONTRACT",
     "contract": "SPDSTSiteSettingsDocs",
-    "layout": "ARRAY",
     "item": {
       "titleFieldCode": "serving.titleSuffix",
       "descriptionFieldCode": null,
       "factFieldCodes": [],
       "mediaFieldCode": null,
       "sortFieldCode": null
-    }
+    },
+    "fields": []
   },
   {
     "code": "SITE_PAGE",
@@ -22,7 +22,6 @@
     "isActive": true,
     "mtype": "CONTRACT",
     "contract": "SPDSTSitePage",
-    "layout": "ARRAY",
     "item": {
       "titleFieldCode": "title",
       "descriptionFieldCode": "description",
@@ -31,7 +30,8 @@
       ],
       "mediaFieldCode": null,
       "sortFieldCode": null
-    }
+    },
+    "fields": []
   },
   {
     "code": "SITE_MENU",
@@ -40,14 +40,14 @@
     "isActive": true,
     "mtype": "CONTRACT",
     "contract": "SPDSTSiteMenu",
-    "layout": "ARRAY",
     "item": {
       "titleFieldCode": "place",
       "descriptionFieldCode": null,
       "factFieldCodes": [],
       "mediaFieldCode": null,
       "sortFieldCode": null
-    }
+    },
+    "fields": []
   },
   {
     "code": "SITE_PART",
@@ -56,13 +56,13 @@
     "isActive": true,
     "mtype": "CONTRACT",
     "contract": "SPDSTSitePart",
-    "layout": "ARRAY",
     "item": {
       "titleFieldCode": "recordType",
       "descriptionFieldCode": null,
       "factFieldCodes": [],
       "mediaFieldCode": null,
       "sortFieldCode": null
-    }
+    },
+    "fields": []
   }
 ]

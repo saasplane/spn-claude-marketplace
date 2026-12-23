@@ -4,6 +4,5 @@
   "description": "The items of the guides site: GUIDE_TASK, GUIDE_CATEGORY. The site itself is data/sites/guides.",
   "referenceDate": null,
   "privateOnly": false,
-  "isAppendOnly": false,
   "isActive": true
 }
