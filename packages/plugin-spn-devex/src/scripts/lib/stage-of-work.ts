@@ -18,6 +18,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { basename, resolve } from "node:path";
 import { SPDevExStageType } from "../../../../plugin-support-lib/src/lib/telemetry-values.ts";
+import { bashWrites } from "../checks/doc-check.ts";
 import { isTestCommand } from "../checks/test-run.ts";
 import { DEFAULT_PROGRAMS, readCommand, segments, type Program, type Reading } from "./command-reader.ts";
 
@@ -108,13 +109,26 @@ const EDITS = new Set(["Edit", "Write", "MultiEdit", "NotebookEdit"]);
 /** A path of workstream state and notes, which an agent writes while ideating. */
 const IDEATING_PATH = /(?:^|\/)\.spndevex\//;
 
+/** Where a shell write is scratch, a note or a stream, not source or docs. */
+const SCRATCH = /^(?:&|\/dev\/|\/tmp\/|\/private\/tmp\/|\/var\/folders\/)|(?:^|\/)\.spndevex\/|\/scratchpad\//;
+/** An inline interpreter body that writes a file. */
+const INLINE_WRITE = /\b(?:python3?|node|perl|ruby)\b[^\n]*(?:<<|\s-[ec]\s)[\s\S]*(?:\.write\(|write_text\(|writeFileSync\(|appendFileSync\(|open\([^)]*['"][wa]['"])/;
+
+/** Whether a Bash command writes source or docs: a redirect, `tee`, `sed -i`, `cp`, `mv` onto a real path, or an inline script that writes. */
+export function writesFiles(command: string): boolean {
+  try {
+    if (bashWrites(command).some(([target]) => target && !SCRATCH.test(target))) return true;
+    return INLINE_WRITE.test(command) && !/\.spndevex\//.test(command);
+  } catch { return false; }
+}
+
 /** The stage of a turn from its tool calls, `arcStage` standing where it only read. */
 export function stageOfTurn(tools: ToolUse[] | undefined, cwd: string, arcStage: SPDevExStageType | null = null): SPDevExStageType {
   let test = false, deliver = false, build = false;
   for (const tool of tools ?? []) {
     if (tool.name === "Bash" && tool.command) {
       const stage = stageOfCommand(tool.command, cwd);
-      if (stage === S.TEST) test = true; else if (stage === S.DELIVER) deliver = true; else if (stage === S.BUILD) build = true;
+      if (stage === S.TEST) test = true; else if (stage === S.DELIVER) deliver = true; else if (stage === S.BUILD || writesFiles(tool.command)) build = true;
     } else if (EDITS.has(tool.name) && !(tool.file && IDEATING_PATH.test(tool.file))) build = true;
   }
   if (test) return S.TEST;

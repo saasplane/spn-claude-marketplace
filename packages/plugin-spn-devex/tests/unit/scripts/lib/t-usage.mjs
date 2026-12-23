@@ -129,10 +129,16 @@ console.log("\n=== a turn's stage comes from what the turn did, never from the l
       ["t_push", [["Bash", { command: "git push origin feat/x" }]], "DELIVER"],
       ["t_commit", [["Bash", { command: "git commit -m x -- a.ts" }]], "BUILD"],
       ["t_release", [["Bash", { command: "spnutils apps release --apply" }]], "DELIVER"],
+      ["t_heredoc", [["Bash", { command: "cat > spn-x/src/b.ts <<'EOF'\nexport const b = 1;\nEOF" }]], "BUILD"],
+      ["t_sedi", [["Bash", { command: "sed -i.bak 's/a/b/' spn-x/src/a.ts" }]], "BUILD"],
+      ["t_inline", [["Bash", { command: "python3 - <<'EOF'\nopen('spn-x/src/a.ts','w').write('x')\nEOF" }]], "BUILD"],
+      ["t_scratch", [["Bash", { command: "cat > /tmp/probe.txt <<'EOF'\nx\nEOF" }]], "IDEATE"],
     ];
     writeFileSync(file, lines(user("2026-12-23T10:00:00.000Z"), ...cases.map(([id, tools], i) => withTools(`2026-12-23T10:0${i + 1}:00.000Z`, id, tools))));
     recordUsage(dir, { session: "w9", agent: null, workstream: "036-x", arc: "ideate", part: null, skill: "DEVEX_IDEATE" }, file);
     const got = Object.fromEntries(readFileSync(join(dir, ".spndevex", ".debug", "telemetry", "usage.jsonl"), "utf8").split("\n").filter(Boolean).map((one) => JSON.parse(one)).map((row) => [row.id, [row.stage, row.skill]]));
+    const msOf = Object.fromEntries(readFileSync(join(dir, ".spndevex", ".debug", "telemetry", "usage.jsonl"), "utf8").split("\n").filter(Boolean).map((one) => JSON.parse(one)).map((row) => [row.id, row.ms]));
+    same("[MKT.SCRIPTS.472] an edit turn's own model time (the thinking before the call it emitted) is carried by the BUILD row, not the next turn", [msOf.t_edit, msOf.t_note, got.t_edit[0]], [60000, 60000, "BUILD"]);
     for (const [id, , want] of cases) same(`[MKT.SCRIPTS.472] ${id}: the turn is ${want}, with the loaded skill kept as its own field`, got[id], [want, "DEVEX_IDEATE"]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
