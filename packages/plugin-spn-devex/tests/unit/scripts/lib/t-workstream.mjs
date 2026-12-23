@@ -1,7 +1,11 @@
 // `lib/workstream-schema.ts`, `lib/workstream.ts` and `lib/front-matter.ts` — the schema every file a
-// script owns is held to, the stamp of an arc's rows, the two generated blocks, and the front matter an
+// script owns is held to, the two generated blocks, and the front matter an
 // order and a report open with. Each rule is shown failing on a record that breaks it, and passing on
 // the record that keeps it.
+//
+// The stamp of an arc's rows is gone from here: f9ad155ff (RULE.DEVEX.WORKSPACE.694–700, .709) retired it from a Plan row,
+// so the cases on what moves `arcStamp` are removed. `arcStamp`, `stampsOn` and `restamped` stay for migrations 001, 002 and 005,
+// whose cases are in t-migration.mjs.
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
@@ -76,36 +80,12 @@ console.log("\n=== the schema — the one-line records");
   ok("red: an answered question with no words fails", /no answer/.test(schema.questionFaults({ ...record, state: "answered" }, "q").join()));
 }
 
-console.log("\n=== the stamp — the arc's goal, title and repositories, never its rows");
+console.log("\n=== a Plan row keeps no stamp, and the repositories an arc reaches");
 {
-  const data = arcData();
-  const stamp = lib.arcStamp(data);
-  ok("the stamp is twelve hex characters", /^[0-9a-f]{12}$/.test(stamp), stamp);
-  const moved = clone(data); moved.rows[0].state = "landed";
-  ok("a row's state changing does not move it", lib.arcStamp(moved) === stamp);
-  const reordered = clone(data); reordered.rows.reverse();
-  ok("the rows' order does not move it", lib.arcStamp(reordered) === stamp);
-  const added = clone(data); added.rows.push({ id: "3", parent: "N001", title: "more", kind: "fix", repo: "spn-x", state: "waiting" });
-  ok("a row added in a repository the arc reaches does not move it", lib.arcStamp(added) === stamp);
-  const retitledRow = clone(data); retitledRow.rows[0].title = "write the whole book";
-  ok("a row's What changed does not move it", lib.arcStamp(retitledRow) === stamp);
-  const noRepo = clone(data); noRepo.rows.push({ id: "4", parent: "N001", title: "prove it", kind: "change", repo: "—", state: "waiting" });
-  ok("a row that changes no repository does not move it", lib.arcStamp(noRepo) === stamp);
-  const reached = clone(data); reached.rows.push({ id: "5", parent: "N001", title: "elsewhere", kind: "change", repo: "spn-y", state: "waiting" });
-  ok("red: a row in a repository the arc did not reach moves it", lib.arcStamp(reached) !== stamp);
-  const regoaled = clone(data); regoaled.goal = "another outcome";
-  ok("red: the goal changed moves it", lib.arcStamp(regoaled) !== stamp);
-  const retitled = clone(data); retitled.title = "another arc";
-  ok("red: the title changed moves it", lib.arcStamp(retitled) !== stamp);
-  const header = clone(data); header.repos = ["spn-x", "spn-z"];
-  ok("red: a repository added to the header moves it", lib.arcStamp(header) !== stamp);
   ok("the repositories are the header's and the rows', sorted, with no empty cell",
     lib.arcRepos({ repos: ["spn-b"], rows: [{ repo: "spn-a" }, { repo: "—" }, { repo: "spn-b" }, {}] }).join() === "spn-a,spn-b");
-  const page = approachPage("old");
-  ok("the page's stamp is read from the arc's Plan row", lib.stampsOn(page).get("N001")?.stamp === "old");
-  ok("a restamp writes the new value on that row alone", lib.stampsOn(lib.restamped(page, "N001", stamp)).get("N001")?.stamp === stamp);
-  ok("a page with no stamp yet gains one", lib.stampsOn(lib.restamped(approachPage(""), "N001", stamp)).get("N001")?.stamp === stamp);
-  ok("an arc with no row has no restamp", lib.restamped(page, "N002", stamp) === null);
+  ok("the approach page the fixture writes carries no stamp on the arc's row", !approachPage().includes("data-arc-stamp") && lib.stampsOn(approachPage()).get("N001")?.stamp === null);
+  ok("an arc with no row on the page has no restamp, and a page's row is found without one", lib.restamped(approachPage(), "N002", "x") === null && lib.stampsOn(approachPage()).has("N001"));
 }
 
 console.log("\n=== the generated blocks — progress and open");

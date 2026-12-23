@@ -148,8 +148,8 @@ console.log("\n=== window — the arc a write records: a path inside its data or
   pre(root, "row-write", { command: "spn-devex workstream row state 002/N002 1 landed --note \"the developer: go\"" });
   check("known-bad: `row state` records the arc it names, and binds its workstream",
     wrote("row-write").join() === arcOf(B, "N002") && windowWorkstreams(root, "row-write").join() === B, `${wrote("row-write")} · ${windowWorkstreams(root, "row-write")}`);
-  pre(root, "built-cli", { command: "node packages/plugin-spn-devex/src/dist/cli.mjs workstream arc stamp write 001/N001" });
-  check("the plugin's built command line counts as the command, and `arc stamp write` records its arc", wrote("built-cli").join() === arcOf(A, "N001"), wrote("built-cli").join());
+  pre(root, "built-cli", { command: "node packages/plugin-spn-devex/src/dist/cli.mjs workstream row state 001/N001 1 landed" });
+  check("the plugin's built command line counts as the command, and `row state` records its arc (`arc stamp write` is retired, f9ad155ff)", wrote("built-cli").join() === arcOf(A, "N001"), wrote("built-cli").join());
   pre(root, "answer", { command: "spn-devex workstream question answer q3 --key A --words \"the first\"" });
   check("`question answer` records the arc its card's record names, found in the one workstream that holds it", wrote("answer").join() === arcOf(B, "N002"), wrote("answer").join());
   pre(root, "report", { command: `spn-devex workstream report write 002 notes/N002/orders/04.report.md` });
