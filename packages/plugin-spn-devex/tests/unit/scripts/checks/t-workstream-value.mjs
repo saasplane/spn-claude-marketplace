@@ -1,8 +1,8 @@
 // `lib/workstream-value.ts` through `workstream-state` and the close gate: a workstream says what it is for (RULE.DEVEX.WORKSPACE.623) by the KPIs it expects to move, or why
 // it moves none, and the close gate refuses no KPI and no `noKpi`, a code the catalogue lacks, an arc KPI the workstream lacks, and a KPI change after DECIDED with no words (RULE.DEVEX.WORKSPACE.624).
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { cli, dataWorkspace } from "../../../helpers/workstream-fixture.mjs";
+import { cli, dataWorkspace, writeCatalogue } from "../../../helpers/workstream-fixture.mjs";
 
 const { checkWorkstream, closeValueRefusals } = await import("../../../../src/scripts/checks/workstream-state.ts");
 
@@ -18,12 +18,9 @@ const said = (list) => list.map((one) => (typeof one === "string" ? one : one.me
 const SET = ["workstream", "value", "set", "031"];
 const HOW = (code, extra = []) => ["--how", `${code}=A reader sees ${code} so it moves`, ...extra];
 const BOTH = [...HOW("KPI.ACTIVATION"), ...HOW("KPI.CHURN")];
-const catalogue = (root, metrics) => {
-  mkdirSync(join(root, "spn-ws", "data", "company"), { recursive: true });
-  writeFileSync(join(root, "spn-ws", "sprepo.json"), JSON.stringify({ type: "WORKSPACE" }));
-  writeFileSync(join(root, "spn-ws", "data", "company", "catalogue.data.json"), JSON.stringify({ metrics }));
-};
-const METRICS = [{ field: { code: "KPI.ACTIVATION" } }, { field: { code: "KPI.CHURN" } }, { field: { code: "KPI.OLD" }, retired: true }];
+const catalogue = (root, kpis) => writeCatalogue(root, kpis);
+// One KPI on each record type (a field, a product measure) and one retired.
+const METRICS = [{ code: "KPI.ACTIVATION" }, { code: "KPI.CHURN", product: true }, { code: "KPI.OLD", retired: true }];
 
 console.log("=== RULE.DEVEX.WORKSPACE.623 — a workstream carries a value file, written only by the command");
 {
@@ -76,7 +73,7 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.624 — the close gate and the arc's KPI
   ok("[RULE.DEVEX.WORKSPACE.624] refused: no KPI and no noKpi", /names no KPI and has no `noKpi`/.test(said(closeValueRefusals(ws))), said(closeValueRefusals(ws)));
   cli(root, [...SET, "--kpis", "KPI.ACTIVATION,KPI.CHURN", ...BOTH, "--why", "the probe", "--words", "yes, those two"]);
   ok("[RULE.DEVEX.WORKSPACE.624] passed: a workstream with catalogue KPIs", closeValueRefusals(ws).length === 0, said(closeValueRefusals(ws)));
-  catalogue(root, [{ field: { code: "KPI.ACTIVATION" } }]);
+  catalogue(root, [{ code: "KPI.ACTIVATION" }]);
   ok("[RULE.DEVEX.WORKSPACE.624] refused: a code the catalogue no longer has", /KPI\.CHURN/.test(said(closeValueRefusals(ws))) && /not in the catalogue/.test(said(closeValueRefusals(ws))), said(closeValueRefusals(ws)));
   catalogue(root, METRICS);
 
@@ -89,7 +86,7 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.624 — the close gate and the arc's KPI
   ok("the change is logged on the arc, with the words", /"kind":"kpis"/.test(arcLog) && /yes, this one moves churn/.test(arcLog), arcLog);
   const outside = cli(root, ["workstream", "arc", "edit", "031/N001", "--kpis", "KPI.OLD2", "--words", "w"]);
   ok("[RULE.DEVEX.WORKSPACE.624] refused: an arc KPI that is not in the catalogue", outside.code !== 0 && outside.out.includes("KPI.OLD2"), outside.out);
-  catalogue(root, [...METRICS, { field: { code: "KPI.USE" } }]);
+  catalogue(root, [...METRICS, { code: "KPI.USE" }]);
   const notSubset = cli(root, ["workstream", "arc", "edit", "031/N001", "--kpis", "KPI.USE", "--words", "w"]);
   ok("[RULE.DEVEX.WORKSPACE.624] refused: an arc KPI outside the workstream's list without --add", notSubset.code !== 0 && /subset/.test(notSubset.out), notSubset.out);
   const added = cli(root, ["workstream", "arc", "edit", "031/N001", "--kpis", "KPI.USE", "--add", "--words", "yes, add use"]);

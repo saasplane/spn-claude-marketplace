@@ -2,7 +2,7 @@
 // close gate. Run as the agent types the commands, in a throwaway workspace.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { writeClosingBlock, cli, ownPlugins, dataWorkspace } from "../../../../helpers/workstream-fixture.mjs";
+import { writeClosingBlock, cli, ownPlugins, dataWorkspace, writeCatalogue } from "../../../../helpers/workstream-fixture.mjs";
 import { workspace } from "../../../../helpers/fixture.mjs";
 
 // `go write` finds the passes through installed_plugins.json: this repository's own refs speak, never the installed copy.
@@ -31,10 +31,7 @@ console.log("=== open: a block with one of the six things missing is refused");
   }, [".spndevex/workstreams/closed/012-old-work", ".spndevex/workstreams/open", ".spndevex/workstreams/backlog"]);
   const put = (name, block) => { const file = join(root, name); writeFileSync(file, JSON.stringify(block)); return file; };
   // THE WORKSPACE'S KPI CATALOGUE: a workstream opens naming KPIs from it, or why it moves none.
-  mkdirSync(join(root, "spn-ws", "data", "company"), { recursive: true });
-  writeFileSync(join(root, "spn-ws", "sprepo.json"), JSON.stringify({ type: "WORKSPACE" }));
-  writeFileSync(join(root, "spn-ws", "data", "company", "catalogue.data.json"), JSON.stringify({ metrics: [
-    { field: { code: "KPI.ACTIVATION" } }, { field: { code: "KPI.CHURN" } }, { field: { code: "KPI.OLD" }, retired: true }] }));
+  writeCatalogue(root, [{ code: "KPI.ACTIVATION" }, { code: "KPI.CHURN", product: true }, { code: "KPI.OLD", retired: true }]);
   const open = (...args) => cli(root, ["workstream", "open", ...args, ...(args.includes("--kpis") || args.includes("--no-kpi") ? [] : ["--kpis", "KPI.ACTIVATION", "--how", "KPI.ACTIVATION=A partner reads it so activation rises"])]);
   const opened = (state) => join(root, ".spndevex", "workstreams", state);
 
