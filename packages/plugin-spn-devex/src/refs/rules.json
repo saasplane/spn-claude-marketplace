@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "2c10f22d"
+    "commit": "15ea3d72"
   },
   "rules": [
     {
@@ -17639,9 +17639,9 @@
       "id": "RULE.DEVEX.WORKSPACE.697",
       "level": "MUST",
       "params": {
-        "check": "doc-check"
+        "skill": "spn-devex/build"
       },
-      "class": "checked",
+      "class": "stated in a skill",
       "sentence": "The pages are written for a developer, who reads them to understand, decide and approve",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The four pages of a workstream",
@@ -17686,7 +17686,7 @@
       "id": "RULE.DEVEX.WORKSPACE.699",
       "level": "MUST",
       "params": {
-        "check": "doc-check"
+        "check": "workstream-page.spec.ts"
       },
       "class": "checked",
       "sentence": null,
@@ -17699,7 +17699,7 @@
       "id": "RULE.DEVEX.WORKSPACE.700",
       "level": "MUST",
       "params": {
-        "check": "doc-check"
+        "check": "artifact-workstreams-sources.spec.ts"
       },
       "class": "checked",
       "sentence": "The data comes only from the devex repository and the workspace's private dataset, read by path",
@@ -17864,7 +17864,7 @@
       "id": "RULE.DEVEX.WORKSPACE.709",
       "level": "MUST",
       "params": {
-        "check": "doc-check"
+        "check": "workstream-status-bar.spec.ts"
       },
       "class": "checked",
       "sentence": "Status is a floating bar at the bottom of a workstream page, and the side column holds only the *Contents* rail",
