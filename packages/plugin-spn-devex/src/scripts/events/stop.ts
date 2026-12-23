@@ -1300,6 +1300,21 @@ const NEEDS_YOU = /^[ \t]{0,3}(?:#{1,6}[ \t]*)?(?:\*\*|__)?[ \t]*Needs you\b/i;
 // inside the part, so a heading ends it only when it names the progress.
 const PART_ENDS = /^[ \t]{0,3}(?:(?:#{1,6}[ \t]*|\*\*|__)[ \t]*(?:Progress|What moved)\b|(?:-{3,}|\*{3,}|_{3,})[ \t]*$)/i;
 
+/**
+ * THE CARDS A PROPOSAL COVERS (RULE.DEVEX.WORKSPACE.711): a reply that shows a proposal ends with a line that asks for approval and
+ * names the cards approving it answers, "Approving it answers Q240 and Q241". Those cards are decided inside the proposal, so the reply
+ * owes none of them in full under **Needs you**. Only the reply's closing stretch counts, fences are set aside, and a bare card with
+ * no such line is not covered. Returns the card numbers, lower-cased (`q240`).
+ */
+const COVERS = /\b(?:approv\w*|approval)\b[^\n]{0,80}?\banswers?\b([^\n.]*(?:\b[QS]\d+\b[^\n.]*)+)/gi;
+export function coveredCards(reply: string): Set<string> {
+  const tail = withoutFences(reply).trimEnd().slice(-900);
+  const out = new Set<string>();
+  for (const found of tail.matchAll(COVERS))
+    for (const one of found[1].match(/\b[QS]\d+\b/gi) ?? []) out.add(one.toLowerCase());
+  return out;
+}
+
 /** Whether the reply's first non-blank line is the **Needs you** heading or line. */
 export function opensWithNeedsYou(reply: string): boolean {
   const first = reply.split("\n").find((line) => line.trim() !== "") ?? "";
@@ -1385,6 +1400,9 @@ function namesNextStep(reply: string): boolean {
 function replyFindings(reply: string, open: CardKey[], raised: CardKey[], where: Map<string, CardKey[]>, running: boolean, bound: number): Warning[] {
   const several = bound > 1;
   const out: Warning[] = [];
+  // A card the reply's proposal covers is decided inside it, and its closing line stands for the card (RULE.DEVEX.WORKSPACE.711).
+  const covered = coveredCards(reply);
+  if (covered.size) open = open.filter((card) => !covered.has(keyNumber(card).toLowerCase()));
   const fresh = open.filter((card) => raised.includes(card));
   const older = open.filter((card) => !raised.includes(card));
   // The cards a reply that waits still owes one line each; a progress reply owes none.
@@ -1782,7 +1800,7 @@ export function asksEitherOr(reply: string): boolean {
 }
 
 /**
- * A PROPOSAL IN CHAT ENDS AS A CARD OR A SUGGESTION (RULE.DEVEX.WORKSPACE.493): a reply that sets out lettered options, or ends asking the
+ * A PROPOSAL IN CHAT ENDS AS A CARD OR A SUGGESTION, OR NAMES THE CARDS IT COVERS (RULE.DEVEX.WORKSPACE.493, .711): a reply that sets out lettered options, or ends asking the
  * reader to pick one thing or another (S49), is sent back unless it names a `Q<n>` or `S<n>` that has a record in the window's workstream.
  * Seen on Q22: a table of options with no number, so no record. A suggestion may be put in chat; a question is a card on the approach page.
  */
@@ -1798,7 +1816,7 @@ export function checkProposalRecorded(reply: string, root: string, mine: Set<str
     if (page) { try { for (const found of readFileSync(page, "utf8").matchAll(/\bid="([qs]\d+)"/g)) held.add(found[1]); } catch { /* an unreadable page holds none */ } }
     for (const line of readJsonl(suggestionsFileOf(ws))) { const id = (line as { id?: unknown } | undefined)?.id; if (typeof id === "string") held.add(id); }
   }
-  const fix = "Record the proposal first: `spn-devex workstream question raise <workstream>/N<nnn> --file card.json` for a card, or `spn-devex workstream suggestion add <workstream>/N<nnn> \"<title>\"` for a suggestion, and name its number in this reply (RULE.DEVEX.WORKSPACE.493).";
+  const fix = "Record the proposal first: `spn-devex workstream question raise <workstream>/N<nnn> --file card.json` for a card, or `spn-devex workstream suggestion add <workstream>/N<nnn> \"<title>\"` for a suggestion, and name its number in this reply (RULE.DEVEX.WORKSPACE.493). A proposal that decides the card names it at its end instead: \"Approving it answers Q<n>\" (RULE.DEVEX.WORKSPACE.711).";
   if (!named.length)
     return [{ check: "proposal-record", message: `This reply sets out lettered options and names no Q<n> or S<n> that records them. ${fix}` }];
   const missing = named.filter((one) => !held.has(one));

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "15ea3d72"
+    "commit": "340ef3af"
   },
   "rules": [
     {
@@ -13692,7 +13692,7 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "A proposal in chat ends as a card or a suggestion",
+      "sentence": "A proposal in chat ends as a card or a suggestion, or names the cards it covers",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A card is only for what the rules leave open",
       "decision": null,
@@ -17646,7 +17646,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The four pages of a workstream",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.698",
@@ -17872,6 +17878,60 @@
       "heading": "The four pages of a workstream",
       "decision": null,
       "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.711",
+      "level": "MUST",
+      "params": {
+        "check": "stop"
+      },
+      "class": "checked",
+      "sentence": "A proposal shown to the developer carries its decisions inside it, and approving it answers the cards it covers",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "A card is only for what the rules leave open",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "While a card is open"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The reply while work runs shows what needs you, then what moved"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "What you put to the developer, and what is yours"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "How a first proposal is shaped"
+        }
+      ]
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
@@ -20872,7 +20932,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A module may register one resolver for the record type codes under its prefix that no exact handler holds",
+      "sentence": "A module may register one resolver for the record type codes under the prefix it declares, its own by default and never another module's code, that no exact handler holds",
       "chapter": "04-capabilities/02-support/06-analytics/04-sources/01-sources.md",
       "heading": "A record handler declares no capability list",
       "decision": null,

@@ -757,7 +757,7 @@ console.log("\n=== reply-shape — a reply given while a card is open opens with
 {
   const { checkReplyShape, opensWithNeedsYou } = await import("../../../../src/scripts/events/stop.ts");
   const PROGRESS = "Row 6d landed: the reply check reads Needs you.\n\n```diff\n+ if (open.length && !opensWithNeedsYou(reply))\n```";
-  const needsYou = (reply, open) => checkReplyShape(reply, open).filter((warning) => warning.check === "needs-you");
+  const needsYou = (reply, open, raised) => checkReplyShape(reply, open, raised).filter((warning) => warning.check === "needs-you");
   for (const [what, got, expected] of [
     ["a reply that waits over an open card, with no Needs you, is reported", needsYou(PROGRESS, ["Q356"]).length, 1],
     ["the finding names the open card", needsYou(PROGRESS, ["Q356"]).filter((w) => w.message.includes("Q356")).length, 1],
@@ -770,6 +770,12 @@ console.log("\n=== reply-shape — a reply given while a card is open opens with
     ["known-bad: Needs you inside a fence at the top is reported", needsYou("```text\nNeeds you: Q356\n```\n\n" + PROGRESS, ["Q356"]).length, 1],
     ["known-bad: a sentence that starts with the words is not the heading", needsYou("Needs your review later: row 6d.", ["Q356"]).length, 1],
     ["opensWithNeedsYou reads the first non-blank line only", opensWithNeedsYou("Progress first.\n## Needs you") ? 1 : 0, 0],
+    // RULE.DEVEX.WORKSPACE.711: a proposal that names, at its end, the cards approving it answers stands for each card in full.
+    ["[RULE.DEVEX.WORKSPACE.711] green: a proposal ending 'Approving it answers Q356' owes no Needs you for that card", needsYou(`${PROGRESS}\n\nDecided in this proposal: keep the route, because it costs least.\n\nApprove it? Approving it answers Q356.`, ["Q356"], ["Q356"]).length, 0],
+    ["[RULE.DEVEX.WORKSPACE.711] green: two cards named in the closing line are both covered", needsYou(`${PROGRESS}\n\nApproving it answers Q356 and Q357.`, ["Q356", "Q357"], ["Q356", "Q357"]).length, 0],
+    ["[RULE.DEVEX.WORKSPACE.189] known-bad: a card the closing line does not name is still owed in full", needsYou(`${PROGRESS}\n\nApproving it answers Q356.`, ["Q356", "Q400"], ["Q400"]).length, 1],
+    ["[RULE.DEVEX.WORKSPACE.189] known-bad: a bare card with no proposal still needs its full form", needsYou(`${PROGRESS}\n\nQ356 is open.`, ["Q356"], ["Q356"]).length, 1],
+    ["[RULE.DEVEX.WORKSPACE.711] known-bad: the covering line inside a fence is a quotation and covers nothing", needsYou(`${PROGRESS}\n\n\`\`\`\nApproving it answers Q356.\n\`\`\``, ["Q356"], ["Q356"]).length, 1],
   ]) { n += 1; const ok = got === expected; if (!ok) failed += 1;
        console.log(`  ${ok ? "PASS" : "FAIL"}  ${what}${ok ? "" : ` — got ${got}, expected ${expected}`}`); }
 }
@@ -2349,6 +2355,11 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
     check("[MKT.HOOKS.509] red: a reply that ends asking the reader to pick one thing or another, naming no Q<n> or S<n>, is sent back",
       check1(either).length === 1 && check1(either)[0].check === "proposal-record", JSON.stringify(check1(either)));
     check("[MKT.HOOKS.509] green: the same choice naming the card that records it passes", check1(`Q1 asks it.\n\n${either}`).length === 0);
+    // RULE.DEVEX.WORKSPACE.711: a proposal that names the cards approving it answers passes, and a card with no record still does not.
+    const covers = `${table}\n\nDecided in this proposal: A, because it costs least.\n\nApprove it? Approving it answers Q1.`;
+    check("[RULE.DEVEX.WORKSPACE.711] green: a lettered proposal whose end names the card it covers, and the card holds a record, passes", check1(covers).length === 0, JSON.stringify(check1(covers)));
+    check("[RULE.DEVEX.WORKSPACE.711] red: the same closing line naming a card that holds no record is sent back", check1(covers.replace("Q1", "Q77")).length === 1);
+    check("[RULE.DEVEX.WORKSPACE.493] red: lettered options with no card named still go back, and the message offers the closing line", check1(table).length === 1 && check1(table)[0].message.includes("RULE.DEVEX.WORKSPACE.711"));
     check("[MKT.HOOKS.509] green: a question with no second thing to pick, or one that asks \"or not\", passes",
       check1("The release is out.\n\nShall I go on?").length === 0 && check1("The release is out.\n\nShall I go on, or not?").length === 0);
   }
