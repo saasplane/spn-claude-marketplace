@@ -58,6 +58,10 @@ export function runsTests(found: Reading): boolean {
   return /\.(?:sh|zsh|bash)$/.test(found.script) && found.group === null && found.action === null;
 }
 
+/** `repo artifacts publish` delivers and `repo artifacts gen` builds: the first argument names which. */
+const PUBLISHES = /^publish\b/;
+const GENERATES = /^gen\b/;
+
 function deliversOf(found: Reading): boolean {
   const { script, group, action, args } = found;
   if (script === "git") return action === "push";
@@ -65,7 +69,7 @@ function deliversOf(found: Reading): boolean {
   if (script === "spnutils") {
     if (group === "repo" && action === "promote") return true;
     if ((group === "apps" || group === "infra") && action === "release") return true;
-    return group === "repo" && action === "artifacts" && /^publish\b/.test(args ?? "");
+    return `${group} ${action}` === "repo artifacts" && PUBLISHES.test(args ?? "");
   }
   return false;
 }
@@ -76,7 +80,7 @@ function buildsOf(found: Reading): boolean {
   if (script === "nx") return action === "build" || (action === "run" && /(?:^|[\s:])build(?:\s|$|:|=)/.test(args ?? "")) || (action === "run-many" && /(?:-t|--targets?)[= ]\S*\bbuild\b/.test(args ?? ""));
   if (script === "spnutils") {
     if (group === "apps" && action === "build") return true;
-    if (group === "repo" && action === "artifacts" && /^gen\b/.test(args ?? "")) return true;
+    if (`${group} ${action}` === "repo artifacts" && GENERATES.test(args ?? "")) return true;
     return /^(?:gen-|codegen)/.test(action ?? "") || /^(?:gen-|codegen)/.test(group ?? "");
   }
   return script === "codegen" || /^gen-/.test(script);
