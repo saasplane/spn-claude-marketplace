@@ -248,7 +248,7 @@ Three more that decide whether a symbol appears at all:
 - **The page types are read by the web alone: a module writes its pages as data in its own web code, and no service route, hook or check stores, lists or serves them** (`RULE.SUPPORT.ANALYTICS.035` · MUST · skill:spn-apps/implement)
 - **A content page holds an analytics block through its ANALYTICS block, which holds one analytics block, and follows only the filters of the boxes it stands in** (`RULE.SUPPORT.ANALYTICS.036` · MUST · skill:spn-apps/implement)
 - **An analytics figure on an artifact site is answered from a recorded file** (`RULE.SUPPORT.ANALYTICS.040` · MUST · skill:spn-apps/implement)
-- **A module may register one resolver for the record type codes under its prefix that no exact handler holds** (`RULE.SUPPORT.ANALYTICS.041` · MUST · skill:spn-apps/implement)
+- **A module may register one resolver for the record type codes under the prefix it declares, its own by default and never another module's code, that no exact handler holds** (`RULE.SUPPORT.ANALYTICS.041` · MUST · skill:spn-apps/implement)
 - **Structure is standardized at three levels: the workspace root, the project root, and the `src/` internals per kind profile** (`RULE.SUPPORT.APPS.002` · MUST · skill:spn-apps/implement)
 - **A contract method's comment becomes the capability `intent`** (`RULE.SUPPORT.APPS.006` · MUST · skill:spn-apps/implement)
 - **A stack declares coverage, and answers *out of coverage* rather than skipping** (`RULE.SUPPORT.APPS.007` · MUST · skill:spn-apps/implement)
