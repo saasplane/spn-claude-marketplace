@@ -1018,12 +1018,13 @@ section, with no report file.
 which bootstrap writes — opens all its arcs at once, and none is empty.
 
 - **The layout data is the shape, read-only** (`RULE.DEVEX.WORKSPACE.540` · MUST · skill:spn-devex/bootstrap):
-  `refs/devex/workspace/foundation-layout.json` holds `questions`, `ground`, `rounds` (each with `startsWith`,
-  `joinsWhen` and its `sections`: `id`, `title`, `needed`, `waitsOn`, `lands`) and `arcs` (`id`, `title`,
-  `subject`, `goal`, `landsIn`, `tree`). Never add, drop or reorder one in a workstream; a struck part is
-  struck by the founder's words.
+  `refs/devex/workspace/foundation-layout.json` holds `questions`, `ground` and `parts`, one for each short workstream of a
+  new platform (the organization, one product's shape, that product's first build), each with its `rounds` (each with
+  `startsWith`, `joinsWhen` and its `sections`: `id`, `title`, `needed`, `waitsOn`, `lands`) and its `arcs` (`id`, `title`,
+  `subject`, `goal`, `landsIn`, `tree`). A workstream reads only its own part. Never add, drop or reorder one in a
+  workstream; a struck part is struck by the founder's words.
 - **The workstream keeps the answers in `arcs/ideate/layout.json`**, written by `spn-devex workstream layout
-  write <NNN> [--known <section>=<words> …]` and changed only by the layout commands. A section is `PENDING`
+  write <NNN> [--part <part>] [--known <section>=<words> …]` and changed only by the layout commands. A section is `PENDING`
   until answered, `PROPOSED` once its Known is filled, `DECIDED` on the founder's yes, or `STRUCK`.
 - **An answer is recorded once and cited where it lands** (`RULE.DEVEX.WORKSPACE.541` · MUST · skill:spn-devex/bootstrap):
   `layout answer <NNN> <section>[,<section>…] --said "…"` records one decision every named section cites;

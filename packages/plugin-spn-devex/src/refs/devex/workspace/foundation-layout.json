@@ -1,114 +1,654 @@
 {
   "layout": "foundation",
-  "version": 1,
-  "restates": "spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Written from a layout · docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md § The foundation workstream · § The ground",
-  "subject": "foundation",
-  "title": "Foundation",
+  "version": 2,
+  "restates": "spn-foundation docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md § The short bootstrap · docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md § The foundation workstream · docs/02-constructs/01-devex/05-workspace/02-workstream.md § Written from a layout",
   "questions": [
-    { "id": "path", "ask": "Are you starting a new platform, joining an existing one, or just looking around?", "values": ["NEW", "JOIN", "LOOK"] },
-    { "id": "name", "ask": "What is the workspace's name?" },
-    { "id": "for", "ask": "Who is the platform for: customers outside the company, or the company itself?", "fills": "1.1" },
-    { "id": "product", "ask": "What is the product, in one sentence?", "fills": "1.2" }
-  ],
-  "ground": [
-    { "id": "toolchain", "title": "The toolchain, spnutils and the plugins", "check": "the ground check, and spnutils workspace status", "blocks": "GO" },
-    { "id": "github", "title": "A GitHub organization, and the person's sign-in", "check": "gh auth status, and the organization read through it", "blocks": "GO" },
-    { "id": "registry", "title": "The package registry sign-in", "check": "the registry answers as the person; the sign-in lasts twelve hours", "blocks": "GO" },
-    { "id": "domain", "title": "The domain and its DNS zone (M1, M5)", "check": "spnutils infra domain read-zone", "blocks": "CLOUD" },
-    { "id": "mail", "title": "The mail domain and its records (M1)", "check": "the records the estate declares, read back", "blocks": "CLOUD" },
-    { "id": "cloud", "title": "The cloud account, Organizations, the quota case and the identity seat (M3, M4)", "check": "read-only reads, each run on the developer's approval at that step", "blocks": "CLOUD", "asks": true },
-    { "id": "keys", "title": "One provider key for each outside service", "check": "spnutils workspace env show reports each key as set", "blocks": "GO" }
-  ],
-  "rounds": [
     {
-      "id": "1", "title": "Vision and phases",
-      "startsWith": ["STRATEGY", "PRODUCT", "BUSINESS", "LEAD"], "joinsWhen": ["DATA", "ARCHITECT", "GROWTH", "FINANCE"],
-      "sections": [
-        { "id": "1.1", "title": "Who it is for", "needed": "customers outside the company, or the company itself", "waitsOn": [], "lands": ["N001"] },
-        { "id": "1.2", "title": "The long-term vision", "needed": "what it becomes at full size; who it serves then; how it is sold or sponsored; what it will never do", "waitsOn": [], "lands": ["N001"] },
-        { "id": "1.3", "title": "Growth stages", "needed": "the unit it grows by; Prove, Repeat, Grow, Scale in that unit; today's stage; the stage the backbone must reach", "waitsOn": [], "lands": ["N001"] },
-        { "id": "1.4", "title": "Phases", "needed": "the phases scoped from the vision: who each serves, what they can do, what proves it worked", "waitsOn": ["1.2"], "lands": ["N001", "N002"] },
-        { "id": "1.5", "title": "The data and its processing", "needed": "records, flows, peaks, retention, reporting", "waitsOn": ["1.2", "1.3"], "lands": ["N001", "N004"] },
-        { "id": "1.6", "title": "Seams and hard-to-undo choices", "needed": "nothing to ask; the agent proposes them", "waitsOn": ["1.2", "1.3", "1.4", "1.5"], "lands": ["N001"] }
+      "id": "path",
+      "ask": "Are you starting a new platform, joining an existing one, or just looking around?",
+      "values": [
+        "NEW",
+        "JOIN",
+        "LOOK"
       ]
     },
     {
-      "id": "2", "title": "Domains",
-      "startsWith": ["PRODUCT", "ARCHITECT", "DATA"], "joinsWhen": ["TRUST", "PARTNER", "AI"],
-      "sections": [
-        { "id": "2.1", "title": "Domains and subdomains", "needed": "the domains and subdomains, with their boundaries", "waitsOn": ["1.4"], "lands": ["N001"] },
-        { "id": "2.2", "title": "What each owns", "needed": "what each domain owns, at high level", "waitsOn": ["2.1"], "lands": ["N001"] },
-        { "id": "2.3", "title": "Regulated data", "needed": "the regulated data, and the regime or policy that governs it", "waitsOn": ["2.1"], "lands": ["N001", "N004"] },
-        { "id": "2.4", "title": "Outside services", "needed": "the outside services, by category", "waitsOn": ["2.1"], "lands": ["N004"] },
-        { "id": "2.5", "title": "Domains against the modules", "needed": "nothing to ask; derived: each domain against the platform's modules, existing or build", "waitsOn": ["2.1", "2.2"], "lands": ["N001", "N004"] }
-      ]
+      "id": "name",
+      "ask": "What is the workspace's name?"
     },
     {
-      "id": "3", "title": "Product shape",
-      "startsWith": ["BUSINESS", "PRODUCT", "TRUST"], "joinsWhen": ["SALES", "SUPPORT", "GROWTH"],
-      "sections": [
-        { "id": "3.1", "title": "Business models", "needed": "the business models, more than one allowed; for an internal platform, the company's units", "waitsOn": ["1.1"], "lands": ["N002"] },
-        { "id": "3.2", "title": "Categories, apps and pools", "needed": "nothing to ask; derived from the business models", "waitsOn": ["3.1"], "lands": ["N002", "N005"] },
-        { "id": "3.3", "title": "Each category's arrival", "needed": "for each category: registered, invited or created; vetted or not", "waitsOn": ["3.2"], "lands": ["N002"] }
-      ]
+      "id": "for",
+      "ask": "Who is the platform for: customers outside the company, or the company itself?",
+      "fills": "1.1"
     },
     {
-      "id": "4", "title": "Surface shape",
-      "startsWith": ["UX", "UI", "PRODUCT"], "joinsWhen": ["MARKETING", "VOICE", "WEB_DEV", "PARTNER"],
-      "sections": [
-        { "id": "4.1", "title": "Delivery per audience", "needed": "for each audience: its own app, pages in another app, a tenant's domain, or embedded", "waitsOn": ["3.2"], "lands": ["N003", "N005"] },
-        { "id": "4.2", "title": "Page kinds per app", "needed": "for each app: public pages (the site look), signed-in pages (the app layout), or both; its surface category, MARKETING, RESOURCES, MARKETPLACE, DASHBOARD or PORTAL, read from the person the app is for", "waitsOn": ["4.1"], "lands": ["N003", "N005"] },
-        { "id": "4.3", "title": "A public site, or none", "needed": "whether there is a public site, and its page list", "waitsOn": ["4.1"], "lands": ["N003", "N005"] },
-        { "id": "4.4", "title": "The brand", "needed": "the colour, the greys, the typefaces, the references, the media kinds; any answer may be not yet", "waitsOn": [], "lands": ["N003", "N005"] }
-      ]
-    },
-    {
-      "id": "5", "title": "Runtime shape",
-      "startsWith": ["ARCHITECT", "SERVER_DEV", "INFRA"], "joinsWhen": ["TRUST", "FINANCE", "PARTNER", "AI"],
-      "sections": [
-        { "id": "5.1", "title": "Modules", "needed": "one module per domain, or grouped", "waitsOn": ["2.5"], "lands": ["N004"] },
-        { "id": "5.2", "title": "Services", "needed": "each service mounted or remote", "waitsOn": ["5.1"], "lands": ["N004"] },
-        { "id": "5.3", "title": "Workloads", "needed": "API, processor and jobs", "waitsOn": ["5.2"], "lands": ["N004"] },
-        { "id": "5.4", "title": "Stores, messaging, secrets", "needed": "each module's schema and any other data engine, the messaging, the secrets", "waitsOn": ["5.1", "1.5"], "lands": ["N004", "N006"] },
-        { "id": "5.5", "title": "Sizes for today's stage", "needed": "the sizes the stage in 1.3 needs today", "waitsOn": ["1.3", "5.3"], "lands": ["N006"] }
-      ]
-    },
-    {
-      "id": "6", "title": "Estate shape",
-      "startsWith": ["INFRA", "TRUST", "ARCHITECT"], "joinsWhen": ["FINANCE", "LEAD"],
-      "sections": [
-        { "id": "6.1", "title": "Organization and hosting", "needed": "the organization's code, name and mail domain; the legal entity; the hosting account", "waitsOn": [], "lands": ["N006"] },
-        { "id": "6.2", "title": "Cloud, regions, residency", "needed": "the cloud, the home region, the region map, where each account's data must stay; later regions named", "waitsOn": ["2.3"], "lands": ["N006"] },
-        { "id": "6.3", "title": "Domains and environments", "needed": "the platform's code, name and domain; its first human; the environments", "waitsOn": ["6.1"], "lands": ["N006"] },
-        { "id": "6.4", "title": "Teams and owners", "needed": "teams, owners and reviewers; docs per repository, or a book of their own as well", "waitsOn": ["1.3"], "lands": ["N006"] }
-      ]
-    },
-    {
-      "id": "R", "title": "Read-back",
-      "startsWith": ["LEAD", "ARCHITECT"], "joinsWhen": [],
-      "sections": [
-        { "id": "R.1", "title": "The read-back", "needed": "the hard-to-undo list first, then every decision, then what the skeletons will be; the founder's yes", "waitsOn": ["1.6", "2.5", "3.3", "4.4", "5.5", "6.4"], "lands": [] }
-      ]
+      "id": "product",
+      "ask": "What is the product, in one sentence?",
+      "fills": "1.2"
     }
   ],
-  "arcs": [
-    { "id": "N001", "title": "Vision and domains", "subject": "vision-and-domains", "landsIn": "the platform repository",
-      "goal": "The platform's purpose, vision and phases, a construct per domain with its subdomains and what it owns, and phase 1's first behaviours, decided.",
-      "tree": ["CONCEPT.md: purpose, vision, phases", "docs/02-constructs/: a construct per domain", "docs/03-behaviors/: phase 1's first behaviours"] },
-    { "id": "N002", "title": "Product", "subject": "product", "landsIn": "the platform repository",
-      "goal": "The business models, the categories, apps and pools, and each category's arrival, decided for the product module.",
-      "tree": ["the product module: business models, categories, apps, pools", "the product module's migration contributions: each category's arrival"] },
-    { "id": "N003", "title": "Surface", "subject": "surface", "landsIn": "the platform repository's docs",
-      "goal": "Delivery per audience, page kinds per app, the design language with the brand once and a row per app, each row naming its surface category, and the public site's page list, decided.",
-      "tree": ["delivery per audience; page kinds per app", "the design language: the brand once, the site parts, a row per app naming its surface category", "the public site's page list, or none"] },
-    { "id": "N004", "title": "Apps: runtime", "subject": "apps-runtime", "landsIn": "the platform repository",
-      "goal": "The modules and their packages, the services and workloads, the stores, messaging and secrets, and an integration port per outside service, decided.",
-      "tree": ["a module per domain: contract, service, entry and tests seats", "the service apps", "stores, messaging, secrets", "an integration port per outside service"] },
-    { "id": "N005", "title": "Apps: web", "subject": "apps-web", "landsIn": "the platform repository",
-      "goal": "Each web app's route groups by page kind, its surface categories with a theme of its own for each, and the modules its pages draw on, decided.",
-      "tree": ["each web app: public pages under the site layout, signed-in pages under the app shell", "its spsurface.json naming the language, and its own theme for each surface category in src/spn.surface.json", "skeleton pages"] },
-    { "id": "N006", "title": "Infra", "subject": "infra", "landsIn": "the estate repository",
-      "goal": "The organization, cloud, regions and environments, the platform and its app rows, teams and owners, released and pinned, decided.",
-      "tree": ["the organization package", "the platform package", "CODEOWNERS, and the book repository if several teams", "the versions the platform repository pins"] }
+  "ground": [
+    {
+      "id": "toolchain",
+      "title": "The toolchain, spnutils and the plugins",
+      "check": "the ground check, and spnutils workspace status",
+      "blocks": "GO"
+    },
+    {
+      "id": "github",
+      "title": "A GitHub organization, and the person's sign-in",
+      "check": "gh auth status, and the organization read through it",
+      "blocks": "GO"
+    },
+    {
+      "id": "registry",
+      "title": "The package registry sign-in",
+      "check": "the registry answers as the person; the sign-in lasts twelve hours",
+      "blocks": "GO"
+    },
+    {
+      "id": "domain",
+      "title": "The domain and its DNS zone (M1, M5)",
+      "check": "spnutils infra domain read-zone",
+      "blocks": "CLOUD"
+    },
+    {
+      "id": "mail",
+      "title": "The mail domain and its records (M1)",
+      "check": "the records the estate declares, read back",
+      "blocks": "CLOUD"
+    },
+    {
+      "id": "cloud",
+      "title": "The cloud account, Organizations, the quota case and the identity seat (M3, M4)",
+      "check": "read-only reads, each run on the developer's approval at that step",
+      "blocks": "CLOUD",
+      "asks": true
+    },
+    {
+      "id": "keys",
+      "title": "One provider key for each outside service",
+      "check": "spnutils workspace env show reports each key as set",
+      "blocks": "GO"
+    }
+  ],
+  "parts": [
+    {
+      "id": "organization",
+      "subject": "organization",
+      "title": "Organization",
+      "rounds": [
+        {
+          "id": "1",
+          "title": "Purpose and products",
+          "startsWith": [
+            "STRATEGY",
+            "PRODUCT",
+            "BUSINESS",
+            "LEAD"
+          ],
+          "joinsWhen": [
+            "GROWTH",
+            "FINANCE"
+          ],
+          "sections": [
+            {
+              "id": "1.1",
+              "title": "Who it is for",
+              "needed": "customers outside the company, or the company itself",
+              "waitsOn": [],
+              "lands": [
+                "N001"
+              ]
+            },
+            {
+              "id": "1.2",
+              "title": "The product, in one sentence, and the long-term vision",
+              "needed": "the product in one sentence; what it becomes at full size; who it serves then; what it will never do",
+              "waitsOn": [],
+              "lands": [
+                "N001"
+              ]
+            },
+            {
+              "id": "1.3",
+              "title": "The map of products",
+              "needed": "each product, with its planned repository",
+              "waitsOn": [
+                "1.2"
+              ],
+              "lands": [
+                "N001"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "title": "Industry and brand",
+          "startsWith": [
+            "STRATEGY",
+            "MARKETING",
+            "VOICE"
+          ],
+          "joinsWhen": [
+            "GROWTH",
+            "UX"
+          ],
+          "sections": [
+            {
+              "id": "2.1",
+              "title": "The industry brief",
+              "needed": "the lenses the partner's business needs, read from named, dated sources",
+              "waitsOn": [
+                "1.2"
+              ],
+              "lands": [
+                "N002"
+              ]
+            },
+            {
+              "id": "2.2",
+              "title": "The brand basics",
+              "needed": "the colour, the greys, the typefaces, the references, the media kinds; any answer may be not yet",
+              "waitsOn": [],
+              "lands": [
+                "N002"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "title": "Team, goals and who pays",
+          "startsWith": [
+            "LEAD",
+            "FINANCE",
+            "BUSINESS"
+          ],
+          "joinsWhen": [
+            "TRUST",
+            "GROWTH"
+          ],
+          "sections": [
+            {
+              "id": "3.1",
+              "title": "The team",
+              "needed": "teams, owners and reviewers; docs per repository, or a book of their own as well",
+              "waitsOn": [
+                "1.3"
+              ],
+              "lands": [
+                "N002"
+              ]
+            },
+            {
+              "id": "3.2",
+              "title": "The goals blueprint",
+              "needed": "the goals the organization works to, each with the measure that says it moved",
+              "waitsOn": [
+                "1.2",
+                "1.3"
+              ],
+              "lands": [
+                "N002"
+              ]
+            },
+            {
+              "id": "3.3",
+              "title": "Who pays, with the model options",
+              "needed": "the business models, more than one allowed; for an internal platform, the company's units",
+              "waitsOn": [
+                "1.1"
+              ],
+              "lands": [
+                "N002"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "title": "The organization layer",
+          "startsWith": [
+            "INFRA",
+            "TRUST",
+            "LEAD"
+          ],
+          "joinsWhen": [
+            "FINANCE"
+          ],
+          "sections": [
+            {
+              "id": "4.1",
+              "title": "Organization and hosting",
+              "needed": "the organization's code, name and mail domain; the legal entity; the hosting account the repositories are created under",
+              "waitsOn": [],
+              "lands": [
+                "N003"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R",
+          "title": "Read-back",
+          "startsWith": [
+            "LEAD",
+            "ARCHITECT"
+          ],
+          "joinsWhen": [],
+          "sections": [
+            {
+              "id": "R.1",
+              "title": "The read-back",
+              "needed": "every answer as given, the repository names, and what the organization leaves; the founder's yes",
+              "waitsOn": [
+                "1.3",
+                "2.2",
+                "3.3",
+                "4.1"
+              ],
+              "lands": []
+            }
+          ]
+        }
+      ],
+      "arcs": [
+        {
+          "id": "N001",
+          "title": "Purpose and products",
+          "subject": "purpose-and-products",
+          "landsIn": "the workspace repository's docs",
+          "goal": "The organization's purpose, vision and who it is for, and the map of its products with each one's planned repository, decided.",
+          "tree": [
+            "the workspace repository's docs: the purpose pages",
+            "the map of products, each with its planned repository",
+            "the organization's Compass"
+          ]
+        },
+        {
+          "id": "N002",
+          "title": "Industry, brand, team and goals",
+          "subject": "industry-brand-team-goals",
+          "landsIn": "the workspace repository's docs",
+          "goal": "The industry brief, the brand basics, the team, the goals blueprint, and who pays with the model options, decided.",
+          "tree": [
+            "the industry brief",
+            "the brand basics",
+            "the team, with its owners and reviewers",
+            "the goals blueprint",
+            "the business models"
+          ]
+        },
+        {
+          "id": "N003",
+          "title": "The organization layer",
+          "subject": "organization-layer",
+          "landsIn": "the infra repository",
+          "goal": "The organization's code, name and mail domain, its legal entity and its hosting account, declared by the infra repository without standing the layer up, decided.",
+          "tree": [
+            "the infra repository's organization package",
+            "the organization node"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product-shape",
+      "subject": "product-shape",
+      "title": "Product shape",
+      "rounds": [
+        {
+          "id": "A",
+          "title": "The high level",
+          "startsWith": [
+            "STRATEGY",
+            "PRODUCT",
+            "BUSINESS",
+            "LEAD"
+          ],
+          "joinsWhen": [
+            "DATA",
+            "GROWTH",
+            "FINANCE"
+          ],
+          "sections": [
+            {
+              "id": "A.1",
+              "title": "Purpose and people",
+              "needed": "what the product is for and who uses it, each person in their own words",
+              "waitsOn": [],
+              "lands": [
+                "N001"
+              ]
+            },
+            {
+              "id": "A.2",
+              "title": "Journeys",
+              "needed": "each person's journeys through the product; for each category, how they arrive: registered, invited or created; vetted or not",
+              "waitsOn": [
+                "A.1"
+              ],
+              "lands": [
+                "N001"
+              ]
+            },
+            {
+              "id": "A.3",
+              "title": "Planned behaviours",
+              "needed": "what each person can do, written as planned",
+              "waitsOn": [
+                "A.2"
+              ],
+              "lands": [
+                "N001"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "title": "Domains and the contract",
+          "startsWith": [
+            "PRODUCT",
+            "ARCHITECT",
+            "DATA"
+          ],
+          "joinsWhen": [
+            "TRUST",
+            "PARTNER",
+            "AI",
+            "FINANCE"
+          ],
+          "sections": [
+            {
+              "id": "B.1",
+              "title": "Domains and boundaries",
+              "needed": "the domains against the platform's modules, existing or build, and the boundaries between them",
+              "waitsOn": [
+                "A.3"
+              ],
+              "lands": [
+                "N002"
+              ]
+            },
+            {
+              "id": "B.2",
+              "title": "Regulated data",
+              "needed": "the regulated data, and the regime or policy that governs it",
+              "waitsOn": [
+                "B.1"
+              ],
+              "lands": [
+                "N002"
+              ]
+            },
+            {
+              "id": "B.3",
+              "title": "Plans and limits",
+              "needed": "the plans the product sells and the limits each carries",
+              "waitsOn": [
+                "B.1"
+              ],
+              "lands": [
+                "N002"
+              ]
+            },
+            {
+              "id": "B.4",
+              "title": "The contract",
+              "needed": "the contract package, its validators, the API description and the client",
+              "waitsOn": [
+                "B.1",
+                "B.2",
+                "B.3"
+              ],
+              "lands": [
+                "N002"
+              ]
+            },
+            {
+              "id": "B.5",
+              "title": "A dataset checked against the contract",
+              "needed": "a dataset that stands in for the service, checked against the contract",
+              "waitsOn": [
+                "B.4"
+              ],
+              "lands": [
+                "N002"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "title": "Real units",
+          "startsWith": [
+            "UX",
+            "UI",
+            "PRODUCT"
+          ],
+          "joinsWhen": [
+            "MARKETING",
+            "VOICE",
+            "WEB_DEV",
+            "PARTNER"
+          ],
+          "sections": [
+            {
+              "id": "C.1",
+              "title": "The apps and the web module",
+              "needed": "for each audience: its own app, pages in another app, a tenant's domain, or embedded; for each app, its surface category, MARKETING, RESOURCES, MARKETPLACE, DASHBOARD or PORTAL, read from the person the app is for; its menus and links",
+              "waitsOn": [
+                "A.1",
+                "B.4"
+              ],
+              "lands": [
+                "N003"
+              ]
+            },
+            {
+              "id": "C.2",
+              "title": "The design language",
+              "needed": "the brand once and a row per app, each row naming its surface category, and each app's theme",
+              "waitsOn": [
+                "C.1"
+              ],
+              "lands": [
+                "N003"
+              ]
+            },
+            {
+              "id": "C.3",
+              "title": "A website draft and legal drafts",
+              "needed": "whether there is a public site and its page list; the legal drafts, marked for counsel",
+              "waitsOn": [
+                "C.1"
+              ],
+              "lands": [
+                "N003"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R",
+          "title": "Read-back",
+          "startsWith": [
+            "LEAD",
+            "ARCHITECT"
+          ],
+          "joinsWhen": [],
+          "sections": [
+            {
+              "id": "R.1",
+              "title": "The read-back",
+              "needed": "the hard-to-undo list first, then every decision, then what the skeletons will be; the founder's yes",
+              "waitsOn": [
+                "A.3",
+                "B.5",
+                "C.3"
+              ],
+              "lands": []
+            }
+          ]
+        }
+      ],
+      "arcs": [
+        {
+          "id": "N001",
+          "title": "The high level",
+          "subject": "the-high-level",
+          "landsIn": "the product repository",
+          "goal": "The product's purpose, people, journeys and planned behaviours, decided.",
+          "tree": [
+            "CONCEPT.md: purpose and people",
+            "docs/03-behaviors/: the journeys and the planned behaviours"
+          ]
+        },
+        {
+          "id": "N002",
+          "title": "Domains and the contract",
+          "subject": "domains-and-contract",
+          "landsIn": "the product repository",
+          "goal": "The domains against the platform's modules, the boundaries, the regulated data, the plans and limits, the contract package with its validators, API description and client, and a dataset checked against the contract, decided.",
+          "tree": [
+            "docs/02-constructs/: a construct per domain",
+            "the contract package: validators, the API description, the client",
+            "the dataset, checked against the contract"
+          ]
+        },
+        {
+          "id": "N003",
+          "title": "Real units",
+          "subject": "real-units",
+          "landsIn": "the product repository",
+          "goal": "The web module, each app with its surface category and theme, its menus and links, the design language, and a website draft and legal drafts marked for counsel, decided.",
+          "tree": [
+            "each web app: public pages under the site layout, signed-in pages under the app shell",
+            "its spsurface.json naming the language, and its own theme for each surface category in src/spn.surface.json",
+            "the design language: the brand once, a row per app naming its surface category",
+            "the website draft and the legal drafts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-build",
+      "subject": "first-build",
+      "title": "First build",
+      "rounds": [
+        {
+          "id": "F",
+          "title": "The first build",
+          "startsWith": [
+            "ARCHITECT",
+            "SERVER_DEV",
+            "INFRA"
+          ],
+          "joinsWhen": [
+            "TRUST",
+            "FINANCE",
+            "PARTNER",
+            "AI"
+          ],
+          "sections": [
+            {
+              "id": "F.1",
+              "title": "The service",
+              "needed": "the modules, the services mounted or remote, and the workloads",
+              "waitsOn": [],
+              "lands": [
+                "N001"
+              ]
+            },
+            {
+              "id": "F.2",
+              "title": "Migrations, stores and secrets",
+              "needed": "each module's schema and its migrations, any other data engine, the messaging, the secrets",
+              "waitsOn": [
+                "F.1"
+              ],
+              "lands": [
+                "N001"
+              ]
+            },
+            {
+              "id": "F.3",
+              "title": "The local estate",
+              "needed": "the local estate, where Docker and the provider keys are checked",
+              "waitsOn": [
+                "F.1"
+              ],
+              "lands": [
+                "N002"
+              ]
+            },
+            {
+              "id": "F.4",
+              "title": "The dataset swapped for the service",
+              "needed": "the dataset replaced by the service behind the same client, so pages stay unchanged",
+              "waitsOn": [
+                "F.2",
+                "F.3"
+              ],
+              "lands": [
+                "N002"
+              ]
+            },
+            {
+              "id": "F.5",
+              "title": "A journey test",
+              "needed": "the journey that proves the first build running",
+              "waitsOn": [
+                "F.4"
+              ],
+              "lands": [
+                "N002"
+              ]
+            },
+            {
+              "id": "F.6",
+              "title": "Release 0.1",
+              "needed": "the release that feeds the Changelog, the Guides and the Reports",
+              "waitsOn": [
+                "F.5"
+              ],
+              "lands": [
+                "N002"
+              ]
+            }
+          ]
+        }
+      ],
+      "arcs": [
+        {
+          "id": "N001",
+          "title": "The service and its migrations",
+          "subject": "service-and-migrations",
+          "landsIn": "the product repository",
+          "goal": "The service, its modules and workloads, its migrations, stores and secrets, decided.",
+          "tree": [
+            "a module per domain: contract, service, entry and tests seats",
+            "the service apps",
+            "migrations, stores, messaging, secrets"
+          ]
+        },
+        {
+          "id": "N002",
+          "title": "The local estate and the journey",
+          "subject": "local-estate-and-journey",
+          "landsIn": "the product repository and the estate repository",
+          "goal": "The local estate with Docker and the keys checked, the dataset swapped for the service, a journey test and release 0.1, decided.",
+          "tree": [
+            "the local estate",
+            "the service behind the same client",
+            "the journey test",
+            "release 0.1"
+          ]
+        }
+      ]
+    }
   ]
 }

@@ -2,7 +2,7 @@
 //           docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md § The foundation workstream
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream layout write <workstream> [--known <section>=<words> …] [--layout <file>]
+//   spn-devex workstream layout write <workstream> [--part <organization|product-shape|first-build>] [--known <section>=<words> …] [--layout <file>]
 //   spn-devex workstream layout answer <workstream> <section>[,<section>…] --said "…" [--known "…"]
 //   spn-devex workstream layout change <workstream> <decision> --said "…"
 //   spn-devex workstream layout decide <workstream> <section>[,<section>…]
@@ -30,19 +30,26 @@ type SectionState = (typeof SECTION_STATES)[number];
 type LayoutSection = { id: string; title: string; needed: string; waitsOn: string[]; lands: string[] };
 type LayoutRound = { id: string; title: string; startsWith: string[]; joinsWhen: string[]; sections: LayoutSection[] };
 type LayoutArc = { id: string; title: string; subject: string; landsIn: string; goal: string; tree: string[] };
-export type LayoutData = { layout: string; version: number; rounds: LayoutRound[]; arcs: LayoutArc[]; ground?: unknown[]; questions?: unknown[] };
+type LayoutPart = { id: string; subject: string; title: string; rounds: LayoutRound[]; arcs: LayoutArc[] };
+/** The data: a part for each short workstream of a new platform (RULE.DEVEX.FUNCTION.108), each reading only its own rounds and arcs. */
+export type LayoutData = { layout: string; version: number; parts: LayoutPart[]; ground?: unknown[]; questions?: unknown[] };
+/** One part of the data, whole: what a workstream is written from. */
+export type LayoutRead = { layout: string; version: number; part: string; rounds: LayoutRound[]; arcs: LayoutArc[] };
 
 type Section = LayoutSection & { round: string; state: SectionState; known: string | null; cites: Record<string, number> };
 type Decision = { id: string; said: string; at: string; rev: number; history: { said: string; at: string; rev: number }[] };
-export type Layout = { schemaVersion: 1; layout: string; version: number; written: string; sections: Section[]; decisions: Decision[]; arcs: LayoutArc[] };
+export type Layout = { schemaVersion: 1; layout: string; version: number; part?: string; written: string; sections: Section[]; decisions: Decision[]; arcs: LayoutArc[] };
 
-/** The plugin's own layout data, or the file `--layout` names. */
-export function layoutDataOf(file: string | null = null): LayoutData {
+/** The plugin's own layout data, or the file `--layout` names, read for one part: the organization unless another is named. */
+export function layoutDataOf(file: string | null = null, part: string | null = null): LayoutRead {
   const path = file ?? refFile("devex/workspace/foundation-layout.json");
   if (!existsSync(path)) throw new UsageFault(`finds no layout data at \`${path}\`.`);
   const data = readJson(path) as LayoutData;
-  if (!data || !Array.isArray(data.rounds) || !Array.isArray(data.arcs)) throw new UsageFault(`reads no rounds and arcs in \`${path}\`.`);
-  return data;
+  if (!data || !Array.isArray(data.parts) || !data.parts.length) throw new UsageFault(`reads no parts in \`${path}\`.`);
+  const found = part === null ? data.parts[0] : data.parts.find((one) => one.id === part);
+  if (!found) throw new UsageFault(`finds no part \`${part}\` in the layout data: it holds ${data.parts.map((one) => one.id).join(", ")}.`);
+  if (!Array.isArray(found.rounds) || !Array.isArray(found.arcs)) throw new UsageFault(`reads no rounds and arcs in the part \`${found.id}\` of \`${path}\`.`);
+  return { layout: data.layout, version: data.version, part: found.id, rounds: found.rounds, arcs: found.arcs };
 }
 
 export const layoutFileOf = (ws: string): string => join(ws, "arcs", LAYOUT_ARC, LAYOUT_FILE);
@@ -91,13 +98,13 @@ function newDecision(layout: Layout, said: string): Decision {
 }
 
 function write(args: string[]): number {
-  const words = readWords(args, { known: VALUE, layout: VALUE });
+  const words = readWords(args, { known: VALUE, layout: VALUE, part: VALUE });
   if (words.paths.length !== 1) throw new UsageFault("takes one workstream: `layout write <workstream> [--known <section>=<words> …]`.");
   const ws = workstreamNamed(words.paths[0]);
   if (readLayout(ws)) throw new UsageFault("finds a layout already written here: its sections hold answers, and a second write would lose them.");
-  const data = layoutDataOf(words.value("layout") ?? null);
+  const data = layoutDataOf(words.value("layout") ?? null, words.value("part") ?? null);
   const layout: Layout = {
-    schemaVersion: 1, layout: data.layout, version: data.version, written: now(), decisions: [], arcs: data.arcs,
+    schemaVersion: 1, layout: data.layout, version: data.version, part: data.part, written: now(), decisions: [], arcs: data.arcs,
     sections: data.rounds.flatMap((round) => round.sections.map((one) => ({ ...one, round: round.id, state: "PENDING" as SectionState, known: null, cites: {} }))),
   };
   // What the chat questions already told is Known, and it is a decision like any other answer, recorded once.
@@ -112,7 +119,7 @@ function write(args: string[]): number {
     section.cites[decision.id] = decision.rev;
   }
   save(ws, layout);
-  logEvent(ws, LAYOUT_ARC, "layout", null, `written from ${data.layout} layout v${data.version}: ${layout.sections.length} sections, ${data.arcs.length} arcs`);
+  logEvent(ws, LAYOUT_ARC, "layout", null, `written from the ${data.part} part of the ${data.layout} layout v${data.version}: ${layout.sections.length} sections, ${data.arcs.length} arcs`);
   const pending = layout.sections.filter((one) => one.state === "PENDING").length;
   console.log(`wrote ${LAYOUT_ARC}/${LAYOUT_FILE} · ${layout.sections.length} sections, ${pending} Pending · ${data.arcs.length} arcs to open`);
   // The arcs open from the same data, each by the command that owns an arc, and its note says the layout proposed it.
@@ -232,7 +239,7 @@ function show(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
-  write: { describe: "write the workstream's sections from bootstrap's layout data, every one Pending, and print the arcs to open", usage: "<workstream> [--known <section>=<words> …] [--layout <file>]", run: write },
+  write: { describe: "write the workstream's sections from bootstrap's layout data, every one Pending, and print the arcs to open", usage: "<workstream> [--part <organization|product-shape|first-build>] [--known <section>=<words> …] [--layout <file>]", run: write },
   answer: { describe: "record the founder's answer once, as a decision every named section cites, each then Proposed", usage: "<workstream> <section>[,<section>…] --said \"…\" [--known \"…\"]", run: answer },
   change: { describe: "change a recorded answer, reopening every section that cites it", usage: "<workstream> <decision> --said \"…\"", run: change },
   decide: { describe: "mark sections Decided on the founder's yes", usage: "<workstream> <section>[,<section>…]", run: decide },
