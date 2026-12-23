@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "bfe06427"
+    "commit": "2c10f22d"
   },
   "rules": [
     {
@@ -17607,7 +17607,7 @@
       "id": "RULE.DEVEX.WORKSPACE.695",
       "level": "MUST",
       "params": {
-        "check": "doc-check"
+        "check": "artifact-workstream-outline.spec.ts"
       },
       "class": "checked",
       "sentence": "A heading is a noun of one or two words, never a sentence",
@@ -17620,7 +17620,7 @@
       "id": "RULE.DEVEX.WORKSPACE.696",
       "level": "MUST",
       "params": {
-        "check": "doc-check"
+        "check": "artifact-workstream-outline.spec.ts"
       },
       "class": "checked",
       "sentence": "A part's domains are its content headings, and the approach's domains are their union",
@@ -17781,6 +17781,25 @@
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.705",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": null,
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "The workspace holds the reports and dashboards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "Bring the numbers of an existing page current"
         }
       ]
     },
