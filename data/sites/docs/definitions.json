@@ -1,0 +1,68 @@
+[
+  {
+    "code": "SITE_SETTINGS",
+    "name": "Site settings",
+    "description": "The one record of an artifact site's own choices.",
+    "isActive": true,
+    "mtype": "CONTRACT",
+    "contract": "SPDSTSiteSettingsDocs",
+    "layout": "ARRAY",
+    "item": {
+      "titleFieldCode": "serving.titleSuffix",
+      "descriptionFieldCode": null,
+      "factFieldCodes": [],
+      "mediaFieldCode": null,
+      "sortFieldCode": null
+    }
+  },
+  {
+    "code": "SITE_PAGE",
+    "name": "Site page",
+    "description": "A page of the site itself: the home, the not-found page, a custom page.",
+    "isActive": true,
+    "mtype": "CONTRACT",
+    "contract": "SPDSTSitePage",
+    "layout": "ARRAY",
+    "item": {
+      "titleFieldCode": "title",
+      "descriptionFieldCode": "description",
+      "factFieldCodes": [
+        "kind"
+      ],
+      "mediaFieldCode": null,
+      "sortFieldCode": null
+    }
+  },
+  {
+    "code": "SITE_MENU",
+    "name": "Site menu",
+    "description": "A menu set by hand for one place, HEADER or FOOTER; none while the derived one is used.",
+    "isActive": true,
+    "mtype": "CONTRACT",
+    "contract": "SPDSTSiteMenu",
+    "layout": "ARRAY",
+    "item": {
+      "titleFieldCode": "place",
+      "descriptionFieldCode": null,
+      "factFieldCodes": [],
+      "mediaFieldCode": null,
+      "sortFieldCode": null
+    }
+  },
+  {
+    "code": "SITE_PART",
+    "name": "Site part",
+    "description": "How this site shows one of its type's record types, where it differs from the type's default.",
+    "isActive": true,
+    "mtype": "CONTRACT",
+    "contract": "SPDSTSitePart",
+    "layout": "ARRAY",
+    "item": {
+      "titleFieldCode": "recordType",
+      "descriptionFieldCode": null,
+      "factFieldCodes": [],
+      "mediaFieldCode": null,
+      "sortFieldCode": null
+    }
+  }
+]

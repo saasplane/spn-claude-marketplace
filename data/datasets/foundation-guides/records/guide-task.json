@@ -1,0 +1,36 @@
+[
+  {
+    "id": "02-run-the-hooks-tests",
+    "isActive": true,
+    "slug": "prove/02-run-the-hooks-tests",
+    "categoryId": "prove",
+    "title": "Run the Suites",
+    "description": "Run the plugins' own suites over the source, and read the behaviour cells a run is allowed to write.",
+    "keywords": [
+      "tests",
+      "hooks",
+      "suites",
+      "behaviours"
+    ],
+    "body": "file:body.md"
+  },
+  {
+    "id": "01-install-the-plugins",
+    "isActive": true,
+    "slug": "set-up/01-install-the-plugins",
+    "categoryId": "set-up",
+    "title": "Install the Plugins",
+    "description": "Put the plugin set into a workspace from a directory or from git, refresh it so the installed bytes are replaced, and prove which version a session is running.",
+    "keywords": [
+      "install",
+      "plugins",
+      "marketplace",
+      "agent-sync",
+      "scope",
+      "cache",
+      "refresh",
+      "verify"
+    ],
+    "body": "file:body.md"
+  }
+]
