@@ -166,7 +166,7 @@ function raisedGuard(ws: string, arc: string, was: string, words: Words): void {
 }
 
 /** What one run of the page pieces did: each piece of an arc's opening, written or kept. */
-type Pieces = { preview: "written" | "kept" | "elsewhere"; entry: "written" | "anchored" | "kept" | "none"; where: string; cycles: "written" | "stamped" | "kept" };
+type Pieces = { preview: "written" | "kept" | "elsewhere"; entry: "written" | "anchored" | "kept" | "none"; where: string; cycles: "written" | "kept" };
 
 /** What a repair did, in the words the line carries: the pieces written first, then the ones kept; one word where nothing was missing. */
 function repairedWords(pieces: Pieces, arc: string): string[] {
@@ -176,7 +176,7 @@ function repairedWords(pieces: Pieces, arc: string): string[] {
   (pieces.preview === "written" ? done : kept).push(pieces.preview === "written" ? "preview written from the template"
     : pieces.preview === "elsewhere" ? "preview not found where its field names it" : "preview kept");
   if (pieces.entry !== "none") (pieces.entry === "kept" ? kept : done).push(pieces.entry === "kept" ? "What entry kept" : entry);
-  (pieces.cycles === "kept" ? kept : done).push(`Plan row ${pieces.cycles === "kept" ? "kept" : pieces.cycles === "written" ? "written and stamped" : "stamped"}`);
+  (pieces.cycles === "kept" ? kept : done).push(`Plan row ${pieces.cycles}`);
   return done.length ? [...done, ...kept] : ["whole: nothing written"];
 }
 
@@ -191,7 +191,7 @@ function openingLines(ws: string, data: ArcData, pieces: Pieces): string[] {
     ...(pieces.entry === "none" ? [] : [["approach.html · What", pieces.entry === "kept" ? `#${whatId(arc)} kept`
       : pieces.entry === "anchored" ? `#${whatId(arc)} ${pieces.where}`
       : `#${whatId(arc)} written ${pieces.where}: the title, the goal, and the link to ${href}`] as [string, string]]),
-    ["approach.html · Plan", `row ${arc} ${pieces.cycles === "kept" ? "kept" : "written and stamped"}, its preview linked`],
+    ["approach.html · Plan", `row ${arc} ${pieces.cycles === "kept" ? "kept" : "written"}, its preview linked`],
   ];
   return rows.map(([label, text]) => `  ${label.padEnd(27)}${text}`);
 }

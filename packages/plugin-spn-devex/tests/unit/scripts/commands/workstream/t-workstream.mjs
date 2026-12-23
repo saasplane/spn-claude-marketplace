@@ -469,7 +469,7 @@ console.log("\n=== arc edit — an arc opens whole: its data, its preview, its W
   ok("and each piece's place, as drawn", opened.out.includes("  arcs/N002/state.json       written, with its log line and its name file, evidence-export.md\n")
     && opened.out.includes("  notes/N002/arc.html        written from the template: the masthead, the PROPOSED badge, the back link to #N002, four sections to fill\n")
     && opened.out.includes("  approach.html · What       #N002-what written under d1, Platform · Data and trust: the title, the goal, and the link to notes/N002/arc.html\n")
-    && opened.out.includes("  approach.html · Plan       row N002 written and stamped, its preview linked\n"), opened.out);
+    && opened.out.includes("  approach.html · Plan       row N002 written, its preview linked\n"), opened.out);
   ok("the data holds the goal, PROPOSED, and the fixed preview", json(join(arcOf("N002"), "state.json")).goal === goal && json(join(arcOf("N002"), "state.json")).status === "PROPOSED");
   const preview = readFileSync(noteOf("N002"), "utf8");
   ok("the preview is the template with its masthead filled: title, the eyebrow's breadcrumb, title, arc, badge",
@@ -504,7 +504,7 @@ console.log("\n=== arc edit — an arc opens whole: its data, its preview, its W
   writeFileSync(page, bytes.replace(/\s*<h4 id="N003-what">[^]*?<\/p>\n  <p>Read the arc page[^\n]*N003[^\n]*<\/p>/, "").replace(/\s*<tr id="N003"[^\n]*<\/tr>/, ""));
   const both = write("031/N003");
   ok("a bare write writes the entry and the row it finds missing, and keeps the preview",
-    both.code === 0 && both.out.includes("What entry: #N003-what written at the end of What") && both.out.includes("Plan row written and stamped") && both.out.includes("preview kept"), both.out);
+    both.code === 0 && both.out.includes("What entry: #N003-what written at the end of What") && both.out.includes("Plan row written") && both.out.includes("preview kept"), both.out);
   ok("and the workstream passes its check again", onlyUnfilled(cli(whole.root, ["workstream", "state", "check", "031"])));
 
   // A page told by construct has no entry for an arc: the opening writes the preview and the Plan row, and the row is the arc's address.
