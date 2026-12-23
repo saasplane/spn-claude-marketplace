@@ -8,7 +8,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/06-modules/02-config.md",
       "section": "The published vocabulary",
-      "seen": "8be5fa8d"
+      "seen": "89632ac6"
     },
     {
       "path": "spn-foundation/docs/02-constructs/02-support/04-infra/06-modules.md",

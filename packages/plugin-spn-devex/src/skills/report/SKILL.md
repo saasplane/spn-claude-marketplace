@@ -7,11 +7,11 @@ description: Write one of the five reports on a repository — coverage (how muc
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-      "seen": "bd19613e"
+      "seen": "6daf0c50"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -21,7 +21,7 @@ description: Write one of the five reports on a repository — coverage (how muc
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "Reports and templates",
-      "seen": "190bc5ed"
+      "seen": "8853d6f9"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -332,6 +332,7 @@ Developers and leaders who have not learned the book's words read a report, so i
 - **What it never does**: edit a page file, or write a number into one. A record holding anything but a rule, a location and a severity is refused. A run that stopped is `partial: true`.
 - **A family it cannot measure yet** (today audit, code and docs, and a repo that owes no coverage or tests report) is listed in the line's `skipped`, never guessed. Read those by the steps above; the run line stays the place the build reads.
 - **What it leaves to you**: every sentence of every page.
+- **A page draws no stale notice**: the evidence names the day each repository was measured, and only a run from the default branch or a release, taken from a clean tree, feeds a dashboard; any other run shows only on its own report page, labelled with the reason (`RULE.DEVEX.WORKSPACE.705` · MUST · skill:spn-devex/report).
 
 ## What this skill never does
 
@@ -348,11 +349,11 @@ Developers and leaders who have not learned the book's words read a report, so i
 
 - **A lens's sweep is a report over the whole, for drift that no single change shows. It runs before a major release or when a lead asks where things stand, never on every change** (`RULE.DEVEX.AGENT.101` · MUST · skill:spn-devex/report)
 - **A measure is read only from a named source, and each source states when it lands** (`RULE.DEVEX.FUNCTION.110` · MUST · skill:spn-devex/report)
-- **After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one card for each miss, a miss being a reading past a target or past a bet's wrong-if** (`RULE.DEVEX.FUNCTION.111` · MUST · skill:spn-devex/report)
+- **After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one card for each miss, a miss being a reading past a target or past a goal's wrong-if** (`RULE.DEVEX.FUNCTION.111` · MUST · skill:spn-devex/report)
 - **Measure owns none of the targets, the collection, the measure vocabulary, user-facing dashboards or the fixing of an outage** (`RULE.DEVEX.FUNCTION.112` · MUST · skill:spn-devex/report)
 - **`report refresh` runs from the workspace and appends one run line for each report type of each repository** (`RULE.DEVEX.FUNCTION.118` · MUST · skill:spn-devex/report)
 - **A run line is committed in the private workspace repository, append-only, and each run adds an audit line** (`RULE.DEVEX.FUNCTION.119` · MUST · skill:spn-devex/report)
-- **Freshness is by commit** (`RULE.DEVEX.FUNCTION.120` · MUST · skill:spn-devex/report)
+- **Freshness is by commit, and a page shows it as a measured date** (`RULE.DEVEX.FUNCTION.120` · MUST · skill:spn-devex/report)
 - **A goal sits at a product or a function, never at a team or a person, and a KPI has one owner and sits in at most one goal in a period** (`RULE.DEVEX.FUNCTION.121` · MUST · skill:spn-devex/report)
 - **Every report source is a dated series, and each metric states how it rolls up** (`RULE.DEVEX.FUNCTION.122` · MUST · skill:spn-devex/report)
 - **The time ledger records how long each command took and in which stage, and a report reads it** (`RULE.DEVEX.FUNCTION.123` · MUST · skill:spn-devex/report)
@@ -382,6 +383,8 @@ Developers and leaders who have not learned the book's words read a report, so i
 - **A reading is derived, and the record kept is the run** (`RULE.DEVEX.WORKSPACE.643` · MUST · skill:spn-devex/report)
 - **A home holds doors only** (`RULE.DEVEX.WORKSPACE.644` · MUST · skill:spn-devex/report)
 - **A reports page draws its work from what the work was aimed at, and says its date once** (`RULE.DEVEX.WORKSPACE.669` · MUST · skill:spn-devex/report)
+- **Each dashboard covers the goals its node holds** (`RULE.DEVEX.WORKSPACE.702` · MUST · skill:spn-devex/report)
+- **No goal is typed into report Markdown, and the build draws goals from the records** (`RULE.DEVEX.WORKSPACE.704` · MUST · skill:spn-devex/report)
 - **A measure whose source has not landed reads "not measured yet" and raises no card, as [RULE.DEVEX.FUNCTION.110](../../../01-devex/01-lifecycle/06-measure.md#every-measure-names-its-source) says** (`RULE.SUPPORT.ANALYTICS.022` · MUST · skill:spn-devex/report)
 - **An organisation defines every KPI once, in one catalogue file** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report)
 - **A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report)

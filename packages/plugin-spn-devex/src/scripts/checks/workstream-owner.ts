@@ -14,7 +14,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { basename, resolve, sep } from "node:path";
 import { bashWrites } from "./doc-check.ts";
 import { type Payload, type Verdict } from "../lib/payload.ts";
-import { NOTES, NOTES_ENTRIES, blocksIn, scriptOwned, stampsOn, strayHome, workstreamAround, wrongKind } from "../lib/workstream.ts";
+import { NOTES, NOTES_ENTRIES, blocksIn, scriptOwned, strayHome, workstreamAround, wrongKind } from "../lib/workstream.ts";
 import { ARC_ID } from "../lib/workstream-schema.ts";
 import { DEVEX, DEVEX_WORKSTREAMS } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { LEDGER } from "../lib/migration.ts";
@@ -110,8 +110,7 @@ function written(before: string, payload: Payload): string | null {
 
 /**
  * Why a write to a workstream's page may not be made, or null: an `Edit` whose old text reaches into
- * a generated block, a `Write` that leaves one different from the one on disk, and a write that
- * changes an arc's stamp, which `workstream arc stamp write` alone writes.
+ * a generated block, and a `Write` that leaves one different from the one on disk. No stamp is kept on a Plan row, so none is guarded.
  */
 export function pageRefusal(payload: Payload): string | null {
   const supplied = payload.tool_input ?? {};
@@ -137,16 +136,6 @@ export function pageRefusal(payload: Payload): string | null {
     }
   }
 
-  const after = written(before, payload);
-  if (after === null) return null;
-  const was = stampsOn(before);
-  for (const [arc, row] of stampsOn(after)) {
-    const old = was.get(arc);
-    if (row.stamp !== null && (old === undefined ? true : old.stamp !== row.stamp))
-      return `Denied: this write sets ${arc}'s \`data-arc-stamp\` by hand. The stamp says the page is current with the arc's rows, ` +
-        `so only \`spn-devex workstream arc stamp write ${arc}\` writes it, once the page's Why, What and How are brought current ` +
-        `(01-workstream.md § The approach page keeps up with its arcs).`;
-  }
   return null;
 }
 

@@ -55,6 +55,31 @@ createGroup(command: CreateGroupCommand): Promise<Group>;
 
 **Never name what the package does not depend on.** No table or column names, no permission or error codes owned by another module, no enum values from a package this one does not import. A consumer installing this package cannot resolve them.
 
+## Use what exists first — before a module declares a State
+
+**Before you write a State, find out what Support and the platform already hold, and say in the proposal what you reuse.** A module that rebuilds a field type, a record shape, a tag system or a comment thread is a second, worse copy that nothing keeps in step with the first.
+
+1. **Read `.claude/saasplane/spn-symbols.json`** for the common data a module may reuse (values, fields, records, the dataset subject) and for the Platform modules it may adopt. Read the Data refs (`refs/support/data/`, this plugin) for what each one decides.
+2. **State in the proposal, in these words:**
+   - **the field types and the record shapes it reuses**: which `SPDataFieldType`, `SPDataValue`, `SPDataRecordSummary`, `SPDataRecordDetails` and `SPDataRecordItemView` the States build on, and which it adds and why. A new field type is added to the one closed list and never beside it.
+   - **SYSTEM or CUSTOM, by the rule** (`refs/support/data/records.md`): a type is SYSTEM when the product's own code or promise depends on its fields, a core type that varies by organization is SYSTEM with custom fields, and a type is CUSTOM only when the organization knows the shape. Never make a core concept CUSTOM to skip a contract.
+   - **whether REC gives it** its tags, comments, attachments, custom fields and history (`refs/platform/modules/records.md`). A module declares none of these tables itself; it opts the type into the registry's capabilities.
+   - **whether a site shows its screens.** If so, write a dataset definition from the State once, `spnutils repo dataset definition create <dataset> <code> --from-state <State>`, and write the site's records as timeline data (below).
+3. **A handler carries no capability list.** Registering a record handler makes its type served and searchable, and writing `getEventFields` makes it send change events.
+4. **A custom value stands beside the State** in a summary and in details, never inside it.
+
+## Timeline data, where a site shows the screens
+
+**A dataset's story is written against one reference day, so the whole timeline moves from one date** (`refs/support/data/datasets.md`).
+
+- Set the dataset's `referenceDate`, and write each story date as a `ref` stamp: `ref-24d`, `ref+2d@10:00`. A real day, such as a launch or a holiday, stays a fixed date.
+- Every record carries its `id` and `isActive`. A provider adds nothing on a write: ids are given and `isActive` is data.
+- Write history, such as months of readings or rows, with a script and not by hand, then check it.
+- **Finish with `spnutils repo dataset check`**; it writes each file back in its fixed form. Move the timeline with `spnutils repo dataset update <code> --reference-date <date>`.
+- A test reads the records through a provider and treats `referenceDate` as now.
+
+These commands are Support 27.1.0's; against an earlier Support, write the data and say the check waits.
+
 ## Command-in / state-out
 
 - Every contract method takes exactly **one** `<Method>Command` and returns a state or wrapper. **No second argument, and never a bare primitive** — a method that wants `(orgId: string, command: X)` is telling you it does not belong on the contract. Move it to the impl, where a plain signature is correct: an ungated `provision*(accountId, command)` shared by a gated create and a public registration is the shape, not a violation. The contract carries what the API and other modules call; everything else is impl-only. Reuse the `SP*` primitives before minting a bespoke command: `SPNoCommand`, `SPGetCommand`, `SPGetBulkCommand`, `SPGetCodeCommand`, `SPGetCodeBulkCommand`, `SPUpdateActiveCommand`, `SPResultBoolean`.

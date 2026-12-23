@@ -7,8 +7,7 @@
 // the order the arcs run, in two columns. Arc holds the title, the description and the facts as links
 // separated by middots: the preview by its fixed name, each sample, and for CARRIED and DROPPED the reason, and for a decided arc its wait
 // the reason. Status holds the badge. The arc's number is the row's id, so `approach.html#N013` opens it
-// (RULE.DEVEX.WORKSPACE.263), with `data-arc` and its stamp on the row; a rewrite keeps the stamp, which
-// only `workstream arc stamp write` writes. `write` also writes
+// (RULE.DEVEX.WORKSPACE.263), with `data-arc` on the row and no stamp (RULE.DEVEX.WORKSPACE.698). `write` also writes
 // each arc's name file, `arcs/N<nnn>/<subject>.md` (RULE.DEVEX.WORKSPACE.264), and the status in the
 // header of each arc's preview, read from the arc (RULE.DEVEX.WORKSPACE.266).
 //
@@ -36,7 +35,7 @@ import { basename, dirname, join, posix, relative, resolve } from "node:path";
 import { STATUSES, TERMINAL } from "../../checks/arc-status.ts";
 import { cardsIn, mastheadStatus } from "../../checks/split-plan.ts";
 import { isDir, isFile, listdir, read, unescape, workspaceRoot } from "../../lib/payload.ts";
-import { NO_REPO, ARC_FILE, PREVIEW_FILE, approachOf, arcIdsOf, arcOrder, arcStatus, blockAt, previewHrefOf, readArc, stampsOn, workstreamWord, writeNameFile, writeOpenBlocks, writePreviewStatus } from "../../lib/workstream.ts";
+import { NO_REPO, ARC_FILE, PREVIEW_FILE, approachOf, arcIdsOf, arcOrder, arcStatus, blockAt, previewHrefOf, readArc, workstreamWord, writeNameFile, writeOpenBlocks, writePreviewStatus } from "../../lib/workstream.ts";
 import { ARCS, WORKSTREAM_STATES, isApproachPage, workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { OWN_COPY, linksSharedStyles } from "../../../../../plugin-support-lib/src/lib/page-styles.ts";
 import { type Action, FLAG, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
@@ -176,12 +175,10 @@ export function rowCells(cycle: Cycle): string[] {
 
 /**
  * The row's opening tag: an arc kept as data carries its number as the row's id, which is the arc's
- * address on the page (`approach.html#N013`), its data's path, and the stamp the page held for it,
- * which only `workstream arc stamp write` writes, so a rewrite of the table keeps it.
+ * address on the page (`approach.html#N013`), and its data's path. No stamp is kept on it (RULE.DEVEX.WORKSPACE.698).
  */
-export function rowTag(cycle: Cycle, stamps: Map<string, { stamp: string | null }> = new Map()): string {
-  const stamp = stamps.get(cycle.id)?.stamp;
-  return `<tr id="${cycle.id}" data-arc="${ARCS}/${cycle.id}/state.json"${stamp ? ` data-arc-stamp="${attribute(stamp)}"` : ""}>`;
+export function rowTag(cycle: Cycle): string {
+  return `<tr id="${cycle.id}" data-arc="${ARCS}/${cycle.id}/state.json">`;
 }
 
 /** Whether a table holds the row of an arc kept as data under its address, `id="N013"`. */
@@ -190,9 +187,9 @@ export const carriesAddress = (table: string, arc: string): boolean =>
   new RegExp(`<tr\\b[^>]*\\bid="${arc}"[^>]*\\bdata-arc="`).test(table) || new RegExp(`<tr\\b[^>]*\\bdata-arc="[^"]*"[^>]*\\bid="${arc}"`).test(table);
 
 /** The table the approach template's Cycles subsection carries, ready to replace it. */
-export function tableOf(cycles: Cycle[], stamps: Map<string, { stamp: string | null }> = new Map()): string {
+export function tableOf(cycles: Cycle[]): string {
   const rows = cycles.map((cycle) =>
-    `      ${rowTag(cycle, stamps)}${rowCells(cycle).map((cell) => `<td>${cell}</td>`).join("")}</tr>`);
+    `      ${rowTag(cycle)}${rowCells(cycle).map((cell) => `<td>${cell}</td>`).join("")}</tr>`);
   const statusHead = `<th class="sds-status-col">`;
   return [
     `  <div class="sds-scroll"><table>`,
@@ -627,7 +624,7 @@ export function producedPage(folder: string, text: string, cycles: Cycle[] = cyc
       || differences.missing.length || differences.unknown.length || differences.stale.length) {
     // The rows follow the arc order: ideate first, the build arcs by number and letter, follow-ups last.
     const ordered = [...inArcs.values()].sort((a, b) => arcOrder(a.id, b.id));
-    splice(table, tableOf(ordered, stampsOn(current)).replace(/^\s*<div class="sds-scroll">/, "").replace(/<\/div>$/, ""));
+    splice(table, tableOf(ordered).replace(/^\s*<div class="sds-scroll">/, "").replace(/<\/div>$/, ""));
     wrote.push(PRODUCED_PARTS.table);
   }
 

@@ -7,15 +7,15 @@ description: Prove SaaS Plane TS work is sound by running gates. Use when the as
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "a86cfb07"
+      "seen": "8fef7ef3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/",
-      "seen": "96ec9f3e"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/",
+      "seen": "6ca3431e"
     }
   ]
 }
@@ -42,6 +42,8 @@ description: Prove SaaS Plane TS work is sound by running gates. Use when the as
 ## Mode: package — conformance gates on what was written
 
 **`package` mode proves what a project can prove ALONE.** It runs the gates and the tiers that need no wired stack — codegen freshness, validation, build, check, and the `unit/` and `component/` suites. It does **not** run `integration/` or a journey: those need real resources or a real browser against a running platform, so they belong to `app` mode. A `package` pass is therefore not a claim that the thing works wired, and reporting it as one is the false green this mode exists to avoid.
+
+A case that needs sample records does not make a fixture of them: it reads a dataset through the seam (`refs/support/data/datasets.md`, "Tests read through a provider"), and treats the dataset's `referenceDate` as now.
 
 No running stack required. Run the cheapest gate first, so a failure stops the run early:
 

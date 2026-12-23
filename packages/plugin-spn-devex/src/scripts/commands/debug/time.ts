@@ -6,6 +6,8 @@
 // Where the commands' time went, read from the hooks' `COMMAND` and `TEST` rows alone (each carries its `ms` and its `stage`):
 // by lifecycle stage and, inside each, by kind of command (reading, changing, running, bookkeeping). A target is `all`, a
 // workstream (its folder name or number), or a window (`window/<session>` or `window/this`). Work with no stage is Outside a stage.
+//
+// ROWS BEFORE THIS PLUGIN VERSION CARRY THE OLD STAGE TAGGING (a turn took the last skill loaded, and a test script or an unmatched command took the window's stage); the ledger is append-only, so they are not rewritten.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";

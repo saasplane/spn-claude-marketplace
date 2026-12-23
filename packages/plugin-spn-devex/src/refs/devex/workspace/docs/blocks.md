@@ -9,7 +9,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "The blocks — what a page reaches for instead of prose",
-      "seen": "1654e09c"
+      "seen": "a59381e6"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -19,7 +19,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "Each block, once",
-      "seen": "3e424285"
+      "seen": "8fe6880a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -29,7 +29,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "section": "Records, panels and tabs in full",
-      "seen": "6d40ffa4"
+      "seen": "158e65a1"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -186,7 +186,7 @@ A container opens on a line of three or more colons and closes on a line of the 
 | Figure | a shape: parts, a path, participants, data | a `dg` fence, or an authored SVG |
 | Video, audio, file | media and downloads | `::video[Title]{src=… poster=…}`, `::audio[Title]{src=…}`, `::file[Title]{src=…}` |
 | Gallery | pictures to browse | `:::gallery{type=grid}` over image lines |
-| Surface preview | a screen drawn from its tree | `::surface-preview[Title]{src=assets/trees/file.tree.json case=default}` |
+| Surface unit, screen, tree | a built unit, a routed screen or a design not built yet, drawn on the dataset | `::surface-unit{name=…}`, `::surface-screen{app=… page=…}`, `::surface-tree{src=assets/trees/file.tree.json}`; a page of a surface site, or a sample page of an arc |
 | Actions | the call at the end of a section | `:::actions` over `- [**Primary**](/path)`, `- [Secondary](/path)` |
 | HTML | a rare embed | the HTML as written |
 | Markdown embed | text shared by several pages | `::markdown{src=content/shared/file.md}` |
@@ -222,6 +222,8 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 - **A command a page shows is a form the command line accepts today** (`RULE.DEVEX.WORKSPACE.557` · MUST · check:doc-check), held to `refs/spnutils-commands.json` and the plugin tables.
 
 ## Panels, tabs and the rows inside them
+
+**A door shows its link's address as a small third line when the link leaves the site** (`RULE.DEVEX.WORKSPACE.686` · GUIDE). A door shows its title as the link and its line, and, for a link to another site or an app, the address it opens as a small third line under them. A link inside the same site shows no address.
 
 **A panel is one box with its title, description and count in its head, holding one `tabs` or one `records`** (`RULE.DEVEX.WORKSPACE.565` · GUIDE). Its body is flush, and panels never nest. A panel that leads somewhere is `frame=card` with an `href`, one block and never a card beside a panel. A named set of items is a panel over `records view=rows`; a set split into two to six sub-sets is a panel over `tabs`; peer sets are a run of panels; groups in one card are `frame=widget`; a list with nothing to name is plain `records`; alternatives with no group to name are `tabs` alone.
 

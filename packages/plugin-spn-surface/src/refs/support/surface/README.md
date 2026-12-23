@@ -2,9 +2,9 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/02-surface/07-architecture-components.md",
+      "path": "spn-foundation/docs/02-constructs/02-support/05-surface/07-architecture-components.md",
       "section": "The choice table",
-      "seen": "6f9647d3"
+      "seen": "65e98b26"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/04-plugins.md",

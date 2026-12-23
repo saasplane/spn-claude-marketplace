@@ -2,16 +2,16 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/02-constructs/02-support/02-surface/14-delivery-library.md",
-      "seen": "a6722845"
+      "path": "spn-foundation/docs/02-constructs/02-support/05-surface/14-delivery-library.md",
+      "seen": "9ea691c3"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/14-delivery-library/",
-      "seen": "144c32ca"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/14-delivery-library/",
+      "seen": "86a38e9a"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/16-delivery-providers/01-figma/",
-      "seen": "9957e475"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/16-delivery-providers/01-figma/",
+      "seen": "412c49c2"
     }
   ]
 }
@@ -19,7 +19,7 @@
 
 # Delivery Library — Where the Look Is Drawn
 
-Source of truth: the foundation's Delivery Library construct (`docs/02-constructs/02-support/02-surface/14-delivery-library.md`) and its capability chapters (`docs/04-capabilities/02-support/02-surface/14-delivery-library/`). Delivery Library is the fourteenth of sixteen Surface constructs, and the first of the Delivery group — where the library is drawn and what every stack shows as proof.
+Source of truth: the foundation's Delivery Library construct (`docs/02-constructs/02-support/05-surface/14-delivery-library.md`) and its capability chapters (`docs/04-capabilities/02-support/05-surface/14-delivery-library/`). Delivery Library is the fourteenth of sixteen Surface constructs, and the first of the Delivery group — where the library is drawn and what every stack shows as proof.
 
 Read this before you add a token or a block to the library, or before you ask whether a look may live only in one stack's code. The units the book names are the core units, and the library draws those. A stack may provide further units of its own, as `architecture-components.md` states. The book does not name them, so the library does not draw them, and the order of a change does not bind them.
 

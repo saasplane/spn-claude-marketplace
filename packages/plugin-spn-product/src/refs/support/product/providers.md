@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/10-providers.md",
-      "seen": "c6df34ae"
+      "seen": "0985b351"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/10-providers/",
@@ -23,12 +23,17 @@ A product's pages say what to build. They do not care which tool the team tracks
 | --- | --- | --- |
 | Tracker | — | where cards, issues and project items live |
 | Research source | — | a named report, study or site a page leans on, with its date |
+| Operating tool | — | a tool that runs part of the business, such as payments or a CRM, connected as a provider through a seam |
 
 ## Trackers
 
 **Work is tracked through a provider. GitHub issues and projects come first, and any other tracker is added behind the same seat** (`RULE.SUPPORT.PRODUCT.026` · MUST · skill:spn-product/shape). Each open card is an issue and each arc a project item; Jira, Linear and others are planned, each as a provider behind the same seat.
 
 **A page names no tracker's own words above the provider line** (`RULE.SUPPORT.PRODUCT.027` · MUST · skill:spn-product/shape).
+
+## Tools that operate
+
+A product's business is run by tools made for it, such as payments and a CRM. Each connects as a provider through a seam and returns readings with their source, and the provider type stays open, so any payment provider fits. SaaS Plane decides and records the business and never operates it.
 
 ## Research
 

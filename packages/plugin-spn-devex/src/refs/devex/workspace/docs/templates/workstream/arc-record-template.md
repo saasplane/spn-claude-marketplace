@@ -92,9 +92,6 @@ spn-devex workstream arc delete {{arc}} --note "<the developer's words>"
 
 # a line on the log, which has no other writer: a decision, a correction, your words
 spn-devex workstream arc edit {{arc}} --note "{{what was decided or corrected, by whom, and why; the notes it changed}}"
-
-# once the approach page's part for this arc is current with its goal, its title and its repositories; adding a row never needs it
-spn-devex workstream arc stamp write {{arc}}
 ```
 
 ## What the commands keep — `arcs/{{arc}}/state.json`
@@ -121,10 +118,10 @@ spn-devex workstream arc stamp write {{arc}}
 <!-- A row's state is waiting · ready · running · stopped · landed · carried · deferred, and `report write` folds a
      child's hand-back into it: the outcome, the proof, the commits and the follow-ups. A row with rows under it
      takes its state from them. The PROOF row is the arc's one final re-check, and it is never deleted. A row added asks
-     for no page edit and no new stamp. -->
+     for no page edit; a Plan row keeps no stamp. -->
 
 ```text
-log.jsonl     {"at":"{{YYYY-MM-DDTHH:MM}}","kind":"{{what happened: opened · header · status · added · a row's new state · landed · stopped · needs-you · stamped · note}}","row":"{{row or null}}","note":"{{one line}}"}
+log.jsonl     {"at":"{{YYYY-MM-DDTHH:MM}}","kind":"{{what happened: opened · header · status · added · a row's new state · landed · stopped · needs-you · note}}","row":"{{row or null}}","note":"{{one line}}"}
 facts.jsonl   {"id":"f{{n}}","fact":"{{one line}}","source":"{{repo/path:line}}","commit":"{{sha}}","readAt":"{{YYYY-MM-DDTHH:MM}}","usedBy":["{{q<n> or row}}"]}
 ```
 
@@ -152,5 +149,5 @@ notes/{{arc}}/
 
 Every row is landed, replaced, carried or deferred, and none is stopped or waits on a card. The PROOF row's output is in its
 `proof`, run with the runner's reuse. Every card this arc answered has left `Open`, and the page's `What` states its
-result. The approach page's part for the arc is current, its stamp written, and its Plan row reads LANDED. The
+result. The approach page's part for the arc is current, and its Plan row reads LANDED. The
 landing is committed.

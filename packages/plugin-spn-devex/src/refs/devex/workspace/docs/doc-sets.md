@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "27bff256"
+      "seen": "5db4a0fd"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -21,7 +21,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "seen": "27d7829c"
+      "seen": "e83cb605"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
@@ -29,11 +29,11 @@
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-      "seen": "f85ca168"
+      "seen": "11d51c34"
     },
     {
       "path": "spn-foundation/CONCEPT.md",
-      "seen": "6cddd17c"
+      "seen": "7dccffec"
     }
   ],
   "decisions": [
@@ -156,6 +156,8 @@ The workspace repository's artifacts sit at its root, in `artifacts/`, as in eve
 | releases | the code repository that releases, in `releases/versions/` and `releases/moves/` | each release | the product site can list them all |
 | decisions | a product's: its lead repository's `registers/`; the organization's: the workspace's `registers/`; engineering's: the code repository's `registers/` | a decision is made | linked, never copied |
 
+**A Goals page is written for its north star and drawn for its goals.** It closes on one north star, the product's goals and the KPIs that judge them. The docs build writes one generated part, "Goals", after the north star, from the workspace's goal records: for each goal of the repository's product, matched through the workspace's product records, its code and title, its KPIs with direction and target, its period and its wrong-if. The part stands between `<!-- spn:generated goals … -->` and `<!-- /spn:generated -->` and nobody edits inside the markers. The page's Markdown holds only the north star sentence, What we refuse and Where it reads, and the organization's Goals page keeps listing its products and holds no goal of its own.
+
 **A drift is a finding, and the check refuses it.** A row whose Names link reaches no promise, and a persona missing from the workspace list, are both refused.
 
 ### The pockets
@@ -191,13 +193,15 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 | Repository kind | `artifacts/public/` | `artifacts/private/` |
 | --- | --- | --- |
 | WORKSPACE, one for each organization | `docs/`: the organization's site, with a page for each product | none |
-| FOUNDATION | `docs/`: the book · `guides/` · `changelog/` · `surface/` | none |
+| FOUNDATION | none until SaaS Plane opens | `docs/`: the book · `guides/` · `changelog/` |
 | APPS, many | `guides/` · `changelog/`, and a platform's customer-facing `help/` and `blog/`, and a product's own sites, each under its own code | `docs/` · `reports/`, and a platform's `guides/` and `surface/` |
-| INFRA, one for each organization | `docs/` · `guides/` · `changelog/` | `reports/` |
-| CLAUDE_MARKETPLACE | none | none |
+| INFRA, one for each organization | `guides/` · `changelog/` | `docs/` · `reports/` |
+| CLAUDE_MARKETPLACE | none | `docs/` |
 | DEVEX, one for each organization | none | `workstreams/` |
 
-**A site is private when its words are for the team.** Support's docs and reports are private, and so are Platform's docs, guides and surface. A product's help, a blog and a changelog are public.
+**A site is private when its words are for the team.** Support's docs and reports are private, and so are Platform's docs, guides and surface. The sites a customer or a visitor reads, a product's website, help, changelog and blog, become fully public at beta and not before: every site is private through alpha, and a site that stays internal stays private at every stage. Beta runs in the production environment and is closed, with no public sign-up page unless the developer, or a partner for its product, decides to open one; the website offers *request access* in place of *sign up*, and people come in by invitation. SaaS Plane follows the same pattern, with only its website and its legal pages public, and the Foundation's own sites, the book included, stay private until SaaS Plane opens. Every repository that keeps a docs tree, other than the foundation and the workspace, builds a private DOCS site, and the workspace's docs site stays public, so the organization's page for each product is the only docs a visitor reads (`RULE.DEVEX.WORKSPACE.656`).
+
+**The base language's Surface site is Support's, and the foundation builds none** (`RULE.DEVEX.WORKSPACE.681` · MUST · skill:spn-devex/build). Support hosts the site that shows the foundation's `base` language and draws each of its page kinds from Support's showcase units on the Atelier dataset. Four repositories hold a Surface site, each at most one: Support, the platform, the hiring repository and Launchpad.
 
 ## The sources of a site — content, data and artifacts
 
@@ -210,9 +214,13 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 | `content/<site>/data/` | `categories`, `tags` and `authors` data files, for the types that take them | gen |
 | `content/<site>/assets/` | covers, images and the rest, copied as is | gen |
 | `data/product/` | the products as an ordinary dataset: a brand record for each in `records/brands.json`, with its pictures in `assets/` | a site whose `product` is `null` or that code |
-| `data/<code>/` | one dataset: `index.json`, `types.json`, `records/`, `assets/`; a language's sample records are one | a site that links it as `dataset:{repo}/{code}/{file}` |
+| `data/<code>/` | one dataset: `dataset.json`, `definitions.json`, `records/<record-type>.json`, `assets/` and `assets.json`; a language's sample records are one | a site that links it as `dataset:{repo}/{code}/{record-type}/{id}` |
 | `docs/specs/surface/languages/<name>/spdl.json` | a design language, the spec alone | a Surface site that names it, the showcase |
 | the workspace's `data/<org>/` and `data/<org>-workspace/` | the organization's records, the first public (`records/org.json`: `org`, `legal`, `contact`, `policies`, `locale`) and the second private (the organization model) | every site in every repository |
+
+**A SURFACE site is an authored content site naming one design language, and a Surface page is one of four kinds** (`RULE.DEVEX.WORKSPACE.652` · `RULE.DEVEX.WORKSPACE.688` · MUST · skill:spn-devex/build). The agent writes and keeps its pages true and no generator builds them: HOME, LANGUAGE, TOPIC or CUSTOM. A LANGUAGE page draws a part, BRAND, DRAWING, MOTION or a CATEGORY, from the language file and is never typed. A TOPIC page holds words and Surface blocks, `::surface-unit` for a built unit, `::surface-screen` for a routed screen and `::surface-tree` for a design not built yet (`RULE.DEVEX.WORKSPACE.690`), each taking its data only from the dataset (`RULE.DEVEX.WORKSPACE.692`). Its sidebar is three captions, Design language, Modules and Apps, owner first, with an app's screens in its menu's order and an empty layer not listed (`RULE.DEVEX.WORKSPACE.653`), and its source is one folder, `content/surface/` with `home.md`, `language/`, `modules/<code>/` and `apps/<package>/` (`RULE.DEVEX.WORKSPACE.687`).
+
+**A workspace's docs site holds a Compass, one for the organization and one under each product's page** (`RULE.DEVEX.WORKSPACE.683` · MUST · skill:spn-devex/build). It is a page of the kind `COMPASS` that holds only links, sample sign-ins and endpoints, in a fixed order of groups, with one tab for each environment the estate declares (`RULE.DEVEX.WORKSPACE.684`). Its page file holds only its head, and the site's build fills the rest from what the estate and the repositories declare, never copied and holding no secret value (`RULE.DEVEX.WORKSPACE.685`). The pages chapter's *The Compass* states it.
 
 **A product is not a company.** A product says what a site speaks for; the company is one dataset of the workspace. **A built page carries no address**: the viewer builds the head from the address it is served at.
 
@@ -440,7 +448,7 @@ The pocket holds what the node **authors** rather than derives, and its three au
 | **Guide page** | `artifacts/public/guides/<name>-guide.html` | `docs guide write <guide.md>` | the guide's markdown in `content/guides/pages/`, and `guide-template.html` |
 | **The index pages** | `artifacts/public/index.html` and `artifacts/private/index.html` | `docs index write <repository>` | the pages on disk, and `index-template.html` |
 
-**The pocket has two halves** (`RULE.DEVEX.WORKSPACE.221` · MUST · check:corpus). `public/` holds `docs/`, `guides/` and `surface/` (a design language's samples home, in `surface/<language>/`), and `private/` holds `reports/`. Each half has an index page from the index template, and the pocket's `README.md` says which to open. A repository that still holds the earlier layout keeps `docs/`, `guides/` and `reports/` directly in the pocket until the rewrite pass moves them, and the page writer keeps writing there and says so in one line.
+**The pocket has two halves** (`RULE.DEVEX.WORKSPACE.221` · MUST · check:corpus). `public/` holds `docs/`, `guides/`, `changelog/` and `surface/` (a design language's samples home, in `surface/<language>/`), and `private/` holds `reports/` and `workstreams/`, each only where the repository's kind builds that site. Each half has an index page from the index template, and the pocket's `README.md` says which to open. A repository that still holds the earlier layout keeps `docs/`, `guides/` and `reports/` directly in the pocket until the rewrite pass moves them, and the page writer keeps writing there and says so in one line.
 
 **`public/` is self-contained** (`RULE.DEVEX.WORKSPACE.555` · MUST · check:doc-check). A public page links only inside `public/` or out of the repository, never into `private/` and never to a `.md` seat file; the page writer turns a seat link into the built page's link, or into the file's address on github.com, read from the git remote. **`private/` may link into `public/`** (`RULE.DEVEX.WORKSPACE.556` · GUIDE).
 

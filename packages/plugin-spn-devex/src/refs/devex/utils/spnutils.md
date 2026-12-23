@@ -7,12 +7,12 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "9271bce7"
+      "seen": "f8ed775a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "section": "`infra` — the estate",
-      "seen": "52671171"
+      "seen": "f64c3cdd"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -172,6 +172,12 @@ tier classifies cannot disagree.
 states; you make the folder, `status` lists what is open, and a write-time check holds the close
 gate. A command refusing to move a folder is theatre — the agent can move the folder anyway.
 
+**`workspace artifacts` builds and serves the repository's sites and datasets.** `serve [code]` previews them on a
+port of the folder's own, 9500 to 9999, and `--watch` builds again when a source changes; it is for a machine with
+no local estate, because where the estate is up the ingress serves each site's built bundle and `serve` no longer
+answers a site's host. `watch [code]` builds the bundles, or one site's or dataset's, then again on every source
+change, and runs no server and binds no port: the ingress of the local estate serves what it builds.
+
 ## `repo` — the repository and its remote
 
 `repo` means repository-level change — branches, protections, team access, agent wiring. Never the
@@ -182,6 +188,15 @@ core half (`sprepo.json`) reads no stack's file and always runs; the node invent
 `spinfrapkg.json`) is a per-world question, always run, keyed by the world rather than a stack; the
 stack half runs only where the claim names that stack. A `∗`-door command reaching past those three
 is broken rather than fussy.
+
+**`repo dataset` keeps a repository's datasets under `data/` through commands, and `repo dataset check` is what the dataset seam
+refuses.** `list`, `show`, `create`, `update`, `activate` and `deactivate` act on a dataset (name, description, reference date,
+`privateOnly`); `definition` and `field` take the same verbs for a dataset's record definitions and their fields
+(`definition create --from-state <State>` writes the fields once from a contract State; a field's type never changes);
+`record search|get|create|update|activate|deactivate` act on records, active only unless `--all`, and a date relative to the
+reference date is written by editing the file, then `check`; `asset list|add|update|activate|deactivate` keep a dataset's files
+and where they came from, an asset's id never changing. Nothing is deleted. `check [dataset]` reports everything the seam refuses,
+hand edits included, and writes a clean dataset's files back in their fixed form.
 
 ## `apps` — the apps domain's nodes
 
@@ -241,6 +256,10 @@ has at most one organization. In an apps repository the `<spc>` is checked again
 command that plans when you forget a flag is a command doing another command's job. A rehearsal
 reaches no account; a cloud apply also takes `--approve` and refuses by name when it cannot reach the
 account the estate **declared** — nothing in the driver names a vendor.
+
+**A machine console is started when asked and stopped when told:** `infra console up|down <console> [spc] [env]`. `queue` is the
+one Kafka UI, `spnutils-queue-console`, showing every running world's broker as a cluster at its `{world}-queue-console` host;
+`storage` says where the storage console answers.
 
 ## `login` and `help`
 

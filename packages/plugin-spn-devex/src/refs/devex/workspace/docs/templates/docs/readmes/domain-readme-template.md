@@ -89,7 +89,7 @@
   ],
   "exemplars": [
     "docs/02-constructs/01-devex/05-workspace/README.md",
-    "docs/02-constructs/02-support/02-surface/README.md"
+    "docs/02-constructs/02-support/05-surface/README.md"
   ]
 } -->
 <!-- A DOMAIN README is the domain's overview: one hand-written section for each chapter, moved in the same arc as the chapter. It lives at docs/<seat>/<NN-domain>/README.md. -->

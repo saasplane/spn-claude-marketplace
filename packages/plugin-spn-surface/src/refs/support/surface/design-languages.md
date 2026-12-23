@@ -2,8 +2,8 @@
 {
   "docs": [
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md",
-      "seen": "455c2200"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md",
+      "seen": "c6625f31"
     }
   ]
 }
@@ -11,7 +11,7 @@
 
 # Design Languages — One Look for a Whole Site or App
 
-Source of truth: the foundation's design languages chapter (`docs/04-capabilities/02-support/02-surface/12-language-design-language/01-common/01-design-language.md`), a chapter of the Design Language construct, of Surface's Language group. The kinds a language picks from are the Surface Catalogue's, and every product language extends `base`, Surface's own, which this plugin carries in `refs/specs/surface/languages/base/` beside the catalogue's folder.
+Source of truth: the foundation's design languages chapter (`docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md`), a chapter of the Design Language construct, of Surface's Language group. The kinds a language picks from are the Surface Catalogue's, and every product language extends `base`, Surface's own, which this plugin carries in `refs/specs/surface/languages/base/` beside the catalogue's folder.
 
 Read this before you build or review a page of a site, and before you make a design language for an app. The container kinds of a site decide where a section's emphasis goes; the design language decides how it looks, and keeps it the same on every page. With nothing to tie the sections together, each page picks its own backgrounds, frames and pictures, and the pages look like they came from different hands.
 
@@ -21,7 +21,7 @@ Read this before you build or review a page of a site, and before you make a des
 | --- | --- |
 | Design language | a set of choices for a whole site or app, picked from the Surface Catalogue and made from the design system's units and tokens; it stands beside the theme and never inside it, and holds no colour or theme value |
 | Guide | the design language in words, a page in the app's own docs, with its references by address and date |
-| Data | the same choices as one folder, `docs/specs/surface/languages/<name>/`: `spdl.json`, with `types.json`, `samples.json`, `data/` and `assets/` once samples are drawn on the product's own records |
+| Data | the same choices as one spec file, `docs/specs/surface/languages/<name>/spdl.json`, and nothing else; its records are a dataset of the repository's `data/<code>/`, which a Surface site reads through `dataset:` links, and its samples are pages of the repository's Surface site |
 | Highlight | the one section of a page whose whole feature stands in one raised frame, in a stage or open form |
 
 ## A design language — 🔮
@@ -56,8 +56,8 @@ The groups and parts are the language's outline and the outline of its samples. 
 - **One language covers every surface category of the platform, and it depends on no app and names none.** A web app names its language in its `spsurface.json` and keeps its own theme in `src/spn.surface.json`, and its platform, Web or Native, is a separate axis, so a native app keeps the same two files where its own code reads data.
 - **An app uses the language and never forks it.** Its capability chapter says how that app fills a part, by the part's id, and holds only the values where it differs, part by part. Its colours are its theme's, never the language's.
 - **The language's values are one spec file, keyed by the parts' ids, and its page draws them.** The page's generated section is written from that file and never by hand, so the words and the values cannot drift apart.
-- **A language's own samples stand beside it, and generated site samples are another thing.** A language's own samples show each of its choices, at `docs/artifacts/public/surface/<language>/`, drawn from its `samples.json` and `data/`. Generated site samples are whole pages the agent makes from a language for a brief, and they stand in the showcase's Sites or in the product's own app; they prove the language can generate a site, and are never a language's own samples. A sample page's title never ends in "Design Language", which the reader of a language's theme refuses.
-- **A language's samples read as a real product, drawn from its data** (`RULE.SUPPORT.SURFACE.648` · MUST · skill:spn-surface/language). A record carries the media its type has, each a picture `{ caption, ratio }` listed in `assets/sources.json`: a logo and a wide logo on an Org, a banner on an Org and on an Item, an avatar on a Person and on a Review, a picture on a Category. A mark, an icon on a tinted square, is never a logo, and a proof strip draws logo images or wide logos alone. A page carries the counts that read as real: 5 to 8 logos, 3 to 6 testimonials, 3 plans with an 8 to 12 row comparison, 5 to 9 FAQ, 3 or 4 stats, 4 KPI cards, 5 or 6 table rows, 6 to 9 posts, a team of 6 to 8. The marketing words are data, by section, each item with its icon, picture and link. Pages, containers and widgets draw from that data, never from placeholder words, and a section is composed from design-system components where no one unit fits, so no section has to be a `DSFeature`. A thin page shows none of these gaps: text-only logos, initials for people, a card with no cover, a hero with no visual, no stats band, identical icons, a pricing page of cards only, a short FAQ, a missing signature section, a table under 5 rows, a flat settings form.
+- **A language's own samples stand beside it, and generated site samples are another thing.** A language's own samples show each of its choices, at `docs/artifacts/public/surface/<language>/`, drawn from the datasets its Surface site links. Generated site samples are whole pages the agent makes from a language for a brief, and they stand in the showcase's Sites or in the product's own app; they prove the language can generate a site, and are never a language's own samples. A sample page's title never ends in "Design Language", which the reader of a language's theme refuses.
+- **A language's samples read as a real product, drawn from its data** (`RULE.SUPPORT.SURFACE.648` · MUST · skill:spn-surface/language). A record carries the media its definition has, each an IMAGE field holding an asset id listed in the dataset's `assets.json`: a logo and a wide logo on an Org, a banner on an Org and on an Item, an avatar on a Person and on a Review, a picture on a Category. A mark, an icon on a tinted square, is never a logo, and a proof strip draws logo images or wide logos alone. A page carries the counts that read as real: 5 to 8 logos, 3 to 6 testimonials, 3 plans with an 8 to 12 row comparison, 5 to 9 FAQ, 3 or 4 stats, 4 KPI cards, 5 or 6 table rows, 6 to 9 posts, a team of 6 to 8. The marketing words are data, by section, each item with its icon, picture and link. Pages, containers and widgets draw from that data, never from placeholder words, and a section is composed from design-system components where no one unit fits, so no section has to be a `DSFeature`. A thin page shows none of these gaps: text-only logos, initials for people, a card with no cover, a hero with no visual, no stats band, identical icons, a pricing page of cards only, a short FAQ, a missing signature section, a table under 5 rows, a flat settings form.
 - **No part holds a pointer in place of its rule, and a part with nothing of the app's own names the design system's default it follows** (`RULE.SUPPORT.SURFACE.590` · MUST · skill:spn-surface/language). A part the language sets holds the choice; one it leaves to the design system has the status `DEFAULT` and names the default; one it does not use has `NONE`. `spn-surface language check` refuses a part whose words are a pointer alone, such as *Decided in the hiring arc.*
 - **A sample page draws each drawing in a frame that scales it whole and carries the app's own tokens** (`RULE.SUPPORT.SURFACE.591` · MUST · skill:spn-surface/language). A drawing placed at a width of its own making with no token map draws black fills and overlapping units.
 - **A review of a site, and an arc's final re-check of one, walks every page of the live site at a phone, a tablet and a desktop width, in light and dark, by computed values** (`RULE.SUPPORT.SURFACE.592` · MUST · skill:spn-surface/review), with `skills/review/scripts/site-walk.mjs`.
@@ -234,19 +234,20 @@ So one language can serve many apps that each wear their own colours.
 - **A page that shows a render links the design system's stylesheet, and the render carries the theme it was drawn in** (`RULE.SUPPORT.SURFACE.595` · MUST · skill:spn-surface/design). A render drawn with `--app` wears that app's theme for the tree's category, one drawn with `--theme` wears the theme file given, and one drawn with neither wears the design system's default. A page links `design-system.css`, and an app's own stylesheet only where the app gives one. Nothing writes a stylesheet from a design language, so a language never adds a token.
 - **Layout type is the app's layout setting and never a theme value** (`RULE.SUPPORT.SURFACE.139` · MUST · skill:spn-surface/design). A language's Layouts part points at the app's layout setting and never copies it into a theme.
 
-## The language folder — 🔮
+## The language file and its dataset — 🔮
 
-A language is one folder, and only `spdl.json` is required: a look alone is `spdl.json`, and the other files come when a design asks for samples drawn on the product's own records (`RULE.SUPPORT.SURFACE.628` · MUST · skill:spn-surface/language).
+A language is one spec file, `docs/specs/surface/languages/<name>/spdl.json`, holding its choices and nothing else (`RULE.SUPPORT.SURFACE.628` · MUST · skill:spn-surface/language). It holds no `types.json`, no `samples.json`, no `data/` and no `assets/`: its records are a dataset beside the repository's sites, and its samples are pages of the repository's Surface site. The older path `content/surface/<name>/` is read for one release, with a warning that names the new path.
 
-| File | Holds |
+**A dataset sits beside the language, and a Surface site reads it through `dataset:` links.** A language reads none of it. The dataset's states, its seam and its folder form are the Data refs of the spn-apps plugin (`support/data/datasets.md`), and this plugin restates none of them:
+
+| File of `data/<code>/` | Holds |
 | --- | --- |
-| `spdl.json` | the language's choices; its `name` matches its folder, and `extends` names its parent alone |
-| `types.json` | each record type: its `file`, `medium`, `roles`, `required` fields, what is `derived` and the pages it is `neededBy`; a type a module's state defines, such as `IAM.Principal`, takes that state's field names |
-| `samples.json` | each category's `person`, `navigation`, `words`, `pages` (the `record` each shows and, in an app, `as` whom) and `flows` |
-| `data/` | `index.json`, then one `{ type, records }` file for each kind of record; `categories.json`, `orgs.json`, `people.json` and `members.json` hold the tenancy |
-| `assets/` | `brand/`, `pictures/<type>/<key>.webp`, `drawings/` and `sources.json`, the source and licence of each file |
+| `dataset.json` | the dataset's code, name, `referenceDate` and `isActive` |
+| `definitions.json` | each record type's definition: its code, fields and line view; a type a module's State shapes takes that State's record type code and member names |
+| `records/<record-type>.json` | the records of one definition, each with an `id`; a reference is the other record's id |
+| `assets/` and `assets.json` | `brand/`, `pictures/<record-type>/<key>.webp` and `drawings/`; one entry for each file that exists, with its id, source and licence |
 
-`spn-surface language resolve <name>` finds a language live, in one order: the repository's own, then an installed package's (`spnutils apps installed`), then the `base` this plugin carries, and prints each step (`RULE.SUPPORT.SURFACE.640` · MUST · skill:spn-surface/language). `spn-surface language check <name>` reads the whole folder against its contract states and the catalogue, and `spn-surface language diff <name>` refuses a break against the chain at the branch's base.
+`spn-surface language resolve <name>` finds a language live, in one order: the repository's own, then an installed package's (`spnutils apps installed`), then the `base` this plugin carries, and prints each step (`RULE.SUPPORT.SURFACE.640` · MUST · skill:spn-surface/language). `spn-surface language check <name>` keeps its language checks and calls `spnutils repo dataset check` for the data, and reads the language against its contract states and the catalogue, and `spn-surface language diff <name>` refuses a break against the chain at the branch's base.
 
 ## What is not checked yet
 
@@ -260,20 +261,20 @@ These rules of the book bind how a language's data, files and parts are written.
 
 | Rule | What it decides |
 | --- | --- |
-| `RULE.SUPPORT.SURFACE.629` | a dataset holds its records as one JSON file for each kind, in `data/<code>/` with `index.json`, `types.json`, `records/` and `assets/`, and each dataset stands alone |
+| `RULE.SUPPORT.SURFACE.629` | a dataset is a folder of record definitions, records and assets in the fixed form the Datasets ref states, every record carries an `id`, a reference is the other record's id, and no stored number the data can derive |
 | `RULE.SUPPORT.SURFACE.630` | a design language, its data and the catalogue are never versioned; they only grow, and a kind, case, role or field is retired with `"status": "DEPRECATED"` and `"replacedBy"`, never removed or renamed |
 | `RULE.SUPPORT.SURFACE.631` | a child names its parent alone, `extends: "base"`, and what it inherits is the vocabulary |
 | `RULE.SUPPORT.SURFACE.632` | specs sit under `docs/specs/`, in the folder of the domain that states them: `docs/specs/surface/catalogue/`, `docs/specs/surface/tokens/` and `docs/specs/surface/languages/<name>/` |
 | `RULE.SUPPORT.SURFACE.633` | a surface page's `page`, written `<CATEGORY>.<KIND>`, names the category whose person the page is drawn for |
 | `RULE.SUPPORT.SURFACE.634` | a surface page holds `kind` SURFACE, `title`, `description`, `page` and `records`, and a Surface site holds no navigation or sections records |
-| `RULE.SUPPORT.SURFACE.635` | a dataset's `assets/` holds what its pictures are made from, and `sources.json` says where each came from |
+| `RULE.SUPPORT.SURFACE.635` | a dataset's `assets/` holds what its pictures are made from, and `assets.json` says where each came from |
 | `RULE.SUPPORT.SURFACE.636` | a language's samples draw the tenancy, so one dataset shows B2C, B2B, B2B2B, B2B2C and a marketplace |
 | `RULE.SUPPORT.SURFACE.637` | a web module's pages keep the structure their owner designed, and the host app gives them its frame, menu, theme, words and records |
 | `RULE.SUPPORT.SURFACE.638` | a design comes before its build, and the repository is where it is made: people, then data, then pages and flows, then the code |
 | `RULE.SUPPORT.SURFACE.639` | every design starts from the node's language, in any tool |
 | `RULE.SUPPORT.SURFACE.641` | a web package says what it ships: `shippedLanguages` in its `spsurface.json` names each language its build carries |
 | `RULE.SUPPORT.SURFACE.643` | the base site is laid out by the catalogue's categories in one shape: Shared, then each category's Layouts, Pages, Containers, Widgets, Media, Motion and Words |
-| `RULE.SUPPORT.SURFACE.645` | a record carries the media its type has, as pictures listed in `assets/sources.json` |
+| `RULE.SUPPORT.SURFACE.645` | a record carries the media its definition has, as IMAGE fields holding asset ids listed in `assets.json` |
 | `RULE.SUPPORT.SURFACE.646` | a language's samples carry the record counts that make a page read as real |
 | `RULE.SUPPORT.SURFACE.647` | a language's samples carry the marketing words by section, each item with its icon, picture and link |
 | `RULE.SUPPORT.SURFACE.649` | a language's samples show none of the gaps of a thin page |

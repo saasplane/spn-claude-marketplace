@@ -5,6 +5,8 @@
 // The time ledger as a source of dated rows: what the hooks record (each command's `ms` and its `stage`, each model turn's
 // `ms` and tokens) read into rows of one day, one workstream and one stage, which a report shows by lifecycle stage.
 //
+// ROWS BEFORE THIS PLUGIN VERSION CARRY THE OLD STAGE TAGGING (a turn took the last skill loaded, and a test script or an unmatched command took the window's stage); the ledger is append-only, so they are not rewritten.
+//
 // THE ROW SHAPE IS SUPPORT'S, WRITTEN HERE FIRST. Support 25.3.0 reads the same telemetry in its own `report-work.ts` and
 // checks the rows the same way (`checkWorkRows`). A plugin cannot import a Support release, so this carries the shape
 // and `ledgerReachable` gates every write on the workspace's Support checkout being at that version or later: before it, a

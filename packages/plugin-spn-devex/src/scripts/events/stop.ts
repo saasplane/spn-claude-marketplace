@@ -1300,6 +1300,30 @@ const NEEDS_YOU = /^[ \t]{0,3}(?:#{1,6}[ \t]*)?(?:\*\*|__)?[ \t]*Needs you\b/i;
 // inside the part, so a heading ends it only when it names the progress.
 const PART_ENDS = /^[ \t]{0,3}(?:(?:#{1,6}[ \t]*|\*\*|__)[ \t]*(?:Progress|What moved)\b|(?:-{3,}|\*{3,}|_{3,})[ \t]*$)/i;
 
+/**
+ * THE CARDS A PROPOSAL CARRIES IN FULL (RULE.DEVEX.WORKSPACE.711): a reply that shows a proposal ends with an **Open questions** section
+ * that holds each card the developer must answer, in full, and that section is the card's place in the reply. A card counts as in full
+ * there when its own stretch of the section carries its `Q<n>`, a lettered options table and a recommendation, the fullness the
+ * **Needs you** form asks for. A one-line mention, a closing line naming the number, or a card whose stretch lacks the options or the
+ * recommendation covers nothing. Only the last **Open questions** heading counts, it runs to the reply's end, and fences are set aside.
+ * Returns the open cards it holds in full.
+ */
+const OPEN_QUESTIONS = /^[ \t]{0,3}(?:#{1,6}[ \t]*|\*\*|__)[ \t]*Open questions\b/gim;
+export function coveredCards(reply: string, open: CardKey[] = [], several = false): Set<CardKey> {
+  const text = withoutFences(reply);
+  const heads = [...text.matchAll(OPEN_QUESTIONS)];
+  const out = new Set<CardKey>();
+  if (!heads.length) return out;
+  const lines = text.slice(heads[heads.length - 1].index!).split("\n");
+  const starts = open.map((card) => ({ card, at: lines.findIndex((line) => namedIn(line, card, several)) })).filter((one) => one.at >= 0)
+    .sort((x, y) => x.at - y.at);
+  starts.forEach((one, i) => {
+    const chunk = lines.slice(one.at, starts[i + 1]?.at ?? lines.length).join("\n");
+    if (TABLE.test(chunk) && LETTERED_ROW.test(chunk) && RECOMMENDS.test(chunk)) out.add(one.card);
+  });
+  return out;
+}
+
 /** Whether the reply's first non-blank line is the **Needs you** heading or line. */
 export function opensWithNeedsYou(reply: string): boolean {
   const first = reply.split("\n").find((line) => line.trim() !== "") ?? "";
@@ -1385,6 +1409,9 @@ function namesNextStep(reply: string): boolean {
 function replyFindings(reply: string, open: CardKey[], raised: CardKey[], where: Map<string, CardKey[]>, running: boolean, bound: number): Warning[] {
   const several = bound > 1;
   const out: Warning[] = [];
+  // A card the reply's proposal carries in full under its Open questions section is shown there, and owes no place under Needs you (RULE.DEVEX.WORKSPACE.711).
+  const covered = coveredCards(reply, open, several);
+  if (covered.size) open = open.filter((card) => !covered.has(card));
   const fresh = open.filter((card) => raised.includes(card));
   const older = open.filter((card) => !raised.includes(card));
   // The cards a reply that waits still owes one line each; a progress reply owes none.
@@ -1394,7 +1421,7 @@ function replyFindings(reply: string, open: CardKey[], raised: CardKey[], where:
     if (fresh.length)
       out.push({ check: "needs-you", message:
         `${cardList(fresh, where)} ${many(fresh) ? "were" : "was"} raised in this reply, and the reply does not open with **Needs you**. ` +
-        `Put ${many(fresh) ? "each" : "it"} in full under **Needs you** at the top, once` +
+        `Put ${many(fresh) ? "each" : "it"} in full under **Needs you** at the top, once, or, where the reply shows a proposal, in full under an **Open questions** section at its end` +
         (owed.length ? `, and name ${cardList(owed.slice(0, 4), where)} there in one line each` : "") +
         ` (RULE.DEVEX.WORKSPACE.189).` });
     else if (owed.length)
@@ -1531,7 +1558,7 @@ export function checkWorkstreamState(root: string, mine: Set<string>): Warning[]
   const shown = findings.slice(0, 8).map((one) => `${one.workstream}${one.arc ? ` ${one.arc}` : ""}: ${one.message}`);
   return [{ check: "state", message:
     `\`spn-devex workstream state check\` fails — ${shown.join(" · ")}${findings.length > shown.length ? ` · and ${findings.length - shown.length} more` : ""}. ` +
-    `Mend each before the turn ends: the page's parts by hand, then \`workstream arc stamp write <arc>\`; the data through ` +
+    `Mend each before the turn ends: the page's parts by hand; the data through ` +
     `the \`workstream\` commands, which are its only writers.` }];
 }
 
@@ -1782,7 +1809,7 @@ export function asksEitherOr(reply: string): boolean {
 }
 
 /**
- * A PROPOSAL IN CHAT ENDS AS A CARD OR A SUGGESTION (RULE.DEVEX.WORKSPACE.493): a reply that sets out lettered options, or ends asking the
+ * A PROPOSAL IN CHAT ENDS AS A CARD OR A SUGGESTION, OR AS ITS OPEN QUESTIONS IN FULL (RULE.DEVEX.WORKSPACE.493, .711): a reply that sets out lettered options, or ends asking the
  * reader to pick one thing or another (S49), is sent back unless it names a `Q<n>` or `S<n>` that has a record in the window's workstream.
  * Seen on Q22: a table of options with no number, so no record. A suggestion may be put in chat; a question is a card on the approach page.
  */
@@ -1798,7 +1825,7 @@ export function checkProposalRecorded(reply: string, root: string, mine: Set<str
     if (page) { try { for (const found of readFileSync(page, "utf8").matchAll(/\bid="([qs]\d+)"/g)) held.add(found[1]); } catch { /* an unreadable page holds none */ } }
     for (const line of readJsonl(suggestionsFileOf(ws))) { const id = (line as { id?: unknown } | undefined)?.id; if (typeof id === "string") held.add(id); }
   }
-  const fix = "Record the proposal first: `spn-devex workstream question raise <workstream>/N<nnn> --file card.json` for a card, or `spn-devex workstream suggestion add <workstream>/N<nnn> \"<title>\"` for a suggestion, and name its number in this reply (RULE.DEVEX.WORKSPACE.493).";
+  const fix = "Record the proposal first: `spn-devex workstream question raise <workstream>/N<nnn> --file card.json` for a card, or `spn-devex workstream suggestion add <workstream>/N<nnn> \"<title>\"` for a suggestion, and name its number in this reply (RULE.DEVEX.WORKSPACE.493). A proposal puts each card in full under an **Open questions** heading at its end instead (RULE.DEVEX.WORKSPACE.711).";
   if (!named.length)
     return [{ check: "proposal-record", message: `This reply sets out lettered options and names no Q<n> or S<n> that records them. ${fix}` }];
   const missing = named.filter((one) => !held.has(one));

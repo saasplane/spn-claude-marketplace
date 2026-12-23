@@ -7,23 +7,23 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
       "seen": "a86aba57"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/03-standards-surface-catalogue/",
-      "seen": "96ec9f3e"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/",
+      "seen": "6ca3431e"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/08-architecture-widgets/",
-      "seen": "ad74f8a0"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/08-architecture-widgets/",
+      "seen": "f67ddea9"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/09-architecture-containers/",
-      "seen": "2727873d"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/09-architecture-containers/",
+      "seen": "bb8afef1"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/07-comments/01-intent.md",
@@ -231,6 +231,9 @@ Three more that decide whether a symbol appears at all:
 - **A record carries a category, a severity and a result, each from a closed vocabulary.** (`RULE.PLATFORM.MODULES.031` · MUST · skill:spn-apps/implement)
 - **How long a record is kept is carried on the record rather than derived when somebody asks.** (`RULE.PLATFORM.MODULES.032` · MUST · skill:spn-apps/implement)
 - **A sending module hands NTF its own group, its actions and their default emails, and NTF applies them; no module's migration writes NTF's tables.** (`RULE.PLATFORM.MODULES.033` · MUST · skill:spn-apps/implement)
+- **Every record type, a module's or an organization's own, is one row of one registry in reference data, and an organization's type carries the organization as a plain marker, served to Records through one service method.** (`RULE.PLATFORM.MODULES.034` · MUST · skill:spn-apps/implement)
+- **Every field carries a data class from the platform's classification vocabulary, and a field classed personal, health or restricted never leaves the record into a search entry or an event.** (`RULE.PLATFORM.MODULES.036` · MUST · skill:spn-apps/implement)
+- **A custom record type is a record definition in an organization's dataset, it is registered through the registry's own method, and Records serves it under its own gate and audit.** (`RULE.PLATFORM.MODULES.037` · MUST · skill:spn-apps/implement)
 - **A source is named by a code made of its module's own code, a dot and an UPPER_SNAKE name, and one handler answers it with one command and one result** (`RULE.SUPPORT.ANALYTICS.001` · MUST · skill:spn-apps/implement)
 - **A query is a search over one source: the source code and the aggregate sit at its top, the filter narrows the rows, and the caller is read from the execution context and never from the command** (`RULE.SUPPORT.ANALYTICS.002` · MUST · skill:spn-apps/implement)
 - **An answer sends each dimension's members once, names each row's member by index, sends each metric's figures once for each row as a column, returns totals from the source through a total index and lists a row with no figure in the column's gaps, never drawn as zero** (`RULE.SUPPORT.ANALYTICS.003` · MUST · skill:spn-apps/implement)
@@ -238,13 +241,14 @@ Three more that decide whether a symbol appears at all:
 - **A catalogue lists only what this reader may count, a dimension or metric states the reaches it is offered at, and every answer says when it was counted** (`RULE.SUPPORT.ANALYTICS.006` · MUST · skill:spn-apps/implement)
 - **One event is about one record: it carries that record's record type, id and fields, relations are fields, and a child with a life of its own is its own record type** (`RULE.SUPPORT.ANALYTICS.007` · MUST · skill:spn-apps/implement)
 - **The framework sends created, updated, activated, deactivated and deleted events for each record type that declares EVENTS, the module sends its own moment events on the same envelope, and each module narrows the event's `mtype` to its own enum** (`RULE.SUPPORT.ANALYTICS.008` · MUST · skill:spn-apps/implement)
-- **A record handler names its own `recordType` and `capabilities`, writes `getSchemaView`, `searchRecords`, `getEventFields` and `getOptions`, and a method for a capability the type does not declare answers with the not-implemented error naming the record type** (`RULE.SUPPORT.ANALYTICS.016` · MUST · skill:spn-apps/implement)
+- **A record handler names its own `recordType` and declares no capability list: registering it makes the type served and searchable, and writing `getEventFields` makes it send a change event per saved record** (`RULE.SUPPORT.ANALYTICS.016` · MUST · skill:spn-apps/implement)
 - **A measure's catalogue entry states its unit, which way is good news and how it is counted, from the contract's own vocabulary** (`RULE.SUPPORT.ANALYTICS.021` · MUST · skill:spn-apps/implement)
 - **A module ships its pages as typed data in its web module, parsed by the contract's validator at build, and draws them with the one page unit** (`RULE.SUPPORT.ANALYTICS.024` · MUST · skill:spn-apps/implement)
 - **Chart data, which is dimensions, metric columns, the row count and the time zone, and how it is drawn belong to the chart layer, which imports only the common layer, and analytics extends them with the source and the range** (`RULE.SUPPORT.ANALYTICS.034` · MUST · skill:spn-apps/implement)
 - **The page types are read by the web alone: a module writes its pages as data in its own web code, and no service route, hook or check stores, lists or serves them** (`RULE.SUPPORT.ANALYTICS.035` · MUST · skill:spn-apps/implement)
 - **A content page holds an analytics block through its ANALYTICS block, which holds one analytics block, and follows only the filters of the boxes it stands in** (`RULE.SUPPORT.ANALYTICS.036` · MUST · skill:spn-apps/implement)
 - **An analytics figure on an artifact site is answered from a recorded file** (`RULE.SUPPORT.ANALYTICS.040` · MUST · skill:spn-apps/implement)
+- **A module may register one resolver for the record type codes under the prefix it declares, its own by default and never another module's code, that no exact handler holds** (`RULE.SUPPORT.ANALYTICS.041` · MUST · skill:spn-apps/implement)
 - **Structure is standardized at three levels: the workspace root, the project root, and the `src/` internals per kind profile** (`RULE.SUPPORT.APPS.002` · MUST · skill:spn-apps/implement)
 - **A contract method's comment becomes the capability `intent`** (`RULE.SUPPORT.APPS.006` · MUST · skill:spn-apps/implement)
 - **A stack declares coverage, and answers *out of coverage* rather than skipping** (`RULE.SUPPORT.APPS.007` · MUST · skill:spn-apps/implement)
@@ -381,3 +385,20 @@ Three more that decide whether a symbol appears at all:
 - **A generated client has one entry for each module, and each operation in it is named by its contract method** (`RULE.SUPPORT.APPS.314` · MUST · skill:spn-apps/implement)
 - **The design system's app shell and its server host mount the one head context, and an artifact page sets its head through the same hook** (`RULE.SUPPORT.APPS.315` · MUST · skill:spn-apps/implement)
 - **A module's page may declare itself public with an address of its own, outside the base of its mount, and the app lists it in its public group** (`RULE.SUPPORT.APPS.316` · MUST · skill:spn-apps/implement)
+- **A dataset, a record definition, a field, a record and an asset go inactive and back, and none is deleted.** (`RULE.SUPPORT.APPS.318` · MUST · skill:spn-apps/implement)
+- **A record definition's schema is its fields, and it names nothing outside its dataset.** (`RULE.SUPPORT.APPS.319` · MUST · skill:spn-apps/implement)
+- **A lower subject never names a higher one.** (`RULE.SUPPORT.APPS.320` · MUST · skill:spn-apps/implement)
+- **A field's type is fixed once it is saved.** (`RULE.SUPPORT.APPS.321` · MUST · skill:spn-apps/implement)
+- **A code is never reused.** (`RULE.SUPPORT.APPS.322` · MUST · skill:spn-apps/implement)
+- **Every reader reads a dataset through `ISPDatasetProvider`, and only a store that writes implements `ISPDatasetManageProvider`.** (`RULE.SUPPORT.APPS.323` · MUST · skill:spn-apps/implement)
+- **A dataset is a folder of `dataset.json`, `definitions.json`, `records/<record-type>.json`, `assets/` and `assets.json`, and a record type's file name and address segment is its code in lowercase with dashes.** (`RULE.SUPPORT.APPS.324` · MUST · skill:spn-apps/implement)
+- **An artifact site reads a dataset only through the seam, by `dataset:{repo}/{code}/{record-type}/{id}`, and keeps its sign-ins and its own lists as its own data.** (`RULE.SUPPORT.APPS.325` · MUST · skill:spn-apps/implement)
+- **Every field type has one typed form for a reader and one raw form on disk, joined by one mapping that lives once, and no reader parses a raw value or builds a typed one by hand.** (`RULE.SUPPORT.DATA.001` · MUST · skill:spn-apps/implement)
+- **A money value carries its currency and two amounts in different currencies are never added.** (`RULE.SUPPORT.DATA.002` · MUST · skill:spn-apps/implement)
+- **A value groups fields one level deep or repeats one field, and anything deeper or with a life of its own is its own record type linked by id.** (`RULE.SUPPORT.DATA.003` · MUST · skill:spn-apps/implement)
+- **A new field type is added to the one list of field types, with its typed and raw forms, and never beside it.** (`RULE.SUPPORT.DATA.004` · MUST · skill:spn-apps/implement)
+- **A field definition holds its name, rules, filter, sort and display, and no store, no screen and no permission.** (`RULE.SUPPORT.DATA.005` · MUST · skill:spn-apps/implement)
+- **A record's custom values are carried beside its owner's State in a summary and in details, and never inside the State.** (`RULE.SUPPORT.DATA.006` · MUST · skill:spn-apps/implement)
+- **A record search returns active records unless an inactive one is asked for, and it refuses a sort code it does not offer.** (`RULE.SUPPORT.DATA.007` · MUST · skill:spn-apps/implement)
+- **A model that a backend produces or reads is stated in Data, and only what a unit alone draws stays with Surface.** (`RULE.SUPPORT.DATA.008` · MUST · skill:spn-apps/implement)
+- **Chart data sends each dimension member, metric and title once, names each row's member by index, returns totals from the source, and lists a row with no figure as a gap, never as zero.** (`RULE.SUPPORT.DATA.009` · MUST · skill:spn-apps/implement)

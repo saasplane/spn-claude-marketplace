@@ -69,13 +69,9 @@ console.log("\n=== a generated block is written only by its command");
   ok("green: a Write that keeps every block as it is goes through", rewrite !== "deny");
 }
 
-console.log("\n=== the stamp is written only by `arc stamp write`");
+console.log("\n=== no stamp is kept on a Plan row (RULE.DEVEX.WORKSPACE.698)");
 {
-  const text = readFileSync(page, "utf8");
-  const stamp = /data-arc-stamp="([^"]*)"/.exec(text)[1];
-  const [hand, why] = hook({ tool_name: "Edit", cwd: root, tool_input: { file_path: page, old_string: `data-arc-stamp="${stamp}"`, new_string: 'data-arc-stamp="000000000000"' } }, root);
-  ok("red: a hand edit of the stamp is refused, and names the command", hand === "deny" && why.includes("workstream arc stamp write N001"), why.slice(0, 200));
-  ok("green: a write that keeps the stamp is not judged", pageRefusal({ tool_name: "Edit", cwd: root, tool_input: { file_path: page, old_string: "<p>what it decides</p>", new_string: "<p>what it decides, now</p>" } }) === null);
+  ok("green: a write to the Plan row's text is not judged", pageRefusal({ tool_name: "Edit", cwd: root, tool_input: { file_path: page, old_string: "<p>what it decides</p>", new_string: "<p>what it decides, now</p>" } }) === null);
 }
 
 console.log("\n=== a card is raised, never typed");

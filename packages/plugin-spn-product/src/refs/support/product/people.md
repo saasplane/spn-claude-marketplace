@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/03-people.md",
-      "seen": "00ca80b8"
+      "seen": "81829e7f"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/03-people/",

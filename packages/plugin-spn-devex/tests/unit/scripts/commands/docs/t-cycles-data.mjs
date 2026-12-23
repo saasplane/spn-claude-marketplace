@@ -1,7 +1,9 @@
 // `commands/docs/cycles.ts` over arcs kept as data: each row read from `arcs/N<nnn>/state.json`, the
 // preview by its fixed name and the samples beside it, the badge, the arc's number as the row's id with
-// `data-arc` beside it, the stamp a rewrite of the table keeps, since only `workstream arc stamp write`
-// writes it, and the arc's name file, which `write` writes too.
+// `data-arc` beside it, and the arc's name file, which `write` writes too.
+//
+// No stamp is kept on a Plan row: f9ad155ff (RULE.DEVEX.WORKSPACE.698) retired it, so the row is written with none
+// and a rewrite of the table drops one a page still holds. The cases that kept a stamp are gone.
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { cli, dataWorkspace, put } from "../../../../helpers/workstream-fixture.mjs";
@@ -34,23 +36,23 @@ console.log("=== an arc kept as data, read into its row");
   ok("a decided arc's wait is a fact on the arc's line", cycles.factsCell(held).endsWith("&middot; wait: waits on q3"));
   ok("a wait is shown once: in the facts, and not under the badge, which stands alone",
     cycles.statusCell(held) === '<span class="sds-badge sds-status sds-decided">DECIDED</span>' && cycles.rowCells(held).join("").split("waits on q3").length === 2);
-  const row = cycles.tableOf([cycle], new Map([["N001", { stamp: "abc123abc123" }]]));
-  ok("the row carries the arc's number as its id, its data's path and the stamp it was given",
-    row.includes('<tr id="N001" data-arc="arcs/N001/state.json" data-arc-stamp="abc123abc123">'), row);
+  const row = cycles.tableOf([cycle]);
+  ok("the row carries the arc's number as its id and its data's path, and no stamp",
+    row.includes('<tr id="N001" data-arc="arcs/N001/state.json">') && !row.includes("data-arc-stamp"), row);
   ok("the Status column is the template's", row.includes('<th class="sds-status-col">Status</th>'));
 }
 
-console.log("\n=== docs cycles write keeps the stamp, and the page is then current");
+console.log("\n=== docs cycles write keeps no stamp, and the page is then current");
 {
   const page = join(ws, "approach.html");
   const before = readFileSync(page, "utf8");
-  const stamp = /data-arc-stamp="([^"]*)"/.exec(before)[1];
+  ok("the page the fixture writes holds no stamp", !before.includes("data-arc-stamp"));
   const red = cycles.tableDifferences(before.slice(cycles.cyclesTableAt(before).from, cycles.cyclesTableAt(before).to), cycles.cyclesOf(ws));
   ok("red: a sample added and not on the row is a stale row", red.stale.some((line) => /links are not/.test(line)), JSON.stringify(red));
   const wrote = cli(root, ["docs", "cycles", "write", "031"]);
   ok("write rewrites the table, and writes the places of How beside it", wrote.code === 0 && /wrote the places of How, the Plan table/.test(wrote.out), wrote.out);
   const after = readFileSync(page, "utf8");
-  ok("the stamp the page held is kept", new RegExp(`data-arc-stamp="${stamp}"`).test(after));
+  ok("the rewritten page holds no stamp, and the arc's row is there", !after.includes("data-arc-stamp") && after.includes('<tr id="N001" data-arc="arcs/N001/state.json">'));
   ok("the open block is left to its commands", after.includes("Open &mdash; no card is open"));
   const table = after.slice(cycles.cyclesTableAt(after).from, cycles.cyclesTableAt(after).to);
   const green = cycles.tableDifferences(table, cycles.cyclesOf(ws));

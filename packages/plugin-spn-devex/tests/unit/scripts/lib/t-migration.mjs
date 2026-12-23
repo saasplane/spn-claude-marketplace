@@ -1,6 +1,9 @@
 // `lib/migration.ts` — the migrations a release ships, the workspace's ledger, and where each one
 // stands. Each case is a throwaway workspace: migration 001's own check over a workstream kept in the
 // old shape and one kept as data, and made-up migrations for a script, steps and the id order.
+//
+// A Plan row keeps no stamp now (f9ad155ff, RULE.DEVEX.WORKSPACE.698), but migrations 001, 002 and 005 still read and write one on a page
+// written before: their cases stay, and say a stamp by hand into the page they migrate (the fixture writes none unless given).
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { BASE, workspace } from "../../../helpers/fixture.mjs";

@@ -7,7 +7,7 @@ description: Author an estate node - locate it, write the choices a person actua
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
@@ -170,3 +170,4 @@ Use the `release` skill (bump `version` in `spinfrapkg.json` → `spnutils infra
 - **An estate lists the artifact bundles it hosts, and a bundle's hosting has no owner** (`RULE.SUPPORT.INFRA.167` · MUST · skill:spn-infra/implement)
 - **The organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }`, and `infra organization up` stands the rest** (`RULE.SUPPORT.INFRA.168` · MUST · skill:spn-infra/implement)
 - **No bucket name takes a random suffix** (`RULE.SUPPORT.INFRA.170` · MUST · skill:spn-infra/implement)
+- **A bundle's exposure is a fact of the estate row, never of the bundle: each deployment says `expose`, `PUBLIC` or `PRIVATE`, and a bundle that says `privateOnly` is refused a `PUBLIC` deployment** (`RULE.SUPPORT.INFRA.172` · MUST · skill:spn-infra/implement)

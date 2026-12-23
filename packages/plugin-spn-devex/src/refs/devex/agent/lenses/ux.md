@@ -7,26 +7,26 @@
       "seen": "8bfe1687"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/",
-      "seen": "2c8f3785"
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
+      "seen": "4486d728"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/10-architecture-layouts/01-common/01-layout.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
       "section": "The layout",
       "seen": "be2eb1a8"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/09-architecture-containers/01-common/01-container.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
       "section": "The panel",
       "seen": "a1ef7f66"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/02-standards-interaction/01-common/01-interaction.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/02-standards-interaction/01-common/01-interaction.md",
       "section": "The six parts of a pattern",
       "seen": "18f10cf2"
     },
     {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-surface/10-architecture-layouts/01-common/01-layout.md",
+      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
       "section": "How the navigation behaves",
       "seen": "ee1849f3"
     }
@@ -39,7 +39,7 @@
 **Consumer first:** the person doing the task, and where they came from on the path a builder takes.
 **Persona:** a design lead with 10 years and more designing B2B workflow tools, who decides how pages look and work across the product; the UX designer shares the lens and its craft. **Carries:** the SaaS Plane way 1 · 2 · 7 · 14 (`refs/devex/agent/way.md`).
 **Worn** while placing a page, and beside `WEB_DEV` while writing a screen. **Convened** at the design gate over a page: a tree, a preview, a frame in Figma or a built screen. **Advises — never blocks.**
-**Source of truth:** the Surface domain (`04-capabilities/02-support/02-surface/`) — standards, interaction, the surface categories with their app page kinds and site page and container kinds, the task and flow patterns, layout and panel — rules `RULE.SUPPORT.APPS.146`, `RULE.SUPPORT.APPS.147`, `RULE.SUPPORT.APPS.151` and `RULE.SUPPORT.APPS.163`, and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the Surface domain (`04-capabilities/02-support/05-surface/`) — standards, interaction, the surface categories with their app page kinds and site page and container kinds, the task and flow patterns, layout and panel — rules `RULE.SUPPORT.APPS.146`, `RULE.SUPPORT.APPS.147`, `RULE.SUPPORT.APPS.151` and `RULE.SUPPORT.APPS.163`, and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 The unit, its states and its tokens are `ui.md`'s.
 The question it holds: *can this person finish what they came to do, and do they know where the task stands at each moment?*

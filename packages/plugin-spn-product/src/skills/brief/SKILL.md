@@ -7,7 +7,7 @@ description: Ideate stage - research a partner's industry lens by lens from name
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/02-purpose/",
@@ -36,13 +36,15 @@ description: Ideate stage - research a partner's industry lens by lens from name
 5. **Write it once, in the partner's purpose part:** the industry, its people and buyers, its workflows and words, its data and exchange standards, its rules and its usual systems. **Each fact names its source and the date it was read** (`RULE.SUPPORT.PRODUCT.028` · MUST · skill:spn-product/brief).
 6. **Refresh, never rewrite.** When a part is stale, refresh the part your lens owns, keep the older source beside the newer one where they differ, and say what moved.
 
+**A partner's own lists map to CUSTOM record types.** When the brief names the lists the partner keeps for itself (suppliers, assets, members), record each as a candidate CUSTOM record type, beside the standard workflows that become journeys; `shape` places it by the SYSTEM or CUSTOM rule (`refs/support/data/records.md`, spn-apps) and never makes a module of it.
+
 ## What the parts must hold
 
 - **A title, a description and a statement for the org and each product, in the owners' words** (`RULE.SUPPORT.PRODUCT.004` · MUST · skill:spn-product/brief). Propose; never replace what the partner chose.
 - **A vision, the goals it hopes to reach and the outcomes a person would notice** (`RULE.SUPPORT.PRODUCT.005` · MUST · skill:spn-product/brief).
 - **Brand, legal and contact facts read from the org's node in the estate, never retyped** (`RULE.SUPPORT.PRODUCT.006` · MUST · skill:spn-product/brief).
 - **The industry, each audience and the job each comes to do** (`RULE.SUPPORT.PRODUCT.007` · MUST · skill:spn-product/brief), and **the deciders seated per function in the organization model, by GitHub login** (`RULE.SUPPORT.PRODUCT.008` · MUST · skill:spn-product/brief).
-- **A goal that is a bet naming its measures, their direction and a wrong-if, with a target where a number is held** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief), the measure by the word `refs/support/analytics/measures.md` gives it (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief), in words a leader would use (`RULE.SUPPORT.PRODUCT.022` · GUIDE).
+- **A goal that names its measures, their direction and a wrong-if, with a target where a number is held** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief), the measure by the word `refs/support/analytics/measures.md` gives it (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief), in words a leader would use (`RULE.SUPPORT.PRODUCT.022` · GUIDE).
 
 ## Never
 
@@ -61,6 +63,6 @@ description: Ideate stage - research a partner's industry lens by lens from name
 - **The brand, legal and contact facts of an org and a product are held once, in the org's node in the estate, and a page reads them.** (`RULE.SUPPORT.PRODUCT.006` · MUST · skill:spn-product/brief)
 - **A product names its industry, each audience it serves, and the job each audience comes to do.** (`RULE.SUPPORT.PRODUCT.007` · MUST · skill:spn-product/brief)
 - **Deciders are read as [RULE.DEVEX.TEAM.008](../../../../02-constructs/01-devex/02-team/02-roles.md) says: the workspace repository's organization model seats them, each by GitHub login, on the function each area belongs to, found by climbing the function tree toward LEADERSHIP.** (`RULE.SUPPORT.PRODUCT.008` · MUST · skill:spn-product/brief)
-- **A goal is a bet that names the measures that read it, which way each is better, and the reading that proves it wrong; it holds a target where a number is held.** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief)
+- **A goal is what a product aims for in a period, judged by its KPIs with their direction, a target where a number is held, and a wrong-if reading.** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief)
 - **A goal refers to a measure by the word and definition Support › Analytics › Measures gives it, and does not define one itself; a target lives in Goals, and never inside a measure's definition.** (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief)
 - **An industry fact on a page cites a research source by name and the date it was read.** (`RULE.SUPPORT.PRODUCT.028` · MUST · skill:spn-product/brief)
