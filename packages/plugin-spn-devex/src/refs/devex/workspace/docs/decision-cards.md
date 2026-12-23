@@ -4,7 +4,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "The approach document — a workstream's, never a repository's",
-      "seen": "b2da74ec"
+      "seen": "651544e9"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -136,7 +136,7 @@ workspace, a workstream that changes the agent may raise one, because there the 
 
 **The parts come in that order** (`RULE.DEVEX.WORKSPACE.242` · MUST · check:doc-check): the number and summary, Why, What,
 Views, Options, the recommendation, and the preview. Every page already runs Why, What, Plan, How, so a card
-that opens with Why reads as the page around it does. The views come before the options, so the
+that opens with Why reads as the page around it does. On the page, *Plan*, *How* and *Deferred* are drawn from the records and never rewritten when a part moves, and no stamp is kept on a *Plan* row (`RULE.DEVEX.WORKSPACE.698`); only *Why* and *What* are the agent's to keep true. The views come before the options, so the
 developer knows what each role saw before weighing the choices.
 
 **A card or a suggestion put in chat follows the same order and the same shortness.** In an ordinary

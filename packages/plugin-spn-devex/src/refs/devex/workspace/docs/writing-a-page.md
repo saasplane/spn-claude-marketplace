@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "27bff256"
+      "seen": "5d327c63"
     }
   ]
 }
@@ -24,7 +24,8 @@
    | a workstream's approach page | `approach-template.html` | `workstream open` | the workstream's folder, `approach.html` |
    | an arc's page | `arc-template.html` | `docs page new arc`, or the arc's own write | `notes/<arc>/preview.html` |
    | the index of artifacts, or of an arc's samples | `index-template.html` | `docs index write` | the pocket's `index.html`, or `samples/index.html` |
-   | a surface page | `surface-page-template.html` | `docs page new surface-page` | `notes/<arc>/samples/` or the pocket's `surface/` |
+   | a surface page, for review | `surface-page-template.html` | `docs page new surface-page` | `notes/<arc>/samples/` or the pocket's `surface/` |
+   | a page of a Surface site | `refs/devex/workspace/docs/templates/artifacts/surface/`: `home-template.md`, `language-template.md`, `unit-template.md`, `screen-template.md`, `module-template.md`, `app-template.md`, `flow-template.md` | `spnutils repo artifacts add <site> --page <path> --kind SURFACE_UNIT` (or `SURFACE_SCREEN`, `SURFACE_LANGUAGE`, `SURFACE_MODULE`, `SURFACE_APP`, `SURFACE_FLOW`, `SURFACE_HOME`) | `content/surface/`: `home.md`, `language/`, `modules/<code>/`, `apps/<package>/` |
    | a construct, overview, guide, Concept page or report page | its own template | `docs page write <seat>` from a seat | the pocket's `docs/` or `reports/` folder |
    | `CONCEPT.md` | `refs/devex/workspace/docs/templates/docs/concept/concept-template.md` | copy the template to the repository root; the `ideate` skill's Outline says what Domains holds for the node's kind | the repository root |
    | a domain README | `refs/devex/workspace/docs/templates/docs/readmes/domain-readme-template.md` | copy the template; one section for each chapter | `docs/<seat>/<NN-domain>/README.md` |
@@ -39,8 +40,8 @@
    | a help article | `refs/devex/workspace/docs/templates/artifacts/help/article-template.md` | `spnutils repo artifacts add <site> --page <path> --kind HELP_TOPIC` | `content/<help>/pages/<category>/<article>.md` |
    | a docs page of a site | `refs/devex/workspace/docs/templates/artifacts/docs/overview-template.md` | `spnutils repo artifacts add <site> --page <path> --kind DOCS_TOPIC --template overview` | `content/<docs>/pages/` |
    | a report page | `refs/devex/workspace/docs/templates/artifacts/reports/report-template.md` or `dashboard-template.md` | `spnutils repo artifacts add <site> --page <path> --kind REPORTS_REPORT` (or `REPORTS_DASHBOARD`) | `content/reports/pages/`, or `docs/05-reports/` |
-   | a workstream's approach page, as a source page | `refs/devex/workspace/docs/templates/artifacts/workstreams/workstream-template.md` | `spnutils repo artifacts add <site> --page <path> --kind WORKSTREAMS_WORKSTREAM` | `workstreams/<NNN-subject>/approach.md` |
-   | an arc page, as a source page | `refs/devex/workspace/docs/templates/artifacts/workstreams/arc-template.md` | `spnutils repo artifacts add <site> --page <path> --kind WORKSTREAMS_ARC` | `workstreams/<NNN-subject>/arcs/<arc>/arc.md` |
+   | a workstream's approach page, as a source page | `refs/devex/workspace/docs/templates/artifacts/workstreams/workstream-template.md`: it writes only **Why** and **What**, a heading for each domain, and the site draws the head, **How**, **Deferred**, **Plan** and **Questions** from the records | `spnutils repo artifacts add <site> --page <path> --kind WORKSTREAMS_WORKSTREAM` | `workstreams/<NNN-subject>/approach.md` |
+   | a part's page, as a source page | `refs/devex/workspace/docs/templates/artifacts/workstreams/arc-ideate-template.md`, `arc-build-template.md` or `arc-follow-ups-template.md`, by the part's type: a build part writes **Today** and **Proposed**, a follow-ups part writes **Outcome** at close, and an ideate part writes nothing | `spnutils repo artifacts add <site> --page <path> --kind WORKSTREAMS_ARC` | `workstreams/<NNN-subject>/arcs/<arc>/arc.md` |
    | an arc's plan | `refs/devex/workspace/docs/templates/workstream/plan-template.md` | copy the template at the go, keeping only the sections the arc needs | `notes/<arc>/plan.md` |
    | a handover | `refs/devex/workspace/docs/templates/workstream/handover-template.md` | copy the template into the reply and the arc's log | the arc's log, and the reply |
    | an order | `refs/devex/workspace/docs/templates/workstream/order-template.md` | `spn-devex workstream go write`, which writes the front matter | `notes/<arc>/orders/<part>.md` |
@@ -61,7 +62,7 @@
 
 ## A docs site is drawn, never written
 
-A repository's docs site is drawn from its `docs/` by one map, so you write the seat file and never the site page. `doc-sets.md` § *The docs site* holds the map from each seat file to its page and its menu, and § *The sites by kind* says which sites each kind of repository builds. A page you write by hand goes in the folder set that kind allows: `public/` holds `docs/`, `guides/`, `changelog/` and `surface/`, and `private/` holds `reports/` and `workstreams/`, each only where the repository's kind builds that site. An overview is written for somebody new, and it explains each house word where the page first uses it.
+A repository's docs site is drawn from its `docs/` by one map, so you write the seat file and never the site page. `doc-sets.md` § *The docs site* holds the map from each seat file to its page and its menu, and § *The sites by kind* says which sites each kind of repository builds. A page you write by hand goes in the folder set that kind allows: `public/` holds `docs/`, `guides/`, `changelog/` and `surface/`, and `private/` holds `reports/` and `workstreams/`, each only where the repository's kind builds that site. A Surface site's pages are written by the agent and kept true, never built by a generator; each is one of four kinds, HOME, LANGUAGE, TOPIC or CUSTOM, a LANGUAGE page is drawn from the language file and never typed, and a unit, a screen or a design not built yet is drawn by `::surface-unit`, `::surface-screen` or `::surface-tree` on the repository's dataset (`RULE.DEVEX.WORKSPACE.652`, `RULE.DEVEX.WORKSPACE.688`, `RULE.DEVEX.WORKSPACE.690`). A workstream's page is Markdown in three zones, and its heading is a noun of one or two words, never a sentence (`RULE.DEVEX.WORKSPACE.694`, `RULE.DEVEX.WORKSPACE.695`). A workspace's docs site also holds a Compass, a page of the kind `COMPASS` whose file holds only its head and whose rows the site's build fills from what the estate and the repositories declare (`RULE.DEVEX.WORKSPACE.683`, `RULE.DEVEX.WORKSPACE.685`). An overview is written for somebody new, and it explains each house word where the page first uses it.
 
 ## While the tools change
 
