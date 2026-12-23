@@ -101,7 +101,7 @@ This repository is both the source and the marketplace, so publishing it is push
 }
 ```
 
-The version in `plugin.json` cannot find a stale copy on its own, because it names what is published and does not move while you edit. So `spnutils` compares the installed copy against this checkout file by file and reinstalls whatever differs. The tasks you perform are written up as guides: [installing the plugins](../../content/guides/pages/set-up/01-install-the-plugins.md) and [running the suites](../../content/guides/pages/prove/02-run-the-hooks-tests.md).
+The version in `plugin.json` cannot find a stale copy on its own, because it names what is published and does not move while you edit. So `spnutils` compares the installed copy against this checkout file by file and reinstalls whatever differs. The tasks you perform are written up as guides: [installing the plugins](../../data/datasets/foundation-guides/records/guide-task/01-install-the-plugins/body.md) and [running the suites](../../data/datasets/foundation-guides/records/guide-task/02-run-the-hooks-tests/body.md).
 
 ## Proved
 
