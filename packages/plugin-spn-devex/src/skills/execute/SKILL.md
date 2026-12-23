@@ -11,7 +11,7 @@ description: Carry out a go. Use the moment the developer gives the go on one ar
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "seen": "121b1070"
+      "seen": "01a7c49d"
     }
   ]
 }
@@ -22,7 +22,7 @@ description: Carry out a go. Use the moment the developer gives the go on one ar
 
 1. The scope: every arc the go covers is DECIDED and its sheet reads whole (`workstream sheet check`). The go refuses an entry that is incomplete, a change with no patch or a step with no command or no proof, in every hand-written file, the book, config, migrations, contract, server, web and tests included, and no warning stands in place of the refusal; a change marked judged still carries its patch (`RULE.DEVEX.WORKSPACE.502` · MUST · check:split-plan).
 2. Drift: `workstream state check --facts`, and `sheet edit` for each entry whose fact moved.
-3. The plan: before a go, the lead runs `go propose` and puts the scope to the developer; then `workstream go write <lead> --scope …`, and `go show` to read it. The plan is derived from the workspace map, rebuilt from the repositories' files on every plan, and from the passes each repository's world declares, which the plugin that serves that world supplies (`RULE.DEVEX.WORKSPACE.508` · MUST · skill:spn-devex/execute) (`RULE.DEVEX.WORKSPACE.509` · MUST · skill:spn-devex/execute). A workstream written from a layout, such as a partner's foundation, is refused the go while any section is Pending or cites a decision newer than itself: run `workstream layout check <NNN>` first, and `go write` refuses the same way (`RULE.DEVEX.WORKSPACE.542` · MUST · skill:spn-devex/execute).
+3. The plan: before a go, the lead runs `go propose` and puts the scope to the developer; then `workstream go write <lead> --scope …`, and `go show` to read it. The plan is derived from the workspace map, rebuilt from the repositories' files on every plan, and from the passes each repository's world declares, which the plugin that serves that world supplies (`RULE.DEVEX.WORKSPACE.508` · MUST · skill:spn-devex/execute) (`RULE.DEVEX.WORKSPACE.509` · MUST · skill:spn-devex/execute). Every world declares its passes, and an empty list is a finding, because the one proving command has nothing to conduct there. A workstream written from a layout, such as a partner's foundation, is refused the go while any section is Pending or cites a decision newer than itself: run `workstream layout check <NNN>` first, and `go write` refuses the same way (`RULE.DEVEX.WORKSPACE.542` · MUST · skill:spn-devex/execute).
 4. Baselines: `go start` each repository's baseline, its whole suite on the base, once, and record what already fails.
 5. The parts: launch each part's brief, a pass at a time; fold each report with `report write`.
    Run the parts three or four at a time, each on a Sonnet helper. Review, and the developer, stay with the main agent.
@@ -35,7 +35,8 @@ description: Carry out a go. Use the moment the developer gives the go on one ar
    A change from the developer mid-run: let what is running finish, `go check` to hold the parts it
    touches, update their entries and the preview and show it, then `go write` again before they run.
    A change that rewrites the approach page's What decides its figure in the same pass (`RULE.DEVEX.WORKSPACE.497` · MUST · check:doc-check): a figure, or the one `<!-- no figure: … -->` line.
-6. Full runs: `go start` each repository's full run, once, with the runner's reuse on, so only what changed runs; every tier runs once, here, and every code row lands on it. A red case is fixed and rerun on only what its fix reaches.
+6. Full runs: `go start` each repository's full run, once; every tier is whole here, and every code row lands on it. A whole tier is a state and no run is made to reach it (`RULE.DEVEX.WORKSPACE.245` · MUST · skill:spn-devex/execute): prove through `spnutils repo prove`, which runs only the files whose key has no verdict, reuses the rest and keeps a verdict for each file that passes. A red case is fixed and rerun on only what its fix reaches, with `--node` and `--tier`.
+   `spnutils repo prove --plan` says what would run before anything does, and `--cold` runs every owed file and compares, before a release whose last cold run is older than its base. `spnutils repo prove show <commit>` says what is proven at a commit and by whom; `spnutils repo prove push` pushes your own team-notes ref, which is your act and nobody else's; `spnutils repo prove seed --from <run>` seeds verdicts from a clean run already made. Your own machine's verdict counts at the push gate and at your own release; a teammate's counts at the push gate only; the cloud runner's counts everywhere. Verdicts live in the machine's cache, the team's notes and the cloud's store, and a release counts only the first and the last.
    A code or proof row that names `provedBy` runs no tiers here: `go write` lists it as waiting on that arc, and it lands on that arc's proof run. A repository whose open code rows all name a later arc is released on its code alone, ahead of that proof, which the named arc's proof run supplies before the workstream closes.
    The fix pass reads each failure against its entry's trace and reruns only what the fix reaches.
 7. Generated files, then the release chain, in the order the workspace map gives and the sheets set.
@@ -55,6 +56,7 @@ A helper told to write a page writes it by [`refs/devex/workspace/docs/writing-a
 - **The moment the developer gives the go on one arc or several, the `execute` skill carries it out, so the plan is never left to memory** (`RULE.DEVEX.AGENT.158` · MUST · skill:spn-devex/execute)
 - **Ideating owes nothing, and once it stops, any edit runs against a step that already exists** (`RULE.DEVEX.WORKSPACE.065` · MUST · skill:spn-devex/execute)
 - **Every order states three things, in its own words** (`RULE.DEVEX.WORKSPACE.226` · MUST · skill:spn-devex/execute)
+- **A whole tier is a state, and no run is made to reach it** (`RULE.DEVEX.WORKSPACE.245` · MUST · skill:spn-devex/execute)
 - **What a change owes the documents is set by its kind, and the agent reads the kind before it writes a line of the book** (`RULE.DEVEX.WORKSPACE.306` · MUST · skill:spn-devex/execute)
 - **Before a pull request, each entry that changes behaviour has its book line read against the landed code, and the verdict goes in the tiers pass's report** (`RULE.DEVEX.WORKSPACE.330` · MUST · skill:spn-devex/execute)
 - **Each arc reports what its orders cost and how many rows were rework, split into what ideation missed and what a later answer of yours asked for** (`RULE.DEVEX.WORKSPACE.331` · MUST · skill:spn-devex/execute)
@@ -93,3 +95,5 @@ A helper told to write a page writes it by [`refs/devex/workspace/docs/writing-a
 - **Work stays tagged, and a missing tag is refused where it would be lost** (`RULE.DEVEX.WORKSPACE.675` · MUST · skill:spn-devex/execute)
 - **A decided card names the line of the docs that took it, and the close gate refuses a decided item with none** (`RULE.DEVEX.WORKSPACE.676` · MUST · skill:spn-devex/execute)
 - **A reader's document says what is built and what is planned, and never names a workstream, its number or an arc** (`RULE.DEVEX.WORKSPACE.677` · MUST · skill:spn-devex/execute)
+- **While work is under way, the agent runs the files of what it touched, and no whole tier** (`RULE.DEVEX.WORKSPACE.712` · MUST · skill:spn-devex/execute)
+- **An arc's `PROOF` row is the one place inside an arc where the whole tiers are asked for** (`RULE.DEVEX.WORKSPACE.714` · MUST · skill:spn-devex/execute)

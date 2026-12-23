@@ -33,6 +33,12 @@ for (const command of ["git add -A", "git add .", "git add --all", "git add -A &
   ok("a stash is refused", kind(checkCommitByPath(bash("git stash"))) === "deny");
   ok("a push inside .spndevex is refused", kind(checkCommitByPath(bash("git push", "/opt/work/saasplane/code/.spndevex"))) === "deny");
   ok("a remote added to .spndevex is refused", kind(checkCommitByPath(bash("git -C .spndevex remote add origin x"))) === "deny");
+  // The folder a command runs in decides, never the folder the session started in: a helper started from the workstream notes pushes from a repository worktree.
+  const NOTES = "/opt/work/saasplane/code/.spndevex/workstreams/open/042-restructure/notes/N031";
+  ok("a push after a cd into a repository, from a session started in .spndevex, passes", kind(checkCommitByPath(bash("cd /opt/work/saasplane/code/spn-claude-marketplace && git push", NOTES))) === "silent");
+  ok("a push with git -C on a repository, from a session started in .spndevex, passes", kind(checkCommitByPath(bash("git -C /opt/work/saasplane/code/spn-claude-marketplace push origin x", NOTES))) === "silent");
+  ok("a push after a cd into .spndevex is refused", kind(checkCommitByPath(bash("cd /opt/work/saasplane/code/.spndevex && git push", "/opt/work/saasplane/code/spn-claude-marketplace"))) === "deny");
+  ok("a push with no cd, from a session started in the notes, is refused", kind(checkCommitByPath(bash("git push", NOTES))) === "deny");
 }
 
 console.log("\n=== commands it leaves alone");

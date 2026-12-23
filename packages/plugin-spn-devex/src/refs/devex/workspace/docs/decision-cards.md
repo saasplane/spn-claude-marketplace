@@ -138,7 +138,7 @@ workspace, a workstream that changes the agent may raise one, because there the 
 
 **The parts come in that order** (`RULE.DEVEX.WORKSPACE.242` · MUST · check:doc-check): the number and summary, Why, What,
 Views, Options, the recommendation, and the preview. Every page already runs Why, What, Plan, How, so a card
-that opens with Why reads as the page around it does. On the page, *Plan*, *How* and *Deferred* are drawn from the records and never rewritten when a part moves, and no stamp is kept on a *Plan* row (`RULE.DEVEX.WORKSPACE.698`); only *Why* and *What* are the agent's to keep true. The views come before the options, so the
+that opens with Why reads as the page around it does. On the page, *Plan*, *How* and *Deferred* are drawn from the records and never rewritten when a part moves, and no stamp is kept on a *Plan* row (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check); only *Why* and *What* are the agent's to keep true. The views come before the options, so the
 developer knows what each role saw before weighing the choices.
 
 **A card or a suggestion put in chat follows the same order and the same shortness.** In an ordinary

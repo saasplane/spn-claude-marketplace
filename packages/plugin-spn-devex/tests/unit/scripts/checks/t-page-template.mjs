@@ -117,12 +117,13 @@ const cardsConcept = "```cards\nA | one | docs/a.md\n```";
 const fm = measure(cardsConcept.split("\n"));
 ok("a fenced cards block is counted as a cards block and as code", fm.kinds.has("cards") && fm.kinds.has("code"), JSON.stringify([...fm.kinds]));
 
-console.log("\n=== family: a report page of the workspace");
+console.log("\n=== family: a report page of the workspace is a data page, with no template");
 const reportPath = put("docs/05-reports/03-repos/x/coverage.md", "");
 const reportHead = '<!-- spn:page\n{ "mtype": "REPORT", "reportType": "COVERAGE", "repo": "x", "title": "Coverage", "name": "Coverage report" }\n-->\n\n# Coverage: x\n\n';
 const fitReport = reportHead + "## Summary\n\nA verdict.\n\n### Top gaps\n\n1. one\n\n## Findings\n\n### Repository\n\n| Name | Written |\n| --- | --- |\n| x | 1 |\n\n## Measured\n\n### Scope\n\nRead.\n\n### Measure again\n\nRun it.\n\n### Not looked at\n\n- y\n\n## Recommendations\n\n### Agent closes\n\nNone.\n\n### Closes and flags\n\nNone.\n\n### Needs you\n\nNone.\n";
 ok("a report with its five parts has no finding", said(reportPath, fitReport).length === 0, said(reportPath, fitReport).join("\n"));
-ok("a report with no Recommendations is told so", said(reportPath, fitReport.replace(/## Recommendations[\s\S]*$/, "")).some((m) => m.includes('no "Recommendations"')));
+// A report is a data page of the Insights site: drawn from records, with no Markdown and no template to check (RULE.DEVEX.WORKSPACE.719, .720).
+ok("a report page has no template, so a report with no Recommendations is told nothing", said(reportPath, fitReport.replace(/## Recommendations[\s\S]*$/, "")).length === 0);
 
 console.log("\n=== variants: a template's sections, then the set its head's field picks");
 const sec = (heading) => ({ heading, required: true });

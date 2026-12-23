@@ -67,12 +67,20 @@ function targetsOf(args: string): string[] {
   return out;
 }
 
+/** Whether `spnutils repo prove` with these words runs test files: `--plan`, `show`, `push`, `prune`, `seed` and a help ask run none. */
+function provesFiles(args: string): boolean {
+  const words = args.split(/\s+/).filter(Boolean);
+  if (words.some((word) => word === "--plan" || word === "--help" || word === "-h")) return false;
+  return !["show", "push", "prune", "seed"].includes(words[0] ?? "");
+}
+
 /**
  * Whether one program a command ran is a test run: `spnutils apps test`, `spnutils infra test`,
- * `nx test`, `nx run-many` with `test` among its targets, or one of `TEST_RUNNERS`.
+ * `spnutils repo prove` where it runs files, `nx test`, `nx run-many` with `test` among its targets, or one of `TEST_RUNNERS`.
  */
 export function isTestCommand(found: Reading): boolean {
   if (isRunnerRun(found)) return true;
+  if (found.script === "spnutils" && found.group === "repo" && found.action === "prove") return provesFiles(found.args ?? "");
   if (found.script === "spnutils") return (found.group === "apps" || found.group === "infra") && found.action === "test";
   if (found.script !== "nx" || !found.action) return false;
   if (found.action === "run-many") return targetsOf(found.args ?? "").some(isTestTarget);
@@ -88,6 +96,8 @@ const WHOLE_RUNNERS = ["run.mjs", "test-all.mjs"];
  */
 export function isWholeSuite(found: Reading): boolean {
   if (!isTestCommand(found)) return false;
+  // `repo prove` runs the files that lack a verdict for their key and is no whole suite: it is how a change is proven (RULE.DEVEX.WORKSPACE.245).
+  if (found.script === "spnutils" && found.group === "repo") return false;
   if (WHOLE_RUNNERS.includes(found.script)) return true;
   const words = [found.action, ...(found.args ?? "").split(/\s+/)].filter((word): word is string => Boolean(word));
   // A command's help runs nothing.

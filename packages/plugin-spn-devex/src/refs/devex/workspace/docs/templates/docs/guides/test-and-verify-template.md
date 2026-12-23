@@ -104,7 +104,7 @@ for k in <KEY_ONE> <KEY_TWO>; do [[ -n ${(P)k} ]] && echo "$k set" || echo "$k M
 
 ## Step N — Stop the servers and record what the run proved
 
-<The last step. What to stop, and how. Then say that each run left a file named for the run in its project's tests/.output/<tier>/runs/ folder, and that when you ask, the agent stamps the behaviour rows from the run you name and replaces the tests report from those rows.>
+<The last step. What to stop, and how. Then say that each run left a file named for the run in its project's tests/.output/<tier>/runs/ folder, and that when you ask, the agent stamps the behaviour rows from the run you name and refreshes the Progress report from those rows.>
 
 ## Clean reset and verify
 

@@ -504,6 +504,124 @@ console.log("\n=== a push of a TypeScript node also waits for the repository's o
   ok("[MKT.HOOKS.82] a node of a repository that is not TypeScript is not checked", verdictOf(checkPushTiers(push(other))) === "silent" && calls(other).length === 0, denial(checkPushTiers(push(other))));
 }
 
+console.log("\n=== the push gate asks `spnutils repo prove --plan` where the repository's world has it");
+{
+  // A stand-in `spnutils` first on the PATH: it logs the call it got, and prints the table or the failure a case set.
+  const bin = join(BASE, "fake-bin");
+  mkdirSync(bin, { recursive: true });
+  writeFileSync(join(bin, "spnutils"), [
+    "#!/bin/sh",
+    'echo "$PWD|$*" >> "$FAKE_PROVE_LOG"',
+    'if [ -n "$FAKE_PROVE_STDERR" ]; then echo "$FAKE_PROVE_STDERR" >&2; exit "${FAKE_PROVE_EXIT:-1}"; fi',
+    'cat "$FAKE_PROVE_TABLE"',
+    "exit 0",
+    "",
+  ].join("\n"), { mode: 0o755 });
+  const prettier = "#!/bin/sh\nexit 0\n";
+  process.env.PATH = `${bin}:${process.env.PATH}`;
+
+  const HEAD = ["package      tier       would                                      ran  reused  time  note",
+    "-----------  ---------  -----------------------------------------  ---  ------  ----  ----"];
+  const table = (...rows) => ["· plan prove-20261223T070959 against origin/develop", ...HEAD, ...rows].join("\n") + "\n";
+  const row = (pkg, tier, would, ran, reused) => `${pkg.padEnd(11)}  ${tier.padEnd(9)}  ${would.padEnd(41)}  ${String(ran).padEnd(3)}  ${String(reused).padEnd(6)}  —`;
+
+  /** A TypeScript repository whose one node owes unit and component, a source change committed after the base. */
+  function proveRepo(name, { change = true } = {}) {
+    const repo = repository(name, {
+      "sprepo.json": JSON.stringify({ type: "APPS", name: "R", config: { mtype: "APPS", stack: "TS" } }),
+      "pkg/spkind.json": JSON.stringify({ kind: "SUPPORT_WEB", name: "Pkg", config: { mtype: "SUPPORT_WEB" } }),
+      "pkg/package.json": JSON.stringify({ name: "pkg", private: true }),
+      "pkg/src/a.ts": "export const a = 1;\n",
+      "pkg/tests/unit/a.spec.ts": "it('a', () => {});\n",
+      "pkg/README.md": "# pkg\n",
+    });
+    mkdirSync(join(repo, "node_modules", ".bin"), { recursive: true });
+    writeFileSync(join(repo, "node_modules", ".bin", "prettier"), prettier, { mode: 0o755 });
+    if (change) stageSource(repo);
+    return repo;
+  }
+  /** Sets what the stand-in prints for the next call, and where it logs. */
+  function plan(repo, text, failure = null) {
+    writeFileSync(join(repo, "plan.txt"), text, "utf8");
+    process.env.FAKE_PROVE_TABLE = join(repo, "plan.txt");
+    process.env.FAKE_PROVE_LOG = join(repo, "prove.log");
+    if (failure) { process.env.FAKE_PROVE_STDERR = failure.stderr; process.env.FAKE_PROVE_EXIT = String(failure.exit ?? 1); }
+    else { delete process.env.FAKE_PROVE_STDERR; delete process.env.FAKE_PROVE_EXIT; }
+  }
+  const asked = (repo) => { try { return readFileSync(join(repo, "prove.log"), "utf8").trim().split("\n"); } catch { return []; } };
+
+  const clean = proveRepo("prove-clean");
+  plan(clean, table(row("pkg", "unit", "reused (unchanged inputs)", 0, 6), row("pkg", "component", "not affected", 0, 0), row("pkg", "journey", "skipped (it holds no journey test file)", 0, 0)));
+  const passed = checkPushTiers(push(clean));
+  ok("[MKT.HOOKS.93] a push passes when the plan reports nothing to run, with no run file and no stamp in the node", passed === null, JSON.stringify(passed));
+  const calls = asked(clean);
+  ok("[MKT.HOOKS.93] the gate asked `repo prove --plan` against the base the push is measured from, from the repository's top",
+    calls.length === 1 && realpathSync(calls[0].split("|")[0]) === clean && calls[0].split("|")[1] === "repo prove --plan --base origin/develop", JSON.stringify(calls));
+
+  const owing = proveRepo("prove-owing");
+  leaveRun(owing, "pkg", "unit", { content: indexHash(owing, "pkg") });
+  leaveRun(owing, "pkg", "component", { content: indexHash(owing, "pkg") });
+  plan(owing, table(row("pkg", "unit", "run", 6, 0), row("pkg", "component", "reused (unchanged inputs)", 0, 2)));
+  const refused = checkPushTiers(push(owing));
+  ok("[MKT.HOOKS.93] a push is refused when the plan reports files to run, whatever whole run the node holds", verdictOf(refused) === "deny", JSON.stringify(refused));
+  ok("[MKT.HOOKS.93] the refusal names each package and tier with its file count, and not a tier that has a verdict",
+    denial(refused).includes("`pkg`, unit: 6 files") && !denial(refused).includes("component"), denial(refused));
+  ok("[MKT.HOOKS.93] it names the command that proves them, and no stamp or whole-run command",
+    denial(refused).includes("spnutils repo prove --base origin/develop") && !denial(refused).includes("apps test") && !denial(refused).includes("stamp"), denial(refused));
+
+  const narrowAsk = proveRepo("prove-narrow");
+  plan(narrowAsk, table(row("pkg", "component", "run", 1, 0)));
+  ok("[MKT.HOOKS.93] a single file reads in the singular", denial(checkPushTiers(push(narrowAsk))).includes("`pkg`, component: 1 file would run"), denial(checkPushTiers(push(narrowAsk))));
+
+  // Until the speed work keys every file, the gate asks for the tiers of what the push ships, not every node the plan reaches (the developer, 12-23).
+  const reach = proveRepo("prove-reach");
+  plan(reach, table(row("pkg", "unit", "reused (unchanged inputs)", 0, 6), row("other", "unit", "run", 3, 0), row("pkg", "journey", "run", 2, 0)));
+  const reachPass = checkPushTiers(push(reach));
+  ok("[MKT.HOOKS.93] a package the plan reaches that the push does not change, and a tier the push does not touch, are not asked for", reachPass === null, JSON.stringify(reachPass));
+  const shipped = proveRepo("prove-shipped");
+  plan(shipped, table(row("other", "unit", "run", 3, 0), row("pkg", "unit", "run", 4, 0)));
+  ok("[MKT.HOOKS.93] the changed package's own tier is still asked for, and only it", denial(checkPushTiers(push(shipped))).includes("`pkg`, unit: 4 files") && !denial(checkPushTiers(push(shipped))).includes("`other`"), denial(checkPushTiers(push(shipped))));
+
+  const docs = proveRepo("prove-docs", { change: false });
+  write(docs, { "pkg/README.md": "# pkg\n\nmore\n" });
+  land(docs, "pkg/README.md");
+  plan(docs, table(row("pkg", "unit", "run", 6, 0)));
+  ok("[MKT.HOOKS.93] a push that touches no tier does not ask the plan at all", checkPushTiers(push(docs)) === null && asked(docs).length === 0, JSON.stringify(asked(docs)));
+
+  const old = proveRepo("prove-old");
+  plan(old, "", { stderr: "error: unknown command 'prove'", exit: 1 });
+  const fell = checkPushTiers(push(old));
+  ok("[MKT.HOOKS.94] where the installed spnutils has no `repo prove`, today's check stands and the refusal says so",
+    verdictOf(fell) === "deny" && denial(fell).includes("spnutils apps test unit commit-unit pkg") && denial(fell).includes("no `repo prove` yet"), denial(fell));
+
+  const oldGreen = proveRepo("prove-old-green");
+  leaveRun(oldGreen, "pkg", "unit", { content: indexHash(oldGreen, "pkg") });
+  leaveRun(oldGreen, "pkg", "component", { content: indexHash(oldGreen, "pkg") });
+  plan(oldGreen, "", { stderr: "error: unknown command 'prove'", exit: 1 });
+  const oldPassed = checkPushTiers(push(oldGreen));
+  ok("[MKT.HOOKS.94] and a whole, green stamped run still passes there, with a note that says why the older check read it",
+    verdictOf(oldPassed) === "note" && oldPassed.note.includes("no `repo prove` yet"), JSON.stringify(oldPassed));
+
+  const broke = proveRepo("prove-broke");
+  plan(broke, "", { stderr: "error: git notes could not be fetched", exit: 1 });
+  const unsure = checkPushTiers(push(broke));
+  ok("[MKT.HOOKS.94] a plan that fails for another reason allows the push and says it could not ask",
+    verdictOf(unsure) === "note" && unsure.note.includes("could not ask `spnutils repo prove --plan`"), JSON.stringify(unsure));
+
+  const infra = repository("prove-infra", {
+    "sprepo.json": JSON.stringify({ type: "INFRA", name: "I", config: { mtype: "INFRA", stack: "TS" } }),
+    "node/spinfrapkg.json": JSON.stringify({ name: "node" }),
+    "node/src/spestate.json": JSON.stringify({ type: "SUPPORT" }),
+    "node/src/a.json": "{}\n",
+  });
+  write(infra, { "node/src/a.json": '{"a":1}\n' });
+  land(infra, "node/src/a.json");
+  plan(infra, table());
+  const infraRefused = checkPushTiers(push(infra));
+  ok("[MKT.HOOKS.94] an estate node keeps today's check, because its world has no `repo prove` yet",
+    verdictOf(infraRefused) === "deny" && denial(infraRefused).includes("spnutils infra test commit node") && asked(infra).length === 0, denial(infraRefused));
+}
+
 console.log("\n=== the fast path");
 ok("[MKT.HOOKS.63] a `git push`, with options or after a `cd`, applies", applies("", "git push origin HEAD") && applies("", "cd spn-x && git -C spn-x push -u origin feat/x"));
 ok("[MKT.HOOKS.63] a command that only names the word, and a `git commit`, do not", !applies("", "echo push") && !applies("", "git commit -m x") && !applies("", "ls"));

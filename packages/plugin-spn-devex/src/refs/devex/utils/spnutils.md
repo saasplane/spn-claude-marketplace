@@ -3,16 +3,16 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-      "seen": "917a307c"
+      "seen": "948c3ab1"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "f8ed775a"
+      "seen": "31ae3ebc"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "section": "`infra` — the estate",
-      "seen": "f64c3cdd"
+      "seen": "e0c2dcdc"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -198,6 +198,24 @@ reference date is written by editing the file, then `check`; `asset list|add|upd
 and where they came from, an asset's id never changing. Nothing is deleted. `check [dataset]` reports everything the seam refuses,
 hand edits included, and writes a clean dataset's files back in their fixed form.
 
+## `repo prove` — the one proving command
+
+**`repo prove` is the one proving command of every world, and it conducts what exists and keeps no result of its own** (`RULE.DEVEX.UTILS.542` · MUST · skill:spn-devex/test). It reads the packages and the owed tiers from the repository's own manifests, asks the stack's toolchain its four questions, and calls `apps test`, `infra test`, the plugin suites and the book, dataset and artifacts checks for the files that lack a verdict. It replaces every hand-written run script. Its flags, its four report words and its run-file format are a published surface.
+
+```text
+spnutils repo prove [--base <ref>] [--tier <tier>] [--node <package>] [--id <behaviour>] [--suite <file>] [-t <case>] [--plan] [--report] [--cold] [--runner --env <environment>]
+spnutils repo prove show <commit> [--cloud]   what is proven at a commit, by whom, and any open key fault
+spnutils repo prove push [--remote <name>] writes this machine's results for HEAD into your own note and pushes your own notes ref, and no other, to the remote (origin when none is named); pushing notes is your act, nothing else does it
+spnutils repo prove seed --from <run>    seeds verdicts from a clean run already made
+spnutils repo prove prune                drops notes that nothing can reach any more
+```
+
+`--tier`, `--node`, `--id` and `--suite` each pick whole files, so a file that passed counts later; `-t` filters by case, proves no file and writes no verdict. `--plan` prints what would run and what would be reused, and runs nothing. `--report` also keeps the run's two files on the machine, the last 50. `--runner --env` is the cloud runner's own way in, naming the environment it proves; `show --cloud` also reads the cloud's store under your own cloud sign-in. `--cold` runs every owed file, reuses nothing and compares each outcome with the verdict held for the same key; a different outcome is a key fault, which stops releases until the key holds the missing input. A package and tier is reported as one of **ran**, **reused (unchanged inputs)**, **not affected** or **skipped (why)**.
+
+**For tests, the contract, the stack's toolchain, spnutils and the plugins each have one job, and none does another's** (`RULE.DEVEX.UTILS.543` · MUST · skill:spn-devex/test). The contract holds the shape of a verdict and of a run record; the toolchain answers the four questions and writes the run's detail; spnutils recomputes keys, decides what to reuse, signs and stores the verdicts, writes a report when asked, and runs the push gate, the release check, `show`, `prune` and `seed`; the plugins' skills tell the agent to prove with `repo prove`, their hooks run the write loop and refuse a push that the gate refuses, and they store, sign and decide nothing.
+
+Verdicts live in three places behind one interface: the machine's cache, the team's notes (`refs/notes/spn-proof/<login>`) and the cloud's store. A reader counts a verdict only on an exact key, a valid signature and a signer the repository's `allowed-signers` file lists, and a release never counts a teammate's.
+
 ## `apps` — the apps domain's nodes
 
 The `gen-*` chain is never hand-edited: validators are what the API enforces, symbols and labels are
@@ -350,7 +368,7 @@ organization. Everything under `cache/` may be deleted at any time at the cost o
 | `browser/chrome/` | the automation browser profile: the machine's own, and deliberately not the developer's Chrome |
 | `plugins/{plugin}/` | what one plugin keeps, if it keeps anything |
 
-**Inside `cache/`.** `verdicts/` holds the verdicts of tiers already proven, `opentofu-providers/` the engine's
+**Inside `cache/`.** `verdicts/` holds the machine's verdicts, one for each test file proven, `opentofu-providers/` the engine's
 providers, and `plugins/{plugin}/` what one plugin caches; the DevEx plugin keeps its corpus at
 `plugins/spn-devex/corpus/`.
 

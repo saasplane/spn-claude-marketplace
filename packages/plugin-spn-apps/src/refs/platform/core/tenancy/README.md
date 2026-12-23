@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/03-platform/01-core/01-tenancy.md",
-      "seen": "2cfdad83"
+      "seen": "6cf6d47f"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/",
-      "seen": "82d1fabf"
+      "seen": "e6dad8bb"
     }
   ]
 }
@@ -182,6 +182,16 @@ export interface EffectiveEnablementValue {
 When you add a module, you **declare** — a code, a field descriptor, and a ceiling naming every organization type the question could ever sensibly apply to. You never decide on the module's own authority what a value is; you only say which cell exists. IAM fills each cell from the default you state by org type. The platform's product module writes a cell only where a category differs from that default, so the value holds in every environment. A change made on a console holds in that one environment. Every category inside a ceiling carries an authored row, the platform's own included: the platform's answers are values somebody wrote, never an exemption, because there is no exemption mechanism in this construct at all.
 
 The grammar is two forms. An offer reads `{MOD}_MANAGE_{NOUN}`. A limit reads `{MOD}_LIMIT_{NOUN}` and is a `NUMBER` definition, such as `IAM_LIMIT_MEMBERS`. A value of 0 allows none, and an absent code sets no limit. A limit is a standing total or a total per month, and which one is fixed for the life of its code (`limitWindow`: `STANDING` or `MONTHLY`, null unless the definition is a `NUMBER`). A month starts at the org's `created_at` and rolls on the same day and time; IAM works the window out and hands it to the module's counter, so no module counts a month for itself. A module checks a limit with `assertWithinLimit` where it creates, and a refused create names the limit, the usage, the seller who sells more and, for a monthly limit, when the next month starts. `MANAGE` or `LIMIT` in second position is what tells an enablement from a permission (`{MOD}_{FAMILY}_{TIER}`).
+
+**Every new module capability or page answers the gate check at design, before it is built** (`RULE.PLATFORM.CORE.081` · MUST · skill:spn-apps/implement). The check has three questions, and one answer each:
+
+| Question | The answer is | It is written in |
+| --- | --- | --- |
+| Does it vary per person? | a permission | the module's permission definitions |
+| Does it vary per organization category? | an enablement, offered down the category tree and narrowed, never widened | the page's `needs.enablements` and the module's enablement definitions |
+| Does it vary by amount? | a limit on an enablement, checked with `PlatformService.assertWithinLimit` | the same enablement, as a `NUMBER` |
+
+A capability that varies by none of the three says so in one line, so the next reader knows the question was asked and not skipped. The check runs for every capability and page, not only where a change adds or moves an authorization gate, because a capability built without an enablement cannot be switched off for a category afterwards without moving its pages and its tests. Records' datasets show the three answers: `REC_LIMIT_DATASETS` is a `NUMBER` in a `STANDING` window, how many datasets an organization of the type may keep. A value of 0 means the type is not offered datasets, so the Records and Datasets pages are hidden for it, and creating a dataset past the limit is refused with `COMMON_NOT_ENABLED`. Who may create a dataset inside the offer is a permission.
 
 Never gate a module by organization type on its own authority — MUST NOT. Enforce the platform's authored enablement instead — that is what keeps a type from meaning one thing in one module and another thing in the next.
 

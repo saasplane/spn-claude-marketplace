@@ -59,7 +59,7 @@ A schema comes in two tiers. The **schema view** is what a list reads once: its 
 
 ## Inactive and fixed
 
-**A field goes inactive and back, and is never deleted** (`RULE.SUPPORT.APPS.318` · MUST · skill:spn-apps/implement). **A field's type is fixed once it is saved** (`RULE.SUPPORT.APPS.321` · MUST · skill:spn-apps/implement), because every stored value was written for one type: a different type is a new field and the old one goes inactive. A field's code is never reused (`RULE.SUPPORT.APPS.322`). A value saved before a field went inactive stays readable.
+**A field goes inactive and back, and is never deleted** (`RULE.SUPPORT.APPS.318` · MUST · skill:spn-apps/implement). **A field's type is fixed once it is saved** (`RULE.SUPPORT.APPS.321` · MUST · skill:spn-apps/implement), because every stored value was written for one type: a different type is a new field and the old one goes inactive. A field's code is never reused (`RULE.SUPPORT.APPS.322` · MUST · skill:spn-apps/implement). A value saved before a field went inactive stays readable.
 
 ## Boundary
 

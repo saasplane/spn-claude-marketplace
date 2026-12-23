@@ -5,12 +5,12 @@
 // plugin that owns it under `refs/runbooks/`; this reads those copies and authors nothing. `spn-devex runbook list|show` print them, and the hooks
 // name one at its moment through `momentOf` and `runbookLine`.
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { resolve } from "node:path";
 import { closing, moves } from "../checks/split-plan.ts";
 import { eventWorkspace, type Payload } from "./payload.ts";
-import { alreadyTold } from "./window.ts";
+import { alreadyTold, windowFile } from "./window.ts";
 import { type Places, refRoots } from "./work-map.ts";
 
 export type RunbookStep = { id: string; do: string; command: string | null; rule: string | null };
@@ -109,17 +109,101 @@ export function runbookFor(id: string | null, roots?: readonly string[]): Runboo
 }
 
 /**
- * The runbook note: a shell command that is the moment of a runbook (a commit or push, a pull request opened or merged, a release, a handover, a
- * close) is told which runbook to follow, once for each runbook in a window. It reads the command and never runs it, and it never refuses.
+ * Every runbook a shell command is a moment of: the one `momentOf` names, and beside it the moments a tool event raises on its own. A merged pull
+ * request, a published release (`gh release create`, an apps release, the plugins' release) and a pushed tag raise `milestone`; a pushed branch
+ * raises `pr-and-merge`, so a branch pushed with no pull request is told how one is opened. The command is read, never run.
  */
-export function runbookNote(payload: Payload): string | null {
-  const command = (payload.tool_input as { command?: string } | undefined)?.command;
-  if (payload.tool_name !== "Bash" || !command) return null;
-  const closes = (() => { try { return moves(command).some(([, to]) => closing(resolve(payload.cwd ?? process.cwd(), to))); } catch { return false; } })();
-  const found = runbookFor(closes ? "close-and-retire" : momentOf(command));
-  if (!found) return null;
-  const root = eventWorkspace(payload.cwd ?? process.cwd());
-  if (root && payload.session_id && alreadyTold(root, payload.session_id, `runbook|${found.id}`, found.id)) return null;
-  return runbookLine(found);
+export function momentsOf(command: string): string[] {
+  const at = "(?:^|[\\s;&|(])";
+  const out: string[] = [];
+  const first = momentOf(command);
+  if (first) out.push(first);
+  const push = new RegExp(`${at}git(?:\\s+-C\\s+\\S+)?\\s+push\\b([^;&|\\n]*)`).exec(command);
+  if (push) {
+    const words = push[1].trim().split(/\s+/).filter((word) => word && !word.startsWith("-"));
+    const named = words[1] ?? "";
+    const tag = /(?:^|\s)--(?:tags|follow-tags)\b/.test(push[1]) || /^v?\d+\.\d+\.\d+/.test(named) || /^refs\/tags\//.test(named);
+    if (tag) out.push("milestone");
+    else if (named && !["main", "develop", "uat", "qa"].includes(named.replace(/^.*:/, ""))) out.push("pr-and-merge");
+  }
+  if (new RegExp(`${at}gh\\s+pr\\s+merge\\b`).test(command) || new RegExp(`${at}gh\\s+release\\s+create\\b`).test(command) || first === "candidate-and-release") out.push("milestone");
+  if (new RegExp(`${at}gh\\s+pr\\s+merge\\b`).test(command)) out.push("pr-and-merge");
+  return [...new Set(out)];
 }
 
+/** Every runbook a tool event is a moment of: a shell command's (`momentsOf`), and a helper about to start (an Agent or Task call) raises `helper-order`. */
+export function eventMoments(payload: Payload): string[] {
+  const command = (payload.tool_input as { command?: string } | undefined)?.command;
+  if (payload.tool_name === "Bash" && command) {
+    const closes = (() => { try { return moves(command).some(([, to]) => closing(resolve(payload.cwd ?? process.cwd(), to))); } catch { return false; } })();
+    return closes ? ["close-and-retire"] : momentsOf(command);
+  }
+  return payload.tool_name === "Agent" || payload.tool_name === "Task" ? ["helper-order"] : [];
+}
+
+/** The file that keeps when each moment passed in a window, beside its note. */
+function momentsFile(root: string, session: string | undefined): string | null {
+  const note = windowFile(root, session);
+  return note ? join(dirname(note), "moments.json") : null;
+}
+
+function readMoments(root: string, session: string | undefined): Record<string, number> {
+  const file = momentsFile(root, session);
+  if (!file) return {};
+  try { return JSON.parse(readFileSync(file, "utf8")) as Record<string, number>; } catch { return {}; }
+}
+
+/** Keep that a moment passed now; a later passing replaces the earlier. */
+function recordMoment(root: string, session: string | undefined, id: string): void {
+  const file = momentsFile(root, session);
+  if (!file) return;
+  try { writeFileSync(file, JSON.stringify({ ...readMoments(root, session), [id]: Date.now() })); } catch { /* a window that cannot keep it hears less */ }
+}
+
+/** The newest write to any arc's log under the open workstreams, in milliseconds; 0 where none. */
+function newestLog(root: string): number {
+  let newest = 0;
+  const open = join(root, ".spndevex", "workstreams", "open");
+  let streams: string[] = [];
+  try { streams = readdirSync(open); } catch { return 0; }
+  for (const stream of streams) {
+    const arcs = join(open, stream, "arcs");
+    let names: string[] = [];
+    try { names = readdirSync(arcs); } catch { continue; }
+    for (const arc of names) { try { newest = Math.max(newest, statSync(join(arcs, arc, "log.jsonl")).mtimeMs); } catch { /* no log */ } }
+  }
+  return newest;
+}
+
+/**
+ * What a runbook owes once its moment passed and its done-when is not met, as findings for the Stop hook. Only a done-when the plugin can read from
+ * the tree is judged: `milestone` is done when an arc's log was written after the moment. Any other runbook's done-when is a check or an artifact
+ * the window answers for, and is not read here.
+ */
+export function unmetMoments(root: string, session: string | undefined): { check: string; message: string }[] {
+  const passed = readMoments(root, session);
+  const out: { check: string; message: string }[] = [];
+  if (passed.milestone !== undefined && newestLog(root) < passed.milestone) {
+    const one = runbookFor("milestone");
+    if (one) out.push({ check: "runbook-milestone", message: `A milestone passed this window (a pull request merged, a release shipped or a tag was pushed) and no arc's log has a note after it. ${runbookLine(one)} Its done-when: ${one.doneWhen.artifact ?? "its steps done"}.` });
+  }
+  return out;
+}
+
+/**
+ * The runbook note: a tool event that is the moment of a runbook (a commit or push, a pull request opened or merged, a release, a pushed branch or
+ * tag, a helper about to start, a handover, a close) is told which runbook to follow, once for each runbook in a window. It reads the event and never
+ * runs it, and it never refuses. The moment is kept, so the Stop hook can name a runbook whose done-when is still unmet.
+ */
+export function runbookNote(payload: Payload): string | null {
+  const root = eventWorkspace(payload.cwd ?? process.cwd());
+  const lines: string[] = [];
+  for (const id of eventMoments(payload)) {
+    const found = runbookFor(id);
+    if (!found) continue;
+    if (root && payload.session_id) recordMoment(root, payload.session_id, id);
+    if (root && payload.session_id && alreadyTold(root, payload.session_id, `runbook|${found.id}`, found.id)) continue;
+    lines.push(runbookLine(found));
+  }
+  return lines.length ? lines.join("\n") : null;
+}

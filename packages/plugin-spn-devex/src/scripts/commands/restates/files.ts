@@ -48,6 +48,8 @@ export function pluginFor(cwd: string, own: string = OWN_PLUGIN): string {
   return own;
 }
 const PLUGIN = pluginFor(process.cwd());
+/** Whether the command runs inside a checkout of the marketplace: the one place `write` may put a copy. */
+const IN_CHECKOUT = PLUGIN !== OWN_PLUGIN || process.cwd().startsWith(OWN_PLUGIN);
 
 /** A rule's parenthesis as the book states it, read from `refs/rules.json` (which the build writes from the book), so the index never names a holder of its own. */
 function ruleParens(id: string): string {
@@ -381,6 +383,11 @@ const SPEC_SETS: Array<[CopySet, string]> = [
  */
 const run = (args: string[], write: boolean): number => {
   const book = onePath(scopeOf(readWords(args).paths, REQUIRED));
+  // `write` NEVER WRITES INTO ANOTHER CHECKOUT: from outside every checkout the plugin the command was loaded from is some other one's.
+  if (write && !IN_CHECKOUT) {
+    console.error("restates files write: run it inside the checkout whose plugin is to change (a worktree's own folder); from here it would write into the checkout the command was loaded from, which is another one.");
+    return 1;
+  }
   // The book is always the path given, and the first line says so.
   if (existsSync(book)) console.log(bookLine(resolve(book), true, process.cwd()));
   let worst = exportTemplates(book, OUT, write);

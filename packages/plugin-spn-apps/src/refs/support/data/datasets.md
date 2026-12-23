@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-data/04-datasets.md",
-      "seen": "4c34f198"
+      "seen": "05a426fc"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-data/04-datasets/",
-      "seen": "e6061352"
+      "seen": "6594ffc4"
     }
   ]
 }
@@ -29,14 +29,36 @@ The states live in `support-contract-ts`, in `states/models/dataset/`, and **Sup
 | Record definition | `SPDatasetRecordDefinition` | one named group of records of one shape; its schema is its fields, its `code` is the record type its records name, and an `item` line view says how a record stands as one line |
 | Dataset record | `SPDatasetRecord` | common data's row with `id`, `isActive`, `fields` and the `recordType` |
 | Dataset asset | `SPDatasetAsset` | one file: `id` (what a record's file field holds), `path` (may change; records do not), `media`, `source`, `licence`, `isActive` |
+| Definition type | `SPDatasetRecordDefinitionType` | CONTRACT, fields written once from a contract State, or FIELD, fields written by hand |
+| Layout | — | how a definition's records sit on disk: ARRAY (one file), FILES (a file for each record) or LOG (append-only part files) |
+| Known dataset | — | a dataset whose purpose is known to the contract: organization, product, workspace or insights, each with a folder of record States |
+| Known record | `SPDatasetKnownRecord` | what a store adds to a known dataset's record: `id` and `isActive` |
 | Raw value | — | a record's member as it sits on disk ([`values.md`](values.md)) |
 | Dataset link | — | `dataset:{repo}/{code}/{record-type}/{id}` |
 
 A definition's **schema is always its fields and it names nothing outside its dataset** (`RULE.SUPPORT.APPS.319` · MUST · skill:spn-apps/implement). For records shaped as a module's State, write the fields once from that State with the member names as field codes and leave no link behind; the definition is then reviewed like any other. A record names its asset by id, so a file may move and no record changes.
 
+## A dataset stays generic
+
+**A dataset holds record definitions of one of two types, CONTRACT or FIELD, in one of three layouts, ARRAY, FILES or LOG, and it carries no kind of its own** (`RULE.SUPPORT.APPS.344` · MUST · skill:spn-apps/implement). A CONTRACT definition has its fields written once from a contract State, and a FIELD definition has fields written by hand; both read the same way. What a dataset is for is never a member of `dataset.json`: a reader that needs the purpose asks for a known dataset's States.
+
+**A LOG definition is append-only: its records live in `records/<record-type>/<part>.jsonl`, split by one `partitionBy` field, each part sorted by id, and an update or a delete of one is refused** (`RULE.SUPPORT.APPS.345` · MUST · skill:spn-apps/implement). The dataset says `isAppendOnly` in `dataset.json`, so a reader knows a closed part is final and a writer knows it may only add. Only the file store knows the form: readers ask the dataset provider, and the writer gets an append on the manage provider.
+
+## Ids and nesting
+
+**Only a list of things with identity is its own record type; a value stays inline at any depth** (`RULE.SUPPORT.APPS.346` · MUST · skill:spn-apps/implement). An organization is one record with its values inside it, and each of its lists of teams, functions or repositories is a record type. A value that grows a life of its own, once other records name it, becomes an entity and gets an `id` then.
+
+**An entity carries a required `id` as its one key, and a value never carries one; a store adds `id` and `isActive` through `SPDatasetKnownRecord`; a pointer is `<name>Id` and a list of pointers `<name>Ids`; a site's content keeps `code` and `slug`** (`RULE.SUPPORT.APPS.347` · MUST · skill:spn-apps/implement). So a State carries only its own members, and a second key on the same thing, such as a `code` beside an `id`, is never written. Nesting is common data's own: OBJECT groups fields one level deep, MANY repeats one field (never a MANY, an OPTION, a FILE or an IMAGE), and a MANY of OBJECT is a repeating group.
+
+## Known datasets, and a command's output
+
+**A known dataset has a folder of record States named `{Owner}DST{Dataset}{Record}` with record-type codes `{DATASET}_{RECORD}`, one typed reader each, and is made with `spnutils repo dataset add <code> --known <dataset>`; the known datasets are organization, product, workspace and insights** (`RULE.SUPPORT.APPS.348` · MUST · skill:spn-apps/implement). The States sit in `states/saasplane/datasets/<dataset>/` of `support-contract-ts` (a partner's own in `datasets/<dataset>/` of its contract package, with its own prefix in place of `SPDST`), such as `SPDSTInsightsReportRun` with the code `INSIGHTS_REPORT_RUN`. A site, a check or a refresh reads a known dataset by its typed reader, which reads through the dataset provider and casts each record to its State, and never by opening a file. `dataset add --known` is the book's command; Support 27.2.0 does not carry it yet, so a known dataset is made with `dataset create` and its definitions until it does.
+
+**A command's output, such as `SPAppsTestRun` or `SPDevExReportRun`, stays a raw contract apart from the dataset record that holds a reading of it, and the insights dataset composes the raw contract** (`RULE.SUPPORT.APPS.349` · MUST · skill:spn-apps/implement). The command can change its output without the dataset's readers noticing. A data section, which a page kind of an Insights site lists, asks the typed reader for the records it draws.
+
 ## Nothing is deleted
 
-**A dataset, a record definition, a field, a record and an asset go inactive and back, and none is deleted** (`RULE.SUPPORT.APPS.318` · MUST · skill:spn-apps/implement). **A field's type is fixed once it is saved** (`RULE.SUPPORT.APPS.321`) and **a code is never reused** (`RULE.SUPPORT.APPS.322`), so whatever an outside system stored by code stays true. A link to an inactive record keeps its copy and reads as no longer available; a picker offers active records only. **A lower subject never names a higher one** (`RULE.SUPPORT.APPS.320`): a dataset never names a site, an exposure, a login or an organization.
+**A dataset, a record definition, a field, a record and an asset go inactive and back, and none is deleted** (`RULE.SUPPORT.APPS.318` · MUST · skill:spn-apps/implement). **A field's type is fixed once it is saved** (`RULE.SUPPORT.APPS.321` · MUST · skill:spn-apps/implement) and **a code is never reused** (`RULE.SUPPORT.APPS.322` · MUST · skill:spn-apps/implement), so whatever an outside system stored by code stays true. A link to an inactive record keeps its copy and reads as no longer available; a picker offers active records only. **A lower subject never names a higher one** (`RULE.SUPPORT.APPS.320` · MUST · skill:spn-apps/implement): a dataset never names a site, an exposure, a login or an organization.
 
 ## The seam and its providers
 
@@ -60,7 +82,9 @@ A definition's **schema is always its fields and it names nothing outside its da
 data/<code>/
   dataset.json        SPDataset
   definitions.json    SPDatasetRecordDefinition[]
-  records/<record-type>.json   flat raw records sorted by id (a large definition: records/<record-type>/<id>.json)
+  records/<record-type>.json            ARRAY: flat raw records sorted by id
+  records/<record-type>/<id>.json       FILES: a file for each record, for a large definition
+  records/<record-type>/<part>.jsonl    LOG: one record a line, append only, one file for each value of partitionBy
   assets/             the files
   assets.json         SPDatasetAsset[]: id, path, source, licence, isActive
 ```

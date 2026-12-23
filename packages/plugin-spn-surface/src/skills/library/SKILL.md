@@ -15,7 +15,7 @@ description: Change the design system's own Figma library, or set Figma up with 
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
-      "seen": "4486d728"
+      "seen": "cee8a578"
     }
   ]
 }

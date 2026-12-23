@@ -108,7 +108,7 @@ Never leave mutated: the platform org and its policies, the org-category auth an
 
 ## The selective loop — run the cases of what you touched
 
-**While you work, run the cases of what you touched, and no whole tier** (`RULE.DEVEX.WORKSPACE.207` · MUST · check:doc-check). The `test` skill, § The selective loop, states the rule: what counts as touched, the two run names, the stamp, and acceptance as named behaviour ids. This step is how TypeScript writes the selection.
+**While work is under way, the agent runs the files of what it touched, and no whole tier** (`RULE.DEVEX.WORKSPACE.712` · MUST · skill:spn-devex/execute). The `test` skill, § The selective loop, states the rule: what counts as touched, the two run names, the stamp, and acceptance as named behaviour ids. This step is how TypeScript writes the selection. The first choice is the command's own narrowing, `spnutils repo prove --node <project> --tier <tier>`, which runs only the files whose key has no verdict; the runner's own words below are for a selection the command cannot name, and a case filter proves no file.
 
 **The selection follows `--`, and its words are the runner's own.** `spnutils apps test` hands everything after `--` to the runner unchanged, so a selection is written for the runner of that tier.
 
@@ -133,7 +133,7 @@ spn-devex behaviours stamp write <fresh> <repo>                           # neve
 
 ## Commands
 
-**A whole tier is for the full pass before a release, or for one of the five cases the `test` skill names.** The first three lines below run a whole tier.
+**A whole tier is a state, and no run is made to reach it** (`RULE.DEVEX.WORKSPACE.245` · MUST · skill:spn-devex/execute): `spnutils repo prove` runs the files that lack a verdict and reuses the others. The first three lines below run a whole tier by hand, which the full pass before a release, the dry run and the developer's word are the reasons for.
 
 ```bash
 npx nx run-many -t test:unit --all --run <run>   # every unit suite, under one run name
