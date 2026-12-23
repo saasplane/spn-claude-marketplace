@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "3d4a2b17"
+    "commit": "d510437d"
   },
   "rules": [
     {
@@ -3413,7 +3413,7 @@
         "skill": "spn-devex/test"
       },
       "class": "stated in a skill",
-      "sentence": "One repository's test calls run one after another, never in parallel Bash calls, and each output is read for the run file it names",
+      "sentence": "One proving command runs against a repository at a time, and the packages inside it run in parallel within the machine's budget",
       "chapter": "04-capabilities/01-devex/01-lifecycle/04-test.md",
       "heading": "Stage — Test",
       "decision": null,
@@ -4295,7 +4295,7 @@
         "skill": "spn-devex/test"
       },
       "class": "stated in a skill",
-      "sentence": "A run keeps a verdict for each test file, keyed by the files that file loaded, and runs again only the files whose loaded files changed",
+      "sentence": "A run keeps a verdict for each test file, keyed by the files that file loaded, and runs again only the files whose key has no verdict",
       "chapter": "02-constructs/01-devex/01-lifecycle/04-test.md",
       "heading": "Selection — Re-running only what a change can reach",
       "decision": null,
@@ -4342,6 +4342,25 @@
       "chapter": "02-constructs/01-devex/01-lifecycle/06-measure.md",
       "heading": "Goals, sources and the time ledger",
       "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.127",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every figure on the workspace reports site is answered from a recorded file, collected by `report refresh`, built, published and then only read",
+      "chapter": "02-constructs/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Goals, sources and the time ledger",
+      "decision": "DEC.DEVEX.FUNCTION.127",
       "restated": [
         {
           "plugin": "spn-devex",
@@ -5378,6 +5397,59 @@
         {
           "plugin": "spn-devex",
           "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.UTILS.542",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/test"
+      },
+      "class": "stated in a skill",
+      "sentence": "`repo prove` is the one proving command of every world, and it conducts what exists and keeps no result of its own",
+      "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+      "heading": "repo — the repository and its remote",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "repo prove — the one proving command"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "The one command, the three places and whose verdict counts"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.UTILS.543",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/test"
+      },
+      "class": "stated in a skill",
+      "sentence": "For tests, the contract, the stack's toolchain, spnutils and the plugins each have one job, and none does another's",
+      "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+      "heading": "repo — the repository and its remote",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "repo prove — the one proving command"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -7723,7 +7795,7 @@
       "class": "stated in a skill",
       "sentence": null,
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The coverage report — written, built and proved",
+      "heading": "The progress report — written, built and proved",
       "decision": null,
       "restated": [
         {
@@ -7739,7 +7811,7 @@
         {
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
-          "heading": "Coverage — how much is written, built and proved?"
+          "heading": "Progress — how far has the repository got: written, built and proved?"
         }
       ]
     },
@@ -8096,21 +8168,6 @@
       "decision": null,
       "restated": [
         {
-          "plugin": "spn-apps",
-          "path": "providers/ts/skills/implement/steps/test.md",
-          "heading": "The selective loop — run the cases of what you touched"
-        },
-        {
-          "plugin": "spn-apps",
-          "path": "refs/support/apps/tests.md",
-          "heading": "The selective loop: what runs while work is under way"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/agent/lenses/qa.md",
-          "heading": "Produces to"
-        },
-        {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "An order is one delegated execution, and every order follows the same rules"
@@ -8119,11 +8176,6 @@
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The loop"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/test/SKILL.md",
-          "heading": "The selective loop: run the cases of what you touched"
         }
       ]
     },
@@ -8211,11 +8263,6 @@
       "heading": "An order is one delegated execution, and every order follows the same rules",
       "decision": null,
       "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/workstream.md",
-          "heading": "An order is one delegated execution, and every order follows the same rules"
-        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -9006,14 +9053,21 @@
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.245",
-      "level": "GUIDE",
-      "params": {},
-      "class": "guidance",
-      "sentence": "A whole tier runs before a release, and in five cases a reader can check",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "A whole tier is a state, and no run is made to reach it",
       "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
       "heading": "When a whole tier runs",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "Commands"
+        },
         {
           "plugin": "spn-apps",
           "path": "refs/support/apps/tests.md",
@@ -9028,6 +9082,16 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "An order is one delegated execution, and every order follows the same rules"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-devex",
@@ -9888,9 +9952,24 @@
       "decision": "DEC.DEVEX.WORKSPACE.281",
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/tests.md",
+          "heading": "The selective loop: what runs while work is under way"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
+        },
+        {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "An order is one delegated execution, and every order follows the same rules"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "When a whole tier runs"
         }
       ]
     },
@@ -12308,7 +12387,7 @@
       "class": "stated in a skill",
       "sentence": "A `MANUAL` row counts in none of the numbers",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The coverage report — written, built and proved",
+      "heading": "The progress report — written, built and proved",
       "decision": null,
       "restated": [
         {
@@ -12325,9 +12404,9 @@
         "skill": "spn-devex/report"
       },
       "class": "stated in a skill",
-      "sentence": "The audit report is about setup only",
+      "sentence": "The Setup report is about setup only",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The audit report — how the repository is set up",
+      "heading": "The setup report — how the repository is set up",
       "decision": null,
       "restated": [
         {
@@ -12967,7 +13046,7 @@
         "check": "test-run"
       },
       "class": "checked",
-      "sentence": "A whole suite runs only in a baseline run, a full run or a proof run of the plan",
+      "sentence": "A whole suite is asked for only in a baseline run, a full run or a proof run of the plan",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Design beside the code",
       "decision": null,
@@ -17934,6 +18013,224 @@
       ]
     },
     {
+      "id": "RULE.DEVEX.WORKSPACE.712",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "While work is under way, the agent runs the files of what it touched, and no whole tier",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "The selective loop — what runs while work is under way",
+      "decision": "DEC.DEVEX.WORKSPACE.712",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The selective loop — run the cases of what you touched"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/tests.md",
+          "heading": "The selective loop: what runs while work is under way"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The loop"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "The selective loop: run the cases of what you touched"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.713",
+      "level": "MUST",
+      "params": {
+        "short": true
+      },
+      "class": "stated",
+      "sentence": "The report is at most 15 lines, and the hand-back at most 8",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "An order is one delegated execution, and every order follows the same rules",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules"
+        }
+      ],
+      "line": {
+        "text": "The report is at most 15 lines, and the hand-back at most 8.",
+        "ref": "refs/devex/workspace/workstream.md",
+        "heading": "An order is one delegated execution, and every order follows the same rules"
+      }
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.714",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "An arc's `PROOF` row is the one place inside an arc where the whole tiers are asked for",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "When a whole tier runs",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/tests.md",
+          "heading": "The selective loop: what runs while work is under way"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "When a whole tier runs"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.715",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "\"Current\" on a report is one of four things, and every page says which",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "Reports and templates",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "What a report's \"current\" is, the dashboard, and the repair loop"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.716",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "The Progress report names how each behaviour was proven, and one Test run page shows any run",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The Progress report shows proof, and one Test run page shows a run",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "Progress — how far has the repository got: written, built and proved?"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "What a report's \"current\" is, the dashboard, and the repair loop"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.717",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A repository has a dashboard, and Standards is only a section of it",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "A run is stamped, and only some runs feed dashboards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The templates sit beside the chapters, in templates/"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "What a report's \"current\" is, the dashboard, and the repair loop"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.718",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Setup, Code and Docs are also the agent's repair list, and their target is no finding",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "A run is stamped, and only some runs feed dashboards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "What a report's \"current\" is, the dashboard, and the repair loop"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
       "level": "MUST",
       "params": {
@@ -22546,11 +22843,16 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": null,
+      "sentence": "The kind table above is the only list of what a kind owes, and every other reader of it keeps no copy",
       "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
-      "heading": "Kind decides the tier",
+      "heading": "The kind table is the one list of what each kind owes",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/lenses/qa.md",
@@ -24843,11 +25145,22 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": null,
+      "sentence": "The dry run is the release's question asked before the release",
       "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
       "heading": "When a whole tier runs",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "When a whole tier runs"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.223",
@@ -24981,7 +25294,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A release is proven when every tier is proven for the exact inputs it ships",
+      "sentence": "A release is proven when every owed file of every owed tier has a verdict for the exact key it ships",
       "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
       "heading": "A proven tier is not run again",
       "decision": null,
@@ -24995,11 +25308,6 @@
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/agent/lenses/qa.md",
-          "heading": "Produces to"
         },
         {
           "plugin": "spn-devex",
@@ -27188,6 +27496,360 @@
           "path": "refs/support/data/datasets.md",
           "heading": "Sites read; content sites keep pages"
         },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.326",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "One proving contract binds every repository and every stack",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "One proving system — the same contract in every repository",
+      "decision": "DEC.SUPPORT.APPS.326",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.327",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A test file's verdict is stored under one key, and the key has the same contract in every world",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "One key, and one verdict store, in every world",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.328",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A run already made may seed the store, and a seed is never trusted further than its inputs",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "Seeding the store from runs already made",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.329",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A change is proven in three loops, write, change and release, and one command serves the change loop",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "Three loops and one command",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.330",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A release proves its candidate in a real consumer, and copies the candidate and never rebuilds it",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "A proven tier is not run again",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.331",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A cold run runs every file with every verdict ignored, and compares it with what the store says",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "A scheduled cold run checks the keys",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.332",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "One machine runs one proving command at a time, and the command shares the machine's budget among its packages",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "The machine's budget",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.333",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A repository is released whole, and splitting it removes no rerun",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "Repositories stay whole",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.334",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A verdict and a run report are two things kept apart: a verdict decides, and a report only records",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "A verdict decides, and a report records",
+      "decision": "DEC.SUPPORT.APPS.334",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "The one command, the three places and whose verdict counts"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.335",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A verdict is one record for each test file, with no expiry, and it names what the file proved and who made it",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "A verdict is one per test file, and says who made it",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.336",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "The store has one interface and a provider for each place, and no provider writes to a branch",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "The store has one interface and three providers",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.337",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A reader recomputes the key from its own checkout, and reuses a verdict only on an exact key, a valid signature and a signer the repository lists",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "A reader recomputes the key",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "The one command, the three places and whose verdict counts"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.338",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "Whose verdict a reader may count depends on who signed it and what the reader is deciding, and a release never counts a teammate's",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "Who counts whose verdict",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/tests.md",
+          "heading": "The selective loop: what runs while work is under way"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "The one command, the three places and whose verdict counts"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.339",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A disagreement is a key fault, and an open key fault stops releases",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "A scheduled cold run checks the keys",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.340",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A verdict records the runner and the environment its test ran in, and the environment is part of the key only for the stack-bound tiers",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "Where a test ran: the runner and the environment",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.341",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "Where a test imports through a barrel, its key follows the names the test uses to the modules that define them, and never takes the whole barrel",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "The key follows the names a test uses through a barrel",
+      "decision": "DEC.SUPPORT.APPS.341",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.342",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every run is recorded in one shape that every stack's toolchain writes, and the contract ships a JSON Schema for it",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "One run record, in one shape, for every stack",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.343",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A run report is written once for each run as `summary.json`, `report.json` and its attachments, and the workspace's run list holds one pointer line for each run",
+      "chapter": "04-capabilities/02-support/03-apps/06-tests/README.md",
+      "heading": "A run report is two files, and the run list points at them",
+      "decision": null,
+      "restated": [
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -30953,6 +31615,25 @@
           "path": "refs/support/infra/operate.md",
           "heading": "Artifacts are an estate row"
         },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.173",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "The cloud's test verdicts and run reports live in the private static buckets under `private/devex/proving/`, and only the runner's identity writes there",
+      "chapter": "04-capabilities/02-support/04-infra/04-resources/01-resources.md",
+      "heading": "Test verdicts and run reports have a private prefix and a read-only role",
+      "decision": null,
+      "restated": [
         {
           "plugin": "spn-infra",
           "path": "skills/implement/SKILL.md",

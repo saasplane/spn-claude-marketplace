@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "8fef7ef3"
+      "seen": "467e16ab"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/04-test.md",
-      "seen": "101af673"
+      "seen": "62239cb2"
     }
   ]
 }
@@ -54,7 +54,7 @@
 
 ## Re-running only what a change can reach
 
-**A run keeps a verdict for each test file, keyed by the files that file loaded, and runs again only the files whose loaded files changed** (`RULE.DEVEX.FUNCTION.124` · MUST · skill:spn-devex/test). A stack reads the loaded files from its runner's own module graph, so a small change near the base stays a small run and a change to a leaf reruns what reaches it. A verdict is kept only for a file that passed on a clean tree, a file that loaded nothing it can name always runs, and the push gate's whole run ignores the keys and runs everything once. A run says why each file ran: its file changed, its loaded files changed, or it had no verdict.
+**A run keeps a verdict for each test file, keyed by the files that file loaded, and runs again only the files whose key has no verdict** (`RULE.DEVEX.FUNCTION.124` · MUST · skill:spn-devex/test). A stack reads the loaded files from its runner's own module graph, so a small change near the base stays a small run and a change to a leaf reruns what reaches it. The key also holds the dependencies the files reach, the toolchain and runner versions, the env the test reads and, for a tier that stands on a stack, the stack's identity. A verdict is kept only for a file that passed on a clean tree, and a file that loaded nothing it can name always runs and says so. The push gate reads the same keys and the same store, and runs nothing it can reuse. A run says why each file ran: it changed, its key changed or it had no verdict.
 
 ## Reading a result honestly
 
@@ -70,8 +70,8 @@
 
 **In a change to an apps page, the agent changes code only and shows the look** (`RULE.DEVEX.FUNCTION.079` · MUST · short). It writes or runs tests only after the developer confirms the look, and none where the arc says no tests. The look is the developer's call, and a test written before it fixes a look nobody agreed.
 
-**One repository's test calls run one after another, never in parallel Bash calls, and each output is read for the run file it names** (`RULE.DEVEX.FUNCTION.082` · MUST · skill:spn-devex/test). Runs in one repository share its caches and result files, so a parallel run can overwrite or read another's. The run file the output names is how you know which run you read.
+**One proving command runs against a repository at a time, and the packages inside it run in parallel within the machine's budget** (`RULE.DEVEX.FUNCTION.082` · MUST · skill:spn-devex/test). Two calls against one repository share its caches and result files, so a parallel call can overwrite or read another's, and a second heavy run on one machine starves the first. The run file the output names is how you know which run you read. What runs side by side is the command's own work, which the budget rule bounds.
 
-**How much of a tier runs is the tests group's to say, and this stage routes there.** While work is under way, the agent runs the cases of what it touched. A whole tier runs before a release, or in one of five named cases. The `test` skill states both, in § The selective loop and § When a whole tier runs: what counts as touched, how the runs are named and stamped, and the five cases.
+**How much of a tier runs is the tests group's to say, and this stage routes there.** While work is under way, the agent runs the files of what it touched; a whole tier is a state, every owed file with a verdict for its key, and no run is made to reach it. **Prove with `spnutils repo prove`**, which runs only the files that lack a verdict, reuses the rest, and keeps a verdict for each file that passes; verdicts live in the machine's cache, the team's notes and the cloud's store, and a release never counts a teammate's. The `test` skill states the loop and the command, in § The selective loop and § When a whole tier runs, and the tests group states the one proving contract.
 
 **Data, isolation, and what a case may destroy** are decided before the case is written, because a case that destroys shared state fails the next run rather than its own.

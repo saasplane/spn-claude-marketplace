@@ -39,7 +39,7 @@ check("5.1: Records are list items grouped by cause, each with its rule, severit
   /list items, never a table — MUST/.test(SKILL) && /One group per cause/.test(SKILL) && /its rule, severity, decider \(`agent`, `agent-flagged` or `developer`\) and location/.test(SKILL));
 check("5.1: who decides has the three values and the per-type starting table",
   /\| \*\*Agent\*\* \|/.test(SKILL) && /\| \*\*Agent, flagged\*\* \|/.test(SKILL) && /\| \*\*Developer\*\* \|/.test(SKILL)
-  && ["Coverage", "Tests", "Audit", "Code", "Docs"].every((type) => new RegExp(`^\\| ${type} \\|`, "m").test(SKILL)));
+  && ["Progress", "Setup", "Code", "Docs"].every((type) => new RegExp(`^\\| ${type} \\|`, "m").test(SKILL)));
 check("5.1: the plain words table maps seat, construct, kind and owed tier",
   /\| seat \| docs folder/.test(SKILL) && /\| construct, construct page \| design topic/.test(SKILL) && /\| kind \| project type/.test(SKILL) && /\| owed tier \|/.test(SKILL));
 check("5.1: the report fixes nothing — an arc for the agent's items, Q cards for the developer's",
@@ -49,11 +49,9 @@ check("2l: never published unless the developer asks, handed over as the full pa
 
 console.log("\n=== 5.1 — each report type: its command, its tables and its record groups");
 const TYPES = {
-  "Coverage": [/spn-devex coverage measure <repo> --json/, /Name · Written · Built · Proved · Not written · Not built · Not proved/, /level 1 the gap/,
-    /A `MANUAL` row counts in none of the numbers — MUST[\s\S]*Proved by hand/],
-  "Tests": [/spn-devex behaviours coverage show <repo> --json/, /Tier · Runs · Written · Built · SUCCESS · FAILED · PENDING · PLANNED/, /The tests report reads the stamped rows only/, /level 1 the status/,
-    /A `MANUAL` row counts in none of the numbers — MUST[\s\S]*Proved by hand/],
-  "Audit": [/spnutils apps validate repo/, /Plugin · Declared · Installed · Source · State/, /setup only — MUST/, /level 1 the area/],
+  "Progress": [/spn-devex coverage measure <repo> --json/, /Name · Written · Built · Proved · Not written · Not built · Not proved/, /level 1 the gap/,
+    /A `MANUAL` row counts in none of the numbers — MUST[\s\S]*Proved by hand/, /Proved counts a behaviour when a verdict matches its key, whether the file ran or was reused/],
+  "Setup": [/spnutils apps validate repo/, /Plugin · Declared · Installed · Source · State/, /setup only — MUST/, /level 1 the area/],
   "Code": [/spnutils apps check <package>/, /Group · Checks · PASS · WARN · FAIL/, /Lint is one check per package/, /level 1 the rule group/],
   "Docs": [/spn-devex docs status check <repo>\/docs\/02-constructs/, /the action is `check`, never `write`/, /Docs folder · Pages · DONE · IMPLEMENTING · PLANNING · No status/, /Rule · State · Pages/, /level 1 the rule/],
 };
@@ -64,14 +62,21 @@ for (const [type, patterns] of Object.entries(TYPES)) {
 }
 
 console.log("\n=== what the commands changed, stated where the agent reads it");
-check("[MKT.SCRIPTS.82] a tests report with no stamped run leaves `measuredAt` out, in the block's line and in the Measure row",
-  /Where no row cites a run, the block leaves `measuredAt` out/.test(SKILL) && /leave the key out of the block and say so in Measured/.test(section("Tests — ")));
+check("[MKT.SCRIPTS.82] only a Test run page carries `measuredAt`, and a report that reads the tree itself is stamped with the moment of its measurement",
+  /A Test run page, which shows a run that ended before the page was generated, carries `measuredAt`/.test(SKILL) && /the block carries no `measuredAt` key/.test(section("Progress — ")));
+check("the five report types are closed: four repository reports and the Test run page, with no Coverage, Audit or Tests report",
+  /\*\*Four types measure a repository and one measures a run\*\*/.test(SKILL) && /`PROGRESS` · `SETUP` · `CODE` · `DOCS`/.test(SKILL) && /`TEST_RUN`/.test(SKILL)
+    && /There is no Coverage, Audit or Tests report/.test(SKILL) && !/^\| \*\*`(coverage|tests|audit)`\*\* \|/m.test(SKILL));
+check("the Test run page is read from the run's own files at /repos/<repo>/run?run=<id>, and is never written",
+  /\/repos\/<repo>\/run\?run=<id>/.test(section("The Test run page — ")) && /You never write this page/.test(section("The Test run page — ")) && /passed · failed · flaky/.test(section("The Test run page — ")));
+check("a repository has a dashboard whose Standards section only groups Setup, Code and Docs, and those three are the repair list",
+  /Standards groups and is no report/.test(SKILL) && /RULE\.DEVEX\.WORKSPACE\.717/.test(SKILL) && /their target is no finding/.test(SKILL) && /RULE\.DEVEX\.WORKSPACE\.718/.test(SKILL));
 check("[MKT.SCRIPTS.81] the skill names the refresh command, what it appends and what it leaves to the agent",
   /`spn-devex report refresh check\|write \[--repo <repo>\]` measures the repos of the workspace's products and appends the run/.test(SKILL)
     && /content\/reports\/data\/devex\/runs\/<repo>\/DVX\.<FAMILY>\.jsonl/.test(SKILL) && /\*\*What it leaves to you\*\*: every sentence/.test(SKILL)
     && /\*\*What it never does\*\*: edit a page file, or write a number into one/.test(SKILL));
 check("item 22: a self-dependency is no finding where the package's own source imports the package by its name",
-  /\| Audit \| a self-dependency, which is no finding where the package's own source imports the package by its name;/.test(SKILL));
+  /\| Setup \| a self-dependency, which is no finding where the package's own source imports the package by its name;/.test(SKILL));
 check("[MKT.SCRIPTS.88] the docs report counts a status that contradicts its rows once, because the audit runs the status check",
   /`docs audit` runs the same status check on each construct page it reads and writes nothing/.test(section("Docs — ")));
 

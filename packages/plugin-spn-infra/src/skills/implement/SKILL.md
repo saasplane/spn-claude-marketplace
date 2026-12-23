@@ -171,3 +171,4 @@ Use the `release` skill (bump `version` in `spinfrapkg.json` → `spnutils infra
 - **The organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }`, and `infra organization up` stands the rest** (`RULE.SUPPORT.INFRA.168` · MUST · skill:spn-infra/implement)
 - **No bucket name takes a random suffix** (`RULE.SUPPORT.INFRA.170` · MUST · skill:spn-infra/implement)
 - **A bundle's exposure is a fact of the estate row, never of the bundle: each deployment says `expose`, `PUBLIC` or `PRIVATE`, and a bundle that says `privateOnly` is refused a `PUBLIC` deployment** (`RULE.SUPPORT.INFRA.172` · MUST · skill:spn-infra/implement)
+- **The cloud's test verdicts and run reports live in the private static buckets under `private/devex/proving/`, and only the runner's identity writes there** (`RULE.SUPPORT.INFRA.173` · MUST · skill:spn-infra/implement)

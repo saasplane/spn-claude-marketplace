@@ -75,8 +75,8 @@
         {
           "heading": "Proof",
           "required": true,
-          "note": "The five reports as one row of tiles summed over the product's repositories, each opening its report, with a Measured date for each repository.",
-          "depth": "one row of five tiles",
+          "note": "The four repository reports as one row of tiles summed over the product's repositories, each opening its report, with a Measured date for each repository.",
+          "depth": "one row of four tiles",
           "blocks": [
             "ANALYTICS",
             "TABLE"
@@ -144,7 +144,7 @@
           ]
         },
         {
-          "heading": "Coverage by part",
+          "heading": "Progress by part",
           "required": false,
           "note": "A table of the parts the team owns; not drawn where the team owns whole repositories.",
           "depth": "a row each",
@@ -177,7 +177,7 @@
         {
           "heading": "Proof",
           "required": true,
-          "note": "Tests and the run readings, each with its MEASURED date.",
+          "note": "The release check and the latest runs, each with its MEASURED date.",
           "depth": "tiles",
           "blocks": [
             "ANALYTICS",
@@ -185,7 +185,7 @@
           ]
         },
         {
-          "heading": "Coverage",
+          "heading": "Progress",
           "required": true,
           "note": "Written, Built and Proved.",
           "depth": "tiles",
@@ -197,8 +197,8 @@
         {
           "heading": "Standards",
           "required": true,
-          "note": "One row of five tiles, Coverage, Tests, Audit, Code and Docs, each opening its report.",
-          "depth": "five tiles",
+          "note": "One row of three tiles, Setup, Code and Docs, each opening its own report. Standards only groups them; it is no report.",
+          "depth": "three tiles",
           "blocks": [
             "ANALYTICS",
             "TABLE"
@@ -293,7 +293,7 @@
 
 ## Body
 
-<!-- The body's blocks, in order. A section of figures is analytics blocks, because a dashboard holds numbers the build fills and never words; the opening and a section of words are free. A source is a DevEx family (`DVX.COVERAGE`, `DVX.TESTS`, `DVX.AUDIT`, `DVX.CODE`,
+<!-- The body's blocks, in order. A section of figures is analytics blocks, because a dashboard holds numbers the build fills and never words; the opening and a section of words are free. A source is a DevEx family (`DVX.PROGRESS`, `DVX.SETUP`, `DVX.CODE`,
      `DVX.DOCS`) or a product module's own code, such as `HIR.APPLICATIONS`; never `SPN.*` or `GOAL.*`. A stat's
      target is copied by the build from the goal's target, and is written once, there. A standards bar is the
      organization's, and a product's own bar may only be higher; where no bar is set the page says "No bar set", as a state and
@@ -337,12 +337,12 @@
 <!-- A team. Reader gets: how its repositories stand and who is on it.
      1. Goals: the goals it carries, grouped by holder.
      2. Work: By member, By stage.
-     3. Proof, then Coverage by part where the team owns parts of repositories.
+     3. Proof, then Progress by part where the team owns parts of repositories.
      4. People: the lead and members, by name and seat. The only list on a reports page. -->
 
 ### REPO
 
-<!-- A repository: no goals and no Work. Owners, Proof, Coverage, Standards and Releases, each evidence table with a MEASURED date. The page shows "Measured <date>". -->
+<!-- A repository: no goals and no Work. Owners, Proof, Progress, Standards and Releases, each evidence table with a MEASURED date. The page shows "Measured <date>". -->
 
 ### Measures
 

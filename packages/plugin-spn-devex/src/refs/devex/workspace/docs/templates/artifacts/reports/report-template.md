@@ -188,9 +188,9 @@
 | --- | --- |
 | `title` | {{VERDICT}} |
 | `description` | {{SUBJECT}}, ending `Measured <Month D, YYYY>.` |
-| `reportType` | the report's type: `COVERAGE`, `TESTS`, `AUDIT`, `CODE` or `DOCS` |
+| `reportType` | the report's type: `PROGRESS`, `SETUP`, `CODE`, `DOCS` or `TEST_RUN` |
 | `repo` | the repository the report reads, by its folder name |
-| `name` | the report's type, such as `Tests report` |
+| `name` | the report's type, such as `Progress report` |
 | `measured` | the run stamp the report reads, set by the build from the run line and never typed |
 | `isStale` | whether the run is stale, set by the build |
 | `keywords`, `personaCodes` | empty |
@@ -199,16 +199,15 @@
 
 <!-- Run the type's commands from the workspace root and keep their output. A number is one a command
      printed, or one worked out in a Method step that says how; never an estimate, and never typed into the
-     page. For coverage and tests, `spn-devex report refresh write --repo <repo>` appends the run line the
-     page's blocks read; you write the words, naming a total as `{WRITTEN}`. Audit, code and docs are read by
+     page. For progress and a test run, `spn-devex report refresh write --repo <repo>` appends the run line the
+     page's blocks read; you write the words, naming a total as `{WRITTEN}`. Setup, code and docs are read by
      hand, and their figures go into a run line of the report's own source, a figure no row holds as a
      `{name}` in the line's facts. -->
 
 | Type | Run | Gives |
 | --- | --- | --- |
-| coverage | `spn-devex coverage measure <repo> --json` | written, built and proved by level; `manual`; `digest`; `measuredAt` |
-| tests | `spn-devex behaviours coverage show <repo> --json` | statuses by level; `tiers` and their runs; `manual`; `digest`; `measuredAt` |
-| audit | `spnutils apps validate repo`, `spnutils apps validate`, `spnutils apps validate package <name>`; `claude plugin list --json` | each FAIL and WARN of the setup |
+| progress | `spn-devex progress measure <repo> --json`, and `spn-devex behaviours progress show <repo> --json` | written, built and proved by level; `manual`; `digest`; `measuredAt` |
+| setup | `spnutils apps validate repo`, `spnutils apps validate`, `spnutils apps validate package <name>`; `claude plugin list --json` | each FAIL and WARN of the setup |
 | code | `spnutils apps check <package>`, for every project | each departure, by layer and by rule group |
 | docs | `spn-devex docs audit check <repo>/docs`, `docs parity check`, `docs topics check`, `docs status check <repo>/docs/02-constructs` | each page's RULE and SOFT findings |
 
@@ -233,10 +232,10 @@
      Reader gets: where the gaps sit.
      coverage   Repository · Apps · Packages
      tests      By tier (from `tiers`) · Repository · Apps · Packages
-     audit      By area · Plugins · Repository · Apps · Packages
+     setup      By area · Plugins · Repository · Apps · Packages
      code       By layer · By rule group · Repository · Apps · Packages
      docs       Standards · Status · Rules
-     Coverage and tests add one PARAGRAPH for the rows proved by hand (`manual`). -->
+     Progress adds one PARAGRAPH for the rows proved by hand (`manual`). -->
 
 {{AXIS}}
 

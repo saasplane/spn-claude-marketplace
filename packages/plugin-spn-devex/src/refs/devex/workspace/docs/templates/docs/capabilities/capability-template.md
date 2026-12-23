@@ -96,7 +96,7 @@
 
 ## Where
 
-<A table, one row per place the construct lives in this package. Short. This is the map a developer opens the code with, and the only place the chapter declares code: the coverage report checks every path against src/. A row names a file, or a folder that is one seat of the package's kind; src/ or a layer folder declares nothing. A web module's paths start at its entry/ui/ folder. It is written by hand and checked against the code, never generated from it.>
+<A table, one row per place the construct lives in this package. Short. This is the map a developer opens the code with, and the only place the chapter declares code: the Progress report checks every path against src/. A row names a file, or a folder that is one seat of the package's kind; src/ or a layer folder declares nothing. A web module's paths start at its entry/ui/ folder. It is written by hand and checked against the code, never generated from it.>
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
