@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/07-operate.md",
-      "seen": "1e3b9727"
+      "seen": "63d62d11"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/07-operate.md",
@@ -31,6 +31,14 @@
 ## The order an incident is handled in
 
 **Stop the harm, then find the cause, then fix it, then write down what it taught.** Reordering these is the commonest way an incident runs long: a cause hunted before the harm is stopped is a cause found late, while the harm continues.
+
+## One runbook construct for every recurring moment
+
+**A runbook is the written steps for a moment that recurs, followed rather than remembered; the response to a known failure is one kind.** An incident follows a runbook, and so does a handover, a commit and push, a pull request and a release. It is one of five kinds an agent's rule can take, each doing one job: a rule states what holds; a skill does one unit of work and opens a template; a runbook orders the steps of a moment and names the command and check for each; a command does the mechanical part of a step; a check reads an artifact and says whether the moment was done.
+
+**A runbook is one Markdown file with a JSON head, and the head is versioned surface.** The head names the runbook, its triggers, its steps by id with the command or rule each carries, the check that reads the result, and whether the moment blocks the end of a turn and whether a step is a trust step. The body is the reader's page. A page points at its check by name and holds no check text, and a trigger is claimed by one runbook only. The shape is `refs/devex/workspace/docs/templates/runbook/runbook-template.md`.
+
+**A runbook states no rule.** What decides a step is the rule it names, and a runbook that restated one would give it a second home. A second construct for the agent's own moments, or steps inside each skill, were weighed and not taken: two formats would fork the first time a moment is both, as a release is, and a moment crosses skills.
 
 **Who is reached on call is not declared anywhere yet; declaring it in the estate is proposed.** The incident order names no person and the estate holds no key for one today, so who do I call is answered by the team's own, and no tool reads it.
 

@@ -7,11 +7,11 @@ description: Decide what a node IS, and design a requirement inside that shape -
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "d79ccbd3"
+      "seen": "6d6ca455"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "294f676d"
+      "seen": "c31f4e55"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
@@ -78,7 +78,7 @@ Name the register it belongs in: the workspace's own `docs/registers/decisions.m
 
 `shape` and `design` → `new` where scaffolding is needed, otherwise `implement`. `decision` → done, or `review` where the ruling needs a second reading.
 
-A page that the requirement holds → the `design` skill of the apps plugin, before `implement`. It designs the page as a tree of named blocks.
+A page that the requirement holds → the `design` skill of the surface plugin, after the contract and before `implement` (`RULE.DEVEX.AGENT.194`). It draws the real units that will ship, keeps no tree file beside them, and names in the page's header the person, the step of the journey and the facts of the data; Figma is an optional sync from those units. The contract it follows is a translation of the construct's *Contract term* column (`RULE.DEVEX.AGENT.195`), so every term the construct defines has its contract term and the contract holds nothing the construct did not decide.
 
 ## Two directions, and the source decides which
 

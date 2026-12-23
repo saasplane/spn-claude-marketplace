@@ -4,7 +4,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "section": "The agent loads what the work needs",
-      "seen": "368887a2"
+      "seen": "ea88a470"
     }
   ]
 }

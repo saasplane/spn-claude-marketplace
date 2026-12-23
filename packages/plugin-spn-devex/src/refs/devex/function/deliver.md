@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-      "seen": "55e64a74"
+      "seen": "5ded06a0"
     }
   ]
 }
@@ -172,6 +172,23 @@ A check runs at the first step that can run it and at no later one.
 A repository releases as one version, and every project it holds carries that version — repositories release independently of one another. Any two artifacts carrying the same version were built and tested together.
 
 **The release tag is the only record of the version.** Cutting a release edits no file. In the tree, manifests carry a placeholder version and internal dependencies use the workspace protocol; the release stamps the real number into the published artifact at publish time. A working tree reads as a development version, and a source manifest still holding a real version stops the run before anything is built. A release is cut only from `main`, from a clean tree at `origin/main`, the commit it tags.
+
+## Runbooks
+
+The moments that deliver a change are runbooks, the construct Operate states, shaped by `refs/devex/workspace/docs/templates/runbook/runbook-template.md`. **A runbook orders the steps and names the command, the rule and the check for each, and it states no rule of its own.** Each page is owned by the plugin that fills its release step.
+
+| Moment | Runbook | Stage | What it orders |
+| --- | --- | --- | --- |
+| Commit and push | `refs/runbooks/commit-and-push.md` | deliver | gates on the tree, commit by path, one push from the typed command |
+| Pull request and merge | `refs/runbooks/pr-and-merge.md` | deliver | name the repository and head, compare the files with the tested commit, merge on green |
+| Candidate and release with consumer proof | `candidate-and-release` | deliver | the go, symbols, dry run, a candidate proved by a consumer, the release |
+| Milestone | `refs/runbooks/milestone.md` | build | stamp rows, a log note, a progress line, one warm line; called by the three above and by a close |
+| Helper order | `refs/runbooks/helper-order.md` | build | the brief from a plan part, its template and limits, the report folded |
+| Challenge round | `refs/runbooks/challenge-round.md` | ideate | the problem first, fresh lenses, then the draft cut |
+
+The moments of a window, a handover and a close among them, are in the workspace chapter. Other stages hold moments that are named and not yet written as pages: in bootstrap the door, the organization workstream and the first product kickoff; in ideate the proposal reply and recording a decision; in build the helper's own rules and folding a report; in test the proof run and stamping rows; in measure the report refresh. Site regeneration and publishing is a delivery moment of the same kind. Each is written as a page when its turn comes, and until then its steps stay in the skill and the rules they live in today.
+
+A bare `gh pr create`, `git push` or publish is a step taken outside its runbook. The checks that read the typed call refuse some of them; a call inside a script is not read, so a script that ships a change follows the same runbook step for step.
 
 ## The boundary
 

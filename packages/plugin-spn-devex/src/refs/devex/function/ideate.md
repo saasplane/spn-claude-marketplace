@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "294f676d"
+      "seen": "c31f4e55"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
@@ -165,12 +165,32 @@ It comes from a study of one day-zero workstream's windows, where the pages that
 
 **What changes at each layer, including storage.** A design that touches storage without saying so is incomplete.
 
+**The design of a page comes after the contract, in real units** (`RULE.DEVEX.AGENT.194` · MUST · skill:spn-devex/ideate). The Surface design skill draws the units that will ship, with the states it added and the changes the person would feel, and keeps no tree file beside them. A page is a thin file composing the units, and its header names the person, the step of the journey and the facts of the data. A page may come with a design of its own, or with a page to follow, and the partner's choice stands where they keep it. Figma is an optional sync from the real units and never the source.
+
 **The failure cases, as error codes rather than prose.** Which are the caller's fault and which are the system's decides the response class, and it cannot be retrofitted cheaply.
 
 - **A structural addition needs a recorded decision.** Where the platform's own documented structure has a ceiling — a new top-level chapter, a new module, a new kind — the design produces the chapter that states it, with the rule's id on the rule, and a register row only where a choice was weighed, an answer reversed or a conflict settled; never a fait accompli.
 - **Contracts are the only cross-module surface.** If the design needs another module's internals or its storage, the design is wrong, not the rule.
 - **Additive by default.** A breaking change is a planned, versioned event with a migration path — if the design contains one, that is the headline, never a footnote.
 - **The phase does not design the implementation.** Naming files, choosing loop structures or writing pseudo-code here is wasted, because the standards decide most of it. A design says *what* and *where*, never *how*.
+
+## Construct to contract — the Contract term column is the bridge
+
+**Every term a construct page defines has its term in the contract, and the contract holds nothing a construct did not decide** (`RULE.DEVEX.AGENT.195` · MUST · skill:spn-devex/ideate). The *Contract term* column of a construct's Terms table is the bridge, and by the time the contract is written it is a translation of decisions already made. A review reads both directions.
+
+| What the construct decides | Its contract term |
+| --- | --- |
+| the things | states |
+| lifecycles | enums, with their allowed moves |
+| what a person does | commands and routes |
+| the doors | the service interface |
+| who may do what | permission codes and the gate table |
+| what a plan includes | enablement codes and limit counters |
+| what can go wrong | error codes |
+| what others care about | events |
+| the module itself | its three-letter code, its record types and page keys |
+| regulated data | each field's sensitivity |
+| people's words | labels |
 
 ## A decided section, and what a status means
 

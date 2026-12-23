@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-description: Open the door of an empty workspace and lay a partner's whole foundation out - three paths (start a new platform, join an existing one, just look around); for a new platform a few questions in chat, then the foundation workstream written whole from the layout data with every round, section and arc Pending, the ground's accounts checked, and each answer recorded once; at its go the acts that bring the organization up, make and release the estate, create the platform repo and its skeletons, name the provider keys and run the stack; for a joiner one question, then the workspace, the clones, the sign-ins, the running stack and an onboarding read. Use when the workspace holds no sprepo.json at all, when someone is starting a new organization or platform from nothing, when a new developer is joining a team's platform from a fresh workspace, or when the session orientation reports day-0 mode. Interactive by design - you ask, they answer, and no act runs on an answer nobody gave. Stack-agnostic. It also brings the local stack up again after a reset (the layers in order, a hosted vendor as a module, the destructive operations, diagnosing) and wires the workspace one level above the repo (workspace commands, the saasplane env, when work earns a workstream).
+description: Open the door of an empty workspace and start a partner's new platform short - three paths (start a new platform, join an existing one, just look around); for a new platform a few questions in chat, then the organization workstream written from the layout data, one product's shape and its first build when the partner takes them, the ground's accounts checked when the work first needs each, and each answer recorded once; at the first build the acts that bring the organization up, make and release the estate, create the platform repo and its skeletons, name the provider keys and run the stack; for a joiner one question, then the workspace, the clones, the sign-ins, the running stack and an onboarding read. Use when the workspace holds no sprepo.json at all, when someone is starting a new organization or platform from nothing, when a new developer is joining a team's platform from a fresh workspace, or when the session orientation reports day-0 mode. Interactive by design - you ask, they answer, and no act runs on an answer nobody gave. Stack-agnostic. It also brings the local stack up again after a reset (the layers in order, a hosted vendor as a module, the destructive operations, diagnosing) and wires the workspace one level above the repo (workspace commands, the saasplane env, when work earns a workstream).
 ---
 <!-- spn:restates
 {
@@ -17,7 +17,7 @@ description: Open the door of an empty workspace and lay a partner's whole found
 }
 -->
 
-# bootstrap — an empty folder becomes a partner's foundation
+# bootstrap — an empty folder becomes a partner's first workstream
 
 **Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes. **Read [`refs/devex/function/bootstrap.md`](../../refs/devex/function/bootstrap.md) too**: it restates the door, the ground, the foundation workstream and the joining path this walk carries out.
 
@@ -33,7 +33,7 @@ Scan the workspace root, find no `sprepo.json` anywhere, and you are on day zero
 
 | Path | What you do next | What it creates |
 | --- | --- | --- |
-| Start a new platform | the few chat questions, then the foundation workstream written whole | the foundation workstream |
+| Start a new platform | the few chat questions, then the organization workstream | the organization workstream |
 | Join an existing platform | one question, then [the joining path](#the-joining-path) | the joining workstream, the clones, the local stack |
 | Just look around | answer what they ask, and show the book and the orientation | nothing |
 
@@ -45,10 +45,18 @@ The ground is what must exist before you can create a repository or stand an est
 
 - **An item turns Done only when its check passes.** `gh auth status`, `spnutils workspace status`, a registry read as the person, `spnutils workspace env show` for the keys. Their word that it is done is not the check.
 - **A cloud read waits for their yes at that step.** The cloud account, Organizations, the quota case and the identity seat are read only, each on the developer's approval at that step, and no AWS read happens before it. Ask each time.
-- **The go waits only on the items marked `GO`.** A platform runs locally on day 0, so a founder with no domain or cloud account yet finishes the foundation, and the `CLOUD` items carry to the cloud walk in the follow-ups arc.
+- **The first build waits only on the items marked `GO`.** The organization and a product's shape need Node and `spnutils` only, and Docker, keys and the local stack are checked at the first build. A founder with no domain or cloud account yet finishes both, and the `CLOUD` items carry to the cloud walk.
 - **The decisions stay in the rounds.** The domain's name, the cloud and the region are answers in round 6; the ground only says whether what was decided exists yet.
 
-## A new platform — the foundation workstream, written whole
+## A new platform — a short bootstrap, and the partner plans the rest
+
+**A new platform starts in two to three short workstreams, the organization first, and the partner plans the rest** (`RULE.DEVEX.AGENT.193` · MUST · skill:spn-devex/bootstrap). `workspace init` makes the three repositories every organization has, and bootstrap also writes the organization's Compass, the page that links every address the organization has; each product's Compass appears with the product.
+
+1. **The organization, always made.** A conversation with no Docker: the purpose, the map of products with each one's planned repository, the industry brief, the brand basics, the team, the goals blueprint, and who pays with the model options.
+2. **One product's shape, optional.** The product repository from its skeleton, in three chunks: A the high level, B the domains and the contract, C real units. Each chunk is a commit, and only the sites it feeds are drawn again.
+3. **That product's first build.** The service, its migrations and the local estate, where Docker and the keys are checked, and a journey test.
+
+After them the partner opens small workstreams and you suggest each next one; never lay the whole foundation out ahead of the answers. **Each workstream reads only its own part of the layout data.** Sites start private, and you advise when one turns public, by stage: customer-facing sites open at beta, with sign-up closed until the partner decides otherwise. The walk below, the rounds, the read-back and the go's acts, is the material those workstreams take from the layout data; the go's acts run at the first build.
 
 ### The chat questions, before anything is written
 
