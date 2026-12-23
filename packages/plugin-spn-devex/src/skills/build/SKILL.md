@@ -263,5 +263,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **A Compass has one tab for each environment the estate declares, and each tab has its own address** (`RULE.DEVEX.WORKSPACE.684` · MUST · skill:spn-devex/build)
 - **A Compass is prepared from declarations, so it is full before anything runs, and it is filled in by the site's build and never copied** (`RULE.DEVEX.WORKSPACE.685` · MUST · skill:spn-devex/build)
 - **The pages are written for a developer, who reads them to understand, decide and approve** (`RULE.DEVEX.WORKSPACE.697` · MUST · skill:spn-devex/build)
+- **Written words are Markdown checked against a template, and a data page has neither: its page kind lists data sections, each reading typed records through a known dataset's reader, and the agent writes the data and never the page.** (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build)
+- **The Insights page kinds are data pages, each with the sections its kind lists, and their fill-in templates do not exist.** (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build)
 - **Each standard measure has one word, and a lens file, a goal and a report use that word and no other for it** (`RULE.SUPPORT.ANALYTICS.020` · MUST · skill:spn-devex/build)
 - **A target lives in Product › Goals, as [RULE.SUPPORT.PRODUCT.021](../../01-product/08-goals/01-goals.md) says, and Lifecycle › Measure reads the measure against it** (`RULE.SUPPORT.ANALYTICS.023` · MUST · skill:spn-devex/build)

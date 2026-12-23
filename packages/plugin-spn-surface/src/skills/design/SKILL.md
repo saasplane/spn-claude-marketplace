@@ -15,7 +15,7 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
-      "seen": "4486d728"
+      "seen": "cee8a578"
     }
   ]
 }
@@ -59,7 +59,7 @@ The decisions run in one order. Each level of a page owns one thing, and the lev
 | --- | --- | --- |
 | 0 | who the app is for, and the flow | the kind of person every later decision reads, and the path the page is a step of |
 | 1 | the layout | the navigation, and the content the page gets |
-| 2 | the facts, and the page kind | what the data and the person are, which app page kind the screen takes or which site container kind each section of a site's page takes, and what shows each part |
+| 2 | the facts, and the page kind | what the data and the person are, which app page kind the screen takes or which site container kind each section of a site's page takes, whether each section is written or a data section that draws a known dataset's typed records (`RULE.SUPPORT.SURFACE.711` · MUST · skill:spn-surface/language), and what shows each part |
 | 3 | the panels | which parts of the page are framed as a header, content and a footer |
 | 4 | the pattern for each task | how each thing the person does runs, and what they see in each task state |
 | 5 | the blocks | the named block for each part of each pattern, with its props |
@@ -465,8 +465,8 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A reports page runs Goals, then Work, then its evidence, each its own `##`, and fills the whole width** (`RULE.DEVEX.WORKSPACE.701` · MUST · skill:spn-surface/design)
 - **A goal is a container whose item header holds the code as the eyebrow, the title, the facts and the description, and whose body is its KPI cards and then its work strip** (`RULE.DEVEX.WORKSPACE.703` · MUST · skill:spn-surface/design)
 - **On every site kind a name with a tooltip renders as plain text, and an ⓘ goes only on a fact key or a column heading** (`RULE.DEVEX.WORKSPACE.706` · MUST · skill:spn-surface/design)
-- **On every site kind the FOR line is a facts grid under the description, its readers drawn as tags; on the Workstreams, Reports and Surface sites every set-valued name in a facts grid is a tag too** (`RULE.DEVEX.WORKSPACE.707` · MUST · skill:spn-surface/design)
-- **The Workstreams, Reports and Surface sites print by one set of rules** (`RULE.DEVEX.WORKSPACE.708` · MUST · skill:spn-surface/design)
+- **On every site kind the FOR line is a facts grid under the description, its readers drawn as tags; on the Workstreams, Insights and Surface sites every set-valued name in a facts grid is a tag too** (`RULE.DEVEX.WORKSPACE.707` · MUST · skill:spn-surface/design)
+- **The Workstreams, Insights and Surface sites print by one set of rules** (`RULE.DEVEX.WORKSPACE.708` · MUST · skill:spn-surface/design)
 - **A panel holds one or more content parts. It can hold one header and one footer** (`RULE.SUPPORT.APPS.147` · MUST · skill:spn-surface/design)
 - **The card stays a separate block beside the panel** (`RULE.SUPPORT.APPS.148` · MUST · skill:spn-surface/design)
 - **A frame is drawn once on any part of a page** (`RULE.SUPPORT.APPS.149` · MUST · skill:spn-surface/design)

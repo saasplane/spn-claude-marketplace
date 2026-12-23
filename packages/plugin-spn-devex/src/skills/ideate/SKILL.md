@@ -78,7 +78,7 @@ Name the register it belongs in: the workspace's own `docs/registers/decisions.m
 
 `shape` and `design` → `new` where scaffolding is needed, otherwise `implement`. `decision` → done, or `review` where the ruling needs a second reading.
 
-A page that the requirement holds → the `design` skill of the surface plugin, after the contract and before `implement` (`RULE.DEVEX.AGENT.194`). It draws the real units that will ship, keeps no tree file beside them, and names in the page's header the person, the step of the journey and the facts of the data; Figma is an optional sync from those units. The contract it follows is a translation of the construct's *Contract term* column (`RULE.DEVEX.AGENT.195`), so every term the construct defines has its contract term and the contract holds nothing the construct did not decide.
+A page that the requirement holds → the `design` skill of the surface plugin, after the contract and before `implement` (`RULE.DEVEX.AGENT.194` · MUST · skill:spn-devex/ideate). It draws the real units that will ship, keeps no tree file beside them, and names in the page's header the person, the step of the journey and the facts of the data; Figma is an optional sync from those units. A section of figures that are already records is a data section that draws a known dataset's typed records, never figures typed into the page (`RULE.SUPPORT.SURFACE.711` · MUST · skill:spn-surface/language). The contract it follows is a translation of the construct's *Contract term* column (`RULE.DEVEX.AGENT.195` · MUST · skill:spn-devex/ideate), so every term the construct defines has its contract term and the contract holds nothing the construct did not decide.
 
 ## Two directions, and the source decides which
 

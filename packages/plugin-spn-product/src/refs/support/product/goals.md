@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/08-goals.md",
-      "seen": "ea5c8104"
+      "seen": "aa3379a1"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/08-goals/",
-      "seen": "bc9d7c96"
+      "seen": "39c9fe74"
     }
   ]
 }
@@ -50,6 +50,8 @@ A goal's record holds `node` (the product or function it sits at), `owner` (the 
 **A goal's title is a noun of one to three words, its `aim` is one sentence, and its `level` is `ORGANIZATION` or `INTERNAL`** (`RULE.SUPPORT.PRODUCT.054` · MUST · skill:spn-product/shape). A Goals page and a dashboard show the title with the aim beneath it. An INTERNAL goal never reaches the organization's dashboard.
 
 **A KPI's code is `<PRODUCT>.<WORD>`, and its name, description, direction and unit are required** (`RULE.SUPPORT.PRODUCT.055` · MUST · skill:spn-product/shape). The word is one word; a second joins with `_` only against a clash, and at most 12 letters stand after the dot. Goals and KPIs are records in datasets and are never written into the book: a page names a code, and the build reads the record.
+
+**A workspace KPI is `CATALOGUE.NAME` and names the source it reads in `reads`; an app measure is a source and its metric; no KPI code equals a source code; and only goal-named product totals reach the workspace** (`RULE.SUPPORT.PRODUCT.057` · MUST · skill:spn-product/shape). The catalogue is the group the KPI belongs to, such as `KPI`, and `reads` holds the source code, such as `DVX.DELIVERY`, so a KPI's question and its source's measurement can each be renamed alone. An app's own measure is a source and its metric and stays in the app: the workspace takes a product's total only when a goal names it, so a partner's figures are never copied across wholesale.
 
 **A health measure is an INTERNAL goal that keeps, with a bound as its target, and a node holds one to three of them** (`RULE.SUPPORT.PRODUCT.056` · MUST · skill:spn-product/shape). A KPI sits in at most one goal in a period, so a health measure and a growth goal never share a KPI. A catalogue KPI that no active goal uses is a soft finding of the check, never a failure.
 

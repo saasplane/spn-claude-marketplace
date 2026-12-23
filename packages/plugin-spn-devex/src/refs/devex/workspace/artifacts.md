@@ -72,9 +72,7 @@ artifacts/<expose>/<code>/                built by gen; never edited
 | | `SURFACE_FLOW` | `surface/flow-template.md` |
 | | `SURFACE_PAGE` | `surface/page-template.md`, a `<name>.surface.json` file; a sample page of an arc is `workstreams/sample-template.md` |
 | | `SURFACE_SEARCH` | none: the viewer draws it |
-| REPORTS | `REPORTS_HOME` | `home-template.md` |
-| | `REPORTS_DASHBOARD`, `REPORTS_REPORT` | `reports/dashboard-template.md`, `reports/report-template.md` |
-| | `REPORTS_SEARCH` | none: the viewer draws it |
+| INSIGHTS | `INSIGHTS_HOME`, `INSIGHTS_DASHBOARD`, `INSIGHTS_REPORT`, `INSIGHTS_RUN`, `INSIGHTS_SEARCH` | none: each is a data page, whose kind lists data sections that read typed records through a known dataset's reader; the agent writes the records and never the page (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build) and the fill-in templates do not exist (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build) |
 | WORKSTREAMS | `WORKSTREAMS_HOME` | `home-template.md` |
 | | `WORKSTREAMS_WORKSTREAM` | `workstreams/workstream-template.md` |
 | | `WORKSTREAMS_ARC` | `workstreams/arc-template.md` |
@@ -123,7 +121,7 @@ Rules every type shares:
 
 Each gives what the site is prepared from, its page heads, its data files and its menu.
 
-- **DOCS** (`type` REPOSITORY, REPORTS or PRODUCT): a book, a stack's or a product's docs, a repository's reports. A book's pages are `docs/` read by one map and need no `pages/`; a site with its own pages (reports) writes TOPIC pages and keeps its numbers in `content/reports/data/`. Data: categories. Menu: RAIL, RESOURCES, SEARCH, THEME, COPY_LINK.
+- **DOCS** (`type` REPOSITORY, INSIGHTS or PRODUCT): a book, a stack's or a product's docs, a repository's reports. A book's pages are `docs/` read by one map and need no `pages/`; a site with its own pages (reports) writes TOPIC pages and keeps its numbers in `content/insights/data/`. Data: categories. Menu: RAIL, RESOURCES, SEARCH, THEME, COPY_LINK.
 - **GUIDE** (REPOSITORY): tasks, each named as the task, from `content/guides/pages/<category>/<guide>.md`. TOPIC pages. Data: categories, personas from the People table. Menu: RAIL, a group for each category.
 - **HELP** (PRODUCT, `audience` USERS): a product's help centre, written in the product's platform repository from its screens and behaviours; a behaviour is not help, an article answers one question in the reader's words. TOPIC pages. Data: categories, tags. Menu: TOPNAV.
 - **CHANGELOG** (REPOSITORY or PRODUCT): what each release changed, newest first, from `docs/releases/versions/<version>.md`. RELEASE pages. `site.json` carries the `feed`. Menu: TOPNAV, an item for each release.

@@ -426,6 +426,22 @@
       "signature": "spnutils repo promote [options] <to>"
     },
     {
+      "command": "repo prove",
+      "signature": "spnutils repo prove [options] [command]"
+    },
+    {
+      "command": "repo prove push",
+      "signature": "spnutils repo prove push [options]"
+    },
+    {
+      "command": "repo prove seed",
+      "signature": "spnutils repo prove seed [options]"
+    },
+    {
+      "command": "repo prove show",
+      "signature": "spnutils repo prove show [options] <commit>"
+    },
+    {
       "command": "workspace agent-sync",
       "signature": "spnutils workspace agent-sync [options]"
     },

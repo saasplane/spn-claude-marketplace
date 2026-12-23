@@ -1,6 +1,6 @@
 ---
 name: report
-description: Write one of the four reports on a repository — progress (how far it has got: how much is written, built and proved), setup (is it set up the way the standard says), code (where the source departs from the stack's standards) or docs (where the documents depart from the docs standards) — as a page of the workspace's docs, docs/05-reports/03-repos/<repo>/<family>.md (words and blocks only, never a number, a unit or a band); the fifth report type, the Test run page, shows one run from the run's own files and has no page file. Use when the user asks where a repository stands, how finished it is, what is proved or unproved, whether it is set up right, or what breaks the standards. Never run unasked, and never publish the page unless asked. Stack-agnostic; the domain plugin supplies the commands a code or setup report runs.
+description: Write one of the four reports on a repository — progress (how far it has got: how much is written, built and proved), setup (is it set up the way the standard says), code (where the source departs from the stack's standards) or docs (where the documents depart from the docs standards) — as records of the insights dataset, which the workspace's Insights site draws as a data page (the agent writes data and the optional note, never a page, and never a number, a unit or a band); the fifth report type, the Test run page, shows one run from the run's own files and has no page file. Use when the user asks where a repository stands, how finished it is, what is proved or unproved, whether it is set up right, or what breaks the standards. Never run unasked, and never publish the page unless asked. Stack-agnostic; the domain plugin supplies the commands a code or setup report runs.
 ---
 <!-- spn:restates
 {
@@ -11,7 +11,7 @@ description: Write one of the four reports on a repository — progress (how far
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-      "seen": "d5108f2f"
+      "seen": "fd0305ce"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -21,7 +21,7 @@ description: Write one of the four reports on a repository — progress (how far
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "section": "Reports and templates",
-      "seen": "d51f02a5"
+      "seen": "29974a12"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -46,9 +46,11 @@ description: Write one of the four reports on a repository — progress (how far
 
 **Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, and how a reply closes.
 
-**When the report is a page of a reports site, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md) first.** Its DOCS step holds the REPORT page kind and the blocks it takes.
+**When the report is a page of an Insights site, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md) first.** Its DOCS step holds the REPORT page kind and the blocks it takes.
 
 **A report measures one repository against one question, at one moment** (`RULE.DEVEX.WORKSPACE.149` · MUST · skill:spn-devex/report). It has two readers. A leader reads it to learn where things stand and presents it for review, so its first screen stands alone. You read it as a work list: you close the gaps a rule lets you close, and you bring the developer only the decisions that need a person.
+
+**A report is a data page, so you write its records and never the page** (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build). Written words are Markdown checked against a template; a data page has neither. Its page kind lists data sections, each reading typed records through a known dataset's reader, so a figure is never typed twice. You measure, append the records, and add the optional note, which is itself a record; the site draws the page.
 
 **A report is written on request and never on initiative.** If nobody asked, do not write one and do not refresh one.
 
@@ -74,30 +76,32 @@ The block names the type with one `SPDevExDocReportType` value: `PROGRESS` · `S
 
 ## Where it lands, and how it is handed over
 
-**A report is written in the workspace, never in the repository it is about.** Its pages sit in the workspace repo under `docs/05-reports/`: `01-products/<product>/overview.md` (a PRODUCT dashboard), `02-teams/<team>.md` (a TEAM dashboard), the repository dashboard at `/repos/<repo>/` (a `REPORTS_DASHBOARD` page, one tile for each report) and `05-functions/<function>.md` (a FUNCTION dashboard, one for each function whose groups hold measures), all dashboard pages, and `03-repos/<repo>/<family>.md` (REPORT pages: `progress`, `setup`, `code`, `docs`); `04-measures.md` is a dashboard with no type, the measures every page reads by product and by function. Words and blocks only: **a page never holds a number, a unit or a band.** A block names a source (`DVX.*`, or a product module's code) and a query, and the docs build fills the number from the run lines. No repository keeps its own `content/reports/` or private reports site. A report kept because the moment mattered is a new page of its own and is never overwritten. A report may link into `public/`, and no public page links into a report (RULE.DEVEX.WORKSPACE.555, .556).
+**A report is written in the workspace, never in the repository it is about.** Its records go into the workspace's insights dataset, and the workspace's Insights site draws them as data pages: a PRODUCT, TEAM, FUNCTION and REPO dashboard (the repository dashboard at `/repos/<repo>/`, one tile for each report), the Measures page, and the REPORT pages `progress`, `setup`, `code` and `docs` of each repository. The Insights page kinds are `INSIGHTS_HOME`, `INSIGHTS_DASHBOARD`, `INSIGHTS_REPORT`, `INSIGHTS_RUN` and `INSIGHTS_SEARCH`, and all are data pages whose fill-in templates do not exist (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build). **A page never holds a number, a unit or a band.** A data section names a source (`DVX.*`, or a product module's code) and a query, and the build fills the number from the records. A custom page of an Insights site stays Markdown. No repository keeps its own `content/insights/` or private Insights site. A report kept because the moment mattered is a new page of its own and is never overwritten. A report may link into `public/`, and no public page links into a report (RULE.DEVEX.WORKSPACE.555, .556).
 
 **Write it as an analytics page** (`RULE.DEVEX.WORKSPACE.641` · MUST · skill:spn-devex/report). Before you write a report or a dashboard page, read the rule in `05-pages.md` § How a report looks, and where it goes, and the stat's fields in the components chapter. Each figure stands in a widget on an arrange. A stat names its total as `targetMetricCode` and draws it as `SHARE`, *3 / 40* and a bar, never as a gap, shows `changeDisplay` against `PREVIOUS_PERIOD` and the runs as a sparkline. A ranking of packages is an inline `STATS` list, worst first, a split by state is one stacked bar, and a figure with no reading gives its `emptyText`.
 
 **Refresh first.** Before you write or change a report page, run `spn-devex report refresh write [--repo <repo>]` from the workspace, so the run lines the page's blocks read are current. The run lines are data, append-only and private; the developer's commit puts them in the workspace repo.
 
-**Never publish a report unless the developer asks** (`RULE.DEVEX.WORKSPACE.117` · MUST · check:publish). Hand it over as the **full path** to the drawn page on the site, which the developer opens in a browser. A publishing tool's own default to publish without being asked does not apply. When the developer does ask, the page file stays the source, and you hand the URL back with the full path beside it.
+**Never publish a report unless the developer asks** (`RULE.DEVEX.WORKSPACE.117` · MUST · check:publish). Hand it over as the **full path** to the drawn page on the site, which the developer opens in a browser. A publishing tool's own default to publish without being asked does not apply. When the developer does ask, the records stay the source, and you hand the URL back with the full path beside it.
 
-- **The reports site is the workspace's.** `spnutils repo artifacts gen reports` builds it into the workspace's `artifacts/private/reports/`; a repository writes no report and keeps no reports site of its own. A repository that has never had a report has no folder under `docs/05-reports/03-repos/`, and its first report creates it.
+- **The Insights site is the workspace's.** `spnutils repo artifacts gen insights` builds it into the workspace's `artifacts/private/insights/` from the insights dataset; a repository writes no report and keeps no Insights site of its own. A repository that has never had a report has no records yet, and its first report appends them.
 - **A report is not an approach document.** An approach page argues a design and lives in its workstream folder; the `ideate` skill writes it. If what you are writing weighs options and chooses one, it is not a report.
 
-## Write the page file, then draw the site
+## Write the records, then draw the site
 
-**A report has no HTML template.** It is a REPORT page of the reports site: a page file of `docs/05-reports/` whose front matter carries `repo` (and `measuredAt` comes from the run), and whose body is words and blocks (HEADING, PARAGRAPH, FACTS, ANALYTICS, TABLE, CALLOUT, LIST). Read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md) (§ DOCS, page kinds and blocks) for the shapes, and copy the form of the repository's existing report pages, or of another repository's under `docs/05-reports/03-repos/` where it has none. Every rule for filling the page is in this skill.
+**A report has no HTML template, no Markdown and no page file.** It is a REPORT data page of the Insights site, drawn from the records you append: each section below says which records feed it. Read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md) (§ DOCS, page kinds and blocks) for the kinds and the sections each lists, and read the repository's latest records as the form to follow. A custom page of an Insights site is the one written exception, and it stays Markdown.
 
-**Read the report template first:** [`refs/devex/workspace/docs/templates/artifacts/reports/report-template.md`](../../refs/devex/workspace/docs/templates/artifacts/reports/report-template.md) (`RULE.DEVEX.WORKSPACE.621` · MUST · skill:spn-devex/report). Its **Collect** part names the commands each type runs and what each output gives. Then each section of the outline says what feeds it, which blocks draw it and what the reader gets. The outline is one set of HEADING blocks: `## Summary`, `## Findings` (a `###` TABLE for each of the type's own axes), `## Records`, `## Measured` and `## Recommendations`. A section with nothing in it is left out.
+**The agent writes data and never a data page** (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build). Run the measuring commands, decide what is worth saying, append the records through the dataset's own commands (`spnutils repo dataset record create`) and the run lines through `spn-devex report refresh write`, and add the optional note as a record. A command's output stays a raw contract apart from the dataset record that composes it (`RULE.SUPPORT.APPS.349` · MUST · skill:spn-apps/implement).
 
-**Write the page by the runbook:** [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) (its Pick table has the report row, with its template and start command): write the page file, run `spnutils repo artifacts gen reports` and `spnutils repo artifacts check reports`, look at the page on the site, hand on (RULE.DEVEX.WORKSPACE.560).
+**Write the records by the runbook:** [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names what a written page starts from; a report is not one of them. Append the records, run `spnutils repo artifacts gen insights` and `spnutils repo artifacts check insights`, look at the page on the site, hand on (`RULE.DEVEX.WORKSPACE.560` · MUST · check:doc-check).
 
-**Write a report in two passes, the text first and the blocks second** (`RULE.DEVEX.WORKSPACE.533` · MUST · skill:spn-devex/ideate). A report's blocks and figures follow the blocks ref, and the doc-check hook's hints on what was written (a table that reads as a catalog, a passage that calls for a figure, a figure that does not match, a command that is gone) are acted on before the report is finished. Write each section's text in plain sentences first, then give each part the block that shows it best from [`refs/devex/workspace/docs/blocks.md` and `refs/devex/workspace/docs/figures.md`](../../refs/devex/workspace/docs/blocks.md). A report's paragraphs hold the bound of an explaining page, 120 words beside another block and 200 alone (`RULE.DEVEX.WORKSPACE.531` · MUST · check:doc-check), and `spn-devex docs audit` names, as a SOFT `fit` finding, a paragraph that should have been a list, a table or a numbered list.
+**Write a report's notes in two passes, the text first and the blocks second** (`RULE.DEVEX.WORKSPACE.533` · MUST · skill:spn-devex/ideate). A note's paragraphs hold the bound of an explaining page, 120 words beside another block and 200 alone (`RULE.DEVEX.WORKSPACE.531` · MUST · check:doc-check).
 
-**The page file holds content only.** The site draws the forms, in both themes, so a page file carries no markup, no class name and no style.
+**The report kind lists its sections in one order**, as the outline: `## Summary`, `## Findings` (one axis for each table), `## Records`, `## Measured` and `## Recommendations`. A section with nothing in it is left out.
 
-**A report is written by you, not produced by a command.** No tool decides what it says. You run the measuring commands, decide what is worth saying, and write the page file — which is how a report can name a fault no check could.
+**The records hold content only.** The site draws the forms, in both themes, so a record carries no markup, no class name and no style.
+
+**A report is written by you, not produced by a command.** No tool decides what it says. You run the measuring commands, decide what is worth saying, and append the records, which is how a report can name a fault no check could.
 
 ## The header
 
@@ -304,16 +308,16 @@ You never write this page. The site draws it for any run from the run's own file
 
 ## Voice
 
-**A report takes the one voice** (`RULE.DEVEX.WORKSPACE.096` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), with the plain words above: second person where you address the reader, present tense, short sentences. The tables stay records and are never warmed. Load `refs/devex/workspace/docs/doc-sets.md` § One voice before writing. `spnutils repo artifacts check reports` checks the page.
+**A report takes the one voice** (`RULE.DEVEX.WORKSPACE.096` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), with the plain words above: second person where you address the reader, present tense, short sentences. The tables stay records and are never warmed. Load `refs/devex/workspace/docs/doc-sets.md` § One voice before writing. `spnutils repo artifacts check insights` checks the page.
 
 ## How to write one
 
 1. **Confirm the report type and the repository.** If the request names no repository and the workspace holds more than one, ask — never infer from the last file touched.
 2. **Run the measuring commands** for the type, from a clean working tree, and keep what each printed. Record the commit you read.
 3. **Read the sources, not summaries of them.** The point of a report is the difference between what the tree contains and what the docs claim.
-4. **Write the page file** `docs/05-reports/03-repos/<repo>/<type>.md` in the workspace repository: its head, then the five sections in the outline, in order, from what you measured.
+4. **Append the records** to the workspace's insights dataset: the findings, the records and the measured rows the five sections below draw, in that order, from what you measured, and the optional note. Write no page.
 5. **Set Decided by on every record**, by § Who decides, and write the Needs you cards.
-6. **Draw and check the site**: run `spnutils repo artifacts gen reports` and `spnutils repo artifacts check reports`, look at the page on the site, and make sure every number on it traces to a Measured row.
+6. **Draw and check the site**: run `spnutils repo artifacts gen insights` and `spnutils repo artifacts check insights`, look at the page on the site, and make sure every number on it traces to a Measured row.
 7. **Hand it over as the full path.** Say the verdict in one line. Then open an arc for the records you may close, and raise the Needs you cards as `Q<n>` cards on its page. Publish nothing unless the developer asks.
 
 ## What a report's "current" is, the dashboard, and the repair loop
@@ -329,15 +333,15 @@ You never write this page. The site draws it for any run from the run's own file
 **`spn-devex report refresh check|write [--repo <repo>]` measures the repos of the workspace's products and appends the run to the workspace's data.** Run it from the workspace repo; anywhere else it refuses and names the workspace. Run it when a developer asks for the reports to be brought current, and before writing a report page (`RULE.DEVEX.WORKSPACE.212` · MUST · check:doc-check). A release, a close or a finished run is not a reason to run it.
 
 - **What it reads**: the product map, the Repository column of each product page's `## Realized by` table under `docs/02-constructs/01-products/`, the first row being the lead repo. With `--repo` it measures that repo alone.
-- **What it appends**: one `SPArtifactReportRun` JSON line per family to `content/reports/data/devex/runs/<repo>/DVX.<FAMILY>.jsonl`, and one audit line (who ran it, when, which repos) to `content/reports/data/devex/runs/audit.jsonl`. `check` prints those lines and writes nothing.
-- **What it never does**: edit a page file, or write a number into one. A record holding anything but a rule, a location and a severity is refused. A run that stopped is `partial: true`.
+- **What it appends**: one `SPArtifactReportRun` JSON line per family to `content/insights/data/devex/runs/<repo>/DVX.<FAMILY>.jsonl`, and one audit line (who ran it, when, which repos) to `content/insights/data/devex/runs/audit.jsonl`. `check` prints those lines and writes nothing.
+- **What it never does**: write a page, or write a number into a note. A record holding anything but a rule, a location and a severity is refused. A run that stopped is `partial: true`.
 - **A family it cannot measure yet** (today setup, code and docs, and a repo that owes no progress report) is listed in the line's `skipped`, never guessed. Read those by the steps above; the run line stays the place the build reads.
 - **What it leaves to you**: every sentence of every page.
 - **A page draws no stale notice**: the evidence names the day each repository was measured, and only a run from the default branch or a release, taken from a clean tree, feeds a dashboard; any other run shows only on its own report page, labelled with the reason (`RULE.DEVEX.WORKSPACE.705` · MUST · skill:spn-devex/report).
 
 ## What this skill never does
 
-- **Never write a report outside the workspace's `docs/05-reports/`, and never a number into a page.** A finding that belongs in a standard is a decision entry someone else makes.
+- **Never write a report page, and never a number into a page or a note.** The agent writes records in the workspace's insights dataset. A finding that belongs in a standard is a decision entry someone else makes.
 - **Never generate on a schedule or a hunch.** On request only.
 - **Never leave two live copies of one type.** The report is replaced in place.
 - **Never fix what it finds.** The arc and the cards do that, after the report.
@@ -360,7 +364,7 @@ You never write this page. The site draws it for any run from the run's own file
 - **The time ledger records how long each command took and in which stage, and a report reads it** (`RULE.DEVEX.FUNCTION.123` · MUST · skill:spn-devex/report)
 - **A command that runs a test is recorded with the stage Test, whatever stage the window is in** (`RULE.DEVEX.FUNCTION.125` · MUST · skill:spn-devex/report)
 - **The KPI readings a refresh derives, such as releases, rework and the proving share, sit in the work source as one row for each day and value** (`RULE.DEVEX.FUNCTION.126` · MUST · skill:spn-devex/report)
-- **Every figure on the workspace reports site is answered from a recorded file, collected by `report refresh`, built, published and then only read** (`RULE.DEVEX.FUNCTION.127` · MUST · skill:spn-devex/report)
+- **Every figure on the workspace Insights site is answered from a recorded file, collected by `report refresh`, built, published and then only read** (`RULE.DEVEX.FUNCTION.127` · MUST · skill:spn-devex/report)
 - **The Agent stewards artifacts and never manufactures them** (`RULE.DEVEX.WORKSPACE.104` · MUST · skill:spn-devex/report)
 - **A report says where a repository stands at one moment, for two readers** (`RULE.DEVEX.WORKSPACE.149` · MUST · skill:spn-devex/report)
 - **The header names the report and says when its numbers were true** (`RULE.DEVEX.WORKSPACE.192` · MUST · skill:spn-devex/report)
@@ -377,8 +381,8 @@ You never write this page. The site draws it for any run from the run's own file
 - **A `MANUAL` row counts in none of the numbers** (`RULE.DEVEX.WORKSPACE.415` · MUST · skill:spn-devex/report)
 - **The Setup report is about setup only** (`RULE.DEVEX.WORKSPACE.416` · MUST · skill:spn-devex/report)
 - **A section that holds only a table or a code block is drawn flush, and the fix is made for the whole kind** (`RULE.DEVEX.WORKSPACE.438` · MUST · skill:spn-devex/report)
-- **A page of an artifact site has a Markdown template, which the agent reads before it writes the page file** (`RULE.DEVEX.WORKSPACE.621` · MUST · skill:spn-devex/report)
-- **Every report of every repository is a page of the workspace's reports site, and no repository keeps its own reports site** (`RULE.DEVEX.WORKSPACE.639` · MUST · skill:spn-devex/report)
+- **A written page of an artifact site has a Markdown template, which the agent reads before it writes the page file** (`RULE.DEVEX.WORKSPACE.621` · MUST · skill:spn-devex/report)
+- **Every report of every repository is a page of the workspace's Insights site, and no repository keeps its own Insights site** (`RULE.DEVEX.WORKSPACE.639` · MUST · skill:spn-devex/report)
 - **A page is answered from raw rows, and a repository whose head has moved shows it** (`RULE.DEVEX.WORKSPACE.640` · MUST · skill:spn-devex/report)
 - **A report page and a dashboard page are analytics pages** (`RULE.DEVEX.WORKSPACE.641` · MUST · skill:spn-devex/report)
 - **A report runs when somebody asks for it, and each run is stamped. Only a run from the default branch or a release, taken from a clean tree, feeds a dashboard, and every page shows its stamp** (`RULE.DEVEX.WORKSPACE.642` · MUST · skill:spn-devex/report)
@@ -386,7 +390,7 @@ You never write this page. The site draws it for any run from the run's own file
 - **A home holds doors only** (`RULE.DEVEX.WORKSPACE.644` · MUST · skill:spn-devex/report)
 - **A reports page draws its work from what the work was aimed at, and says its date once** (`RULE.DEVEX.WORKSPACE.669` · MUST · skill:spn-devex/report)
 - **Each dashboard covers the goals its node holds** (`RULE.DEVEX.WORKSPACE.702` · MUST · skill:spn-devex/report)
-- **No goal is typed into report Markdown, and the build draws goals from the records** (`RULE.DEVEX.WORKSPACE.704` · MUST · skill:spn-devex/report)
+- **No goal is typed into a page, and the build draws goals from the records** (`RULE.DEVEX.WORKSPACE.704` · MUST · skill:spn-devex/report)
 - **"Current" on a report is one of four things, and every page says which** (`RULE.DEVEX.WORKSPACE.715` · MUST · skill:spn-devex/report)
 - **The Progress report names how each behaviour was proven, and one Test run page shows any run** (`RULE.DEVEX.WORKSPACE.716` · MUST · skill:spn-devex/report)
 - **A repository has a dashboard, and Standards is only a section of it** (`RULE.DEVEX.WORKSPACE.717` · MUST · skill:spn-devex/report)

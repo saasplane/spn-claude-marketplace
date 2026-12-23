@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "b68db3fb"
+      "seen": "d3f6a3d7"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -29,7 +29,7 @@
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-      "seen": "11d51c34"
+      "seen": "7ba934b2"
     },
     {
       "path": "spn-foundation/CONCEPT.md",
@@ -199,7 +199,7 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 | CLAUDE_MARKETPLACE | none | `docs/` |
 | DEVEX, one for each organization | none | `workstreams/` |
 
-**A site is private when its words are for the team.** Support's docs and reports are private, and so are Platform's docs, guides and surface. The sites a customer or a visitor reads, a product's website, help, changelog and blog, become fully public at beta and not before: every site is private through alpha, and a site that stays internal stays private at every stage. Beta runs in the production environment and is closed, with no public sign-up page unless the developer, or a partner for its product, decides to open one; the website offers *request access* in place of *sign up*, and people come in by invitation. SaaS Plane follows the same pattern, with only its website and its legal pages public, and the Foundation's own sites, the book included, stay private until SaaS Plane opens. Every repository that keeps a docs tree, other than the foundation and the workspace, builds a private DOCS site, and the workspace's docs site stays public, so the organization's page for each product is the only docs a visitor reads (`RULE.DEVEX.WORKSPACE.656`).
+**A site is private when its words are for the team.** Support's docs and reports are private, and so are Platform's docs, guides and surface. The sites a customer or a visitor reads, a product's website, help, changelog and blog, become fully public at beta and not before: every site is private through alpha, and a site that stays internal stays private at every stage. Beta runs in the production environment and is closed, with no public sign-up page unless the developer, or a partner for its product, decides to open one; the website offers *request access* in place of *sign up*, and people come in by invitation. SaaS Plane follows the same pattern, with only its website and its legal pages public, and the Foundation's own sites, the book included, stay private until SaaS Plane opens. Every repository that keeps a docs tree, other than the foundation and the workspace, builds a private DOCS site, and the workspace's docs site stays public, so the organization's page for each product is the only docs a visitor reads (`RULE.DEVEX.WORKSPACE.656` · MUST · skill:spn-devex/build).
 
 **The base language's Surface site is Support's, and the foundation builds none** (`RULE.DEVEX.WORKSPACE.681` · MUST · skill:spn-devex/build). Support hosts the site that shows the foundation's `base` language and draws each of its page kinds from Support's showcase units on the Atelier dataset. Four repositories hold a Surface site, each at most one: Support, the platform, the hiring repository and Launchpad.
 
@@ -218,9 +218,9 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 | `docs/specs/surface/languages/<name>/spdl.json` | a design language, the spec alone | a Surface site that names it, the showcase |
 | the workspace's `data/<org>/` and `data/<org>-workspace/` | the organization's records, the first public (`records/org.json`: `org`, `legal`, `contact`, `policies`, `locale`) and the second private (the organization model) | every site in every repository |
 
-**A SURFACE site is an authored content site naming one design language, and a Surface page is one of four kinds** (`RULE.DEVEX.WORKSPACE.652` · `RULE.DEVEX.WORKSPACE.688` · MUST · skill:spn-devex/build). The agent writes and keeps its pages true and no generator builds them: HOME, LANGUAGE, TOPIC or CUSTOM. A LANGUAGE page draws a part, BRAND, DRAWING, MOTION or a CATEGORY, from the language file and is never typed. A TOPIC page holds words and Surface blocks, `::surface-unit` for a built unit, `::surface-screen` for a routed screen and `::surface-tree` for a design not built yet (`RULE.DEVEX.WORKSPACE.690`), each taking its data only from the dataset (`RULE.DEVEX.WORKSPACE.692`). Its sidebar is three captions, Design language, Modules and Apps, owner first, with an app's screens in its menu's order and an empty layer not listed (`RULE.DEVEX.WORKSPACE.653`), and its source is one folder, `content/surface/` with `home.md`, `language/`, `modules/<code>/` and `apps/<package>/` (`RULE.DEVEX.WORKSPACE.687`).
+**A SURFACE site is an authored content site naming one design language, and a Surface page is one of four kinds** (`RULE.DEVEX.WORKSPACE.652` · MUST · skill:spn-devex/build) and (`RULE.DEVEX.WORKSPACE.688` · MUST · skill:spn-surface/design). The agent writes and keeps its pages true and no generator builds them: HOME, LANGUAGE, TOPIC or CUSTOM. A LANGUAGE page draws a part, BRAND, DRAWING, MOTION or a CATEGORY, from the language file and is never typed. A TOPIC page holds words and Surface blocks, `::surface-unit` for a built unit, `::surface-screen` for a routed screen and `::surface-tree` for a design not built yet (`RULE.DEVEX.WORKSPACE.690` · MUST · skill:spn-surface/design), each taking its data only from the dataset (`RULE.DEVEX.WORKSPACE.692` · MUST · skill:spn-surface/design). Its sidebar is three captions, Design language, Modules and Apps, owner first, with an app's screens in its menu's order and an empty layer not listed (`RULE.DEVEX.WORKSPACE.653` · MUST · skill:spn-surface/design), and its source is one folder, `content/surface/` with `home.md`, `language/`, `modules/<code>/` and `apps/<package>/` (`RULE.DEVEX.WORKSPACE.687` · MUST · skill:spn-surface/design).
 
-**A workspace's docs site holds a Compass, one for the organization and one under each product's page** (`RULE.DEVEX.WORKSPACE.683` · MUST · skill:spn-devex/build). It is a page of the kind `COMPASS` that holds only links, sample sign-ins and endpoints, in a fixed order of groups, with one tab for each environment the estate declares (`RULE.DEVEX.WORKSPACE.684`). Its page file holds only its head, and the site's build fills the rest from what the estate and the repositories declare, never copied and holding no secret value (`RULE.DEVEX.WORKSPACE.685`). The pages chapter's *The Compass* states it.
+**A workspace's docs site holds a Compass, one for the organization and one under each product's page** (`RULE.DEVEX.WORKSPACE.683` · MUST · skill:spn-devex/build). It is a page of the kind `COMPASS` that holds only links, sample sign-ins and endpoints, in a fixed order of groups, with one tab for each environment the estate declares (`RULE.DEVEX.WORKSPACE.684` · MUST · skill:spn-devex/build). Its page file holds only its head, and the site's build fills the rest from what the estate and the repositories declare, never copied and holding no secret value (`RULE.DEVEX.WORKSPACE.685` · MUST · skill:spn-devex/build). The pages chapter's *The Compass* states it.
 
 **A product is not a company.** A product says what a site speaks for; the company is one dataset of the workspace. **A built page carries no address**: the viewer builds the head from the address it is served at.
 
@@ -612,6 +612,8 @@ kind: a good example beside a poor one shows the difference faster than the rule
 6. Read the three levels aloud once, and rewrite any sentence you stumble on.
 
 ### The templates sit beside the chapters, in `templates/`
+
+**A page is either written or drawn from data** (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build). Written words are Markdown checked against a template. A data page has neither: its page kind lists data sections, each reading typed records through a known dataset's reader, so a figure is never typed twice, and the agent writes the records and never the page. The Insights page kinds, `INSIGHTS_HOME`, `INSIGHTS_DASHBOARD`, `INSIGHTS_REPORT`, `INSIGHTS_RUN` and `INSIGHTS_SEARCH`, are data pages, and their fill-in templates do not exist (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build). The one written piece on an Insights page is its optional note, itself a record; a custom page of an Insights site stays Markdown.
 
 Every page somebody writes by hand is copied from a template, and the templates live in the docs domain's own `templates/` folder — beside the chapters that state their rules. **A template holds a page's shape — its sections, its slots and the two lines that load the shared stylesheet and script — and no rule**, so a rule is stated in one place only. **A seat may hold that one folder that is not documents.** It is unnumbered, because you consult a template rather than reading the set in order, and it is excluded from the document checks **by the folder rather than per file**: a per-file exemption is a hole, and a named folder is a rule. **Each template names the chapter sections that govern it**, at the top of the file; a change to a template's shape is edited in the template, and `restates files check` reports a plugin copy that has fallen behind it.
 

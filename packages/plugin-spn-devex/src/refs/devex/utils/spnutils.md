@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "474f23fe"
+      "seen": "31ae3ebc"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -205,7 +205,7 @@ hand edits included, and writes a clean dataset's files back in their fixed form
 ```text
 spnutils repo prove [--base <ref>] [--tier <tier>] [--node <package>] [--id <behaviour>] [--suite <file>] [-t <case>] [--plan] [--report] [--cold] [--runner --env <environment>]
 spnutils repo prove show <commit> [--cloud]   what is proven at a commit, by whom, and any open key fault
-spnutils repo prove push                 pushes your own team-notes ref, and no other
+spnutils repo prove push [--remote <name>] writes this machine's results for HEAD into your own note and pushes your own notes ref, and no other, to the remote (origin when none is named); pushing notes is your act, nothing else does it
 spnutils repo prove seed --from <run>    seeds verdicts from a clean run already made
 spnutils repo prove prune                drops notes that nothing can reach any more
 ```

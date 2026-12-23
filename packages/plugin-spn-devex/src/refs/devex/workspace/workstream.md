@@ -13,7 +13,7 @@
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "caac2b18"
+      "seen": "ff935d81"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -61,7 +61,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "b68db3fb"
+      "seen": "d3f6a3d7"
     }
   ]
 }
@@ -1138,7 +1138,7 @@ comes back on its event, and wrong or unneeded work has none. `workstream row di
 the words and the row's *What*. Discarded is no state, so no page shows it and the close never sees it.
 Only a waiting, ready or deferred row goes. A row running, stopped, landed or carried is refused, and so
 is a row with rows under it or a row another row waits on, until those are discarded or rewritten. The
-page moves only where the arc's goal or repositories moved with it, and then only its written *Why* and *What* are owed (`RULE.DEVEX.WORKSPACE.698`).
+page moves only where the arc's goal or repositories moved with it, and then only its written *Why* and *What* are owed (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check).
 
 **A row with rows under it takes its state from them**, and never has one written. **A row that waits
 on a card names it in `blockedBy`** (`q<n>`): it is not ready while the card is open, nobody picks it
@@ -1634,9 +1634,9 @@ colour appears only when the arc's steps work out `LANDED`.
 
 **A part that moves never puts the approach page behind** (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check). The
 page's *Plan*, *How* and *Deferred* are drawn from the arcs' and the suggestions' records, so a part proposed,
-re-goaled or widened to a new repository changes them with no edit, and no stamp is kept on a *Plan* row. A workstream has four pages, each in three zones and written for a developer (`RULE.DEVEX.WORKSPACE.694`, `RULE.DEVEX.WORKSPACE.697`): the approach, the ideate part, each build part and the follow-ups part. Only what
+re-goaled or widened to a new repository changes them with no edit, and no stamp is kept on a *Plan* row. A workstream has four pages, each in three zones and written for a developer (`RULE.DEVEX.WORKSPACE.694` · MUST · check:doc-check) and (`RULE.DEVEX.WORKSPACE.697` · MUST · skill:spn-devex/build): the approach, the ideate part, each build part and the follow-ups part. Only what
 judgement writes, *Why* and *What*, is the agent's to keep true, and a part's domains are its content headings: the
-approach's domains are their union (`RULE.DEVEX.WORKSPACE.696`). `workstream state check` fails an arc with no preview
+approach's domains are their union (`RULE.DEVEX.WORKSPACE.696` · MUST · check:artifact-workstream-outline.spec.ts). `workstream state check` fails an arc with no preview
 and an arc whose own *Plan* row does not link it, and the Stop hook refuses to end a turn on it. A `What` or `How` subsection that has a preview ends in a *Read the
 preview →* line. The subsection says the decision in two or three sentences, and the preview holds
 the detail. The page never states a preview's tables, trees or lists a second time, and one section
