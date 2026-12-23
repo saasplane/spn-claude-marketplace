@@ -81,10 +81,14 @@ const read = async (recordType) => (await provider.searchDatasetRecords({ datase
 
 const memo = new Map<string, Catalogue | null>();
 
-/** The workspace's dataset folder: `data/<org>-workspace` of the workspace repository. Null where there is none. */
+/** The folder that holds a repository's dataset folders: `data/datasets/`, and the earlier `data/` of a repository not yet moved. */
+export const datasetsRootOf = (repo: string): string => existsSync(join(repo, "data", "datasets")) ? join(repo, "data", "datasets") : join(repo, "data");
+
+/** The workspace's dataset folder: `data/datasets/<org>-workspace` of the workspace repository. Null where there is none. */
 const workspaceDataset = (repo: string): string | null => {
-  const names = (() => { try { return readdirSync(join(repo, "data")); } catch { return []; } })();
-  return names.sort().find((name) => name.endsWith("-workspace") && existsSync(join(repo, "data", name, "dataset.json"))) ?? null;
+  const root = datasetsRootOf(repo);
+  const names = (() => { try { return readdirSync(root); } catch { return []; } })();
+  return names.sort().find((name) => name.endsWith("-workspace") && existsSync(join(root, name, "dataset.json"))) ?? null;
 };
 
 /** Every KPI the catalogue holds, by code, read from the workspace's dataset through `SPDatasetProviderFile`; null where the workspace has no dataset or Support 27.1.0 is not installed. */
@@ -99,7 +103,7 @@ export function kpiCatalogue(root: string): Catalogue | null {
   let out: Catalogue | null = null;
   if (pkg) {
     try {
-      const text = execFileSync(process.execPath, ["-e", READER, pkg, join(repo, "data"), dataset], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60000 });
+      const text = execFileSync(process.execPath, ["-e", READER, pkg, datasetsRootOf(repo), dataset], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60000 });
       out = new Map();
       for (const one of JSON.parse(text) as Array<{ code: string; retired: boolean }>) out.set(one.code, { retired: one.retired });
     } catch { out = null; }

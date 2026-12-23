@@ -41,22 +41,13 @@ export function parentName(extendsRef: unknown): string | null {
 /** Where a language is kept: `docs/specs/surface/languages/<name>/`, and the older place a release still reads. */
 export const LANGUAGES = join("docs", "specs", "surface", "languages");
 const OLD_LANGUAGES = join("docs", "specs", "design-languages");
-/** Where a language stood in Support 20: `content/surface/<name>/`, read for one release, and named once on stderr. */
-const CONTENT_LANGUAGES = join("content", "surface");
-const warned = new Set<string>();
-/** Says once for each run that a language is read from `content/surface/<name>`. */
-function warnContentPlace(name: string): void {
-  if (warned.has(name)) return;
-  warned.add(name);
-  process.stderr.write(`content/surface/${name} is read from its old place: move it to docs/specs/surface/languages/${name}\n`);
-}
 /** A language's spec, by its fixed name. */
 export const SPEC_FILE = "spdl.json";
 
 /** The repository that holds the language: the folder named, or the first of the working folder and its parents that is or holds one. */
 export function bookFrom(start: string): string | null {
   for (let at = resolve(start), up = 0; up < 8; up++, at = dirname(at)) {
-    for (const candidate of [at, join(at, "spn-foundation")]) if (existsSync(join(candidate, LANGUAGES)) || existsSync(join(candidate, OLD_LANGUAGES)) || existsSync(join(candidate, CONTENT_LANGUAGES, "base", SPEC_FILE))) return candidate;
+    for (const candidate of [at, join(at, "spn-foundation")]) if (existsSync(join(candidate, LANGUAGES)) || existsSync(join(candidate, OLD_LANGUAGES))) return candidate;
   }
   return null;
 }
@@ -78,11 +69,10 @@ export function findLanguage(asked: string, book: string | null, spec: string | 
     return existsSync(file) ? { spec: file, folder: dirname(file), name, notes } : null;
   }
   if (!book) return null;
-  for (const [base, older] of [[LANGUAGES, false], [OLD_LANGUAGES, true], [CONTENT_LANGUAGES, true]] as const) {
+  for (const [base, older] of [[LANGUAGES, false], [OLD_LANGUAGES, true]] as const) {
     for (const candidate of name === asked ? [name] : [name, asked]) {
       const fixed = join(book, base, candidate, SPEC_FILE);
       const later = `a language is kept at ${join(book, LANGUAGES, candidate, SPEC_FILE)}, the only path a later release reads`;
-      if (existsSync(fixed) && base === CONTENT_LANGUAGES) { warnContentPlace(candidate); return { spec: fixed, folder: dirname(fixed), name: candidate, notes }; }
       if (existsSync(fixed)) return { spec: fixed, folder: dirname(fixed), name: candidate, notes: older ? [...notes, `note: read ${fixed}, the old folder; ${later}`] : notes };
       const named = join(book, base, candidate, `${candidate}.spdl.json`);
       if (existsSync(named)) return { spec: named, folder: dirname(named), name: candidate, notes: [...notes, `note: read ${named}, the old file name; ${later}`] };

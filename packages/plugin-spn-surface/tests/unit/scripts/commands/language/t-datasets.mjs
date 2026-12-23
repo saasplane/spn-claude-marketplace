@@ -1,4 +1,4 @@
-// `language check`'s data half (RULE.SUPPORT.SURFACE.629): the repository's datasets in the fixed form are `spnutils repo dataset check`'s to read.
+// `language check`'s data half (RULE.SUPPORT.SURFACE.629): the repository's datasets in the fixed form are `spnutils data dataset check`'s to read.
 // A fake spnutils stands in for it, so the proof is what the half does with its answer, not the command itself.
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -20,10 +20,10 @@ process.on("exit", () => rmSync(root, { recursive: true, force: true }));
 const put = (file, text) => { mkdirSync(resolve(file, ".."), { recursive: true }); writeFileSync(file, text); };
 const fake = (name, body) => { const file = join(root, name); put(file, `#!/bin/sh\n${body}\n`); chmodSync(file, 0o755); return file; };
 
-console.log("=== language check — the data half calls repo dataset check");
+console.log("=== language check — the data half calls data dataset check");
 const repo = join(root, "repo");
-put(join(repo, "data", "atelier", "dataset.json"), "{}");
-put(join(repo, "data", "old", "index.json"), "{}");
+put(join(repo, "data", "datasets", "atelier", "dataset.json"), "{}");
+put(join(repo, "data", "datasets", "old", "index.json"), "{}");
 ok("a folder with a dataset.json is a dataset in the fixed form, and one with an index.json is not", datasetCodes(repo).join() === "atelier", datasetCodes(repo).join());
 ok("a repository with no data folder holds no dataset", datasetCodes(join(root, "none")).length === 0);
 
@@ -35,9 +35,9 @@ process.env.SPN_SURFACE_SPNUTILS = fake("refuse", 'echo "atelier/records/org.jso
 const refused = checkDatasets(repo);
 ok("a refusal comes back as a problem naming its words", refused.problems.length === 1 && refused.problems[0].startsWith("dataset: atelier/records/org.json"), JSON.stringify(refused));
 
-process.env.SPN_SURFACE_SPNUTILS = fake("older", 'echo "unknown command \\`repo dataset\\`"; exit 1');
+process.env.SPN_SURFACE_SPNUTILS = fake("older", 'echo "unknown command \\`data\\`"; exit 1');
 const older = checkDatasets(repo);
-ok("an spnutils with no `repo dataset` is a note that nothing was checked, never a problem", !older.problems.length && older.notes.length === 1 && /27\.1\.0/.test(older.notes[0]), JSON.stringify(older));
+ok("an spnutils with no `data` group is a note that nothing was checked, never a problem", !older.problems.length && older.notes.length === 1 && /no `data` group/.test(older.notes[0]), JSON.stringify(older));
 
 process.env.SPN_SURFACE_SPNUTILS = join(root, "absent");
 const absent = checkDatasets(repo);

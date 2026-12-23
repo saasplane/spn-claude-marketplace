@@ -1758,9 +1758,9 @@ export function walkFiles(dir: string, keep: (p: string) => boolean, out: string
     // `templates/`*). A template's block carries placeholders, it sits in no reading order, and it
     // is never a mirror of anything — so no walk of a seat may pick one up as a document.
     if (e === TEMPLATES) continue;
-    // `content/` and `artifacts/` sit at a repository's root and are no seat: the face generator reads none of what they hold.
+    // `data/` and `artifacts/` sit at a repository's root and are no seat: the face generator reads none of what they hold.
     // The artifacts pocket inside `docs/` is the producer's own place until the pages move out, so a walk of `docs/` still reads it.
-    if (e === "content" || (e === POCKET.artifacts && basename(dir) !== DOCS)) continue;
+    if (e === "content" || e === "data" || (e === POCKET.artifacts && basename(dir) !== DOCS)) continue;
     const p = join(dir, e);
     let st; try { st = statSync(p); } catch { continue; }
     if (st.isDirectory()) walkFiles(p, keep, out);
@@ -2167,7 +2167,7 @@ const SURFACE_MARKER = /<!-- spn:generated (surface-catalogue|surface-design-lan
 
 /**
  * The surface blocks: each marker in a seat names what it draws, and a marker that cannot be resolved is a finding, never a skip.
- * `surface-catalogue` is drawn from the folder `content/surface/catalogue/`, `surface-design-language` from the spec its `spec=` names.
+ * `surface-catalogue` is drawn from the folder `docs/specs/surface/catalogue/`, `surface-design-language` from the spec its `spec=` names.
  */
 function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: string[], findings: Finding[]): void {
   const carriers: Array<{ file: string; src: string; markers: Array<{ block: string; what: string; spec: string | null }> }> = [];
@@ -2177,7 +2177,7 @@ function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: 
     const markers = [...src.matchAll(SURFACE_MARKER)].map((m) => ({ block: m[1], what: m[1] + m[2], spec: /(?:^| )spec=(\S+)/.exec(m[2])?.[1] ?? null }));
     if (markers.length) carriers.push({ file, src, markers });
   }
-  const catalogueFile = join(tree, "..", "content", "surface", "catalogue", "spcatalogue.json");
+  const catalogueFile = join(tree, "specs", "surface", "catalogue", "spcatalogue.json");
   const asked = (b: string): boolean => scope.blocks.includes(b);
   const problem = (file: string, message: string) => findings.push({ check: "face", grade: "RULE", file, message });
   const read = carriers.length ? readCatalogue(catalogueFile) : { catalogue: null, problems: [] };
@@ -2191,11 +2191,11 @@ function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: 
       let body: string;
       if (marker.block === "surface-catalogue") {
         if (marker.what !== "surface-catalogue") { problem(file, `\`${marker.what}\`: a surface-catalogue marker takes no parameter`); continue; }
-        body = renderCatalogue(read.catalogue, "content/surface/catalogue/spcatalogue.json");
+        body = renderCatalogue(read.catalogue, "docs/specs/surface/catalogue/spcatalogue.json");
       } else {
         if (!marker.spec || marker.what !== `surface-design-language spec=${marker.spec}`) { problem(file, `\`${marker.what}\`: a surface-design-language marker names its spec as \`spec=<path from docs/>\` and nothing else`); continue; }
         const specFile = join(tree, marker.spec);
-        const { chain, problems } = readChain(specFile, read.catalogue.outline, [join(tree, "..", "content", "surface")]);
+        const { chain, problems } = readChain(specFile, read.catalogue.outline, [join(tree, "specs", "surface")]);
         if (problems.length) { problem(file, `\`${marker.what}\` cannot be drawn:\n         ${problems.join("\n         ")}`); continue; }
         const resolved = resolveLanguage(read.catalogue, chain);
         for (const m of resolved.problems) problem(file, `\`${marker.what}\`: ${m}`);

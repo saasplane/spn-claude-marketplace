@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md",
-      "seen": "a6284541"
+      "seen": "645a5564"
     }
   ]
 }
@@ -236,7 +236,7 @@ So one language can serve many apps that each wear their own colours.
 
 ## The language file and its dataset — 🔮
 
-A language is one spec file, `docs/specs/surface/languages/<name>/spdl.json`, holding its choices and nothing else (`RULE.SUPPORT.SURFACE.628` · MUST · skill:spn-surface/language). It holds no `types.json`, no `samples.json`, no `data/` and no `assets/`: its records are a dataset beside the repository's sites, and its samples are pages of the repository's Surface site. The older path `content/surface/<name>/` is read for one release, with a warning that names the new path.
+A language is one spec file, `docs/specs/surface/languages/<name>/spdl.json`, holding its choices and nothing else (`RULE.SUPPORT.SURFACE.628` · MUST · skill:spn-surface/language). It holds no `types.json`, no `samples.json`, no `data/` and no `assets/`: its records are a dataset beside the repository's sites, and its samples are pages of the repository's Surface site.
 
 **A dataset sits beside the language, and a Surface site reads it through `dataset:` links.** A language reads none of it. The dataset's states, its seam and its folder form are the Data refs of the spn-apps plugin (`support/data/datasets.md`), and this plugin restates none of them:
 
@@ -247,7 +247,7 @@ A language is one spec file, `docs/specs/surface/languages/<name>/spdl.json`, ho
 | `records/<record-type>.json` | the records of one definition, each with an `id`; a reference is the other record's id |
 | `assets/` and `assets.json` | `brand/`, `pictures/<record-type>/<key>.webp` and `drawings/`; one entry for each file that exists, with its id, source and licence |
 
-`spn-surface language resolve <name>` finds a language live, in one order: the repository's own, then an installed package's (`spnutils apps installed`), then the `base` this plugin carries, and prints each step (`RULE.SUPPORT.SURFACE.640` · MUST · skill:spn-surface/language). `spn-surface language check <name>` keeps its language checks and calls `spnutils repo dataset check` for the data, and reads the language against its contract states and the catalogue, and `spn-surface language diff <name>` refuses a break against the chain at the branch's base.
+`spn-surface language resolve <name>` finds a language live, in one order: the repository's own, then an installed package's (`spnutils apps installed`), then the `base` this plugin carries, and prints each step (`RULE.SUPPORT.SURFACE.640` · MUST · skill:spn-surface/language). `spn-surface language check <name>` keeps its language checks and calls `spnutils data dataset check` for the data, and reads the language against its contract states and the catalogue, and `spn-surface language diff <name>` refuses a break against the chain at the branch's base.
 
 ## What is not checked yet
 

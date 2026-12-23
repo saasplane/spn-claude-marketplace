@@ -1,5 +1,5 @@
 // RESTATES: `docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md` § The figures, and
-// the guide site's `content/guides/pages/home.md` § Before step 1 — your machine, which names the browser this needs.
+// the guides items dataset's home page, `data/datasets/<code>/records/guide-task/`, § Before step 1 — your machine, which names the browser this needs.
 // The chapters are the source of truth; a rule change is edited there first, then here.
 //
 // Two halves under one subject: the geometry check reads a spec and the SVG it draws to; the browser
@@ -326,13 +326,11 @@ function drawSpecs(args: string[]): number {
 
 // ---------------------------------------------------------------------------- draw --book
 
-/** The seats of the book a docs site reads (the same the site generator reads): the concept, the docs map and the three seats it shows. */
+/** The seats of the book, as a docs site reads them: the concept, the docs map and the three seats it shows. */
 const BOOK_FILES = ["CONCEPT.md", "docs/README.md"];
 const BOOK_FOLDERS = [SEAT.purpose, SEAT.constructs, SEAT.behaviors].map((seat) => `${DOCS}/${seat}`);
-/** Where a workstreams site reads its pages from, at the repository root. */
-const WORKSTREAMS_FOLDER = WORKSTREAMS;
-/** The folder of a repository's sites: one `content/<code>/` for each. */
-const CONTENT_FOLDER = "content";
+/** Where the drawings of the book's `dg` blocks sit (RULE.DEVEX.WORKSPACE.721): `docs/assets/figures/<spec-hash>.svg`. */
+const FIGURES_FOLDER = join(DOCS, "assets", "figures");
 
 function markdownIn(dir: string): string[] {
   if (!existsSync(dir)) return [];
@@ -353,27 +351,12 @@ function markdownIn(dir: string): string[] {
  */
 function drawBook(args: string[], dry: boolean): number {
   const root = scopeOf(args, OPTIONAL)[0];
-  // A site is a `content/<code>/` folder holding a `site.json`, its kind in `mtype`; its drawings are its own assets, in that folder.
-  const contentDir = join(root, CONTENT_FOLDER);
-  const sites: { code: string; type: string }[] = [];
-  if (existsSync(contentDir)) for (const entry of readdirSync(contentDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-    if (!entry.isDirectory()) continue;
-    try {
-      const raw = JSON.parse(readFileSync(join(contentDir, entry.name, "site.json"), "utf8"));
-      if (typeof raw?.mtype === "string") sites.push({ code: entry.name, type: raw.mtype });
-    } catch { /* no site.json: not a site */ }
-  }
+  const files = [...BOOK_FILES.map((f) => join(root, f)).filter(existsSync), ...BOOK_FOLDERS.flatMap((f) => markdownIn(join(root, f)))];
   let findings = 0, wrote = 0, kept = 0, removed = 0;
   let sitesDrawn = 0;
-  for (const site of sites) {
-    const files = site.type === "WORKSTREAMS"
-      ? markdownIn(join(root, WORKSTREAMS_FOLDER))
-      : site.code === "docs"
-        ? [...BOOK_FILES.map((f) => join(root, f)).filter(existsSync), ...BOOK_FOLDERS.flatMap((f) => markdownIn(join(root, f)))]
-        : [];
-    if (!files.length) continue;
+  if (files.length) {
     sitesDrawn += 1;
-    const folder = join(contentDir, site.code, ...FIGURE_ASSET_DIR.split("/"));
+    const folder = join(root, FIGURES_FOLDER);
     const wanted = new Map<string, string>();
     for (const file of files) {
       const texts = [...readFileSync(file, "utf8").matchAll(/```dg\n([\s\S]*?)```/g)].map((m) => m[1]);

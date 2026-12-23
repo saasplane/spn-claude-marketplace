@@ -1,6 +1,6 @@
 # Bring a Page to the Agent — in Words, with Your Design, or with a Page to Follow
 
-This ref is written from the foundation's guide *Bring a page to the agent* (`content/guides/pages/build/bring-a-page-to-the-agent.md`), for a partner who holds this plugin and not the book.
+This ref is written from the foundation's guide *Bring a page to the agent* (the `GUIDE_TASK` record `bring-a-page-to-the-agent` of the foundation's guides items dataset), for a partner who holds this plugin and not the book.
 
 When the idea has a page in it, you can bring it in words, with your design, or with a page to follow. What you bring is a guide for the agent, and nothing forces you to take its advice.
 

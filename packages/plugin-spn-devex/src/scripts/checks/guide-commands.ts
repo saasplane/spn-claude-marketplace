@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // A guide names the spnutils command that does the job, never the `npx` or `pnpm` one under it.
 //
-// WHAT IT READS. The text a `.md` or `.html` write adds under a `guides/` folder, such as `content/guides/pages/`.
+// WHAT IT READS. The text a `.md` or `.html` write adds under a `guides/` folder, and the `body.md` of a `GUIDE_TASK` record, `data/datasets/<code>/records/guide-task/<id>/body.md`.
 
 import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
 
@@ -15,9 +15,9 @@ function spnutilsFor(line: string): string {
   return "the matching spnutils command";
 }
 
-/** A page under a `guides/` or `NN-guides/` folder. */
+/** A page under a `guides/` or `NN-guides/` folder, or the body of a guide-task record. */
 export function applies(path: string): boolean {
-  return /\.(?:md|html)$/.test(path) && /\/(?:\d+-)?guides\//.test(path);
+  return (/\.(?:md|html)$/.test(path) && /\/(?:\d+-)?guides\//.test(path)) || /\/records\/guide-task\/[^/]+\/body\.md$/.test(path);
 }
 
 export function checkGuideCommands(payload: Payload): Verdict {

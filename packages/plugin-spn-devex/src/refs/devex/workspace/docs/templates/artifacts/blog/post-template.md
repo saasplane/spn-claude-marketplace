@@ -35,8 +35,8 @@
   ]
 } -->
 <!-- A BLOG POST: what the organization shipped or learned, and why, for anyone. Read this outline, collect,
-     then write content/blog/pages/<category>/<slug>.md, a POST page, in the repository that owns the blog;
-     `repo artifacts gen blog` builds it.
+     then add the `BLOG_POST` record with slug <slug> in the blog items dataset, a POST page, and write its body file, in the repository that owns the blog;
+     `artifacts gen blog` builds it.
      Placeholders: {{TITLE}} what the post is about, in the reader's words · {{SUBTITLE}} its point in one
      sentence. -->
 # Blog post
@@ -52,8 +52,8 @@
 | `title` | {{TITLE}} |
 | `subtitle` | {{SUBTITLE}} |
 | `description` | why a reader should care, in one sentence, which the feed shows |
-| `authorCodes` | the author, a code in `content/blog/data/authors.data.json` |
-| `tagCodes` | the tags, codes in `content/blog/data/tags.data.json` |
+| `authorIds` | the author, the id of a `BLOG_AUTHOR` record |
+| `tagIds` | the tags, ids of `BLOG_TAG` records |
 | `published` | the day it goes out, as YYYY-MM-DD |
 
 ## Collect

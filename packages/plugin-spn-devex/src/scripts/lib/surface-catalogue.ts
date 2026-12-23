@@ -31,7 +31,7 @@ const cap = (s: string): string => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 // ---------------------------------------------------------------------------- the reader
 
-/** The catalogue's folder, `content/surface/catalogue/` (or its `spcatalogue.json`), or the reasons it cannot be drawn. */
+/** The catalogue's folder, `docs/specs/surface/catalogue/` (or its `spcatalogue.json`), or the reasons it cannot be drawn. */
 export function readCatalogue(path: string): { catalogue: Catalogue | null; problems: string[] } {
   const folder = catalogueFolderOf(path);
   if (!existsSync(folder)) return { catalogue: null, problems: [`${folder} does not exist`] };

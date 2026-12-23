@@ -21,7 +21,7 @@ description: The contract-first build loop and the repository standard it is bui
 
 **Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
 
-**When the work writes or refreshes a docs site's pages, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** It holds the six site types, the page kinds and blocks each takes, `repo artifacts add`, `gen` and `check`, and how a page that restates a doc is kept current. A page of any kind starts from its template: the Pick table of [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names it.
+**When the work writes or refreshes a docs site's pages, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** It holds the site types and the page types each takes, `data site add`, `data site page add`, `artifacts gen` and `artifacts check`, and how a page that restates a doc is kept current. A page of any kind starts from its template: the Pick table of [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names it.
 
 **Write the contract before the code implementing it.** Not as ceremony: the contract is what generates the validators, the specification, the client, and the tool definitions, so writing it first is what makes those derivations possible at all. Code written before its contract has to be retrofitted into one, and the retrofit is where shapes go wrong.
 
@@ -171,6 +171,9 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **Nothing lands in a person's own agent settings** (`RULE.DEVEX.UTILS.081` · MUST · skill:spn-devex/build)
 - **A repo with no claim gets the core plugin and never a stack's** (`RULE.DEVEX.UTILS.083` · MUST · skill:spn-devex/build)
 - **The allow tier is derived, never learned** (`RULE.DEVEX.UTILS.084` · MUST · skill:spn-devex/build)
+- **Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build)
+- **Every `data` and `artifacts` command takes `--store <name>`** (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build)
+- **Building is the `artifacts` group's, and it is not `repo`'s** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build)
 - **A workspace is minted by a command; its members are discovered** (`RULE.DEVEX.WORKSPACE.036` · MUST · skill:spn-devex/build)
 - **So the rails sit on the floor, and the tier a command sits in is a property of the command rather than of the repo somebody typed it in** (`RULE.DEVEX.WORKSPACE.040` · MUST · skill:spn-devex/build)
 - **A permission rule names only a command form the CLI accepts, and the tier writer proves each one against the command table** (`RULE.DEVEX.WORKSPACE.046` · MUST · skill:spn-devex/build)
@@ -247,10 +250,10 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **`releases/` holds two folders, `versions/` and `moves/`, and nothing in either is numbered** (`RULE.DEVEX.WORKSPACE.606` · MUST · skill:spn-devex/build)
 - **A workstream's page, its approach and its arc pages, has the same reader as a repository's `docs/`, and it follows the same four rules whole** (`RULE.DEVEX.WORKSPACE.607` · MUST · skill:spn-devex/build)
 - **A figure is its `dg` block, and the drawing is an asset a site places** (`RULE.DEVEX.WORKSPACE.625` · MUST · skill:spn-devex/build)
-- **The build writes the footer from the records, and a footer typed in `site.json` replaces it whole** (`RULE.DEVEX.WORKSPACE.647` · MUST · skill:spn-devex/build)
+- **The build writes the footer from the records, and a footer typed in the site's `SITE_MENU` replaces it whole** (`RULE.DEVEX.WORKSPACE.647` · MUST · skill:spn-devex/build)
 - **An app's construct page says what the app is, and its capability chapter holds the code of its addresses** (`RULE.DEVEX.WORKSPACE.650` · MUST · skill:spn-devex/build)
 - **A repository's sites and datasets are built from folders that each hold one thing, and read nothing else** (`RULE.DEVEX.WORKSPACE.651` · MUST · skill:spn-devex/build)
-- **A SURFACE site is an authored content site, and its pages are written and kept true by the agent, never built by a generator** (`RULE.DEVEX.WORKSPACE.652` · MUST · skill:spn-devex/build)
+- **A SURFACE site is an authored site, and its pages are written and kept true by the agent, never built by a generator** (`RULE.DEVEX.WORKSPACE.652` · MUST · skill:spn-devex/build)
 - **A link to another bundle is written `site:{repo}/{code}/{page}` or `dataset:{repo}/{code}/{record-type}/{id}`, with no version and no host, and a link inside one bundle is relative** (`RULE.DEVEX.WORKSPACE.654` · MUST · skill:spn-devex/build)
 - **Every repository that keeps a docs tree, other than the foundation and the workspace, builds a private DOCS site** (`RULE.DEVEX.WORKSPACE.656` · MUST · skill:spn-devex/build)
 - **A docs site draws the reader's pages and never the engineering ones** (`RULE.DEVEX.WORKSPACE.657` · MUST · skill:spn-devex/build)
@@ -265,5 +268,15 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **The pages are written for a developer, who reads them to understand, decide and approve** (`RULE.DEVEX.WORKSPACE.697` · MUST · skill:spn-devex/build)
 - **Written words are Markdown checked against a template, and a data page has neither: its page kind lists data sections, each reading typed records through a known dataset's reader, and the agent writes the data and never the page.** (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build)
 - **The Insights page kinds are data pages, each with the sections its kind lists, and their fill-in templates do not exist.** (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build)
+- **A site keeps its code, and a site and a dataset never share a code in one repository** (`RULE.DEVEX.WORKSPACE.721` · MUST · skill:spn-devex/build)
+- **A site has two levels of `mtype`, the site's and the page's within it, and the shared page types are named alike in every site type** (`RULE.DEVEX.WORKSPACE.722` · MUST · skill:spn-devex/build)
+- **Each site type states the contract its items take, and `CUSTOM` builds every page from content blocks** (`RULE.DEVEX.WORKSPACE.723` · MUST · skill:spn-devex/build)
+- **A type's SEARCH page names the record types and fields it searches, and a result has one shape whether the search is static or live** (`RULE.DEVEX.WORKSPACE.724` · MUST · skill:spn-devex/build)
+- **An artifact site is a dataset of the site contract, and nothing in it copies another record** (`RULE.DEVEX.WORKSPACE.725` · MUST · skill:spn-devex/build)
+- **`artifacts gen` reads the site dataset, the datasets its slots name and the organization's dataset through the seam, and writes the site pre-rendered with its search index and a lock** (`RULE.DEVEX.WORKSPACE.726` · MUST · skill:spn-devex/build)
+- **An app never reads a built site's pages** (`RULE.DEVEX.WORKSPACE.727` · MUST · skill:spn-devex/build)
+- **An area is drawn by the site type from records, at build and in the viewer, and it is never stored in a dataset or a bundle** (`RULE.DEVEX.WORKSPACE.728` · MUST · skill:spn-devex/build)
+- **Each site has one purpose, and the repository's kind decides what it covers** (`RULE.DEVEX.WORKSPACE.730` · MUST · skill:spn-devex/build)
+- **The workstreams of the devex repository are records of the known dataset `<org>-workstreams`, written only by the workstream commands through the seam, and the check refuses a hand edit.** (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build)
 - **Each standard measure has one word, and a lens file, a goal and a report use that word and no other for it** (`RULE.SUPPORT.ANALYTICS.020` · MUST · skill:spn-devex/build)
 - **A target lives in Product › Goals, as [RULE.SUPPORT.PRODUCT.021](../../01-product/08-goals/01-goals.md) says, and Lifecycle › Measure reads the measure against it** (`RULE.SUPPORT.ANALYTICS.023` · MUST · skill:spn-devex/build)

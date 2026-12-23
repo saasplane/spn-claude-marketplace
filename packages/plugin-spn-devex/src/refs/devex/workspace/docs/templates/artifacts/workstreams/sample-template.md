@@ -32,9 +32,9 @@
   ]
 } -->
 <!-- A SAMPLE PAGE: one page of a design language's samples, in a workstream arc's sample set,
-     at workstreams/<workstream folder>/arcs/<arc>/samples/<set>/pages/NN-<page>.md, a SAMPLE head naming siteType SURFACE,
-     pageType PAGE and the fields {"pageKind", "tree"}, the tree a file under the set's assets/trees/. It is built as a
-     Surface page under the arc's sample address.
+     as a `WORKSTREAMS_SAMPLE` record of the workstreams dataset, naming its arc, its group, its order, the site type SURFACE,
+     the page type CUSTOM and the fields {"pageKind", "tree"}, its body held by reference and the tree one of the dataset's assets.
+     It is drawn as a Surface page under the arc's sample address.
      Placeholders: {{KIND}} the kind of unit the page samples, such as "Cards" · {{CATEGORY}} the surface
      category · {{CASE}} one case of the kind, by its code. -->
 # Sample page

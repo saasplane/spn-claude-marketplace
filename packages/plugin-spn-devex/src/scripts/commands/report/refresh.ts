@@ -28,6 +28,7 @@ import { dirname, join, resolve } from "node:path";
 import { type Action, VALUE, readWords, repositoryOf, UsageFault } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { constructsDir, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { withOffset } from "../../lib/clock.ts";
+import { datasetsRootOf } from "../../lib/kpis.ts";
 import { KPI_METRICS, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, lastDayIn, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
 import { foundationAbsence as coverageAbsence, levelRows, measure as measureCoverage } from "../coverage/measure.ts";
@@ -482,8 +483,8 @@ function run(args: string[], write: boolean): number {
   if (words.paths.length > 0) throw new UsageFault("takes no path; it runs from the workspace and reads the product map.");
   const workspace = workspaceOf();
   // The organization model: the catalogue, the teams and each product's repositories sit in the records of the private
-  // `data/<org>-workspace/` dataset (the one data folder whose name ends in `-workspace`).
-  const dataDir = join(workspace, "data");
+  // `data/datasets/<org>-workspace/` dataset (the one dataset folder whose name ends in `-workspace`).
+  const dataDir = datasetsRootOf(workspace);
   const datasetName = existsSync(dataDir) ? readdirSync(dataDir).filter((name) => name.endsWith("-workspace") && existsSync(join(dataDir, name, "records"))).sort()[0] : undefined;
   const records = join(dataDir, datasetName ?? "-workspace", "records");
   const catalogue = readJSON(join(records, "catalogue.json"));

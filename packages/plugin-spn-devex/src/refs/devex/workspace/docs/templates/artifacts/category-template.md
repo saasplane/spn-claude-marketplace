@@ -15,17 +15,17 @@
   "head": null,
   "rail": false,
   "data": {
-    "file": "content/<code>/data/categories.data.json",
+    "file": "data/datasets/<items dataset>/records/<site type>-category.json",
     "key": "categories",
     "entry": "one category"
   },
   "sections": []
 } -->
-<!-- A CATEGORY: one entry of `content/<code>/data/categories.data.json`, `{ "categories": [ … ] }`, on a DOCS, GUIDE,
-     HELP or BLOG site. A page lives in the folder of its category, and the folder's name is the category's `slug`. The
+<!-- A CATEGORY: one entry of the category records of the items dataset, on a DOCS, GUIDE,
+     HELP or BLOG site. A page names its category by id, and the category's `slug` is its address. The
      site draws the category's door, its chip, its breadcrumb and its own page from the entry. It is a data entry
      and not a page, so the header lists no section. Which picture a category carries is set once on the site, in
-     `site.json`: the site's `categories` settings say whether `image` and `banner` are required, optional or never drawn.
+     the site's `SITE_PART` record: its settings say whether `image` and `banner` are required, optional or never drawn.
      Placeholders: {{CODE}} capitals, digits and underscores, starting with a capital, up to 64 · {{LABEL}} the
      category's name as the reader says it · {{LINE}} what a reader finds in it, in one sentence. -->
 # Category

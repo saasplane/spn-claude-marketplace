@@ -85,7 +85,7 @@ export function hashFiles(hash: ReturnType<typeof createHash>, dir: string, limi
     let entries: string[];
     try { entries = readdirSync(at); } catch { return true; }
     for (const entry of entries) {
-      if (entry.startsWith(".") || entry === "node_modules" || entry === "dist" || entry === "content" || entry === POCKET.artifacts) continue;
+      if (entry.startsWith(".") || entry === "node_modules" || entry === "dist" || entry === "content" || entry === "data" || entry === POCKET.artifacts) continue;
       const full = join(at, entry);
       let st;
       try { st = statSync(full); } catch { continue; }

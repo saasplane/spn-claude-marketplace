@@ -44,7 +44,7 @@
   ]
 } -->
 <!-- The one guide every repository that can run owes
-     (RULE.DEVEX.WORKSPACE.181), at content/guides/pages/<category>/test-and-verify.md.
+     (RULE.DEVEX.WORKSPACE.181), as the `GUIDE_TASK` record `test-and-verify` of the guides items dataset.
      Write it for a person at a terminal. Every step is the same three things: a sentence or two
      saying what the step does and why, the commands in a block they can copy and run exactly as
      written, and what they should see when it worked. Name the folder to run from when it is not

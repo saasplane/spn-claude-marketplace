@@ -73,9 +73,9 @@
     }
   ]
 } -->
-<!-- A SITE'S HOME PAGE: content/<code>/pages/home.md, one to a site. `spnutils repo artifacts add`
+<!-- A SITE'S HOME PAGE: the home `SITE_PAGE` record of data/sites/<code>/, one to a site. `spnutils data site page add`
      writes it as a head and no body, and a home keeps no body: the site draws its picks, its feed and its
-     doors from `site.json` and the record files. Its head's `mtype` is HOME.
+     doors from the site's settings and its items. Its page type is HOME.
      Placeholders: {{SITE}} what the site is, in the reader's words · {{WHO}} who reads it. -->
 # Home page
 
@@ -95,9 +95,12 @@
 
 | Read | Gives |
 | --- | --- |
-| `content/<code>/site.json` | the site's type, its menu, its picks and feed, and its product's code |
-| `content/<code>/data/categories.data.json` | the doors, in the menu's order |
-| the pages under `content/<code>/pages/` | the first page of each category, and the newest pages |
+| the site's `SITE_SETTINGS` record | the site's type, its slots and its product's code |
+| the site's `SITE_MENU` records | its menu, where it is set by hand |
+| the home `SITE_PAGE` record | its picks |
+| the site's `SITE_PART` records | its feed |
+| the items dataset's category records | the doors, in the menu's order |
+| the items dataset's records | the first page of each category, and the newest pages |
 
 ## Body
 
@@ -109,7 +112,7 @@
      a door opens. A home with nothing yet to open says the next step: "Run your first report" or "Write your first
      goals". See RULE.DEVEX.WORKSPACE.644 in the docs pages chapter. -->
 
-| Site type | The home draws, from `site.json` and the record files |
+| Site type | The home draws, from the site's settings and its items |
 | --- | --- |
 | DOCS | where the repository has a concept page, a Start here section with one sentence and one link to the concept page; then a door for each category in the menu's order where there is more than one; then the popular and the latest pages |
 | GUIDE | a door for each category, in the menu's order |

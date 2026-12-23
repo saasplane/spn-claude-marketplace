@@ -11,7 +11,7 @@ description: Run the estate's gates - spnutils infra validate for the build, spn
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "8fef7ef3"
+      "seen": "467e16ab"
     }
   ]
 }
@@ -23,7 +23,7 @@ description: Run the estate's gates - spnutils infra validate for the build, spn
 
 **Green before any review is asked for.** These two commands are the whole of the mechanical gate; everything they do not cover is a judgment call and belongs to the `review` skill.
 
-**Read the repository's Test and verify guide first** — `content/guides/pages/<category>/*-test-and-verify.md`, linked from `.claude/saasplane/rules.md` under *How this repository is tested* (`RULE.DEVEX.WORKSPACE.181` · MUST · skill:spn-devex/test). It holds this estate's own sequence: the `~/.spnenv` keys a run reads, the steps in order, the clean reset of the machine, and what to do when something fails. Follow its steps; never read the sequence out of `CLAUDE.md`, which states none. A repository with no guide says so in that section — then use the loop below and name the missing guide in your report.
+**Read the repository's Test and verify guide first** — the `*-test-and-verify` `GUIDE_TASK` record of the guides items dataset (`data/datasets/<code>/records/guide-task/*-test-and-verify/body.md`), linked from `.claude/saasplane/rules.md` under *How this repository is tested* (`RULE.DEVEX.WORKSPACE.181` · MUST · skill:spn-devex/test). It holds this estate's own sequence: the `~/.spnenv` keys a run reads, the steps in order, the clean reset of the machine, and what to do when something fails. Follow its steps; never read the sequence out of `CLAUDE.md`, which states none. A repository with no guide says so in that section — then use the loop below and name the missing guide in your report.
 
 ## The loop
 

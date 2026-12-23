@@ -1,4 +1,4 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface content site — an authored site per repository
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — an authored site per repository
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
@@ -31,8 +31,8 @@
   ]
 } -->
 <!-- A SURFACE HOME PAGE: what the site shows: its design language, its modules and its apps. A written page of a SURFACE
-     site. Read this outline, collect, then write content/surface/pages/home.md, a HOME page, in the repository that
-     owns the site; `repo artifacts check` refuses a broken link.
+     site. Read this outline, collect, then write the home page record of data/sites/surface/, a HOME page, in the repository that
+     owns the site; `artifacts check` refuses a broken link.
      Placeholders: {{LANGUAGE}} the design language's name · {{CAPTION}} one of the three captions. -->
 # Surface home page
 
@@ -51,9 +51,9 @@
 
 | Read | Gives |
 | --- | --- |
-| `site.json` | the language the site names |
+| the site's settings | the language the site names |
 | the language's `spdl.json` | what it extends and the categories it states |
-| the site's `pages/` | the first page of each caption |
+| the site's page records | the first page of each caption |
 | the linked datasets' `index.json` | the line that says where the records come from |
 
 ## Body

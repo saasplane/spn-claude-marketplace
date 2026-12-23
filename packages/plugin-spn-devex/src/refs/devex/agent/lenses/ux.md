@@ -8,7 +8,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
-      "seen": "cee8a578"
+      "seen": "4a808267"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",

@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/12-toolchain.md",
-      "seen": "4b7e1ae5"
+      "seen": "87c31665"
     }
   ]
 }
@@ -33,3 +33,7 @@
 **Root scripts are the repository's and are a different surface from a node's commands.** Reach for `spnutils apps check · test · format` before any `npx` or `pnpm` invocation.
 
 **A local app starts only through `spnutils apps dev`, and never through raw `nx`, from its one default env, the app's own `envs/local.env`; `--override KEY=VALUE` sets a value over that default for one run, and `--name <name>` runs the app as a second server beside the demo from any checkout, a worktree included** (`RULE.SUPPORT.APPS.264` · MUST · skill:spn-apps/run). An override lives only in that run's environment, for every kind, so everything not set still matches the estate, and nothing is written; `APP_ENV` is never overridden, because it would replace the default. A named server runs beside the app's usual one under a run record of its own, on ports its command sets with `--override`: the port keys its estate row gives, one for a web app, and for a service its port and the health and remote ports the row declares. Each must be set and free, and the command refuses a missing or a held one, naming it. It is plain HTTP on loopback, with no host and no certificate of its own. A named server never migrates, because the local stack keeps one database; whether a named service may run beside the demo's is the agent's call before it starts one. `spnutils apps stop <package> --name <name>` stops it, and removing a worktree stops every server that runs from it. The demo runs from the main checkout. The design system is built by `spnutils apps build support-web-ds-ts`, and the showcase is started by `spnutils apps dev web-surface-ts`, as node commands and not as root scripts.
+
+**An API client is released with every other library of the repository, at the one version, and the release asks for every owed tier.** A client's contract tier calls a running service, and it runs with the service the command started first, so no tier is named as not run.
+
+**The toolchain writes each run's detail in the contract's one shape** (planned). The reporters the presets and factories declare write the runner's own JSON output, and the toolchain maps it to `SPAppsTestRun` into the package's `tests/.output/`, with each failing case's error, screenshot, trace and log beside it; `spnutils` reads that detail and nothing else, so a runner's own format never leaves the toolchain.
