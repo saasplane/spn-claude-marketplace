@@ -12,7 +12,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { workspace } from "../../../helpers/fixture.mjs";
 
-const { RUN_BOUND_MS, applies, checkTestRun, isTestCommand, runNameOfCommand, testRuns } = await import("../../../../src/scripts/checks/test-run.ts");
+const { RUN_BOUND_MS, applies, checkTestRun, isTestCommand, isWholeSuite, runNameOfCommand, testRuns } = await import("../../../../src/scripts/checks/test-run.ts");
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {
@@ -111,7 +111,16 @@ console.log("\n=== which commands are a test run, and which repository each is f
     ["`spnutils apps check`", reading("spnutils", "apps", "check", "api"), false],
     ["`spnutils repo agent-sync`", reading("spnutils", "repo", "agent-sync", null), false],
     ["`git status`", reading("git", null, "status", null), false],
+    ["`spnutils repo prove`", reading("spnutils", "repo", "prove", null), true],
+    ["`spnutils repo prove --node <package> --tier unit`", reading("spnutils", "repo", "prove", "--node api --tier unit"), true],
+    ["`spnutils repo prove --cold`", reading("spnutils", "repo", "prove", "--cold"), true],
+    ["`spnutils repo prove --plan`, which runs nothing", reading("spnutils", "repo", "prove", "--plan"), false],
+    ["`spnutils repo prove show <commit>`, which only reads", reading("spnutils", "repo", "prove", "show abc123"), false],
+    ["`spnutils repo prove push`, which pushes notes", reading("spnutils", "repo", "prove", "push"), false],
+    ["`spnutils repo prove seed --from <run>`, which runs no file", reading("spnutils", "repo", "prove", "seed --from release-1"), false],
   ]) ok(`[MKT.HOOKS.${expected ? "31" : "32"}] ${what} ${expected ? "is" : "is not"} a test command`, isTestCommand(found) === expected);
+
+  ok("[MKT.HOOKS.31] `spnutils repo prove` is never a whole suite, since it runs only the files that lack a verdict", !isWholeSuite(reading("spnutils", "repo", "prove", null)) && isWholeSuite(reading("spnutils", "apps", "test", "unit r1")));
 
   const two = withRun("test-run-two", [reading("git", null, "status", null, "spn-y"), reading("nx", null, "test", "api", "spn-y")]);
   const runs = testRuns(two, NOW);
