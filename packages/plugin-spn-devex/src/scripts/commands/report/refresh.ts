@@ -623,7 +623,7 @@ function run(args: string[], write: boolean): number {
   if (words.paths.length > 0) throw new UsageFault("takes no path; it runs from the workspace and reads the product map.");
   const workspace = workspaceOf();
   const insights = insightsDataset(workspace);
-  if (insights === null) { console.error("the workspace holds no insights dataset (a folder `<org>-insights` under `data/datasets/`): make it with `spnutils data dataset create`, then refresh"); return 1; }
+  if (insights === null) { console.error("the workspace holds no insights dataset (a folder `<org>-insights` under `data/datasets/`): make it with `spnutils data dataset add`, then refresh"); return 1; }
   // The organization model: the catalogue, the teams and each product's repositories sit in the records of the private
   // `<org>-workspace` dataset (the one dataset folder whose name ends in `-workspace`), beside the insights dataset.
   const dataDir = dirname(insights.folder);
