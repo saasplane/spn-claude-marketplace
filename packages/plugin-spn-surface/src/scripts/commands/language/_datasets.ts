@@ -25,7 +25,7 @@ export function checkDatasets(repository: string | null): DatasetHalf {
   const run = spawnSync(spnutils(), ["data", "dataset", "check"], { cwd: repository, encoding: "utf8" });
   const said = `${run.stdout ?? ""}${run.stderr ?? ""}`.split("\n").map((line) => line.trim()).filter(Boolean);
   if (run.error) { half.notes.push(`note: \`spnutils data dataset check\` did not run (${run.error.message}); the datasets ${half.codes.join(", ")} were not checked`); return half; }
-  if (/unknown command/i.test(said.join(" "))) { half.notes.push(`note: this spnutils has no \`data\` group; the datasets ${half.codes.join(", ")} were not checked`); return half; }
+  if (/unknown command/i.test(said.join(" "))) { half.notes.push(`note: this spnutils has no \`data dataset\` (it predates the \`data\` commands); the datasets ${half.codes.join(", ")} were not checked`); return half; }
   if (run.status !== 0) half.problems.push(...(said.length ? said : [`\`spnutils data dataset check\` exited ${run.status}`]).map((line) => `dataset: ${line}`));
   return half;
 }

@@ -129,6 +129,7 @@ The agent works on datasets through `spnutils data`, which runs on the dataset s
 | `data definition update`, `activate`, `deactivate` | a definition's name, description and line view |
 | `data field add <dataset> <definition> <field> [--group <name>]`, `update`, `activate`, `deactivate` | a definition's fields, never a field's type |
 | `data record search <dataset> <definition> [--all]`, `get <dataset> <definition> <id>`, `add`, `update`, `activate`, `deactivate` | records, typed by their definition and written in the fixed form; a command writes real values and needs the id, and a relative date is written by editing the file, then `data dataset check` |
+| `data record append <dataset> <record-type> --file <json\|jsonl>` | adds records to a LOG record type, a part file for each value of its `partitionBy`; an id already held is refused and nothing is written on a refusal |
 | `data asset list <dataset>`, `add <dataset> [--id <id>]`, `update <dataset> <id>`, `activate`, `deactivate` | assets and their sources; an asset's id never changes |
 | `data dataset check [<dataset>]` | everything the seam refuses, hand edits too, writing each file back in its fixed form |
 | `data site list`, `add <code> --type <site type>`, `page add <site> --kind <page type>`, `check [site]` | a site is a dataset of the site contract; the record and asset commands work on a site as on any dataset |

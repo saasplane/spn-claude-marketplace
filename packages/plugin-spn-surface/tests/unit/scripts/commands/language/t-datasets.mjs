@@ -1,6 +1,6 @@
 // `language check`'s data half (RULE.SUPPORT.SURFACE.629): the repository's datasets in the fixed form are `spnutils data dataset check`'s to read.
 // A fake spnutils stands in for it, so the proof is what the half does with its answer, not the command itself.
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -35,9 +35,13 @@ process.env.SPN_SURFACE_SPNUTILS = fake("refuse", 'echo "atelier/records/org.jso
 const refused = checkDatasets(repo);
 ok("a refusal comes back as a problem naming its words", refused.problems.length === 1 && refused.problems[0].startsWith("dataset: atelier/records/org.json"), JSON.stringify(refused));
 
+process.env.SPN_SURFACE_SPNUTILS = fake("asked", `echo "$@" > "${join(root, "asked.txt")}"`);
+checkDatasets(repo);
+ok("the data half asks `spnutils data dataset check`, the group that replaced `repo dataset`", readFileSync(join(root, "asked.txt"), "utf8").trim() === "data dataset check", readFileSync(join(root, "asked.txt"), "utf8"));
+
 process.env.SPN_SURFACE_SPNUTILS = fake("older", 'echo "unknown command \\`data\\`"; exit 1');
 const older = checkDatasets(repo);
-ok("an spnutils with no `data` group is a note that nothing was checked, never a problem", !older.problems.length && older.notes.length === 1 && /no `data` group/.test(older.notes[0]), JSON.stringify(older));
+ok("an spnutils with no `data dataset` is a note that nothing was checked, never a problem", !older.problems.length && older.notes.length === 1 && /predates the `data` commands/.test(older.notes[0]), JSON.stringify(older));
 
 process.env.SPN_SURFACE_SPNUTILS = join(root, "absent");
 const absent = checkDatasets(repo);
