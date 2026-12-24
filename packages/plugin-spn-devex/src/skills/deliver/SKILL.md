@@ -109,3 +109,4 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **A pull request is previewed as a bundle, privately, and the preview goes with the request** (`RULE.DEVEX.WORKSPACE.659` · MUST · skill:spn-devex/deliver)
 - **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver)
 - **A candidate stamps its verdict key into each package it publishes, and a release publishes the candidate whose key matches** (`RULE.DEVEX.WORKSPACE.682` · MUST · skill:spn-devex/deliver)
+- **The foundation's changelog is the standard's changes** (`RULE.DEVEX.WORKSPACE.731` · MUST · skill:spn-devex/deliver)

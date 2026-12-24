@@ -5,7 +5,7 @@
 // It reads the language the way the agent will draw from it, and refuses what would not draw: the chain `extends` names, each
 // language of it found the way `language resolve` finds it; `spdl.json`, `types.json`, each data file and
 // `assets/sources.json` against their states in support-contract-ts, whose validators this plugin bundles; the data's links, roles,
-// derived numbers and tenancy; the repository's datasets in the fixed form, by `spnutils repo dataset check`; and each type named after a
+// derived numbers and tenancy; the repository's datasets in the fixed form, by `spnutils data dataset check`; and each type named after a
 // module's state, such as `IAM.Principal`, against the symbols of the installed module (`spnutils apps installed`), awaiting
 // contract where no installed module holds it. It notes when the repository's Support is newer than the one this plugin bundles,
 // and the design system spnutils draws the samples with. It changes nothing. The theme check of an app stays spnutils'.
@@ -62,7 +62,7 @@ export async function run(args: string[]): Promise<number> {
   problems.push(...reading);
   if (!reading.length) problems.push(...checkData(data, spec, catalogue, iconsFrom(words.value("icons") ?? join(surfaceRoot(), "icons.json"))));
   problems.push(...checkTypesAgainstStates(data, nodes));
-  // The datasets of the repository, in the fixed form, are `spnutils repo dataset check`'s to read (RULE.SUPPORT.SURFACE.629).
+  // The datasets of the repository, in the fixed form, are `spnutils data dataset check`'s to read (RULE.SUPPORT.SURFACE.629).
   const datasets = checkDatasets(book);
   for (const note of datasets.notes) console.log(note);
   problems.push(...datasets.problems);
@@ -72,7 +72,7 @@ export async function run(args: string[]): Promise<number> {
     for (const problem of problems) console.log(`REFUSED language ${found.name}: ${problem}`);
     return 1;
   }
-  const checked = datasets.codes.length && !datasets.notes.length ? `, ${datasets.codes.length} dataset(s) checked by \`repo dataset check\`` : "";
+  const checked = datasets.codes.length && !datasets.notes.length ? `, ${datasets.codes.length} dataset(s) checked by \`data dataset check\`` : "";
   console.log(`OK ${found.folder}: the chain ${chain.join(" → ")}, ${Object.keys(data.files).length} data file(s), ${Object.keys(data.types).length} type(s) agree${checked}`);
   return 0;
 }

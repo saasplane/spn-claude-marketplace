@@ -316,6 +316,7 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **A proposal with one sign of complexity or more goes to one fresh panel before you see it** (`RULE.DEVEX.FUNCTION.115` · MUST · skill:spn-devex/ideate)
 - **Before any card is raised, at any number of signs, the agent asks whether what you have already said in the exchange answers it** (`RULE.DEVEX.FUNCTION.116` · MUST · skill:spn-devex/ideate)
 - **A docs finding in a file the turn wrote is sent back and fixed before the reply** (`RULE.DEVEX.FUNCTION.117` · MUST · skill:spn-devex/ideate)
+- **Before a build arc opens on a new shape, the agent draws the model whole, its constructs, its boundaries, its domains, what each owns and how they compose, and walks every reader through it on paper.** (`RULE.DEVEX.FUNCTION.128` · MUST · skill:spn-devex/ideate)
 - **A stage is a step of the lifecycle, and a function is a discipline of the team; the two are never one list** (`RULE.DEVEX.TEAM.001` · MUST · skill:spn-devex/ideate)
 - **SaaS Plane serves the functions that build the product, and no others** (`RULE.DEVEX.TEAM.003` · MUST · skill:spn-devex/ideate)
 - **A lens names the measures its function is judged by, so a review says which one a change moves, and which way** (`RULE.DEVEX.TEAM.004` · MUST · skill:spn-devex/ideate)
