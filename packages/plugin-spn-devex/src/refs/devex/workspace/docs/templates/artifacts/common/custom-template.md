@@ -4,7 +4,15 @@
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
   "pages": [
-    "COMMON_CUSTOM"
+    "DOCS_CUSTOM",
+    "GUIDE_CUSTOM",
+    "HELP_CUSTOM",
+    "CHANGELOG_CUSTOM",
+    "BLOG_CUSTOM",
+    "SURFACE_CUSTOM",
+    "INSIGHTS_CUSTOM",
+    "WORKSTREAMS_CUSTOM",
+    "CUSTOM_CUSTOM"
   ],
   "head": "CUSTOM",
   "rail": true,
