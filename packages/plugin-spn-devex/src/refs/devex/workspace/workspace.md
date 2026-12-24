@@ -307,7 +307,7 @@ A node joins the file only when the folder tree cannot show its fact — MUST; a
 
 **A workstream is never a Claude Code session.** Claude Code owns the window, and `SessionStart` is its hook. A workstream is a scope of work, and it outlives every window you open on it.
 
-**The number is an identity, never a priority.** You assign it once, in creation order, and nothing reuses or renumbers it. It rides along when the folder moves state, so a number reads the same wherever it sits. **A workstream holds one or more arcs**, and how many is the subject's business. **A new ask goes first into the arc that already owns its subject**, judged by what the arc changes and releases, and a new arc opens only when no arc owns it. Say which arc and which row took the ask. **A running step is never edited underneath**, because a session is following it as a brief.
+**The number is an identity, never a priority.** You assign it once, in creation order, and nothing reuses or renumbers it. It rides along when the folder moves state, so a number reads the same wherever it sits. **A workstream holds one or more arcs**, and how many is the subject's business. **A new ask goes first into the arc that already owns its subject**, judged by what the arc changes and releases, and a new arc opens only when no arc owns it. Say which arc and which row took the ask. **A running row is never edited underneath**, because a session is following it as a brief.
 
 | The state | Holds | You arrive by |
 | --- | --- | --- |
@@ -373,7 +373,7 @@ When a window opens, surface what is stale — a subject untouched across sittin
 
 **Two shapes tell you how the rule reads in practice**, and neither names a workstream:
 
-- **A blocker you can name sends it to `backlog/`.** Cards nobody has answered, or a step wanting something that does not exist yet — an account, a released package, another workstream's output. Name it, and parking is right and reversible.
+- **A blocker you can name sends it to `backlog/`.** Cards nobody has answered, or a row wanting something that does not exist yet — an account, a released package, another workstream's output. Name it, and parking is right and reversible.
 - **A sequencing preference does not.** *After the other one* is an order you chose, not a thing standing in the way, so the work is available and belongs in `open/`.
 
 **Never name a live workstream in a file like this one.** The workspace is discovered rather than declared, so a list here becomes a second answer competing with the folders. Your session's orientation prints the real one at start, read from `.spndevex/` itself.
@@ -477,7 +477,7 @@ When a window opens, surface what is stale — a subject untouched across sittin
 
 ## The two gates a workstream carries
 
-Both read one thing: the **split plan**, which is the step rows of every arc read by their **Repo** column. You never write a separate plan — you filter by repository, and each repository's rows are what that repository must change.
+Both read one thing: the **split plan**, which is the rows of every arc read by their **Repo** column. You never write a separate plan — you filter by repository, and each repository's rows are what that repository must change.
 
 | Gate | Fires when | Verdict |
 | --- | --- | --- |
@@ -489,7 +489,7 @@ Both read one thing: the **split plan**, which is the step rows of every arc rea
 
 **The arcs carry the rows, and the approach page does not.** The page argues the change, and a *Plan* section after `What` holds a table with one row per arc, written from each arc's data, with the generated progress block under it. No stamp is kept on a *Plan* row: *Plan*, *How* and *Deferred* are drawn from the records, so an arc proposed or moved to a new goal or repository never puts the page behind (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check), and the places of `How` are produced from the rows' `repo`. Where the page and an arc disagree, the arc is right.
 
-**The close gate reads every step row of every arc as one split plan**, so a documentation row is held exactly as a code row is. Park one in a note beside the page and no gate can see it.
+**The close gate reads every row of every arc as one split plan**, so a documentation row is held exactly as a code row is. Park one in a note beside the page and no gate can see it.
 
 **The close gate checks that work is accounted for, never that it is finished.** Every row reaches one of three states, and all three pass:
 
@@ -509,13 +509,13 @@ Both read one thing: the **split plan**, which is the step rows of every arc rea
 
 ## An arc is the unit of cross-repo change
 
-Plan one change across repos as an **arc**: ordered rows, one per step, each carrying **Repo · Work · What · Mechanism · Acceptance · State**. The rows run in the map's order by repository, then by work, a repository coming after what it consumes in the workspace (`DOCS` · `CODE` · `GENERATED` · `DESIGN` · `RELEASE` · `PROOF`). Each step also has a **depth**, which decides where it runs.
+Plan one change across repos as an **arc**: ordered rows, each carrying **Repo · Work · What · Mechanism · Acceptance · State**. The rows run in the map's order by repository, then by work, a repository coming after what it consumes in the workspace (`DOCS` · `CODE` · `GENERATED` · `DESIGN` · `RELEASE` · `PROOF`). Each row also has a **depth**, which decides where it runs.
 
-| Step is… | Execute |
+| Row is… | Execute |
 | --- | --- |
 | **shallow** — mechanical once decided | inline, in the workspace window, under the target's law |
-| **deep** — needs the repo's full context | **delegate** to a child session rooted in the target repo, the step file as its brief; fold the result back. The developer keeps one window |
-| **absent** — the repo is not in this workspace | the step itself is the deliverable: an order in the arc's `notes/N<nnn>/orders/`, handed to whoever holds that repo |
+| **deep** — needs the repo's full context | **delegate** to a child session rooted in the target repo, the row file as its brief; fold the result back. The developer keeps one window |
+| **absent** — the repo is not in this workspace | the row itself is the deliverable: an order in the arc's `notes/N<nnn>/orders/`, handed to whoever holds that repo |
 
 **The return path is unchanged.** Where work in any repo uncovers something contradicting the foundation, that comes home as a decision-register row. A convention corrected quietly in a sibling is a fork nobody declared.
 
@@ -531,25 +531,25 @@ plugin's workstream library, so no two of them disagree.
 | --- | --- | --- | --- | --- |
 | `PROPOSED` | stored: being shaped, and reshaped freely while never decided | **no** — not agreed | no | — |
 | `DECIDED` | stored: the developer's go on its preview, and any wait they gave | **yes**, unless it holds a wait | no | the wait, where they gave one |
-| `RUNNING` | worked out: decided, and a step has started | **yes** | no | — |
-| `LANDED` | worked out: every step landed, the deferred, carried and replaced left out, and the proof passed | no | yes | — |
+| `RUNNING` | worked out: decided, and a row has started | **yes** | no | — |
+| `LANDED` | worked out: every row landed, the deferred, carried and replaced left out, and the proof passed | no | yes | — |
 | `CARRIED` | stored: the remaining work left this workstream | no | yes | where it went |
 | `DROPPED` | stored: not wanted, once decided | no | yes | its reason |
 
 **Words that are not statuses**, and each already had a word in the set: `OPEN` and `PREPARED` are
 `DECIDED` (or `PROPOSED` where nobody agreed it); `CLOSED`, `CLOSED IN` and `CLOSING` are `LANDED`, or
 `CARRIED` where the work moved to another workstream; `IN FLIGHT` and `PART-LANDED` are `RUNNING`, which the
-steps work out; `HELD` is `DECIDED` with the developer's words as its wait. The pattern is a word for a
+rows work out; `HELD` is `DECIDED` with the developer's words as its wait. The pattern is a word for a
 **stage** rather than a word for a **state**.
 
-**No step starts before the go, and reading is never a step** (`RULE.DEVEX.WORKSPACE.278` · MUST · short). Reading and
-drafting are planning jobs, which record no step. Steps may be written before the go; `row add` and `row state` refuse
+**No row starts before the go, and reading is never a row** (`RULE.DEVEX.WORKSPACE.278` · MUST · short). Reading and
+drafting are planning jobs, which record no row. Rows may be written before the go; `row add` and `row state` refuse
 one written `running` or `landed` on an arc not `DECIDED`, or holding a wait. **The go is its own write, and
 it carries the developer's words**: `arc edit <ws>/<arc> --status DECIDED --note "<the developer's words>"`,
-logged beside the move. A stored `PROPOSED` wins over the steps: a changed goal stops what was building until
+logged beside the move. A stored `PROPOSED` wins over the rows: a changed goal stops what was building until
 the next go. The review-fixes arc reads `RUNNING` until the word to close stores its `LANDED`.
 
-**Every workstream opens with its ideate arc and its follow-up arc, and the numbered build arcs sit between them** (`RULE.DEVEX.WORKSPACE.494` · MUST · check:arc-status). The ideate arc is first and holds the read, the fresh views, one preview of the whole shape and its cards, and it proposes the build arcs, each opened from its decided preview and given its own go. The follow-up arc is last. The shape is settled when an existing construct fits the kind of problem and the change shows fewer than two signs of complexity, and a settled shape proposes the one build arc. The ideate arc has no steps, because reading and drafting are planning jobs, so its status is worked out another way: it reads `LANDED` once its preview is decided and every build arc it proposed is opened. An arc's address is closed to three values, `N<nnn>`, `ideate` and `follow-ups`, and the same three values are what a telemetry row's `arc` holds.
+**Every workstream opens with its ideate arc and its follow-up arc, and the numbered build arcs sit between them** (`RULE.DEVEX.WORKSPACE.494` · MUST · check:arc-status). The ideate arc is first and holds the read, the fresh views, one preview of the whole shape and its cards, and it proposes the build arcs, each opened from its decided preview and given its own go. The follow-up arc is last. The shape is settled when an existing construct fits the kind of problem and the change shows fewer than two signs of complexity, and a settled shape proposes the one build arc. The ideate arc has no rows, because reading and drafting are planning jobs, so its status is worked out another way: it reads `LANDED` once its preview is decided and every build arc it proposed is opened. An arc's address is closed to three values, `N<nnn>`, `ideate` and `follow-ups`, and the same three values are what a telemetry row's `arc` holds.
 
 **The status decides none of these three.** It does not carry **ordering**, which is the plan's
 business. It does not describe a **workstream**, whose state is the folder it sits in. It does not
@@ -560,7 +560,7 @@ levels, three vocabularies, and no word shared between them.
 holds the stored set, so `row add` and `row state` refuse a word outside it, `RUNNING` among them, and `workstream state
 check` names a `state.json` that holds one. A file at `schemaVersion` 1 is brought to 2 by plugin migration 006.
 
-**A terminal status means the arc is finished, so its unlanded steps are history rather than work.**
+**A terminal status means the arc is finished, so its unlanded rows are history rather than work.**
 
 ### A landed arc is never reopened
 
@@ -568,14 +568,14 @@ check` names a `state.json` that holds one. A file at `schemaVersion` 1 is broug
 
 | Moment | What moves |
 | --- | --- |
-| A small decision while building, inside what was agreed | a step; no status moves, and the decision is logged |
-| A fix to what a landed arc delivered, its goal unchanged | a step on the review-fixes arc, naming the arc it fixes |
+| A small decision while building, inside what was agreed | a row; no status moves, and the decision is logged |
+| A fix to what a landed arc delivered, its goal unchanged | a row on the review-fixes arc, naming the arc it fixes |
 | New scope, which no arc's goal promised | a new arc, `PROPOSED` |
-| The developer agrees an open arc's goal changed | the arc back to `PROPOSED`; its running steps stop until their go |
+| The developer agrees an open arc's goal changed | the arc back to `PROPOSED`; its running rows stop until their go |
 | The workstream is closed | nothing reopens; new scope is a new workstream |
 
-**A step is never added to an arc that reads `LANDED`**: `row add` and `row state` refuse it, and names the review-fixes
-arc. A stored `LANDED` arc with a step not landed is named by `workstream state check`, which the Stop hook
+**A row is never added to an arc that reads `LANDED`**: `row add` and `row state` refuse it, and names the review-fixes
+arc. A stored `LANDED` arc with a row not landed is named by `workstream state check`, which the Stop hook
 runs for this window's workstreams.
 
 

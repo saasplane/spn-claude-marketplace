@@ -1,4 +1,4 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An arc carries its specification, or names the note that holds it · § A step names every surface the change reaches, and how you would know · § Documents first, and the order they are written in · § An order is one delegated execution, and every order follows the same rules
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An arc carries its specification, or names the note that holds it · § A row names every surface the change reaches, and how you would know · § Documents first, and the order they are written in · § An order is one delegated execution, and every order follows the same rules
      and docs/04-capabilities/02-support/03-apps/06-tests/README.md § When a whole tier runs
      This file carries rules it does not own. The chapters above are the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
@@ -32,7 +32,7 @@
 } -->
 <!-- A PLAN IS OPTIONAL, AND WRITTEN AT THE GO. It keeps the traps and the commands only: the specification, the sets and
      moves, and what a change reaches live in the arc's change sheet, which `workstream sheet show` prints. An arc keeps a plan
-     only when it has traps or commands to hold, and never while it is PROPOSED; the rows are the steps,
+     only when it has traps or commands to hold, and never while it is PROPOSED; the rows are the work,
      so no row writes a plan and nothing waits on one. Keep only the sections this arc needs and delete the rest. It
      holds no question: a question is a card on the approach page. It holds no status: the arc's rows do. It holds no
      fact: each fact is pinned in the arc's facts.jsonl by `workstream fact write`. -->

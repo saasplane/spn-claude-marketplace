@@ -26,7 +26,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "A step row says where, what work, and how",
+      "section": "A row says where, what work, and how",
       "seen": "0a1a369e"
     },
     {
@@ -131,13 +131,13 @@ It carries `schemaVersion`; one schema in the plugin validates it, and every wri
 header is `arc`, `subject`, `title`, `goal`, `status` and its `reason` (for `CARRIED` and `DROPPED`), `wait`
 (the developer's words, or `null`), `reviewFixes` (on the review-fixes arc alone), `decides`, `repos`, `cycle`,
 `follows`, `model` and `preview`; `schemaVersion` is 2. A row is `id`, `parent`, `title` (the
-step's *What*), `kind` (`fix` · `change` · `question`), `repo`, `work`, `mechanism`, `acceptance`,
+row's *What*), `kind` (`fix` · `change` · `question`), `repo`, `work`, `mechanism`, `acceptance`,
 `model`, `blockedBy`, `touches` (`repository:place`), `decisions`, `facts`, `state` (`waiting` until the
-step starts, `running` while it runs, with the log line that moved it there saying when, then what it
+row starts, `running` while it runs, with the log line that moved it there saying when, then what it
 reached), and what its report
-folded in: `proof`, `cost`, `commits`, `order`. **Every row is a build step**: reading and drafting are
-planning jobs, which record no step (`RULE.DEVEX.WORKSPACE.278` · MUST · short). A step's `state` is `waiting`, `ready`,
-`running`, `stopped`, `replaced`, `landed`, `deferred` or `carried`. Steps run in the workspace map's order by repository, then by work (`RULE.DEVEX.WORKSPACE.357` · MUST · check:workstream-state): a repository comes after every repository its files say it consumes inside the workspace, as § *The workspace map* derives. After each
+folded in: `proof`, `cost`, `commits`, `order`. **Every row is a build row**: reading and drafting are
+planning jobs, which record no row (`RULE.DEVEX.WORKSPACE.278` · MUST · short). A row's `state` is `waiting`, `ready`,
+`running`, `stopped`, `replaced`, `landed`, `deferred` or `carried`. Rows run in the workspace map's order by repository, then by work (`RULE.DEVEX.WORKSPACE.357` · MUST · check:workstream-state): a repository comes after every repository its files say it consumes inside the workspace, as § *The workspace map* derives. After each
 write the `row` commands name, in a `note:` line, a build row with no `repo` or no `work` and a row added or moved out of the map's order; they speak only when a row is added or moved out of that order, and stay silent on an arc whose rows already follow the map. It reports and never refuses, and a repository the map cannot read is a finding (`RULE.DEVEX.WORKSPACE.183` · MUST · check:workstream-state).
 
 `work` is one value of `SPDevExWorkstreamWorkType` (`DOCS` · `CODE` · `GENERATED` · `DESIGN` · `TEST` · `RELEASE` · `PROOF`), the kind of work a row, a sheet entry, a go part or a telemetry row stands for, and each place takes the values that fit it: a sheet entry `DOCS`, `CODE` or `GENERATED`; a row of an arc every value but `TEST`; a go part every value; a telemetry row every value, or null where no part was started. A baseline run, a part's own tests and a full run are all `TEST`, told apart by the part's id.
@@ -159,8 +159,8 @@ name, so `workstream progress write` is the group `workstream`, the subject `pro
 | `state show [<workstream>]` | where everything stands, in a line: `025 · N007 18/19 · 57b running · N010 proposed · 0 open cards · 1 suggestion shaped` |
 | `state check [<workstream>] [--facts]` | whether each open and backlog workstream is whole; exits 1 on a finding. `--facts` also names each pinned fact whose source moved, as a note |
 | `rows show <workstream>[/<arc>] [--ready] [--parallel] [--tree]` | the rows; the ready ones; of those, the ones whose `touches` do not overlap |
-| `arc edit <arc> [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] …` | opens an arc as `PROPOSED` (`--title`, `--subject`, and `--goal`), as many as the plan needs, or changes any field of its header and its stored status, writing the arc's name file with its data; an arc field is written nowhere else. A `--subject` over three words or 24 characters is refused; An arc has no position of its own: the order the work runs in is set by `dependsOn` and the sheet, and the approach page's Plan table and status bar list the arcs in the same order, `ideate` first, the build arcs by number and letter, `follow-ups` last; `--note` writes a log line. `--status` stores the developer's words, `PROPOSED`, `DECIDED`, `CARRIED` or `DROPPED`, and `LANDED` only on the review-fixes arc at the close; every move needs `--note` with their words. The go, `--status DECIDED`, lists each line of the preview that still says proposed. `--wait "<their words>"` holds a decided arc and `--start --note "…"` clears it; `--review-fixes` opens the review-fixes arc, `DECIDED` on their words. A move back to `PROPOSED` stops the arc's running steps. `DROPPED` is refused on an arc never decided. A row's field is refused, and `row edit` is named |
-| `row add <arc> "<title>" --repo <repo> --work <work> [--kind change] [--state ready] [--blocked-by …] [--touches …] [--position …] [--model …] [--note …]` | adds a row, takes the arc's next number and prints it; refused without `--repo` or `--work`. A step written `running` or `landed` on an arc not `DECIDED`, or holding a wait, is refused, and a step is never added to an arc that reads `LANDED` |
+| `arc edit <arc> [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] …` | opens an arc as `PROPOSED` (`--title`, `--subject`, and `--goal`), as many as the plan needs, or changes any field of its header and its stored status, writing the arc's name file with its data; an arc field is written nowhere else. A `--subject` over three words or 24 characters is refused; An arc has no position of its own: the order the work runs in is set by `dependsOn` and the sheet, and the approach page's Plan table and status bar list the arcs in the same order, `ideate` first, the build arcs by number and letter, `follow-ups` last; `--note` writes a log line. `--status` stores the developer's words, `PROPOSED`, `DECIDED`, `CARRIED` or `DROPPED`, and `LANDED` only on the review-fixes arc at the close; every move needs `--note` with their words. The go, `--status DECIDED`, lists each line of the preview that still says proposed. `--wait "<their words>"` holds a decided arc and `--start --note "…"` clears it; `--review-fixes` opens the review-fixes arc, `DECIDED` on their words. A move back to `PROPOSED` stops the arc's running rows. `DROPPED` is refused on an arc never decided. A row's field is refused, and `row edit` is named |
+| `row add <arc> "<title>" --repo <repo> --work <work> [--kind change] [--state ready] [--blocked-by …] [--touches …] [--position …] [--model …] [--note …]` | adds a row, takes the arc's next number and prints it; refused without `--repo` or `--work`. A row written `running` or `landed` on an arc not `DECIDED`, or holding a wait, is refused, and a row is never added to an arc that reads `LANDED` |
 | `row state <arc> <row> <state> [--note …]` | the everyday call: moves a row to a state, and the log line says from where; a row the arc does not hold is refused, and `row add` is named |
 | `row note <arc> <row> "<text>"` | writes one line on a row's log and changes nothing else |
 | `row edit <arc> <row> [--title …] [--kind …] [--repo …] [--work …] [--model …] [--blocked-by …] [--touches …] [--position …]` | changes the fields of a row the arc holds; a row it does not hold is refused, and `row add` is named |
@@ -187,9 +187,9 @@ the arc's own *Plan* row (or, on an older page, its `What` entry,
 `<arc>-what`), which links its preview, and an entry or a preview that links another arc's preview;
 a `{{…}}` slot left in the preview of a decided arc; the cards against
 their records; the report of each landed row with an order; and each status against
-its steps: a step running on an arc not `DECIDED`, or holding a wait, and a stored `LANDED` arc with a step
+its rows: a row running on an arc not `DECIDED`, or holding a wait, and a stored `LANDED` arc with a row
 not landed. The status it reads is the one owner's, `arcStatus` in the plugin's workstream library, as every
-reader's is: the stored words, with `RUNNING` and `LANDED` worked out from the steps. It asks no arc for a preview or a plan, because each is made only where the arc has something to put in it. **The Stop hook runs it
+reader's is: the stored words, with `RUNNING` and `LANDED` worked out from the rows. It asks no arc for a preview or a plan, because each is made only where the arc has something to put in it. **The Stop hook runs it
 for this window's workstreams, and refuses to end a turn while it fails.** A workstream that still
 keeps its arcs as Markdown is named for the one-time move, and the Stop hook waits for that move.
 
@@ -202,14 +202,14 @@ files it writes, and a file a command owns is written only by that command.
 | --- | --- |
 | shape | `suggestions.jsonl`, by command; nothing else moves |
 | open the arc, as the plan becomes clear | `state.json`, `log.jsonl` and `<subject>.md`, by command (`arc edit <arc> --title … --subject … --goal …`); the preview from the template; a place in `How`; the *Plan* row (`docs cycles write`), which keeps no stamp |
-| preview and cards | the preview, filled by planning jobs, which record no step, while the arc reads `PROPOSED`; the cards in `Open`, by `question raise`; each fact read, by `fact write` |
+| preview and cards | the preview, filled by planning jobs, which record no row, while the arc reads `PROPOSED`; the cards in `Open`, by `question raise`; each fact read, by `fact write` |
 | decide | the developer's go on the preview, written with their words: `arc edit <arc> --status DECIDED --note "<the developer's words>"`, with `--wait` where they said wait; the answers folded into `What` and the preview, and each line the write lists as still saying proposed brought current; the register rows owed |
 | plan | the rows, by `row add`, each with its kind, model, `blockedBy` and `touches`; `plan.md` where the arc has traps, a set or a move table; the one line of each new place in the page's `How` |
 | run | `orders/<row>.md`, by reference; the reports, folded in by `report write`; samples and shots |
 | a comment mid-run | a row, by command; a card if it is a question; when the arc moves, its rows, its log and the page's parts |
 | gate | the arc's final re-check row: the whole tiers once; one restart; the walks and the look; the review list |
-| release and land | the steps, by command, which work out `LANDED`; the book's rows; the references restated; *Plan* |
-| review fixes | `arc edit <ws>/<arc> --review-fixes --note "<their words>"` at the first fix after a landing; one step per fix, naming the arc it fixes |
+| release and land | the rows, by command, which work out `LANDED`; the book's rows; the references restated; *Plan* |
+| review fixes | `arc edit <ws>/<arc> --review-fixes --note "<their words>"` at the first fix after a landing; one row per fix, naming the arc it fixes |
 | carry, drop, delete | `CARRIED` or `DROPPED` and its reason, by command; an arc never decided, by `arc delete` |
 | close the workstream | on the developer's word, after the review links: the review-fixes arc's `LANDED`, by command; the close gate (`workstream close` runs it), which refuses an arc `PROPOSED` or `DECIDED`, a `follow-ups` arc that has not landed, any finding of `go check` and a part of the plan not landed (`RULE.DEVEX.WORKSPACE.463` · MUST · check:split-plan); once it passes, the command stamps the page `DONE` and the folder moves to `closed/` |
 
@@ -268,7 +268,7 @@ developer as soon as the batch lands.
 
 **An arc with no `sheet.json` is judged as it was before the sheet existed — MUST.** The write that opens an arc writes its sheet with an empty list of entries. An arc already running has none and needs no migration, and every refusal below is skipped for it.
 
-**In an arc that keeps a sheet, the steps are derived from the sheet and never added by hand.** `sheet write` writes one step for each repository and kind of change its entries name, and each entry names its kind: docs, code or generated. The release and proof steps come from the sheet's release order. A step that has landed keeps what it landed: an entry written into the sheet after it goes to a step of its own, and its repository gets a new release step and, for code, a new proof step. `fact write` pins a fact on the workstream's own branch where one exists, so a fact is read where the work is written.
+**In an arc that keeps a sheet, the rows are derived from the sheet and never added by hand.** `sheet write` writes one row for each repository and kind of change its entries name, and each entry names its kind: docs, code or generated. The release and proof rows come from the sheet's release order. A row that has landed keeps what it landed: an entry written into the sheet after it goes to a row of its own, and its repository gets a new release row and, for code, a new proof row. `fact write` pins a fact on the workstream's own branch where one exists, so a fact is read where the work is written.
 
 **An entry points at what was decided and never says it again, and it holds no code.** The sheet's header holds `releaseChain` (what releases, in what order, and the release slots of other workstreams it must follow), `dependsOn` (other repositories and workstreams' branches that merge first; where the other repository is in the workspace, the map orders it, and a downstream entry names, in its `then`, the upstream entry it reads) and `stack` (the folder the tiers run from, the `dmo` version, how it is reset, the ports; none where the stack has no `dmo`). Each entry holds `id`, `op` (`create` · `edit` · `drop` · `rename`), `file` (`repository:path`), `what`, `decidedBy` (the cards or preview sections), `facts` (by id; the drift step reads their commits), `then` (the generators to run after it), `rules`, `callers` (found by search, by path), `tiers` (the named tests by tier, each a behaviour id; a new test is named by its behaviour id, its tier and the words of what it proves, and its code is written in the test passes once the names are final; each new case is shown failing on the base before the code it proves, § *Red-first tests*), `trace` (one line: how the change moves the arc's problem toward solved), `judged` (true where the developer judges the change on the preview, which shows a code block for it; every other change is patched too, and stays in the sheet), `docs` and `book` (what it changes, and the book line it changes or must still agree with), `kind`, `command` and `proof` (`change` or `step`: a change is a real patch; a step is prose for the agent, the `command` to run and the `proof` that it worked, such as a regenerated client, a codegen run, synced generated rules, named tests or a moved pin; an exit code alone is not a proof, and a behaviour id in a run file, or a file that now matches, is) and `patch` (`{file, base}`: the entry's diff, at `arcs/N<nnn>/patches/<E>.diff`, written against the commit its facts pin; a step carries none, and a generated file is a step that runs its generator).
 
@@ -293,7 +293,7 @@ developer as soon as the batch lands.
 
 **The go applies the patches in passes and runs every tier once** (`RULE.DEVEX.WORKSPACE.507` · MUST · check:split-plan). Each repository's patches are applied as one pass, in release order. A helper is briefed only to re-cut a patch that no longer applies, and it edits and type-checks and never runs a test tier. Between passes nothing runs but what a repository's commit or push hook refuses without, and every tier runs once, in the full run. The developer decided it on 2026-11-14: the go on a preview prepares the batches, and the patches are applied in phases, with no escape. **The alternative is a helper that writes a change from its prose and runs a spec between passes,** which typed the code twice and ran a tier at every step.
 
-**A row names its entries, and a report names its run.** A step row gains `entries`, the ids of the entries it carries; a report's front matter gains `run`. Each is a field added and never repurposed.
+**A row names its entries, and a report names its run.** A row gains `entries`, the ids of the entries it carries; a report's front matter gains `run`. Each is a field added and never repurposed.
 
 ### The workspace map
 
@@ -428,7 +428,7 @@ The plan holds the release parts too, merged from the scope's sheets in chain or
 
 **A go's first plan and each release part wait for a panel's verdict on record** (`RULE.DEVEX.WORKSPACE.485` · MUST · check:split-plan). The design gate and a release are two of the three judgment gates, where the lenses that own the decision read the work fresh. `go write` writes an arc's first plan only once a panel has given its verdict on that arc. `go start` starts a release part only once a panel has given its verdict on the part's arc since that repository's last part landed. The verdict is on record when the panel stops: the hook that logs a helper's turns writes a panel row naming the workstream, the arc, the part, the lens and the verdict. A blocked verdict holds the gate until the work is changed and the panel reads it again. Deriving a plan again is never held, and with telemetry recording off the gate cannot see a verdict, so it says so and lets the work through. The closing retrospective reads the same rows, so a workstream that convened its panels has no ungated part to report.
 
-**A step lands once every entry it holds sits in a landed part, and a code step lands on the full run** (`RULE.DEVEX.WORKSPACE.461` · MUST · skill:spn-devex/execute). `go start <arc> apply-<repo>` applies the patches in plan order and commits them as one commit; the part lands on that commit with no report, and its tests run in the repository's full run. Every command's output ends with the next step. Each moment of the loop reads the plan and says one thing, which is what comes next.
+**A row lands once every entry it holds sits in a landed part, and a code row lands on the full run** (`RULE.DEVEX.WORKSPACE.461` · MUST · skill:spn-devex/execute). `go start <arc> apply-<repo>` applies the patches in plan order and commits them as one commit; the part lands on that commit with no report, and its tests run in the repository's full run. Every command's output ends with the next step. Each moment of the loop reads the plan and says one thing, which is what comes next.
 
 | The moment | What it says |
 | --- | --- |
@@ -477,27 +477,27 @@ build, which wait, and each open arc's goal. Then ask, in this order:
 2. **Is it another subject, or outside the goal's domains?** Suggest a workstream, or send it where
    § *How arcs are cut* says.
 3. **Does it fall inside an arc that has not landed?** The test is whether that arc's goal already covers
-   it. Yes: a step there, or a section of its preview while it is `PROPOSED`.
+   it. Yes: a row there, or a section of its preview while it is `PROPOSED`.
 4. **Does it fix what a landed arc delivered?** The test is whether the landed arc's goal would stay word for
-   word as it is. Yes: a step on the review-fixes arc, naming the arc it fixes.
+   word as it is. Yes: a row on the review-fixes arc, naming the arc it fixes.
 5. **Otherwise it is new scope**: a new arc, `PROPOSED`, named for its domain, with a preview when there is
-   something to see. Its package rule still holds: a change in a package another open arc releases is a step
+   something to see. Its package rule still holds: a change in a package another open arc releases is a row
    of that arc.
 
 **A landed arc is never reopened** (`RULE.DEVEX.WORKSPACE.261` · MUST · check:workstream-state), because its goal and the developer's review
 of it are the record of what was delivered. The review-fixes arc opens at the first *"fix X"* after any arc
 lands, `DECIDED` on those words, and takes fixes for every arc of the workstream; it reads `RUNNING` until
 the developer's word to close stores its `LANDED`. When the developer agrees an open arc's goal changed, it
-goes back to `PROPOSED` and its running steps stop. A closed workstream reopens nothing.
+goes back to `PROPOSED` and its running rows stop. A closed workstream reopens nothing.
 
 **Say in one line where the new thing went and why** — *"a fix to N006's band buttons, on review fixes:
-N006's goal is unchanged"* — so the developer can move it with one word. Never name a step or an order by
+N006's goal is unchanged"* — so the developer can move it with one word. Never name a row or an order by
 its number. **Never cite a part of a go, an entry of a sheet, or a file of an arc's notes either**; an arc
 is named by its number and its title, and a link to a preview or a sample is fine
 (`RULE.DEVEX.WORKSPACE.312` · MUST · check:stop).
 
-**A running step is never edited underneath.** A step that has not started can take the new thing while
-the run goes on. The step running now cannot, because a session is following it as a brief at this moment.
+**A running row is never edited underneath.** A row that has not started can take the new thing while
+the run goes on. The row running now cannot, because a session is following it as a brief at this moment.
 The next section says what happens instead.
 
 ### How arcs are cut
@@ -513,9 +513,9 @@ names the finds and the arcs they might become, and never tells the next window 
 gives it its name** (`RULE.DEVEX.WORKSPACE.309` · MUST · skill:spn-devex/ideate). Name it for the domain it lands in, as the
 repository's own concept names its domains; where a concept names none, ask.
 
-1. A package is released by one arc only. When another arc needs a change in it, the change is a step of
+1. A package is released by one arc only. When another arc needs a change in it, the change is a row of
    the arc that releases it, and the work that needs it waits on that release.
-2. Each package releases after the last step that changes it. Where a domain does not release on its own,
+2. Each package releases after the last row that changes it. Where a domain does not release on its own,
    the arc lands at its proof.
 3. A goal too big to review once is split by when it would be reviewed. If both halves touch one package it
    releases twice, and if that is not worth it the split is wrong.
@@ -532,7 +532,7 @@ repository's own concept names its domains; where a concept names none, ask.
 | `PROPOSED` | joins the sheet |
 | `DECIDED` | a sheet edit, then the preview |
 | `RUNNING` | the five steps of a change mid-run (`RULE.DEVEX.WORKSPACE.459` · MUST · skill:spn-devex/execute); a small decided fix joins the running arc's go as an entry, on the developer's words |
-| `LANDED` | a step on the `follow-ups` arc, the arc that closes the workstream, named by its role |
+| `LANDED` | a row on the `follow-ups` arc, the arc that closes the workstream, named by its role |
 
 ### The kinds of go, and the other words that move things
 
@@ -545,7 +545,7 @@ repository's own concept names its domains; where a concept names none, ask.
 | **wait** | the arc decided and held: `--wait "<their words>"`, and nothing starts, in this window or the next |
 | **start** | the wait clears: `--start --note "<their words>"`, and building starts |
 | **an answer** | no status; the answer goes into `What` and the preview |
-| **a change** | a step; a status moves only when they agree an arc's goal changed |
+| **a change** | a row; a status moves only when they agree an arc's goal changed |
 | **drop** | an arc never decided is deleted (`arc delete`); one decided before becomes `DROPPED` |
 | **move** | `CARRIED`, and its work opens in the other workstream |
 | **park** | the folder moves to `backlog/`, with the blocker named |
@@ -564,14 +564,14 @@ depends on one question: **does the prompt change what is being built, or open a
 could?**
 
 Answer a question or a request for status, and talk an idea through and keep it as a suggestion
-(`workstream suggestion add`). Place anything else as § *Placing something new* says. A step that has not
-started takes the change, and the run goes on. A change to the step running now, or to the plan it follows,
+(`workstream suggestion add`). Place anything else as § *Placing something new* says. A row that has not
+started takes the change, and the run goes on. A change to the row running now, or to the plan it follows,
 stops the run at the next commit: tell the developer the new plan in words, and resume. A question whose
-answer can change the work stops only the steps it can change.
+answer can change the work stops only the rows it can change.
 
 **A question that can change the work stops the rows it can change** (`RULE.DEVEX.WORKSPACE.188` · MUST · short).
 The question can come from three places: the developer's message, an open card on the approach page,
-or a design choice you meet in the middle of a step. The test is the one a card already uses
+or a design choice you meet in the middle of a row. The test is the one a card already uses
 (§ *A card is only for what the rules leave open*): two answers lead to materially different work,
 and the choice is the developer's. When the answer can
 change an order that is running or still to run, you:
@@ -586,14 +586,14 @@ because no answer changes what they build.
 
 **The choice stays the developer's when the rules leave it open, even when you could make it.** A
 design choice the book, the plugin references and the lenses do not settle, taken alone in the middle
-of a step, is a decision nobody made. The orders still to run build on it, so by the time the
+of a row, is a decision nobody made. The orders still to run build on it, so by the time the
 developer sees it, undoing it means undoing them too. Helping them reach the answer costs a few
 replies. Choosing costs the work built on the choice.
 
 **A `RUNNING` arc that the developer reshapes stops before it goes on — MUST.** Let the tool call in
 flight finish, so nothing is left half-written, and do not start the next one. Rewrite the affected
-steps in chain order: by repository, then by work, and mark a step you replaced `replaced`. Tell the
-developer the new plan in words, never by step number. Then resume from the first step that has not
+rows in chain order: by repository, then by work, and mark a row you replaced `replaced`. Tell the
+developer the new plan in words, never by row number. Then resume from the first row that has not
 landed, unless the developer says otherwise.
 
 **Stopping is what keeps the arc true.** A session executing an arc reads it as a brief. If the plan
@@ -721,9 +721,9 @@ answer goes into `Why` where it settles a reason, `What` where it settles a shap
 settles an execution choice; its argument is kept whole in the workstream's notes and in the arc that
 executes it. Its number is not reused, so the gap in the run is the record that it was settled.
 
-**A proposed arc never carries a review point to a later step of itself.** Nothing has been built on
+**A proposed arc never carries a review point to a later row of itself.** Nothing has been built on
 the spec yet, so the point changes the spec now. Carrying it forward leaves a spec that disagrees
-with what was agreed, and the step that picks it up later has to find the point first. The Stop hook
+with what was agreed, and the row that picks it up later has to find the point first. The Stop hook
 names a line added to a `PROPOSED` arc's log that carries a point to a later row.
 
 **A go is asked for only once the arc's rows are written, because the rows are the execution
@@ -748,7 +748,7 @@ The milestone line between batches is a progress reply. A reply that shows a pro
 | Part | What it holds |
 | --- | --- |
 | **Needs you** | in the reply that raises a card: that card in full, in markdown, once. In the reply that ends the work or stops it: each open card in one line, its number, its question, and where it is. It comes before anything else. A progress reply has no such part, and neither has a reply with no card open |
-| **Progress** | one line per step that moved, then the diff that step made, trimmed to the lines that show the change, with one plain sentence on what the change does |
+| **Progress** | one line per row that moved, then the diff that row made, trimmed to the lines that show the change, with one plain sentence on what the change does |
 
 **Work still runs while a row of this window's arcs is marked in progress**, its state `running` in
 the arc's `state.json`. That mark is how a
@@ -832,7 +832,7 @@ other finding is held until the first turn end where no row is in progress, whic
 | anything else: the docs trees, an answer whose notes did not move, a page behind its arcs, an arc the page does not name, a row that can run, an arc that landed with a row undecided | held. No reply is sent for it |
 
 **Nothing held is lost or shortened, and nothing held is stored as text.** A turn end that holds a
-finding leaves its marks where they were: the time, the step rows, the logs and the notes it compares
+finding leaves its marks where they were: the time, the rows, the logs and the notes it compares
 against. So the next turn end finds the same thing again, and the first turn end where you wait says
 each finding whole. Fix what you already know is owed while the work runs: a finding you fixed in
 between is not found again. **So clear the mark when a row lands, stops or is held**, because a row
@@ -906,7 +906,7 @@ earlier message of the turn counts as given, and a second block is named as extr
 after it, changes any line of the block, answer with the whole block once more, corrected and ready to
 paste, never a line or a field to put in place of another: the developer copies the block, and a
 fragment leaves them merging two messages. A finding that changes no line of the block is answered
-without it: fix what the finding names and point at the block above it. The check keeps the step rows it read when a whole block was written, and
+without it: fix what the finding names and point at the block above it. The check keeps the rows it read when a whole block was written, and
 while those rows have not moved it asks for no second block. A new block is owed only when the work
 has moved since. **A card that is open at a handover is one line, never the card in full**: name it
 on the block's `open:` line with its number and its question. The full card is on the approach page,
@@ -957,7 +957,7 @@ developer's decision** (`RULE.DEVEX.WORKSPACE.243` · MUST · check:workstream-o
 
 **Do not ask before you manage an arc, and say what you did.** One line is enough: which arc you
 opened, merged, re-goaled or deleted, and why. **The developer still agrees what an arc builds.**
-Managing the arcs decides where the steps live and in what order they run. An arc builds on a go, and
+Managing the arcs decides where the rows live and in what order they run. An arc builds on a go, and
 the developer answers a card before its scope changes. A workstream is a boundary, with its own page,
 its own number and its own tie to a window, so you never create one alone.
 
@@ -975,26 +975,26 @@ plain questions at a time until you can say these back in one block.
 | **why now**: what goes wrong if nothing changes | `Why` |
 | **what it reaches**, as far as is known: the domains, the apps, the sites | the domains, and whether a partner is affected |
 | **what they want to see first**, and in what form | the `ideate` arc and its preview |
-| **the limits**: what must not change, and what a release may be | the traps, and the steps that are never written |
+| **the limits**: what must not change, and what a release may be | the traps, and the rows that are never written |
 
 Before it opens, propose the KPIs the work expects to move, taken from the active goals' KPI lists, and ask the developer which stand, each with one how sentence, "A … so …", saying how the work moves it, and an estimate (`--expected` or `--expected-text`) only where the developer or the research gives one, always with its basis; a
 workstream that moves none says why in words (`--no-kpi`). You never pick them quietly: `workstream open` takes `--kpis <CODE>,…` with `--how <CODE>="…"` for each, or `--no-kpi "<why>"`,
 and refuses neither, both, a KPI with no how, an estimate with no basis, or a code the workspace's catalogue lacks or has retired.
 
-You do not need the arcs, the steps or the sizes: shaping finds those. At the yes, run `workstream open`, which takes
+You do not need the arcs, the rows or the sizes: shaping finds those. At the yes, run `workstream open`, which takes
 the six things as one block and refuses a block with one missing. A new workstream stays the developer's call, so
 the command carries their words and logs them. It takes the next free number and records it, writes the approach
 page from the block, and opens the two fixed arcs, `ideate` first and `follow-ups` last. The `ideate` arc is opened for what
 they want to see first, with its preview, and it writes no `N<nnn>`: where the shape is settled, the `ideate` arc proposes the
 one build arc, and that arc is opened from its decided preview. A workstream opened into `backlog/` names its blocker. Each
 build arc you expect is one line in `How`. From its first write the workstream passes `workstream state check` and the Stop
-hook, with `ideate` and `follow-ups` and no steps.
+hook, with `ideate` and `follow-ups` and no rows.
 
 ### Shaping: arcs open as the plan becomes clear
 
 **An arc is the work the developer reviews together on one preview and releases together — MUST**
 (`RULE.DEVEX.WORKSPACE.280` · MUST · short). Work they would review or release apart is another arc. An arc is never one
-per repository: a step names the repository it touches, so one arc reaches as many repositories as its
+per repository: a row names the repository it touches, so one arc reaches as many repositories as its
 work does. Arcs with the developer's go are built in parallel, each in any window.
 
 1. As the discussion makes things clear, an expected line in `How` becomes an arc with its own preview.
@@ -1004,7 +1004,7 @@ work does. Arcs with the developer's go are built in parallel, each in any windo
 3. Several arcs can be `PROPOSED` at once, and none is a placeholder: an arc opens only when its title,
    subject and goal are known, and the write that opens it writes its preview and its `What` entry. A line
    whose arc is not known yet stays a line in `How`.
-4. Steps may be written before the go, as the plan of the build; none starts until the arc is `DECIDED`.
+4. Rows may be written before the go, as the plan of the build; none starts until the arc is `DECIDED`.
 5. Planning jobs fill the preview and the arc's facts, and the arc stays `PROPOSED` the whole time. Write no
    `plan.md` while an arc is `PROPOSED`; at the go, write one only where there are traps or a move table.
 6. Tell each move in one line: *N002 opened from How: the platform's screens and flows, with its preview.*
@@ -1036,13 +1036,13 @@ which bootstrap writes — opens all its arcs at once, and none is empty.
   (`RULE.DEVEX.WORKSPACE.542` · MUST · skill:spn-devex/execute). `layout check <NNN>` names each one, and `workstream go write`
   refuses the same way.
 
-## An arc carries what its steps act on
+## An arc carries what its rows act on
 
 **An arc is a brief, not a summary.** You are reading it without having been in the room when it was argued, so everything you need has to be in front of you — and the same is true of whoever picks it up after you.
 
-**So a step acting on a set carries the members, never the count.** *Sixteen questions*, *twenty-eight moves*, *nine rules* — a step that names the number and not the things has left the specification somewhere you cannot reach, and a conversation is not a place. **The failure looks exactly like success**: the arc reads complete, every step has a sentence, and you invent a different sixteen.
+**So a row acting on a set carries the members, never the count.** *Sixteen questions*, *twenty-eight moves*, *nine rules* — a row that names the number and not the things has left the specification somewhere you cannot reach, and a conversation is not a place. **The failure looks exactly like success**: the arc reads complete, every row has a sentence, and you invent a different sixteen.
 
-**Where the set is too large for the step, it goes to a section of that arc's `plan.md`, and the step names it by path and heading**, such as `notes/N007/plan.md#the-move-table`. A set a script reads sits beside the script, in `scripts/`. `notes/` is the workstream's **working papers**, not its scratch — the line between the two is that a step names a working paper by path, and nothing names scratch.
+**Where the set is too large for the row, it goes to a section of that arc's `plan.md`, and the row names it by path and heading**, such as `notes/N007/plan.md#the-move-table`. A set a script reads sits beside the script, in `scripts/`. `notes/` is the workstream's **working papers**, not its scratch — the line between the two is that a row names a working paper by path, and nothing names scratch.
 
 **An arc's notes folder holds `arc.html`, `samples/`, `plan.md`, `orders/`, `scripts/` and `work/`, and nothing else** (`RULE.DEVEX.WORKSPACE.262` · MUST · check:workstream-owner). None of the six is owed by every arc: make each when the arc has something to put in it. Never create a seventh entry there; each kind of thing you keep already has its place. **A sample is for the developer to review, and the work's own record is not**: the approach page links every sample, so a view's whole words, a proof's output or a baseline put in `samples/` reads as something they were asked to look at. Those go in `work/`, which the page does not list. One level up the same holds: `notes/` and `arcs/` hold only `N<nnn>/` folders, and a note loose at `notes/` is a section of the plan of the arc it belongs to, or of the workstream's first open arc where it names none. The hook refuses a write that would make one, and `state check` names one already there.
 
@@ -1061,7 +1061,7 @@ which bootstrap writes — opens all its arcs at once, and none is empty.
 **Three rules follow.**
 
 - **A move is a table with unique targets.** Source and target, one row per file. Two rows naming one target is a finding about the table, not a detail to settle while moving.
-- **A step producing many files carries one worked example.** Twenty-six documents described as *a real answer rather than a placeholder* is twenty-six placeholders, because that is what a brief without an example produces.
+- **A row producing many files carries one worked example.** Twenty-six documents described as *a real answer rather than a placeholder* is twenty-six placeholders, because that is what a brief without an example produces.
 - **An arc carries no counts.** `RULE.DEVEX.WORKSPACE.162` rules it for prose and it is broken most often in arcs. Name the set; let the reader count it.
 
 **Every behaviour row an arc changes is shown on its preview, before and after, in the words of the person it is for** (`RULE.DEVEX.WORKSPACE.329` · MUST · skill:spn-devex/ideate). The sheet's `docs` line for that row points at the preview section, so a decision about what someone sees is made where the developer reads it. The preview also carries *What proves it* (the tests by tier) and *How it ships* (the release chain). A consequence a person would notice that turns up later, in the tiers, comes back as a card.
@@ -1106,11 +1106,11 @@ what they leave open.
 | each piece goes to the cheapest mechanism that can do it properly: a script, a smaller model, or an agent that needs judgement | tokens spent where no judgement is needed |
 | one order holds what one agent can finish, and does not repeat another order's reading | an agent that runs out of room, and the same files read twice |
 
-**The architect's view orders the steps inside one piece of work, and the lead's view orders pieces
+**The architect's view orders the rows inside one piece of work, and the lead's view orders pieces
 of work against each other.** `refs/devex/agent/lenses.md` states both, and
 `refs/devex/agent/agent.md` says where one piece of work runs, by its cost.
 
-**If you are executing an arc and a step names a set you cannot see, stop.** The specification is missing rather than obvious, and guessing it is how the same mistake gets made twice.
+**If you are executing an arc and a row names a set you cannot see, stop.** The specification is missing rather than obvious, and guessing it is how the same mistake gets made twice.
 
 ## The state a row carries
 
@@ -1124,7 +1124,7 @@ report write`. The close reads it, and so does `workstream rows show`.
 | `ready` | nothing it waits on is left, and nobody has started it | refuses |
 | `running` | somebody is on it now; the log line that set it says since when | refuses |
 | `stopped` | somebody began it and put it down; its log line says what was done and what was not | refuses |
-| `replaced` | started, then replaced by new steps after the developer's change; its words are kept | passes |
+| `replaced` | started, then replaced by new rows after the developer's change; its words are kept | passes |
 | `landed` | it reached its node, with its commits and its proof | passes |
 | `carried` | the work left this workstream, and its proof names where | passes |
 | `deferred` | it waits on a named event | passes |
@@ -1146,28 +1146,28 @@ up, and it runs again once the card is answered. A row that began and then met t
 `stopped`, and its log line names the card.
 
 **An arc's status is one of six: the developer's words are stored, and the rest is worked out — MUST**
-(`RULE.DEVEX.WORKSPACE.058` · MUST · check:arc-status) (`RULE.DEVEX.WORKSPACE.307` · MUST · check:arc-status). Only their words and the steps move it; a planning job,
-a fact, a preview edit, a card's answer or a step added inside the arc's goal never does.
+(`RULE.DEVEX.WORKSPACE.058` · MUST · check:arc-status) (`RULE.DEVEX.WORKSPACE.307` · MUST · check:arc-status). Only their words and the rows move it; a planning job,
+a fact, a preview edit, a card's answer or a row added inside the arc's goal never does.
 
 | Status | Stored or worked out | What it means |
 | --- | --- | --- |
 | `PROPOSED` | stored | being shaped; never decided, so reshaped freely, with no history |
-| `DECIDED` | stored, with their words | their go on its preview, and any wait they gave; no step has started |
-| `RUNNING` | worked out | decided, and a step has started; not every step has landed |
-| `LANDED` | worked out | every step landed, the deferred, carried and replaced ones left out, and the final proof passed; never reopened |
+| `DECIDED` | stored, with their words | their go on its preview, and any wait they gave; no row has started |
+| `RUNNING` | worked out | decided, and a row has started; not every row has landed |
+| `LANDED` | worked out | every row landed, the deferred, carried and replaced ones left out, and the final proof passed; never reopened |
 | `CARRIED` | stored, with where | moved to another workstream |
 | `DROPPED` | stored, with the reason | not wanted, once it had been decided |
 
 **One owner works it out, and every reader asks it**: `arcStatus` in the plugin's workstream library, which
 the page's status, the *Plan* table, the progress block, a preview's badge, `arc edit`, the `row` commands, `state check`, the
-go check and the Stop hook all read. **A stored `PROPOSED` wins over the steps**: when the developer agrees
-an arc's goal changed, it goes back to `PROPOSED`, and any step it was building stops until their next go.
+go check and the Stop hook all read. **A stored `PROPOSED` wins over the rows**: when the developer agrees
+an arc's goal changed, it goes back to `PROPOSED`, and any row it was building stops until their next go.
 **A wait keeps a decided arc from starting**, in this window or the next, until their *start*. `HELD` and
 `PART-LANDED` are gone: a stalled arc shows what it is doing and when it last moved, and a held one shows the
 wait. **The review-fixes arc** reads `RUNNING` until the developer's word to close stores its `LANDED`.
 
-**A step is a build step, and no step starts before the go** (`RULE.DEVEX.WORKSPACE.278` · MUST · short). Reading and
-drafting are planning jobs, never steps. Steps may be written before the go, as the plan of the build; `row
+**A row is a build row, and no row starts before the go** (`RULE.DEVEX.WORKSPACE.278` · MUST · short). Reading and
+drafting are planning jobs, never rows. Rows may be written before the go, as the plan of the build; `row
 write` refuses one written `running` or `landed` on an arc not `DECIDED`, or holding a wait.
 
 **The running state is a claim, and its log line's age is what a second window reads.** Nothing
@@ -1277,7 +1277,7 @@ each one in full.
 | what was touched | count it in behaviour rows: the capability page that claims the changed code names the rows, and the rows name their cases. A changed contract state or a generated client touches every caller's cases |
 | the selection | write it in the order, by hand, from the plan's list of files. Pass it after `--` on `spnutils apps test <tier> <run> <package>`. An estate package is selected whole, through `spnutils infra test <run> <package>` |
 | the tiers | unit, component, contract and integration, in every kind. Journeys stay outside the loop |
-| the run names | while coding, every selective run of one node reuses one working run name. One run with a fresh name, over every case the step touched, is the run you stamp from |
+| the run names | while coding, every selective run of one node reuses one working run name. One run with a fresh name, over every case the row touched, is the run you stamp from |
 | the stamp | `spn-devex behaviours stamp write <run> <repo>` from the freshly named run. It writes only the rows whose status changed, and leaves a row the run does not name as it is. Never pass `--reach repository` for a selective run |
 
 **An order states its acceptance as named behaviour ids, and never as a count of a whole tier —
@@ -1296,7 +1296,7 @@ choice was yours. A flake stays a finding until it is proven environmental.
 `facts.jsonl` holds what each gate printed at the pin, and the *Before* number comes from there, named
 by the fact's id. Where
 no run on that commit exists, run the gate once before you change anything. **Run the gates once, at
-the end of each step.** Inside a step, run only the files of what you touched (`RULE.DEVEX.WORKSPACE.712` · MUST · skill:spn-devex/execute): `spnutils repo prove --node <package> --tier <tier>`, and the write loop already runs the tests of each file you write.
+the end of each row.** Inside a row, run only the files of what you touched (`RULE.DEVEX.WORKSPACE.712` · MUST · skill:spn-devex/execute): `spnutils repo prove --node <package> --tier <tier>`, and the write loop already runs the tests of each file you write.
 
 **An agent launches no child agent — MUST.** A child can go on writing after its parent has reported,
 so the coordinator reads a tree that is still moving. Every order says so under *Never*.
@@ -1317,7 +1317,7 @@ so the coordinator reads a tree that is still moving. Every order says so under 
 
 **A discussion keeps one proposal page, and a reply shows the depth that was asked.** At the first proposal of a discussion the agent writes one proposal page and changes it in place after every answer: a superseded line is rewritten, never followed by a note that it is superseded, and each point reads decided, proposed or open. The page always carries the full detail (each decision, its shape, its commands and its open points), and a reply picks the depth the developer asked for: a summary with one line and a status for each section, one section in full, or the whole page. A reply that shows the whole proposal is the page's own text, never a fresh summary written from memory, and the page is never thinned to match a short reply. When the work starts, the arcs and the workstream are made from the page.
 
-**From the first edit, a step must already exist.** Any edit. **Size does not excuse it and neither does approval** — a yes in conversation authorises the change, never the record. The disguise is the one-word fix the developer has already agreed to: it does not feel like a change, and it leaves the identical hole. A session later the file differs from `HEAD` and nothing says why.
+**From the first edit, a row must already exist.** Any edit. **Size does not excuse it and neither does approval** — a yes in conversation authorises the change, never the record. The disguise is the one-word fix the developer has already agreed to: it does not feel like a change, and it leaves the identical hole. A session later the file differs from `HEAD` and nothing says why.
 
 **Writing `Q<n>` asserts the card is already on the approach page.** The number is a claim about the record, so do not spend one before the arc exists. Where the shape is still moving, **ask in chat** — a suggestion, `S<n>`, which is free ([suggestion or question](#a-card-is-only-for-what-the-rules-leave-open)) — or ask the developer to open the arc.
 
@@ -1526,7 +1526,7 @@ It appends the status line `PROPOSED → DECIDED · the developer, 24 Oct: 'good
 
 **Nothing else counts, because nothing else survives.** A go held in the conversation ends with the
 window, and the next session opens on a page it cannot tell from a proposal. **The log gets one note per
-milestone, not one per step** (`RULE.DEVEX.WORKSPACE.275` · MUST · check:confirmed): a row that lands or is blocked, an arc that
+milestone, not one per row** (`RULE.DEVEX.WORKSPACE.275` · MUST · check:confirmed): a row that lands or is blocked, an arc that
 changes status, a decision of the developer's, and a handover. So the first write into a repository in
 a window is checked. An arc holds a go when it stores `DECIDED`, or the close's `LANDED`, and its log holds
 the status line that moved it out of `PROPOSED`, with words beside the move. An arc opened straight at
@@ -1621,21 +1621,21 @@ reads `PLANNING` while no arc is past `DECIDED`, `IMPLEMENTING` once an arc runs
 its number. With no card open it reads `Open — no card is open`. The PreToolUse hook refuses an edit
 inside the `progress` or `open` block.
 
-**The progress block shows what is built** (`RULE.DEVEX.WORKSPACE.278` · MUST · short). Only build steps are
-recorded, so a chip counts its arc's steps, `0/0` for an arc with no step yet, with no bar to fill, and never
+**The progress block shows what is built** (`RULE.DEVEX.WORKSPACE.278` · MUST · short). Only build rows are
+recorded, so a chip counts its arc's rows, `0/0` for an arc with no row yet, with no bar to fill, and never
 shows a status word: the chip's left edge, its tooltip and its accessible name say the status. The bottom bar shows the arcs still open first, the running ones and then the rest not closed, each group
 in the order the arcs run, `ideate` first and `follow-ups` last, and the closed arcs after them, so the open arcs are in view at the bar's
 start without scrolling. A chip whose arc has a preview opens that preview in a new tab, with no arrow on
 the chip: its tooltip and its accessible name say so, so the number, the title and the count keep one line
-and every chip's bar stands at one height. A chip whose arc has none keeps the jump to its row. *Overall*'s bar counts steps, and its word is the workstream's own, the one the page's header
-shows, so the two never disagree: `PLANNING` until the first step of any arc starts, then `IMPLEMENTING`,
+and every chip's bar stands at one height. A chip whose arc has none keeps the jump to its row. *Overall*'s bar counts rows, and its word is the workstream's own, the one the page's header
+shows, so the two never disagree: `PLANNING` until the first row of any arc starts, then `IMPLEMENTING`,
 which says *waiting for your review* once every arc has landed, and `DONE` on the word to close. The done
-colour appears only when the arc's steps work out `LANDED`.
+colour appears only when the arc's rows work out `LANDED`.
 
-**A part that moves never puts the approach page behind** (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check). The
-page's *Plan*, *How* and *Deferred* are drawn from the arcs' and the suggestions' records, so a part proposed,
-re-goaled or widened to a new repository changes them with no edit, and no stamp is kept on a *Plan* row. A workstream has four pages, each in three zones and written for a developer (`RULE.DEVEX.WORKSPACE.694` · MUST · check:doc-check) and (`RULE.DEVEX.WORKSPACE.697` · MUST · skill:spn-devex/build): the approach, the ideate part, each build part and the follow-ups part. Only what
-judgement writes, *Why* and *What*, is the agent's to keep true, and a part's domains are its content headings: the
+**An arc that moves never puts the approach page behind** (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check). The
+page's *Plan*, *How* and *Deferred* are drawn from the arcs' and the suggestions' records, so an arc proposed,
+re-goaled or widened to a new repository changes them with no edit, and no stamp is kept on a *Plan* row. A workstream has four pages, each in three zones and written for a developer (`RULE.DEVEX.WORKSPACE.694` · MUST · check:doc-check) and (`RULE.DEVEX.WORKSPACE.697` · MUST · skill:spn-devex/build): the approach, the ideate arc, each build arc and the follow-ups arc. Only what
+judgement writes, *Why* and *What*, is the agent's to keep true, and an arc's domains are its content headings: the
 approach's domains are their union (`RULE.DEVEX.WORKSPACE.696` · MUST · check:artifact-workstream-outline.spec.ts). `workstream state check` fails an arc with no preview
 and an arc whose own *Plan* row does not link it, and the Stop hook refuses to end a turn on it. A `What` or `How` subsection that has a preview ends in a *Read the
 preview →* line. The subsection says the decision in two or three sentences, and the preview holds
@@ -1797,8 +1797,8 @@ Nothing above is enforced by good intentions. Every transition that can be check
 | every row accounted for before a close — a row still waiting, ready, running or stopped refuses | `split-plan.ts --gate close` |
 | a file a script owns, and a `progress` or `open` block | `workstream-owner.ts`, on every write |
 | a card on a page that is its record rendered, and never typed | `questions.ts`, on every write to a page |
-| each open and backlog workstream whole: its data, one preview per arc, each arc's `What` entry linking its own preview and no other, each arc's row in Plan, an approach page to stand on, a stored `LANDED` arc with every step landed, every card equal to its record, the report of each landed row with an order | `workstream state check`; the Stop hook refuses a turn while it fails for this window's workstream |
-| a step started before the go or against a wait, a stored status moved without the developer's words, `RUNNING` written, and a step added to an arc that reads `LANDED` | `workstream arc edit`, `row add` and `row state` refuses it; `workstream state check` names a step running on an arc not `DECIDED` or holding a wait |
+| each open and backlog workstream whole: its data, one preview per arc, each arc's `What` entry linking its own preview and no other, each arc's row in Plan, an approach page to stand on, a stored `LANDED` arc with every row landed, every card equal to its record, the report of each landed row with an order | `workstream state check`; the Stop hook refuses a turn while it fails for this window's workstream |
+| a row started before the go or against a wait, a stored status moved without the developer's words, `RUNNING` written, and a row added to an arc that reads `LANDED` | `workstream arc edit`, `row add` and `row state` refuses it; `workstream state check` names a row running on an arc not `DECIDED` or holding a wait |
 | an arc ever decided deleted, or one never decided dropped | `workstream arc delete` and `arc edit`, which name the other |
 | a close while an arc is `PROPOSED` or `DECIDED`, or before the `follow-ups` arc has landed, while `go check` finds anything, or while a part of the plan has not landed and was not dropped on the developer's words by `go drop` | `split-plan.ts --gate close` |
 | a close while the workstream's worktree set is on disk | `split-plan.ts --gate close` |
@@ -1808,7 +1808,7 @@ Nothing above is enforced by good intentions. Every transition that can be check
 | an answered card shown on a preview (its `shownIn`) whose arc's notes did not move is named once, as a note and not a refusal, and a proposed arc carries no review point to a later row of itself | `stop.ts`, when a turn ends |
 | a page published without being asked is met by a reminder, never a refusal | `pretooluse.ts`, on a publish |
 | a page that links its stylesheet from outside is refused on a publish, and the refusal names `docs styles bundle` | `pretooluse.ts`, on a publish |
-| a reply that passes work on carries a handover block with all nine labels and no `{{…}}` left, once while the step rows have not moved, and names each open card | `stop.ts`, when a turn ends |
+| a reply that passes work on carries a handover block with all nine labels and no `{{…}}` left, once while the rows have not moved, and names each open card | `stop.ts`, when a turn ends |
 | while a row is in progress, only a finding about the reply sends the agent back, and the rest is found again when it waits | `stop.ts`, when a turn ends |
 | the short rules are in the agent's context from the first turn | `orientation.ts`, at session start |
 | what landed, said out loud | `closed.ts`, after the folder moves |

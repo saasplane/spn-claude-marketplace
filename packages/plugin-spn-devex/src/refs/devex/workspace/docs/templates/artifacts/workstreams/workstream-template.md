@@ -68,8 +68,8 @@
             "QUOTE"
           ],
           "divide": {
-            "one": "one domain: what is true when the work is done, told once across every part, at the altitude of a summary",
-            "split": "never: a domain is one heading, and the parts that change it are drawn in the Plan",
+            "one": "one domain: what is true when the work is done, told once across every arc, at the altitude of a summary",
+            "split": "never: a domain is one heading, and the arcs that change it are drawn in the Plan",
             "merge": "a domain with one sentence of outcome joins the domain nearest to it",
             "order": "the same order as Why"
           },
@@ -123,7 +123,7 @@
 | --- | --- |
 | the workstream's `approach.html`, while it has one | the argument: why and what |
 | `suggestions.jsonl`, `questions.jsonl` | what was decided, and what is open |
-| `arcs/*/state.json` | the parts and their steps, which the drawn containers show |
+| `arcs/*/state.json` | the arcs and their rows, which the drawn containers show |
 
 ## Before you write
 
@@ -133,12 +133,12 @@
 | --- | --- | --- |
 | the goal in the developer's words, and who it serves | the workstream's first suggestion and its question cards; the workspace's goals | every Why heading |
 | what is wrong today, seen and measured | the developer's words in the cards, a report of the repository, a run of the running app | each Why heading |
-| the domains the work touches | the parts' content headings, and the book's construct pages | the headings of Why and of What |
-| what will be true when it is done | the decided ideas and answered cards | each What heading |
+| the domains the work touches | the arcs' content headings, and the book's construct pages | the headings of Why and of What |
+| what will be true when it is done | the decided suggestions and answered cards | each What heading |
 
 <!-- Write Why, then What. The header, GOALS, How, Deferred, Plan and Questions are drawn from the records:
-     How from the parts' repositories in release order, one table (repository, kind, parts, steps, ships), Deferred from the parked ideas and the backlog
-     leftovers by domain, Plan from the parts and steps, Questions from the open cards. Write nothing into them. -->
+     How from the arcs' repositories in release order, one table (repository, kind, arcs, rows, ships), Deferred from the parked suggestions and the backlog
+     leftovers by domain, Plan from the arcs and rows, Questions from the open cards. Write nothing into them. -->
 
 ## Body
 
@@ -152,4 +152,4 @@
 
 ### What
 
-<!-- Heading: "What", level 2, then the same level-3 headings as Why, in the same order. Blocks fit: PARAGRAPH, LIST, TABLE of real values, DIAGRAM where the change is a shape, SURFACE_PREVIEW where it is a screen, QUOTE. Reader gets: what will be true when the work is done, told once across every part and never as code, paths or a diff, which the parts show. How to divide: the same as Why; a domain no part changes is not listed. A decision still open is not written here: its card is drawn under Questions. -->
+<!-- Heading: "What", level 2, then the same level-3 headings as Why, in the same order. Blocks fit: PARAGRAPH, LIST, TABLE of real values, DIAGRAM where the change is a shape, SURFACE_PREVIEW where it is a screen, QUOTE. Reader gets: what will be true when the work is done, told once across every arc and never as code, paths or a diff, which the arcs show. How to divide: the same as Why; a domain no arc changes is not listed. A decision still open is not written here: its card is drawn under Questions. -->

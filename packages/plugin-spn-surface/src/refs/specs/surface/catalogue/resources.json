@@ -2032,6 +2032,10 @@
             {
               "condition": "What will be built next",
               "instead": "ROADMAP_HOME"
+            },
+            {
+              "condition": "The reader searches the releases",
+              "instead": "CHANGELOG_SEARCH"
             }
           ]
         },
@@ -2098,6 +2102,103 @@
           {
             "kind": "BROWSE_RESULTS",
             "case": "DATED_FEED"
+          },
+          {
+            "kind": "ACTION_CLOSING",
+            "case": "SUBSCRIBE"
+          },
+          {
+            "kind": "COMMON_FOOTER",
+            "case": null
+          }
+        ]
+      },
+      {
+        "code": "CHANGELOG_SEARCH",
+        "title": "Changelog search",
+        "description": "What was asked → the releases that answer it, newest first → subscribe",
+        "guidance": {
+          "for": {
+            "persons": [
+              "LEARNER"
+            ]
+          },
+          "chooseWhen": "the results of a search in a changelog: a search head, then a paged list, each result a release with its title, the words that matched, its kind and its date; with none found, a line on what to try and the way to follow the feed",
+          "research": "page-kinds research, 2026-11-24 (work/page-kinds-research.md), applied to the changelog's own search page",
+          "notWhen": [
+            {
+              "condition": "The changelog's home, which lists the newest releases",
+              "instead": "CHANGELOG_HOME"
+            },
+            {
+              "condition": "One release, read whole",
+              "instead": "CHANGELOG_TOPIC"
+            },
+            {
+              "condition": "The reader searches the docs",
+              "instead": "DOCS_SEARCH"
+            }
+          ]
+        },
+        "config": {
+          "mtype": "PAGES"
+        },
+        "units": [
+          {
+            "unit": null,
+            "part": null,
+            "role": "layoutKinds",
+            "props": {
+              "value": "the category layouts"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "layout",
+            "props": {
+              "value": "TOPNAV"
+            }
+          }
+        ],
+        "placement": {
+          "level": "2",
+          "rows": "BROWSE_RESULTS PAGED_LIST, each row a CARD_RELEASE; the search keeps the query at the top and a tab for each kind of release",
+          "states": "a count line, such as 2 releases for export, each row its kind and date over its title; before a query, every release, newest first, paged; with none found, what to try and the way to follow the feed",
+          "languageOrder": {
+            "reading": "INTRO_HERO (search head, a DSSearchBar folded), BROWSE_RESULTS (the releases that answer, each kind in a tab), ACTION_CLOSING SUBSCRIBE (follow the feed), COMMON_FOOTER"
+          },
+          "notes": [
+            {
+              "on": "closingCall",
+              "value": "closingCall is the marketing section's fill, the page's last call; the type's own closing (SUBSCRIBE) stands on the page's ground, DEFAULT",
+              "values": [],
+              "data": null
+            }
+          ]
+        },
+        "style": {
+          "page": "HERO_THEN_SECTIONS_THEN_CLOSING_CALL",
+          "fill": {
+            "default": "BASE",
+            "readingChanges": "DEFAULT",
+            "closingCall": "PRIMARY",
+            "hero": "NONE"
+          },
+          "alternateByTurn": false,
+          "sizeStrongest": "LG",
+          "onward": "THE_GROUPS_OWN_LINK_FIRST",
+          "emphasisPerSection": "ONE"
+        },
+        "status": "BUILT",
+        "order": [
+          {
+            "kind": "INTRO_HERO",
+            "case": null
+          },
+          {
+            "kind": "BROWSE_RESULTS",
+            "case": "PAGED_LIST"
           },
           {
             "kind": "ACTION_CLOSING",
@@ -3417,7 +3518,7 @@
             },
             {
               "condition": "The page of a search's results",
-              "instead": "HELP_SEARCH, DOCS_SEARCH or GUIDE_SEARCH"
+              "instead": "HELP_SEARCH, DOCS_SEARCH, GUIDE_SEARCH or CHANGELOG_SEARCH"
             }
           ],
           "rules": [],
