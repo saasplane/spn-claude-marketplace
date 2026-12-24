@@ -28,7 +28,7 @@ Today the plugin runs these checks:
 
 **The command line ships these commands**:
 
-:::records{view=rows}
+:::items{view=rows}
 - **`check scan`** — reads Surface code whole for every note the check gives
 - **`unit find`** — names the units a task's words point to
 - **`unit show`** — prints one unit from the CONSTRUCT snapshot the plugin carries, or a unit beyond the core from the symbol index of the repository it runs in, or, from a workspace's root, of each repository in it

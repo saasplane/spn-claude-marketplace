@@ -1,21 +1,3 @@
-<!-- spn:page
-{
-  "mtype": "TOPIC",
-  "title": "Install the Plugins",
-  "description": "Put the plugin set into a workspace from a directory or from git, refresh it so the installed bytes are replaced, and prove which version a session is running.",
-  "keywords": [
-    "install",
-    "plugins",
-    "marketplace",
-    "agent-sync",
-    "scope",
-    "cache",
-    "refresh",
-    "verify"
-  ]
-}
--->
-
 # Install the Plugins
 
 `For: Backend developer · Web developer · Architect · DevOps engineer` · `Status: ✅ DONE`

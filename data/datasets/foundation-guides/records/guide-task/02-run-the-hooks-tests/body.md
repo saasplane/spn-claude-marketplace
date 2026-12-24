@@ -1,17 +1,3 @@
-<!-- spn:page
-{
-  "mtype": "TOPIC",
-  "title": "Run the Suites",
-  "description": "Run the plugins' own suites over the source, and read the behaviour cells a run is allowed to write.",
-  "keywords": [
-    "tests",
-    "hooks",
-    "suites",
-    "behaviours"
-  ]
-}
--->
-
 # Run the Suites
 
 `For: Quality engineer · Backend developer · Architect` · `Status: ✅ DONE`

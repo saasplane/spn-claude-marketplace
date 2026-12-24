@@ -113,12 +113,12 @@
   <p>Installing reads an entry, copies that plugin's folder, and stores it where a session can read it. Everything a plugin wires names that folder through <code>CLAUDE_PLUGIN_ROOT</code> rather than through a path in this checkout, so a plugin works wherever it was installed. A command of the plugin is typed by the plugin's own name, because the plugin ships a launcher under that name in <code>bin/</code>, and no one types a path to the entry file. A plugin with a command line declares the tier of each command group in <code>tiers.json</code>.</p>
   <h3 id="contents-what-a-plugin-may-hold-and-what">Contents — What a plugin may hold, and what it owes</h3>
   <p>A plugin folder holds any mix of the constructs this domain names, and owes none of them. Each construct is named by its own page, and none of them is described here. The folders to open are these:</p>
-  <div class="sds-tiles" data-layout="LIST">
-    <div class="sds-tile"><div class="sds-tile-body"><h4><code>spn-devex</code></h4><p>every construct except <code>providers/</code>, which is why it is the folder to open to see what a full plugin looks like</p>
-      </div></div>
-    <div class="sds-tile"><div class="sds-tile-body"><h4><code>spn-apps</code> and <code>spn-infra</code></h4><p>a <code>providers/</code> folder each, and no <code>agents/</code></p>
-      </div></div>
-  </div>
+  <p>:::items{view=rows name=Plugin}</p>
+  <ul>
+    <li><strong><code>spn-devex</code></strong> — every construct except <code>providers/</code>, which is why it is the folder to open to see what a full plugin looks like</li>
+    <li><strong><code>spn-apps</code> and <code>spn-infra</code></strong> — a <code>providers/</code> folder each, and no <code>agents/</code></li>
+  </ul>
+  <p>:::</p>
 </section>
 
 <!-- 04 -->

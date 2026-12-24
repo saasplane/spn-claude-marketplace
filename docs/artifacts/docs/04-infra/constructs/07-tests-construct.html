@@ -147,12 +147,12 @@
   <p><code>tests/fixtures/payloads/pretooluse/</code> holds one recorded call for the one event this plugin wires, and a suite reads it rather than constructing its own. A payload is an input, never a generated answer, so a stale one is a fixture problem and never a passing case that stopped proving anything.</p>
   <h3 id="bundle-cases-two-more-cases-prove-the-bu">Bundle cases — two more cases prove the bundle, not one file</h3>
   <p><code>unit/t-dist-current.mjs</code> and <code>unit/t-bundle-parity.mjs</code> sit at the tree's root rather than under any one mirror, because each proves a property of the whole plugin:</p>
-  <div class="sds-tiles" data-layout="LIST">
-    <div class="sds-tile"><div class="sds-tile-body"><h4><code>unit/t-dist-current.mjs</code></h4><p>recomputes a bundle's declared sources against the banner esbuild wrote into it</p>
-      </div></div>
-    <div class="sds-tile"><div class="sds-tile-body"><h4><code>unit/t-bundle-parity.mjs</code></h4><p>runs a recorded payload through the source and through the committed bundle and asserts the two agree</p>
-      </div></div>
-  </div>
+  <p>:::items{view=rows}</p>
+  <ul>
+    <li><strong><code>unit/t-dist-current.mjs</code></strong> — recomputes a bundle's declared sources against the banner esbuild wrote into it</li>
+    <li><strong><code>unit/t-bundle-parity.mjs</code></strong> — runs a recorded payload through the source and through the committed bundle and asserts the two agree</li>
+  </ul>
+  <p>:::</p>
   <p>Both call the one shared harness the foundation's plugins realization states, <code>packages/plugin-support-lib/tests/helpers/</code>, so the build and the check can never quietly disagree. This plugin ships no <code>commands/</code>, but <code>hooks.json</code> still runs a built <code>dist/events/pretooluse.mjs</code>, so it owes both cases exactly as its two siblings do.</p>
 </section>
 

@@ -71,7 +71,7 @@ A refusal ends a chain, because anything said after an answer is noise. Advice d
 
 The whole tree sits under `scripts/`, and the plugin's `hooks/` folder holds the wiring file alone. Each of the four folders holds one kind of file:
 
-:::records{view=rows name=Folder}
+:::items{view=rows name=Folder}
 - **`checks/`** — the files a moment's dispatcher composes
 - **`events/`** — one file per moment, which is the only code the wiring names
 - **`tools/`** — the files nothing wires, reached by typing a path
@@ -138,7 +138,7 @@ One tool here writes. It reads the files of the one run it is told to read and p
 
 An author writes markdown and a reader opens HTML, and the whole of what sits between the two is a job of the documents tool:
 
-:::records{view=rows name=Job}
+:::items{view=rows name=Job}
 - **`page`** — produces
 - **`face`** — writes the generated regions of a face
 - **`figures`** — measures every drawing

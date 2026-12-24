@@ -25,7 +25,7 @@ The public marketplace that delivers the instruments of the SaaS Plane agent. Th
 | [03-behaviors/](03-behaviors/README.md) | **What** — what a person can do, in the consumer's own words |
 | [04-capabilities/](04-capabilities/README.md) | **What** — what must exist for those behaviours to be possible |
 
-The tree has four seats. **How** is the repository's [guide site](../content/guides/pages/home.md), whose source is `content/guides/`: [install the plugins](../content/guides/pages/set-up/01-install-the-plugins.md) and [run the suites](../content/guides/pages/prove/02-run-the-hooks-tests.md).
+The tree has four seats. **How** is the repository's [guide site](../data/sites/guides/records/site-page.json), whose source is `data/sites/guides/`: [install the plugins](../data/datasets/foundation-guides/records/guide-task/01-install-the-plugins/body.md) and [run the suites](../data/datasets/foundation-guides/records/guide-task/02-run-the-hooks-tests/body.md).
 
 Two folders sit beside the seats. They are **pockets**: you look something up in a pocket rather than read it from start to end, which is why the pockets carry no number. `registers/` holds this repository's own rules and decisions, and [`artifacts/`](artifacts/README.md) holds its overview and construct pages and the reports somebody asked for.
 

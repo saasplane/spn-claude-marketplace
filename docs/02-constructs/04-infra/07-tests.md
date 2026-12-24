@@ -109,7 +109,7 @@ There is no `integration/` folder and no `setup/` folder. Nothing runs at that t
 
 `unit/t-dist-current.mjs` and `unit/t-bundle-parity.mjs` sit at the tree's root rather than under any one mirror, because each proves a property of the whole plugin:
 
-:::records{view=rows}
+:::items{view=rows}
 - **`unit/t-dist-current.mjs`** — recomputes a bundle's declared sources against the banner esbuild wrote into it
 - **`unit/t-bundle-parity.mjs`** — runs a recorded payload through the source and through the committed bundle and asserts the two agree
 :::
