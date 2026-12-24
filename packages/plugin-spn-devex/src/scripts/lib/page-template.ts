@@ -64,9 +64,11 @@ export function parseTemplate(file: string, text: string): Template | null {
   if (!match) return null;
   try {
     const raw: unknown = JSON.parse(match[1]);
-    if (!isRecord(raw) || !Array.isArray(raw.kinds) || !Array.isArray(raw.sections)) return null;
+    // The book's header names a template's page codes under `pages` (`kinds` before the 12-24 rename).
+    const served = isRecord(raw) ? (Array.isArray(raw.pages) ? raw.pages : raw.kinds) : undefined;
+    if (!isRecord(raw) || !Array.isArray(served) || !Array.isArray(raw.sections)) return null;
     return {
-      file, kinds: raw.kinds.map(String), areas: Array.isArray(raw.areas) ? raw.areas.map(String) : [],
+      file, kinds: served.map(String), areas: Array.isArray(raw.areas) ? raw.areas.map(String) : [],
       head: typeof raw.head === "string" ? raw.head : null, data: isRecord(raw.data), sections: raw.sections.map(readEntry), variants: readVariants(raw.variants),
     };
   } catch { return null; }

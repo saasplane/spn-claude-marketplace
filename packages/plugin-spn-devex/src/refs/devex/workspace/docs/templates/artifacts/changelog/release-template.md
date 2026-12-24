@@ -3,8 +3,8 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
-    "CHANGELOG_TOPIC"
+  "pages": [
+    "CHANGELOG_RELEASE"
   ],
   "head": "RELEASE",
   "rail": true,

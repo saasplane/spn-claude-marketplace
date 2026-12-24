@@ -22,15 +22,7 @@ const said = (path, text) => pageTemplateFindings(path, text).map(([, message]) 
 const verdictOf = (verdict) => (verdict?.deny ? "deny" : verdict?.note ? "note" : "silent");
 
 console.log("=== family: a book seat (CONCEPT.md, a behaviors file)");
-const concept = (extra = "") => `# x — Concept
-
-**The punchline.**
-
-The statement of what it is.
-
-The description of what it owns.
-
-## Overview
+const concept = (extra = "") => `## Overview
 
 What it is and owns.
 Read the Purpose pages.
@@ -83,8 +75,8 @@ const thinFound = said(conceptPath, thinConcept);
 ok("a CONCEPT.md with no Goals is told so", thinFound.some((m) => m.includes('no "Goals" section')), thinFound.join("\n"));
 ok("a CONCEPT.md whose Domains is one line is told it is thin", thinFound.some((m) => m.includes('"Domains"') && m.includes("holds 1 line(s)")), thinFound.join("\n"));
 const behaviours = put("docs/03-behaviors/01-x/promises.md", "");
-ok("a behaviors file with its table has no finding", said(behaviours, "# T — What It Promises\n\n`For: a` · `Status: x`\n\nThe construct makes these promises.\n\n| Id | Who |\n| --- | --- |\n| A.01 | a |\n").length === 0);
-ok("a behaviors file with no table is told it wants one", said(behaviours, "# T — What It Promises\n\n`For: a`\n\nThe construct makes these promises.\n\nNone yet.\n").some((m) => m.includes("expects a table")));
+ok("a behaviors file with its table has no finding", said(behaviours, "## Overview\n\nThe construct makes these promises.\n\n## Promises\n\n| Id | Who |\n| --- | --- |\n| A.01 | a |\n").length === 0);
+ok("a behaviors file with no table is told it wants one", said(behaviours, "## Overview\n\nThe construct makes these promises.\n\n## Promises\n\nNone yet.\n").some((m) => m.includes("expects a table")));
 
 console.log("\n=== family: a record body of an items dataset");
 const guidePath = put("data/datasets/guides/records/guide-task/a-guide/body.md", "");
@@ -109,10 +101,10 @@ ok("a handover of three lines is thin", said(handover, "```text\ncontinue: x\nmo
 
 console.log("\n=== nested subsections, and a thin subsection");
 const readme = put("docs/02-constructs/01-x/02-y/README.md", "");
-const nested = "# Y\n\n`For: a`\n\nThe domain in a paragraph of three lines.\nIt holds chapters.\nRead on.\n\n## Who this is for\n\nBuilders.\n\n## If this is your first session\n\nOpen the first chapter.\n\n## The two topics, in reading order\n\n| Chapter | Answers |\n| --- | --- |\n| [A](a.md) | the first |\n\n## Standards: what every one owes\n\nThe group answers what a thing owes a person.\nIt holds two chapters.\n\n### A: the first\n\nThe first chapter says one thing.\nIt says it in two lines.\n\n### B: the second\n\nThe second chapter says another.\nIt says it in two lines.\n";
+const nested = "## Overview\n\nThe domain in a paragraph of three lines.\nIt holds chapters.\nRead on.\n\n## Standards\n\nThe group answers what a thing owes a person.\nIt holds two chapters.\n\n### A\n\nThe first chapter says one thing.\nIt says it in two lines.\n\n### B\n\nThe second chapter says another.\nIt says it in two lines.\n";
 ok("a domain README whose group holds ### chapters of two lines has no finding", said(readme, nested).length === 0, said(readme, nested).join("\n"));
 const thinSub = nested.replace("The second chapter says another.\nIt says it in two lines.", "One line.");
-ok("a ### chapter of one line under a group is told it is thin", said(readme, thinSub).some((m) => m.includes('"B: the second"') && m.includes("line(s)")), said(readme, thinSub).join("\n"));
+ok("a ### chapter of one line under a group is told it is thin", said(readme, thinSub).some((m) => m.includes('"B"') && m.includes("line(s)")), said(readme, thinSub).join("\n"));
 const cardsConcept = "```cards\nA | one | docs/a.md\n```";
 const fm = measure(cardsConcept.split("\n"));
 ok("a fenced cards block is counted as a cards block and as code", fm.kinds.has("cards") && fm.kinds.has("code"), JSON.stringify([...fm.kinds]));

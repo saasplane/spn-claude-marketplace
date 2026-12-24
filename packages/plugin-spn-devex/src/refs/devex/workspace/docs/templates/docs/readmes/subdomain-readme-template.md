@@ -3,34 +3,19 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
-    "SEAT_SUBDOMAIN_README"
+  "pages": [
+    "DOCS_CATEGORY"
   ],
+  "type": "SUBDOMAIN",
   "head": null,
   "rail": false,
   "sections": [
     {
-      "heading": null,
+      "heading": "Overview",
       "required": true,
-      "note": "The head, the For line, and a lead of what this part of the domain holds and who reads it.",
+      "note": "The intro and the promise: what the part of a domain is for, in the reader's words, and what the reader can do once the path is read. Nothing stands before it.",
       "depth": {
         "lines": 3
-      }
-    },
-    {
-      "heading": "Who this is for",
-      "required": false,
-      "note": "Who reads this area and what each reads it for.",
-      "depth": {
-        "lines": 1
-      }
-    },
-    {
-      "heading": "If this is your first session",
-      "required": false,
-      "note": "The one page to open first, and why.",
-      "depth": {
-        "lines": 1
       }
     },
     {
@@ -40,27 +25,30 @@
       },
       "heading": {
         "pattern": null,
-        "from": "reading path, or chapter"
+        "from": "one reading path of the part"
       },
-      "note": "The chapters of one path as level-3 sections, each with two to four paragraphs, its Helps you decide line and its link.",
+      "note": "A reading path, each chapter beneath it a ### section.",
       "divide": {
-        "one": "one reading path, or chapter",
+        "one": "one reading path",
         "split": "when it holds two things a reader looks up separately",
         "merge": "a part of one sentence joins its neighbour",
         "order": "the order the reader works"
       },
-      "depth": {
-        "lines": 2
-      },
       "subsections": [
         {
           "repeat": {
-            "min": 0,
+            "min": 1,
             "max": null
           },
           "heading": {
             "pattern": null,
-            "from": "one chapter or topic of the group, linked"
+            "from": "one chapter of the path: its name alone, at most three words"
+          },
+          "divide": {
+            "one": "one chapter of the path",
+            "split": "when it holds two things a reader looks up separately",
+            "merge": "a chapter of one sentence joins its neighbour",
+            "order": "the order the reader works"
           },
           "depth": {
             "lines": 2
@@ -71,7 +59,7 @@
     {
       "heading": "Shared rules",
       "required": false,
-      "note": "A table of the rules the chapters here decide and others rely on.",
+      "note": "A table of the rules each chapter decides and others rely on, with where each is decided and relied on.",
       "depth": {
         "items": 1,
         "block": "table"
@@ -82,18 +70,34 @@
     "docs/02-constructs/01-devex/README.md"
   ]
 } -->
-<!-- A SUBDOMAIN README is the overview of one part of a domain: its chapters fall into reading paths, each a ## heading with its chapters beneath as ###. It lives at docs/<seat>/<NN-domain>/<NN-part>/README.md. -->
-# {{Part}}
+<!-- A SUBDOMAIN README is the overview of one part of a domain: its chapters fall into reading paths, each a ## heading with its chapters beneath as ###. It lives at docs/<seat>/<NN-domain>/<NN-part>/README.md. The file opens on its first ##. -->
+<!-- COLLECT: read these before writing.
+     | Read | Gives |
+     | --- | --- |
+     | the folder's chapters, each in order | what each decides and why, for its section |
+     | the folder's README as it stands | the promise and the sections already written; move a sentence worth keeping, never delete it |
+     | CONCEPT.md, the section for this level | the benefit line and how to read it |
+-->
+<!-- spn:doc
+{
+  "id": "readme-{{subdomain}}",
+  "title": "{{Name}}",
+  "description": "{{One sentence under the title: what the part of a domain is for.}}",
+  "summary": "{{One optional paragraph under the head facts: what it holds, why read on, how it is laid out.}}",
+  "status": "{{status}}",
+  "personaCodes": ["{{PERSONA_CODE}}"]
+}
+-->
 
-`For: {{Persona}}` · `Status: {{status}}`
+## Overview
 
-{{What this part holds, and who reads it.}}
+{{What this part holds, and what you can do once you have read it.}}
 
 ## {{Reading path}}
 
 ### {{Chapter}}
 
-{{Two to four paragraphs on what the chapter says.}}
+{{A lead sentence, then a paragraph on what the chapter decides and why.}}
 
 **Helps you decide:** {{what you settle there}}. [{{Chapter}}]({{link}})
 

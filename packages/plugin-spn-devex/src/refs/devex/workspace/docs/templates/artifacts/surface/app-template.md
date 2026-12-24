@@ -3,7 +3,7 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
+  "pages": [
     "SURFACE_APP"
   ],
   "head": "TOPIC",
