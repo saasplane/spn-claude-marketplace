@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "78b47096"
+    "commit": "b7b8be15"
   },
   "rules": [
     {
@@ -5773,7 +5773,7 @@
         "check": "arc-status"
       },
       "class": "checked",
-      "sentence": "An arc's status is one of six, and only your words and its steps move it",
+      "sentence": "An arc's status is one of six, and only your words and its rows move it",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "An arc's status is one of six, stored or worked out",
       "decision": null,
@@ -5797,7 +5797,7 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A step acting on a set carries that set",
+      "sentence": "A row acting on a set carries that set",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "An arc carries its specification, or names the note that holds it",
       "decision": null,
@@ -5816,7 +5816,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "Ideating owes nothing, and once it stops, any edit runs against a step that already exists",
+      "sentence": "Ideating owes nothing, and once it stops, any edit runs against a row that already exists",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Ideating is free, executing is not, and a number is a promise",
       "decision": "DEC.DEVEX.WORKSPACE.065",
@@ -6593,7 +6593,7 @@
       "class": "checked",
       "sentence": "An artifact carries a chapter's share of reach, fifteen percent, and no artifact leaves the sweep",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The split plan is the arcs' step rows, and Repo is the scope",
+      "heading": "The split plan is the arcs' rows, and Repo is the scope",
       "decision": "DEC.DEVEX.WORKSPACE.108",
       "restated": []
     },
@@ -7700,9 +7700,9 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "Every step is one row, and the row carries six columns",
+      "sentence": "Every row carries six columns",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "A step row says where, what work, and how",
+      "heading": "A row says where, what work, and how",
       "decision": null,
       "restated": [
         {
@@ -9576,7 +9576,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "An arc carries what its steps act on"
+          "heading": "An arc carries what its rows act on"
         }
       ]
     },
@@ -9903,7 +9903,7 @@
         "check": "confirmed"
       },
       "class": "checked",
-      "sentence": "The log gets one note per milestone, not one per step",
+      "sentence": "The log gets one note per milestone, not one per row",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The loop has seven states, and each one is held by something that runs",
       "decision": null,
@@ -9980,9 +9980,9 @@
         "short": true
       },
       "class": "stated",
-      "sentence": "A step is one build step, and only build steps are recorded",
+      "sentence": "A row is one build row, and only build rows are recorded",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "The agent's steps carry their own states",
+      "heading": "The agent's rows carry their own states",
       "decision": null,
       "restated": [
         {
@@ -10017,7 +10017,7 @@
         }
       ],
       "line": {
-        "text": "No step starts before the go, and reading is never a step.",
+        "text": "No row starts before the go, and reading is never a row.",
         "ref": "refs/devex/workspace/workspace.md",
         "heading": "An arc carries a status, and it is one of six"
       }
@@ -10823,9 +10823,9 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "The agent never cites a step, an order, a part of a go or an entry of a sheet to you by its number, never writes a rule id, the file name of a check, or a suggestion by its number alone, and never names a file of the arc's notes",
+      "sentence": "The agent never cites a row, an order, a part of a go or an entry of a sheet to you by its number, never writes a rule id, the file name of a check, or a suggestion by its number alone, and never names a file of the arc's notes",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "You are told about arcs, never about steps",
+      "heading": "You are told about arcs, never about rows",
       "decision": null,
       "restated": [
         {
@@ -11157,7 +11157,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "An arc carries what its steps act on"
+          "heading": "An arc carries what its rows act on"
         },
         {
           "plugin": "spn-devex",
@@ -11585,7 +11585,7 @@
       "class": "checked",
       "sentence": "Rows run in the workspace map's order by repository, and then by work inside each repository",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "A step row says where, what work, and how",
+      "heading": "A row says where, what work, and how",
       "decision": null,
       "restated": [
         {
@@ -11666,9 +11666,9 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A step that names one file for a change touching four is not a step",
+      "sentence": "A row that names one file for a change touching four is not a row",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "A step names every surface the change reaches, and how you would know",
+      "heading": "A row names every surface the change reaches, and how you would know",
       "decision": null,
       "restated": [
         {
@@ -11685,9 +11685,9 @@
         "check": "test-run"
       },
       "class": "checked",
-      "sentence": "The last step of any arc re-runs the checks the earlier steps moved",
+      "sentence": "The last row of any arc re-runs the checks the earlier rows moved",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "A step names every surface the change reaches, and how you would know",
+      "heading": "A row names every surface the change reaches, and how you would know",
       "decision": null,
       "restated": []
     },
@@ -12567,7 +12567,7 @@
       "class": "checked",
       "sentence": "A row names the node it lands in",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The split plan is the arcs' step rows, and Repo is the scope",
+      "heading": "The split plan is the arcs' rows, and Repo is the scope",
       "decision": null,
       "restated": []
     },
@@ -12580,7 +12580,7 @@
       "class": "checked",
       "sentence": "`carried` means the work leaves this workstream, and the target must be able to receive it",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The split plan is the arcs' step rows, and Repo is the scope",
+      "heading": "The split plan is the arcs' rows, and Repo is the scope",
       "decision": null,
       "restated": []
     },
@@ -12593,7 +12593,7 @@
       "class": "checked",
       "sentence": "The close refuses a stopped row, and that is the one place it differs from deferred",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The split plan is the arcs' step rows, and Repo is the scope",
+      "heading": "The split plan is the arcs' rows, and Repo is the scope",
       "decision": null,
       "restated": []
     },
@@ -12709,7 +12709,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "When one step waits on something, the agent carries on with every step that does not depend on it",
+      "sentence": "When one row waits on something, the agent carries on with every row that does not depend on it",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Orders name what they need by id, and a workflow runs the ready rows",
       "decision": null,
@@ -13244,7 +13244,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "A step lands once every entry it holds sits in a landed part, and a code step lands on the full run",
+      "sentence": "A row lands once every entry it holds sits in a landed part, and a code row lands on the full run",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "After the go, every moment names the next step",
       "decision": null,
@@ -17628,7 +17628,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A Compass is written from declarations, so it is full before anything runs, and each row is taken from what is declared and never guessed",
+      "sentence": "A Compass is a docs page whose own Markdown carries its body, written to its template, with local domains only and no secret value, and a build reads nothing outside the repository for it",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Compass — where every address of an organization or a product is",
       "decision": null,
@@ -17885,7 +17885,7 @@
         "check": "artifact-workstream-outline.spec.ts"
       },
       "class": "checked",
-      "sentence": "A part's domains are its content headings, and the approach's domains are their union",
+      "sentence": "An arc's domains are its content headings, and the approach's domains are their union",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The four pages of a workstream",
       "decision": null,
@@ -17928,7 +17928,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "The approach's *How*, *Deferred* and *Plan* are drawn from the records and never rewritten when a part moves",
+      "sentence": "The approach's *How*, *Deferred* and *Plan* are drawn from the records and never rewritten when an arc moves",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The four pages of a workstream",
       "decision": null,

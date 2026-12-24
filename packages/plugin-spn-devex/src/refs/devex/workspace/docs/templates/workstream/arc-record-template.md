@@ -1,4 +1,4 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The arc · § A step row says where, what work, and how · § An arc's status is one of six, stored or worked out · § An arc carries its specification, or names the note that holds it · § The workstream is kept as data, and every file has one owner · § The folder · § The formats · § The commands · § The life of an arc, and every file it touches · § The approach page keeps up with its arcs
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The arc · § A row says where, what work, and how · § An arc's status is one of six, stored or worked out · § An arc carries its specification, or names the note that holds it · § The workstream is kept as data, and every file has one owner · § The folder · § The formats · § The commands · § The life of an arc, and every file it touches · § The approach page keeps up with its arcs
      and docs/04-capabilities/02-support/03-apps/06-tests/README.md § When a whole tier runs
      This file carries rules it does not own. The chapters above are the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
@@ -37,9 +37,9 @@
       }
     },
     {
-      "heading": "Before the steps work out LANDED",
+      "heading": "Before the rows work out LANDED",
       "required": false,
-      "note": "What must hold before a step's state reads LANDED.",
+      "note": "What must hold before a row's state reads LANDED.",
       "depth": {
         "lines": 2
       }
@@ -64,27 +64,27 @@
 spn-devex workstream arc edit {{arc}} --title "{{the domain and what lands there: Surface: the patterns standard and the design system}}" --subject {{short-name}} --goal "{{what is true once the arc is done}}"
 
 # its header: what it decides, the repositories in chain order, the package it releases, what it follows, the coordinator's model
-spn-devex workstream arc edit {{arc}} --decides "{{what this arc decides, in one phrase}}" --repos {{repo}},{{repo}} --cycle "{{the package it releases, after the last step that changes it, or none}}" --follows "{{N<m> — why it lands first, or nothing}}" --model "{{Opus 5.5}}"
+spn-devex workstream arc edit {{arc}} --decides "{{what this arc decides, in one phrase}}" --repos {{repo}},{{repo}} --cycle "{{the package it releases, after the last row that changes it, or none}}" --follows "{{N<m> — why it lands first, or nothing}}" --model "{{Opus 5.5}}"
 
 # each fact read while ideating, the source's commit pinned
 spn-devex workstream fact write {{arc}} --source {{repository/path:line}} --fact "{{what the source says, in one line}}" --used-by {{q<n> or row}}
 
-# a row: its kind, where, what work, how, and its acceptance; the rows are the steps, so none writes a plan
-spn-devex workstream row add {{arc}} "{{the step's What: the files, or plan § k}}" --kind {{fix · change · question}} --repo {{repo or —}} --work {{DOCS · CODE · GENERATED · RELEASE · PROOF}} --mechanism "{{by hand · script · command · agents}}" --acceptance "{{`command` → before → after}}" --model {{the row's model}} --blocked-by {{row or q<n>, or none}} --touches {{repository:place}} --decisions {{q<n>}} --facts {{f<n>}}
+# a row: its kind, where, what work, how, and its acceptance; the rows are the work, so none writes a plan
+spn-devex workstream row add {{arc}} "{{the row's What: the files, or plan § k}}" --kind {{fix · change · question}} --repo {{repo or —}} --work {{DOCS · CODE · GENERATED · RELEASE · PROOF}} --mechanism "{{by hand · script · command · agents}}" --acceptance "{{`command` → before → after}}" --model {{the row's model}} --blocked-by {{row or q<n>, or none}} --touches {{repository:place}} --decisions {{q<n>}} --facts {{f<n>}}
 
 # a row's state, its note, and its fields: one command each, the row after the arc
 spn-devex workstream row state {{arc}} {{row}} {{ready · running · landed · stopped · deferred}} --note "{{what landed, or why it stopped}}"
 spn-devex workstream row note {{arc}} {{row}} "{{a line on the row's log}}"
-spn-devex workstream row edit {{arc}} {{row}} --title "{{the step's What}}" --blocked-by {{row or q<n>, or none}}
+spn-devex workstream row edit {{arc}} {{row}} --title "{{the row's What}}" --blocked-by {{row or q<n>, or none}}
 
-# the go, the one write that stores DECIDED, with your words beside it; no step starts before it
+# the go, the one write that stores DECIDED, with your words beside it; no row starts before it
 spn-devex workstream arc edit {{arc}} --status DECIDED --note "<the developer's words>"
 
 # a wait, then a start, each in your words; nothing starts while the wait holds
 spn-devex workstream arc edit {{arc}} --wait "<the developer's words>"
 spn-devex workstream arc edit {{arc}} --start --note "<the developer's words>"
 
-# your other words: CARRIED or DROPPED, with where it went or why; RUNNING and LANDED are worked out from the steps
+# your other words: CARRIED or DROPPED, with where it went or why; RUNNING and LANDED are worked out from the rows
 spn-devex workstream arc edit {{arc}} --status {{CARRIED · DROPPED}} --reason "{{where it went · why}}" --note "<the developer's words>"
 
 # an arc never decided is deleted, never dropped
@@ -105,7 +105,7 @@ spn-devex workstream arc edit {{arc}} --note "{{what was decided or corrected, b
   "cycle": "{{the package it releases, or none}}", "follows": "{{N<m>, or nothing}}", "model": "{{Opus 5.5}}",
   "preview": "arc.html",
   "rows": [
-    { "id": "{{1}}", "parent": "N{{nnn}}", "title": "{{the step's What: the files, or plan § k}}",
+    { "id": "{{1}}", "parent": "N{{nnn}}", "title": "{{the row's What: the files, or plan § k}}",
       "kind": "{{change}}", "repo": "{{repo}}", "work": "{{DOCS}}", "mechanism": "{{agents}}",
       "acceptance": "{{`command` → before → after}}", "model": "{{sonnet}}",
       "blockedBy": [], "touches": ["{{repository:place}}"], "decisions": ["{{q<n>}}"], "facts": ["{{f<n>}}"],
@@ -145,7 +145,7 @@ notes/{{arc}}/
   scripts/          what a script row runs
 ```
 
-## Before the steps work out LANDED
+## Before the rows work out LANDED
 
 Every row is landed, replaced, carried or deferred, and none is stopped or waits on a card. The PROOF row's output is in its
 `proof`, run with the runner's reuse. Every card this arc answered has left `Open`, and the page's `What` states its
