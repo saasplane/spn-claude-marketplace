@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-data/04-datasets.md",
-      "seen": "72d962d6"
+      "seen": "5d4df9e9"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-data/04-datasets/",
@@ -134,7 +134,7 @@ The agent works on datasets through `spnutils data`, which runs on the dataset s
 | `data dataset check [<dataset>]` | everything the seam refuses, hand edits too, writing each file back in its fixed form |
 | `data site list`, `add <code> --type <site type>`, `page add <site> --kind <page type>`, `check [site]` | a site is a dataset of the site contract; the record and asset commands work on a site as on any dataset |
 
-A definition or a field changes by command, because definitions, codes and links must stay consistent. Records change either way: a command for a few, a hand edit or a script for many. **Finish every hand edit and every script with `data dataset check`.** The workstreams dataset and the Insights readings take only their commands, and the check refuses a hand edit of them (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build).
+A definition or a field changes by command, because definitions, codes and links must stay consistent. Records change either way: a command for a few, a hand edit or a script for many. A dataset with a single writer, such as the workstreams dataset or the Insights readings, takes its writer's command only. A figure a dataset draws is an asset of that dataset, listed in `assets.json` and named by its asset id. **Finish every hand edit and every script with `data dataset check`.** The workstreams dataset and the Insights readings take only their commands, and the check refuses a hand edit of them (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build).
 
 ## Boundary
 

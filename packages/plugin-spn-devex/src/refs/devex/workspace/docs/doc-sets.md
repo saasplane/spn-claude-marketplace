@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "8fcd337d"
+      "seen": "05645ab4"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -25,11 +25,11 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-      "seen": "4b1cea96"
+      "seen": "f06f1c51"
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-      "seen": "5f3ad927"
+      "seen": "64e463fc"
     },
     {
       "path": "spn-foundation/CONCEPT.md",
@@ -157,6 +157,8 @@ The workspace repository's artifacts sit at its root, in `artifacts/`, as in eve
 | decisions | a product's: its lead repository's `registers/`; the organization's: the workspace's `registers/`; engineering's: the code repository's `registers/` | a decision is made | linked, never copied |
 
 **A Goals page is written for its north star and drawn for its goals.** It closes on one north star, the product's goals and the KPIs that judge them. The docs build writes one generated part, "Goals", after the north star, from the workspace's goal records: for each goal of the repository's product, matched through the workspace's product records, its code and title, its KPIs with direction and target, its period and its wrong-if. The part stands between `<!-- spn:generated goals … -->` and `<!-- /spn:generated -->` and nobody edits inside the markers. The page's Markdown holds only the north star sentence, What we refuse and Where it reads, and the organization's Goals page keeps listing its products and holds no goal of its own.
+
+**A persona is a record, and the People table is drawn from the records.** `ORGANIZATION_PERSONA` and `ORGANIZATION_PRODUCT_PERSONA` live in the organization's public dataset, and the organization's real people stay private in the workspace dataset. A People table is a `::dataset` block filtered to the repository's own personas, a page's `For` fact names the personas of its own level after its description in the facts grid, and a lens is a review viewpoint and never a persona.
 
 **A drift is a finding, and the check refuses it.** A row whose Names link reaches no promise, and a persona missing from the workspace list, are both refused.
 

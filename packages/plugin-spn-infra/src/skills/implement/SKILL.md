@@ -138,7 +138,7 @@ Use the `release` skill (bump `version` in `spinfrapkg.json` → `spnutils infra
 - **One tenant edge, stood by the platform layer, serves the customer hosts of every environment** (`RULE.SUPPORT.INFRA.104` · MUST · skill:spn-infra/implement)
 - **The resolver's one configuration is written with one privileged prompt, and then nothing else on the machine needs a privilege to serve a host** (`RULE.SUPPORT.INFRA.106` · MUST · skill:spn-infra/implement)
 - **`CLUSTER` mirrors the local realization, one engine at a time** (`RULE.SUPPORT.INFRA.108` · MUST · skill:spn-infra/implement)
-- **Two labels belong to the grammar and never to a deployment** (`RULE.SUPPORT.INFRA.119` · MUST · skill:spn-infra/implement)
+- **Three labels belong to the grammar and never to a deployment** (`RULE.SUPPORT.INFRA.119` · MUST · skill:spn-infra/implement)
 - **The gateway's rate limit store is published beside them** (`RULE.SUPPORT.INFRA.120` · MUST · skill:spn-infra/implement)
 - **Each resource family in a world gets one default engine, named `app` and never written, as a database gets its baseline schemas. A declaration lists only what goes beyond it** (`RULE.SUPPORT.INFRA.124` · MUST · skill:spn-infra/implement)
 - **A prefix is one word for a platform and two words for a space** (`RULE.SUPPORT.INFRA.127` · MUST · skill:spn-infra/implement)

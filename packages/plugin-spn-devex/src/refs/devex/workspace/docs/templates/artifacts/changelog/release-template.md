@@ -120,7 +120,7 @@
 
 ### Opening
 
-<!-- Heading: none. From: the release's pull request. Blocks: a paragraph before the first heading, who the release reaches and whether anything breaks; the `For:` line may stand with it, and a records block (`:::records`) of the release's details after it. Leave it out when the head's description says it. -->
+<!-- Heading: none. From: the release's pull request. Blocks: a paragraph before the first heading, who the release reaches and whether anything breaks; the `For:` line may stand with it, and a records block (`:::items`) of the release's details after it. Leave it out when the head's description says it. -->
 
 ### Breaking
 

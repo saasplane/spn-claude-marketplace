@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/05-surface/05-standards-names.md",
-      "seen": "304d8966"
+      "seen": "28f67546"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/05-standards-names/",
-      "seen": "b34e265e"
+      "seen": "70ffb5c7"
     }
   ]
 }
@@ -271,6 +271,7 @@ A unit of a family takes the family's first word, and each draws contract data t
 | `DSChart*` | `DSChart` · `DSChartSparkline` · `DSChartTooltip` | a plot, a donut, a funnel, a breakdown, a list or a pivot, and a custom chart by a registered renderer; a small line of a series; the box over a point |
 | `DSAnalytics*` | `DSAnalyticsStat` · `DSAnalyticsWidget` · `DSAnalyticsBlocks` · `DSAnalyticsBlock` · `DSAnalyticsBlock<Kind>` · `DSAnalyticsPage` | the contract's analytics: one figure with its change and target, a card for blocks, the seam below which blocks ask for their answers, one block by its kind, the drawer of each of the ten kinds, and a whole page |
 | `DSContent*` | `DSContentBlock` · `DSContentBlocks` · `DSContentBlock<Kind>` · `DSContentRail` · `DSContentPage` · `DSContentDoor` | the contract's content: its blocks, the drawer of each of the 34 kinds, the registry of an app's own drawers, its rail of sections, its page and the door between pages; a drawer is named by its kind in capitals but for `JSON` and `HTML`; its code blocks are drawn by `DSCodeView`, `DSDiffView`, `DSCommandView` and `DSTreeView`, and its recording by `DSAudio` |
+| `DSArtifact*` | `DSArtifactSite` · `DSArtifactSitePage` · `DSArtifact<Section>Container` · `DSArtifact<Name>Widget` · `DSArtifactWorkstream<Part>` · an item and a feature for a record | an artifact site: `DSArtifactSite` draws every site as a single-page app, a page only places units, and each section is a container named for its layer and what it draws. The workstream index, arcs, progress and status are `DSArtifactWorkstream…Widget`s, the question card is `DSArtifactQuestionWidget` with its stack `DSArtifactWorkstreamQuestionsContainer`, the subscribe form is the component `DSArtifactSubscribeForm`, a goal is `DSArtifactGoalContainer`, and `ArtifactSiteApp` is only the hosted app's root |
 | `DSSurfaceTree` | one unit | a surface tree: the five built-in units itself and a unit not built yet as a planned box |
 | `DSLogoBadge` | one unit | another owner's mark, such as a store, a payment network or a certification |
 | `DSFormat*` | `DSFormatNumber` · `DSFormatCurrency` · `DSFormatDate` · `DSFormatTime` · `DSFormatDateTime` · `DSFormatBytes` · `DSFormatDuration` · `DSFormatQuantity` · `DSFormatNumberUnit` | a value by its formatter |

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "af28eda8"
+    "commit": "56536605"
   },
   "rules": [
     {
@@ -15445,7 +15445,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A panel is one box with its title, its description and its count in its head, holding one `tabs` or one `records`",
+      "sentence": "A panel is one box with its title, its description and its count in its head, holding one `tabs` or one `items`",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "Records, panels and tabs in full",
       "decision": null,
@@ -16902,7 +16902,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A repository's sites and datasets are built from folders that each hold one thing, and read nothing else",
+      "sentence": "A repository's sites and datasets are kept in folders that each hold one thing, and read nothing else",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The sources of a site — data and artifacts",
       "decision": "DEC.DEVEX.WORKSPACE.651",
@@ -17165,7 +17165,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A page's readers stand at the top of its side column, in a *Who it's for* widget",
+      "sentence": "A page's readers are its `For` fact, and no widget of their own",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The pages of a site, as a reader meets them",
       "decision": null,
@@ -18633,10 +18633,10 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "`artifacts gen` reads the site dataset, the datasets its slots name and the organization's dataset through the seam, and writes the site pre-rendered with its search index and a lock",
+      "sentence": "A site is drawn live by `DSArtifactSite`, and `artifacts publish` writes the site's keys as the run-time file `spn.artifact.env.json` beside its pages and renders each page's HTML for search engines and link previews",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "Build, storage and hosting",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.726",
       "restated": [
         {
           "plugin": "spn-devex",
@@ -18681,7 +18681,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "An area is drawn by the site type from records, at build and in the viewer, and it is never stored in a dataset or a bundle",
+      "sentence": "An area is drawn by the site type from records, by `DSArtifactSite`, and it is never stored in a dataset or a bundle",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "Areas are drawn from records and never stored",
       "decision": null,
@@ -18815,6 +18815,67 @@
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.733",
+      "level": "MUST",
+      "params": {
+        "check": "doc-check"
+      },
+      "class": "checked",
+      "sentence": "A `::dataset` block draws a dataset's records as the `TABLE`, `ITEMS` or `FACTS` block, has no body, and is filled from the seam",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+      "heading": "A dataset in a page",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.734",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A site appears inside any app, or on its own subdomain as the artifact app",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "Build, storage and hosting",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.735",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A page only places units, and every section it draws is a container of the Artifact pack named for its layer and what it draws",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "A page places units, and each section is a container",
+      "decision": "DEC.DEVEX.WORKSPACE.735",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -31338,7 +31399,7 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "Two labels belong to the grammar and never to a deployment",
+      "sentence": "Three labels belong to the grammar and never to a deployment",
       "chapter": "04-capabilities/02-support/04-infra/01-shape/02-coordinates.md",
       "heading": "The name grammar",
       "decision": null,
@@ -32550,6 +32611,30 @@
         {
           "plugin": "spn-infra",
           "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.174",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/run"
+      },
+      "class": "stated in a skill",
+      "sentence": "Locally, one machine-only host, `workspace-static.lc-{company domain}`, maps the workspace root and answers only the paths the workspace's rules allow, after a fixed deny list that no rule lifts, and iterating writes nothing to a bucket",
+      "chapter": "04-capabilities/02-support/04-infra/04-resources/01-resources.md",
+      "heading": "Locally, a workspace answers over HTTP from one host",
+      "decision": "DEC.SUPPORT.INFRA.174",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/run/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
