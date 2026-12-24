@@ -4,7 +4,7 @@
     "isActive": true,
     "identity": {
       "mtype": "GUIDE",
-      "product": null,
+      "product": "foundation",
       "brand": null
     },
     "datasets": {
