@@ -3,20 +3,20 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
+  "pages": [
     "BLOG_AUTHOR",
     "BLOG_AUTHOR_INDEX"
   ],
   "head": null,
   "rail": false,
   "data": {
-    "file": "content/blog/data/authors.data.json",
+    "file": "data/datasets/<blog items dataset>/records/blog-author.json",
     "key": "authors",
     "entry": "one author"
   },
   "sections": []
 } -->
-<!-- A BLOG AUTHOR: one entry of `content/blog/data/authors.data.json`, `{ "authors": [ … ] }`, which a post names in its
+<!-- A BLOG AUTHOR: one entry of the author records of the blog items dataset, which a post names in its
      `authorCodes`. The site draws the byline, the author's card and the author's own page from it. It is a data
      entry and not a page, so the header lists no section.
      Placeholders: {{CODE}} capitals, digits and underscores, starting with a capital, up to 64 · {{NAME}} the

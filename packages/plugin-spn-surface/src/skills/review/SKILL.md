@@ -11,11 +11,11 @@ description: Review the pages of a site or an app that exist. Use when the user 
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "c31f4e55"
+      "seen": "9fcbeb4a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
-      "seen": "cee8a578"
+      "seen": "4a808267"
     }
   ]
 }

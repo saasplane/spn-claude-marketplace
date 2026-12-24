@@ -51,7 +51,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
       "section": "Guides — the site beside the tree",
-      "seen": "d17b41c2"
+      "seen": "4b047ac0"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -71,7 +71,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
 
 **Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
 
-**Read the repository's *Test and verify* guide first — `content/guides/pages/<category>/*-test-and-verify.md` — and never `CLAUDE.md` for how to run anything** (`RULE.DEVEX.WORKSPACE.181` · MUST · skill:spn-devex/test). A repository that can run owes that guide: the keys the run reads, the numbered steps with their commands, what you should see, and what to do when a step fails. `CLAUDE.md` is generated and states nothing about running. The repository's `.claude/saasplane/rules.md` § How this repository is tested names the guide's path, or says there is none. Where there is none, say so in your report rather than guessing a sequence.
+**Read the repository's *Test and verify* guide first — the `*-test-and-verify` `GUIDE_TASK` record of the guides items dataset (`data/datasets/<code>/records/guide-task/*-test-and-verify/body.md`) — and never `CLAUDE.md` for how to run anything** (`RULE.DEVEX.WORKSPACE.181` · MUST · skill:spn-devex/test). A repository that can run owes that guide: the keys the run reads, the numbered steps with their commands, what you should see, and what to do when a step fails. `CLAUDE.md` is generated and states nothing about running. The repository's `.claude/saasplane/rules.md` § How this repository is tested names the guide's path, or says there is none. Where there is none, say so in your report rather than guessing a sequence.
 
 **A behavior is a claim that someone can do something. A test is what makes the claim checkable.** A behavior nobody can prove is a wish, and a claim marked done without a test citing it is a status nobody verified.
 

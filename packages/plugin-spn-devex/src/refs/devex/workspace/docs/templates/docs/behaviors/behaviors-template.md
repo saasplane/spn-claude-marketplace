@@ -3,18 +3,25 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
-    "SEAT_BEHAVIORS"
+  "pages": [
+    "DOCS_SEAT_BEHAVIORS"
   ],
   "head": "TOPIC",
   "rail": false,
   "sections": [
     {
-      "heading": null,
+      "heading": "Overview",
       "required": true,
-      "note": "The For line, one sentence naming the construct, and the one table of promises: Id, Who, Does, Sees, Type, Tier, Status, Updated at.",
+      "note": "One sentence naming the construct whose promises the page lists.",
       "depth": {
-        "lines": 3,
+        "lines": 1
+      }
+    },
+    {
+      "heading": "Promises",
+      "required": true,
+      "note": "The one table of promises: Id, Who, Does, Sees, Type, Tier, Status, Updated at.",
+      "depth": {
         "items": 1,
         "block": "table"
       }
@@ -44,16 +51,18 @@
   "title": "{{Topic}} — What It Promises",
   "lenses": ["{{LENS}}"],
   "status": "PLANNING",
-  "summary": "{{One sentence: the promises this topic makes.}}",
+  "description": "{{One sentence: the promises this topic makes.}}",
+  "summary": "{{One optional paragraph: who the promises are for and what the table holds.}}",
+  "personaCodes": ["{{PERSONA_CODE}}"],
   "keywords": []
 }
 -->
 
-# {{Topic}} — What It Promises
-
-`For: {{Persona}} · {{Persona}}` · `Status: 🔮 PLANNING`
+## Overview
 
 [{{Construct}}]({{relative path to the construct file}}.md) makes the promises listed below. Each row says what somebody can do and what they see when they do it.
+
+## Promises
 
 <!-- One table, one row for each promise. Every `Who` resolves to a ROLE, PERSON or SYSTEM row of `01-purpose/03-people.md`, never an AUDIENCE row. Every noun
      resolves to the glossary. A file with no rows is honest wherever the product is not built. -->

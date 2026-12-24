@@ -9,9 +9,9 @@
 //   called by: events/pretooluse.ts, on a Bash call
 
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
-import { isSeatFile, producedPageOf } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { artifactDocsDir, isSeatFile, producedPageOf, splitAtSeat } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
 import { readCommits } from "../lib/command-reader.ts";
 
@@ -44,12 +44,19 @@ function unstagedData(dir: string, text: string, carried: Set<string>): string[]
   return loose.filter((one) => text.includes(basename(one))).map((one) => basename(one));
 }
 
+/** Whether the docs tree keeps produced construct pages: its artifacts pocket's `docs` folder exists. A tree built into a site keeps none. */
+function keepsProducedPages(seatFile: string): boolean {
+  const split = splitAtSeat(seatFile, "constructs");
+  return split !== null && existsSync(artifactDocsDir(split.docs));
+}
+
 export function refusal(command: string, cwd: string): Verdict {
   const note: string[] = [];
   for (const call of readCommits(command, cwd)) {
     const carried = committed(call.dir, call.pathspecs, call.all);
     for (const file of carried) {
       if (isSeatFile(file)) {
+        if (!keepsProducedPages(file)) continue;
         const page = resolve(producedPageOf(file));
         if (!carried.has(page))
           return { deny: `Denied: \`${basename(file)}\` is committed without its construct page. Regenerate it in the same commit: ` +

@@ -64,9 +64,11 @@ export function parseTemplate(file: string, text: string): Template | null {
   if (!match) return null;
   try {
     const raw: unknown = JSON.parse(match[1]);
-    if (!isRecord(raw) || !Array.isArray(raw.kinds) || !Array.isArray(raw.sections)) return null;
+    // The book's header names a template's page codes under `pages` (`kinds` before the 12-24 rename).
+    const served = isRecord(raw) ? (Array.isArray(raw.pages) ? raw.pages : raw.kinds) : undefined;
+    if (!isRecord(raw) || !Array.isArray(served) || !Array.isArray(raw.sections)) return null;
     return {
-      file, kinds: raw.kinds.map(String), areas: Array.isArray(raw.areas) ? raw.areas.map(String) : [],
+      file, kinds: served.map(String), areas: Array.isArray(raw.areas) ? raw.areas.map(String) : [],
       head: typeof raw.head === "string" ? raw.head : null, data: isRecord(raw.data), sections: raw.sections.map(readEntry), variants: readVariants(raw.variants),
     };
   } catch { return null; }
@@ -111,7 +113,7 @@ export function readTemplates(dir: string | null = templatesDir()): Template[] {
 
 // ---------------------------------------------------------------------------- which template a page starts from
 
-/** The page kind a head type and a site type answer; null where none has a template of its own. The same table as `repo artifacts check`. */
+/** The page kind a head type and a site type answer; null where none has a template of its own. The same table as `artifacts check`. */
 export function kindOf(siteType: string | null, head: string): string | null {
   const byHead: Record<string, string | null> = {
     CUSTOM: "COMMON_CUSTOM", TOPIC: siteType ? `${siteType}_TOPIC` : null, POST: "BLOG_TOPIC", RELEASE: "CHANGELOG_TOPIC",
@@ -353,18 +355,26 @@ const slashes = (path: string): string => path.split("\\").join("/");
 
 /** Where a source page sits, and so which template it is read against: by page kind (a site's page, from its head), or by the template's own file. */
 export type Seat =
-  | { place: "content"; site: string }
   | { place: "kind"; kind: string; drawn: boolean }
   | { place: "files"; files: string[] };
 
-/** What a path is: a content page of a site, a book or workstream file with a template of its own, or none of these. */
+/**
+ * The page kind of each items record type whose text is a written page (RULE.SUPPORT.APPS.351): its `body.md` sits in the record's folder,
+ * `data/datasets/<code>/records/<record-type>/<id>/body.md`, and carries no head. A `SITE_PAGE` takes its page type from the record's row, which
+ * a body does not hold, so it is read against no template here.
+ */
+const BODY_KINDS: Record<string, string> = {
+  "help-article": "HELP_TOPIC", "guide-task": "GUIDE_TOPIC", "blog-post": "BLOG_TOPIC", "changelog-release": "CHANGELOG_TOPIC", "custom-page": "COMMON_CUSTOM",
+};
+
+/** What a path is: the body of an items record of a site, a book or workstream file with a template of its own, or none of these. */
 export function pageSeat(path: string): Seat | null {
   const norm = slashes(path);
   if (!norm.endsWith(".md")) return null;
   if (new RegExp(`(?:^|/)${WORKSTREAMS}/[^/]+/approach\\.md$`).test(norm)) return { place: "kind", kind: "WORKSTREAMS_WORKSTREAM", drawn: true };
   if (new RegExp(`(?:^|/)${WORKSTREAMS}/[^/]+/arcs/[^/]+/arc\\.md$`).test(norm)) return { place: "kind", kind: "WORKSTREAMS_ARC", drawn: true };
-  const content = /^(.*\/content\/[^/]+)\/pages\/.+\.md$/.exec(norm);
-  if (content) return { place: "content", site: content[1] };
+  const body = /(?:^|\/)data\/(?:datasets|sites)\/[^/]+\/records\/([a-z][a-z0-9-]*)\/[^/]+\/body\.md$/.exec(norm);
+  if (body) return BODY_KINDS[body[1]] ? { place: "kind", kind: BODY_KINDS[body[1]], drawn: false } : null;
   // Workstream files: a plan, a handover and an order, in the arc's notes.
   if (/\/notes\/[^/]+\/plan\.md$/.test(norm)) return { place: "files", files: ["workstream/plan-template.md"] };
   if (/\/notes\/[^/]+\/(?:[^/]*-)?handover\.md$/.test(norm)) return { place: "files", files: ["workstream/handover-template.md"] };
@@ -390,26 +400,13 @@ export function pageSeat(path: string): Seat | null {
   return null;
 }
 
-/** The site's own type, from the `mtype` of its `site.json`; null where the file is not there or does not read. */
-export function siteTypeOf(siteDir: string): string | null {
-  try {
-    const raw: unknown = JSON.parse(readFileSync(join(siteDir, "site.json"), "utf8"));
-    return isRecord(raw) && typeof raw.mtype === "string" ? raw.mtype : null;
-  } catch { return null; }
-}
-
 /** The findings, as SOFT, for a source page's text written at `path`; none where the page is no source page or its kind has no template. */
 export function pageTemplateFindings(path: string, text: string, all: Template[] = readTemplates()): Finding[] {
   const seat = pageSeat(path);
   if (!seat) return [];
   const label = slashes(path).split("/").slice(-3).join("/");
   let found: string[];
-  if (seat.place === "content") {
-    const head = headOf(text);
-    const kind = head === null ? null : kindOf(siteTypeOf(seat.site), head);
-    if (kind === null) return [];
-    found = checkPage(label, path, text, kind, false, all);
-  } else if (seat.place === "kind") {
+  if (seat.place === "kind") {
     found = checkPage(label, path, text, seat.kind, seat.drawn, all);
   } else {
     const served = all.filter((one) => seat.files.includes(one.file));

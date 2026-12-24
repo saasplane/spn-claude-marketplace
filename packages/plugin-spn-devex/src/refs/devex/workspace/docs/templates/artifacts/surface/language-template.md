@@ -1,9 +1,9 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface content site — an authored site per repository
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — an authored site per repository
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
+  "pages": [
     "SURFACE_LANGUAGE"
   ],
   "head": "LANGUAGE",
@@ -44,7 +44,7 @@
     }
   ]
 } -->
-<!-- A SURFACE LANGUAGE PAGE: one part of the design language, Brand, Drawing, Motion, or one category said through its person. Its values are drawn from the language file and never typed. Write content/surface/pages/language/<part>.md or language/categories/<CATEGORY>.md, a LANGUAGE page; the sections of a category page below the opening are written only for `part` CATEGORY.
+<!-- A SURFACE LANGUAGE PAGE: one part of the design language, Brand, Drawing, Motion, or one category said through its person. Its values are drawn from the language file and never typed. Add the page record with slug language/<part> or language/categories/<CATEGORY>, a LANGUAGE page, and write its body; the sections of a category page below the opening are written only for `part` CATEGORY.
      Placeholders: {{PART}} BRAND, DRAWING, MOTION or CATEGORY · {{CATEGORY}} the category · {{PERSON}} the person the catalogue names for it. -->
 
 # Surface language page

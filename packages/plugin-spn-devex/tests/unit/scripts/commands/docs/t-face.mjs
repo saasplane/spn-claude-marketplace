@@ -288,14 +288,14 @@ console.log("\n=== a concept names its domains as cards, and a domain README is 
 }
 
 {
-  // The Surface Catalogue lives in `content/surface/catalogue/`, beside `docs/`, and no longer under `docs/specs/`.
+  // The Surface Catalogue lives in `docs/specs/surface/catalogue/`.
   const root = repo({
     "CONCEPT.md": "# c\n",
     [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" },
       "<!-- spn:generated surface-catalogue — do not edit inside these markers; `docs.ts face` writes it -->\n<!-- /spn:generated -->\n"),
   });
-  one("a surface-catalogue marker looks for the catalogue in content/surface/catalogue/",
-    run(root, ["face", "check", "docs"]), has("content/surface/catalogue"));
+  one("a surface-catalogue marker looks for the catalogue in docs/specs/surface/catalogue/",
+    run(root, ["face", "check", "docs"]), has("specs/surface/catalogue"));
 }
 
 

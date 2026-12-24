@@ -117,7 +117,7 @@ writing a word into either.
 └── artifacts/             pocket — the overview and construct pages, and deliberate reports
 ```
 
-- **The guides are a guide site, never a seat of this tree** (`RULE.DEVEX.WORKSPACE.074` · MUST · skill:spn-apps/new). Their source is `content/guides/` — a folder for each category, a page for each guide, named as the task — listed as a `guides` site in `sprepo.json` and built by `spnutils repo artifacts gen guides`.
+- **The guides are a guide site, never a seat of this tree** (`RULE.DEVEX.WORKSPACE.074` · MUST · skill:spn-apps/new). Their source is a guides site, `data/sites/guides/`, over a guides items dataset in `data/datasets/<code>/` — a `GUIDE_CATEGORY` record for each category, a `GUIDE_TASK` record and its `body.md` for each guide, named as the task — started by `spnutils data site add guides --type GUIDE` and `spnutils data dataset add <code> --known guide`, and built by `spnutils artifacts gen guides` (`sprepo.json` carries no site list: the sites are the folders of `data/sites/`).
 
 - **What a scaffolded node contributes lands under the domain it belongs to, in the repository's
   own tree** — never in a tree beside the node. A new module's rows go into

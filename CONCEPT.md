@@ -74,5 +74,5 @@ spn-infra | the estate plugin: one guard, plus the skills that change an estate 
 
 Install the plugins first, then run the hook tests.
 
-Read [Install the plugins](content/guides/pages/set-up/01-install-the-plugins.md), [Run the hook tests](content/guides/pages/prove/02-run-the-hooks-tests.md) and the [book's map](docs/README.md).
+Read [Install the plugins](data/datasets/foundation-guides/records/guide-task/01-install-the-plugins/body.md), [Run the hook tests](data/datasets/foundation-guides/records/guide-task/02-run-the-hooks-tests/body.md) and the [book's map](docs/README.md).
 

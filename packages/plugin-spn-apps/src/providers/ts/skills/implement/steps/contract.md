@@ -64,7 +64,7 @@ createGroup(command: CreateGroupCommand): Promise<Group>;
    - **the field types and the record shapes it reuses**: which `SPDataFieldType`, `SPDataValue`, `SPDataRecordSummary`, `SPDataRecordDetails` and `SPDataRecordItemView` the States build on, and which it adds and why. A new field type is added to the one closed list and never beside it.
    - **SYSTEM or CUSTOM, by the rule** (`refs/support/data/records.md`): a type is SYSTEM when the product's own code or promise depends on its fields, a core type that varies by organization is SYSTEM with custom fields, and a type is CUSTOM only when the organization knows the shape. Never make a core concept CUSTOM to skip a contract.
    - **whether REC gives it** its tags, comments, attachments, custom fields and history (`refs/platform/modules/records.md`). A module declares none of these tables itself; it opts the type into the registry's capabilities.
-   - **whether a site shows its screens.** If so, write a dataset definition from the State once, `spnutils repo dataset definition create <dataset> <code> --from-state <State>`, and write the site's records as timeline data (below).
+   - **whether a site shows its screens.** If so, write a dataset definition from the State once, `spnutils data definition add <dataset> <code> --from-state <State>`, and write the site's records as timeline data (below).
 3. **A handler carries no capability list.** Registering a record handler makes its type served and searchable, and writing `getEventFields` makes it send change events.
 4. **A custom value stands beside the State** in a summary and in details, never inside it.
 
@@ -75,10 +75,10 @@ createGroup(command: CreateGroupCommand): Promise<Group>;
 - Set the dataset's `referenceDate`, and write each story date as a `ref` stamp: `ref-24d`, `ref+2d@10:00`. A real day, such as a launch or a holiday, stays a fixed date.
 - Every record carries its `id` and `isActive`. A provider adds nothing on a write: ids are given and `isActive` is data.
 - Write history, such as months of readings or rows, with a script and not by hand, then check it.
-- **Finish with `spnutils repo dataset check`**; it writes each file back in its fixed form. Move the timeline with `spnutils repo dataset update <code> --reference-date <date>`.
+- **Finish with `spnutils data dataset check`**; it writes each file back in its fixed form. Move the timeline with `spnutils data dataset update <code> --reference-date <date>`. A long text is a `RICH_TEXT` field held in the record's folder by reference, and a dataset of a known contract is made with `spnutils data dataset add <code> --known <dataset>`.
 - A test reads the records through a provider and treats `referenceDate` as now.
 
-These commands are Support 27.1.0's; against an earlier Support, write the data and say the check waits.
+These are the `data` group's commands; against a Support that lacks them, write the data and say the check waits.
 
 ## Command-in / state-out
 

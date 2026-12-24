@@ -30,7 +30,7 @@ The model is a set of contract states. The stores are separate: a folder in a re
 | [`values.md`](values.md) | a value's typed form for a reader, its raw form on disk, the one mapping, dates relative to a reference day, look hints, nesting | you write a record on disk, add a field type or show a value |
 | [`fields.md`](fields.md) | the closed list of field types, a definition read at three depths, filter, sort, display, groups, a field never deleted and never retyped | you define a record type or add a column |
 | [`records.md`](records.md) | a row, details and a line for every record type, search of active records, nothing deleted, SYSTEM or CUSTOM by one rule | you place a record type or build a list, a picker or a record page |
-| [`datasets.md`](datasets.md) | a dataset's folder form, the seam and its three providers, nothing deleted, timelines, how a site reads, the `repo dataset` commands | you write sample data, a site's data or a tenant's custom types |
+| [`datasets.md`](datasets.md) | a dataset's folder form, the seam and its three providers, nothing deleted, timelines, how a site reads, the `data` commands | you write sample data, a site's data or a tenant's custom types |
 | [`shapes.md`](shapes.md) | chart data, graphs and trees a backend produces | you produce figures, a diagram or a tree |
 
 Each is written in the words of the one before it; Shapes stands apart.

@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/09-errors.md",
-      "seen": "c060a78c"
+      "seen": "c62f226e"
     }
   ]
 }

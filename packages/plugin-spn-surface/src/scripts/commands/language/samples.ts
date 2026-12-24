@@ -4,7 +4,7 @@
 //                                        [--assets <folder>] [--ds <version>] [--app <package> | --theme <file>] [--only <text>]
 //
 // It reads the language's folder (`docs/specs/surface/languages/<language>/` of the repository: `spdl.json` and `assets/`; the older
-// places for one release, `content/surface/<language>/` among them; `surface` is read as `base`) and the surface catalogue's folder, and for each
+// place for one release; `surface` is read as `base`) and the surface catalogue's folder, and for each
 // category the language serves it draws the samples home's shape (RULE.SUPPORT.SURFACE.643): the Layouts as one page of tabs, each
 // page kind in its family's folder with its cases on the Case switch, each container and widget family as one page drawing every kind and case
 // at once, and Media, Motion and Words. Each screen is a tree of the design system's units, carrying its category, with the words of `--words <file>`, drawn by `spnutils apps surface render` for light and dark and for a desktop, a tablet and a phone, in the design
@@ -13,7 +13,7 @@
 // which unit it needs. It writes each page in the surface page template, its index and the home's `index.html` under `--out`, which is
 // `docs/artifacts/public/surface/<language>/` of the book unless named. The same spec and catalogue write the same files, so a second run changes nothing.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { DOCS, surfacePagesDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { type Action, FLAG, UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { readCarriedCatalogue, specsRoot } from "../catalogue/show.ts";
@@ -98,13 +98,13 @@ function listSurfacePages(dir: string): string[] {
   return found.sort();
 }
 
-/** The records of a screen's `dataset:{repo}/{code}/{file}` links, read from `data/<code>/<file>` of the site's repository, as the data a drawer takes. */
+/** The records of a screen's `dataset:{repo}/{code}/{file}` links, read from `data/datasets/<code>/<file>` of the site's repository, as the data a drawer takes. */
 function recordsOf(repoRoot: string, links: string[], where: string): LanguageData {
   const files: LanguageData["files"] = {};
   for (const link of links) {
     const found = /^dataset:([A-Za-z0-9._-]+)\/([A-Za-z0-9._-]+)\/(.+)$/.exec(link);
     if (!found) throw new UsageFault(`${where}: \`${link}\` is no \`dataset:{repo}/{code}/{file}\` link.`);
-    const file = join(repoRoot, "data", found[2], ...found[3].split("/"));
+    const file = join(repoRoot, "data", "datasets", found[2], ...found[3].split("/"));
     if (!existsSync(file)) throw new UsageFault(`${where}: ${link} reaches no file (${relative(repoRoot, file)}).`);
     const stem = found[3].replace(/^.*\//, "").replace(/\.json$/, "");
     files[stem] = JSON.parse(readFileSync(file, "utf8"));
@@ -113,19 +113,25 @@ function recordsOf(repoRoot: string, links: string[], where: string): LanguageDa
 }
 
 export const treesDescribe = "Compose one tree for each surface page file of a Surface site, from its language, its page kind and the records its dataset links name";
-export const treesUsage = "<language> --site <content/code folder> --out <dir> [--words <file>] [--book <folder>] [--spec <file>] [--catalogue <folder>] [--ds <version>]";
+export const treesUsage = "<language> --site <site folder> --out <dir> [--words <file>] [--book <folder>] [--spec <file>] [--catalogue <folder>] [--ds <version>]";
 
 /**
  * `language samples trees`: for each `pages/<name>.surface.json` of the site, the tree gen reads with `--surface-trees <dir>`, written to
  * `<dir>/<language>/<name>.tree.json` (the name is the file's path below `pages/`, in lower case with hyphens). The page is the catalogue's
  * `<CATEGORY>.<KIND>`; the records are the data of the linked dataset files, so the tree shows them and never made-up words.
  */
+/** The repository a site folder sits in: `<repository>/data/sites/<code>`, or the older `<repository>/<folder>/<code>`. */
+function repositoryOfSite(siteDir: string): string {
+  const sites = dirname(siteDir);
+  return basename(sites) === "sites" && basename(dirname(sites)) === "data" ? dirname(dirname(sites)) : dirname(sites);
+}
+
 function trees(args: string[]): number {
   const words = readWords(args, { site: VALUE, out: VALUE, words: VALUE, book: VALUE, spec: VALUE, catalogue: VALUE, ds: VALUE, quiet: FLAG });
   if (words.paths.length !== 1 || !/^[a-z][a-z0-9-]*$/.test(words.paths[0])) throw new UsageFault("takes one language, by its name, such as `base`.");
   const site = words.value("site"), out = words.value("out");
-  if (!site || !out) throw new UsageFault("needs `--site <content/code folder>` and `--out <dir>`.");
-  const siteDir = resolve(site), repoRoot = dirname(dirname(siteDir));
+  if (!site || !out) throw new UsageFault("needs `--site <site folder>` and `--out <dir>`.");
+  const siteDir = resolve(site), repoRoot = repositoryOfSite(siteDir);
   const book = words.value("book") ? resolve(words.value("book") as string) : bookFrom(repoRoot);
   const located = findLanguage(words.paths[0], book ?? repoRoot, words.value("spec"));
   if (!located || !existsSync(located.spec)) throw new UsageFault(`found no spec for \`${words.paths[0]}\`; name it with \`--spec <file>\` or the book with \`--book <folder>\`.`);

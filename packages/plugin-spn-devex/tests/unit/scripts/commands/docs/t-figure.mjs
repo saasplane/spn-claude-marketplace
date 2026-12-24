@@ -263,7 +263,7 @@ console.log("\n=== a map is centred in its frame, and its wires stay inside the 
   one("every wire's vertical run stays between the first row and the last box's bottom", xs.every(([, y]) => y >= top && y <= Math.max(...boxes.map((b) => b[1] + b[3]))));
 }
 
-// `draw --book`: the one drawer writes a site's figure assets into the site's own `content/<code>/assets/figures/`, named by their
+// `draw --book`: the one drawer writes the book's figure assets into `docs/assets/figures/` (RULE.DEVEX.WORKSPACE.721), named by their
 // spec's hash, and the site's build only places them.
 console.log("\n=== `figure draw --book` writes the assets a site places");
 {
@@ -271,12 +271,10 @@ console.log("\n=== `figure draw --book` writes the assets a site places");
   const { specHash } = await import("../../../../../src/scripts/lib/figure-style.ts");
   const repo = join(BASE, "book");
   mkdirSync(join(repo, "docs", "01-purpose"), { recursive: true });
-  mkdirSync(join(repo, "content", "docs"), { recursive: true });
-  writeFileSync(join(repo, "content", "docs", "site.json"), JSON.stringify({ mtype: "REPOSITORY", expose: "PUBLIC" }));
   const spec = { kind: "map", title: "T", caption: "What to notice.", boxes: [{ id: "a", label: "A" }, { id: "b", label: "B" }], links: [{ from: "a", to: "b", label: "go" }] };
   const page = (s) => "# Why\n\nBefore.\n\n```dg\n" + JSON.stringify(s) + "\n```\n\nAfter.\n";
   writeFileSync(join(repo, "docs", "01-purpose", "01-why.md"), page(spec));
-  const folder = join(repo, "content", "docs", "assets", "figures");
+  const folder = join(repo, "docs", "assets", "figures");
   const first = run(["draw", "--book", repo]);
   const file = join(folder, specHash(spec) + ".svg");
   const svg = existsSync(file) ? readFileSync(file, "utf8") : "";

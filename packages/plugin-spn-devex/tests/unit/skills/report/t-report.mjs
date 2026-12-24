@@ -27,7 +27,7 @@ check("5.1: the five sections are listed in the book's order", order.every((at, 
 check("5.1: the header's second line is Repo · Commit · Generated", SKILL.includes("Repo: <folder name> | Commit: <short hash> | Generated: <time>"));
 check("5.1: a report is a data page, so the agent writes its records and never the page, and the Insights site draws it from the insights dataset",
   /the insights dataset/.test(SKILL) && /RULE\.DEVEX\.WORKSPACE\.719/.test(SKILL) && /RULE\.DEVEX\.WORKSPACE\.720/.test(SKILL) && /never the page/.test(SKILL)
-  && SKILL.includes("spnutils repo artifacts gen insights") && SKILL.includes("spnutils repo artifacts check insights") && !SKILL.includes("docs/05-reports/03-repos/<repo>/<type>.md"));
+  && SKILL.includes("spnutils artifacts gen insights") && SKILL.includes("spnutils artifacts check insights") && !SKILL.includes("docs/05-reports/03-repos/<repo>/<type>.md"));
 check("5.1: the outline is one set of HEADING blocks", ["## Summary", "## Findings", "## Records", "## Measured", "## Recommendations"].every((heading) => SKILL.includes(`\`${heading}\``)));
 check("5.1: no status and no comparison with an earlier report", /No status, and no comparison with an earlier report\*\* \(`RULE\.DEVEX\.WORKSPACE\.192` · MUST/.test(SKILL));
 check("5.1: Measured shows Scope, Measure again and Not looked at, and folds Method",
@@ -73,7 +73,7 @@ check("a repository has a dashboard whose Standards section only groups Setup, C
   /Standards groups and is no report/.test(SKILL) && /RULE\.DEVEX\.WORKSPACE\.717/.test(SKILL) && /their target is no finding/.test(SKILL) && /RULE\.DEVEX\.WORKSPACE\.718/.test(SKILL));
 check("[MKT.SCRIPTS.81] the skill names the refresh command, what it appends and what it leaves to the agent",
   /`spn-devex report refresh check\|write \[--repo <repo>\]` measures the repos of the workspace's products and appends the run/.test(SKILL)
-    && /content\/insights\/data\/devex\/runs\/<repo>\/DVX\.<FAMILY>\.jsonl/.test(SKILL) && /\*\*What it leaves to you\*\*: every sentence/.test(SKILL)
+    && /the insights dataset's LOG layout, committed append-only/.test(SKILL) && /\*\*What it leaves to you\*\*: every sentence/.test(SKILL)
     && /\*\*What it never does\*\*: write a page, or write a number into a note/.test(SKILL));
 check("item 22: a self-dependency is no finding where the package's own source imports the package by its name",
   /\| Setup \| a self-dependency, which is no finding where the package's own source imports the package by its name;/.test(SKILL));

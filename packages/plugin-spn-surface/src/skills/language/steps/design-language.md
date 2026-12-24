@@ -119,10 +119,10 @@ A language is kept as the repository's design language, a construct over its `sp
 
 **A language's records are a dataset beside the repository's sites, never a folder of the language** (`refs/support/data/datasets.md`, spn-apps, holds the folder form and the seam; this skill restates none of it). Write the sample data the way the Data refs say:
 
-- **Set the dataset's `referenceDate`** and write each story date, such as a post, an order or a review, as a `ref` stamp (`ref-24d`, `ref+2d@10:00`); a real day such as a launch stays fixed. The samples then read as current on any day, and one command moves the whole timeline: `spnutils repo dataset update <code> --reference-date <date>`.
+- **Set the dataset's `referenceDate`** and write each story date, such as a post, an order or a review, as a `ref` stamp (`ref-24d`, `ref+2d@10:00`); a real day such as a launch stays fixed. The samples then read as current on any day, and one command moves the whole timeline: `spnutils data dataset update <code> --reference-date <date>`.
 - **Write history with a script**, such as months of readings or dozens of rows, and not by hand.
 - **Every record carries its `id` and `isActive`**, and a record's picture is an IMAGE field holding an asset id listed in `assets.json`; a picture still awaited is no asset yet and its field stays empty.
-- **Finish with `spnutils repo dataset check`**, and `spn-surface language check <name>` calls it for the data half. A language's samples never import a record file: they read records through the seam, with `referenceDate` as now.
+- **Finish with `spnutils data dataset check`**, and `spn-surface language check <name>` calls it for the data half. A language's samples never import a record file: they read records through the seam, with `referenceDate` as now.
 
 ## Intake
 

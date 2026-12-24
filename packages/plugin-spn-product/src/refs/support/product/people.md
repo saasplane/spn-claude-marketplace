@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/03-people.md",
-      "seen": "81829e7f"
+      "seen": "d43f143d"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/03-people/",
@@ -24,6 +24,8 @@ Write or check a people page. Say who the product is for, and the page, the flow
 | Industry | — | the field a product works in |
 | Audience | — | a kind of person the product serves |
 | Job | — | what an audience comes to the product to get done |
+| Persona | `SPDSTOrganizationPersona`, `SPDSTOrganizationProductPersona` | a role the organization's sites serve, or one of a product's end users; a record of the organization's public dataset |
+| Lens | — | a viewpoint the agent reviews work from; never a persona |
 | Area | — | a part of the work with its own deciders, such as `PRODUCT` or `ENGINEERING` |
 | Function | `SPOrgFunction` | a node of the function tree in `data/<org>-workspace/records/functions.json`, with the people seated on it |
 | Decider | — | a person, named by GitHub login, seated on a function (or on a product's own seat for it), who decides that function's area |
@@ -32,6 +34,10 @@ Write or check a people page. Say who the product is for, and the page, the flow
 ## The people a product serves
 
 **A product names its industry, each audience it serves, and the job each audience comes to do** (`RULE.SUPPORT.PRODUCT.007` · MUST · skill:spn-product/brief). Say who sells to whom where an audience is a buyer rather than a user. These pages shape the purpose pages and brief the lenses that review the work.
+
+### Personas, at two levels
+
+A product's end-user roles are its **personas**, and each is a record of the organization's public dataset. `ORGANIZATION_PRODUCT_PERSONA` holds the roles of one product, and `ORGANIZATION_PERSONA` holds who the organization's own sites and documents serve. A behavior's `Who`, a requirement, a journey and a page's `personaCodes` name the personas of their own level, and a repository's People table is a `::dataset` block filtered to the repository's own personas, never typed by hand. The organization's real people stay private, in the workspace dataset, and a persona never names one. Write the persona records through `spnutils data record add` and end a hand edit with `spnutils data dataset check`.
 
 ## The people who decide
 

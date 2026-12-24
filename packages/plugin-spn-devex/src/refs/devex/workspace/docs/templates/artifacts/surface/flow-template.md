@@ -1,9 +1,9 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface content site — an authored site per repository
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — an authored site per repository
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
+  "pages": [
     "SURFACE_FLOW"
   ],
   "head": "TOPIC",
@@ -40,8 +40,8 @@
   ]
 } -->
 <!-- A SURFACE FLOW PAGE: the screens a person walks in order, one step each. A written page of a SURFACE site. Read
-     this outline, collect, then write content/surface/pages/language/flows/<flow>.md or apps/<app package>/flows/<task>.md, a TOPIC page;
-     `repo artifacts check` refuses a broken block.
+     this outline, collect, then add the page record with slug language/flows/<flow> or apps/<app package>/flows/<task>, a TOPIC page, and write its body;
+     `artifacts check` refuses a broken block.
      Placeholders: {{FLOW}} the flow's name · {{STEP}} a step's name · {{PAGE_KEY}} the page key a step draws. -->
 # Surface flow page
 

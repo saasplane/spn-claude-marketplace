@@ -1,8 +1,8 @@
 // `checks/page-template.ts` — a source page read against its template while it is written: missing sections, runs under their
 // minimum and thin sections, as SOFT advice that never blocks. One fitting page and one thin page for each family: a book seat, a
-// content page of a site, a workstream file.
+// record body of an items dataset, a workstream file.
 const { checkPageTemplate } = await import("../../../../src/scripts/checks/page-template.ts");
-const { pageTemplateFindings, measure, parseTemplate, checkAgainst } = await import("../../../../src/scripts/lib/page-template.ts");
+const { pageSeat, pageTemplateFindings, measure, parseTemplate, checkAgainst } = await import("../../../../src/scripts/lib/page-template.ts");
 const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = await import("node:fs");
 const { tmpdir } = await import("node:os");
 const { join } = await import("node:path");
@@ -22,15 +22,7 @@ const said = (path, text) => pageTemplateFindings(path, text).map(([, message]) 
 const verdictOf = (verdict) => (verdict?.deny ? "deny" : verdict?.note ? "note" : "silent");
 
 console.log("=== family: a book seat (CONCEPT.md, a behaviors file)");
-const concept = (extra = "") => `# x — Concept
-
-**The punchline.**
-
-The statement of what it is.
-
-The description of what it owns.
-
-## Overview
+const concept = (extra = "") => `## Overview
 
 What it is and owns.
 Read the Purpose pages.
@@ -83,20 +75,20 @@ const thinFound = said(conceptPath, thinConcept);
 ok("a CONCEPT.md with no Goals is told so", thinFound.some((m) => m.includes('no "Goals" section')), thinFound.join("\n"));
 ok("a CONCEPT.md whose Domains is one line is told it is thin", thinFound.some((m) => m.includes('"Domains"') && m.includes("holds 1 line(s)")), thinFound.join("\n"));
 const behaviours = put("docs/03-behaviors/01-x/promises.md", "");
-ok("a behaviors file with its table has no finding", said(behaviours, "# T — What It Promises\n\n`For: a` · `Status: x`\n\nThe construct makes these promises.\n\n| Id | Who |\n| --- | --- |\n| A.01 | a |\n").length === 0);
-ok("a behaviors file with no table is told it wants one", said(behaviours, "# T — What It Promises\n\n`For: a`\n\nThe construct makes these promises.\n\nNone yet.\n").some((m) => m.includes("expects a table")));
+ok("a behaviors file with its table has no finding", said(behaviours, "## Overview\n\nThe construct makes these promises.\n\n## Promises\n\n| Id | Who |\n| --- | --- |\n| A.01 | a |\n").length === 0);
+ok("a behaviors file with no table is told it wants one", said(behaviours, "## Overview\n\nThe construct makes these promises.\n\n## Promises\n\nNone yet.\n").some((m) => m.includes("expects a table")));
 
-console.log("\n=== family: a content page of a site");
-put("content/guides/site.json", JSON.stringify({ mtype: "GUIDE" }));
-const guidePath = put("content/guides/pages/set-up/a-guide.md", "");
-const head = '<!-- spn:page\n{ "mtype": "TOPIC", "title": "A guide" }\n-->\n\n# A guide\n\n';
+console.log("\n=== family: a record body of an items dataset");
+const guidePath = put("data/datasets/guides/records/guide-task/a-guide/body.md", "");
+const head = "# A guide\n\n";
 const fitGuide = head + "`For: Dev`\n\nIntro.\n\n## Overview\n\nBy the end you have it.\n\n## Before you start\n\n- a thing\n\n## Stage — it is done\n\n### Step one — do it\n\nRun `x`.\n\n## Where to go next\n\n- [next](/a)\n";
 ok("a guide holding its overview, before-you-start, a stage with a step and where to go next has no finding", said(guidePath, fitGuide).length === 0, said(guidePath, fitGuide).join("\n"));
 const lacking = head + "`For: Dev`\n\n## Overview\n\nBy the end you have it.\n\n## Where to go next\n\n- [next](/a)\n";
 const lackFound = said(guidePath, lacking);
 ok("a guide with no stage lacks its run, and is told how many", lackFound.some((m) => m.includes("holds 0 section(s)")), lackFound.join("\n"));
 ok("a guide with no Before you start is told so", lackFound.some((m) => m.includes('no "Before you start"')), lackFound.join("\n"));
-ok("a page whose head names no kind with a template is not read", said(guidePath, '<!-- spn:page\n{ "mtype": "HOME" }\n-->\n').length === 0);
+ok("the body of a record type that is no written page is not read", said(put("data/sites/guides/records/site-page/home/body.md", ""), "# Home\n").length === 0);
+ok("a record body is a seat, and a Markdown file under data/ that is no record body is not", pageSeat(guidePath) !== null && pageSeat(join(dir, "data/datasets/guides/records/guide-task/a-guide/notes.md")) === null);
 
 console.log("\n=== family: a workstream file");
 const plan = put("workstreams/001-x/notes/N001/plan.md", "");
@@ -109,10 +101,10 @@ ok("a handover of three lines is thin", said(handover, "```text\ncontinue: x\nmo
 
 console.log("\n=== nested subsections, and a thin subsection");
 const readme = put("docs/02-constructs/01-x/02-y/README.md", "");
-const nested = "# Y\n\n`For: a`\n\nThe domain in a paragraph of three lines.\nIt holds chapters.\nRead on.\n\n## Who this is for\n\nBuilders.\n\n## If this is your first session\n\nOpen the first chapter.\n\n## The two topics, in reading order\n\n| Chapter | Answers |\n| --- | --- |\n| [A](a.md) | the first |\n\n## Standards: what every one owes\n\nThe group answers what a thing owes a person.\nIt holds two chapters.\n\n### A: the first\n\nThe first chapter says one thing.\nIt says it in two lines.\n\n### B: the second\n\nThe second chapter says another.\nIt says it in two lines.\n";
+const nested = "## Overview\n\nThe domain in a paragraph of three lines.\nIt holds chapters.\nRead on.\n\n## Standards\n\nThe group answers what a thing owes a person.\nIt holds two chapters.\n\n### A\n\nThe first chapter says one thing.\nIt says it in two lines.\n\n### B\n\nThe second chapter says another.\nIt says it in two lines.\n";
 ok("a domain README whose group holds ### chapters of two lines has no finding", said(readme, nested).length === 0, said(readme, nested).join("\n"));
 const thinSub = nested.replace("The second chapter says another.\nIt says it in two lines.", "One line.");
-ok("a ### chapter of one line under a group is told it is thin", said(readme, thinSub).some((m) => m.includes('"B: the second"') && m.includes("line(s)")), said(readme, thinSub).join("\n"));
+ok("a ### chapter of one line under a group is told it is thin", said(readme, thinSub).some((m) => m.includes('"B"') && m.includes("line(s)")), said(readme, thinSub).join("\n"));
 const cardsConcept = "```cards\nA | one | docs/a.md\n```";
 const fm = measure(cardsConcept.split("\n"));
 ok("a fenced cards block is counted as a cards block and as code", fm.kinds.has("cards") && fm.kinds.has("code"), JSON.stringify([...fm.kinds]));
@@ -141,7 +133,7 @@ console.log("\n=== the hook never blocks");
 ok("[a thin concept] the verdict is a note and never a deny", verdictOf(checkPageTemplate(write(conceptPath, thinConcept))) === "note");
 ok("[a fitting concept] the verdict is silent", verdictOf(checkPageTemplate(write(conceptPath, concept()))) === "silent");
 ok("a file that is no source page is silent", verdictOf(checkPageTemplate(write(join(dir, "notes.md"), "# x\n"))) === "silent");
-ok("a thin Write names the command that starts a page", (checkPageTemplate(write(conceptPath, thinConcept))?.note ?? "").includes("repo artifacts add"));
+ok("a thin Write names the command that starts a page", (checkPageTemplate(write(conceptPath, thinConcept))?.note ?? "").includes("data record add"));
 
 console.log("\n=== the measure");
 const m = measure(["a line", "", "| a | b |", "| --- | --- |", "| 1 | 2 |", "", "- one", "- two"]);

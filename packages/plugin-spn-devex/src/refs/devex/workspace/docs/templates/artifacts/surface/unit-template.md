@@ -1,9 +1,9 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface content site — an authored site per repository
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — an authored site per repository
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
+  "pages": [
     "SURFACE_UNIT"
   ],
   "head": "TOPIC",
@@ -23,7 +23,7 @@
     }
   ]
 } -->
-<!-- A SURFACE UNIT PAGE: one built unit of the repository, drawn on the dataset. Write content/surface/pages/modules/<code>/<layer>/<UnitName>.md, a TOPIC page, one for each unit; siblings, such as one record's state badges, may share a page.
+<!-- A SURFACE UNIT PAGE: one built unit of the repository, drawn on the dataset. Add the page record with slug modules/<code>/<layer>/<UnitName>, a TOPIC page and its body, one for each unit; siblings, such as one record's state badges, may share a page.
      Placeholders: {{UNIT}} the unit's exported name · {{LAYER}} pages, containers, widgets or components. -->
 
 # Surface unit page

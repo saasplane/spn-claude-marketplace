@@ -3,16 +3,17 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
-    "SEAT_REGISTER"
+  "pages": [
+    "DOCS_SEAT_RULES",
+    "DOCS_SEAT_DECISIONS"
   ],
   "head": "TOPIC",
   "rail": false,
   "sections": [
     {
-      "heading": null,
+      "heading": "Overview",
       "required": true,
-      "note": "The For line and one paragraph: which node this register governs and what lands in it.",
+      "note": "One paragraph: which node this register governs and what lands in it.",
       "depth": {
         "lines": 2
       }
@@ -36,7 +37,8 @@
     }
   ]
 } -->
-<!-- ONE DECISIONS REGISTER: `docs/registers/decisions.md` on a governing node. It keeps only what a chapter cannot hold: a
+<!-- ONE WRITTEN REGISTER: a decisions register is `DOCS_SEAT_DECISIONS` and a register of rules is `DOCS_SEAT_RULES`; neither names a For or Status fact.
+     ONE DECISIONS REGISTER: `docs/registers/decisions.md` on a governing node. It keeps only what a chapter cannot hold: a
      choice weighed against another, a reversal, and a conflict between the book and the code. A person decides a row; the
      agent drafts it. Naming and conformance registers are not covered here.
      Placeholders: {{NODE}} the node the register governs · {{AREA}} and {{DOMAIN}} the place, in capitals and without
@@ -47,15 +49,13 @@
   "id": "decisions",
   "title": "Decision Register — {{NODE}}",
   "lenses": ["ARCHITECT"],
-  "status": "DONE",
-  "summary": "{{One sentence: what this register holds for the node.}}",
+  "description": "{{One sentence: what this register holds for the node.}}",
+  "summary": "{{One optional paragraph: which node it governs and what lands in it.}}",
   "keywords": []
 }
 -->
 
-# Decision Register — {{NODE}}
-
-`For: Architect` · `Status: ✅ DONE`
+## Overview
 
 {{One paragraph: which node this register governs and what lands in it.}}
 

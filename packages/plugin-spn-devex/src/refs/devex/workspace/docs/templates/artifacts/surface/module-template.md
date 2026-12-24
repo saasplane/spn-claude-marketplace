@@ -1,9 +1,9 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface content site — an authored site per repository
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — an authored site per repository
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
+  "pages": [
     "SURFACE_MODULE"
   ],
   "head": "TOPIC",
@@ -30,7 +30,7 @@
     }
   ]
 } -->
-<!-- A SURFACE MODULE OVERVIEW: what a module does and the units it ships. Write content/surface/pages/modules/<code>/overview.md, a TOPIC page; an installed module another repository owns is listed by name and links to its producer's pages instead, with no overview here.
+<!-- A SURFACE MODULE OVERVIEW: what a module does and the units it ships. Add the page record with slug modules/<code>/overview, a TOPIC page, and write its body; an installed module another repository owns is listed by name and links to its producer's pages instead, with no overview here.
      Placeholders: {{MODULE}} the module's name, as people call it · {{CODE}} the module code. -->
 
 # Surface module overview

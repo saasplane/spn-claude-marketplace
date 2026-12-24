@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/03-repos.md",
-      "seen": "566037da"
+      "seen": "679e32fe"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
@@ -143,7 +143,7 @@ Each product page carries a **Realized by** table: one row for each kind of thin
 | apps | the platform repository, with its modules and apps | the code repository |
 | estate | the estate repository, with its platform and environments | the estate declaration, where grants stay in the app rows |
 | design | the design language and its Figma files | the language folder and its `spdl.json` |
-| sites | the product docs site, the guide site and the changelog site | each repository's `content/<code>/` and `data/product/`, built into its `artifacts/` |
+| sites | the product docs site, the guide site and the changelog site | each repository's `data/sites/<code>/` and the datasets it names, built into its `artifacts/` |
 | work | the DevEx repository: the workstreams | the workstream records |
 
 The check reads each locator and refuses one that does not resolve. Each workspace domain's face also carries one line for each repository that realizes it, naming the repository and the module or node in it, and a product's page lists its repositories from those lines.

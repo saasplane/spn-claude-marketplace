@@ -1,55 +1,73 @@
-<!-- This file states no rule of the book: it is how the agent prepares and keeps an artifact site, written from the contract's `saasplane/devex/artifact.ts` and from what `spnutils repo artifacts` refuses. The book's pages chapter holds the shape (§ The sources of a site), and this file restates it. -->
+<!-- This file states no rule of the book: it is how the agent prepares and keeps an artifact site, written from the contract's `saasplane/devex/artifact.ts` and from what `spnutils artifacts` refuses. The book's pages chapter holds the shape (§ The sources of a site — data and artifacts), and this file restates it. -->
 # Artifact sites — preparing one and keeping it current
 
-An artifact site is the presentation of what a repository knows, for one kind of reader. Its source is a folder of Markdown pages and a few record files, `content/<code>/`; **the agent writes the pages, and gen builds the site**. A site is a `content/<code>/` folder that holds a `site.json`: there is no list of sites in the repository's manifest (`sprepo.json` carries no `artifacts` block). `spnutils repo artifacts` writes the source folder, builds `artifacts/` from it and checks. Nobody edits a built file: `check` finds a hand edit.
+An artifact site is the presentation of what a repository knows, for one kind of reader. **A site is a dataset of the site contract**, kept in `data/sites/<code>/`, and **the agent writes records, and the site draws itself from them** (`RULE.DEVEX.WORKSPACE.725` · MUST · skill:spn-devex/build). There is no list of sites in the repository's manifest (`sprepo.json` carries no `artifacts` block): the sites are the folders of `data/sites/`. `spnutils data site` starts and checks the site's dataset, `spnutils data record` and `data asset` write its records, and `spnutils artifacts` checks it, renders each page's HTML and publishes it. Nobody edits a built file: `artifacts check` finds a hand edit. Every `data` and `artifacts` command takes `--store <name>`, `local` by default, which is this checkout's `data/` (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build).
 
 ## The entry, the source and the build
 
-```jsonc
-// content/<code>/site.json
-{ "mtype": "GUIDE", "expose": "PUBLIC" }     // + "language": "<name>" for a SURFACE site
+**Each folder holds one thing.**
+
+```text
+docs/                  the book, unchanged (the design languages in docs/specs/surface/languages/)
+data/sites/<code>/     one folder for each site, a dataset of the site contract
+data/datasets/<code>/  every other dataset: the site's items, the organization, the workspace, insights, an app's samples
+artifacts/             generated, never committed
 ```
 
-**Each folder holds one thing.** `docs/` holds the book's seats and specs (a design language's `docs/specs/surface/languages/<name>/spdl.json`), never records, samples or pages; `data/<code>/` holds datasets only; `content/<code>/` holds sites only; `artifacts/` is what `gen` builds, kept out of git; `apps/` holds only what ships inside the app. A code is unique across `data/` and `content/` in one repository; a site's code defaults to its kind's word for the first site of that kind, a second is named, and a code never repeats the repository's name. The kind is written once, as `mtype`; every site is hosted, and `expose` (`PUBLIC` or `PRIVATE`) says who may read it. The old `type`, `audience`, `apps` and `publish` fields are gone, and `check` names each one that survives, with what replaces it.
+`docs/` holds the book's seats and specs, the drawings of its `dg` blocks in `docs/assets/figures/<hash>.svg` and its pictures in `docs/assets/images/`, and never records, samples or pages; `data/sites/<code>/` holds a site and no items dataset; `data/datasets/<code>/` holds every other dataset; `artifacts/` is what `gen` builds, kept out of git; `apps/` holds only what ships inside the app. The folders `content/` and `data/product/` are gone, and a product's brand is a record of the organization's dataset.
 
-The site's `mtype` is its kind (seven, below), the only place a kind is written, and `expose` names the built folder, `artifacts/<expose in lowercase>/<code>/`. The kind says what the agent reads and so whose words and depth; a site built from the repository's docs, a product's apps or a workstream list is told by its kind, not by a second field.
+**A site keeps its code, and a site and a dataset never share a code in one repository** (`RULE.DEVEX.WORKSPACE.721` · MUST · skill:spn-devex/build). A site's bundle path, its addresses and every estate deployment row name its code, so the folder it sits in changes none of them. A site's code defaults to its type's word for the first site of that type, a second site of the type is named, and a code never repeats the repository's name.
 
-```
-content/<code>/
-  site.json                    the site: mtype, product (a code, or null), app (themes, layout, footer groups), seo, marketingSection,
-                               and by type: pages · categories · tags · authors · picks · feed (each null when unset)
-  pages/home.md                head only, mtype HOME, no body
-  pages/<category>/<page>.md   a folder is a category (kebab case), a file is a page; an NN- prefix orders and is dropped
-  data/categories.data.json    { "categories": [...] }   DOCS, GUIDE, HELP, BLOG
-  data/tags.data.json          { "tags": [...] }         HELP, BLOG
-  data/authors.data.json       { "authors": [...] }      BLOG
-  assets/                      copied as is: covers/<slug>.*, images/<slug>.*
-data/product/                             the repository's products as a dataset: a record for each brand in records/brands.json; pictures in assets/
-data/<code>/                              any other dataset: index.json (with expose), types.json, records/, assets/ (sources.json, LICENSES.md)
-<workspace>/data/saasplane/ and data/saasplane-workspace/   the company's records (org, legal, contact, policies, locale), public and private; read by every site
-artifacts/<expose>/<code>/                built by gen; never edited
-```
+**A site has two levels of `mtype`, the site's and the page's within it** (`RULE.DEVEX.WORKSPACE.722` · MUST · skill:spn-devex/build). The site's `mtype` is its type (`HELP`) and a page's is its page type (`TOPIC`), one page enum for each site type, and the shared page types are named alike in every site type. The flat kind the design system's catalogue keys on, such as `HELP_TOPIC`, is a code generated from the two levels and never typed (`RULE.SUPPORT.SURFACE.712` · MUST · skill:spn-surface/design). The site's type is written once, in its `SITE_SETTINGS` record, and the estate's deployment row says who may read it (`expose`, `PUBLIC` or `PRIVATE`); the built folder is `artifacts/<expose in lowercase>/<code>/`.
 
-`site.json` has **no company and no address**: `product` is the code of a brand record or `null` for the default, and `seo` has no base address. **A product is not a company.** The footer's policy links are the product's own where it has them, else the company's. **A built page carries no address**: the viewer builds each page's head (title, description, canonical link, social card) from the address it is served at. A DOCS site of a book has `site.json` and no `pages/`: gen reads `docs/`. Personas are never written: gen builds them from the People table of `docs/01-purpose/` through its `Code` column, so add that column where a site cites persona codes.
+**Each site type states the contract its items take, and `CUSTOM` builds every page from content blocks** (`RULE.DEVEX.WORKSPACE.723` · MUST · skill:spn-devex/build). The items are known datasets, made with `spnutils data dataset add <code> --known help`, a dataset of exactly the record types of its contract; a known record type is closed, and a partner's extra data is its own record type, linked by id.
+
+| Site type | Its items' contract, or its sources |
+| --- | --- |
+| HELP | `HELP_ARTICLE`, `HELP_CATEGORY`, `HELP_TAG` |
+| GUIDE | `GUIDE_TASK`, `GUIDE_CATEGORY` |
+| CHANGELOG | `CHANGELOG_RELEASE` |
+| BLOG | `BLOG_POST`, `BLOG_CATEGORY`, `BLOG_TAG`, `BLOG_AUTHOR` |
+| CUSTOM | `CUSTOM_PAGE` |
+| DOCS | the book, in its own form, and the workspace's dataset, nullable |
+| SURFACE | the design language, in its own form, and the apps' datasets in its `screens` slot |
+| INSIGHTS | the workspace's and the insights datasets |
+| WORKSTREAMS | the workstreams dataset, `<org>-workstreams`, and the `workspace` slot |
+
+A site's own dataset holds four record types (`RULE.DEVEX.WORKSPACE.725` · MUST · skill:spn-devex/build): `SITE_SETTINGS` (one: the site's type, its product, the dataset slots of its type, the guard `privateOnly`, the look and the search choice), `SITE_PAGE` (a framing page, the home required), `SITE_MENU` (only where the derived nav or footer is overridden) and `SITE_PART` (only where a default is overridden); a Surface site's sign-ins are `SITE_LOGIN` records. Nothing in a site copies another record: a reference is the other record's id. A DOCS site draws its pages and categories from the book, an INSIGHTS or WORKSTREAMS site from its datasets, and an area is drawn by the site type from records, never stored (`RULE.DEVEX.WORKSPACE.728` · MUST · skill:spn-devex/build).
+
+**A long text is a file, by reference** (`RULE.SUPPORT.APPS.351` · MUST · skill:spn-apps/implement). A page of a written site is one record and its body is Markdown: a `SITE_PAGE` or an item such as a help article is a row and a `body.md` in the record's folder, `records/<record-type>/<id>/body.md`, named for the record type's code in lowercase with dashes. The body carries no head. The slug, the category and the update time are fields or are derived by the build, and the check refuses a reference with no file and a file no reference names.
+
+**An app never reads a built site's pages** (`RULE.DEVEX.WORKSPACE.727` · MUST · skill:spn-devex/build). It links to the site, or it reads the items dataset's bundle by `VITE_{APP}_REMOTE_ARTIFACT_{REPO}_{CODE}_ENDPOINTS`, which `spnutils artifacts readers [code]` lists.
+
+**Each site has one purpose, and the repository's kind decides what it covers** (`RULE.DEVEX.WORKSPACE.730` · MUST · skill:spn-devex/build). A site's tool `SITES` opens a switcher drawn at build from the estate's deployment rows (`RULE.DEVEX.WORKSPACE.729` · MUST · skill:spn-surface/design); a type's SEARCH page names what it searches and a result has one shape, static or live (`RULE.DEVEX.WORKSPACE.724` · MUST · skill:spn-devex/build).
+
+**Every artifact site is a single-page app drawn live by `DSArtifactSite`** (`RULE.DEVEX.WORKSPACE.726` · MUST · skill:spn-devex/build). Given the site's key and a base path, it reads the site and every dataset its slots name by their keys and draws the pages below the base path with the host app's router. A built site carries no dataset file: a dataset is served as its checked folder, and an edit shows on the next reload. `ArtifactSiteApp` is only the hosted app's root, an app around `DSArtifactSite` at `/` for a site on a subdomain of its own (`RULE.DEVEX.WORKSPACE.734` · MUST · skill:spn-devex/build). Only the DOCS site is built, from the book. A page only places units: each section is a container of the Artifact pack, such as `DSArtifactIntroSectionContainer` (`RULE.DEVEX.WORKSPACE.735` · MUST · skill:spn-surface/design).
+
+**Each dataset and site has one key, `{APP}_REMOTE_ARTIFACT_{REPO}_{CODE}_ENDPOINTS`, a base URL `spnutils` writes at configure.** Locally the host is `workspace-static.lc-{company domain}`, one machine-only host that maps the workspace root and answers only the paths the workspace's rules allow, `*/data/*` and `*/artifacts/*` to start, after a fixed deny list no rule lifts (`.env*`, `.git/`, `.spndevex/`, `.claude/`, `node_modules/`, key and certificate files) (`RULE.SUPPORT.INFRA.174` · MUST · skill:spn-infra/run). `artifacts publish` writes the site's keys as the run-time file `spn.artifact.env.json` beside its pages and renders each page's HTML for search engines and link previews. `artifacts gen` checks the site and refuses what it cannot draw, naming the file to edit.
+
+**Personas are records, and a page names them.** The organization's people stay private in the workspace dataset. `ORGANIZATION_PERSONA` (who the organization's own sites and documents serve) and `ORGANIZATION_PRODUCT_PERSONA` (a product's end-user roles) are records of the organization's public dataset, and a page names those of its own level in `personaCodes`. The `For` fact draws them after the description, in the facts grid with the page's other facts. A People table is a `::dataset` block filtered to the repository's own personas, never a table typed by hand. Lenses are the agent's review viewpoints and are never personas.
+
+**A dataset is written by command or by hand, and a hand edit ends with `data dataset check`.** A dataset with a single writer, the workstreams dataset and the Insights readings, is written by its command only: the workstream commands write the one, and `data record append <dataset> <record-type> --file <json|jsonl>` appends the other's readings. A drawn figure of a dataset is an asset: the SVG sits in the dataset, is listed in `assets.json` and is named by its asset id.
 
 ## Starting a site and the loop
 
-1. Choose the kind. 2. `spnutils repo artifacts add site <code>` writes `content/<code>/` with its `site.json` (`mtype`, `expose`, and `language` for SURFACE); `add dataset <code>` writes `data/<code>/`; `add site <code> --page <name>` adds one page from its kind's template; `repo artifacts list` names what the repository holds. 3. Write the categories, then each page into its category's folder. 4. `spnutils repo artifacts gen <code>` builds the site and refuses, naming the file to edit, what it cannot build. 5. `spnutils repo artifacts check [<code>]` says everything gen refuses, and each built file a hand edit changed. Run `gen` and `check` in the same change as any edit to a site. `--workspace <dir>` names the workspace repository whose company file is read when it is not the sibling.
+1. Choose the type. 2. `spnutils data site add <code> --type HELP` writes `data/sites/<code>/` as a dataset of the site contract with its settings and its home page; `data dataset add <code> --known help` makes the items dataset; `data site page add <site> --kind TOPIC` adds one page record from its page type's template; `data site list` names what the repository holds. A code that exists in `data/sites/` or `data/datasets/` is refused, and so is a site type the repository's kind does not take. 3. Write the pages, the items, the categories and the other records the type takes, by `data record add` or by hand, and end every hand edit with `spnutils data site check` (`data dataset check` for an items dataset). 4. `spnutils artifacts gen <code>` checks the site and refuses, naming the file to edit, what it cannot draw. 5. `spnutils artifacts check [<code>]` says everything gen refuses, what has gone stale and each built file a hand edit changed. Run `gen` and `check` in the same change as any edit to a site. `--workspace <dir>` names the workspace repository whose organization dataset is read when it is not the sibling.
 
-## Writing a page: start from its kind's template
+## Writing a page: start from its page type's template
 
-**A page is started from the template of its kind and never from an empty file or a copied neighbour.** The command is `spnutils repo artifacts add <site> --page <path> --kind <KIND>` (add `--template <name>` where a kind has more than one, and `--title`). It writes the head and each required section as a heading saying what goes there. `spnutils repo artifacts add --help` lists the kinds.
+**A page is started from the template of its page type and never from an empty file or a copied neighbour.** The commands are `spnutils data site page add <site> --kind <page type>` for a framing page of a site, and `spnutils data record add <dataset> <record type>` for an item such as a help article or a guide task. Each seeds the record's `body.md` from the page type's template, which the book keeps in `docs/04-capabilities/01-devex/05-workspace/04-docs/templates/` and this plugin copies; it writes each required section as a heading saying what goes there.
 
-1. **Start it.** Run `add` with the kind the table below gives for the site's type.
+1. **Start it.** Run the command with the page type the table below gives for the site's type.
 2. **Read the template's `spn:template` block** before writing a word: its sections in order, each run's heading pattern and `min`, and each `divide` note. The `divide` note is how the page is cut into sections: `one` says what one section holds, `split` when to make two, `merge` when a small one joins its neighbour, `order` how they are ordered. A section's `depth`, where it has one, says how much it holds: lines, items or a block, and whether a figure is expected.
 3. **Fill each heading and keep the order.** Text the template does not declare goes inside a free run, or inside the section it belongs to; it never opens a section of its own.
 4. **A refit of an existing page reads the same template** and moves its text into the sections, and drops none.
-5. **Close with `gen` and `check`,** as the loop above says. While you write, the write-time check reads a source page against its template and tells you, as advice and never a refusal, which section is missing, which run is short and which section is thin, so `gen` finds nothing new at the end.
+5. **Close with `data site check`, `gen` and `check`,** as the loop above says. While you write, the write-time check reads a source page against its template and tells you, as advice and never a refusal, which section is missing, which run is short and which section is thin, so `gen` finds nothing new at the end.
 
-| Site type | Page kinds | Template, under `docs/templates/artifacts/` unless marked |
+| Site type | Page kinds (the generated flat code of the site type and the page type) | Template, under `docs/templates/artifacts/` unless marked |
 | --- | --- | --- |
 | DOCS | `DOCS_HOME` | `home-template.md` |
-| | `DOCS_CATEGORY_INDEX` | `category-template.md` (a record in `categories.data.json`) |
+| | `DOCS_CATEGORY_INDEX` | `category-template.md` (a category record) |
 | | `DOCS_TOPIC` | `docs/overview-template.md`; the first page of every docs site is the Concept page, drawn from `CONCEPT.md` through `docs/concept/concept-template.md`; a construct seat is `docs/constructs/construct-template.md` (from `docs/templates/`) |
 | | `DOCS_SEARCH` | none: the viewer draws it |
 | GUIDE | `GUIDE_HOME` | `home-template.md` |
@@ -64,13 +82,13 @@ artifacts/<expose>/<code>/                built by gen; never edited
 | | `CHANGELOG_TOPIC` | `changelog/release-template.md` |
 | BLOG | `BLOG_HOME` | `home-template.md` |
 | | `BLOG_CATEGORY_INDEX`, `BLOG_CATEGORY` | `category-template.md` |
-| | `BLOG_AUTHOR_INDEX`, `BLOG_AUTHOR` | `blog/author-template.md` (a record in `authors.data.json`) |
+| | `BLOG_AUTHOR_INDEX`, `BLOG_AUTHOR` | `blog/author-template.md` (a `BLOG_AUTHOR` record) |
 | | `BLOG_TOPIC` | `blog/post-template.md` |
 | | `BLOG_SEARCH` | none: the viewer draws it |
 | SURFACE | `SURFACE_HOME` | `surface/home-template.md` |
 | | `SURFACE_GROUP` | `surface/group-template.md` |
 | | `SURFACE_FLOW` | `surface/flow-template.md` |
-| | `SURFACE_PAGE` | `surface/page-template.md`, a `<name>.surface.json` file; a sample page of an arc is `workstreams/sample-template.md` |
+| | `SURFACE_PAGE` | `surface/page-template.md`, a Surface page record; a sample page of an arc is `workstreams/sample-template.md` |
 | | `SURFACE_SEARCH` | none: the viewer draws it |
 | INSIGHTS | `INSIGHTS_HOME`, `INSIGHTS_DASHBOARD`, `INSIGHTS_REPORT`, `INSIGHTS_RUN`, `INSIGHTS_SEARCH` | none: each is a data page, whose kind lists data sections that read typed records through a known dataset's reader; the agent writes the records and never the page (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build) and the fill-in templates do not exist (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build) |
 | WORKSTREAMS | `WORKSTREAMS_HOME` | `home-template.md` |
@@ -84,89 +102,81 @@ Every template of the table is in this plugin's `refs/devex/workspace/docs/templ
 
 After a major change to a page, read it once as its reader does, section by section and subsection by subsection: whether each holds the detail its template's `depth` asks for, and whether each figure and table earns its place. The write-time check finds a missing, short or thin section; only a read finds one that is present and says little.
 
-## A page: the head and the body
+## A page: the record and the body
 
-A page opens with one head, the same form as the book's `spn:doc`, strict JSON in an HTML comment, keyed by `mtype`. A key left out takes its empty value (`null`, `[]`), so write only what you decide.
+A page is a record, and its text is its `body.md`. The record's row holds the page type (`mtype`), slug, title, description and summary; the body is Markdown by reference and carries **no head** (`RULE.SUPPORT.APPS.351` · MUST · skill:spn-apps/implement). A field left out takes its empty value, so write only what you decide.
 
-```
-<!-- spn:page
-{
-  "mtype": "TOPIC",
-  "title": "Reset your password",
-  "description": "…"
-}
--->
-```
-
-| `mtype` | Adds to `title`, `description`, `summary`, `keywords` | Used by |
+| Page type | Its record | Used by |
 | --- | --- | --- |
-| `HOME` | nothing; no body | `pages/home.md` of every site |
-| `TOPIC` | `name`, `tagCodes`, `personaCodes`, `relatedCodes` | DOCS content pages, GUIDE, HELP; a report |
-| `POST` | the topic's keys, `authorCodes`, `published` (YYYY-MM-DD) | BLOG |
-| `RELEASE` | the topic's keys, `version`, `published` | CHANGELOG |
-| `APPROACH`, `ARC` | `code` | a workstream's approach page, an arc page |
-| `SURFACE_PAGE` | `tree`, a file under the page's `assets/trees/` | a sample page of an arc's sample set, a Surface page |
+| `HOME` | the site's home `SITE_PAGE`; no body | every site |
+| `TOPIC` | a `SITE_PAGE`, or an item of the items dataset (`HELP_ARTICLE`, `GUIDE_TASK`) | DOCS content pages, GUIDE, HELP |
+| `POST`, `RELEASE` | `BLOG_POST`, `CHANGELOG_RELEASE` | BLOG, CHANGELOG |
+| `WORKSTREAM`, `ARC` | the `WORKSTREAMS_WORKSTREAM` and arc records of the workstreams dataset | WORKSTREAMS |
+| `REPORT`, `DASHBOARD`, `RUN` | data pages drawn from the insights records | INSIGHTS |
 
-Gen derives and you never write: `code` and `slug` (the file name), `categoryCode` (the folder), `language` (the company's locale), `name` (the title when null), `updatedAt` (the file's last commit), `publishedAt` (`published`, else `updatedAt`), the cover and banner (from `assets/`), the reading time, and the built page's `mtype`.
+Gen derives and you never write: the slug where it is derived, the category's address, the update time, the cover and banner (from the dataset's assets), the reading time, and the built page's `mtype`.
 
-**The body is Markdown in the one dialect the book is written in** (`docs/blocks.md` holds each block's one spelling): headings, paragraphs, lists, quotes, tables, code, images and rules are Markdown; every other block is a colon container (`:::records`, `:::panel[Title]{…}`, `::::tabs`), a leaf directive (`::video[Title]{src=…}`) or a fence (`dg`, `ext`, `chart`, `tree`, `json inspect`). One reader, `support-ts` `utils/markdown.ts`, reads it for gen, the showcase and the viewer, and gen refuses an unread spelling with its file and line. A mermaid fence is refused and names `dg`; the old `:::KIND {json}` containers and the `catalog`, `next` and tilde `tabs`, `group` and `fold` fences are retired. A callout is `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING` or `CAUTION`, a figure row is FACTS and a chart is ANALYTICS. A site's one band is `marketingSection` in `site.json`. The table at the end of this file says which block to reach for.
+**The body is Markdown in the one dialect the book is written in** (`docs/blocks.md` holds each block's one spelling): headings, paragraphs, lists, quotes, tables, code, images and rules are Markdown; every other block is a colon container (`:::records`, `:::panel[Title]{…}`, `::::tabs`), a leaf directive (`::video[Title]{src=…}`) or a fence (`dg`, `ext`, `chart`, `tree`, `json inspect`). One reader, `support-ts` `utils/markdown.ts`, reads it for gen, the showcase and the viewer, and gen refuses an unread spelling with its file and line. A mermaid fence is refused and names `dg`; the old `:::KIND {json}` containers and the `catalog`, `next` and tilde `tabs`, `group` and `fold` fences are retired. A callout is `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING` or `CAUTION`, a figure row is FACTS and a chart is ANALYTICS. A site's one band is the marketing band of its `SITE_SETTINGS` record. The table at the end of this file says which block to reach for.
 
 Rules every type shares:
 
 - A page's address is its category slugs from the top, then its slug; a category's own page stands at the category's address. `search`, `tag`, `author`, `categories`, `tags`, `authors` are reserved and never a slug.
-- **Links** are site-relative addresses with a leading `/`; another site is `site:<code>/<path>`; outside is a full URL. **Assets** are paths from the site's folder with no leading `/` (`assets/images/mark.svg`). Moving a page or changing a slug changes its address: rewrite every link in the same change.
+- **Links** are site-relative addresses with a leading `/`; another site is `site:<code>/<path>`; outside is a full URL. **Assets** are the dataset's assets, named by id; a site's own pictures, such as a hero or a sharing image, are the site dataset's assets, and an item's pictures are the items dataset's assets. Moving a page or changing a slug changes its address: rewrite every link in the same change.
 - Words are the reader's: plain sentences, no repository path or book id on a visitor's or a user's page.
 
-## The site kinds
+## The site types
 
-Each gives what the site is prepared from, its page heads, its data files and its menu.
+Each gives what the site is prepared from, its page types and its menu.
 
-- **DOCS** (`type` REPOSITORY, INSIGHTS or PRODUCT): a book, a stack's or a product's docs, a repository's reports. A book's pages are `docs/` read by one map and need no `pages/`; a site with its own pages (reports) writes TOPIC pages and keeps its numbers in `content/insights/data/`. Data: categories. Menu: RAIL, RESOURCES, SEARCH, THEME, COPY_LINK.
-- **GUIDE** (REPOSITORY): tasks, each named as the task, from `content/guides/pages/<category>/<guide>.md`. TOPIC pages. Data: categories, personas from the People table. Menu: RAIL, a group for each category.
-- **HELP** (PRODUCT, `audience` USERS): a product's help centre, written in the product's platform repository from its screens and behaviours; a behaviour is not help, an article answers one question in the reader's words. TOPIC pages. Data: categories, tags. Menu: TOPNAV.
-- **CHANGELOG** (REPOSITORY or PRODUCT): what each release changed, newest first, from `docs/releases/versions/<version>.md`. RELEASE pages. `site.json` carries the `feed`. Menu: TOPNAV, an item for each release.
-- **BLOG** (COMPANY, `audience` VISITORS, never private): what the organization ships and why. POST pages with `authorCodes` from `data/authors.data.json`. Data: categories, tags, authors; `feed`. Menu: TOPNAV, theme MARKETING.
-- **WORKSTREAMS** (WORKSTREAMS, private): the team's work. `content/workstreams/site.json` has the shared core only; pages come from each workstream's `approach.md` (APPROACH) and `arcs/<arc>/arc.md` (ARC). An arc's sample set is `arcs/<arc>/samples/<set>/` with `pages/NN-<page>.md` (SURFACE_PAGE, built as page kind SAMPLE), `assets/trees/<page>.tree.json`, and in a language arc the draft `spdl.json`. Folders under `pages/` are content groups; there is no area file, no nav file and no HTML. An IDEATE or follow-ups arc with no `arc.md` has no side bar entry. A sample page is drawn full page.
-- **SURFACE**: an ordinary content site whose pages are written, never built by a generator. `site.json` names one design language (`language`) and the site may read one dataset or several. The agent writes the pages from the templates home, group, flow and page; a page is Markdown that may hold `::surface-preview{page=… records="dataset:…"}`, or a surface page, a whole screen written as `<name>.surface.json` (`kind: "SURFACE"`, `title`, `description`, `page`, `records`). For each app the site holds one sidebar group of three parts, Overview, Flows and Screens (only the base site groups by catalogue category); a screen names a page key and the app, and generation fills its kind, records and frame from the app's symbol file and the module's `PAGE` entry. The design language is a spec in `docs/specs/surface/languages/<name>/spdl.json` and holds no samples file and no dataset field. Screens are drawn into `artifacts/` and never saved in `content/`.
+- **DOCS**: a book, a stack's or a product's docs. A book's pages are `docs/` read by one map, so the site's dataset holds its settings, its home's overrides and its figures, and its pages and categories come from the book. A DOCS site gives each file of the book one page, by the kind in its own header. Menu: RAIL, RESOURCES, SEARCH, THEME, COPY_LINK.
+- **GUIDE**: tasks, each named as the task, as `GUIDE_TASK` records and their bodies in the guides items dataset, under `GUIDE_CATEGORY` records. TOPIC pages. Personas are persona records of the organization's dataset. Menu: RAIL, a group for each category.
+- **HELP**: a product's help centre, written in the product's platform repository from its screens and behaviours; a behaviour is not help, an article answers one question in the reader's words. `HELP_ARTICLE`, `HELP_CATEGORY` and `HELP_TAG` records. Menu: TOPNAV.
+- **CHANGELOG**: what each release changed, newest first, as `CHANGELOG_RELEASE` records. The foundation's changelog is the standard's changes: an entry for every merge that changes a rule (`RULE.DEVEX.WORKSPACE.731` · MUST · skill:spn-devex/deliver). Menu: TOPNAV, an item for each release.
+- **BLOG**: what the organization ships and why, as `BLOG_POST`, `BLOG_CATEGORY`, `BLOG_TAG` and `BLOG_AUTHOR` records; never private. Menu: TOPNAV, theme MARKETING.
+- **INSIGHTS**: the workspace's, drawn from the workspace and insights datasets as data pages; the agent writes records and never the page.
+- **WORKSTREAMS** (private): the team's work, drawn from the workstreams dataset `<org>-workstreams`, whose records only the workstream commands write (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build). The side bar is drawn from the `WORKSTREAMS_WORKSTREAM` records by status and the arc sections from the arcs in order (ideate, the build arcs by number, follow-ups), with each arc's page and sample groups beneath it; a bundle holds no area file.
+- **SURFACE**: an authored site whose settings name one design language and whose `screens` slot names the apps' datasets. The agent writes the pages from the templates home, group, flow and page; a page may hold `::surface-preview{page=… records="dataset:…"}`. The design language is a spec in `docs/specs/surface/languages/<name>/spdl.json` and holds no samples file and no dataset field. Screens are drawn into `artifacts/` and never saved in a dataset.
+- **CUSTOM**: every page, the home included, built from content blocks; a partner's marketing page, an app's tour or a one-off notice is a `CUSTOM_PAGE` record of the site's own dataset and no new type.
 
 ## Which sites are private
 
-A site is private when its words are for the team: Platform's and Support's docs, Platform's guides and surface, the reports and the workstreams. A product's help, a blog and a changelog are public; Foundation builds all its sites public. `expose` is the site's own, in its `site.json`, and the built folder follows it.
+A site is private when its words are for the team: Platform's and Support's docs, Platform's guides and surface, the Insights and the workstreams. A product's help, a blog and a changelog are public; Foundation builds all its sites public. The guard `privateOnly` of a dataset refuses a private dataset in a public site, and who may read a site is the estate row's `expose`.
 
 ## Adding and moving
 
-A page: write the file in its category's folder, `gen`, `check`. A category: a record in `categories.data.json` (code, slug, label, `parentCode`, description) and its folder. Moving a page: `mv` the file with its category folder and rewrite every link to it, `gen`. A product: a brand record in `data/product/records/brands.json` and `product` set to its code in `site.json`; a missing product record is refused, naming its path.
+A page: `data site page add` or `data record add`, write the body, `data site check`, `gen`, `artifacts check`. A category: a category record of the items dataset. Moving a page changes its slug and so its address: rewrite every link to it in the same change, then `gen`. A product: a record of the organization's dataset (`SPDSTOrganizationProduct`, which holds its brand and its policies), named by its code in the site's settings; a missing product record is refused, naming its path.
 
 ## Figures and surface previews
 
-A figure is a `dg` fence, and gen places the SVG the drawer made. An AUTHORED figure, one no `dg` kind draws, is an SVG you put in the site's figure folder and place with an image line; it is never a MAP standing in for it. A DIAGRAM block names the drawn SVG at `assets/figures/<page code in lowercase>/<name>.svg` and holds its `diagram` spec; the root `<svg>` carries `data-spec-hash`, the first 12 hex characters of the SHA-256 of the spec as sorted-key JSON. Draw it with `spn-devex docs figure draw <spec.json>`; a missing file or a stale hash is refused. A screen is a SURFACE_PREVIEW container whose cases are each `{ "key", "title", "url": "assets/trees/<file>.tree.json", "tree": null }`: `url` names a file of the site, `tree` stays null, and a case that names no file is refused. A tree's page kind and a Surface page's `pageKind` are read against the catalogue.
+A figure is a `dg` fence, and gen places the SVG the drawer made, which `spn-devex docs figure draw --book` writes into `docs/assets/figures/<spec-hash>.svg`. An AUTHORED figure, one no `dg` kind draws, is an SVG you put in the same folder and place with an image line; it is never a MAP standing in for it. A DIAGRAM block names the drawn SVG and holds its `diagram` spec; the root `<svg>` carries `data-spec-hash`, the first 12 hex characters of the SHA-256 of the spec as sorted-key JSON. Draw it with `spn-devex docs figure draw <spec.json>`; a missing file or a stale hash is refused. A screen is a SURFACE_PREVIEW container whose cases are each `{ "key", "title", "url": "assets/trees/<file>.tree.json", "tree": null }`: `url` names a file of the site, `tree` stays null, and a case that names no file is refused. A tree's page kind and a Surface page's `pageKind` are read against the catalogue.
 
 ## What gen refuses and check says
 
-`gen` refuses, naming the page or file, and writes nothing. `check` says all of that and then what a hand edit changed.
+`gen` refuses, naming the record or file to edit, and writes nothing. `check` says all of that and then what has gone stale and what a hand edit changed.
 
 | Message holds | Meaning, and the mend |
 | --- | --- |
-| the company dataset is not there | clone the workspace repository beside this one, or pass `--workspace` |
-| the product record is not there | write the brand in `data/product/records/brands.json` |
-| a page head does not read, or its `mtype` is no head of this type | mend the head's keys |
-| a category held twice, in a cycle, or with no parent | mend `categories.data.json` |
-| `'<slug>'` is a reserved word; two addresses alike | rename the file |
-| an author, tag or persona code that is in no data file | add it or fix the code |
-| the link reaches no address; an asset leaves the site or is no file | fix the link or the path |
+| the organization dataset is not there | clone the workspace repository beside this one, or pass `--workspace` |
+| a product record is not there | write the product in the organization's dataset |
+| a private dataset in a public site | name a public dataset, or make the site private |
+| a record type the site's type needs and its dataset lacks | add the record type with `data dataset add <code> --known <contract>` or `data definition add` |
+| a section whose props the design system does not accept | mend the section's props |
+| a category held twice, in a cycle, or with no parent | mend the category records |
+| `'<slug>'` is a reserved word; two addresses alike | rename the record's slug |
+| an author, tag or persona that is in no record | add it or fix the id |
+| the link reaches no address; an asset leaves the site or is no file | fix the link or the asset id |
+| a body reference with no file, or a file no reference names | add the file or the reference; the check never rewrites a body |
 | a figure names no file, or its hash is stale | draw and stamp the figure again |
 | a SURFACE_PREVIEW case names no file of the site, or its tree is no surface tree | write the case as a `url` to a tree file under `assets/trees/` |
 | a Surface page's `pageKind`, or a tree's category, is not in the catalogue | fix the name to the catalogue's |
-| an ANALYTICS block's answers file is missing or does not read | write the file the block names |
-| an arc with no `arc.md` is linked from the plan | write the arc page, or drop the link |
 | a built file differs from a fresh run | run `gen`; never edit `artifacts/` by hand |
 
 ## Keeping a site current
 
 - **As docs change.** A site prepared from a doc is rebuilt in the same change as the doc: `gen`, `check`.
 - **As an app changes.** A HELP site's articles about a changed screen are refreshed in the same change.
-- **As a release ships.** The release's record goes to `docs/releases/versions/<version>.md` and, where a CHANGELOG is listed, its RELEASE page to `content/changelog/pages/releases/`; then `gen` and `check`, so the feed re-sorts.
-- **As a workstream moves.** The approach and arc pages are the workstream's own files; `gen` rebuilds the site from them.
+- **As a release ships.** The release's record goes to `docs/releases/versions/<version>.md` and, where a CHANGELOG site is held, its `CHANGELOG_RELEASE` record in the changelog's items dataset; then `gen` and `check`, so the feed re-sorts.
+- **As a workstream moves.** The workstream commands write its records; `gen` rebuilds the site from them.
 
 ## The content blocks
 
@@ -207,4 +217,4 @@ The content blocks a source page writes, from the contract's `SPContentBlockType
 | MARKDOWN | text kept as a Markdown file, read from its `url` |
 | EXTENSION | a block of an app's own kind; here the four `DEVEX.WORKSTREAM_*` blocks |
 
-- **An icon is any lucide name**, in any spelling; a name lucide lacks is refused by `repo artifacts check`.
+- **An icon is any lucide name**, in any spelling; a name lucide lacks is refused by `artifacts check`.

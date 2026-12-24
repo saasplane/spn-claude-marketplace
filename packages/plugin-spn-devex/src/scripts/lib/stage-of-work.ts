@@ -3,8 +3,8 @@
 // A COMMAND'S STAGE COMES FROM THE COMMAND ITSELF, FIRST (`stageOfCommand`):
 //   TEST     a test run: `isTestCommand` (vitest, jest, playwright, `spnutils apps|infra test`, `nx test`, a `run.mjs`), `tofu test`,
 //            and a shell script whose name or body runs them (`full-run.sh`, `rerun-nodes.sh`)
-//   DELIVER  `git push`, `gh pr create|merge`, `spnutils repo promote`, `spnutils apps|infra release`, `spnutils repo artifacts publish`
-//   BUILD    `git commit`, a build (`nx run … build`, `nx build`, `spnutils apps build`), `gen-*`, `codegen`, `spnutils repo artifacts gen`
+//   DELIVER  `git push`, `gh pr create|merge`, `spnutils repo promote`, `spnutils apps|infra release`, `spnutils artifacts publish`
+//   BUILD    `git commit`, a build (`nx run … build`, `nx build`, `spnutils apps build`), `gen-*`, `codegen`, `spnutils artifacts gen`
 //   none     any other command: the row keeps the window's stage.
 // A command that is several of these takes the first of TEST, DELIVER, BUILD: a test run is proving work even in a release (rule 125).
 //
@@ -58,19 +58,22 @@ export function runsTests(found: Reading): boolean {
   return /\.(?:sh|zsh|bash)$/.test(found.script) && found.group === null && found.action === null;
 }
 
-/** `repo artifacts publish` delivers and `repo artifacts gen` builds: the first argument names which. */
-const PUBLISHES = /^publish\b/;
-const GENERATES = /^gen\b/;
+/**
+ * The `spnutils` actions that deliver and that build, by group. `artifacts publish` delivers and `artifacts gen` builds
+ * (RULE.DEVEX.UTILS.546): the action names which. The groups are keys, as `DEFAULT_PROGRAMS` holds them.
+ */
+const SPNUTILS_DELIVERS: Record<string, readonly string[]> = { repo: ["promote"], apps: ["release"], infra: ["release"], artifacts: ["publish"] };
+const SPNUTILS_BUILDS: Record<string, readonly string[]> = { apps: ["build"], artifacts: ["gen"] };
+
+/** Whether `spnutils <group> <action>` is one of the actions a table names. */
+const spnutilsIn = (table: Record<string, readonly string[]>, group: string | null, action: string | null): boolean =>
+  group !== null && action !== null && Object.hasOwn(table, group) && table[group].includes(action);
 
 function deliversOf(found: Reading): boolean {
-  const { script, group, action, args } = found;
+  const { script, group, action } = found;
   if (script === "git") return action === "push";
   if (script === "gh") return group === "pr" && (action === "create" || action === "merge");
-  if (script === "spnutils") {
-    if (group === "repo" && action === "promote") return true;
-    if ((group === "apps" || group === "infra") && action === "release") return true;
-    return `${group} ${action}` === "repo artifacts" && PUBLISHES.test(args ?? "");
-  }
+  if (script === "spnutils") return spnutilsIn(SPNUTILS_DELIVERS, group, action);
   return false;
 }
 
@@ -79,8 +82,7 @@ function buildsOf(found: Reading): boolean {
   if (script === "git") return action === "commit";
   if (script === "nx") return action === "build" || (action === "run" && /(?:^|[\s:])build(?:\s|$|:|=)/.test(args ?? "")) || (action === "run-many" && /(?:-t|--targets?)[= ]\S*\bbuild\b/.test(args ?? ""));
   if (script === "spnutils") {
-    if (group === "apps" && action === "build") return true;
-    if (`${group} ${action}` === "repo artifacts" && GENERATES.test(args ?? "")) return true;
+    if (spnutilsIn(SPNUTILS_BUILDS, group, action)) return true;
     return /^(?:gen-|codegen)/.test(action ?? "") || /^(?:gen-|codegen)/.test(group ?? "");
   }
   return script === "codegen" || /^gen-/.test(script);

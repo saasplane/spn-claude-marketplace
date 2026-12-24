@@ -3,7 +3,7 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
+  "pages": [
     "HELP_TOPIC"
   ],
   "head": "TOPIC",
@@ -35,8 +35,8 @@
   ]
 } -->
 <!-- A HELP ARTICLE: one question a person who uses the product asks, answered in their words. Read this
-     outline, collect, then write content/help/pages/<category>/<slug>.md, a TOPIC page, in the product's
-     platform repository; `repo artifacts gen help` builds it.
+     outline, collect, then add the `HELP_ARTICLE` record with slug <slug> in the help items dataset, a TOPIC page, and write its body file, in the product's
+     platform repository; `artifacts gen help` builds it.
      Placeholders: {{QUESTION}} the task as the reader names it, such as "Move a candidate to another
      stage" · {{ANSWER}} the one sentence that answers it. -->
 # Help article
@@ -51,7 +51,7 @@
 | --- | --- |
 | `title` | {{QUESTION}} |
 | `description` | {{ANSWER}}, which search and the category page show |
-| `tagCodes`, `relatedCodes` | the tags it carries, from `content/help/data/tags.data.json`, and the articles it points to |
+| `tagIds`, `relatedIds` | the tags it carries, from the `HELP_TAG` records, and the articles it points to |
 
 ## Collect
 

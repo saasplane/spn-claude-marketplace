@@ -7,7 +7,8 @@
   "status": "PLANNING",
   "dependsOn": ["{{id}}"],
   "description": "{{One plain sentence of at most 160 characters: the promise, what is true for you once this thing exists.}}",
-  "summary": "{{A paragraph only the page draws, under its head; leave the key out for none.}}"
+  "personaCodes": ["{{PERSONA_CODE}}"],
+  "summary": "{{One optional paragraph the head draws under the head facts: what it is, why you would read this page, how the page runs; leave the key out for none.}}"
 }
 -->
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The four page kinds · § The masthead, and the opening · § A construct's status is derived, never typed · 03-tree.md § What — constructs: the model, read in order
@@ -15,17 +16,12 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
-    "DOCS_TOPIC"
+  "pages": [
+    "DOCS_SEAT_CONSTRUCT"
   ],
   "head": "TOPIC",
   "rail": true,
   "sections": [
-    {
-      "heading": null,
-      "required": true,
-      "note": "The For line and the one description paragraph above Overview."
-    },
     {
       "heading": "Overview",
       "required": true,
@@ -93,30 +89,22 @@
     "docs/02-constructs/01-devex/05-workspace/04-docs.md"
   ]
 } -->
-<!-- THE ONLY FILE AN AGENT AUTHORS for a construct. `docs page write` produces the HTML page from it — one block per
+<!-- THE ONLY FILE AN AGENT AUTHORS for a construct. The file is the head block and then its sections: it opens on `## Overview`, with no `# Title`, no lead paragraph and no `For:` or `Status:` line (the For fact is `personaCodes`, the Status chip the `status` key). `docs page write` produces the HTML page from it — one block per
      `##`, no block is forced and none is numbered. The block keeps eight keys: `id`, `variant`, `title`, `lenses`,
-     `status`, `dependsOn`, `description`, `summary`. `summary` is the page's Summary, the construct's one-line promise; `docs page`
-     renders it under the h1, and it is plain language, like the Description. `dependsOn` is the reading order and the only record of what this construct
+     `status`, `dependsOn`, `description`, `summary`. `description` is the construct's one-sentence promise and `summary` the optional paragraph under the
+     head facts; both come from this block and never from the body, and both are plain language. `dependsOn` is the reading order and the only record of what this construct
      needs; the domain face renders it. `status` is rolled up by `docs status write` from the behaviour rows at this
      construct's own path — `03-behaviors/<same relative path>` — and is never typed. IN A `FOUNDATION` REPOSITORY THERE
      IS NO `status` KEY AND NO `Status:` CHIP: those rows are promises, and a promise has no proof state. -->
-# {{NAME — the subject in full, so the title stands alone: Estate Shape, not Shape; Kind Manifest, not Manifest.}}
-
-`For: {{Actor}} · {{Actor}}` · `Status: 🔮 PLANNING`
-
-{{THE DESCRIPTION, one paragraph and the only one above Overview: what this thing is, in everyday words; why you would read this page; then at most two short sentences on how the page runs — "A workstream is a folder that holds one piece of work, from the first idea until you close it. Read this before you start a change that will take more than one working session. The page explains how the folder is named, how it moves between waiting, open and closed, and what is checked before you can close it." It is held to 05-pages.md § The masthead, and the opening, and construct-template.html's masthead comment carries the poor examples and the check to run before you save. The promise is the block's `subtitle`, never this paragraph. Anything that argues belongs in Overview below.}}
-
 ## Overview
 <!-- WHY THIS CONSTRUCT EXISTS. What went wrong without it, what it changes, and what a reader should expect to
      believe by the end of the page. This is where the orientation that used to sit above the first heading now
-     lives, including "if this is your first … " and what a reader has to unlearn.
+     lives, including what a reader has to unlearn. No first-time section is written on any page.
      It argues. It does not describe the shape — that is the Model, and repeating it here is how two descriptions of
      one thing start to disagree. -->
 {{The problem, in the reader's own terms, before any SaaS Plane word is used to solve it.}}
 
 {{What changes because this construct exists, and what a reader should believe by the end of this page.}}
-
-{{FOR A FIRST-TIME READER — "If this is your first …": no earlier reading assumed, what to unlearn, and the two or three sentences to keep if they read nothing else.}}
 
 ## Terms
 <!-- Second, because the Model uses these words and the Overview does not. A Term is a word SaaS Plane gives a

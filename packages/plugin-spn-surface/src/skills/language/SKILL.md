@@ -11,11 +11,11 @@ description: Read, start, write or change a SaaS Plane design language, the one 
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "c31f4e55"
+      "seen": "9fcbeb4a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
-      "seen": "cee8a578"
+      "seen": "4a808267"
     }
   ]
 }
@@ -38,7 +38,7 @@ Read the typed spec, never a guess of its shape (the contract's `SPSurfaceLangua
 ## The commands
 
 - `spn-surface language resolve <name>` finds a language live: the repository's own, then an installed package's, then one this plugin's `languages.json` lists, then the base it carries.
-- `spn-surface language check <language>` checks the language against the contract: its chain, its file, its samples and its module types. **Its data half calls `spnutils repo dataset check`** for the repository's datasets in the fixed form, and refuses what that command refuses (Support 27.1.0; with an older spnutils it says so and checks no dataset).
+- `spn-surface language check <language>` checks the language against the contract: its chain, its file, its samples and its module types. **Its data half calls `spnutils data dataset check`** for the repository's datasets in the fixed form, and refuses what that command refuses (with an spnutils that lacks the `data` group it says so and checks no dataset).
 - `spn-surface language diff <old.json> <new.json>` refuses a change that removes or renames a kind, case, role or field.
 - `spn-surface language write <app>` fills a language construct's figures from its own `language` block.
 - `spn-surface catalogue show <CATEGORY> [<PART>] [<KIND>]` reads the catalogue's kinds a language picks from.

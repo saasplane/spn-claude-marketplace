@@ -92,16 +92,16 @@ export function searchFindings(dir: string, held: { file: string; text: string }
   if (actions.filter((action) => action === "SEARCH").length > 1) out.push(rule("637", "the site's top bar names the search twice in `toolActions`: one search unit serves the top bar and the page"));
 
   // 633: the file is there, and gen built it in the address list's pass.
-  if (writing === null && !existsSync(searchPath)) return [...out, rule("633", "the site has no `data/search.data.json`: every site has one search file, and `repo artifacts gen` builds it in the same pass as the address list")];
+  if (writing === null && !existsSync(searchPath)) return [...out, rule("633", "the site has no `data/search.data.json`: every site has one search file, and `artifacts gen` builds it in the same pass as the address list")];
   const text = writing ?? readFileSync(searchPath, "utf8");
   let data: unknown;
-  try { data = JSON.parse(text); } catch { return [...out, rule("633", "`data/search.data.json` does not read as JSON: gen writes it, and `repo artifacts gen` writes it again")]; }
+  try { data = JSON.parse(text); } catch { return [...out, rule("633", "`data/search.data.json` does not read as JSON: gen writes it, and `artifacts gen` writes it again")]; }
   if (!isObject(data) || !Array.isArray(data.entries)) return [...out, rule("633", "`data/search.data.json` has no `entries`: a file gen did not build holds `entries` and `starts`")];
   if (!Array.isArray(data.starts)) return [...out, rule("636", "`data/search.data.json` has no `starts`: the box shows `starts` before a word is typed, and gen writes it with the entries")];
   const entries = data.entries as unknown[];
   const addresses = new Set(rows.map((row) => row.path));
   const stale = [...new Set(entries.map((entry) => addressOf(entries, entry)).filter((path): path is string => path !== null && !addresses.has(path)))];
-  if (stale.length) out.push(rule("633", `\`data/search.data.json\` indexes ${stale.slice(0, 3).join(", ")}${stale.length > 3 ? ` and ${stale.length - 3} more` : ""}, which the address list does not hold: gen builds the two in one pass, so \`repo artifacts gen\` builds them again`));
+  if (stale.length) out.push(rule("633", `\`data/search.data.json\` indexes ${stale.slice(0, 3).join(", ")}${stale.length > 3 ? ` and ${stale.length - 3} more` : ""}, which the address list does not hold: gen builds the two in one pass, so \`artifacts gen\` builds them again`));
 
   // 635: a row names its page by `of`, and carries no path of its own where a page holds it. The weight is held too.
   const kindOf = (row: Json): string => String(row.kind ?? (row.anchor === null || row.anchor === undefined ? "PAGE" : "SECTION"));
@@ -144,7 +144,7 @@ export function searchFindings(dir: string, held: { file: string; text: string }
     else if (!allowed.includes(one.title)) out.push(rule("636", `\`starts\` holds a "${one.title}" group, which a ${type || "this"} site's gen does not write (${allowed.join(", ")}): \`starts\` is generated, never written by hand`));
     for (const item of one.items) {
       const path = isObject(item) && typeof item.path === "string" ? item.path : null;
-      if (path === null || !indexed.has(path)) out.push(rule("636", `\`starts\` group "${one.title}" names ${path ?? "an item with no path"}, which is no entry: gen writes \`starts\` from the entries, and \`repo artifacts gen\` writes it again`));
+      if (path === null || !indexed.has(path)) out.push(rule("636", `\`starts\` group "${one.title}" names ${path ?? "an item with no path"}, which is no entry: gen writes \`starts\` from the entries, and \`artifacts gen\` writes it again`));
     }
   }
   if (!(data.starts as unknown[]).length && entries.length) out.push(rule("636", "`starts` is empty on a site that has entries: the box shows nothing before a word is typed, and gen writes the groups of its type"));

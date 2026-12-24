@@ -29,6 +29,7 @@ console.log("=== a construct seat without its page");
 {
   const dir = repo("seat");
   const seat = put(dir, "docs/02-constructs/01-core/01-thing.md", "# Thing\n");
+  put(dir, "docs/artifacts/public/docs/index.html", "<html></html>"); // a book-shaped tree keeps produced pages
   const page = producedPageOf(seat);
   git(dir, "add", seat);
   const refused = checkCommitStaged(commit(dir));
@@ -39,6 +40,15 @@ console.log("=== a construct seat without its page");
   put(dir, page.slice(dir.length + 1), "<html></html>");
   git(dir, "add", page);
   ok("the seat and its page together pass", kind(checkCommitStaged(commit(dir))) === "silent");
+}
+
+console.log("\n=== a tree that keeps no produced pages");
+{
+  const dir = repo("sitebuilt");
+  const seat = put(dir, "docs/02-constructs/compass.md", "# Compass\n");
+  git(dir, "add", seat);
+  const verdict = checkCommitStaged(commit(dir));
+  ok("a seat in a tree with no artifacts pocket is allowed without a page", kind(verdict) === "silent", JSON.stringify(verdict));
 }
 
 console.log("\n=== a check committed without its data file");

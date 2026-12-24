@@ -3,7 +3,7 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
+  "pages": [
     "GUIDE_TOPIC"
   ],
   "areas": [
@@ -47,7 +47,7 @@
     }
   ]
 } -->
-<!-- A MOVE GUIDE: one app carried past one breaking release, in content/guides/pages/moves/<version>-<subject>.md
+<!-- A MOVE GUIDE: one app carried past one breaking release, as a `GUIDE_TASK` record of the guides items dataset, in its Moves category, with slug <version>-<subject>
      (or move-to-a-release/ in a platform). You write this file; a guides site copies it word for word as a
      GUIDE_TOPIC page in its Moves group. Its shape is not a task guide's: it opens on the release, not on a task.
      Four things, in this order: who must move, what the release changes, the steps that carry the app across,

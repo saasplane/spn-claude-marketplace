@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "d96312c8"
+    "commit": "78b47096"
   },
   "rules": [
     {
@@ -4218,6 +4218,11 @@
         {
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
+          "heading": "Bring the numbers of an existing page current"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -4375,6 +4380,35 @@
         {
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.128",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "Before a build arc opens on a new shape, the agent draws the model whole, its constructs, its boundaries, its domains, what each owns and how they compose, and walks every reader through it on paper.",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "heading": "A new shape is drawn whole before a build arc opens",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/ideate.md",
+          "heading": "A new shape is drawn whole before a build arc opens"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "A new shape is drawn whole before a build arc opens"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -5460,6 +5494,93 @@
         {
           "plugin": "spn-devex",
           "path": "skills/test/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.UTILS.544",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Authoring a dataset or a site is the `data` group's, never `repo`'s",
+      "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+      "heading": "data — the datasets a repository holds",
+      "decision": "DEC.DEVEX.UTILS.544",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The agent's commands"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "data and artifacts — datasets, sites and their build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.UTILS.545",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every `data` and `artifacts` command takes `--store <name>`",
+      "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+      "heading": "data — the datasets a repository holds",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The agent's commands"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "data and artifacts — datasets, sites and their build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "Artifact sites — preparing one and keeping it current"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.UTILS.546",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Building is the `artifacts` group's, and it is not `repo`'s",
+      "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+      "heading": "artifacts — building and publishing sites and datasets",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "data and artifacts — datasets, sites and their build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -15324,7 +15445,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A panel is one box with its title, its description and its count in its head, holding one `tabs` or one `records`",
+      "sentence": "A panel is one box with its title, its description and its count in its head, holding one `tabs` or one `items`",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "Records, panels and tabs in full",
       "decision": null,
@@ -16294,7 +16415,7 @@
       "class": "checked",
       "sentence": "A DOCS site gives each file of the book one page, by the kind in its own header",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The sources of a site — content, data and artifacts",
+      "heading": "The sources of a site — data and artifacts",
       "decision": null,
       "restated": []
     },
@@ -16713,7 +16834,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "The build writes the footer from the records, and a footer typed in `site.json` replaces it whole",
+      "sentence": "The build writes the footer from the records, and a footer typed in the site's `SITE_MENU` replaces it whole",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The footer of a site, built from the records it keeps",
       "decision": null,
@@ -16781,9 +16902,9 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A repository's sites and datasets are built from folders that each hold one thing, and read nothing else",
+      "sentence": "A repository's sites and datasets are kept in folders that each hold one thing, and read nothing else",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The sources of a site — content, data and artifacts",
+      "heading": "The sources of a site — data and artifacts",
       "decision": "DEC.DEVEX.WORKSPACE.651",
       "restated": [
         {
@@ -16800,9 +16921,9 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A SURFACE site is an authored content site, and its pages are written and kept true by the agent, never built by a generator",
+      "sentence": "A SURFACE site is an authored site, and its pages are written and kept true by the agent, never built by a generator",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an authored site per repository",
+      "heading": "The Surface site — an authored site per repository",
       "decision": "DEC.DEVEX.WORKSPACE.652",
       "restated": [
         {
@@ -16831,7 +16952,7 @@
       "class": "stated in a skill",
       "sentence": "The sidebar is three captions in a fixed order, and each is the rule that makes it",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an authored site per repository",
+      "heading": "The Surface site — an authored site per repository",
       "decision": "DEC.DEVEX.WORKSPACE.653",
       "restated": [
         {
@@ -16842,7 +16963,7 @@
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
-          "heading": "An app is designed whole, and reviewed on its Surface content site"
+          "heading": "An app is designed whole, and reviewed on its Surface site"
         },
         {
           "plugin": "spn-surface",
@@ -16951,7 +17072,7 @@
       "class": "stated in a skill",
       "sentence": "The artifact capability owns every site, and the workspace capability keeps only the pages it builds from a repository's files",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The sources of a site — content, data and artifacts",
+      "heading": "The sources of a site — data and artifacts",
       "decision": null,
       "restated": [
         {
@@ -17008,7 +17129,7 @@
       "class": "stated in a skill",
       "sentence": "A screen is drawn, never described",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an authored site per repository",
+      "heading": "The Surface site — an authored site per repository",
       "decision": null,
       "restated": [
         {
@@ -17027,7 +17148,7 @@
       "class": "stated in a skill",
       "sentence": "A record unit in a screen is picked by lookup, and a unit's own page names the unit",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an authored site per repository",
+      "heading": "The Surface site — an authored site per repository",
       "decision": null,
       "restated": [
         {
@@ -17044,7 +17165,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A page's readers stand at the top of its side column, in a *Who it's for* widget",
+      "sentence": "A page's readers are its `For` fact, and no widget of their own",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The pages of a site, as a reader meets them",
       "decision": null,
@@ -17356,7 +17477,7 @@
       "class": "stated in a skill",
       "sentence": "Owners stand in dependency order, and items in the owner's own order",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an authored site per repository",
+      "heading": "The Surface site — an authored site per repository",
       "decision": null,
       "restated": [
         {
@@ -17375,7 +17496,7 @@
       "class": "stated in a skill",
       "sentence": "A page of a unit or a screen draws it by name and lists no screen that uses it",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an authored site per repository",
+      "heading": "The Surface site — an authored site per repository",
       "decision": null,
       "restated": [
         {
@@ -17394,7 +17515,7 @@
       "class": "stated in a skill",
       "sentence": "A dataset is finished rows, a table for each type of record, each row a valid contract state",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The sources of a site — content, data and artifacts",
+      "heading": "Pages and records",
       "decision": null,
       "restated": [
         {
@@ -17454,7 +17575,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A Compass is a page kind of a workspace's docs site: one for the organization, and one under each product's page",
+      "sentence": "A Compass is a written page of a workspace's docs site, of the kind `COMPASS`: one for the organization, and one under each product's page",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Compass — where every address of an organization or a product is",
       "decision": null,
@@ -17507,7 +17628,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A Compass is prepared from declarations, so it is full before anything runs, and it is filled in by the site's build and never copied",
+      "sentence": "A Compass is written from declarations, so it is full before anything runs, and each row is taken from what is declared and never guessed",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Compass — where every address of an organization or a product is",
       "decision": null,
@@ -17555,7 +17676,7 @@
       "class": "stated in a skill",
       "sentence": "A Surface site has one folder layout, and a folder exists only where it holds something",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an authored site per repository",
+      "heading": "The Surface site — an authored site per repository",
       "decision": null,
       "restated": [
         {
@@ -17579,7 +17700,7 @@
       "class": "stated in a skill",
       "sentence": "A Surface page is of one of four kinds, HOME, LANGUAGE, TOPIC or CUSTOM, named without a prefix as the guides' are",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an authored site per repository",
+      "heading": "The Surface site — an authored site per repository",
       "decision": null,
       "restated": [
         {
@@ -17608,7 +17729,7 @@
       "class": "stated in a skill",
       "sentence": "The agent follows six rules, and no repository states them again",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface content site — an authored site per repository",
+      "heading": "The Surface site — an authored site per repository",
       "decision": null,
       "restated": [
         {
@@ -18312,7 +18433,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/artifacts.md",
-          "heading": "Writing a page: start from its kind's template"
+          "heading": "Writing a page: start from its page type's template"
         },
         {
           "plugin": "spn-devex",
@@ -18356,7 +18477,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/artifacts.md",
-          "heading": "Writing a page: start from its kind's template"
+          "heading": "Writing a page: start from its page type's template"
         },
         {
           "plugin": "spn-devex",
@@ -18377,6 +18498,385 @@
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
           "heading": "Where it lands, and how it is handed over"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.721",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A site keeps its code, and a site and a dataset never share a code in one repository",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The sources of a site — data and artifacts",
+      "decision": "DEC.DEVEX.WORKSPACE.721",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.722",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A site has two levels of `mtype`, the site's and the page's within it, and the shared page types are named alike in every site type",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The site types and their pages",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.723",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each site type states the contract its items take, and `CUSTOM` builds every page from content blocks",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The site types and their pages",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.724",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A type's SEARCH page names the record types and fields it searches, and a result has one shape whether the search is static or live",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The site types and their pages",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.725",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "An artifact site is a dataset of the site contract, and nothing in it copies another record",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "An artifact site is a dataset of the site contract",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "Artifact sites — preparing one and keeping it current"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.726",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A site is drawn live by `DSArtifactSite`, and `artifacts publish` writes the site's keys as the run-time file `spn.artifact.env.json` beside its pages and renders each page's HTML for search engines and link previews",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "Build, storage and hosting",
+      "decision": "DEC.DEVEX.WORKSPACE.726",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.727",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "An app never reads a built site's pages",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "A site's content inside an app",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.728",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "An area is drawn by the site type from records, by `DSArtifactSite`, and it is never stored in a dataset or a bundle",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "Areas are drawn from records and never stored",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.729",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A site's tool `SITES`, beside `SEARCH` and `THEME`, opens a switcher drawn at build",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "Moving between sites",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.730",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each site has one purpose, and the repository's kind decides what it covers",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The sites by kind",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sites by kind"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.731",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "The foundation's changelog is the standard's changes",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The sites by kind",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The site types"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sites by kind"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.732",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "The workstreams of the devex repository are records of the known dataset `<org>-workstreams`, written only by the workstream commands through the seam, and the check refuses a hand edit.",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "Workstreams are records of a known dataset",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The agent's commands"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The site types"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/writing-a-page.md",
+          "heading": "The six steps"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The workstreams of the devex repository are records of a known dataset"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.733",
+      "level": "MUST",
+      "params": {
+        "check": "doc-check"
+      },
+      "class": "checked",
+      "sentence": "A `::dataset` block draws a dataset's records as the `TABLE`, `ITEMS` or `FACTS` block, has no body, and is filled from the seam",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+      "heading": "A dataset in a page",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.734",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A site appears inside any app, or on its own subdomain as the artifact app",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "Build, storage and hosting",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.735",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A page only places units, and every section it draws is a container of the Artifact pack named for its layer and what it draws",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "A page places units, and each section is a container",
+      "decision": "DEC.DEVEX.WORKSPACE.735",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -27661,7 +28161,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A dataset is a folder of `dataset.json`, `definitions.json`, `records/<record-type>.json`, `assets/` and `assets.json`, and a record type's file name and address segment is its code in lowercase with dashes.",
+      "sentence": "A dataset is a folder of `dataset.json`, `definitions.json`, `records/`, `assets/` and `assets.json`, in `data/datasets/<code>/` or, for a site, `data/sites/<code>/`, and a record type's file name and address segment is its code in lowercase with dashes.",
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
       "heading": "One seam, one form",
       "decision": null,
@@ -27670,6 +28170,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/datasets.md",
           "heading": "The folder form"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
         },
         {
           "plugin": "spn-apps",
@@ -27685,7 +28190,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "An artifact site reads a dataset only through the seam, by `dataset:{repo}/{code}/{record-type}/{id}`, and keeps its sign-ins and its own lists as its own data.",
+      "sentence": "An artifact site reads a dataset only through the seam, by `dataset:{repo}/{code}/{record-type}/{id}`, and holds its sign-ins and its pages as records of its own dataset.",
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
       "heading": "One seam, one form",
       "decision": null,
@@ -27693,7 +28198,7 @@
         {
           "plugin": "spn-apps",
           "path": "refs/support/data/datasets.md",
-          "heading": "Sites read; content sites keep pages"
+          "heading": "Sites are datasets; a long text is a file"
         },
         {
           "plugin": "spn-apps",
@@ -28063,7 +28568,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A dataset holds record definitions of one of two types, CONTRACT or FIELD, in one of three layouts, ARRAY, FILES or LOG, and it carries no kind of its own.",
+      "sentence": "A dataset holds record definitions of one of two types, CONTRACT or FIELD, in one of three layouts, ARRAY, PER_RECORD or LOG, and it carries no kind of its own.",
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
       "heading": "A dataset stays generic",
       "decision": null,
@@ -28159,7 +28664,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A known dataset has a folder of record States named `{Owner}DST{Dataset}{Record}` with record-type codes `{DATASET}_{RECORD}`, built from the domain's States, read through the dataset provider by one typed reader each, and made with `spnutils repo dataset add <code> --known <dataset>`; the known datasets are organization, product, workspace and insights.",
+      "sentence": "A known dataset has a folder of record States named `{Owner}DST{Dataset}{Record}` with record-type codes `{DATASET}_{RECORD}`, built from the domain's States, read through the dataset provider by one typed reader each, and made with `spnutils data dataset add <code> --known <dataset>`.",
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
       "heading": "A known dataset has States of its own",
       "decision": null,
@@ -28202,6 +28707,112 @@
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
           "heading": "Write the records, then draw the site"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.350",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A dataset, a site type, an artifact site and its build are four constructs, each with its own contract and door.",
+      "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
+      "heading": "A dataset, a site type, an artifact site and its build are four things",
+      "decision": "DEC.SUPPORT.APPS.350",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.351",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A long text is a RICH_TEXT field that a record on disk holds by reference, and the seam gives it inline.",
+      "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
+      "heading": "A long text is held by reference",
+      "decision": "DEC.SUPPORT.APPS.351",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "A page: the record and the body"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.352",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A definition's layout is ARRAY, PER_RECORD or LOG, and text files sit in the record's folder whatever it is.",
+      "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
+      "heading": "A layout is chosen by how a record changes",
+      "decision": "DEC.SUPPORT.APPS.352",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.353",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A known dataset has one folder of record States, one file for each record type, and the known datasets are ten: organization, workspace, insights, workstreams, site, help, guide, changelog, blog and custom.",
+      "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
+      "heading": "A known dataset has one folder, and one file for each record type",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Known datasets, and a command's output"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -30788,7 +31399,7 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "Two labels belong to the grammar and never to a deployment",
+      "sentence": "Three labels belong to the grammar and never to a deployment",
       "chapter": "04-capabilities/02-support/04-infra/01-shape/02-coordinates.md",
       "heading": "The name grammar",
       "decision": null,
@@ -31994,7 +32605,36 @@
       "restated": [
         {
           "plugin": "spn-infra",
+          "path": "refs/support/infra/resources.md",
+          "heading": "The static pair stands at each level, and no declaration names it"
+        },
+        {
+          "plugin": "spn-infra",
           "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.174",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/run"
+      },
+      "class": "stated in a skill",
+      "sentence": "Locally, one machine-only host, `workspace-static.lc-{company domain}`, maps the workspace root and answers only the paths the workspace's rules allow, after a fixed deny list that no rule lifts, and iterating writes nothing to a bucket",
+      "chapter": "04-capabilities/02-support/04-infra/04-resources/01-resources.md",
+      "heading": "Locally, a workspace answers over HTTP from one host",
+      "decision": "DEC.SUPPORT.INFRA.174",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/run/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -33060,7 +33700,7 @@
         "skill": "spn-product/shape"
       },
       "class": "stated in a skill",
-      "sentence": "An app is designed whole before any of its pages is built: its menus, the page each entry opens, and the links it answers. The team reviews that design on the app's Surface content site before the build.",
+      "sentence": "An app is designed whole before any of its pages is built: its menus, the page each entry opens, and the links it answers. The team reviews that design on the app's Surface site before the build.",
       "chapter": "04-capabilities/02-support/01-product/07-design/01-design.md",
       "heading": "An app is designed whole before its pages are built",
       "decision": null,
@@ -33078,7 +33718,7 @@
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
-          "heading": "An app is designed whole, and reviewed on its Surface content site"
+          "heading": "An app is designed whole, and reviewed on its Surface site"
         }
       ]
     },
@@ -33107,7 +33747,7 @@
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
-          "heading": "An app is designed whole, and reviewed on its Surface content site"
+          "heading": "An app is designed whole, and reviewed on its Surface site"
         }
       ]
     },
@@ -49973,6 +50613,30 @@
         {
           "plugin": "spn-surface",
           "path": "skills/language/steps/design-language.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.712",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "The code of a page kind is the site type, an underscore and the page type, generated and never typed.",
+      "chapter": "04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
+      "heading": "The code of a page kind is generated from its two levels",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]

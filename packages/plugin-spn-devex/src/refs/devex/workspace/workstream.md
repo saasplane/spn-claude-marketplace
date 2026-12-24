@@ -13,11 +13,11 @@
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "ff935d81"
+      "seen": "fdba0914"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "seen": "01a7c49d"
+      "seen": "45b945c4"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -61,7 +61,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "d3f6a3d7"
+      "seen": "05645ab4"
     }
   ]
 }
@@ -1706,6 +1706,10 @@ links to `../../approach.html#N<nnn>`, the preview, the plan and the samples; no
 the hook refuses it, and `state check` names a hand edit and a second `.md` in the folder.
 
 **A close is a milestone, and you write it before you ask, or right after the close on a standing grant** (`RULE.DEVEX.WORKSPACE.206` · MUST · check:split-plan). When you ask the developer to close a workstream, write the close first in the shape the agent's table of closing moments gives it, never a table: `# 🚀 <workstream> (<title>) is closed`, with *What we delivered*, *What we learned* and *Thank you*. When you close on a standing grant, with nothing to ask, write the same message right after the close: `workstream close` names it as the next step. Thanks and the retire sentence belong only to a workstream close, a window's handover done and a handover. Each section holds one bullet per distinct thing, or a single line where there is only one thing to say, and every number in them is measured from the arcs and the close report. The heading and every section are set apart by a `&nbsp;` line, as the welcome's lines are, so they read as blocks in the editor and never collapse into one run. Then ask, where there is something to ask. What we learned is kept in the closing block of the approach page. Before the folder moves, the page gets its closed masthead and a closing block in the same shape; `workstream close` refuses a page without the closing block, before it stamps or moves anything.
+
+## The workstreams of the devex repository are records of a known dataset
+
+**The workstreams of the devex repository are records of the known dataset `<org>-workstreams`, written only by the workstream commands through the seam, and the check refuses a hand edit** (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build). The dataset sits in `data/datasets/` (`saasplane-workstreams` for SaaS Plane's own), and the Workstreams site reads it in its `workstreams` slot. A workstream, an arc, a row, a sheet entry, a suggestion, a question, an order and a sample are each a record of their own, so two branches do not conflict on one list; the event log and the facts are LOG layouts that append without rewriting. Text people read (an approach, an arc's page and plan, a brief, a report and a sample's body) is held by reference as Markdown, and an arc's scripts, patches and proofs are its assets. The record types are `WORKSTREAMS_WORKSTREAM`, `WORKSTREAMS_ARC`, `WORKSTREAMS_ROW`, `WORKSTREAMS_SHEET_ENTRY`, `WORKSTREAMS_EVENT`, `WORKSTREAMS_FACT`, `WORKSTREAMS_SUGGESTION`, `WORKSTREAMS_QUESTION`, `WORKSTREAMS_ORDER` and `WORKSTREAMS_SAMPLE`. The commands are the only writers and use the seam, so `--store` can keep a team's workstreams in a store of the estate's. **Until the commands move onto the seam, the files this ref names (`state.json`, `log.jsonl`, `facts.jsonl`, `sheet.json`, `questions.jsonl`, `suggestions.jsonl`) are still the commands' own and are never hand edited.**
 
 ## Nothing is published unless the developer asks
 

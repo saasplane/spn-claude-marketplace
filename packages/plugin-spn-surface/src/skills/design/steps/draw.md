@@ -7,7 +7,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/05-standards-names/",
-      "seen": "b34e265e"
+      "seen": "70ffb5c7"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/09-architecture-containers/",

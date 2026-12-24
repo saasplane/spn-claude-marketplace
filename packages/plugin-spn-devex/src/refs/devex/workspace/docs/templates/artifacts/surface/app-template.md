@@ -1,9 +1,9 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface content site — an authored site per repository
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — an authored site per repository
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
+  "pages": [
     "SURFACE_APP"
   ],
   "head": "TOPIC",
@@ -37,7 +37,7 @@
     }
   ]
 } -->
-<!-- A SURFACE APP OVERVIEW: what an app is, who it is for, and its menu. Write content/surface/pages/apps/<app package>/overview.md, a TOPIC page. A marketing website has no overview here: it is reviewed on its preview.
+<!-- A SURFACE APP OVERVIEW: what an app is, who it is for, and its menu. Add the page record with slug apps/<app package>/overview, a TOPIC page, and write its body. A marketing website has no overview here: it is reviewed on its preview.
      Placeholders: {{APP}} the app as people call it · {{PERSON}} the person its category names. -->
 
 # Surface app overview
