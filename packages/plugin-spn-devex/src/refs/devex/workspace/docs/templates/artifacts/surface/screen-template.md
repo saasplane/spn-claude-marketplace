@@ -1,4 +1,4 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface content site — an authored site per repository
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — an authored site per repository
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
@@ -23,7 +23,7 @@
     }
   ]
 } -->
-<!-- A SURFACE SCREEN PAGE: one routed page of an app, in the app's shell, signed in. Write content/surface/pages/apps/<app package>/screens/<PAGE_KEY>.md, a TOPIC page, one for each screen of the app's menu and one for each routed page outside it.
+<!-- A SURFACE SCREEN PAGE: one routed page of an app, in the app's shell, signed in. Add the page record with slug apps/<app package>/screens/<PAGE_KEY>, a TOPIC page and its body, one for each screen of the app's menu and one for each routed page outside it.
      Placeholders: {{APP}} the app package · {{PAGE_KEY}} the page key · {{LOGIN}} a login row of the dataset. -->
 
 # Surface screen page

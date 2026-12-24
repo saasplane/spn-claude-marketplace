@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "7b17741c"
+    "commit": "56536605"
   },
   "rules": [
     {
@@ -4218,6 +4218,11 @@
         {
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
+          "heading": "Bring the numbers of an existing page current"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -4391,6 +4396,16 @@
       "heading": "A new shape is drawn whole before a build arc opens",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/ideate.md",
+          "heading": "A new shape is drawn whole before a build arc opens"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "A new shape is drawn whole before a build arc opens"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
@@ -5496,6 +5511,16 @@
       "decision": "DEC.DEVEX.UTILS.544",
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The agent's commands"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "data and artifacts — datasets, sites and their build"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
@@ -5515,6 +5540,21 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The agent's commands"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "data and artifacts — datasets, sites and their build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "Artifact sites — preparing one and keeping it current"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
@@ -5533,6 +5573,11 @@
       "heading": "artifacts — building and publishing sites and datasets",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "data and artifacts — datasets, sites and their build"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -16918,7 +16963,7 @@
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
-          "heading": "An app is designed whole, and reviewed on its Surface content site"
+          "heading": "An app is designed whole, and reviewed on its Surface site"
         },
         {
           "plugin": "spn-surface",
@@ -17120,7 +17165,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A page's readers stand at the top of its side column, in a *Who it's for* widget",
+      "sentence": "A page's readers are its `For` fact, and no widget of their own",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The pages of a site, as a reader meets them",
       "decision": null,
@@ -18388,7 +18433,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/artifacts.md",
-          "heading": "Writing a page: start from its kind's template"
+          "heading": "Writing a page: start from its page type's template"
         },
         {
           "plugin": "spn-devex",
@@ -18432,7 +18477,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/artifacts.md",
-          "heading": "Writing a page: start from its kind's template"
+          "heading": "Writing a page: start from its page type's template"
         },
         {
           "plugin": "spn-devex",
@@ -18470,6 +18515,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -18487,6 +18537,11 @@
       "heading": "The site types and their pages",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -18508,6 +18563,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -18525,6 +18585,11 @@
       "heading": "The site types and their pages",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -18546,6 +18611,16 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "Artifact sites — preparing one and keeping it current"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -18558,11 +18633,16 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A site is drawn live by `DSArtifactSite`, and `artifacts publish` writes the site's keys as a run-time file and renders each page's HTML for search engines and link previews",
+      "sentence": "A site is drawn live by `DSArtifactSite`, and `artifacts publish` writes the site's keys as the run-time file `spn.artifact.env.json` beside its pages and renders each page's HTML for search engines and link previews",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "Build, storage and hosting",
       "decision": "DEC.DEVEX.WORKSPACE.726",
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -18584,6 +18664,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -18603,6 +18688,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -18620,6 +18710,11 @@
       "heading": "Moving between sites",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -18641,6 +18736,16 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sites by kind"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -18660,6 +18765,16 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The site types"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sites by kind"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/deliver/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -18677,6 +18792,26 @@
       "heading": "Workstreams are records of a known dataset",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The agent's commands"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The site types"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/writing-a-page.md",
+          "heading": "The six steps"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The workstreams of the devex repository are records of a known dataset"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -18711,7 +18846,36 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.735",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A page only places units, and every section it draws is a container of the Artifact pack named for its layer and what it draws",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "A page places units, and each section is a container",
+      "decision": "DEC.DEVEX.WORKSPACE.735",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28009,6 +28173,11 @@
         },
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -28029,7 +28198,7 @@
         {
           "plugin": "spn-apps",
           "path": "refs/support/data/datasets.md",
-          "heading": "Sites read; content sites keep pages"
+          "heading": "Sites are datasets; a long text is a file"
         },
         {
           "plugin": "spn-apps",
@@ -28555,6 +28724,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -28574,8 +28748,23 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "A page: the record and the body"
         }
       ]
     },
@@ -28591,6 +28780,11 @@
       "heading": "A layout is chosen by how a record changes",
       "decision": "DEC.SUPPORT.APPS.352",
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -28610,6 +28804,11 @@
       "heading": "A known dataset has one folder, and one file for each record type",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Known datasets, and a command's output"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -32406,6 +32605,11 @@
       "restated": [
         {
           "plugin": "spn-infra",
+          "path": "refs/support/infra/resources.md",
+          "heading": "The static pair stands at each level, and no declaration names it"
+        },
+        {
+          "plugin": "spn-infra",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -32423,6 +32627,11 @@
       "heading": "Locally, a workspace answers over HTTP from one host",
       "decision": "DEC.SUPPORT.INFRA.174",
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
         {
           "plugin": "spn-infra",
           "path": "skills/run/SKILL.md",
@@ -33509,7 +33718,7 @@
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
-          "heading": "An app is designed whole, and reviewed on its Surface content site"
+          "heading": "An app is designed whole, and reviewed on its Surface site"
         }
       ]
     },
@@ -33538,7 +33747,7 @@
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
-          "heading": "An app is designed whole, and reviewed on its Surface content site"
+          "heading": "An app is designed whole, and reviewed on its Surface site"
         }
       ]
     },
@@ -50420,6 +50629,11 @@
       "heading": "The code of a page kind is generated from its two levels",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",

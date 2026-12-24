@@ -1,15 +1,15 @@
 // The data half of `language check`: a design language reads no data (RULE.SUPPORT.SURFACE.628), its records are the datasets of the repository's
-// `data/<code>/`, and what a dataset must be is `spnutils data dataset check`'s to say, through the file provider every site reads by
+// `data/datasets/<code>/`, and what a dataset must be is `spnutils data dataset check`'s to say, through the file provider every site reads by
 // (RULE.SUPPORT.APPS.323, RULE.SUPPORT.APPS.324). This helper runs that command from the repository and turns its refusals into problems.
-// Support ships `data dataset` (it was `repo dataset` before); an older spnutils answers an unknown command, and the half says so and checks nothing.
+// An spnutils without the `data` group answers an unknown command, and the half says so and checks nothing.
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { spnutils } from "./_trees/render.ts";
 
-/** The codes of the repository's datasets in the fixed form: each `data/<code>/` that holds a `dataset.json`. */
+/** The codes of the repository's datasets in the fixed form: each `data/datasets/<code>/` that holds a `dataset.json`. */
 export function datasetCodes(repository: string): string[] {
-  const data = join(repository, "data");
+  const data = join(repository, "data", "datasets");
   if (!existsSync(data)) return [];
   return readdirSync(data, { withFileTypes: true }).filter((one) => one.isDirectory() && existsSync(join(data, one.name, "dataset.json"))).map((one) => one.name).sort();
 }

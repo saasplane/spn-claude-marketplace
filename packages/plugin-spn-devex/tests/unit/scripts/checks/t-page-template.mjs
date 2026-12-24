@@ -1,8 +1,8 @@
 // `checks/page-template.ts` — a source page read against its template while it is written: missing sections, runs under their
 // minimum and thin sections, as SOFT advice that never blocks. One fitting page and one thin page for each family: a book seat, a
-// content page of a site, a workstream file.
+// record body of an items dataset, a workstream file.
 const { checkPageTemplate } = await import("../../../../src/scripts/checks/page-template.ts");
-const { pageTemplateFindings, measure, parseTemplate, checkAgainst } = await import("../../../../src/scripts/lib/page-template.ts");
+const { pageSeat, pageTemplateFindings, measure, parseTemplate, checkAgainst } = await import("../../../../src/scripts/lib/page-template.ts");
 const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = await import("node:fs");
 const { tmpdir } = await import("node:os");
 const { join } = await import("node:path");
@@ -86,17 +86,17 @@ const behaviours = put("docs/03-behaviors/01-x/promises.md", "");
 ok("a behaviors file with its table has no finding", said(behaviours, "# T — What It Promises\n\n`For: a` · `Status: x`\n\nThe construct makes these promises.\n\n| Id | Who |\n| --- | --- |\n| A.01 | a |\n").length === 0);
 ok("a behaviors file with no table is told it wants one", said(behaviours, "# T — What It Promises\n\n`For: a`\n\nThe construct makes these promises.\n\nNone yet.\n").some((m) => m.includes("expects a table")));
 
-console.log("\n=== family: a content page of a site");
-put("content/guides/site.json", JSON.stringify({ mtype: "GUIDE" }));
-const guidePath = put("content/guides/pages/set-up/a-guide.md", "");
-const head = '<!-- spn:page\n{ "mtype": "TOPIC", "title": "A guide" }\n-->\n\n# A guide\n\n';
+console.log("\n=== family: a record body of an items dataset");
+const guidePath = put("data/datasets/guides/records/guide-task/a-guide/body.md", "");
+const head = "# A guide\n\n";
 const fitGuide = head + "`For: Dev`\n\nIntro.\n\n## Overview\n\nBy the end you have it.\n\n## Before you start\n\n- a thing\n\n## Stage — it is done\n\n### Step one — do it\n\nRun `x`.\n\n## Where to go next\n\n- [next](/a)\n";
 ok("a guide holding its overview, before-you-start, a stage with a step and where to go next has no finding", said(guidePath, fitGuide).length === 0, said(guidePath, fitGuide).join("\n"));
 const lacking = head + "`For: Dev`\n\n## Overview\n\nBy the end you have it.\n\n## Where to go next\n\n- [next](/a)\n";
 const lackFound = said(guidePath, lacking);
 ok("a guide with no stage lacks its run, and is told how many", lackFound.some((m) => m.includes("holds 0 section(s)")), lackFound.join("\n"));
 ok("a guide with no Before you start is told so", lackFound.some((m) => m.includes('no "Before you start"')), lackFound.join("\n"));
-ok("a page whose head names no kind with a template is not read", said(guidePath, '<!-- spn:page\n{ "mtype": "HOME" }\n-->\n').length === 0);
+ok("the body of a record type that is no written page is not read", said(put("data/sites/guides/records/site-page/home/body.md", ""), "# Home\n").length === 0);
+ok("a record body is a seat, and a Markdown file under data/ that is no record body is not", pageSeat(guidePath) !== null && pageSeat(join(dir, "data/datasets/guides/records/guide-task/a-guide/notes.md")) === null);
 
 console.log("\n=== family: a workstream file");
 const plan = put("workstreams/001-x/notes/N001/plan.md", "");
@@ -141,7 +141,7 @@ console.log("\n=== the hook never blocks");
 ok("[a thin concept] the verdict is a note and never a deny", verdictOf(checkPageTemplate(write(conceptPath, thinConcept))) === "note");
 ok("[a fitting concept] the verdict is silent", verdictOf(checkPageTemplate(write(conceptPath, concept()))) === "silent");
 ok("a file that is no source page is silent", verdictOf(checkPageTemplate(write(join(dir, "notes.md"), "# x\n"))) === "silent");
-ok("a thin Write names the command that starts a page", (checkPageTemplate(write(conceptPath, thinConcept))?.note ?? "").includes("repo artifacts add"));
+ok("a thin Write names the command that starts a page", (checkPageTemplate(write(conceptPath, thinConcept))?.note ?? "").includes("data record add"));
 
 console.log("\n=== the measure");
 const m = measure(["a line", "", "| a | b |", "| --- | --- |", "| 1 | 2 |", "", "- one", "- two"]);

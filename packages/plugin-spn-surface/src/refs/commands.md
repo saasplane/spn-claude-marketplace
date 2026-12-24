@@ -18,7 +18,7 @@ spn-surface language resolve <language> [--book <folder>] [--json] — Find a de
 
 spn-surface language samples write <language> [--out <dir>] [--words <file>] [--book <folder>] [--spec <file>] [--catalogue <folder>] [--template <file>] [--assets <folder>] [--ds <version>] [--app <package> | --theme <file>] [--only <text>] — Draw a design language's samples home: Shared, then each category's layouts, pages, containers, widgets, media, motion and words, in the surface page template
 
-spn-surface language samples trees <language> --site <content/code folder> --out <dir> [--words <file>] [--book <folder>] [--spec <file>] [--catalogue <folder>] [--ds <version>] — Compose one tree for each surface page file of a Surface site, from its language, its page kind and the records its dataset links name
+spn-surface language samples trees <language> --site <site folder> --out <dir> [--words <file>] [--book <folder>] [--spec <file>] [--catalogue <folder>] [--ds <version>] — Compose one tree for each surface page file of a Surface site, from its language, its page kind and the records its dataset links name
 
 spn-surface language write <app> [--construct <construct.md>] — Fill a design-language construct's figures (drawing style, characters and building blocks, grounds, drawing kinds) from the `language` block of its own construct
 

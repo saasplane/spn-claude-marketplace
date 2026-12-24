@@ -22,8 +22,8 @@ const fake = (name, body) => { const file = join(root, name); put(file, `#!/bin/
 
 console.log("=== language check — the data half calls data dataset check");
 const repo = join(root, "repo");
-put(join(repo, "data", "atelier", "dataset.json"), "{}");
-put(join(repo, "data", "old", "index.json"), "{}");
+put(join(repo, "data", "datasets", "atelier", "dataset.json"), "{}");
+put(join(repo, "data", "datasets", "old", "index.json"), "{}");
 ok("a folder with a dataset.json is a dataset in the fixed form, and one with an index.json is not", datasetCodes(repo).join() === "atelier", datasetCodes(repo).join());
 ok("a repository with no data folder holds no dataset", datasetCodes(join(root, "none")).length === 0);
 

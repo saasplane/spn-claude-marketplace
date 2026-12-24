@@ -11,7 +11,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
-      "seen": "85e1e089"
+      "seen": "6c590122"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/07-data.md",
@@ -19,7 +19,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/03-structure.md",
-      "seen": "a826ce5e"
+      "seen": "d0b94339"
     }
   ]
 }

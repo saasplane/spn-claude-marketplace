@@ -128,8 +128,8 @@ const lang = join(root, "docs", "specs", "surface", "languages", "demo");
     const first = findLanguage("stood", root, undefined);
     findLanguage("stood", root, undefined);
     const nowhere = findLanguage("demo", root, undefined);
-    ok("[MKT.SCRIPTS.713] a language still at content/surface/<name> is read, and its old place is named once on stderr", first && first.spec.endsWith(join("content", "surface", "stood", "spdl.json")) && lines.length === 1 && lines[0] === "content/surface/stood is read from its old place: move it to docs/specs/surface/languages/stood\n", JSON.stringify(lines));
-    ok("[MKT.SCRIPTS.713] a language in the new place is read first and says nothing", nowhere && nowhere.spec.includes(join("docs", "specs", "surface", "languages", "demo")) && lines.length === 1, JSON.stringify(lines));
+    ok("[MKT.SCRIPTS.713] a language at content/surface/<name> is no longer read, and nothing is said on stderr", first === null && lines.length === 0, JSON.stringify([first, lines]));
+    ok("[MKT.SCRIPTS.713] a language in the new place is read first and says nothing", nowhere && nowhere.spec.includes(join("docs", "specs", "surface", "languages", "demo")) && lines.length === 0, JSON.stringify(lines));
   } finally { process.stderr.write = write0; }
 }
 ok("[MKT.SCRIPTS.717] `base`, `base@1`, `surface` and `surface@1` all name base, and null names none", ["base", "base@1", "surface", "surface@1"].every((one) => parentName(one) === "base") && parentName(null) === null);

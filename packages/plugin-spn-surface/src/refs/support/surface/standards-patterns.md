@@ -11,7 +11,7 @@
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/03-app-page-kinds.md",
-      "seen": "fb146f6e"
+      "seen": "43ac0eb2"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/02-web/01-app-page-kinds.md",

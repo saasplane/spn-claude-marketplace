@@ -172,7 +172,7 @@ export function closeValueFindings(ws: string): string[] {
 /** Throws where a code is unknown or retired, naming it and the nearest live code. With no catalogue in the workspace it throws too: a KPI can be named only from one. */
 export function assertKpis(root: string, codes: readonly string[]): void {
   const catalogue = kpiCatalogue(root);
-  if (!catalogue) throw new Error("finds no KPI catalogue in the workspace: the KPI records of its dataset (`data/<org>-workspace`), which `spnutils` 27.1.0 or after reads through `data`");
+  if (!catalogue) throw new Error("finds no KPI catalogue in the workspace: the KPI records of its dataset (`data/datasets/<org>-workspace`), which `spnutils` reads through `data dataset`");
   const faults = codeFaults(codes, catalogue);
   if (faults.length) throw new Error(faults.join("; "));
 }

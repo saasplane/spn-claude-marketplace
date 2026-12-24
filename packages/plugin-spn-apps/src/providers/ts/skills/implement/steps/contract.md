@@ -75,10 +75,10 @@ createGroup(command: CreateGroupCommand): Promise<Group>;
 - Set the dataset's `referenceDate`, and write each story date as a `ref` stamp: `ref-24d`, `ref+2d@10:00`. A real day, such as a launch or a holiday, stays a fixed date.
 - Every record carries its `id` and `isActive`. A provider adds nothing on a write: ids are given and `isActive` is data.
 - Write history, such as months of readings or rows, with a script and not by hand, then check it.
-- **Finish with `spnutils data dataset check`**; it writes each file back in its fixed form. Move the timeline with `spnutils data dataset update <code> --reference-date <date>`.
+- **Finish with `spnutils data dataset check`**; it writes each file back in its fixed form. Move the timeline with `spnutils data dataset update <code> --reference-date <date>`. A long text is a `RICH_TEXT` field held in the record's folder by reference, and a dataset of a known contract is made with `spnutils data dataset add <code> --known <dataset>`.
 - A test reads the records through a provider and treats `referenceDate` as now.
 
-These commands are Support 27.1.0's; against an earlier Support, write the data and say the check waits.
+These are the `data` group's commands; against a Support that lacks them, write the data and say the check waits.
 
 ## Command-in / state-out
 

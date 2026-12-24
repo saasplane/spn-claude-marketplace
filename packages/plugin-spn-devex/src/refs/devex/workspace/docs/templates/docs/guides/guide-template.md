@@ -74,7 +74,7 @@
     }
   ]
 } -->
-<!-- A GUIDE: one task, as stages of steps, in content/guides/pages/<category>/<guide>.md. You write this file;
+<!-- A GUIDE: one task, as stages of steps, as a `GUIDE_TASK` record of the guides items dataset, its text in the record's body file. You write that file;
      a guides site copies it word for word as a GUIDE page, and the site's page unit draws its head from
      the block below (the title, the For line from `readers`, the outcome, the level and the minutes).
      Keep only the stages the task has. A step numbers itself, so never type a number.

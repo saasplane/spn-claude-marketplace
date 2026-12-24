@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md",
-      "seen": "a6284541"
+      "seen": "645a5564"
     }
   ]
 }
@@ -236,7 +236,7 @@ So one language can serve many apps that each wear their own colours.
 
 ## The language file and its dataset — 🔮
 
-A language is one spec file, `docs/specs/surface/languages/<name>/spdl.json`, holding its choices and nothing else (`RULE.SUPPORT.SURFACE.628` · MUST · skill:spn-surface/language). It holds no `types.json`, no `samples.json`, no `data/` and no `assets/`: its records are a dataset beside the repository's sites, and its samples are pages of the repository's Surface site. The older path `content/surface/<name>/` is read for one release, with a warning that names the new path.
+A language is one spec file, `docs/specs/surface/languages/<name>/spdl.json`, holding its choices and nothing else (`RULE.SUPPORT.SURFACE.628` · MUST · skill:spn-surface/language). It holds no `types.json`, no `samples.json`, no `data/` and no `assets/`: its records are a dataset beside the repository's sites, and its samples are pages of the repository's Surface site.
 
 **A dataset sits beside the language, and a Surface site reads it through `dataset:` links.** A language reads none of it. The dataset's states, its seam and its folder form are the Data refs of the spn-apps plugin (`support/data/datasets.md`), and this plugin restates none of them:
 

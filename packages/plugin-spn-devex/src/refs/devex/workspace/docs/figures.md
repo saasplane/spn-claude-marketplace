@@ -4,7 +4,7 @@
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
       "section": "The figures — what sits inside a block, and the closed set of them",
-      "seen": "2e4ea664"
+      "seen": "fb7f61b5"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
@@ -220,7 +220,7 @@ label: a sequence shows who says **what** to whom.
 
 A skeleton is drawn for **one level: the app, a layout with its body, navigation and content, the page level, a container, a widget or a card, or a component**. It shows where that level's primary sub-components are placed, each with its own component's name, and sample values fill the rest. It draws a surface's views only, never a system, the path of a flow or a data shape (`system`, `flowchart` and `entities` draw those). Each page of a flow is a skeleton of its own, and a flow file puts them in order. It may show an arrangement no block has yet, so a tag names a place in
 plain words, or by a block's prop where the block exists. Draw one wherever a reader must picture an
-arrangement, in a construct page or an overview: a layout's types and named places, a container's parts, each widget, a showcase section, and the few components that frame others: the table, the form, the dialog. Never one for every component. A hand-written page (an approach page, a
+arrangement, in a construct page or an overview: a layout's types and named places, a container's parts, each widget, a showcase section, and the few components that frame others: the table, the form, the dialog. Never one for every component. A figure that belongs to a dataset is an asset of that dataset, listed in its `assets.json` and named by its asset id. A hand-written page (an approach page, a
 preview) takes the same drawing from `docs figure draw <spec.json>`.
 
 Each sub-component stands where it stands on the screen: the start or the end of its row, the top or the foot of its column; a part that takes the room left takes it in the drawing too.

@@ -33,7 +33,7 @@
 } -->
 <!-- AN OVERVIEW PAGE: one reading path, a domain's or a journey's, in reading order, at its category's
      address. One overview to a category folder. Read this outline, collect, then write
-     content/<code>/pages/<category>/overview.md, a TOPIC page; gen builds it as the category's OVERVIEW.
+     the domain's `README.md` in `docs/`; gen builds it as the category's OVERVIEW.
      Placeholders: {{BENEFIT}} the area's benefit line · {{WHAT}} the area's what line · {{TOPIC}} one
      construct of the path, in reading order. -->
 # Overview page
@@ -61,7 +61,7 @@
 | `docs/02-constructs/<domain>/README.md` | the domain's face, its overview |
 | `docs/02-constructs/<domain>/NN-<topic>.md`, each in order | what each construct is, in one or two sentences |
 | `CONCEPT.md`, the domain's section | the benefit line, the what line and how to read it |
-| `content/<code>/pages/<category>/` | each construct's page, for the links |
+| the domain's construct pages in `docs/` | each construct's page, for the links |
 
 ## Body
 

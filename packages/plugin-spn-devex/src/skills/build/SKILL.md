@@ -21,7 +21,7 @@ description: The contract-first build loop and the repository standard it is bui
 
 **Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
 
-**When the work writes or refreshes a docs site's pages, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** It holds the six site types, the page kinds and blocks each takes, `repo artifacts add`, `gen` and `check`, and how a page that restates a doc is kept current. A page of any kind starts from its template: the Pick table of [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names it.
+**When the work writes or refreshes a docs site's pages, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** It holds the site types and the page types each takes, `data site add`, `data site page add`, `artifacts gen` and `artifacts check`, and how a page that restates a doc is kept current. A page of any kind starts from its template: the Pick table of [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names it.
 
 **Write the contract before the code implementing it.** Not as ceremony: the contract is what generates the validators, the specification, the client, and the tool definitions, so writing it first is what makes those derivations possible at all. Code written before its contract has to be retrofitted into one, and the retrofit is where shapes go wrong.
 
@@ -273,7 +273,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **Each site type states the contract its items take, and `CUSTOM` builds every page from content blocks** (`RULE.DEVEX.WORKSPACE.723` · MUST · skill:spn-devex/build)
 - **A type's SEARCH page names the record types and fields it searches, and a result has one shape whether the search is static or live** (`RULE.DEVEX.WORKSPACE.724` · MUST · skill:spn-devex/build)
 - **An artifact site is a dataset of the site contract, and nothing in it copies another record** (`RULE.DEVEX.WORKSPACE.725` · MUST · skill:spn-devex/build)
-- **A site is drawn live by `DSArtifactSite`, and `artifacts publish` writes the site's keys as a run-time file and renders each page's HTML for search engines and link previews** (`RULE.DEVEX.WORKSPACE.726` · MUST · skill:spn-devex/build)
+- **A site is drawn live by `DSArtifactSite`, and `artifacts publish` writes the site's keys as the run-time file `spn.artifact.env.json` beside its pages and renders each page's HTML for search engines and link previews** (`RULE.DEVEX.WORKSPACE.726` · MUST · skill:spn-devex/build)
 - **An app never reads a built site's pages** (`RULE.DEVEX.WORKSPACE.727` · MUST · skill:spn-devex/build)
 - **An area is drawn by the site type from records, by `DSArtifactSite`, and it is never stored in a dataset or a bundle** (`RULE.DEVEX.WORKSPACE.728` · MUST · skill:spn-devex/build)
 - **Each site has one purpose, and the repository's kind decides what it covers** (`RULE.DEVEX.WORKSPACE.730` · MUST · skill:spn-devex/build)

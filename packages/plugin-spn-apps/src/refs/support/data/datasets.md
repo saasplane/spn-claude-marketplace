@@ -3,11 +3,11 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/02-data/04-datasets.md",
-      "seen": "05a426fc"
+      "seen": "5d4df9e9"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/02-data/04-datasets/",
-      "seen": "6594ffc4"
+      "seen": "3c6021c9"
     }
   ]
 }
@@ -52,7 +52,7 @@ A definition's **schema is always its fields and it names nothing outside its da
 
 ## Known datasets, and a command's output
 
-**A known dataset has a folder of record States named `{Owner}DST{Dataset}{Record}` with record-type codes `{DATASET}_{RECORD}`, one typed reader each, and is made with `spnutils data dataset add <code> --known <dataset>`; the known datasets are organization, product, workspace and insights** (`RULE.SUPPORT.APPS.348` · MUST · skill:spn-apps/implement). The States sit in `states/saasplane/datasets/<dataset>/` of `support-contract-ts` (a partner's own in `datasets/<dataset>/` of its contract package, with its own prefix in place of `SPDST`), such as `SPDSTInsightsReportRun` with the code `INSIGHTS_REPORT_RUN`. A site, a check or a refresh reads a known dataset by its typed reader, which reads through the dataset provider and casts each record to its State, and never by opening a file. `dataset add --known` is the book's command; Support 27.2.0 does not carry it yet, so a known dataset is made with `data dataset add` and its definitions until it does.
+**A known dataset has a folder of record States named `{Owner}DST{Dataset}{Record}` with record-type codes `{DATASET}_{RECORD}`, one typed reader each, and is made with `spnutils data dataset add <code> --known <dataset>`; the known datasets are ten: organization, workspace, insights, workstreams, site, help, guide, changelog, blog and custom** (`RULE.SUPPORT.APPS.348` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.353` · MUST · skill:spn-apps/implement). The folder's name is the contract's, so `data dataset add <code> --known help` makes a dataset of exactly the record types of that folder; a known record type is closed, and a partner's extra data is its own record type, linked by id. The States sit in `states/saasplane/datasets/<dataset>/` of `support-contract-ts` (a partner's own in `datasets/<dataset>/` of its contract package, with its own prefix in place of `SPDST`), such as `SPDSTInsightsReportRun` with the code `INSIGHTS_REPORT_RUN`. A site, a check or a refresh reads a known dataset by its typed reader, which reads through the dataset provider and casts each record to its State, and never by opening a file.
 
 **A command's output, such as `SPAppsTestRun` or `SPDevExReportRun`, stays a raw contract apart from the dataset record that holds a reading of it, and the insights dataset composes the raw contract** (`RULE.SUPPORT.APPS.349` · MUST · skill:spn-apps/implement). The command can change its output without the dataset's readers noticing. A data section, which a page kind of an Insights site lists, asks the typed reader for the records it draws.
 
@@ -101,11 +101,15 @@ A dataset carries the date its timeline is written against, `referenceDate` (nul
 
 A test reads sample records only through a provider, never by importing a record file, and **treats the dataset's `referenceDate` as now**, so relative dates and screenshots are the same on every run. A dataset a test reads always sets `referenceDate`.
 
-## Sites read; content sites keep pages
+## Sites are datasets; a long text is a file
 
-The artifact viewer reads every bundle only through `SPDatasetProviderFetch`, by dataset links. **A site lists one or more datasets in `site.json`**, and the first is its default. A Surface site's live screens call the generated client and the web seam answers it from the datasets, marks what the dataset lacks and never invents it. A login is an `SPArtifactSiteLogin` in the site's own `logins.data.json`, holding permission codes in the open; keep one least-privileged login (`RULE.SUPPORT.APPS.325` · MUST · skill:spn-apps/implement).
+**A dataset, a site type, an artifact site and its build are four constructs, each with its own contract and door** (`RULE.SUPPORT.APPS.350` · MUST · skill:spn-apps/implement). A dataset names no site, and a site type names no store.
 
-**Content sites (help, blog, guides, changelog) keep pages and their own lists; they are not datasets.** A post, a step or a release is a page under `content/<site>/pages/`, and a site's authors, categories and tags are artifact lists in `content/<site>/data/<name>.data.json`. Do not move a content site's pages or lists into a dataset. A site's own records may live in `content/<site>/datasets/<code>/`, read only by the site through `dataset:./<code>/…`; when others need one it moves to `data/`.
+A site is a dataset of the site contract, in `data/sites/<code>/`; every other dataset is in `data/datasets/<code>/`, and a site and a dataset never share a code in one repository. The artifact viewer reads every bundle only through `SPDatasetProviderFetch`, by dataset links. A site's settings name the datasets its slots read. A Surface site's live screens call the generated client and the web seam answers it from the datasets, marks what the dataset lacks and never invents it. A login is an `SPArtifactSiteLogin` record of the site's own dataset, holding permission codes in the open; keep one least-privileged login (`RULE.SUPPORT.APPS.325` · MUST · skill:spn-apps/implement).
+
+**A long text is a RICH_TEXT field that a record on disk holds by reference, and the seam gives it inline** (`RULE.SUPPORT.APPS.351` · MUST · skill:spn-apps/implement). In git the row carries `"file:body.md"`, or `null` for no text, and the file sits in the record's folder, named by the field's code. The check refuses a reference with no file and a file no reference names, and it never rewrites a body. A post, a step, a release or a help article is one record and its `body.md`, never a page file apart from the data.
+
+**A definition's layout is ARRAY, PER_RECORD or LOG, and text files sit in the record's folder whatever it is** (`RULE.SUPPORT.APPS.352` · MUST · skill:spn-apps/implement). A record type that two branches change at once takes PER_RECORD, one that only grows takes LOG, and a short stable list stays ARRAY. A reader through the seam sees no difference. A record file is named for its record type's code in lowercase with dashes (`RULE.SUPPORT.APPS.324` · MUST · skill:spn-apps/implement), never for a plural.
 
 Which definition answers a module's routes is decided by code: a definition holding records shaped as a module's State takes that record type's code, and a site whose datasets define one code twice is refused. Support's OpenAPI generator writes `x-spn-record-type` on each operation, and a handler carries **no capability list**: registering a handler makes a type served and searchable.
 
@@ -115,21 +119,22 @@ An organization's custom types live in Platform's REC, its own service in its ow
 
 ## The agent's commands
 
-The agent works on datasets through `spnutils data` (`dataset`, `definition`, `field`, `record`, `asset`), which runs on `SPDatasetProviderFile`, the seam the sites read, so a command never writes what a site cannot read. These are the names `spnutils data` ships; the group was `repo dataset` before.
+The agent works on datasets through `spnutils data`, which runs on the dataset seam the sites read, so a command never writes what a site cannot read. `repo` never holds content (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). Every `data` and `artifacts` command takes `--store <name>`: `local`, the default, is this checkout's `data/`, and any other is a store the estate declares for an environment (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build).
 
 | Command | Does |
 | --- | --- |
-| `data dataset list`, `show <code>` | lists the datasets, or shows one dataset's details |
-| `data dataset add`, `update`, `activate`, `deactivate <code>` | writes a dataset; `update <code> --reference-date <date>` moves a timeline |
-| `data definition add <dataset> <code> [--from-state <State>]` | adds a definition; with a State, its fields are written once from it |
+| `data dataset list`, `show <dataset>` | lists the datasets, or shows one dataset's details |
+| `data dataset add <code> [--known <dataset>]`, `update`, `activate`, `deactivate <dataset>` | writes a dataset; `--known` makes the record types of a known dataset's folder of States; `update` changes its name, description, reference date or `privateOnly` |
+| `data definition add <dataset> <definition> [--from-state <State>]` | adds a definition; with a State, its fields are written once from it |
 | `data definition update`, `activate`, `deactivate` | a definition's name, description and line view |
-| `data field add`, `update`, `activate`, `deactivate` | a definition's fields (`--group` names the field's `groupName`), never a field's type |
-| `data record search`, `get`, `add`, `update`, `activate`, `deactivate` | records, typed by their definition and written in the fixed form; a command writes real values and needs the id, and a relative date is written by editing the file, then `data dataset check` |
-| `data record append <dataset> <type> --file <json|jsonl>` | adds records to a LOG record type, a part file for each value of its `partitionBy`; an id already held is refused and nothing is written on a refusal |
-| `data asset list`, `add`, `update`, `activate`, `deactivate` | assets and their sources; `add` takes `--id` or defaults it from the file name before the provider is called; `update` changes the path, source, licence and caption and never the id |
-| `data dataset check [<code>]` | everything the seam refuses, hand edits too, writing each file back in its fixed form |
+| `data field add <dataset> <definition> <field> [--group <name>]`, `update`, `activate`, `deactivate` | a definition's fields, never a field's type |
+| `data record search <dataset> <definition> [--all]`, `get <dataset> <definition> <id>`, `add`, `update`, `activate`, `deactivate` | records, typed by their definition and written in the fixed form; a command writes real values and needs the id, and a relative date is written by editing the file, then `data dataset check` |
+| `data record append <dataset> <record-type> --file <json\|jsonl>` | adds records to a LOG record type, a part file for each value of its `partitionBy`; an id already held is refused and nothing is written on a refusal |
+| `data asset list <dataset>`, `add <dataset> [--id <id>]`, `update <dataset> <id>`, `activate`, `deactivate` | assets and their sources; an asset's id never changes |
+| `data dataset check [<dataset>]` | everything the seam refuses, hand edits too, writing each file back in its fixed form |
+| `data site list`, `add <code> --type <site type>`, `page add <site> --kind <page type>`, `check [site]` | a site is a dataset of the site contract; the record and asset commands work on a site as on any dataset |
 
-A definition or a field changes by command, because definitions, codes and links must stay consistent. Records change either way: a command for a few, a hand edit or a script for many. **Finish every hand edit and every script with `data dataset check`.**
+A definition or a field changes by command, because definitions, codes and links must stay consistent. Records change either way: a command for a few, a hand edit or a script for many. A dataset with a single writer, such as the workstreams dataset or the Insights readings, takes its writer's command only. A figure a dataset draws is an asset of that dataset, listed in `assets.json` and named by its asset id. **Finish every hand edit and every script with `data dataset check`.** The workstreams dataset and the Insights readings take only their commands, and the check refuses a hand edit of them (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build).
 
 ## Boundary
 

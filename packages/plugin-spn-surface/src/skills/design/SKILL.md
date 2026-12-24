@@ -11,11 +11,11 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "c31f4e55"
+      "seen": "9fcbeb4a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
-      "seen": "cee8a578"
+      "seen": "4a808267"
     }
   ]
 }
@@ -76,12 +76,12 @@ The same list is built one way for a trained team that works in it all day, and 
 - **Write the kind as the first row of the facts table, and the flow as the second**, each with where you read it (the facts are below, in step 2). The developer then corrects a kind, and not a layout.
 - **Carry the kind into every decision below.** It changes only what the app already sets and the lines its patterns carry (`RULE.SUPPORT.SURFACE.334` · MUST · skill:spn-surface/design): the layout's job in step 1, the density, which of two fitting patterns is chosen in step 2, how much an entry asks at once in step 4, the words of a failure and of an empty state, and what a phone must finish. Read each from the table in `standards-core.md`, and never build a second version of a page or a unit of the kind's own.
 
-## An app is designed whole, and reviewed on its Surface content site
+## An app is designed whole, and reviewed on its Surface site
 
 **An app is designed whole before any of its pages is built** (`RULE.SUPPORT.PRODUCT.040` · MUST · skill:spn-product/shape): its menus, the page each entry opens, and the links it answers. A page drawn alone fits its own screen and no menu, so draw the app's menus (levels, groups, entries), the page each entry opens, and the record and verb of each link it answers (`APP_LINKS`) together, and then the page this ask names.
 
 - **A screen names a page key**, such as `IAM_WEB_PAGES.PRINCIPAL_LIST`, the one name a journey step, a module's pages and an app's screens share (`RULE.SUPPORT.PRODUCT.041` · MUST · skill:spn-product/shape). A page that no menu entry, no entry's page and no link reaches is named as a gap, and so is an entry whose page does not exist.
-- **The team reviews the design on the app's Surface content site, before the build and after it** (`RULE.DEVEX.WORKSPACE.653` · MUST · skill:spn-surface/design). The repository's Surface site groups its pages by the layer of the surface they show, and the owner comes second: **Pages** by app, then **Containers**, **Widgets** and **Components** by module (or by an app that owns units of its own), then **Language**, in three sidebar levels at most. An app's group in Pages holds **Overview** (what the app is, its menus as a map, what each email or notification opens), **Flows** (each journey the app serves, each step naming a page key) and its screens (one for each page the app uses, a menu entry or a page an entry opens). Only the base site groups its pages by the catalogue's categories.
+- **The team reviews the design on the app's Surface site, before the build and after it** (`RULE.DEVEX.WORKSPACE.653` · MUST · skill:spn-surface/design). The repository's Surface site groups its pages by the layer of the surface they show, and the owner comes second: **Pages** by app, then **Containers**, **Widgets** and **Components** by module (or by an app that owns units of its own), then **Language**, in three sidebar levels at most. An app's group in Pages holds **Overview** (what the app is, its menus as a map, what each email or notification opens), **Flows** (each journey the app serves, each step naming a page key) and its screens (one for each page the app uses, a menu entry or a page an entry opens). Only the base site groups its pages by the catalogue's categories.
 - **A screen is drawn from the page kind's standard layout** (the catalogue's tree for the kind), filled with the dataset's records of the page's record codes, in the app's own frame, theme and words. It carries no built or planned mark, because build status belongs to the coverage report. A module page appears in every app that uses it, and identity's screens split into Before sign-in and After sign-in.
 - **The records a screen is filled with are a dataset written as a timeline** (`refs/support/data/datasets.md`, spn-apps). Set the dataset's `referenceDate`; write each story date as a `ref` stamp (`ref-24d`, `ref+2d@10:00`) and keep a real day fixed; write history, such as months of readings or rows, with a script; give every record its `id` and `isActive`; and finish with `spnutils data dataset check`. A screen that asks for what the dataset cannot answer adds a record or a definition to it, and a timeline moves with `spnutils data dataset update <code> --reference-date <date>`. A partner's dataset is drafted from the partner's own domain, never from another brand's records.
 - **The site's pages are written from the templates home, group, flow and page** (`refs/devex/workspace/docs/templates/artifacts/surface/` in spn-devex). A screen page is a surface page that names the page key and the app; its kind, records and frame come from the app's symbol file (`APP_MOUNTS`, `prepareAppPages`, `prepareAppNav` and `APP_LINKS` as written) and the module's `PAGE` entry, so nothing is copied.
@@ -446,7 +446,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **The guides site and the changelog site each open on a landing page, never on their first page** (`RULE.DEVEX.WORKSPACE.660` · MUST · skill:spn-surface/design)
 - **A screen is drawn, never described** (`RULE.DEVEX.WORKSPACE.661` · MUST · skill:spn-surface/design)
 - **A record unit in a screen is picked by lookup, and a unit's own page names the unit** (`RULE.DEVEX.WORKSPACE.662` · MUST · skill:spn-surface/design)
-- **A page's readers stand at the top of its side column, in a *Who it's for* widget** (`RULE.DEVEX.WORKSPACE.663` · MUST · skill:spn-surface/design)
+- **A page's readers are its `For` fact, and no widget of their own** (`RULE.DEVEX.WORKSPACE.663` · MUST · skill:spn-surface/design)
 - **A home's hero stands on the design language's backdrop, and takes a picture beside its words where the home's file names one** (`RULE.DEVEX.WORKSPACE.664` · MUST · skill:spn-surface/design)
 - **A top bar groups its entries into dropdowns and never folds them under a More menu** (`RULE.DEVEX.WORKSPACE.665` · MUST · skill:spn-surface/design)
 - **A changelog item carries its code names and its links as parts and never as raw Markdown** (`RULE.DEVEX.WORKSPACE.666` · MUST · skill:spn-surface/design)
@@ -468,6 +468,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **On every site kind the FOR line is a facts grid under the description, its readers drawn as tags; on the Workstreams, Insights and Surface sites every set-valued name in a facts grid is a tag too** (`RULE.DEVEX.WORKSPACE.707` · MUST · skill:spn-surface/design)
 - **The Workstreams, Insights and Surface sites print by one set of rules** (`RULE.DEVEX.WORKSPACE.708` · MUST · skill:spn-surface/design)
 - **A site's tool `SITES`, beside `SEARCH` and `THEME`, opens a switcher drawn at build** (`RULE.DEVEX.WORKSPACE.729` · MUST · skill:spn-surface/design)
+- **A page only places units, and every section it draws is a container of the Artifact pack named for its layer and what it draws** (`RULE.DEVEX.WORKSPACE.735` · MUST · skill:spn-surface/design)
 - **A panel holds one or more content parts. It can hold one header and one footer** (`RULE.SUPPORT.APPS.147` · MUST · skill:spn-surface/design)
 - **The card stays a separate block beside the panel** (`RULE.SUPPORT.APPS.148` · MUST · skill:spn-surface/design)
 - **A frame is drawn once on any part of a page** (`RULE.SUPPORT.APPS.149` · MUST · skill:spn-surface/design)

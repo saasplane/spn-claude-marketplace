@@ -39,4 +39,4 @@ It is not a place a rule is authored: a rule true of every repository belongs to
 
 ## Guides — how to use it
 
-[Install the plugins](../../content/guides/pages/set-up/01-install-the-plugins.md) puts the set into a workspace and proves it, and [Run the Suites](../../content/guides/pages/prove/02-run-the-hooks-tests.md) runs the suites that prove the plugins.
+[Install the plugins](../../data/datasets/foundation-guides/records/guide-task/01-install-the-plugins/body.md) puts the set into a workspace and proves it, and [Run the Suites](../../data/datasets/foundation-guides/records/guide-task/02-run-the-hooks-tests/body.md) runs the suites that prove the plugins.

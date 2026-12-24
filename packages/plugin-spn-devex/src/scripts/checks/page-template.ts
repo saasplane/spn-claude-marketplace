@@ -28,7 +28,7 @@ export function checkPageTemplate(payload: Payload): Verdict {
   if (text === null) return null;
   const found = pageTemplateFindings(path, text);
   if (!found.length) return null;
-  return { note: `This page departs from its template (start one with \`spnutils repo artifacts add <site> --page <path> --kind <KIND>\`):\n${found.map(([sev, msg]) => `  - [${sev}] ${msg}`).join("\n")}` };
+  return { note: `This page departs from its template (start a record's page with \`spnutils data record add <dataset> <record type>\`, or a site's with \`spnutils data site page add <site> --kind <page type>\`):\n${found.map(([sev, msg]) => `  - [${sev}] ${msg}`).join("\n")}` };
 }
 
 if (runAlone("page-template.ts")) {

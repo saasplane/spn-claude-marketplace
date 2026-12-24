@@ -3,7 +3,7 @@
   "docs": [
     {
       "path": "spn-foundation/docs/02-constructs/02-support/01-product/05-journeys.md",
-      "seen": "763c0a4d"
+      "seen": "16957cd3"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/02-support/01-product/05-journeys/",
@@ -38,7 +38,7 @@ Write or check a journey. A domain knows its own records; it does not know the w
 
 A journey is written on the face of `03-behaviors/` in the workspace repository, and each of its steps links the promise it reaches. A journey crosses domains, so no one domain's folder is its home. The face is where the domains meet, and a step that links its promise can be followed from the story to the row.
 
-**Each step also names the page key it lands on**, such as `IAM_WEB_PAGES.PRINCIPAL_LIST` (`RULE.SUPPORT.PRODUCT.041` · MUST · skill:spn-product/shape). The key ties a journey to the screens of the app's Surface content site, and a page that no step names is a page nobody walks to.
+**Each step also names the page key it lands on**, such as `IAM_WEB_PAGES.PRINCIPAL_LIST` (`RULE.SUPPORT.PRODUCT.041` · MUST · skill:spn-product/shape). The key ties a journey to the screens of the app's Surface site, and a page that no step names is a page nobody walks to.
 
 ## Where it stops
 

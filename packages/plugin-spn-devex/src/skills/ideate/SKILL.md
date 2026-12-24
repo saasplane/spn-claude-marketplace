@@ -11,7 +11,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
     },
     {
       "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "c31f4e55"
+      "seen": "9fcbeb4a"
     },
     {
       "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
@@ -284,6 +284,10 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **Group the finds by what you would review and release together, then ask once.** When the grouping is clear, propose the arcs on the ideate preview with `--proposes`. A handover written before then names the finds and the arcs they might become, and never tells the next window to open an arc for each find.
 
 - **A decision the developer gives becomes a row, a sheet entry or a preview section on the arc it moves, in the reply that agrees it** (`RULE.DEVEX.WORKSPACE.544` · MUST · skill:spn-devex/ideate). And **an edit to a sample first checks it against the current standard for its kind, and a standard that lands under it puts a row on the arc to re-cut it** (`RULE.DEVEX.WORKSPACE.546` · MUST · skill:spn-devex/ideate).
+
+## A new shape is drawn whole before a build arc opens
+
+**Before a build arc opens on a new shape, draw the model whole** (`RULE.DEVEX.FUNCTION.128` · MUST · skill:spn-devex/ideate): its constructs, its boundaries, its domains, what each owns and how they compose, and **walk every reader through it on paper**, such as a partner's first days with a dataset, a site and a build. A shape built piece by piece is judged piece by piece, and the seam between two pieces is where it breaks; the whole model, with each reader walked through it, shows a missing owner or a construct that two chapters both claim before any contract or code is written. A model of many layers is shown as a figure.
 
 ## The rules this step holds
 
