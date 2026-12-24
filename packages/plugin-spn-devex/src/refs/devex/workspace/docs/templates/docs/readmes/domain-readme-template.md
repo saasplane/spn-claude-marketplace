@@ -1,36 +1,21 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md § A domain README is the overview
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md § A domain README is the overview · 05-pages.md § The masthead, and the opening
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
-    "SEAT_DOMAIN_README"
+  "pages": [
+    "DOCS_CATEGORY"
   ],
+  "type": "DOMAIN",
   "head": null,
   "rail": false,
   "sections": [
     {
-      "heading": null,
+      "heading": "Overview",
       "required": true,
-      "note": "The head, the For line, then the intro and the promise: what the domain is for and what the reader can do once the path is read.",
+      "note": "The intro and the promise: what the domain is for, in the reader's words, and what the reader can do once the path is read. Nothing stands before it.",
       "depth": {
         "lines": 3
-      }
-    },
-    {
-      "heading": "Who this is for",
-      "required": false,
-      "note": "The people it serves, and the decisions they can take after it.",
-      "depth": {
-        "lines": 2
-      }
-    },
-    {
-      "heading": "If this is your first session",
-      "required": false,
-      "note": "What to know before, or the one thing to unlearn.",
-      "depth": {
-        "lines": 1
       }
     },
     {
@@ -49,9 +34,9 @@
       },
       "heading": {
         "pattern": null,
-        "from": "chapter, or a reading path holding chapters"
+        "from": "chapter, or a reading path holding chapters: its name alone, at most three words"
       },
-      "note": "A short account of what the chapter says, then a Helps you decide line for what the reader settles there, then the link.",
+      "note": "A lead sentence, one paragraph on what the chapter decides and why, one figure where the chapter has a model or a flow, then a Helps you decide line and the link.",
       "divide": {
         "one": "one chapter, or a reading path holding chapters",
         "split": "when it holds two things a reader looks up separately",
@@ -60,22 +45,7 @@
       },
       "depth": {
         "lines": 2
-      },
-      "subsections": [
-        {
-          "repeat": {
-            "min": 0,
-            "max": null
-          },
-          "heading": {
-            "pattern": null,
-            "from": "one chapter or topic of the group, linked"
-          },
-          "depth": {
-            "lines": 2
-          }
-        }
-      ]
+      }
     },
     {
       "heading": "Shared rules",
@@ -88,24 +58,31 @@
     }
   ],
   "exemplars": [
-    "docs/02-constructs/01-devex/05-workspace/README.md",
-    "docs/02-constructs/02-support/05-surface/README.md"
+    "docs/02-constructs/01-devex/05-workspace/README.md"
   ]
 } -->
-<!-- A DOMAIN README is the domain's overview: one hand-written section for each chapter, moved in the same arc as the chapter. It lives at docs/<seat>/<NN-domain>/README.md. -->
-# {{Domain}}
+<!-- A DOMAIN README is the domain's overview: one hand-written section for each chapter, moved in the same arc as the chapter. It lives at docs/<seat>/<NN-domain>/README.md. The head block above carries the title, description, summary and facts; the file opens on its first ##. -->
+<!-- COLLECT: read these before writing.
+     | Read | Gives |
+     | --- | --- |
+     | the folder's chapters, each in order | what each decides and why, for its section |
+     | the folder's README as it stands | the promise and the sections already written; move a sentence worth keeping, never delete it |
+     | CONCEPT.md, the section for this level | the benefit line and how to read it |
+-->
+<!-- spn:doc
+{
+  "id": "readme-{{domain}}",
+  "title": "{{Name}}",
+  "description": "{{One sentence under the title: what the domain is for.}}",
+  "summary": "{{One optional paragraph under the head facts: what it holds, why read on, how it is laid out.}}",
+  "status": "{{status}}",
+  "personaCodes": ["{{PERSONA_CODE}}"]
+}
+-->
 
-`For: {{Persona}}` · `Status: {{status}}`
+## Overview
 
 {{The intro and the promise: what the domain is for, and what you can do once you have read the path.}}
-
-## Who this is for
-
-{{The people it serves, and the decisions they can take after it.}}
-
-## If this is your first session
-
-{{What to know before, or the one thing to unlearn.}}
 
 ## Map
 
@@ -115,7 +92,15 @@
 
 ## {{Chapter}}
 
-{{A short account of what the chapter says.}} **Helps you decide:** {{what you settle there}}. [{{Chapter}}]({{link}})
+{{A lead sentence.}}
+
+{{One paragraph on what the chapter decides and why.}}
+
+```chain
+{{one figure, where the chapter has a model or a flow}}
+```
+
+**Helps you decide:** {{what you settle there}}. [{{Chapter}}]({{link}})
 
 ## Shared rules
 

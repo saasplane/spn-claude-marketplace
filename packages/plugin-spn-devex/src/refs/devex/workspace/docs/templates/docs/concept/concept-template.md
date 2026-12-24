@@ -1,26 +1,18 @@
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md § A domain README is the overview (CONCEPT.md is kept current the same way) · and skills/ideate § Outline
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md § What a concept is made of · 05-pages.md § The masthead, and the opening · and skills/ideate § Outline
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
-    "SEAT_CONCEPT"
+  "pages": [
+    "DOCS_CONCEPT"
   ],
   "head": null,
   "rail": false,
   "sections": [
     {
-      "heading": null,
-      "required": true,
-      "note": "The head: the punchline in bold, the statement, and the description, each one sentence.",
-      "depth": {
-        "lines": 3
-      }
-    },
-    {
       "heading": "Overview",
       "required": true,
-      "note": "What the node is and what it owns, in a short paragraph and a link to the Purpose pages.",
+      "note": "The one idea the rest unpacks: a lead sentence, a short paragraph on why it matters, and one link to the Purpose pages.",
       "depth": {
         "lines": 2
       }
@@ -28,7 +20,7 @@
     {
       "heading": "Problem",
       "required": true,
-      "note": "The gap this node closes, in the reader's words, and a link to where it is argued.",
+      "note": "What goes wrong without the node: a lead sentence, a short paragraph in the reader's words, and one link to where it is argued.",
       "depth": {
         "lines": 2
       }
@@ -36,7 +28,7 @@
     {
       "heading": "Vision",
       "required": true,
-      "note": "What is true once the gap is closed, in a sentence or two, and its link.",
+      "note": "What is true once the node is in use: a lead sentence, a short paragraph, and one link.",
       "depth": {
         "lines": 2
       }
@@ -44,7 +36,7 @@
     {
       "heading": "The Way",
       "required": true,
-      "note": "How the node works the SaaS Plane Way, and the link to the book's page.",
+      "note": "How it is done, in the order a reader meets the steps: a lead sentence, a short paragraph, at most one figure, and the link to the book's page.",
       "depth": {
         "lines": 2
       }
@@ -52,7 +44,7 @@
     {
       "heading": "Approach",
       "required": true,
-      "note": "What it does and what it refuses, as a short list.",
+      "note": "What it owns and what it refuses, as one short list, and its place in the chain: a lead sentence, a short paragraph, the list, and one link.",
       "depth": {
         "items": 3,
         "block": "list"
@@ -61,7 +53,7 @@
     {
       "heading": "People",
       "required": true,
-      "note": "Who consumes it and who it is not for, in a sentence and a link.",
+      "note": "Who it serves: a lead sentence, a short paragraph, and one link to the People page.",
       "depth": {
         "lines": 2
       }
@@ -69,7 +61,7 @@
     {
       "heading": "Goals",
       "required": true,
-      "note": "The measures of success, each one line, with a link to where each is measured.",
+      "note": "What it is measured by: a lead sentence, a short paragraph, at most one small table, and one link to where each is measured.",
       "depth": {
         "lines": 2
       }
@@ -77,7 +69,7 @@
     {
       "heading": "Domains",
       "required": true,
-      "note": "What the node divides into, one row for each domain with its one line and its link, as a table or a cards block. Where the node divides into areas, each area is a ### section with its sentence and its cards.",
+      "note": "What the node holds: a lead sentence, one map of the domains, and one card for each domain with its one line and its link. Where the node divides into areas, each area is a ### section with its sentence and its cards.",
       "depth": {
         "lines": 3
       },
@@ -91,6 +83,12 @@
             "pattern": null,
             "from": "one area, when the node divides into areas"
           },
+          "divide": {
+            "one": "one area of the node",
+            "split": "when it holds two things a reader looks up separately",
+            "merge": "an area of one sentence joins its neighbour",
+            "order": "the order the reader works"
+          },
           "depth": {
             "lines": 2,
             "block": "cards"
@@ -101,7 +99,7 @@
     {
       "heading": "Start here",
       "required": true,
-      "note": "The two or three pages to read first, as links.",
+      "note": "Where to read next, by reading path: the two or three pages to read first, as links.",
       "depth": {
         "lines": 1
       }
@@ -109,12 +107,12 @@
     {
       "free": true,
       "min": 0,
-      "note": "The shipping sections the node owes, and a closing section.",
+      "note": "The shipping block the node owes (Release, What it publishes to an agent, Conformance, Known deviations, Sample), then one closing section kept whole (Carried forward, Declared gaps or Open).",
       "divide": {
-        "one": "one thing the page needs",
+        "one": "one thing the node ships, or its unfinished business",
         "split": "when it holds two",
         "merge": "a section of one sentence joins its neighbour",
-        "order": "after the sections the template fixes"
+        "order": "after Start here: the shipping block, then the closing section"
       }
     }
   ],
@@ -123,50 +121,86 @@
     "CONCEPT.md (spn-claude-marketplace)"
   ]
 } -->
-<!-- CONCEPT.md: the node's concept, at the repository root. Each section is a glance: a lead sentence, at most one list, small table or figure, and one link to the pocket that holds the depth. Domains holds what the node's kind makes it hold (skills/ideate, Outline). -->
-# {{node}} — Concept
-
-**{{The punchline: what the reader gets, in one sentence.}}**
-
-{{The statement: what the node is.}}
-
-{{The description: what it owns, and where to read on.}}
+<!-- CONCEPT.md: the node's concept, at the repository root. It opens on its first ## after the head block: no # Title, no lead paragraph, no For or Status line. The head block carries the title (the punchline), the description (the statement, one sentence) and the summary (one paragraph: what the node holds, why to read on, how the page is laid out).
+     Each section is an overview: a lead sentence, a short paragraph or two on why it matters, at most one figure and one list or small table, and one link to the pocket that holds the depth. Domains holds what the node's kind makes it hold (skills/ideate, Outline). -->
+<!-- COLLECT: read these before writing.
+     | Read | Gives |
+     | --- | --- |
+     | the repository's docs/01-purpose/ pages | the Overview, Problem, Vision, People and Goals leads |
+     | the repository's docs/02-constructs/ domain READMEs | the Domains map and one card for each domain |
+     | the repository's release and conformance records | the shipping block |
+-->
+<!-- spn:doc
+{
+  "id": "concept",
+  "title": "{{The punchline: what the reader gets, in the words a reader would say.}}",
+  "description": "{{The statement: what the node is, in one sentence.}}",
+  "summary": "{{One paragraph: what the node holds, why to read on, how the page is laid out.}}",
+  "personaCodes": ["{{PERSONA_CODE}}"]
+}
+-->
 
 ## Overview
 
-{{What the node is and owns.}} Read [{{Purpose}}]({{link}}) for the whole story.
+{{A lead sentence: the one idea the rest unpacks.}}
+
+{{A short paragraph: why it matters.}} Read [{{Purpose}}]({{link}}).
 
 ## Problem
 
-{{The gap, in the reader's words.}} Read [{{Scope}}]({{link}}).
+{{A lead sentence: the gap, in the reader's words.}}
+
+{{A short paragraph on what goes wrong without the node.}} Read [{{Scope}}]({{link}}).
 
 ## Vision
 
-{{What is true once the gap is closed.}} Read [{{Holds}}]({{link}}).
+{{A lead sentence: what is true once the gap is closed.}}
+
+{{A short paragraph.}} Read [{{Holds}}]({{link}}).
 
 ## The Way
 
-This node works the SaaS Plane Way as the foundation states it, and does not narrow it. Read [The Way](https://foundation.saasplane.ai/purpose/how).
+{{A lead sentence: how the node works the SaaS Plane Way, in the order a reader meets the steps.}}
+
+{{A short paragraph, and at most one figure.}} Read [The Way](https://foundation.saasplane.ai/purpose/how).
 
 ## Approach
+
+{{A lead sentence: what the node owns and what it refuses, and its place in the chain.}}
 
 - {{What it does.}}
 - {{What it owns.}}
 - {{What it refuses.}}
 
+Read [{{Approach page}}]({{link}}).
+
 ## People
 
-{{Who consumes it.}} Read [People]({{link}}).
+{{A lead sentence: who consumes the node and who it is not for.}}
+
+{{A short paragraph.}} Read [People]({{link}}).
 
 ## Goals
 
-{{The measure of success.}} Read [{{Goals}}]({{link}}).
+{{A lead sentence: the measure of success.}}
+
+| Goal | Measured by |
+| --- | --- |
+| {{goal}} | {{measure}} |
+
+Read [{{Goals}}]({{link}}).
 
 ## Domains
 
-| Domain | What it holds | Where |
-| --- | --- | --- |
-| {{domain}} | {{one line}} | [{{seat}}]({{link}}) |
+{{A lead sentence: what the node divides into.}}
+
+```map
+{{one map of the domains}}
+```
+
+```cards
+{{Domain}} | {{its one line}} | {{link}}
+```
 
 ## Start here
 

@@ -12,8 +12,8 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
-  "kinds": [
-    "DOCS_COMPASS"
+  "pages": [
+    "DOCS_SEAT_COMPASS"
   ],
   "head": "TOPIC",
   "rail": false,
@@ -21,7 +21,7 @@
     {
       "heading": null,
       "required": true,
-      "note": "The page file holds its head and nothing else: the build writes every tab and every group from the estate's declarations, the repositories' sites and datasets and each app's sample accounts."
+      "note": "The page file holds its head and nothing else (no `# Title`, no section, no For or Status line): the build writes every tab and every group from the estate's declarations, the repositories' sites and datasets and each app's sample accounts."
     }
   ]
 }
