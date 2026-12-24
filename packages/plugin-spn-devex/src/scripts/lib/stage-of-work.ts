@@ -58,17 +58,22 @@ export function runsTests(found: Reading): boolean {
   return /\.(?:sh|zsh|bash)$/.test(found.script) && found.group === null && found.action === null;
 }
 
-/** `artifacts publish` delivers and `artifacts gen` builds (RULE.DEVEX.UTILS.546): the action names which. */
+/**
+ * The `spnutils` actions that deliver and that build, by group. `artifacts publish` delivers and `artifacts gen` builds
+ * (RULE.DEVEX.UTILS.546): the action names which. The groups are keys, as `DEFAULT_PROGRAMS` holds them.
+ */
+const SPNUTILS_DELIVERS: Record<string, readonly string[]> = { repo: ["promote"], apps: ["release"], infra: ["release"], artifacts: ["publish"] };
+const SPNUTILS_BUILDS: Record<string, readonly string[]> = { apps: ["build"], artifacts: ["gen"] };
+
+/** Whether `spnutils <group> <action>` is one of the actions a table names. */
+const spnutilsIn = (table: Record<string, readonly string[]>, group: string | null, action: string | null): boolean =>
+  group !== null && action !== null && Object.hasOwn(table, group) && table[group].includes(action);
 
 function deliversOf(found: Reading): boolean {
   const { script, group, action } = found;
   if (script === "git") return action === "push";
   if (script === "gh") return group === "pr" && (action === "create" || action === "merge");
-  if (script === "spnutils") {
-    if (group === "repo" && action === "promote") return true;
-    if ((group === "apps" || group === "infra") && action === "release") return true;
-    return group === "artifacts" && action === "publish";
-  }
+  if (script === "spnutils") return spnutilsIn(SPNUTILS_DELIVERS, group, action);
   return false;
 }
 
@@ -77,8 +82,7 @@ function buildsOf(found: Reading): boolean {
   if (script === "git") return action === "commit";
   if (script === "nx") return action === "build" || (action === "run" && /(?:^|[\s:])build(?:\s|$|:|=)/.test(args ?? "")) || (action === "run-many" && /(?:-t|--targets?)[= ]\S*\bbuild\b/.test(args ?? ""));
   if (script === "spnutils") {
-    if (group === "apps" && action === "build") return true;
-    if (group === "artifacts" && action === "gen") return true;
+    if (spnutilsIn(SPNUTILS_BUILDS, group, action)) return true;
     return /^(?:gen-|codegen)/.test(action ?? "") || /^(?:gen-|codegen)/.test(group ?? "");
   }
   return script === "codegen" || /^gen-/.test(script);
