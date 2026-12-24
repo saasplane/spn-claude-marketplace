@@ -1,12 +1,13 @@
-// `report refresh check|write [--repo]` — measures the repos of the workspace's products and appends the readings to the workspace's
-// insights dataset through `spnutils data record append`. Every case builds a workspace (a git repo whose `sprepo.json` is a WORKSPACE, a
-// product page with a `## Realized by` table, the organization's catalogue in data/datasets/sample-workspace/records/ and an empty
-// `sample-insights` dataset) and a sibling repo with a commit on `develop`, puts a stand-in `spnutils` first on the PATH (it records each call and
-// keeps the records it is given, as the dataset would hold them), and runs the real command through `cli.ts` from the workspace. It proves: the product
-// map is read from the page, the measure is taken at the default-branch head through a detached worktree that is removed, one report run for each
-// family and one refresh are appended, a prove run file with a stamp becomes one test run, a release tag one release (proved by a cold run at
-// its commit), `check` appends nothing, a second write appends only what is new, the command writes no file of the workspace itself and
-// refuses outside the workspace.
+// `report refresh check|write [--repo]` — measures the repos of the workspace's products, writes one JSONL batch of readings for each record type
+// of the workspace's insights dataset to a scratch folder and PRINTS the `spnutils data record append` commands that add them; it never starts
+// `spnutils`. Every case builds a workspace (a git repo whose `sprepo.json` is a WORKSPACE, a product page with a `## Realized by` table, the
+// organization's catalogue in data/datasets/sample-workspace/records/ and an empty `sample-insights` dataset) and a sibling repo with a commit on
+// `develop`, puts a trip wire named `spnutils` first on the PATH (it leaves a mark if anything runs it), and runs the real command through
+// `cli.ts` from the workspace. The agent's step is played by the test: it runs each printed command by reading the printed batch into the dataset
+// as the real command would. It proves: the product map is read from the page, the measure is taken at the default-branch head through a detached worktree
+// that is removed, one report run for each family and one refresh are batched, a prove run file with a stamp becomes one test run, a release tag one
+// release (proved by a cold run at its commit), `check` writes nothing, a second write has nothing new and says so, the batches sit outside every
+// repository, the command writes no file of the workspace itself and refuses outside the workspace.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, existsSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -26,24 +27,11 @@ const ok = (label, condition, detail = "") => {
   console.log(`  FAIL  ${label}${detail ? `\n        ${String(detail).slice(0, 700)}` : ""}`);
 };
 
-// The stand-in `spnutils`: `data record append <dataset> <TYPE> --file <f>` keeps the records of the file under records/<type>/stub.jsonl of the
-// dataset (refusing an id it holds, as the real one does) and logs the call; any other command is refused.
+// The trip wire: a `spnutils` first on the PATH that leaves a mark when anything runs it. The command must never start it.
 const BIN = mkdtempSync(join(tmpdir(), "refresh-bin-"));
 kept.push(BIN);
-writeFileSync(join(BIN, "spnutils"), `#!${process.execPath}
-const fs = require("node:fs"), path = require("node:path");
-const [group, noun, verb, dataset, type, flag, file] = process.argv.slice(2);
-if (group !== "data" || noun !== "record" || verb !== "append" || flag !== "--file") { console.error("stub: unexpected " + process.argv.slice(2).join(" ")); process.exit(2); }
-const records = [].concat(JSON.parse(fs.readFileSync(file, "utf8")));
-const folder = path.join(process.cwd(), "data", "datasets", dataset, "records", type.toLowerCase().replace(/_/g, "-"));
-const target = path.join(folder, "stub.jsonl");
-const held = fs.existsSync(target) ? fs.readFileSync(target, "utf8").split("\\n").filter(Boolean).map((line) => JSON.parse(line).id) : [];
-const clash = records.filter((one) => held.includes(one.id));
-if (clash.length) { console.error("already holds " + clash.map((one) => one.id).join(", ")); process.exit(1); }
-fs.mkdirSync(folder, { recursive: true });
-fs.appendFileSync(target, records.map((one) => JSON.stringify(one) + "\\n").join(""));
-fs.appendFileSync(process.env.SPN_STUB_LOG, JSON.stringify({ dataset, type, cwd: process.cwd(), count: records.length }) + "\\n");
-`, { mode: 0o755 });
+const WIRE = join(BIN, "tripped");
+writeFileSync(join(BIN, "spnutils"), `#!/bin/sh\necho "$@" >> "${WIRE}"\n`, { mode: 0o755 });
 const ENV = { ...process.env, TZ: "Asia/Kolkata", SPN_TELEMETRY: "off", PATH: `${BIN}${delimiter}${process.env.PATH}` };
 /** One run of a command through the entry from a folder, with its exit code and what it printed. */
 const commandIn = (cwd, ...args) => {
@@ -121,16 +109,28 @@ const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sampl
   GIT(workspace, "commit", "-q", "-m", "ws");
   const roots = {};
   for (const [name, files] of Object.entries(siblings)) roots[name] = checkout(parent, name, files);
-  const log = join(parent, "stub.log");
-  writeFileSync(log, "");
-  ENV.SPN_STUB_LOG = log;
-  return { parent, workspace, roots, log, run: (...args) => { ENV.SPN_STUB_LOG = log; return commandIn(workspace, "report", "refresh", ...args); } };
+  const applied = [];
+  const run = (...args) => commandIn(workspace, "report", "refresh", ...args);
+  // The agent's step: run `write`, then each printed command in order. The test plays the command: it reads the batch into the dataset.
+  const agent = (...args) => {
+    const out = run(...args);
+    for (const [, dataset, type, file] of out.out.matchAll(/^\s+spnutils data record append (\S+) (\S+) --file (\S+)$/gm)) {
+      const lines = readFileSync(file, "utf8").split("\n").filter(Boolean);
+      const target = join(workspace, "data", "datasets", dataset, "records", type.toLowerCase().replace(/_/g, "-"), "applied.jsonl");
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, (existsSync(target) ? readFileSync(target, "utf8") : "") + lines.join("\n") + "\n");
+      applied.push({ dataset, type, file, count: lines.length });
+    }
+    return { ...out, applied: [...applied] };
+  };
+  return { parent, workspace, roots, applied, run, agent };
 };
 const held = (workspace, type) => {
-  const file = join(workspace, "data", "datasets", "sample-insights", "records", type.toLowerCase().replace(/_/g, "-"), "stub.jsonl");
+  const file = join(workspace, "data", "datasets", "sample-insights", "records", type.toLowerCase().replace(/_/g, "-"), "applied.jsonl");
   return existsSync(file) ? readFileSync(file, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)) : [];
 };
-const calls = (w) => readFileSync(w.log, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line));
+const calls = (w) => w.applied;
+const tripped = () => existsSync(WIRE);
 const reportRun = (workspace, repo, family) => held(workspace, "INSIGHTS_REPORT_RUN").find((one) => one.repo === repo && one.reportType === family);
 const tree = (dir) => !existsSync(dir) ? [] : readdirSync(dir, { withFileTypes: true }).flatMap((one) => one.isDirectory() ? tree(join(dir, one.name)).map((rest) => `${one.name}/${rest}`) : [one.name]);
 const FAMILIES = ["PROGRESS", "SETUP", "CODE", "DOCS"];
@@ -158,10 +158,10 @@ console.log("=== report refresh — check prints the records and appends nothing
   const page = join(w.workspace, "docs/02-constructs/01-products/01-sample.md");
   const pageBefore = readFileSync(page, "utf8");
   const looked = w.run("check");
-  ok("[MKT.SCRIPTS.169] `check` exits 0 and says it would append, not that it did", looked.code === 0 && /^would append \d+ record\(s\) to the dataset sample-insights/.test(looked.out) && !/^appending /m.test(looked.out), looked.out);
+  ok("[MKT.SCRIPTS.169] `check` exits 0 and says it would write, not that it did", looked.code === 0 && /^would write \d+ new record\(s\) for the dataset sample-insights/.test(looked.out) && !/^wrote /m.test(looked.out), looked.out);
   ok("[MKT.SCRIPTS.169] `check` names the report runs and the refresh it would append", /INSIGHTS_REPORT_RUN: 4 \(spn-sample-ts-PROGRESS-/.test(looked.out) && /INSIGHTS_REFRESH: 1 /.test(looked.out), looked.out);
-  ok("[MKT.SCRIPTS.169] `check` appends nothing: no call of `spnutils`, no record held, and the product page keeps every byte",
-    calls(w).length === 0 && held(w.workspace, "INSIGHTS_REPORT_RUN").length === 0 && readFileSync(page, "utf8") === pageBefore);
+  ok("[MKT.SCRIPTS.169] `check` writes nothing: no batch, no command printed to run, no record held, and the product page keeps every byte",
+    !/batches written to/.test(looked.out) && !/--file \//.test(looked.out) && calls(w).length === 0 && held(w.workspace, "INSIGHTS_REPORT_RUN").length === 0 && readFileSync(page, "utf8") === pageBefore);
   ok("`check` leaves no detached worktree in the measured repo", worktreesOf(w.roots["spn-sample-ts"]).length === 1, worktreesOf(w.roots["spn-sample-ts"]).join(" | "));
 }
 
@@ -172,13 +172,13 @@ console.log("\n=== report refresh — write appends a report run for each family
   const w = world();
   const root = w.roots["spn-sample-ts"];
   const commit = GIT(root, "rev-parse", "HEAD");
-  const ran = w.run("write");
-  ok("[MKT.SCRIPTS.81] `write` exits 0 and says it appended", ran.code === 0 && /^appending \d+ record\(s\) to the dataset sample-insights/.test(ran.out) && /appended; the developer's commit/.test(ran.out), ran.out);
-  ok("[MKT.SCRIPTS.81] each record type is appended by one call of `spnutils data record append`, from the workspace and to the insights dataset",
+  const ran = w.agent("write");
+  ok("[MKT.SCRIPTS.81] `write` exits 0 and wrote the batches and printed the commands", ran.code === 0 && /^wrote the batches of \d+ new record\(s\) for the dataset sample-insights/m.test(ran.out) && /run, in this order, from the workspace:/.test(ran.out) && /then: spnutils data dataset check sample-insights/.test(ran.out), ran.out);
+  ok("[MKT.SCRIPTS.81] one printed `spnutils data record append` for each record type with something new, to the insights dataset, report runs first",
     JSON.stringify(calls(w).map((one) => one.type)) === JSON.stringify(["INSIGHTS_REPORT_RUN", "INSIGHTS_REFRESH"])
-      && calls(w).every((one) => one.dataset === "sample-insights" && realpathSync(one.cwd) === realpathSync(w.workspace)), JSON.stringify(calls(w)));
+      && calls(w).every((one) => one.dataset === "sample-insights" && one.count > 0), JSON.stringify(calls(w)));
   ok("[MKT.SCRIPTS.81] the command writes no file of its own: no `content/reports/`, and the dataset holds only the stand-in's records",
-    !existsSync(join(w.workspace, "content")) && tree(join(w.workspace, "data", "datasets", "sample-insights")).every((name) => name === "dataset.json" || name.endsWith("/stub.jsonl")), tree(w.workspace).join(" "));
+    !existsSync(join(w.workspace, "content")) && tree(join(w.workspace, "data", "datasets", "sample-insights")).every((name) => name === "dataset.json" || name.endsWith("/applied.jsonl")), tree(w.workspace).join(" "));
   const runs = held(w.workspace, "INSIGHTS_REPORT_RUN");
   ok("[MKT.SCRIPTS.81] one report run for each family: PROGRESS, SETUP, CODE and DOCS, and no other",
     JSON.stringify(runs.map((one) => one.reportType).sort()) === JSON.stringify([...FAMILIES].sort()), runs.map((one) => one.reportType).join(" "));
@@ -186,7 +186,7 @@ console.log("\n=== report refresh — write appends a report run for each family
   ok("[MKT.SCRIPTS.81] a run names its repo, family, the default-branch head commit and branch, and who ran it",
     progress?.repo === "spn-sample-ts" && progress.commit === commit && progress.branch === "develop" && progress.caller === "Test Caller"
       && progress.partial === false && /^\d{4}-\d{2}-\d{2}T/.test(progress.measuredAt) && /^sha256:[0-9a-f]{16}$/.test(progress.teamsDigest), JSON.stringify(progress));
-  ok("[MKT.SCRIPTS.81] a run's id is its repo, family and moment, with letters, digits and `. _ -` only", runs.every((one) => /^[A-Za-z0-9._-]+$/.test(one.id)) && new Set(runs.map((one) => one.id)).size === 4, runs.map((one) => one.id).join(" "));
+  ok("[MKT.SCRIPTS.81] a run's id is its repo, family and head commit, so the same head is one reading, with letters, digits and `. _ -` only", runs.every((one) => /^[A-Za-z0-9._-]+$/.test(one.id)) && new Set(runs.map((one) => one.id)).size === 4, runs.map((one) => one.id).join(" "));
   ok("[MKT.SCRIPTS.81] a run is stamped with its checkout, the clean tree it read and the workspace commit",
     progress?.checkout === "MAIN" && progress.clean === true && progress.dataCommit === GIT(w.workspace, "rev-parse", "HEAD") && progress.release === null && progress.ahead === null, JSON.stringify(progress));
   const rows = (progress?.rows ?? []).map((row) => `${row.metricCode}=${row.value}@${row.dimensions.REPO}`);
@@ -211,16 +211,21 @@ console.log("\n=== report refresh — write appends a report run for each family
   const refresh = held(w.workspace, "INSIGHTS_REFRESH");
   ok("[MKT.SCRIPTS.81] the refresh record says who ran it, when, which repos and which command",
     refresh.length === 1 && refresh[0].caller === "Test Caller" && JSON.stringify(refresh[0].repos) === '["spn-sample-ts"]' && refresh[0].command === "report refresh write" && typeof refresh[0].at === "string" && /^[A-Za-z0-9._-]+$/.test(refresh[0].id), JSON.stringify(refresh));
+  const batches = [...ran.out.matchAll(/--file (\S+)$/gm)].map((one) => one[1]);
+  ok("[MKT.SCRIPTS.81] each batch is a JSONL file of one record a line, outside the workspace and the repo, and the commands name them",
+    batches.length === 2 && batches.every((file) => existsSync(file) && file.endsWith(".jsonl") && !file.startsWith(w.parent) && readFileSync(file, "utf8").split("\n").filter(Boolean).every((line) => JSON.parse(line).id)), batches.join(" "));
+  ok("[MKT.SCRIPTS.81] the command never starts `spnutils`: the trip wire on the PATH was not run", !tripped());
   ok("the measure is taken through a detached worktree that is removed afterwards", worktreesOf(root).length === 1, worktreesOf(root).join(" | "));
 }
 
 console.log("\n=== report refresh — a second write appends only what is new");
 {
   const w = world();
-  w.run("write");
+  w.agent("write");
   const before = calls(w).length;
-  const again = w.run("write");
-  ok("[MKT.SCRIPTS.81] a write in the same minute finds every id held and appends nothing, and says so", again.code === 0 && /^appending 0 record\(s\)/.test(again.out) && calls(w).length === before, again.out);
+  const again = w.agent("write");
+  ok("[MKT.SCRIPTS.81] a second write at the same head finds every id held, says there is nothing new and writes no batch and prints no command",
+    again.code === 0 && /^nothing new for the dataset sample-insights/m.test(again.out) && !/batches written to|spnutils data record append/.test(again.out) && calls(w).length === before, again.out);
 }
 
 // ---------------------------------------------------------------------------- test runs and releases
@@ -236,7 +241,7 @@ console.log("\n=== report refresh — a prove run is one test run, a release tag
     "tests/.output/prove/prove-plan.json": runFile("prove-plan", commit, { isPlan: true }),
     "tests/.output/prove/prove-old.json": runFile("prove-old", commit, { stamp: false }),
   });
-  const ran = w.run("write");
+  const ran = w.agent("write");
   const testRuns = held(w.workspace, "INSIGHTS_TEST_RUN");
   const one = testRuns[0];
   ok("[MKT.SCRIPTS.81] a run file with a stamp is one test run; a plan and a file before the stamp are left out",
@@ -259,7 +264,7 @@ console.log("\n=== report refresh — a prove run is one test run, a release tag
   ok("[MKT.SCRIPTS.81] a report run names the latest release it is measured against, and how far ahead", run.release === "v1.0.0" && run.ahead === 0, JSON.stringify([run.release, run.ahead]));
 
   write(root, { "tests/.output/prove/prove-warm.json": runFile("prove-warm", commit) });
-  w.run("write");
+  w.agent("write");
   ok("[MKT.SCRIPTS.81] a later write appends the new run alone, and the run and release already held once only",
     held(w.workspace, "INSIGHTS_TEST_RUN").map((r) => r.id).sort().join() === "prove-cold,prove-warm" && held(w.workspace, "INSIGHTS_RELEASE").length === 1);
 }
@@ -268,7 +273,7 @@ console.log("\n=== report refresh — a workspace with no insights dataset");
 {
   const none = world();
   rmSync(join(none.workspace, "data", "datasets", "sample-insights"), { recursive: true, force: true });
-  const lacking = none.run("write");
+  const lacking = none.agent("write");
   ok("[MKT.SCRIPTS.81] it is refused with exit 1, naming the dataset, and nothing is appended",
     lacking.code === 1 && /holds no insights dataset/.test(lacking.out) && calls(none).length === 0, lacking.out);
 }
@@ -278,12 +283,12 @@ console.log("\n=== report refresh — a workspace with no insights dataset");
 console.log("\n=== report refresh — the product map and --repo");
 {
   const w = world({ listed: ["spn-sample-ts", "spn-other-ts"], siblings: { "spn-sample-ts": sample(), "spn-other-ts": sample() } });
-  const one = w.run("write", "--repo", "spn-other-ts");
+  const one = w.agent("write", "--repo", "spn-other-ts");
   ok("[MKT.SCRIPTS.81] `--repo` measures that repo alone", one.code === 0 && held(w.workspace, "INSIGHTS_REPORT_RUN").every((r) => r.repo === "spn-other-ts") && held(w.workspace, "INSIGHTS_REPORT_RUN").length === 4, one.out);
   const unlisted = w.run("check", "--repo", "not-in-map");
   ok("`--repo` names a repo no product page lists: refused with exit 1", unlisted.code === 1 && /no product page names this repo/.test(unlisted.out), unlisted.out);
   const all = world({ listed: ["spn-sample-ts", "spn-other-ts"], siblings: { "spn-sample-ts": sample(), "spn-other-ts": sample() } });
-  all.run("write");
+  all.agent("write");
   ok("[MKT.SCRIPTS.81] without `--repo` every repo of the map is measured, and the refresh names them",
     reportRun(all.workspace, "spn-sample-ts", "PROGRESS") !== undefined && reportRun(all.workspace, "spn-other-ts", "PROGRESS") !== undefined && held(all.workspace, "INSIGHTS_REFRESH")[0].repos.length === 2);
   ok("a table that is not under `## Realized by` is not read: `not-in-map` is never measured", !held(all.workspace, "INSIGHTS_REPORT_RUN").some((r) => r.repo === "not-in-map"));
@@ -292,11 +297,11 @@ console.log("\n=== report refresh — the product map and --repo");
   ok("a product page may be a folder's README.md", folder.run("check").code === 0 && /INSIGHTS_REPORT_RUN: 4 \(spn-sample-ts-/.test(folder.run("check").out));
 
   const missing = world({ listed: ["spn-sample-ts", "spn-gone-ts"] });
-  const lack = missing.run("write");
+  const lack = missing.agent("write");
   ok("a listed repo with no sibling checkout is named and not measured; the rest still are",
     lack.code === 0 && /! spn-gone-ts: no sibling checkout/.test(lack.out) && reportRun(missing.workspace, "spn-sample-ts", "PROGRESS") !== undefined, lack.out);
   const none = world({ siblings: {} });
-  const nothing = none.run("write");
+  const nothing = none.agent("write");
   ok("a run that measured no repo exits 1 and appends nothing", nothing.code === 1 && /no repo was measured/.test(nothing.out) && calls(none).length === 0, nothing.out);
 }
 
@@ -305,7 +310,7 @@ console.log("\n=== report refresh — the product map and --repo");
 console.log("\n=== report refresh — a repo that owes no progress");
 {
   const w = world({ siblings: { "spn-sample-ts": { "sprepo.json": '{"type":"FOUNDATION","config":{"mtype":"FOUNDATION"}}' } } });
-  const ran = w.run("write");
+  const ran = w.agent("write");
   const progress = reportRun(w.workspace, "spn-sample-ts", "PROGRESS");
   ok("[MKT.SCRIPTS.81] a foundation repository's progress run holds no row and says why in `skipped`",
     ran.code === 0 && progress.rows.length === 0 && progress.skipped.length === 1, JSON.stringify(progress));
@@ -321,7 +326,7 @@ console.log("\n=== report refresh — refused by name, and nothing appended");
     outside.code === 2 && /runs from the workspace repo `spn-ws` and nowhere else/.test(outside.out) && calls(w).length === 0, outside.out);
   const elsewhere = commandIn(tmpdir(), "report", "refresh", "check");
   ok("known-bad: from a folder in no repository it is refused, naming what the workspace is", elsewhere.code === 2 && /runs from the workspace repo/.test(elsewhere.out), elsewhere.out);
-  const withPath = w.run("write", w.workspace);
+  const withPath = w.agent("write", w.workspace);
   ok("known-bad: a path is refused, because it runs from the workspace and reads the product map", withPath.code === 2 && /takes no path/.test(withPath.out) && calls(w).length === 0, withPath.out);
 
   const USAGE = "usage: spn-devex report refresh check [--repo <repo>]\n       spn-devex report refresh write [--repo <repo>]\n";
@@ -345,7 +350,7 @@ console.log("\n=== report refresh — a design topic that names no path is recor
     [`docs/${SEAT.capabilities}/01-core/store/02-cache.md`]: "# 02-cache in store\n\nNo Where section yet.\n",
   };
   const w = world({ siblings: { "spn-sample-ts": files } });
-  w.run("write");
+  w.agent("write");
   const progress = reportRun(w.workspace, "spn-sample-ts", "PROGRESS");
   const topic = (progress?.records ?? []).find((one) => one.gap === "Not built: a design topic states no code");
   ok("[MKT.SCRIPTS.745] a topic with no Where section is a record named by its topic, never by an undefined path",

@@ -4,10 +4,10 @@
 //
 // Decided shape: workstream 042-restructure N031, notes/N031/work/insights-units-map.md (the report families and the test run report).
 //
-// Measure every repo of the workspace's products and append the readings to the workspace's insights dataset.
+// Measure every repo of the workspace's products and prepare the readings for the workspace's insights dataset.
 //
-//     spn-devex report refresh check [--repo <repo>]     print the records a write would append
-//     spn-devex report refresh write [--repo <repo>]     append them
+//     spn-devex report refresh check [--repo <repo>]     print the records a write would batch
+//     spn-devex report refresh write [--repo <repo>]     write the batches and print the commands that append them
 //
 // RUN FROM THE WORKSPACE REPO, and nowhere else. It reads the product map from each product page under
 // `docs/02-constructs/01-products/` (a file, or a folder's `README.md`): the Repository column of its
@@ -15,8 +15,11 @@
 // The report families are PROGRESS, SETUP, CODE and DOCS; it measures the one it can reach (PROGRESS: what is written, built and
 // proved) and lists the rest in `skipped`; a family it cannot measure is never guessed.
 //
-// `write` appends every reading to the workspace's `<org>-insights` dataset through `spnutils data record append`, one call for each
-// record type, and never writes a file of the dataset, `content/reports/` or a JSONL line itself:
+// `write` computes every reading for the workspace's `<org>-insights` dataset and writes one JSONL batch per record type to a scratch folder
+// (the OS temp folder, never a repository), then PRINTS the commands that append them, in order:
+// `spnutils data record append <dataset> <RECORD_TYPE> --file <batch>`. The command never starts `spnutils`, and writes no
+// file of the dataset, no `content/reports/` and no JSONL line there; the agent runs each printed command (the report skill's step), then
+// `spnutils data dataset check <dataset>`. The record types:
 //   INSIGHTS_REPORT_RUN       one for each repo and family;
 //   INSIGHTS_REFRESH          one for the run;
 //   INSIGHTS_WORK_READING     the ledger's finished days (`DVX.WORK`);
@@ -24,7 +27,7 @@
 //   INSIGHTS_DELIVERY_READING the releases of each repo (`DVX.DELIVERY`);
 //   INSIGHTS_RELEASE          each release tag a repo holds, with the cold run that proved it where one was kept;
 //   INSIGHTS_TEST_RUN         one for each `repo prove` run file that carries a stamp, built from that file alone.
-// A record whose id the dataset already holds is left out, so a second refresh appends only what is new. Data is append-only and
+// A record whose id the dataset already holds is left out, so a second refresh has only what is new; with nothing new it writes nothing and says so. Data is append-only and
 // private: the developer's commit puts the records in the workspace repo, never this command. It never edits a page file and never
 // writes a number into one.
 
@@ -40,7 +43,7 @@ import { KPI_METRICS, checkRows, describeNotes, ledgerReachable, ledgerRoot, led
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
 import { foundationAbsence as coverageAbsence, levelRows, measure as measureCoverage } from "../coverage/measure.ts";
 
-export const describe = "measure the repos of the workspace's products and append the readings to the workspace's insights dataset";
+export const describe = "measure the repos of the workspace's products and write the readings for the workspace's insights dataset as batches, printing the commands that append them";
 
 /** The four report families of a run (the Test run report is its own record, one for each prove run), and the ones this command can measure today. */
 const FAMILIES = ["PROGRESS", "SETUP", "CODE", "DOCS"] as const;
@@ -597,7 +600,8 @@ function reportRunRecord(run: Run, at: string, tags: Tag[], root: string, dataCo
   const gitDir = git(root, "rev-parse", "--absolute-git-dir"), common = git(root, "rev-parse", "--git-common-dir");
   const ahead = latest === null ? null : Number(git(root, "rev-list", "--count", `${latest.commit}..${run.commit}`));
   return {
-    id: idOf(run.repo, run.reportType, stampOf(at)), isActive: true, reportType: run.reportType, repo: run.repo, commit: run.commit, branch: run.branch,
+    // One reading for a repo, a family and the commit it was measured at: a second refresh of the same head has nothing new.
+    id: idOf(run.repo, run.reportType, run.commit.slice(0, 12)), isActive: true, reportType: run.reportType, repo: run.repo, commit: run.commit, branch: run.branch,
     measuredAt: run.measuredAt, teamsDigest: run.teamsDigest, counting: run.counting, caller: run.caller, partial: run.partial, rows: run.rows,
     records: run.records, commands: run.commands, scope: run.scope, skipped: run.skipped, source: run.source, facts: run.facts, reasons: run.reasons, groups: run.groups,
     // The measure is taken in a clean detached worktree of the default branch's head, so the tree is clean.
@@ -607,14 +611,11 @@ function reportRunRecord(run: Run, at: string, tags: Tag[], root: string, dataCo
   };
 }
 
-/** Appends one record type's records through `spnutils data record append`, from a file the command makes and removes. */
-function append(workspace: string, dataset: string, type: string, records: unknown[]): void {
-  const folder = mkdtempSync(join(tmpdir(), "spn-insights-"));
-  try {
-    const file = join(folder, `${typeFolder(type)}.json`);
-    writeFileSync(file, JSON.stringify(records), "utf8");
-    execFileSync("spnutils", ["data", "record", "append", dataset, type, "--file", file], { cwd: workspace, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-  } finally { rmSync(folder, { recursive: true, force: true }); }
+/** Writes one record type's batch, a record a line, into the scratch folder (never in a repository), and returns its path. */
+function writeBatch(folder: string, type: string, records: unknown[]): string {
+  const file = join(folder, `${typeFolder(type)}.jsonl`);
+  writeFileSync(file, records.map((one) => `${JSON.stringify(one)}\n`).join(""), "utf8");
+  return file;
 }
 
 function run(args: string[], write: boolean): number {
@@ -677,8 +678,7 @@ function run(args: string[], write: boolean): number {
   // The releases, cut by repository: the tags are the whole record of them. The lead time and the failed releases name no source here, so they are not read.
   const releaseRowsOf = measured.filter((repo) => (tagsOf.get(repo) ?? []).length > 0)
     .map((repo) => ({ metricCode: "DVX.DELIVERY.RELEASES", value: (tagsOf.get(repo) ?? []).length, dimensions: { REPO: repo }, labels: null }));
-  if (releaseRowsOf.length > 0) add(DELIVERY_READING, { id: idOf("DVX.DELIVERY", stamp), isActive: true, source: "DVX.DELIVERY", measuredAt: at, caller, rows: releaseRowsOf });
-  add(REFRESH, { id: idOf(caller, stamp), isActive: true, caller, at, repos: measured, command: `report refresh ${write ? "write" : "check"}` });
+  if (releaseRowsOf.length > 0) add(DELIVERY_READING, { id: idOf("DVX.DELIVERY", digestOf(releaseRowsOf).slice(7, 19)), isActive: true, source: "DVX.DELIVERY", measuredAt: at, caller, rows: releaseRowsOf });
   // THE TIME LEDGER, `DVX.WORK`: the days of the hooks' telemetry after the last day the dataset holds, written only where the Support checkout reads them.
   // The ledger and the Support checkout sit at the workspace root, one folder above the workspace repository, found the way every command finds it.
   // Beside the ledger go the KPI readings that the ledger and the release tags answer (`KPI_METRICS`); a KPI with no such source writes nothing.
@@ -705,32 +705,36 @@ function run(args: string[], write: boolean): number {
     const unread = KPI_METRICS.filter((code) => !kpis.some((row) => row.metricCode === code) && last(code) === null);
     if (unread.length) notes.push(`! KPI: no reading yet for ${unread.join(", ")}; they stay "Not measured yet"`);
   }
+  // The refresh is the audit of a run that added readings: a run with nothing new adds none.
+  if (sum(APPEND_ORDER.map((type) => pending[type].length)) > 0) add(REFRESH, { id: idOf(caller, stamp), isActive: true, caller, at, repos: measured, command: `report refresh ${write ? "write" : "check"}` });
   const total = sum(APPEND_ORDER.map((type) => pending[type].length));
-  console.log(`${write ? "appending" : "would append"} ${total} record(s) to the dataset ${insights.code}`);
-  for (const type of APPEND_ORDER) {
-    if (pending[type].length === 0) continue;
+  const types = APPEND_ORDER.filter((type) => pending[type].length > 0);
+  if (total === 0) console.log(`nothing new for the dataset ${insights.code}: every reading is held, and nothing is written`);
+  else console.log(`${write ? "wrote the batches of" : "would write"} ${total} new record(s) for the dataset ${insights.code}`);
+  // The batches go to a scratch folder of their own, and the command only prints what to run: it never starts a process, and the agent runs `spnutils`.
+  const folder = write && total > 0 ? mkdtempSync(join(tmpdir(), "spn-insights-")) : null;
+  const commands: string[] = [];
+  for (const type of types) {
     console.log(`  ${type}: ${pending[type].length} (${pending[type].slice(0, 3).map((one) => one.id).join(", ")}${pending[type].length > 3 ? ", …" : ""})`);
-    if (!write) continue;
-    try { append(workspace, insights.code, type, pending[type]); }
-    catch (error) {
-      console.error(`${type}: \`spnutils data record append\` refused: ${String((error as { stderr?: unknown }).stderr ?? (error as Error).message).trim()}`);
-      console.error("  nothing of this type was written; the types before it were, and a second refresh appends only what is missing");
-      return 1;
-    }
+    commands.push(`spnutils data record append ${insights.code} ${type} --file ${folder === null ? `<batch of ${type}>` : writeBatch(folder, type, pending[type])}`);
   }
   for (const note of notes) console.log(note);
-  if (write) console.log("  appended; the developer's commit puts the records in the workspace repo");
+  if (total > 0) {
+    console.log(folder === null ? "run, in this order, after a write:" : `batches written to ${folder}; run, in this order, from the workspace:`);
+    for (const command of commands) console.log(`  ${command}`);
+    console.log(`then: spnutils data dataset check ${insights.code}`);
+  }
   return 0;
 }
 
 export const actions: Record<string, Action> = {
   check: {
-    describe: "print the records a write would append to the insights dataset for the repos of the workspace's products",
+    describe: "print the records a write would batch for the insights dataset, for the repos of the workspace's products",
     usage: "[--repo <repo>]",
     run: (args) => run(args, false),
   },
   write: {
-    describe: "measure the repos of the workspace's products and append the readings to the insights dataset through `spnutils data record append`",
+    describe: "measure the repos of the workspace's products, write one batch of readings for each record type, and print the `spnutils data record append` commands that add them",
     usage: "[--repo <repo>]",
     run: (args) => run(args, true),
   },
