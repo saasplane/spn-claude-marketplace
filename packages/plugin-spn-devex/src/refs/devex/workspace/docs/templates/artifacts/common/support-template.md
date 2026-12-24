@@ -4,9 +4,9 @@
      restate-drift.ts reports this copy when its source moves. -->
 <!-- spn:template {
   "pages": [
-    "COMMON_SUPPORT"
+    "CUSTOM_SUPPORT"
   ],
-  "head": "TOPIC",
+  "head": "SUPPORT",
   "rail": false,
   "sections": [
     {
