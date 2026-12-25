@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/unit-template.md",
         "section": null,
-        "seen": "44827f83"
+        "seen": "e99a02be"
       }
     ]
   },
@@ -34,7 +34,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-surface-unit",
+    "title": "Surface unit page",
+    "description": "The outline a surface unit page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 
@@ -53,6 +58,7 @@
 
 | Field | Holds |
 | --- | --- |
+| `type` | `UNIT`, the kind of Surface page this is; left null where the page's folder tells it |
 | `title` | from the unit's doc-comment line; anyone edits it |
 | `description` | from the unit's doc-comment line |
 

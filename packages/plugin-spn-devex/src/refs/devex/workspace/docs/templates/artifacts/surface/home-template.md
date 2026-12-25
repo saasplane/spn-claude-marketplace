@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/home-template.md",
         "section": null,
-        "seen": "367fef33"
+        "seen": "1f1b720a"
       }
     ]
   },
@@ -40,7 +40,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-surface-home",
+    "title": "Surface home page",
+    "description": "The outline a surface home page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 

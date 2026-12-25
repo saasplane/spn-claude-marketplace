@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/blog/author-template.md",
         "section": null,
-        "seen": "5a4fd3c9"
+        "seen": "202b80a7"
       }
     ]
   },
@@ -26,7 +26,12 @@
     },
     "sections": []
   },
-  "page": null
+  "page": {
+    "id": "template-blog-author",
+    "title": "Blog author",
+    "description": "The outline a blog author is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 

@@ -21,6 +21,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { logFiles, telemetryFolder } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
 import { workspaceRoot } from "../../../../plugin-support-lib/src/lib/timing.ts";
+import { priceOf } from "./model-prices.ts";
 
 /** The Support release that reads this ledger. */
 export const LEDGER_SUPPORT_VERSION = "25.3.0";
@@ -29,9 +30,15 @@ export const LEDGER_SUPPORT_VERSION = "25.3.0";
 export const LEDGER_STAGES = ["IDEATE", "BUILD", "TEST", "DELIVER"] as const;
 export const LEDGER_NONE = "NONE";
 
-/** The metrics of the source, each summed over a range of days. */
-export const LEDGER_METRICS = ["DVX.WORK.COMMAND_MINUTES", "DVX.WORK.AGENT_MINUTES", "DVX.WORK.TOKENS"] as const;
-const [COMMAND_MINUTES, AGENT_MINUTES, TOKENS] = LEDGER_METRICS;
+/**
+ * The metrics of the source, each summed over a range of days. `DVX.WORK.COST` is the dollars the turns' tokens cost at the price table of
+ * `debug cost show` (an estimate); a turn whose model the table lacks adds no cost and is noted, so a missing price is a gap, never a zero.
+ */
+export const LEDGER_METRICS = ["DVX.WORK.COMMAND_MINUTES", "DVX.WORK.AGENT_MINUTES", "DVX.WORK.TOKENS", "DVX.WORK.COST"] as const;
+const [COMMAND_MINUTES, AGENT_MINUTES, TOKENS, COST] = LEDGER_METRICS;
+/** The metrics a day's finished rows are appended for as a group; the cost is appended on its own days, since it was added after the others. */
+export const LEDGER_METRICS_BEFORE_COST = [COMMAND_MINUTES, AGENT_MINUTES, TOKENS] as const;
+export const LEDGER_COST = COST;
 
 /** The KPIs the ledger and git answer, each a reading of a day and a value in the work source. A KPI with no source here stays "Not measured yet". */
 export const KPI_METRICS = ["KPI.RELEASES", "KPI.REWORK", "KPI.PROVING_SHARE"] as const;
@@ -43,9 +50,9 @@ export type KpiRow = { metricCode: string; value: number; dimensions: { DAY: str
 export type LedgerRow = { metricCode: string; value: number; dimensions: { DAY: string; WORKSTREAM: string; STAGE: string }; labels: null };
 
 /** What the ledger found beside its rows: lines with a time that name no stage or no workstream, and stages outside the source's set. */
-export type LedgerNotes = { outsideStage: number; outsideWorkstream: number; foreignStage: number };
+export type LedgerNotes = { outsideStage: number; outsideWorkstream: number; foreignStage: number; unpriced: number };
 
-type Line = { mtype?: string; at?: string; ms?: number | null; workstream?: number | string | null; stage?: string | null;
+type Line = { mtype?: string; at?: string; model?: string | null; ms?: number | null; workstream?: number | string | null; stage?: string | null;
               tokens?: { in?: number; out?: number; cacheRead?: number; cacheWrite?: number } };
 
 /** `a.b.c` as three numbers, or null where it is not one. */
@@ -135,7 +142,7 @@ export function readLines(root: string): Line[] {
  */
 export function ledgerRows(lines: Line[]): { rows: LedgerRow[]; notes: LedgerNotes } {
   const sums = new Map<string, LedgerRow>();
-  const notes: LedgerNotes = { outsideStage: 0, outsideWorkstream: 0, foreignStage: 0 };
+  const notes: LedgerNotes = { outsideStage: 0, outsideWorkstream: 0, foreignStage: 0, unpriced: 0 };
   const add = (metric: string, dimensions: LedgerRow["dimensions"], value: number): void => {
     const key = `${metric}|${dimensions.DAY}|${dimensions.WORKSTREAM}|${dimensions.STAGE}`;
     const held = sums.get(key);
@@ -159,6 +166,8 @@ export function ledgerRows(lines: Line[]): { rows: LedgerRow[]; notes: LedgerNot
     if (kind === "TURN" && line.tokens) {
       const { in: input = 0, out = 0, cacheRead = 0, cacheWrite = 0 } = line.tokens;
       add(TOKENS, dimensions, input + out + cacheRead + cacheWrite);
+      const money = priceOf(line.model, { input, output: out, cacheRead, cacheWrite });
+      if (money === null) notes.unpriced += 1; else add(COST, dimensions, money);
     }
   }
   const rows = [...sums.values()].sort((a, b) => `${a.dimensions.DAY}${a.metricCode}${a.dimensions.WORKSTREAM}${a.dimensions.STAGE}`
@@ -168,9 +177,10 @@ export function ledgerRows(lines: Line[]): { rows: LedgerRow[]; notes: LedgerNot
 
 /** The one-line note a write says once when work falls outside a stage or a workstream; null where none does. */
 export function describeNotes(notes: LedgerNotes): string | null {
-  if (!notes.outsideStage && !notes.outsideWorkstream) return null;
+  const unpriced = notes.unpriced ? `${notes.unpriced} turn(s) on a model with no price add tokens and no cost` : "";
+  if (!notes.outsideStage && !notes.outsideWorkstream) return unpriced || null;
   const foreign = notes.foreignStage ? `, ${notes.foreignStage} of them in a stage the source does not name` : "";
-  return `the ledger holds ${notes.outsideStage} timed line(s) with no stage${foreign} and ${notes.outsideWorkstream} with no workstream; they count as Outside a stage and No workstream`;
+  return `the ledger holds ${notes.outsideStage} timed line(s) with no stage${foreign} and ${notes.outsideWorkstream} with no workstream; they count as Outside a stage and No workstream${unpriced ? `; ${unpriced}` : ""}`;
 }
 
 /** The rows a check reads: a ledger row, or a KPI reading (a day and a value, with no workstream and no stage). */
@@ -190,7 +200,7 @@ export function checkRows(rows: AnyRow[]): string[] {
 }
 
 /** The last day a source file already holds for the metrics named (the ledger's by default), so a write appends only the days after it; null for a file with none. */
-export function lastDayIn(file: string, metrics: readonly string[] = LEDGER_METRICS): string | null {
+export function lastDayIn(file: string, metrics: readonly string[] = LEDGER_METRICS_BEFORE_COST): string | null {
   if (!existsSync(file)) return null;
   let last: string | null = null;
   for (const raw of readFileSync(file, "utf8").split("\n")) {

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/common/support-template.md",
         "section": null,
-        "seen": "141b862d"
+        "seen": "956d71fc"
       }
     ]
   },
@@ -47,7 +47,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-common-support",
+    "title": "Support page",
+    "description": "The outline a support page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 
@@ -61,7 +66,7 @@
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "TOPIC", … } -->`. The site's page unit draws the
+<!-- Keys of the head, `<!-- spn:page { "mtype": "SUPPORT", … } -->`. The site's page unit draws the
      trail, the title and the outline beside the body. Never write them as blocks. -->
 
 | Field | Holds |

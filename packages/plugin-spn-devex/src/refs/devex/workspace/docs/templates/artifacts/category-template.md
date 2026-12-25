@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/category-template.md",
         "section": null,
-        "seen": "d77dd689"
+        "seen": "ee05a9be"
       }
     ]
   },
@@ -31,7 +31,12 @@
     },
     "sections": []
   },
-  "page": null
+  "page": {
+    "id": "template-category",
+    "title": "Category",
+    "description": "The outline a category is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 

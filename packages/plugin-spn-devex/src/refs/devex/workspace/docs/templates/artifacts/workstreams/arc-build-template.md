@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/arc-build-template.md",
         "section": null,
-        "seen": "fe7eb701"
+        "seen": "fa87d16f"
       }
     ]
   },
@@ -102,7 +102,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-workstreams-arc-build",
+    "title": "Build arc page",
+    "description": "The outline a build arc page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/arc-ideate-template.md",
         "section": null,
-        "seen": "bb4988e4"
+        "seen": "b34bce21"
       }
     ]
   },
@@ -20,7 +20,12 @@
     "rail": true,
     "sections": []
   },
-  "page": null
+  "page": {
+    "id": "template-workstreams-arc-ideate",
+    "title": "Ideate arc page",
+    "description": "The outline a ideate arc page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 

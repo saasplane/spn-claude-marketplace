@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/flow-template.md",
         "section": null,
-        "seen": "72839bd2"
+        "seen": "3ba87b17"
       }
     ]
   },
@@ -50,7 +50,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-surface-flow",
+    "title": "Surface flow page",
+    "description": "The outline a surface flow page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 
@@ -70,6 +75,7 @@
 
 | Field | Holds |
 | --- | --- |
+| `type` | `FLOW`, the kind of Surface page this is; left null where the page's folder tells it |
 | `title` | {{FLOW}} |
 | `description` | who walks the flow and what they finish, in one sentence |
 

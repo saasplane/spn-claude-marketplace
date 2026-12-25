@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/arc-follow-ups-template.md",
         "section": null,
-        "seen": "fd429662"
+        "seen": "a410437e"
       }
     ]
   },
@@ -52,7 +52,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-workstreams-arc-follow-ups",
+    "title": "Follow-ups arc page",
+    "description": "The outline a follow-ups arc page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 

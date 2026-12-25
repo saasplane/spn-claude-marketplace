@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/blog/post-template.md",
         "section": null,
-        "seen": "1e0260e1"
+        "seen": "7f2693ee"
       }
     ]
   },
@@ -44,7 +44,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-blog-post",
+    "title": "Blog post",
+    "description": "The outline a blog post is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 

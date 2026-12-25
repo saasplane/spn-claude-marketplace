@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/language-template.md",
         "section": null,
-        "seen": "441116b1"
+        "seen": "35992ac9"
       }
     ]
   },
@@ -54,7 +54,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-surface-language",
+    "title": "Surface language page",
+    "description": "The outline a surface language page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 
@@ -62,8 +67,8 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SURFACE LANGUAGE PAGE: one part of the design language, Brand, Drawing, Motion, or one category said through its person. Its values are drawn from the language file and never typed. Add the page record with slug language/<part> or language/categories/<CATEGORY>, a LANGUAGE page, and write its body; the sections of a category page below the opening are written only for `part` CATEGORY.
-     Placeholders: {{PART}} BRAND, DRAWING, MOTION or CATEGORY · {{CATEGORY}} the category · {{PERSON}} the person the catalogue names for it. -->
+<!-- A SURFACE LANGUAGE PAGE: one part of the design language, Brand, Drawing, Motion, or one category said through its person. Its values are drawn from the language file and never typed. Add the page record with slug language/<part> or language/categories/<CATEGORY>, a LANGUAGE page, and write its body; the sections of a category page below the opening are written only for the `type` CATEGORY.
+     Placeholders: {{TYPE}} BRAND, DRAWING, MOTION or CATEGORY · {{CATEGORY}} the category · {{PERSON}} the person the catalogue names for it. -->
 
 # Surface language page
 
@@ -75,8 +80,8 @@
 | --- | --- |
 | `title` | the part's name, or {{CATEGORY}} |
 | `description` | what the part says, in one sentence |
-| `part` | `BRAND`, `DRAWING`, `MOTION` or `CATEGORY` |
-| `category` | the category, for a `CATEGORY` part only |
+| `type` | `BRAND`, `DRAWING`, `MOTION` or `CATEGORY` |
+| `category` | the category, for the type `CATEGORY` only |
 
 ## Collect
 
@@ -100,4 +105,4 @@
 
 ### Who it is for, what they come for, the words they use
 
-<!-- Only for `part` CATEGORY. Headings "Who it is for" (a paragraph, {{PERSON}} in the catalogue's words), "What they come for" (a list, each item linking the screen that answers it) and "The words they use" (a table, `Word | Used for`, from the language's Words), then the category's choices from the language file, then one case for each page kind of the category: a `::surface-tree` on the dataset, or a `::surface-screen` of the site's app in that category. A Marketing category shows designs only. -->
+<!-- Only for the `type` CATEGORY. Headings "Who it is for" (a paragraph, {{PERSON}} in the catalogue's words), "What they come for" (a list, each item linking the screen that answers it) and "The words they use" (a table, `Word | Used for`, from the language's Words), then the category's choices from the language file, then one case for each page kind of the category: a `::surface-tree` on the dataset, or a `::surface-screen` of the site's app in that category. A Marketing category shows designs only. -->

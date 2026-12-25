@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/app-template.md",
         "section": null,
-        "seen": "d8dadf89"
+        "seen": "c407e00c"
       }
     ]
   },
@@ -48,7 +48,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-surface-app",
+    "title": "Surface app page",
+    "description": "The outline a surface app page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 
@@ -67,6 +72,7 @@
 
 | Field | Holds |
 | --- | --- |
+| `type` | `APP`, the kind of Surface page this is; left null where the page's folder tells it |
 | `title` | {{APP}}, as people call it |
 | `description` | what the app is for and whom, in one sentence |
 

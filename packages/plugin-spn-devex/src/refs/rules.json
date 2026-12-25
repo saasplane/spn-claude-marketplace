@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "966ef884"
+    "commit": "30288b69"
   },
   "rules": [
     {
@@ -18963,7 +18963,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "heading": "The rules",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.743",

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/module-template.md",
         "section": null,
-        "seen": "2e0036c0"
+        "seen": "32b1cc78"
       }
     ]
   },
@@ -41,7 +41,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-surface-module",
+    "title": "Surface module page",
+    "description": "The outline a surface module page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 
@@ -60,6 +65,7 @@
 
 | Field | Holds |
 | --- | --- |
+| `type` | `MODULE`, the kind of Surface page this is; left null where the page's folder tells it |
 | `title` | {{MODULE}}, named for what it does |
 | `description` | what the module gives a person, in one sentence |
 

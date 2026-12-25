@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/screen-template.md",
         "section": null,
-        "seen": "c571bec4"
+        "seen": "b7b0cf59"
       }
     ]
   },
@@ -34,7 +34,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-surface-screen",
+    "title": "Surface screen page",
+    "description": "The outline a surface screen page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 
@@ -53,6 +58,7 @@
 
 | Field | Holds |
 | --- | --- |
+| `type` | `SCREEN`, the kind of Surface page this is; left null where the page's folder tells it |
 | `title` | the page entry's line; anyone edits it |
 | `description` | one sentence on what the person does here |
 

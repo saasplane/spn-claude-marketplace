@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/home-template.md",
         "section": null,
-        "seen": "7f25c151"
+        "seen": "04d778bf"
       }
     ]
   },
@@ -83,7 +83,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-home",
+    "title": "Home page",
+    "description": "The outline a home page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 

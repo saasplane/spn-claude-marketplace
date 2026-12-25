@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/common/custom-template.md",
         "section": null,
-        "seen": "2714bcf0"
+        "seen": "4cd61261"
       }
     ]
   },
@@ -40,7 +40,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-common-custom",
+    "title": "Custom page",
+    "description": "The outline a custom page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 

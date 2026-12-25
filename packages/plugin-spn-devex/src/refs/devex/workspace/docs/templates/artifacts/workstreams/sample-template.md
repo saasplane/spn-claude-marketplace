@@ -8,13 +8,13 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/sample-template.md",
         "section": null,
-        "seen": "3aaa7d3b"
+        "seen": "eb1aad5d"
       }
     ]
   },
   "template": {
     "pages": [
-      "SURFACE_PAGE"
+      "SURFACE_TOPIC"
     ],
     "head": "SAMPLE",
     "rail": false,
@@ -41,7 +41,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-workstreams-sample",
+    "title": "Sample page",
+    "description": "The outline a sample page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 
@@ -50,16 +55,16 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A SAMPLE PAGE: one page of a design language's samples, in a workstream arc's sample set,
-     as a `WORKSTREAMS_SAMPLE` record of the workstreams dataset, naming its arc, its group, its order, the site type SURFACE,
-     the page type CUSTOM and the fields {"pageKind", "tree"}, its body held by reference and the tree one of the dataset's assets.
-     It is drawn as a Surface page under the arc's sample address.
+     at workstreams/<workstream folder>/arcs/<arc>/samples/<set>/pages/NN-<page>.md, a SAMPLE head naming siteType SURFACE,
+     pageType TOPIC and the fields {"pageKind", "tree"}, the tree a file under the set's assets/trees/. It is built as a
+     Surface page under the arc's sample address.
      Placeholders: {{KIND}} the kind of unit the page samples, such as "Cards" · {{CATEGORY}} the surface
      category · {{CASE}} one case of the kind, by its code. -->
 # Sample page
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "SAMPLE", "siteType": "SURFACE", "pageType": "PAGE", "fields": { "pageKind": …, "tree": … } } -->`. The site's page unit draws them: the trail, the design language above the
+<!-- Keys of the head, `<!-- spn:page { "mtype": "SAMPLE", "siteType": "SURFACE", "pageType": "TOPIC", "fields": { "pageKind": …, "tree": … } } -->`. The site's page unit draws them: the trail, the design language above the
      title, and the title. Never write them as blocks. -->
 
 | Field | Holds |

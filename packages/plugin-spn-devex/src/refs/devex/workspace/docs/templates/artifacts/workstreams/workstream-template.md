@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/workstream-template.md",
         "section": null,
-        "seen": "9b7d5c02"
+        "seen": "76bb2d0b"
       }
     ]
   },
@@ -97,7 +97,12 @@
       ".spndevex/workstreams/backlog/041-improvements/approach.html (its Why and What)"
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-workstreams-workstream",
+    "title": "Workstream page",
+    "description": "The outline a workstream page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 

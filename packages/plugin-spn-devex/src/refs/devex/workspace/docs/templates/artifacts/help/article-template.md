@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/help/article-template.md",
         "section": null,
-        "seen": "207b259f"
+        "seen": "57012a8f"
       }
     ]
   },
@@ -44,7 +44,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-help-article",
+    "title": "Help article",
+    "description": "The outline a help article is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/changelog/release-template.md",
         "section": null,
-        "seen": "523acf81"
+        "seen": "d7feb78d"
       }
     ]
   },
@@ -92,7 +92,12 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "id": "template-changelog-release",
+    "title": "Changelog release",
+    "description": "The outline a changelog release is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
 }
 -->
 
