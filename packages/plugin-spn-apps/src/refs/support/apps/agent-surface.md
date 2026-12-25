@@ -4,11 +4,11 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/02-constructs/02-support/03-apps/08-agent-surface.md",
+        "path": "spn-foundation/docs/02-constructs/02-support/04-apps/08-agent-surface.md",
         "seen": "182e157f"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/08-agent-surface/",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/08-agent-surface/",
         "seen": "15c59d6f"
       }
     ]

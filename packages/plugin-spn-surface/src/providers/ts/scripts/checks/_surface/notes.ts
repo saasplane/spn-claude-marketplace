@@ -1,7 +1,7 @@
-// RESTATES: docs/04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md
+// RESTATES: docs/04-capabilities/02-support/03-surface/02-architecture/02-components/01-common/01-components.md
 // § Actions, § The badge, § The choice table of `DSBadge` and § The choice table of `DSButton`;
-// docs/04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md;
-// docs/04-capabilities/02-support/05-surface/11-architecture-app/01-common/02-settings-and-theme.md;
+// docs/04-capabilities/02-support/03-surface/03-packages/01-base/01-common/17-containers.md;
+// docs/04-capabilities/02-support/03-surface/02-architecture/06-app/01-common/02-settings-and-theme.md;
 // RULE.SUPPORT.SURFACE.368, .369, .370, .374, .378, .382, .384, .385, .390, .263 and RULE.SUPPORT.APPS.147, .150.
 //
 // The notes of the Surface check, each a soft note to the agent naming its book row and the fix

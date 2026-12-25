@@ -16,7 +16,7 @@
 //     {
 //       "docs": [
 //         { "path": "CONCEPT.md", "section": "Kind Tests", "seen": "3f9c1e7a" },
-//         { "path": "docs/04-capabilities/02-support/03-apps/06-tests/README.md", "seen": "b204d81c" }
+//         { "path": "docs/04-capabilities/02-support/04-apps/06-tests/README.md", "seen": "b204d81c" }
 //       ],
 //       "decisions": ["RULE.SUPPORT.APPS.086"]
 //     }

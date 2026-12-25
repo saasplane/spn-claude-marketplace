@@ -26,27 +26,27 @@ description: What proves a behaviour, at which tier, and what a passing suite do
         "seen": "630b9bd2"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "A case title carries the id and the sentence",
         "seen": "3a1a508f"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "Code coverage is reported, never enforced",
         "seen": "64be0e7c"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "The selective loop — what runs while work is under way",
         "seen": "9d1be8e0"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/13-tests.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/13-tests.md",
         "section": "Coverage — how the model is rendered here",
         "seen": "53abf69c"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/02-packages/02-tests.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/02-tests.md",
         "section": "One entry, and one printer",
         "seen": "d697a45a"
       },
@@ -61,7 +61,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
         "seen": "85c801c8"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "When a whole tier runs",
         "seen": "6ad4a20a"
       }

@@ -9,26 +9,26 @@
         "seen": "8bfe1687"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "seen": "7d07319c"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "Code coverage is reported, never enforced",
         "seen": "64be0e7c"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "The behaviour rows are the denominator",
         "seen": "a998b228"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "What a run owes",
         "seen": "2f301486"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "Scope — where you stand decides what runs",
         "seen": "dd119739"
       }
@@ -42,7 +42,7 @@
 **Consumer first:** whoever reads the run — the developer, the pipeline, the leader at a release, the auditor.
 **Persona:** a QA lead with 10 years and more owning test strategy for web and services, who decides what counts as proved and signs off a release's proof; the quality engineer shares the lens and its craft. **Carries:** the SaaS Plane way 7 · 11 · 15 (`refs/devex/agent/way.md`).
 **Worn** while writing tests, and each case is made to fail once. **Convened** at the release gate, over what the release claims as proven. **Blocks:** a `SUCCESS` status with no case behind it.
-**Source of truth:** the tests group (`04-capabilities/02-support/03-apps/06-tests/README.md`) — the tier ladder, the tiers each kind owes, where a case lives, its scope, its setup and what a run owes — rules `RULE.SUPPORT.APPS.086`, `RULE.SUPPORT.APPS.119`, `RULE.SUPPORT.APPS.120`, `RULE.SUPPORT.APPS.133`, `RULE.SUPPORT.APPS.262` and `RULE.SUPPORT.APPS.263`, and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the tests group (`04-capabilities/02-support/04-apps/06-tests/README.md`) — the tier ladder, the tiers each kind owes, where a case lives, its scope, its setup and what a run owes — rules `RULE.SUPPORT.APPS.086`, `RULE.SUPPORT.APPS.119`, `RULE.SUPPORT.APPS.120`, `RULE.SUPPORT.APPS.133`, `RULE.SUPPORT.APPS.262` and `RULE.SUPPORT.APPS.263`, and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 

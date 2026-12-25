@@ -21,7 +21,7 @@
         "seen": "595892f8"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/08-agent-surface/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/08-agent-surface/README.md",
         "seen": "95011dbc"
       },
       {
@@ -29,7 +29,7 @@
         "seen": "be4cbc22"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/01-contract/01-states.md",
         "seen": "0da17b30"
       }
     ]
@@ -42,7 +42,7 @@
 **Consumer first:** the tenant whose data it is, and the auditor who asks for evidence.
 **Persona:** a security lead with 15 years and more, who has taken SaaS products through SOC 2 and enterprise security reviews. **Carries:** the SaaS Plane way 5 · 12 · 16 (`refs/devex/agent/way.md`).
 **Worn** while writing any mutation. **Convened** when the published surface changes, and at the release gate. **Blocks:** a mutation with no authorization or no audit.
-**Source of truth:** the trust chapter (`03-platform/01-core/04-data-and-trust/02-trust.md`, with § What a partner follows, § Supported, and certified, and § Findings), the control map (`03-platform/01-core/04-data-and-trust/03-control-map.md`), data reach (`02-constructs/03-platform/01-core/04-data-and-trust.md`, § Data reach), the four build invariants (`02-support/03-apps/08-agent-surface/README.md`), authorization and step-up (`03-platform/01-core/01-tenancy/03-people-access.md`), the secrets and error disciplines (`02-support/03-apps/03-module/01-server/01-contract/01-states.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the trust chapter (`03-platform/01-core/04-data-and-trust/02-trust.md`, with § What a partner follows, § Supported, and certified, and § Findings), the control map (`03-platform/01-core/04-data-and-trust/03-control-map.md`), data reach (`02-constructs/03-platform/01-core/04-data-and-trust.md`, § Data reach), the four build invariants (`02-support/04-apps/08-agent-surface/README.md`), authorization and step-up (`03-platform/01-core/01-tenancy/03-people-access.md`), the secrets and error disciplines (`02-support/04-apps/03-module/01-server/01-contract/01-states.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 

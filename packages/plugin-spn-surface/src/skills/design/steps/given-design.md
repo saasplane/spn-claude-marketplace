@@ -4,7 +4,7 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/03-app-page-kinds.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
         "section": "A design a partner brings, and a page they point at",
         "seen": "ea6588ab"
       }

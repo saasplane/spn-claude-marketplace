@@ -4,11 +4,11 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/02-constructs/02-support/04-infra/05-apps.md",
+        "path": "spn-foundation/docs/02-constructs/02-support/05-infra/05-apps.md",
         "seen": "e6971271"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/05-apps/",
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/05-apps/",
         "seen": "a299fe69"
       }
     ]
@@ -18,7 +18,7 @@
 
 # Estate apps — a row is a grant, and exposure is declared
 
-**Source of truth:** the foundation book's `docs/02-constructs/02-support/04-infra/05-apps.md` and `docs/04-capabilities/02-support/04-infra/05-apps/`. Read this card as the restatement; the book governs.
+**Source of truth:** the foundation book's `docs/02-constructs/02-support/05-infra/05-apps.md` and `docs/04-capabilities/02-support/05-infra/05-apps/`. Read this card as the restatement; the book governs.
 
 ## An application runs because a row grants it — MUST
 

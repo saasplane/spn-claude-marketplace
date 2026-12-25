@@ -4,11 +4,11 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/02-constructs/02-support/04-infra/03-blueprints.md",
+        "path": "spn-foundation/docs/02-constructs/02-support/05-infra/03-blueprints.md",
         "seen": "6286b128"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/03-blueprints/",
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/03-blueprints/",
         "seen": "e4ce0514"
       }
     ]
@@ -18,7 +18,7 @@
 
 # Estate blueprints — the five layers, the tree, and what proves a change
 
-**Source of truth:** the foundation book's `docs/02-constructs/02-support/04-infra/03-blueprints.md` and `docs/04-capabilities/02-support/04-infra/03-blueprints/`. Read this card as the restatement; the book governs.
+**Source of truth:** the foundation book's `docs/02-constructs/02-support/05-infra/03-blueprints.md` and `docs/04-capabilities/02-support/05-infra/03-blueprints/`. Read this card as the restatement; the book governs.
 
 This card is provider-agnostic. The estate ships as one plugin, and a cloud is a folder inside it — a specific cloud's own account rendering, region codes and console mechanics live in that cloud's own provider ref, never here. Everything below is true of every cloud a company might bind, and of the local realization.
 

@@ -4,7 +4,7 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/07-platform.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/local/07-platform.md",
         "seen": "31e846cb"
       }
     ]
@@ -14,7 +14,7 @@
 
 # Platform — the container group from the pinned declaration
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/local/07-platform.md`. Read this as the restatement; that node governs.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/05-infra/10-providers/local/07-platform.md`. Read this as the restatement; that node governs.
 
 **Each level's storage is a MinIO of its own, in its own compose project, and a local bucket is the cloud name without `{env}`.** The platform's `spn-dmo` project stands `spn-dmo-minio` with `spn-dmo-s3-static`, `spn-dmo-s3-static-private` and `spn-dmo-s3-app`, and a space's project, such as `spn-dmo-sas`, stands `spn-dmo-sas-minio` with `spn-dmo-sas-s3-app`. A clean reset of local storage stands every bucket empty, and nothing migrates.
 

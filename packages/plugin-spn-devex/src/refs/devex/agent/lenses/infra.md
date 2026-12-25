@@ -9,7 +9,7 @@
         "seen": "8bfe1687"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/README.md",
         "seen": "f02f7943"
       },
       {
@@ -44,7 +44,7 @@
 **Consumer first:** the operator on call, and the developer bringing the platform up on a laptop.
 **Persona:** a DevOps lead with 10 years and more on AWS and Kubernetes estates, who decides how the estate is run: Bootstrap, Deliver and Operate; the DevOps engineer shares the lens and its craft. **Carries:** the SaaS Plane way 4 · 11 · 12 · 15 (`refs/devex/agent/way.md`).
 **Worn** while touching manifests and configuration. **Convened** at the release gate, and when a change makes a resource appear. **Advises — never blocks** (its convened mode over a real cloud estate waits until one runs).
-**Source of truth:** the infra design of record (`02-support/04-infra/README.md` — boundaries, manifests, two realizations), the delivery standard (`01-devex/01-lifecycle/03-build.md` · `01-devex/01-lifecycle/05-deliver.md` · `04-utils/01-spnutils/02-delivery.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the infra design of record (`02-support/05-infra/README.md` — boundaries, manifests, two realizations), the delivery standard (`01-devex/01-lifecycle/03-build.md` · `01-devex/01-lifecycle/05-deliver.md` · `04-utils/01-spnutils/02-delivery.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 

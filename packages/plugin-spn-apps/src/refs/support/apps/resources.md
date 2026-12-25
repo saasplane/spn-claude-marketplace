@@ -4,11 +4,11 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/02-constructs/02-support/03-apps/04-resources.md",
+        "path": "spn-foundation/docs/02-constructs/02-support/04-apps/04-resources.md",
         "seen": "907b6fdb"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/04-resources/",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/04-resources/",
         "seen": "e25c56f8"
       }
     ]

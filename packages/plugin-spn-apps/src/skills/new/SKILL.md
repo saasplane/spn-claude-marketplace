@@ -148,7 +148,7 @@ A module owned by one app, such as `WSP` — a scaffold target rather than a wor
 
 ## Depth
 
-The kind registry, structure profiles, and toolchain rules are restated in this plugin and are the authority at the seat. Their owning chapters are the foundation provider set (`docs/04-capabilities/02-support/03-apps/10-providers/ts`: `kinds.md`, 02-structure, 08-toolchain) — cited for provenance, **not as a lookup**. The book is not delivered, so never send anyone there to finish a task. If something you need is missing from the restatement, that is a regeneration owed, not a checkout to go find. Read `refs/devex/workspace/docs/doc-sets.md` in the **spn-devex** plugin for the node grammar in full. After scaffolding, hand off to the `implement` skill.
+The kind registry, structure profiles, and toolchain rules are restated in this plugin and are the authority at the seat. Their owning chapters are the foundation provider set (`docs/04-capabilities/02-support/04-apps/10-providers/ts`: `kinds.md`, 02-structure, 08-toolchain) — cited for provenance, **not as a lookup**. The book is not delivered, so never send anyone there to finish a task. If something you need is missing from the restatement, that is a regeneration owed, not a checkout to go find. Read `refs/devex/workspace/docs/doc-sets.md` in the **spn-devex** plugin for the node grammar in full. After scaffolding, hand off to the `implement` skill.
 
 ## The rules this step holds
 

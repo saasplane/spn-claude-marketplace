@@ -4,7 +4,7 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/09-deployments.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/gcp/09-deployments.md",
         "seen": "d65dfacc"
       }
     ]
@@ -14,7 +14,7 @@
 
 # Deployments — running locally, not on this cloud
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/gcp/09-deployments.md`. Read this as the restatement; that node governs.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/05-infra/10-providers/gcp/09-deployments.md`. Read this as the restatement; that node governs.
 
 **Nothing places a deployment on Google Cloud.** No digest is promoted here, no namespace holds one, and no edge serves one.
 

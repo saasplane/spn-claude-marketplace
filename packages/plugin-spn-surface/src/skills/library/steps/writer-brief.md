@@ -4,11 +4,11 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/16-delivery-providers/01-figma/02-managed.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/01-figma/02-managed.md",
         "seen": "9863660a"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/16-delivery-providers/01-figma/04-drawing.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/01-figma/04-drawing.md",
         "seen": "a262d22b"
       }
     ]

@@ -4,7 +4,7 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/gcp/README.md",
         "seen": "441c26c5"
       }
     ]
@@ -14,7 +14,7 @@
 
 # Google Cloud — planned, and not yet built
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/gcp/README.md`. Read this as the restatement; that node governs.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/05-infra/10-providers/gcp/README.md`. Read this as the restatement; that node governs.
 
 **Nothing of the Google Cloud realization is built yet; it is planned.** Say that plainly when somebody asks. There is no partial support and no date. Status: 🔮 planning.
 

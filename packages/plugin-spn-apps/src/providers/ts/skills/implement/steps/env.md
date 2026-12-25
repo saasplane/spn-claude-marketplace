@@ -4,11 +4,11 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/05-config/01-env.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/05-config/01-env.md",
         "seen": "272cb455"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/10-configuration.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/10-configuration.md",
         "seen": "7ad7c6b6"
       }
     ],

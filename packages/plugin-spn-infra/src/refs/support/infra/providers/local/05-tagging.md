@@ -4,7 +4,7 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/05-tagging.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/local/05-tagging.md",
         "seen": "672dc84f"
       }
     ]
@@ -14,7 +14,7 @@
 
 # Tagging — nothing is tagged on a machine
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/local/05-tagging.md`. Read this as the restatement; that node governs.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/05-infra/10-providers/local/05-tagging.md`. Read this as the restatement; that node governs.
 
 **Nothing the local provider stands up carries a tag.** No container, certificate, host record or schema receives the mandatory block a cloud rendering stamps on every resource.
 

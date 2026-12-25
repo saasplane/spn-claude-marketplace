@@ -4,7 +4,7 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/02-ground.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/gcp/02-ground.md",
         "seen": "20a35f48"
       }
     ]
@@ -14,7 +14,7 @@
 
 # Ground — nothing is brought by hand here
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/gcp/02-ground.md`. Read this as the restatement; that node governs.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/05-infra/10-providers/gcp/02-ground.md`. Read this as the restatement; that node governs.
 
 **There is no manual bootstrap for Google Cloud.** Nothing states which account a company creates first here, which mailbox recovers it, or how a domain is delegated.
 

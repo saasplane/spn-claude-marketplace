@@ -87,7 +87,7 @@ An edit to the folder changes nothing about the cache until an install copies on
   // Documents the ref REWRITES in its own words. You read the chapter and restate it.
   "docs": [
     { "path": "spn-foundation/CONCEPT.md", "section": "Kind Tests", "seen": "3f9c1e7a" },
-    { "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md", "seen": "b204d81c" }
+    { "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md", "seen": "b204d81c" }
   ],
 
   // Files you COPY rather than rewrite — a template, a schema, a sample.

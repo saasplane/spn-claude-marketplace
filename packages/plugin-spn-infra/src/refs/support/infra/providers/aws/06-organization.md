@@ -4,7 +4,7 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/06-organization.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/aws/06-organization.md",
         "seen": "f658defd"
       }
     ]
@@ -14,7 +14,7 @@
 
 # Organization up — the account tree, the guardrails, and identity
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/aws/06-organization.md`. Read this as the restatement; that node governs.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/05-infra/10-providers/aws/06-organization.md`. Read this as the restatement; that node governs.
 
 **The command is `spnutils infra organization up --cloud`.** The runbook behind this names `cinfra org up`, which never shipped.
 

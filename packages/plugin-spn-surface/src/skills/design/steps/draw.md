@@ -4,19 +4,19 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/14-delivery-library/",
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/",
         "seen": "86a38e9a"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/05-standards-names/",
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/05-names/",
         "seen": "70ffb5c7"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/09-architecture-containers/",
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/",
         "seen": "bb8afef1"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/10-architecture-layouts/",
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/05-layouts/",
         "seen": "6e292bbc"
       }
     ]

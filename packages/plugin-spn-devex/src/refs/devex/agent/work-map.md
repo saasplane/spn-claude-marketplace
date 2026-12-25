@@ -26,10 +26,10 @@ One row for each kind of work: which skill covers it, which references to read f
 | workspace | organization → product (a construct in the Products domain) → domain, in the product's lead repository → person → promise | the docs tree (`04-capabilities/01-devex/05-workspace/04-docs/03-tree.md#products-as-constructs`) |
 | repository | workspace → repository kind → node → project | the repositories construct (`02-constructs/01-devex/05-workspace/03-repos.md`) |
 | docs | repository → seat → domain → construct → section → block | the docs tree (`04-capabilities/01-devex/05-workspace/04-docs/03-tree.md`) and the blocks chapter (`04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md`) |
-| code | repository → project → module → layer → file → symbol | the app shape (`04-capabilities/02-support/03-apps/01-shape/03-architecture.md`) |
-| tests | behaviour → tier → case titled with its id | the tests chapter (`04-capabilities/02-support/03-apps/06-tests/README.md`) |
-| estate | organization → platform → environment → row | the estate shape (`04-capabilities/02-support/04-infra/01-shape/README.md`) |
-| Figma | library → page → component set → variant → property | the design library (`04-capabilities/02-support/05-surface/14-delivery-library/README.md`) |
+| code | repository → project → module → layer → file → symbol | the app shape (`04-capabilities/02-support/04-apps/01-shape/03-architecture.md`) |
+| tests | behaviour → tier → case titled with its id | the tests chapter (`04-capabilities/02-support/04-apps/06-tests/README.md`) |
+| estate | organization → platform → environment → row | the estate shape (`04-capabilities/02-support/05-infra/01-shape/README.md`) |
+| Figma | library → page → component set → variant → property | the design library (`04-capabilities/02-support/03-surface/05-delivery/01-library/README.md`) |
 | artifact site | docs → site → page kind → section → block | the docs site map (`04-capabilities/01-devex/05-workspace/04-docs/05-pages.md#the-docs-site--drawn-from-the-seats-by-one-map`) |
 
 **A card, a suggestion or a proposal in chat carries one short block.** The card row says it once: each option's code, a few lines for each option, and a Today block only where real code exists and an option changes it, at most about 15 lines in all, only what differs, elided with `...`, with real names and a name not yet defined marked as proposed. Plugin mechanics show as a journey and an outcome, never as code. A diagram follows the figure row.

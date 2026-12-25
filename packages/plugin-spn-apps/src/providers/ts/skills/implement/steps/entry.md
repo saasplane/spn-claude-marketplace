@@ -4,15 +4,15 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/03-entry/01-api.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/01-api.md",
         "seen": "f00713d2"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/03-entry/02-queue.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/02-queue.md",
         "seen": "43cfedae"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/03-entry/03-cli.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/03-cli.md",
         "seen": "3130ea93"
       }
     ],

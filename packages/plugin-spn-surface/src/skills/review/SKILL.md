@@ -16,7 +16,7 @@ description: Review the pages of a site or an app that exist. Use when the user 
         "seen": "9fcbeb4a"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
         "seen": "4a808267"
       }
     ]

@@ -4,15 +4,15 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/02-constructs/02-support/05-surface/11-architecture-app.md",
+        "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/06-app.md",
         "seen": "5dd364c0"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/11-architecture-app/",
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/06-app/",
         "seen": "6ae5aaec"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/08-web.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/08-web.md",
         "section": "Generated primitives are never hand-edited",
         "seen": "1230564a"
       }
@@ -23,7 +23,7 @@
 
 # App — What Every Surface Is Configured With
 
-Source of truth: the foundation's App construct (`docs/02-constructs/02-support/05-surface/11-architecture-app.md`) and its capability chapters (`docs/04-capabilities/02-support/05-surface/11-architecture-app/`). App is the eleventh of sixteen Surface constructs, and the last of the Architecture group.
+Source of truth: the foundation's App construct (`docs/02-constructs/02-support/03-surface/02-architecture/06-app.md`) and its capability chapters (`docs/04-capabilities/02-support/03-surface/02-architecture/06-app/`). App is the eleventh of sixteen Surface constructs, and the last of the Architecture group.
 
 Read this before you mount a surface, write a theme, or ask what a block already knows without being told. `DSApp` mounts once and hands every block below it the person's grants, their preferences, the look and the device, and the seams a block never owns itself.
 

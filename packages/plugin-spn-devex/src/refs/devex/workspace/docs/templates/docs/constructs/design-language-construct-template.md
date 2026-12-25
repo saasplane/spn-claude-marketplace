@@ -31,7 +31,7 @@
 }
 -->
 
-<!-- RESTATES: spn-foundation docs/04-capabilities/02-support/05-surface/03-standards-patterns/01-common/05-design-languages.md § A design language · § The parts · § One source for the platform's look · § The drawing scale · § How blocks meet · § Where media go · § A section's two layers · § Which layer takes a medium · § Media by kind of section · § A section's scene · § Media size by placement · § Text alignment and items · § Items with a medium
+<!-- RESTATES: spn-foundation docs/04-capabilities/02-support/03-surface/03-standards-patterns/01-common/05-design-languages.md § A design language · § The parts · § One source for the platform's look · § The drawing scale · § How blocks meet · § Where media go · § A section's two layers · § Which layer takes a medium · § Media by kind of section · § A section's scene · § Media size by placement · § Text alignment and items · § Items with a medium
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->

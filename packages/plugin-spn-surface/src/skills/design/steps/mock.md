@@ -9,7 +9,7 @@
         "seen": "82ccbc41"
       },
       {
-        "path": "spn-foundation/docs/02-constructs/02-support/05-surface/07-architecture-components.md",
+        "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/02-components.md",
         "section": "The choice table",
         "seen": "65e98b26"
       }

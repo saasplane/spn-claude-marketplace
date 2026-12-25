@@ -8,11 +8,11 @@
         "seen": "c5f347f6"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/README.md",
         "seen": "ef89dc4b"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/README.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/README.md",
         "seen": "d43c1211"
       }
     ],

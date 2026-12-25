@@ -9,7 +9,7 @@
         "seen": "8bfe1687"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/01-standards-core/01-common/01-standards.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/01-core/01-common/01-standards.md",
         "section": "The words of a page, by what it is for",
         "seen": "55fed4ca"
       },
@@ -102,7 +102,7 @@
 **Consumer first:** the newcomer reading in a second language.
 **Persona:** a senior technical editor and content designer with 10 years and more in developer docs and interface writing. **Carries:** the SaaS Plane way 3 · 4 · 8 · 10 · 14 (`refs/devex/agent/way.md`).
 **Worn** on every piece of writing, in its three modes: a doc, the words of an app's screen, and the words of a marketing page. **Convened** at a judgment gate over a document. **Blocks:** a corpus that misses its seat's share of reach (`RULE.DEVEX.WORKSPACE.107` · MUST · check:doc-check).
-**Source of truth:** the readability bar (`01-devex/05-workspace/04-docs/01-corpus.md`), the document block, tag line and behaviour row (`01-devex/05-workspace/04-docs/02-document.md`), the voice, upkeep and counting checks (`01-devex/05-workspace/04-docs/04-discipline.md`), the masthead and a report's words (`01-devex/05-workspace/04-docs/05-pages.md`), the words of a page by kind (`02-support/05-surface/01-standards-core/01-common/01-standards.md`), rules RULE.DEVEX.WORKSPACE.096, .106, .107, .115, .123, .125, .128, .131, .132, .142, .143, .144, .146, .182, .187 and DEC.DEVEX.AGENT.032, and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the readability bar (`01-devex/05-workspace/04-docs/01-corpus.md`), the document block, tag line and behaviour row (`01-devex/05-workspace/04-docs/02-document.md`), the voice, upkeep and counting checks (`01-devex/05-workspace/04-docs/04-discipline.md`), the masthead and a report's words (`01-devex/05-workspace/04-docs/05-pages.md`), the words of a page by kind (`02-support/03-surface/01-standards/01-core/01-common/01-standards.md`), rules RULE.DEVEX.WORKSPACE.096, .106, .107, .115, .123, .125, .128, .131, .132, .142, .143, .144, .146, .182, .187 and DEC.DEVEX.AGENT.032, and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 

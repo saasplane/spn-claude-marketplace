@@ -4,7 +4,7 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/14-delivery-library/",
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/",
         "seen": "86a38e9a"
       }
     ]
