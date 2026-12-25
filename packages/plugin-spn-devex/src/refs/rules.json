@@ -24049,7 +24049,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Every realization declares `DSButton`'s `variant`, `color` and `size` under the three shared names",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/03-components-actions.md",
       "heading": "DSButton",
       "decision": null,
       "restated": [
@@ -24103,7 +24103,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A layout owns the navigation and the content of a page, and never owns anything inside the content",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "DSLayout",
       "decision": null,
       "restated": [
@@ -24132,7 +24132,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A panel holds one or more content parts. It can hold one header and one footer",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSPanelContainer",
       "decision": null,
       "restated": [
@@ -24301,7 +24301,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "The page decides what fills a part",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "A part and its inset",
       "decision": null,
       "restated": [
@@ -24395,7 +24395,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The page's fill is `page-fill`, and the colour of the body sets it",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The three parts",
       "decision": null,
       "restated": [
@@ -24429,7 +24429,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Inside a bordered frame, a line divides each two parts the frame holds, unless `divided` says otherwise",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSPanelContainer",
       "decision": null,
       "restated": [
@@ -24448,7 +24448,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An item's actions are reachable without hover",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "How the navigation behaves",
       "decision": null,
       "restated": [
@@ -34207,7 +34207,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/02-support/05-surface/07-architecture-components.md",
+      "chapter": "02-constructs/02-support/05-surface/12-packages-base.md",
       "heading": "The groups",
       "decision": null,
       "restated": []
@@ -34787,7 +34787,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSTable` takes `hoverable`, a yes-or-no prop",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSTable",
       "decision": null,
       "restated": [
@@ -35521,7 +35521,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A page gives the parts of an item line to these props, and the block places them in one order",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -35550,7 +35550,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A badge always shows its word",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSBadge",
       "decision": null,
       "restated": [
@@ -35594,7 +35594,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A value of an enum is shown by its name, and never by its code",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "A value of an enum",
       "decision": null,
       "restated": [
@@ -35623,7 +35623,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An icon inside an action keeps the square of the control it sits in",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The mark",
       "decision": null,
       "restated": [
@@ -35655,7 +35655,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A page chooses the layout from the data, by the table above",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The three layouts",
       "decision": null,
       "restated": [
@@ -35682,7 +35682,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "Many groups that a person searches fit the `LIST` layout, and not `TABLE`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The three layouts",
       "decision": null,
       "restated": [
@@ -35716,7 +35716,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A search and a filter of the records are sent to the server",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "A search and a filter go to the server",
       "decision": null,
       "restated": [
@@ -35770,7 +35770,7 @@
       },
       "class": "stated in a skill",
       "sentence": "In every layout the actions of a record stand at the end of its row, its line or its card",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "A row ends with its actions",
       "decision": null,
       "restated": [
@@ -35809,7 +35809,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A value changed in a table is changed in its cell",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "A value changed in a table is changed in its cell",
       "decision": null,
       "restated": [
@@ -35838,7 +35838,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A realization draws the row in this form",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "DSDataFilters",
       "decision": null,
       "restated": [
@@ -35865,7 +35865,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A page puts the title and the actions of a panel in its header, and what closes its work in its footer",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "What a page puts in each part",
       "decision": null,
       "restated": [
@@ -36220,7 +36220,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "The foundation defines no block for a row or a grid. A stack can provide one",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "A part and its inset",
       "decision": null,
       "restated": [
@@ -36244,7 +36244,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A mark supports three shapes: round, rounded and square. It is round by default",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The mark",
       "decision": null,
       "restated": [
@@ -36278,7 +36278,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The line of facts is given to `facts`, and the block places it after the title and the description",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -36310,7 +36310,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A row of a list and an item line that lead somewhere can show an arrow at their end, with `showArrow`. It is drawn as the look-alike of an icon action",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSList",
       "decision": "DEC.SUPPORT.SURFACE.087",
       "restated": [
@@ -36344,7 +36344,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSConfirmDialog` asks a person to confirm an act, and it stays open while the act runs",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/13-components-overlays.md",
       "heading": "DSConfirmDialog",
       "decision": null,
       "restated": [
@@ -36397,7 +36397,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The look of a panel is declared by these props, and by nothing else",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "The look of a panel",
       "decision": null,
       "restated": [
@@ -36460,7 +36460,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The `pageLevel` of an item line alone decides the type of its title, its description and its facts, the size of a badge among its facts, and the size of its picture",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": "DEC.SUPPORT.SURFACE.094",
       "restated": [
@@ -36502,7 +36502,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "The actions that close the work of an entry stand in one place and in one order",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "What a page puts in each part",
       "decision": null,
       "restated": [
@@ -36536,7 +36536,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A fact is given in one of four forms, and the block draws each form the same way on every line",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -36580,7 +36580,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSList` takes `hoverable`, with the meaning it has on `DSTable`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSList",
       "decision": null,
       "restated": [
@@ -36838,7 +36838,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Beside a title, an icon, a mark and an avatar take the scale size of the title's own step name",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "What stands beside what",
       "decision": null,
       "restated": [
@@ -36867,7 +36867,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The initials of an avatar are a title step of about four tenths of the avatar",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSAvatar",
       "decision": "DEC.SUPPORT.SURFACE.105",
       "restated": [
@@ -36891,7 +36891,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The heading element of a title follows its level, and it changes no style",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -36935,7 +36935,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A title in the header of a box takes the level its box gives, where the page names none",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -36989,7 +36989,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The way back of a header is a row of its own above the title line",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "What a page puts in each part",
       "decision": null,
       "restated": [
@@ -37018,7 +37018,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An item line that is a title starts where what stands under it starts",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": "DEC.SUPPORT.SURFACE.109",
       "restated": [
@@ -37057,7 +37057,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An action at the end of a row that is a link never follows the link",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSList",
       "decision": null,
       "restated": [
@@ -37081,7 +37081,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An item line cuts nothing it draws, and the page decides what its words say",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": "DEC.SUPPORT.SURFACE.111",
       "restated": [
@@ -37108,7 +37108,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "Every level of a page has its title, and a title is larger than the titles of what stands under it",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "Which to use where",
       "decision": "DEC.SUPPORT.SURFACE.112",
       "restated": [
@@ -37376,7 +37376,7 @@
       },
       "class": "stated in a skill",
       "sentence": "In a `flush` part, the tabs place their first tab and their panel by the inset of their place",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "Navigation",
       "decision": "DEC.SUPPORT.SURFACE.118",
       "restated": [
@@ -37437,7 +37437,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A page that holds several panels puts its head above them, outside any frame, with its way back",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "What a page puts in each part",
       "decision": "DEC.SUPPORT.SURFACE.120",
       "restated": [
@@ -37471,7 +37471,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A drawer announces its title once",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/13-components-overlays.md",
       "heading": "DSDrawer",
       "decision": "DEC.SUPPORT.SURFACE.121",
       "restated": [
@@ -37493,7 +37493,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A line that says roughly when a thing last changed can show how long ago it was, through the `type` of the two date units. Its tooltip then holds the exact time",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/15-components-utility.md",
       "heading": "Utility",
       "decision": "DEC.SUPPORT.SURFACE.122",
       "restated": [
@@ -37596,7 +37596,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A mark takes `variant` with the shared vocabulary, `SPSurfaceLookVariantType`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The mark",
       "decision": null,
       "restated": [
@@ -37623,7 +37623,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A row of the body of `DSTable` can be marked as the row in view, with `selected`. A data table marks it through `selectedRecordId`, apart from the records a person ticks",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSTable",
       "decision": "DEC.SUPPORT.SURFACE.125",
       "restated": [
@@ -37691,7 +37691,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A card drawn from data is one core widget, `DSCardWidget`. It takes each group of its settings as the props of the unit that draws it, whole",
-      "chapter": "04-capabilities/02-support/05-surface/08-architecture-widgets/01-common/01-widgets.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/16-widgets.md",
       "heading": "DSCardWidget",
       "decision": "DEC.SUPPORT.SURFACE.127",
       "restated": [
@@ -37783,7 +37783,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The picture of an item line is given to `media` as data of one kind, and never as a block the page has sized. The item owns its size, and `DSItem` takes no `startIcon` beside `media`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": "DEC.SUPPORT.SURFACE.130",
       "restated": [
@@ -37817,7 +37817,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSItem` takes the record's own extra as `afterNode`, a node after the words, and it takes no prop named `actions`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": "DEC.SUPPORT.SURFACE.131",
       "restated": [
@@ -37851,7 +37851,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A row of a list holds one of three things: plain words, a line of facts, or an item line",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSList",
       "decision": "DEC.SUPPORT.SURFACE.132",
       "restated": [
@@ -37907,7 +37907,7 @@
       },
       "class": "stated in a skill",
       "sentence": "In the `TABLE` layout, the tick column and the actions column are as wide as what they hold",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The widths of the columns",
       "decision": "DEC.SUPPORT.SURFACE.134",
       "restated": [
@@ -37931,7 +37931,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The description stands directly under the title, and the line of facts 2px under whatever stands above it, at every level and in either orientation",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": "DEC.SUPPORT.SURFACE.135",
       "restated": [
@@ -37960,7 +37960,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The badge of an avatar follows the scale size of the avatar",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSAvatar",
       "decision": "DEC.SUPPORT.SURFACE.136",
       "restated": [
@@ -38081,7 +38081,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A panel of entries of the navigation belongs to the navigation, and a menu of actions does not",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "Attached and sticky",
       "decision": "DEC.SUPPORT.SURFACE.140",
       "restated": [
@@ -38202,7 +38202,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An icon-only button that opens a menu keeps its tooltip while the pointer rests on it",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/03-components-actions.md",
       "heading": "DSButton",
       "decision": null,
       "restated": [
@@ -38250,7 +38250,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A pressed toggle keeps its border in every colour, and a pressed toggle of the default hue takes a fill a person can see",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/04-components-entry-fields.md",
       "heading": "DSToggle",
       "decision": null,
       "restated": [
@@ -38284,7 +38284,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A control that acts on records is drawn only where there are records to act on",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The bar above the records",
       "decision": null,
       "restated": [
@@ -38308,7 +38308,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The control that ticks every record is a bare checkbox on the line of the rows' tick boxes",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The bar above the records",
       "decision": null,
       "restated": [
@@ -38332,7 +38332,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Wherever the `TABLE` layout may scroll sideways, the composite pins its tick column at the start edge and its actions column at the end edge",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The pinned columns",
       "decision": null,
       "restated": [
@@ -38428,7 +38428,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A badge with no `variant` draws `SUBTLE`, the light tint",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSBadge",
       "decision": null,
       "restated": [
@@ -38481,7 +38481,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An entry of the navigation is drawn by its kind, each with its own hover, so an open entry is never mistaken for one under the pointer",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The entry kinds",
       "decision": "DEC.SUPPORT.SURFACE.155",
       "restated": [
@@ -38510,7 +38510,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The navigation is drawn by units of its own, and a navigation unit takes its look as one prop, `look`, and never reads the theme",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "The navigation units",
       "decision": "DEC.SUPPORT.SURFACE.156",
       "restated": [
@@ -38544,7 +38544,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A place is named by where it stands, and never by what it holds",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The places a layout fills",
       "decision": null,
       "restated": [
@@ -38578,7 +38578,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The width is the body's, and the navigation and the content stand in its box",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The width, on the body",
       "decision": null,
       "restated": [
@@ -38612,7 +38612,7 @@
       },
       "class": "stated in a skill",
       "sentence": "With no drawing, the panel of a group is rows as tight as a menu bar's. A group can draw its own panel through `renderPanel`, and that drawing reaches the panel's edges",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "DSNavMenu",
       "decision": "DEC.SUPPORT.SURFACE.159",
       "restated": [
@@ -38646,7 +38646,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A drawing places each entry as a `DSNavEntry`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "DSNavEntry",
       "decision": null,
       "restated": [
@@ -38762,7 +38762,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "Attached and sticky",
       "decision": "DEC.SUPPORT.SURFACE.165",
       "restated": [
@@ -38835,7 +38835,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A switch takes its own `label`, drawn beside it as a checkbox draws its own, and no description; and a control with an edge steps that edge under the pointer",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/04-components-entry-fields.md",
       "heading": "DSSwitch",
       "decision": null,
       "restated": [
@@ -38859,7 +38859,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The drop area of an attachment is neutral in every state, takes a `title` and a `description`, and in `mini` is as wide as its content",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/06-components-entry-compound-fields.md",
       "heading": "DSAttachment",
       "decision": null,
       "restated": [
@@ -38883,7 +38883,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSForm.Field` takes `labelEndNode` at the end of its label line",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The two blocks of a field",
       "decision": null,
       "restated": [
@@ -38917,7 +38917,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A part of the navigation draws its line and its shadow only at the sides that face the page, and none at a side that meets the window or another part",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "Attached and sticky",
       "decision": null,
       "restated": [
@@ -38941,7 +38941,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The two blocks of a field",
       "decision": "DEC.SUPPORT.SURFACE.171",
       "restated": [
@@ -38975,7 +38975,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The bar's items and the page's content stand in one box in every layout type, at every width",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The spacing",
       "decision": null,
       "restated": [
@@ -38999,7 +38999,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A top navigation holds only the few entries that fit, on one line, and moves none of them",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The spacing",
       "decision": "DEC.SUPPORT.SURFACE.173",
       "restated": [
@@ -39023,7 +39023,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An item line draws only its content, and the place it stands in gives it its room and its highlight. Where a trigger stands on a line, its highlight reaches past the line",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": "DEC.SUPPORT.SURFACE.175",
       "restated": [
@@ -39065,7 +39065,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A cell of `DSTable`, head or data, can take `verticalAlignment`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSTable",
       "decision": null,
       "restated": [
@@ -39094,7 +39094,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A box tells the blocks in each of its parts its level, the part, and whether the part is `flush`",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "The level and the part of a box",
       "decision": null,
       "restated": [
@@ -39168,7 +39168,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A panel gives the title in its header the level of its box, `CONTAINER` unless the panel is the whole page, and a panel that is the whole page says so with `fullPage`",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "What a page puts in each part",
       "decision": null,
       "restated": [
@@ -39217,7 +39217,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The mark",
       "decision": null,
       "restated": [
@@ -39236,7 +39236,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The `headerActions` of a part is drawn after the title of its head, as one group at the end of the head, with the look of the head of a group",
-      "chapter": "04-capabilities/02-support/05-surface/08-architecture-widgets/01-common/01-widgets.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/16-widgets.md",
       "heading": "The kinds of part",
       "decision": null,
       "restated": [
@@ -39288,7 +39288,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "`DSTable` and `DSList` can reorder a fixed ordered set, through `reorder`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSList",
       "decision": null,
       "restated": [
@@ -39341,7 +39341,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A value that differs from the most common value of its row is marked as the cell that stands out in its row, or, where the page gives `baselineKey`, a value that differs from that subject's",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "DSComparison",
       "decision": null,
       "restated": [
@@ -39423,7 +39423,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The description of an item line at `PAGE` is `CONTENT_LG`, 16px, and a default mark draws its icon in the muted tone and its ring in the colour of its icon",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -39476,7 +39476,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSForm.Field` keeps its message line always, and that line is the space between two fields",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The two blocks of a field",
       "decision": null,
       "restated": [
@@ -39505,7 +39505,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/13-components-overlays.md",
       "heading": "DSDrawer",
       "decision": null,
       "restated": [
@@ -39537,7 +39537,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "`DSAccordionGroup` can be controlled, through `expandedKeys`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/06-components-entry-compound-fields.md",
       "heading": "Entry · Compound fields",
       "decision": null,
       "restated": [
@@ -39625,7 +39625,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A subject's `actions` stand in its own head cell, at the end beside its item, and take their size and their look from the place as the actions in the head of a card do",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "DSComparison",
       "decision": null,
       "restated": [
@@ -39654,7 +39654,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A mark among the item line's pictures takes its default variant from the level: `QUIET` at `PAGE` and `CONTAINER`, and `SUBTLE` at `WIDGET`, `GROUP`, `CONTENT` and `INLINE`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -39678,7 +39678,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A field carries no space around it, and whoever places the fields spaces them",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The two blocks of a field",
       "decision": null,
       "restated": [
@@ -39707,7 +39707,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSSitePage` wraps one site's page, and it is the only thing that marks a page as a site's",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "DSSitePage",
       "decision": null,
       "restated": [
@@ -39761,7 +39761,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A group of avatars overlaps its avatars as the design library draws it, and an overlapped avatar centres its initials in what shows",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSAvatar",
       "decision": null,
       "restated": [
@@ -39785,7 +39785,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A slider shows its value on its handle",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/04-components-entry-fields.md",
       "heading": "DSSlider",
       "decision": null,
       "restated": [
@@ -39863,7 +39863,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A layout has three parts, the body, the navigation and the content, each with its own look and owning only what the table gives it. The width, the spacing and the phone follow from them",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The three parts",
       "decision": "DEC.SUPPORT.SURFACE.200",
       "restated": [
@@ -40052,7 +40052,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A row that scrolls sideways is `DSHScroll`, and its arrows stand on the ground the row stands on",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/11-components-structure.md",
       "heading": "DSHScroll",
       "decision": null,
       "restated": [
@@ -40103,7 +40103,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A layout is chosen by the job of the app, as the table says, and not by how it looks",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "DSLayout",
       "decision": null,
       "restated": [
@@ -40203,7 +40203,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "`DSTabs` takes a `type`, `LINE`, `SWITCH` or `PILL`, beside its `pageLevel`, and the level gives the size and, with no type named, the look. A page names the `type` only where the level's look does not belong, and the pages of a website take `PILL`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "Navigation",
       "decision": "DEC.SUPPORT.SURFACE.209",
       "restated": [
@@ -40344,7 +40344,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Every `type` stands one under another and share the whole width",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "Navigation",
       "decision": null,
       "restated": [
@@ -40378,7 +40378,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The tabs take their colour, and the fill of their open tab, from the theme's navigation, `theme.layout.navigation`, and a row can override each",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "Navigation",
       "decision": null,
       "restated": [
@@ -40422,7 +40422,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSTabs` is lifted only where `isRaised` asks, and reads no card or container look",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "Navigation",
       "decision": null,
       "restated": [
@@ -40454,7 +40454,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A `DSItem` can stand vertical, with `orientation` `VERTICAL`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -40503,7 +40503,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "The tabs of `SWITCH` and `PILL` can stand without their bar, with `grouped={false}`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "Navigation",
       "decision": null,
       "restated": [
@@ -40525,7 +40525,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A `DSItem` can align its `afterNode` at `END`, with `afterAlign`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -40549,7 +40549,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "Navigation",
       "decision": null,
       "restated": [
@@ -40605,7 +40605,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -40624,7 +40624,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An item line at `INLINE` that shows facts beside its title gives them as `titleFacts`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -40653,7 +40653,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The page level of the tabs decides their size, and their look where the page names no `type`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "Navigation",
       "decision": null,
       "restated": [
@@ -40711,7 +40711,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A navigation's colour stays in the navigation",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The three parts",
       "decision": null,
       "restated": [
@@ -40847,7 +40847,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "Composites",
       "decision": null,
       "restated": [
@@ -40876,7 +40876,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSPanelContainer",
       "decision": null,
       "restated": [
@@ -40919,7 +40919,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A feature is sized by its `pageLevel` alone, and placed by its `type`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The level and the form",
       "decision": null,
       "restated": [
@@ -40968,7 +40968,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A feature's actions are data, and each takes its size from the level",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The items, the actions and the facts",
       "decision": null,
       "restated": [
@@ -41002,7 +41002,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A feature draws its items as item lines at a level it gives them by its own, and it gives them their orientation. Each level takes the heading element of its own level",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The items, the actions and the facts",
       "decision": "DEC.SUPPORT.SURFACE.235",
       "restated": [
@@ -41039,7 +41039,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A feature can take `facts` and `factsPlacement` of its own",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The items, the actions and the facts",
       "decision": null,
       "restated": [
@@ -41068,7 +41068,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A feature folds its form on a phone by its type, and it reads no device",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The phone and the frame",
       "decision": null,
       "restated": [
@@ -41121,7 +41121,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The description of an item line at `GROUP` is `CONTENT_MD`, 14px",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -41150,7 +41150,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A feature frames nothing unless its `lookParts` lists a part, and it takes its paint from its `look`, else from the design system's fixed feature default, `FEATURE_SURFACE_DEFAULT`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The phone and the frame",
       "decision": null,
       "restated": [
@@ -41177,7 +41177,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A `DSItem` can take an `eyebrow`, one `IDSItemFact`, and a `TEXT` fact can take a `color`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -41211,7 +41211,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A section of a page is `DSSectionContainer`, and it is the only unit that gives a part of a page its fill and its room",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSSectionContainer",
       "decision": null,
       "restated": [
@@ -41270,7 +41270,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/13-components-overlays.md",
       "heading": "DSDrawer",
       "decision": null,
       "restated": [
@@ -41299,7 +41299,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The sheet holds a draft until its button applies it",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "DSDataFilters",
       "decision": null,
       "restated": [
@@ -41328,7 +41328,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A section takes its room above and below from its size, and what it holds takes its density",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSSectionContainer",
       "decision": null,
       "restated": [
@@ -41372,7 +41372,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A split stands its two columns by `verticalAlign`: `TOP`, `CENTER` or `BOTTOM`, `CENTER` when unset",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The level and the form",
       "decision": null,
       "restated": [
@@ -41460,7 +41460,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/13-components-overlays.md",
       "heading": "DSDrawer",
       "decision": null,
       "restated": [
@@ -41484,7 +41484,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A feature's actions stand after its items, or before them where `actionsPlacement` is `BEFORE_ITEMS`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The items, the actions and the facts",
       "decision": null,
       "restated": [
@@ -41513,7 +41513,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A feature keeps every level of `SPSurfacePageLevelType`, and `CONTENT` and `INLINE` keep a look of their own",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The level and the form",
       "decision": null,
       "restated": [
@@ -41566,7 +41566,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A section reaches the edges of its place and no further",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSSectionContainer",
       "decision": null,
       "restated": [
@@ -41610,7 +41610,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Each layout marks one element for each place a section can stand in as a size container, and the marked element carries no padding at its sides",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The place a section reaches",
       "decision": null,
       "restated": [
@@ -41634,7 +41634,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A navigation unit takes every size, `SPSurfaceSizeType` from `XS` to `XL`, as every unit does",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "The navigation units",
       "decision": null,
       "restated": [
@@ -41658,7 +41658,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`TOPNAV` and `DOCK` take the width of the bar's items as `barWidth` in their config, and the theme holds none",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The bar's width and the navigation's size",
       "decision": null,
       "restated": [
@@ -41697,7 +41697,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The header stands before the content in every layout, and what it holds stands in the body's box, as the footer's does",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The four layouts",
       "decision": null,
       "restated": [
@@ -41736,7 +41736,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A grid of features under a heading is `DSFeatureGridSectionContainer`, and it takes `section`, and can take a `heading` and a `grid`",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSFeatureGridSectionContainer",
       "decision": null,
       "restated": [
@@ -41795,7 +41795,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The columns of a grid are one shape, `IDSGridColumns`, and a page sets them per screen class",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSFeatureGridSectionContainer",
       "decision": null,
       "restated": [
@@ -42015,7 +42015,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The parts of any box are `SPSurfaceBoxPartType`",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "The look of a panel",
       "decision": null,
       "restated": [
@@ -42044,7 +42044,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The word before `Container` names the box a unit draws, and the unit is written in place of that box",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "The name of a unit and its props",
       "decision": null,
       "restated": [
@@ -42073,7 +42073,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A `…PanelContainer` takes its box's props as `panel`, and a `…SectionContainer` as `section`",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "The name of a unit and its props",
       "decision": null,
       "restated": [
@@ -42097,7 +42097,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The items of a `GRID` and of `STATS` keep a width of at most one column width per column, and stand where `textAlign` puts them",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The items, the actions and the facts",
       "decision": null,
       "restated": [
@@ -42146,7 +42146,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSCard` takes no height of its own, and `fullHeight`, a yes-or-no prop that is no by default, fills a place with a set height",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSCard",
       "decision": null,
       "restated": [
@@ -42175,7 +42175,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The columns follow the screen class, and never a measured width",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSFeatureGridSectionContainer",
       "decision": null,
       "restated": [
@@ -42229,7 +42229,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The level and the form",
       "decision": null,
       "restated": [
@@ -42263,7 +42263,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The level and the form",
       "decision": null,
       "restated": [
@@ -42282,7 +42282,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The side of a sign is one box per level, whatever lines the feature has",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The level and the form",
       "decision": null,
       "restated": [
@@ -42316,7 +42316,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The items, the actions and the facts",
       "decision": null,
       "restated": [
@@ -42393,7 +42393,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The level and the form",
       "decision": null,
       "restated": [
@@ -42465,7 +42465,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`XWIDE` stands at most 1400 px, the widest step that still leaves a margin on a 1440 laptop",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The width, on the body",
       "decision": null,
       "restated": [
@@ -42523,7 +42523,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSList` can take a `title`, and it starts where the words of the rows start",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSList",
       "decision": null,
       "restated": [
@@ -42547,7 +42547,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The items, the actions and the facts",
       "decision": null,
       "restated": [
@@ -42566,7 +42566,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/02-components-media.md",
       "heading": "Motion of an icon",
       "decision": null,
       "restated": [
@@ -42719,7 +42719,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The eyebrow of a feature stands out over a display title",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The items, the actions and the facts",
       "decision": null,
       "restated": [
@@ -42748,7 +42748,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The items of a `LIST` take the width of the text part, at most the measure of the description, `62ch`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The items, the actions and the facts",
       "decision": null,
       "restated": [
@@ -42772,7 +42772,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSList",
       "decision": "DEC.SUPPORT.SURFACE.292",
       "restated": [
@@ -42791,7 +42791,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "The depth of what a section holds",
       "decision": null,
       "restated": [
@@ -42870,7 +42870,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/02-components-media.md",
       "heading": "Motion of an icon",
       "decision": null,
       "restated": [
@@ -42980,7 +42980,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A control's value is the type of the attribute it edits",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/04-components-entry-fields.md",
       "heading": "Entry · The value of a control",
       "decision": null,
       "restated": [
@@ -43075,7 +43075,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An icon takes `tone` as a text does, and `tone` wins over `color`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -43109,7 +43109,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A bare icon of an item line that the page gives no `color` and no `tone` draws in the title's colour over or under the words, and in the muted tone beside them",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -43146,7 +43146,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A page from another address, or a document the page wrote, is drawn through `DSEmbed`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/02-components-media.md",
       "heading": "DSEmbed",
       "decision": null,
       "restated": [
@@ -43170,7 +43170,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "DSComparison",
       "decision": null,
       "restated": [
@@ -43187,7 +43187,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A record is chosen by an autocomplete and not by a select",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/04-components-entry-fields.md",
       "heading": "Entry · The value of a control",
       "decision": null,
       "restated": [
@@ -43229,7 +43229,7 @@
       "params": {},
       "class": "guidance",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "DSStepper",
       "decision": null,
       "restated": [
@@ -43288,7 +43288,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "DSStepper",
       "decision": null,
       "restated": [
@@ -43322,7 +43322,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A bare icon beside the words stands in the box a mark takes there, and over or under them at its own size",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -43346,7 +43346,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSCarousel` marks every slide that is not in view `inert` and `aria-hidden`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSCarousel",
       "decision": null,
       "restated": [
@@ -43383,7 +43383,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSSectionContainer",
       "decision": null,
       "restated": [
@@ -43412,7 +43412,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The page level of a stepper decides its size, as the tabs' does, and its words follow that size",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "DSStepper",
       "decision": "DEC.SUPPORT.SURFACE.314",
       "restated": [
@@ -43451,7 +43451,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The `size` of the tabs picks the step, and the level says how far from it the tabs are drawn, one step for each level",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "Navigation",
       "decision": null,
       "restated": [
@@ -44182,7 +44182,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A part of a panel can take the prop `flush`, and the footer can also take `isSticky`. A part never takes any other prop",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSPanelContainer",
       "decision": null,
       "restated": [
@@ -44214,7 +44214,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A badge that names a kind or a type draws `OUTLINE` in `DEFAULT`, with the icon its enum gives the value where it gives one",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSBadge",
       "decision": null,
       "restated": [
@@ -44236,7 +44236,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A badge that says a state takes the hue its meaning gives, from one table, at the `variant` its place gives",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSBadge",
       "decision": null,
       "restated": [
@@ -44283,7 +44283,7 @@
       "params": {},
       "class": "guidance",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/03-components-actions.md",
       "heading": "The choice table of DSButton",
       "decision": null,
       "restated": [
@@ -44451,7 +44451,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A badge over a picture is `SOLID`, and it says a state in that state's hue",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSBadge",
       "decision": null,
       "restated": [
@@ -44509,7 +44509,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A button with no `variant` draws `OUTLINE` outside a header or a footer",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/03-components-actions.md",
       "heading": "DSButton",
       "decision": "DEC.SUPPORT.SURFACE.376",
       "restated": [
@@ -44541,7 +44541,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A word with no fill is a fact in words, a `TEXT` fact, and a link is a `DSLink`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSBadge",
       "decision": null,
       "restated": [
@@ -44568,7 +44568,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A badge is `SOLID` only over a picture",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSBadge",
       "decision": null,
       "restated": [
@@ -44590,7 +44590,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A page's button is `SOLID`, `OUTLINE`, `GHOST` or `LINK`, and the tints `QUIET`, `SUBTLE` and `SUBTLE_OUTLINE` are the place's",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/03-components-actions.md",
       "heading": "DSButton",
       "decision": null,
       "restated": [
@@ -44617,7 +44617,7 @@
       "params": {},
       "class": "guidance",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The choice table of DSBadge",
       "decision": null,
       "restated": [
@@ -44639,7 +44639,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "Several values of one set are each drawn by their own case, one size step smaller than their place",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSBadge",
       "decision": null,
       "restated": [
@@ -44656,7 +44656,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A label a person coloured is a `SUBTLE` badge in `CUSTOM`, with that colour in `customColor`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSBadge",
       "decision": null,
       "restated": [
@@ -44717,7 +44717,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A button's colour says what its act does: `PRIMARY` the main action, `ERROR` a main action that deletes or ends something, and `DEFAULT` every other",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/03-components-actions.md",
       "heading": "DSButton",
       "decision": null,
       "restated": [
@@ -44764,7 +44764,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A mark's colour says a state, from [the badge's hue table](#the-badge), or the brand, in `PRIMARY`, and else is `DEFAULT`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The mark",
       "decision": null,
       "restated": [
@@ -44796,7 +44796,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A mark that is not set up is `OUTLINE` in `DEFAULT`, and a mark that is set up takes the filled tint of its place",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The mark",
       "decision": null,
       "restated": [
@@ -44818,7 +44818,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A mark is `SOLID` only for the app's own mark beside its name, and for the chosen one of a run of marks",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The mark",
       "decision": null,
       "restated": [
@@ -44845,7 +44845,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A mark draws its icon alone, `GHOST`, only in a run of marks, for the marks that are not chosen",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The mark",
       "decision": null,
       "restated": [
@@ -44869,7 +44869,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A mark is no link, and no level rings a mark",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "The mark",
       "decision": null,
       "restated": [
@@ -44896,7 +44896,7 @@
       "params": {},
       "class": "guidance",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/03-components-actions.md",
       "heading": "The choice table of DSButton",
       "decision": null,
       "restated": [
@@ -44938,7 +44938,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A badge in a table cell is `XS`, as is a state in an item line at `CONTENT` and `INLINE`. A badge on its own is `SM`, and a badge over a picture takes the size of its place",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSBadge",
       "decision": "DEC.SUPPORT.SURFACE.391",
       "restated": [
@@ -45360,7 +45360,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "Each step of a flow usually draws every task state its task can reach, and the joins between its pages hold what the task and app page kinds hold on one page",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/10-components-navigation.md",
       "heading": "DSStepper",
       "decision": null,
       "restated": [
@@ -45379,7 +45379,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The notice stands before the header, and it is the layout's one pinned place",
-      "chapter": "04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
       "heading": "The four layouts",
       "decision": null,
       "restated": [
@@ -46025,7 +46025,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Art, a picture or the product running, keeps the level's gap in every form",
-      "chapter": "02-constructs/02-support/05-surface/07-architecture-components.md",
+      "chapter": "02-constructs/02-support/05-surface/12-packages-base.md",
       "heading": "DSFeature",
       "decision": null,
       "restated": [
@@ -46695,7 +46695,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Whatever stands boxed in a grid stands as tall as the tallest of its row, and a grid's cell hands its height to what it holds",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The phone and the frame",
       "decision": null,
       "restated": [
@@ -46734,7 +46734,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A feature takes no height of its own, and in a grid it carries its row's height down to its frame",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The phone and the frame",
       "decision": null,
       "restated": [
@@ -46768,7 +46768,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A text is aligned by `textAlign`, and a page never writes a class for it",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/01-components-typography.md",
       "heading": "DSText",
       "decision": null,
       "restated": [
@@ -46792,7 +46792,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A skeleton draws a form's fields and its heading line from the size's own tokens, and a page never sizes its bones one by one",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/12-components-feedback.md",
       "heading": "DSSkeleton",
       "decision": null,
       "restated": [
@@ -46811,7 +46811,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The content of a dialog, a drawer and a sheet stacks its parts one under another, the size's gap apart, and a page passes it no flex or gap class",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/13-components-overlays.md",
       "heading": "DSDrawer",
       "decision": null,
       "restated": [
@@ -47201,7 +47201,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Two or more features stacked in one section stand the section's stack apart, two thirds of its room on the 8 grid, and at `MD` the whole of it",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSSectionContainer",
       "decision": null,
       "restated": [
@@ -48086,7 +48086,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A second feature in a band stands at the level of the section's first",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "DSSectionContainer",
       "decision": null,
       "restated": [
@@ -48538,7 +48538,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A table's first cell leads with an avatar only where the record is a person or an organization, with a mark only where the rows are of mixed kinds, and with its text alone for a table of one kind",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "What a listing leads with",
       "decision": null,
       "restated": [
@@ -48555,7 +48555,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "An unread row shows a notch just inside its start edge and a heavier title, and never a tint of the whole row",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "Media fields by role",
       "decision": null,
       "restated": [
@@ -48572,7 +48572,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "On a phone, a record with more than four facts a person still needs keeps them as label and value pairs under its lead",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "Media fields by role",
       "decision": null,
       "restated": []
@@ -48583,7 +48583,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A person's column set is kept with the saved view",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "Media fields by role",
       "decision": null,
       "restated": []
@@ -48594,7 +48594,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "`DSPageFrameGroups` folds its three parts by the room it has, and each part has its way back",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/11-components-structure.md",
       "heading": "DSPageFrameGroups",
       "decision": null,
       "restated": [
@@ -48611,7 +48611,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "`DSPageFrameGroups` with no `groups` is the two-column form, and a chat is that form with `emptyDetail`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/11-components-structure.md",
       "heading": "DSPageFrameGroups",
       "decision": null,
       "restated": [
@@ -48628,7 +48628,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A settings page keeps the actions that cannot be undone in a danger zone: its last titled panel, set apart from the others, with each action behind a confirm",
-      "chapter": "04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
       "heading": "A danger zone",
       "decision": null,
       "restated": []
@@ -48641,7 +48641,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/02-support/05-surface/07-architecture-components.md",
+      "chapter": "02-constructs/02-support/05-surface/12-packages-base.md",
       "heading": "The groups",
       "decision": null,
       "restated": [
@@ -48663,7 +48663,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "Only the lead cell of a row takes two lines, and every other cell one",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The three layouts",
       "decision": null,
       "restated": [
@@ -48680,7 +48680,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A listing shows a picture only where it tells one record from another, and in the place its layout gives it",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "What a listing leads with",
       "decision": null,
       "restated": [
@@ -48699,7 +48699,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A media field is named by its role, and a page fills a slot by that role",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "Media fields by role",
       "decision": null,
       "restated": [
@@ -48760,7 +48760,7 @@
       "params": {},
       "class": "guidance",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "DSDataFilters",
       "decision": null,
       "restated": [
@@ -48779,7 +48779,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Unread and the accent edge are marks of the record's box, and the item line inside reads the unread mark from it",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSList",
       "decision": null,
       "restated": [
@@ -48806,7 +48806,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A record's box takes at most one accent edge, and the unread notch stands inside it",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSList",
       "decision": null,
       "restated": [
@@ -48830,7 +48830,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A page whose head stands in no box opens with `DSPageHead`, and every way back is one row above the title line",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/11-components-structure.md",
       "heading": "DSPageHead",
       "decision": null,
       "restated": [
@@ -48869,7 +48869,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A page frame places its parts and gives them nothing else",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/11-components-structure.md",
       "heading": "What a frame gives",
       "decision": null,
       "restated": [
@@ -48903,7 +48903,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSItem` is an item line and knows nothing of navigation",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -48971,7 +48971,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`DSPageLevel` gives a level, a part and `flush` to what it holds, and lays out nothing",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/11-components-structure.md",
       "heading": "DSPageLevel",
       "decision": null,
       "restated": [
@@ -49593,7 +49593,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A widget runs alone or in a page of blocks, and it is the same widget in both",
-      "chapter": "04-capabilities/02-support/05-surface/08-architecture-widgets/01-common/01-widgets.md",
+      "chapter": "04-capabilities/02-support/05-surface/14-packages-analytics/01-common/02-widgets.md",
       "heading": "A widget in a dashboard, or alone",
       "decision": null,
       "restated": [
@@ -49860,7 +49860,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "Another owner's mark is a `DSLogoBadge`, and a page never draws a body's logo of its own",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/02-components-media.md",
       "heading": "DSLogoBadge",
       "decision": null,
       "restated": []
@@ -49871,7 +49871,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A film is a `DSVideo`, and it is given by a file or by a source",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/02-components-media.md",
       "heading": "DSVideo",
       "decision": null,
       "restated": []
@@ -49882,7 +49882,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A screen stored as data is drawn by `DSSurfaceTree`, and a tool that previews a design draws it by this unit and by no walk of its own",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSSurfaceTree",
       "decision": null,
       "restated": []
@@ -49893,7 +49893,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A block of a content page is drawn by its kind's unit, in a box of its own",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/15-packages-content/01-common/01-components.md",
       "heading": "DSContentBlock",
       "decision": null,
       "restated": []
@@ -49904,7 +49904,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A link between two pages of a site is a `DSContentDoor`, and a tile of an app that is a link is a `DSItemCard`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/15-packages-content/01-common/01-components.md",
       "heading": "DSContentDoor",
       "decision": null,
       "restated": []
@@ -49915,7 +49915,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "Markdown is drawn by `DSMarkdownView`, and the view writes no element of its own",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSMarkdownView",
       "decision": null,
       "restated": []
@@ -49926,7 +49926,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "The filters of a page are `DSDataFilters`, and the page never draws a control for a filter itself",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "DSDataFilters",
       "decision": null,
       "restated": [
@@ -49943,7 +49943,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A form of fields that are data is a `DSDataForm`, and the page writes no control for a stored field",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/13-packages-data/01-common/01-components.md",
       "heading": "DSDataForm",
       "decision": null,
       "restated": []
@@ -49956,7 +49956,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/02-support/05-surface/07-architecture-components.md",
+      "chapter": "02-constructs/02-support/05-surface/14-packages-analytics.md",
       "heading": "The groups",
       "decision": null,
       "restated": [
@@ -49973,7 +49973,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A figure is drawn from the answer's total row, and a stat never sums rows itself",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/14-packages-analytics/01-common/01-components.md",
       "heading": "DSAnalyticsStat",
       "decision": null,
       "restated": []
@@ -49984,7 +49984,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "The standard is the chart the contract stores, and a stack's chart engine is its realization",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/08-components-charts.md",
       "heading": "DSChart",
       "decision": null,
       "restated": []
@@ -49995,7 +49995,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A block follows the filters its `follows` names, and each code has one owner along the chain",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/14-packages-analytics/01-common/01-components.md",
       "heading": "The drawers of DSAnalyticsBlock",
       "decision": null,
       "restated": []
@@ -50006,7 +50006,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A page of analytics is drawn by `DSAnalyticsPage`, and a page passes the stored page and fetches nothing",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/14-packages-analytics/01-common/04-pages.md",
       "heading": "DSAnalyticsPage",
       "decision": null,
       "restated": []
@@ -50017,7 +50017,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A value that holds a `unitCode` is written through one unit, `DSFormatUnit`, so a data value, an analytics figure and a stat read it the same way",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/15-components-utility.md",
       "heading": "DSFormatUnit",
       "decision": null,
       "restated": []
@@ -50030,7 +50030,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/02-support/05-surface/07-architecture-components.md",
+      "chapter": "02-constructs/02-support/05-surface/12-packages-base.md",
       "heading": "The groups",
       "decision": null,
       "restated": [
@@ -50049,7 +50049,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/02-support/05-surface/07-architecture-components.md",
+      "chapter": "02-constructs/02-support/05-surface/15-packages-content.md",
       "heading": "The groups",
       "decision": null,
       "restated": [
@@ -50097,7 +50097,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A feature's title line takes facts of its own, `titleFacts`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The items, the actions and the facts",
       "decision": null,
       "restated": [
@@ -50116,7 +50116,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The row draws Clear only where it saves work: two filters or more, and one of them off its default",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "DSDataFilters",
       "decision": null,
       "restated": [
@@ -50140,7 +50140,7 @@
       },
       "class": "stated in a skill",
       "sentence": "`lookParts` frames one part, and a frame round the whole feature is `DSFeatureCard`'s",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The items, the actions and the facts",
       "decision": null,
       "restated": [
@@ -50164,7 +50164,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A card pads nothing, and the unit it holds is the whole of it",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "DSFeatureCard",
       "decision": null,
       "restated": [
@@ -50207,7 +50207,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A name from code in a fact is a `CODE` fact, set in the code face, as a `CODE` text part is in running words",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "DSItemFacts",
       "decision": null,
       "restated": [
@@ -50226,7 +50226,7 @@
       },
       "class": "stated in a skill",
       "sentence": "An `OVERLAY` stands each cell over its first child, which is the base and sets the size",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSArrange",
       "decision": null,
       "restated": [
@@ -50261,7 +50261,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The theme holds no feature look, and its card look reaches records at `WIDGET`",
-      "chapter": "02-constructs/02-support/05-surface/07-architecture-components.md",
+      "chapter": "02-constructs/02-support/05-surface/12-packages-base.md",
       "heading": "DSFeature",
       "decision": null,
       "restated": [
@@ -50467,7 +50467,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A record's tick box and menu stand once on each form of its unit",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/07-components-composites.md",
       "heading": "The three layouts",
       "decision": null,
       "restated": [
@@ -50491,7 +50491,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A record's units are one `<State>Item` and one `<State>Feature` for each state, with variants named `<JOB>_<FORM>` for where they stand, and no `<State>Widget`",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
       "restated": [
@@ -50515,7 +50515,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A chart's look belongs to the theme, and a chart states only what it changes",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/12-packages-base/01-common/08-components-charts.md",
       "heading": "The look of a chart",
       "decision": null,
       "restated": [
@@ -50539,7 +50539,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/16-packages-artifacts/01-common/01-shared-components.md",
       "heading": "The Artifact pack",
       "decision": null,
       "restated": [
@@ -50556,7 +50556,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A Surface block's header draws only a switch that has something to switch",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/15-packages-content/01-common/01-components.md",
       "heading": "The Surface blocks",
       "decision": null,
       "restated": []
@@ -50567,7 +50567,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "The layer of a unit gives its block its frame, its cases and its switches",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/15-packages-content/01-common/01-components.md",
       "heading": "The Surface blocks",
       "decision": null,
       "restated": []
@@ -50578,7 +50578,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "`DSArtifactSitePage` on a SURFACE site shows one case for each page kind",
-      "chapter": "04-capabilities/02-support/05-surface/07-architecture-components/01-common/01-components.md",
+      "chapter": "04-capabilities/02-support/05-surface/16-packages-artifacts/01-common/01-shared-components.md",
       "heading": "The Artifact pack",
       "decision": null,
       "restated": []

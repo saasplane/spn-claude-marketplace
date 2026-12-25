@@ -18,7 +18,7 @@
         "seen": "184bb3ff"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-packages-base/01-common/17-containers.md",
         "section": "A frame is drawn once",
         "seen": "ae46f916"
       },
@@ -33,7 +33,7 @@
         "seen": "17c63eb1"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-packages-base/01-common/18-layouts.md",
         "section": "The three parts",
         "seen": "fe69dda2"
       }
