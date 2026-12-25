@@ -310,13 +310,13 @@
             "SITE": [
               {
                 "title": "DSText's choice table",
-                "path": "../../../04-capabilities/02-support/03-surface/02-architecture/02-components/01-common/01-components.md#the-choice-table-of-dstext"
+                "path": "../../../04-capabilities/02-support/03-surface/03-packages/01-base/01-common/01-components-typography.md#the-choice-table-of-dstext"
               }
             ],
             "APP": [
               {
                 "title": "DSText's choice table",
-                "path": "../../../04-capabilities/02-support/03-surface/02-architecture/02-components/01-common/01-components.md#the-choice-table-of-dstext"
+                "path": "../../../04-capabilities/02-support/03-surface/03-packages/01-base/01-common/01-components-typography.md#the-choice-table-of-dstext"
               }
             ]
           }
