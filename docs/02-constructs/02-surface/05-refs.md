@@ -12,13 +12,9 @@
 }
 -->
 
-# Refs
-
-`For: UX designer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 Refs carries, inside this plugin, the Surface rules a partner needs but has no checkout to read. Read this page to see what the folder holds, how it is arranged, and how a copy that has fallen behind the book is reported. It explains the folder and leaves each rule to the ref that states it.
-
-## Overview
 
 These rules keep the folder honest:
 

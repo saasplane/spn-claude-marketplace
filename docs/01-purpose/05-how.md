@@ -11,10 +11,6 @@
 }
 -->
 
-# How
-
-`For: Architect` · `Status: ✅ DONE`
-
 ## Overview
 
 How does the marketplace think and work? It works the SaaS Plane Way as the foundation states it, and does not narrow it: [The SaaS Plane Way](https://foundation.saasplane.ai/purpose/how). In practice that shows as three habits and one way of releasing.

@@ -12,13 +12,9 @@
 }
 -->
 
-# Tests
-
-`For: Quality engineer · Backend developer` · `Status: 🚧 IMPLEMENTING`
+## Overview
 
 Tests is the folder a plugin proves itself from, arranged so a reader can find the suite that covers a script just by following that script's own path. Read this page before you add a new suite, or when a test does not show up where you expected it. It explains the tier a suite belongs to — the level of proof it offers — and the mirror that says what it is proof of. It also says why two tiers are deliberately absent.
-
-## Overview
 
 A plugin is code, so it owes proof, and what makes that proof its own construct rather than an implementation detail is where the files sit.
 

@@ -12,13 +12,9 @@
 }
 -->
 
-# Refs
-
-`For: Backend developer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 Refs carries, inside this plugin, the foundation-book rules a partner needs but has no checkout to read. Read this page before you write a new ref here, or when you want to know how the folder is arranged. It explains the one folder per book domain, why each leaf stands on its own, and the stamp that shows a copy has fallen behind.
-
-## Overview
 
 Two rules keep the folder honest. **A ref states and never executes** — it says what is true of an apps node, and anything a skill performs lives elsewhere. And **a ref restates and adds nothing** — the book governs, the copy carries, and the copy says which version of the book it was read at, so a copy that has fallen behind can be reported rather than believed.
 

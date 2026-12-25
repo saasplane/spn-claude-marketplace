@@ -11,10 +11,6 @@
 }
 -->
 
-# This repository
-
-`For: Architect` · `Status: ✅ DONE`
-
 ## Overview
 
 spn-claude-marketplace is the plugin marketplace and the source of the plugins it lists. It realizes part of a product, the way Foundation's standards reach an agent's session, so this one page says what the repository is, and the product's own purpose is written in its lead repository, [spn-foundation](https://github.com/saasplane/spn-foundation/blob/HEAD/docs/01-purpose/README.md). [Who it's for](03-people.md) says who consumes the plugins and who authors them.

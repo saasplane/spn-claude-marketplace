@@ -12,13 +12,9 @@
 }
 -->
 
-# Skills
-
-`For: Backend developer · Web developer` · `Status: 🔮 PLANNING`
+## Overview
 
 A skill belongs to this domain when it describes work on a piece of an apps repository — scaffolding a project, building a capability, running the suites, proving a package, or publishing the repository. Read this page before you add a new skill here, or when you want to know why one is missing. It explains why the longest skills read their steps from elsewhere, why a mode is an argument rather than a second folder, and which skill is deliberately absent.
-
-## Overview
 
 Each of those is a different walk, and each lives in one folder under this plugin's `skills/`.
 

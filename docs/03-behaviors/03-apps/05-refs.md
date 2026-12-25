@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Refs
-
-`For: Backend developer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 The table below lists the promises [Refs](../../02-constructs/03-apps/05-refs.md) makes. A row says what somebody can do and what they see when they do it.
 

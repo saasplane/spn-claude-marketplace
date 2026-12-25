@@ -12,13 +12,9 @@
 }
 -->
 
-# Plugin
-
-`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 This plugin carries this repository's estate standard — the rules for the infrastructure a product runs on — into a session that is working on one, in one folder. Read this page to see what this plugin claims about itself and when a session loads it. It explains the manifest, the marketplace entry, and the version rule it shares with its two sibling plugins.
-
-## Overview
 
 A rule an agent never loads is a rule nobody follows. `spn-infra` carries one manifest, one entry in the marketplace list, and a set of construct folders beneath it, and every other page of this domain names something inside that container.
 

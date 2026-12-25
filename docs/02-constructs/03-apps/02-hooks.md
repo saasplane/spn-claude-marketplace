@@ -12,13 +12,9 @@
 }
 -->
 
-# Hooks
-
-`For: Architect · Backend developer` · `Status: 🚧 IMPLEMENTING`
+## Overview
 
 This plugin wires exactly one moment of a session — the point where a file is about to change — because every rule it holds is about what a file contains. Read this page to see why one moment is enough here, and which calls that one moment covers. It explains the single wired entry and how its dispatcher decides what to run.
-
-## Overview
 
 The core plugin wires several moments across a wide set of tools, because its rules are about how a session behaves — what it opened, what it ran, what it is about to say. **This plugin's rules are all about text**, so it claims the moment a write is about to happen and nothing else. Reading a file, running a command or ending a turn cannot introduce a pattern in a contract, a service or a test, so a hook there would cost a start-up and answer nothing.
 

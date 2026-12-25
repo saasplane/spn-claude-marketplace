@@ -12,13 +12,9 @@
 }
 -->
 
-# The Plugin
-
-`For: Architect · Engineering leader` · `Status: 🔮 PLANNING`
+## Overview
 
 A plugin carries one of this repository's standards into a running session, in one folder: its manifest, its entry in the marketplace list, the installed copy a session actually reads, and the version field that names which bytes those are. Read this page before you edit a manifest, or when a change does not seem to take effect. It names the three files involved, then walks through what each one holds and how they connect.
-
-## Overview
 
 A rule an agent cannot load is a rule it cannot follow, however well the rule is written. So this folder is one small manifest and one entry in a list this repository keeps by hand, and every other construct in this domain sits inside it as a folder of its own.
 

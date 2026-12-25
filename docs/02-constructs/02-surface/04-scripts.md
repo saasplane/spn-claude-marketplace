@@ -12,13 +12,9 @@
 }
 -->
 
-# Scripts
-
-`For: Web developer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 Scripts holds everything this plugin executes, divided by what calls each file: the entry the wiring names, the check it asks, the command line a person types, and the libraries the others read from the shared support folder. Read this page to see what runs, what reads what, and which files this plugin does not own.
-
-## Overview
 
 Today the plugin runs these checks:
 

@@ -9,9 +9,7 @@
 }
 -->
 
-# spn-devex
-
-`For: Architect · Backend developer` · `Status: 🔮 PLANNING`
+## Overview
 
 The model for the plugin every repository loads, whatever world it declares. One file per construct, in an order where nothing appears before something it depends on.
 

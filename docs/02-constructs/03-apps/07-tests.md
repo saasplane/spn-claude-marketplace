@@ -12,13 +12,9 @@
 }
 -->
 
-# Tests
-
-`For: Quality engineer · Backend developer` · `Status: 🔮 PLANNING`
+## Overview
 
 This plugin ships rules that other repositories are held to, so it owes proof of its own, carried in a Tests folder built the same way this domain asks every project it governs to build one. Read this page before you add a new suite, or when you want to know why one level of proof is missing on purpose. It explains the one deliberate exception to that convention, and the rule that nothing here may count its own depth.
-
-## Overview
 
 **The folders are the convention and the framework is not.** The stack's own test step puts a project's suites at its root, divided by tier, never beside the source — and that is followed here exactly. What is not followed is the choice of runner. These suites drive real hook processes through standard input and read what those processes write back, so a framework would wrap a subprocess harness inside another harness and buy nothing.
 

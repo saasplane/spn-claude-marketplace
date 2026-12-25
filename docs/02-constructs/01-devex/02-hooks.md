@@ -12,13 +12,9 @@
 }
 -->
 
-# Hooks
-
-`For: Architect · Backend developer` · `Status: 🚧 IMPLEMENTING`
+## Overview
 
 A hook is code a plugin wires to a moment a session offers, so the runtime calls it and the rule is asked again on every single call. Read this page to learn the whole frame a hook works inside: the file that declares the wiring, the moments a session offers, and the shape a hook is handed and hands back. The last section states the two promises every hook keeps.
-
-## Overview
 
 A rule that lives only in a document is read once, trusted from memory, and then broken by somebody who never opened it. A hook is how this repository avoids that: it is code the runtime itself calls, at a moment it chooses, rather than a document somebody might skip.
 

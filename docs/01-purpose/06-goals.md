@@ -11,10 +11,6 @@
 }
 -->
 
-# Goals
-
-`For: Architect` · `Status: ✅ DONE`
-
 ## Overview
 
 How do we know the marketplace works? A restated rule does not drift from its chapter without a checker saying so, each promise a plugin makes has a case behind it, and a plugin installs and proves itself in a fresh window. The outcomes of SaaS Plane as a whole are [Goals](https://foundation.saasplane.ai/purpose/goals).

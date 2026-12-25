@@ -11,10 +11,6 @@
 }
 -->
 
-# Why
-
-`For: Architect` · `Status: ✅ DONE`
-
 ## Overview
 
 Why does SaaS Plane publish plugins? Its rules are written in the foundation book, and an agent session never opens that book: it reads what a runtime loaded when the window started. So a rule that lives only in a chapter reaches nobody, however well the chapter is written. This repository starts from one belief: the book is where a rule is written, and a plugin is how the rule reaches a session. This page holds the problem it ends, why it is public, and what having no channel would cost.

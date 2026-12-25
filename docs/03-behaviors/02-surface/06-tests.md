@@ -10,9 +10,7 @@
 }
 -->
 
-# Behaviors — Tests
-
-`For: Quality engineer · Web developer` · `Status: 🔮 PLANNING`
+## Overview
 
 The table below lists the promises [Tests](../../02-constructs/02-surface/06-tests.md) makes. A row says what somebody can do and what they see when they do it.
 

@@ -12,13 +12,9 @@
 }
 -->
 
-# Providers
-
-`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 This plugin serves every cloud an estate can run on, and everything that varies between clouds sits in one folder per cloud under `providers/`. Read this page before you add a new cloud, or when you want to know why these folders hold only scripts. It explains why adding a cloud means adding a folder rather than editing a gate, and what decides whether a folder also carries a skills half.
-
-## Overview
 
 **A skills half is earned by changing the authoring stack.** In the apps domain the instance *is* the stack, so a provider there always changes the language the work is written in and always carries a procedure. Here the instance is the cloud, and the cloud does not change what an author writes: an estate declaration is provider-neutral, and every rendering is written against OpenTofu whichever cloud it will reach. So the walk is the same on every cloud, and **this plugin is not expected to grow a skills half**. The asymmetry is a fact about the two domains rather than a gap in one of them.
 

@@ -12,13 +12,9 @@
 }
 -->
 
-# Refs
-
-`For: Editor · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read. Read this page before you write a new ref, or when a drift check tells you one has fallen behind. It explains how the hash lets a run report a chapter that moved, and the three ways a restatement can fail to be comparable at all.
-
-## Overview
 
 A citation nobody checks is a promise nobody keeps. The chapter it names moves on, the words copied from it quietly stop being true, and nobody finds out until it matters. A ref is how this repository keeps that promise: the hash lets a run say *this chapter moved since I copied it*.
 

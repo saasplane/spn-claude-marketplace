@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Scripts
-
-`For: DevOps engineer · Security engineer` · `Status: 🔮 PLANNING`
+## Overview
 
 [Scripts](../../02-constructs/04-infra/04-scripts.md) makes these promises. A row says what somebody can do and what they see when they do it.
 

@@ -11,10 +11,6 @@
 }
 -->
 
-# What
-
-`For: Architect` · `Status: ✅ DONE`
-
 ## Overview
 
 What do you get from the marketplace? Five plugins that your agent loads, and the checkers that read a repository and report on it. This page holds the plugins, the five kinds of instrument and what the repository refuses to be.

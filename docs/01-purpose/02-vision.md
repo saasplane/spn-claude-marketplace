@@ -11,10 +11,6 @@
 }
 -->
 
-# Vision
-
-`For: Architect` · `Status: ✅ DONE`
-
 ## Overview
 
 What is true once the standards ship as plugins? Your agent session loads the SaaS Plane standards instead of waiting for you to read them. This page is the vision of the marketplace. The vision of the foundation, which this repository delivers, is [What SaaS Plane Makes True](https://foundation.saasplane.ai/purpose/vision).

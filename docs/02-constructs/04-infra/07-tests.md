@@ -12,13 +12,9 @@
 }
 -->
 
-# Tests
-
-`For: DevOps engineer · Quality engineer` · `Status: 🔮 PLANNING`
+## Overview
 
 This plugin proves its own gate — the rules that refuse a file — in a Tests folder arranged so moving a source file moves its test with it. Read this page before you add a new rule, or when you want to know what a rule must be proven against. It explains why each rule is checked both against what it must refuse **and** against what it must let through, and how the folder finds the plugin root instead of counting hops to it.
-
-## Overview
 
 A gate nobody proves is a gate nobody can trust to be narrow. This plugin's refusals are regular expressions over text somebody is about to write, and a rule that is one character too greedy refuses correct files until somebody turns the whole gate off.
 

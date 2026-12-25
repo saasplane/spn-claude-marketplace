@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Tests
-
-`For: Quality engineer · Backend developer` · `Status: 🔮 PLANNING`
+## Overview
 
 [Tests](../../02-constructs/01-devex/08-tests.md) makes the promises below. A row says what somebody can do and what they see when they do it.
 

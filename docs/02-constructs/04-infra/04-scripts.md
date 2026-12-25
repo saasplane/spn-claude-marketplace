@@ -12,13 +12,9 @@
 }
 -->
 
-# Scripts
-
-`For: DevOps engineer · Security engineer` · `Status: 🔮 PLANNING`
+## Overview
 
 Scripts holds the gate that catches what must never appear in an estate declaration — a credential, an identifier a tool should discover for itself, a cloud provider's own string outside the one entry allowed to hold it — before it is written. Read this page before you add a new rule here, or when you want to know which file actually runs at write time. It explains the dispatcher the wiring calls, the gate that decides which rules have an opinion about a file, and the named rule bodies that check the text directly.
-
-## Overview
 
 An estate declaration says what infrastructure should exist, and things that must never appear in one are cheap to catch at the moment somebody writes them and expensive to find later.
 

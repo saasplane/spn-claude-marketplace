@@ -12,13 +12,9 @@
 }
 -->
 
-# Scripts
-
-`For: Backend developer · Architect` · `Status: 🚧 IMPLEMENTING`
+## Overview
 
 Scripts is the one folder that holds everything a plugin can execute — the checks a hook composes, the tools a person reaches by typing their path, and the library code both sides read. Read this page before you add a new script, or when you are not sure whether a rule belongs in a hook or in a tool. It explains how each kind is reached and the two habits every file in the folder keeps.
-
-## Overview
 
 Two habits run through the whole folder. The first is that **a script names the chapter it restates** in its own header, so the rule has exactly one home and a change is made there first. The second is that **a script reads the smallest slice its question needs**. Reading everything on every call once cost three quarters of every millisecond the hooks had spent, and a gate that makes a session slow is a gate somebody eventually removes.
 

@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Scripts
-
-`For: Web developer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 The table below lists the promises [Scripts](../../02-constructs/02-surface/04-scripts.md) makes. A row says what somebody can do and what they see when they do it.
 
