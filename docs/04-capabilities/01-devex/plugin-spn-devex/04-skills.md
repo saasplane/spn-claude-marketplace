@@ -53,7 +53,7 @@
 
 **Why** — *the listing is what a session holds in full*, one line per skill, and the body is read only once a description matches. A description written as a catalogue entry never fires.
 **What** — each description states the class of ask the skill answers and gives the phrasing that should trigger it, including the words a developer actually types.
-**How** — the frontmatter opens the file and carries `name` and `description` and nothing else; the `spn:restates` stamp follows it. Read any `SKILL.md` under `packages/plugin-spn-devex/src/skills/`, the first four lines. `packages/plugin-spn-devex/tests/unit/skills/t-frontmatter-first.mjs` fails on any skill of the four plugins that opens with something else.
+**How** — the frontmatter opens the file and carries `name` and `description` and nothing else; the `spn:plugin` stamp follows it. Read any `SKILL.md` under `packages/plugin-spn-devex/src/skills/`, the first four lines. `packages/plugin-spn-devex/tests/unit/skills/t-frontmatter-first.mjs` fails on any skill of the four plugins that opens with something else.
 
 ### The stage stays here, and the realization supplies its layer
 
@@ -100,7 +100,7 @@
 ### Every skill carries a stamp, because prose drifts silently
 
 **Why** — *a skill with no stamped block is invisible to the drift run*, so a chapter could move and every skill restating it would keep reading as though nothing had happened.
-**What** — each `SKILL.md` opens with a `spn:restates` block naming the chapters it restates and the hash it last read there.
+**What** — each `SKILL.md` opens with a `spn:plugin` block naming the chapters it restates and the hash it last read there.
 **How** — the block is read by the same parser a ref's is, so a stale skill and a stale ref are one finding rather than two. `packages/plugin-spn-devex/src/scripts/commands/restates/check.ts`, run as `spn-devex restates check`.
 
 ### A step opens with the rules its skill holds

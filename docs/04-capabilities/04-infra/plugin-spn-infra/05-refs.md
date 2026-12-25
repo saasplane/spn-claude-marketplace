@@ -46,7 +46,7 @@ The cards sit under `packages/plugin-spn-infra/src/refs/support/infra/`. Each re
 
 ## Follows the pattern
 
-- The `spn:restates` block, the stamp and what drift means — [Refs](../../../02-constructs/01-devex/06-refs.md)
+- The `spn:plugin` block, the stamp and what drift means — [Refs](../../../02-constructs/01-devex/06-refs.md)
 - How a ref is stamped, parsed and compared — [Refs in spn-devex](../../01-devex/plugin-spn-devex/06-refs.md)
 
 ## Special handling

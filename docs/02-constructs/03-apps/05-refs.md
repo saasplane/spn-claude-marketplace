@@ -28,7 +28,7 @@ This construct realizes the book's `01-devex/02-agent/04-plugins`.
 | a domain folder | — | one folder per book domain, and the only kind of folder this tree holds at its top |
 | a group | — | a folder under a domain; a file under it is named for a construct the book states |
 | the face | `README.md` | a folder's own subject, which is what makes a folder a subject rather than a bucket |
-| the stamp | `spn:restates` | the block at the top naming each chapter this file restates and the hash last read from it |
+| the stamp | `spn:plugin` | the block at the top naming each chapter this file restates and the hash last read from it |
 | drift | — | the state where a stamped hash no longer matches the chapter, which is what a run reports |
 | a stack entry | `providers/<stack>/` | what is **true** of one stack — its kinds, naming, generation, tests and conformance |
 

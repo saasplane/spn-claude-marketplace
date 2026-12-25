@@ -30,7 +30,7 @@ This construct realizes the book's `01-devex/02-agent/04-plugins`.
 | a ref | `refs/` | a self-contained markdown leaf restating a chapter of the book, written out rather than linked to |
 | a domain folder | `support/` | one folder per book domain, and the only kind of folder this tree holds at its top |
 | a group | `surface/` | a folder under a domain; a file under it is named for a construct the book states |
-| the stamp | `spn:restates` | the block at the top naming each chapter this file restates and the hash last read from it |
+| the stamp | `spn:plugin` | the block at the top naming each chapter this file restates and the hash last read from it |
 | a spec copy | `app-patterns/` · `site-patterns/` | a folder of skeleton specs, byte-identical to the book's, which a page starts from |
 | the snapshot | `construct.snapshot.json` | the CONSTRUCT snapshot written from the book of each release, which `unit show` reads |
 | drift | — | the state where a stamped hash no longer matches the chapter, which is what a run reports |

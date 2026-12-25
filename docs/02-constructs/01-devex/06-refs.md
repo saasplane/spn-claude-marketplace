@@ -8,7 +8,7 @@
   "dependsOn": ["plugin-set"],
   "description": "A copy of a rule that says the moment it has fallen behind.",
   "summary": "A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read.",
-  "keywords": ["ref", "spn:restates", "seen", "hash", "drift", "unstamped"]
+  "keywords": ["ref", "spn:plugin", "seen", "hash", "drift", "unstamped"]
 }
 -->
 
@@ -27,7 +27,7 @@ This construct realizes the book's `01-devex/02-agent/04-plugins`.
 | Term | Contract term | What it means |
 | --- | --- | --- |
 | a ref | — | a markdown file under a plugin's `refs/`, restating part of the foundation book for a reader who cannot open it |
-| the block | `spn:restates` | a comment at the top of that file, holding strict JSON, naming what the file restates |
+| the block | `spn:plugin` | a comment at the top of that file, holding strict JSON, naming what the file restates |
 | a stamp | `Citation` | one entry of the block — a chapter's path, an optional section, and the hash last read there |
 | the hash | `seen` | eight characters over the cited text, with trailing spaces and surrounding blank lines removed |
 | drift | — | a stamp whose hash no longer matches the chapter's text today |

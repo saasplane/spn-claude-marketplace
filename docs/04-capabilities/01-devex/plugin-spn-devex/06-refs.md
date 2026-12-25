@@ -42,11 +42,11 @@ The files under `packages/plugin-spn-devex/src/refs/devex/` each restate part of
 | The rules index | `src/refs/rules.json` | written by the plugins build from the book: every rule's level, holder and class, where the book states it, and each plugin file that restates it; the session start and the skill steps read it |
 | The block and its hash | `src/scripts/lib/restates.ts` | parsing, the hash, and the undeclared, unstamped and unread classification |
 | The comparison | `src/scripts/commands/restates/check.ts` | every stamp re-read against a book handed to it, run as `spn-devex restates check` |
-| A stamped block, as written | the first lines of `src/refs/devex/workspace/workspace.md` | the `spn:restates` comment: each chapter's path, an optional section, and its hash |
+| A stamped block, as written | the first lines of `src/refs/devex/workspace/workspace.md` | the `spn:plugin` comment: each chapter's path, an optional section, and its hash |
 
 ## Follows the pattern
 
-- The `spn:restates` block, the stamp and what drift means — [The Ref](../../../02-constructs/01-devex/06-refs.md)
+- The `spn:plugin` block, the stamp and what drift means — [The Ref](../../../02-constructs/01-devex/06-refs.md)
 - How a tool is run and how it grades — [Scripts in spn-devex](05-scripts.md)
 
 ## Special handling
