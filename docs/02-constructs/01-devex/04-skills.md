@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "skill-set",
-  "variant": "construct",
+  "type": "construct",
   "title": "Skills",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "IMPLEMENTING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# Skills
-
-`For: Architect · Engineering leader` · `Status: 🚧 IMPLEMENTING`
+## Overview
 
 A skill is a named unit of work a session can be asked for — a folder holding a description that is matched against the work at hand, and the instructions that load only once that description matches. Read this page before you write a new skill, or when you want to know why one did not fire. It explains what a skill's description must do, and the rule that a skill carries steps and never a rule of its own.
-
-## Overview
 
 Loading every rule this repository knows into every turn would drown the turn that needed one of them. So a skill narrows that: a name, a sentence saying when it applies, and the instructions for doing that one thing, read only once the work at hand matches the sentence.
 

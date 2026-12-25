@@ -10,9 +10,7 @@
 }
 -->
 
-# Behaviors — spn-claude-marketplace
-
-`For: Product manager · Quality engineer` · `Status: 🔮 PLANNING`
+## Overview
 
 **What** — this seat answers what a person can do, in the consumer's own words.
 

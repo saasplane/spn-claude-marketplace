@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-checks",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Scripts",
   "lenses": ["SERVER_DEV", "ARCHITECT"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Scripts
-
-`For: Backend developer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 [Scripts](../../02-constructs/01-devex/05-scripts.md) makes the promises below. A row says what somebody can do and what they see when they do it.
 

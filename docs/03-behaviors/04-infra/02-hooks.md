@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-estate-hooks",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Hooks",
   "lenses": ["INFRA", "TRUST"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Hooks
-
-`For: DevOps engineer · Security engineer` · `Status: 🔮 PLANNING`
+## Overview
 
 [Hooks](../../02-constructs/04-infra/02-hooks.md) makes the promises below. A row says what somebody can do and what they see when they do it.
 

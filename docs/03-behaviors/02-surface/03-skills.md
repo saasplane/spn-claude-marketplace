@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-surface-skills",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Skills",
   "lenses": ["UX", "WEB_DEV"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Skills
-
-`For: UX designer · Web developer` · `Status: 🔮 PLANNING`
+## Overview
 
 The table below lists the promises [Skills](../../02-constructs/02-surface/03-skills.md) makes. A row says what somebody can do and what they see when they do it.
 

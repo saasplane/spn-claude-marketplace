@@ -9,9 +9,7 @@
 }
 -->
 
-# spn-apps
-
-`For: Backend developer · Web developer` · `Status: 🔮 PLANNING`
+## Overview
 
 The model for everything that can only be said about one stack. One file per construct, in an order where nothing appears before something it depends on.
 

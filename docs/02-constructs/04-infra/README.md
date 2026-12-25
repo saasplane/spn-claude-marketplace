@@ -9,9 +9,7 @@
 }
 -->
 
-# spn-infra
-
-`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 The model for the estate world, whatever cloud sits behind it. One file per construct, in an order where nothing appears before something it depends on.
 

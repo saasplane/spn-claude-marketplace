@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-estate-skills",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Skills",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Skills
-
-`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 [Skills](../../02-constructs/04-infra/03-skills.md) makes the promises below. A row says what somebody can do and what they see when they do it.
 

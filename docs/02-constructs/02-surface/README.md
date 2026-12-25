@@ -9,9 +9,7 @@
 }
 -->
 
-# spn-surface
-
-`For: UX designer · Web developer` · `Status: 🔮 PLANNING`
+## Overview
 
 The model for everything a plugin can say about what a person sees and touches before a stack is chosen. One file per construct, in an order where nothing appears before something it depends on.
 

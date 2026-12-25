@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "stack-checks",
-  "variant": "construct",
+  "type": "construct",
   "title": "Scripts",
   "lenses": ["SERVER_DEV", "WEB_DEV"],
   "status": "IMPLEMENTING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# Scripts
-
-`For: Backend developer · Web developer` · `Status: 🚧 IMPLEMENTING`
+## Overview
 
 Scripts holds everything this plugin executes, divided by what calls each file — the wiring, the gate the wiring asks, the tools a person or agent runs by typing their path, and the libraries the others read. Read this page before you add a script here, or when you want to know which file runs a given command. It explains how the gate resolves a write to the declared stack without naming one, and what the commands over this domain's own registers do.
-
-## Overview
 
 The decisions below shape the whole folder. **Nothing here names a stack** — the gate reads the declaration and resolves into a provider, so the code that knows a language sits outside this folder entirely. And **a tool writes only what a run found** — part of a behaviour row is somebody's decision, and a tool writing over that would turn a declaration into a guess.
 

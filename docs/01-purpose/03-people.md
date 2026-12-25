@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "spn-claude-marketplace-who",
-  "variant": "purpose",
+  "type": "purpose",
   "title": "Who It's For",
   "lenses": ["LEAD", "ARCHITECT", "SERVER_DEV", "WEB_DEV", "QA", "INFRA", "TRUST", "PARTNER"],
   "status": "DONE",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Who It's For
-
-`For: Engineering leader · Architect · Backend developer · Web developer · Quality engineer · DevOps engineer · Security engineer · Partner / integrator` · `Status: ✅ DONE`
+## Overview
 
 Two kinds of reader consume this repository, and only one of them is a person. **Developers meet these plugins through their agent.** And **`spnutils` reads the marketplace as a machine** — it is the CLI that decides which plugins a repository loads, installs them, and keeps the installed copies matching the source. Both consumers are served by the same files, and neither is an afterthought of the other.
 

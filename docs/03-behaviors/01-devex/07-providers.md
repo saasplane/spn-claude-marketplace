@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-provider-set",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Providers",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Providers
-
-`For: Architect · Engineering leader` · `Status: 🔮 PLANNING`
+## Overview
 
 The table below lists the promises [Providers](../../02-constructs/01-devex/07-providers.md) makes. A row says what somebody can do and what they see when it works.
 

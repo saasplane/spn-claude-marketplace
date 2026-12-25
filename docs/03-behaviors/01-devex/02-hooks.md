@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-hook-set",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Hooks",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Hooks
-
-`For: Architect · Backend developer` · `Status: 🔮 PLANNING`
+## Overview
 
 The table below lists the promises [Hooks](../../02-constructs/01-devex/02-hooks.md) makes. A row says what somebody can do and what they see when they do it.
 

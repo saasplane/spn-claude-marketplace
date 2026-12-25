@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "estate-hooks",
-  "variant": "construct",
+  "type": "construct",
   "title": "Hooks",
   "lenses": ["INFRA", "TRUST"],
   "status": "PLANNING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# Hooks
-
-`For: DevOps engineer · Security engineer` · `Status: 🔮 PLANNING`
+## Overview
 
 This plugin wires exactly one moment of a session — the point just before a write happens — because every rule it holds is about what a file contains. Read this page to see why one moment and two calls are enough to cover it. It explains the command this plugin names against the plugin root, and why no other moment is needed.
-
-## Overview
 
 A credential, an identifier a tool discovers for itself, a provider's own string outside the entry that sanctions it, a hand edit to built output — each of these is a property of text somebody is about to write. So the wiring is as narrow as the rules are. It claims one moment, narrows it to two calls, and sends both to one command.
 

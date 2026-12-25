@@ -9,9 +9,7 @@
 }
 -->
 
-# spn-infra — What It Promises
-
-`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 Each file here holds the rows of one construct, and it sits at the same path and the same number as the construct that states them.
 

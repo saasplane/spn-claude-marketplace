@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "surface-hooks",
-  "variant": "construct",
+  "type": "construct",
   "title": "Hooks",
   "lenses": ["ARCHITECT", "UX"],
   "status": "PLANNING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# Hooks
-
-`For: Architect · UX designer` · `Status: 🔮 PLANNING`
+## Overview
 
 This plugin wires exactly one moment of a session, the point where the Figma connector is about to run a script, and one tool, because its one rule is about what that script says. Read this page to see why one moment and one tool are enough here, and what the entry does with a call. It explains the single wired entry and its dispatcher.
-
-## Overview
 
 A script handed to the connector runs against a person's design file. The connector refuses some of what it is given and throws on the rest, and either answer arrives after the call. **A rule that reads the script before the call is the only one that can save the call**, so this plugin claims that moment, narrowed to the connector's script runner, and nothing else. Reading a file, running a command or ending a turn cannot put a bad script into the connector.
 

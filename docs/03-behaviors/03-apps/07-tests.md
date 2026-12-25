@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-apps-tests",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Tests",
   "lenses": ["QA", "SERVER_DEV"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Tests
-
-`For: Quality engineer · Backend developer` · `Status: 🔮 PLANNING`
+## Overview
 
 The table below lists the promises [Tests](../../02-constructs/03-apps/07-tests.md) makes. A row says what somebody can do and what they see when they do it.
 

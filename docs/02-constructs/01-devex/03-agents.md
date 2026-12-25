@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "agent-set",
-  "variant": "construct",
+  "type": "construct",
   "title": "Agents",
   "lenses": ["LEAD", "ARCHITECT"],
   "status": "PLANNING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# Agents
-
-`For: Engineering leader · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 An agent here is a named persona a session can call in the middle of a turn, for a second, independent read on a change. Read this page before you write a new persona, or if you need to know what one is allowed to decide. It covers the file that decides when a persona answers, the authority its own file grants it, and the viewpoint — called a lens — it is handed when convened.
-
-## Overview
 
 The context that wrote a change has already agreed with every reason it gave itself. So a persona is convened with its own name in the middle of a turn, carrying only what its own file grants it — a second read without opening a second window. A backend developer reads a change differently than a security reviewer does, and a lens is that difference written down: one file per engineering function, handed to a reviewing brief at the moment it is convened.
 

@@ -8,9 +8,7 @@
 }
 -->
 
-# Constructs — The Model This Repository Is About
-
-`For: Architect · Backend developer · Web developer` · `Status: 🔮 PLANNING`
+## Overview
 
 This seat is the model: one file per construct, saying what a thing is, what it is made of, what it depends on, and what it refuses. The behaviours seat and the capabilities seat are both written in these words — one in the consumer's spelling, one in the contract's — so neither can be written until the words exist here.
 
@@ -23,9 +21,9 @@ This seat is the model: one file per construct, saying what a thing is, what it 
 
 **The glossary is on each domain's face, not here.** One row per term — the word a consumer uses, the term the contract uses, and what it means — with the term linked to the construct that declares it, generated from that domain's own `Terms` tables. It sits on the domain because that is where a term is decided, and a reader looking a word up is already in the domain that gives it meaning. A term defined twice in one domain is invariant 2's finding.
 
-## From the concept: Domains — The domains it holds
+## Domains
 
-**This repository is a monorepo of plugins, so it divides by plugin.** A monorepo divides by the
+These are the domains it holds. **This repository is a monorepo of plugins, so it divides by plugin.** A monorepo divides by the
 thing it holds many of, and what this one holds many of is Claude plugins for SaaS Plane. Each is a
 domain, with a subsection here and one folder of the same name in every *What* seat.
 

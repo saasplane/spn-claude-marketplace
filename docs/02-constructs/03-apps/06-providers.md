@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "apps-providers",
-  "variant": "construct",
+  "type": "construct",
   "title": "Providers",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "IMPLEMENTING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# Providers
-
-`For: Architect · Backend developer` · `Status: 🚧 IMPLEMENTING`
+## Overview
 
 Providers is the one folder in this plugin allowed to name a language, holding everything that varies with the language a project is written in, one folder per stack. Read this page before you add a second stack, or when you want to know why adding one means adding a folder rather than editing a gate. It explains why this domain's provider always carries both halves, and how a skill and a gate each reach into it.
-
-## Overview
 
 **This domain's provider carries both halves, and it always will.** A provider earns a half that a skill loads when the instance changes the language the work is written in — and here the instance *is* the stack, so writing a contract, a service and an entry is a different procedure in a different language every time. That is a fact about this domain rather than a stage it is passing through.
 
