@@ -12,7 +12,7 @@
     {
       "heading": "Today",
       "required": true,
-      "note": "What exists now, one level-3 heading for each domain the part touches (two to four), as an explanation in plain words with no code.",
+      "note": "What exists now, one level-3 heading for each domain the arc touches (two to four), as an explanation in plain words with no code.",
       "subsections": [
         {
           "repeat": {
@@ -21,7 +21,7 @@
           },
           "heading": {
             "pattern": null,
-            "from": "one domain the part touches, as one word from the domain list"
+            "from": "one domain the arc touches, as one word from the domain list"
           },
           "blocks": [
             "PARAGRAPH",
@@ -52,7 +52,7 @@
           },
           "heading": {
             "pattern": null,
-            "from": "one domain the part changes, as one word from the domain list"
+            "from": "one domain the arc changes, as one word from the domain list"
           },
           "divide": {
             "one": "one domain: its changes, each a noun with its block",
@@ -92,25 +92,25 @@
     }
   ]
 } -->
-<!-- A BUILD PAGE: one build part of a workstream, at workstreams/<workstream folder>/arcs/N<nnn>/arc.md, an ARC
+<!-- A BUILD PAGE: one build arc of a workstream, at workstreams/<workstream folder>/arcs/N<nnn>/arc.md, an ARC
      page, written for the developer who reads it to decide and approve. It has three zones. The HEADER (breadcrumb,
-     PART <n> eyebrow, title, summary, badges) and the AFTER containers (Landing, Questions) are drawn from records
+     ARC <n> eyebrow, title, summary, badges) and the AFTER containers (Landing, Questions) are drawn from records
      and never written. The CONTENT is this Markdown, wrapped whole: Today and Proposed under exactly those names.
-     It argues nothing the approach page argues. Placeholders: {{NAME}} the part's name, such as "Course booking" ·
-     {{OUTCOME}} what the part leaves done, in one sentence. -->
+     It argues nothing the approach page argues. Placeholders: {{NAME}} the arc's name, such as "Course booking" ·
+     {{OUTCOME}} what the arc leaves done, in one sentence. -->
 # Build page
 
 ## Head
 
 <!-- Keys of the head, `<!-- spn:page { "mtype": "ARC", "code": … } -->`. The head is drawn: the breadcrumb, the kind
-     eyebrow (PART <n>), the title and summary (the part record's `title` and `goal`), and the badges: status, *n of m steps*,
+     eyebrow (ARC <n>), the title and summary (the arc record's `title` and `goal`), and the badges: status, *n of m rows*,
      KPIs and questions. Never write them as a block and never type a status or a count. -->
 
 | Field | Holds |
 | --- | --- |
 | `title` | {{NAME}} |
 | `description` | {{OUTCOME}} |
-| `code` | the part's number such as `N001` |
+| `code` | the arc's number such as `N001` |
 
 ## Collect
 
@@ -118,7 +118,7 @@
 
 | Read | Gives |
 | --- | --- |
-| the part's row on the approach page, and its decisions | what the part does, and the domains it touches |
+| the arc's row on the approach page, and its decisions | what the arc does, and the domains it touches |
 | `arcs/<arc>/sheet.json` | each file operation, so a diff is copied from its entry and checked against it |
 | `arcs/<arc>/facts.jsonl` | what each file holds today, pinned to its commit |
 
@@ -128,10 +128,10 @@
 
 | Gather | Where it lives | It feeds |
 | --- | --- | --- |
-| the people the part serves and what they do today | the people of the product's data, the app's pages | each Today heading |
+| the people the arc serves and what they do today | the people of the product's data, the app's pages | each Today heading |
 | the files that change, and what each holds today | the change sheet's entries, and the files read at their commit | the Today explanations, and each diff or new file |
 | the behaviours before and after | the behaviours files of the book, and the person each is for | Product |
-| the metrics and goals the part moves | the workstream's value file and the KPI catalogue | Product and Analytics |
+| the metrics and goals the arc moves | the workstream's value file and the KPI catalogue | Product and Analytics |
 
 ## Body
 
@@ -139,11 +139,11 @@
 
 ### Today
 
-<!-- Heading: "Today", level 2, then one level-3 heading for each domain the part touches, two to four. Blocks fit: PARAGRAPH, at most one TABLE or LIST. It is an explanation in plain words, with real names and values, and no code: a diff or a file belongs in Proposed. Reader gets: the thing as it is, by domain. How to divide: one heading for each domain; a domain of one sentence joins the domain it explains. -->
+<!-- Heading: "Today", level 2, then one level-3 heading for each domain the arc touches, two to four. Blocks fit: PARAGRAPH, at most one TABLE or LIST. It is an explanation in plain words, with real names and values, and no code: a diff or a file belongs in Proposed. Reader gets: the thing as it is, by domain. How to divide: one heading for each domain; a domain of one sentence joins the domain it explains. -->
 
 ### Proposed
 
-<!-- Heading: "Proposed", level 2, then one level-3 heading for each domain the part changes, in the order Product, Data, Server, Web, Infra, Surface, Analytics, DevEx, and only the domains changed. Under each, one level-4 heading for each change, a noun, then one or two sentences and its block. Blocks fit by domain: Product shows behaviours before and after in the words of the person they are for, a journey step as a DIAGRAM, a KPI added or a goal changed as a TABLE of values; Data a DIFF of the contract or the schema; Server a DIFF or a new file as CODE; Web a SURFACE_PREVIEW of the screen; Infra a TABLE of values; Surface a SURFACE_PREVIEW or a TABLE; Analytics a TABLE of the metric; DevEx a LIST or a TREE of the command or the file. A diff is copied from its change-sheet entry and checked against it. Each change lands in the repository that owns it, which Landing shows. Reader gets: the thing as it will be. How to divide: a change is one noun and one block; two changes in one file for one reason merge; a domain with no change has no heading. -->
+<!-- Heading: "Proposed", level 2, then one level-3 heading for each domain the arc changes, in the order Product, Data, Server, Web, Infra, Surface, Analytics, DevEx, and only the domains changed. Under each, one level-4 heading for each change, a noun, then one or two sentences and its block. Blocks fit by domain: Product shows behaviours before and after in the words of the person they are for, a journey step as a DIAGRAM, a KPI added or a goal changed as a TABLE of values; Data a DIFF of the contract or the schema; Server a DIFF or a new file as CODE; Web a SURFACE_PREVIEW of the screen; Infra a TABLE of values; Surface a SURFACE_PREVIEW or a TABLE; Analytics a TABLE of the metric; DevEx a LIST or a TREE of the command or the file. A diff is copied from its change-sheet entry and checked against it. Each change lands in the repository that owns it, which Landing shows. Reader gets: the thing as it will be. How to divide: a change is one noun and one block; two changes in one file for one reason merge; a domain with no change has no heading. -->
 
 ### Drawn containers
 

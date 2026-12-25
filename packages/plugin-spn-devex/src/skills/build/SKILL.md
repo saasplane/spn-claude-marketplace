@@ -264,7 +264,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **The base language's Surface site is Support's, and the foundation builds none** (`RULE.DEVEX.WORKSPACE.681` · MUST · skill:spn-devex/build)
 - **A Compass is a written page of a workspace's docs site, of the kind `COMPASS`: one for the organization, and one under each product's page** (`RULE.DEVEX.WORKSPACE.683` · MUST · skill:spn-devex/build)
 - **A Compass has one tab for each environment the estate declares, and each tab has its own address** (`RULE.DEVEX.WORKSPACE.684` · MUST · skill:spn-devex/build)
-- **A Compass is written from declarations, so it is full before anything runs, and each row is taken from what is declared and never guessed** (`RULE.DEVEX.WORKSPACE.685` · MUST · skill:spn-devex/build)
+- **A Compass is a docs page whose own Markdown carries its body, written to its template, with local domains only and no secret value, and a build reads nothing outside the repository for it** (`RULE.DEVEX.WORKSPACE.685` · MUST · skill:spn-devex/build)
 - **The pages are written for a developer, who reads them to understand, decide and approve** (`RULE.DEVEX.WORKSPACE.697` · MUST · skill:spn-devex/build)
 - **Written words are Markdown checked against a template, and a data page has neither: its page kind lists data sections, each reading typed records through a known dataset's reader, and the agent writes the data and never the page.** (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build)
 - **The Insights page kinds are data pages, each with the sections its kind lists, and their fill-in templates do not exist.** (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build)

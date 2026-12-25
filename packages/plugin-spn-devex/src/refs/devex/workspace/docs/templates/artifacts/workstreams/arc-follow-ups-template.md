@@ -42,16 +42,16 @@
     }
   ]
 } -->
-<!-- A FOLLOW-UPS PAGE: the wrap-up part of a workstream, at workstreams/<workstream folder>/arcs/follow-ups/arc.md,
+<!-- A FOLLOW-UPS PAGE: the follow-ups arc of a workstream, at workstreams/<workstream folder>/arcs/follow-ups/arc.md,
      an ARC page, written for the developer who reads it to decide whether the workstream can close. The HEADER and
      the AFTER containers are drawn from records and never written. The CONTENT is this Markdown: Outcome, written at
-     close. Placeholders: {{NAME}} the part's name · {{OUTCOME}} what the wrap-up leaves done, in one sentence. -->
+     close. Placeholders: {{NAME}} the arc's name · {{OUTCOME}} what the follow-ups arc leaves done, in one sentence. -->
 # Follow-ups page
 
 ## Head
 
 <!-- Keys of the head, `<!-- spn:page { "mtype": "ARC", "code": "follow-ups" } -->`. The head is drawn: the breadcrumb, the kind
-     eyebrow (FOLLOW-UPS), the title and summary (the part record's `title` and `goal`), and the badges: status,
+     eyebrow (FOLLOW-UPS), the title and summary (the arc record's `title` and `goal`), and the badges: status,
      *Ready to close n of 6* and questions. -->
 
 | Field | Holds |
@@ -66,7 +66,7 @@
 
 | Read | Gives |
 | --- | --- |
-| each part's landed changes and the goal | what shipped, by domain |
+| each arc's landed changes and the goal | what shipped, by domain |
 | the approach page's What | what was planned, so what changed and why can be told |
 | the close gate | what is ready and what is not |
 
@@ -81,9 +81,9 @@
 ### Drawn containers
 
 <!-- Nothing here is written. The AFTER zone draws, in this order, from the records:
-     Close      ▸ Done when · Steps · Decisions · Questions · KPIs · Releases, each ✓ or ✗ with one plain line. Done when is
+     Close      ▸ Done when · Rows · Decisions · Questions · KPIs · Releases, each ✓ or ✗ with one plain line. Done when is
                   the workstream's done-when with its proof; it is shown here and nowhere else.
-     Leftovers  ▸ Fixes · Backlog · Dropped, each "from <part> · <step>" by title.
+     Leftovers  ▸ Fixes · Backlog · Dropped, each "from <arc> · <row>" by title.
      Releases   ▸ one row for each repository: version · date · tests; pending fixes fold under their release.
-     Carried    ▸ one row for each carried step, and the part that takes it.
+     Carried    ▸ one row for each carried row, and the arc that takes it.
      Questions  ▸ one row for each open question. -->
