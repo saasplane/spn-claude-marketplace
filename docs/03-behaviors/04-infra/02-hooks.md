@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-estate-hooks",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Hooks",
   "lenses": ["INFRA", "TRUST"],
   "status": "PLANNING",

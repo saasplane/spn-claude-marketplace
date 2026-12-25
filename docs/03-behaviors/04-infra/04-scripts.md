@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-estate-guard",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Scripts",
   "lenses": ["INFRA", "TRUST"],
   "status": "PLANNING",

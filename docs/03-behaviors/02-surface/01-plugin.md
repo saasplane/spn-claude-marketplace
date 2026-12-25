@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-surface-plugin",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — The Plugin",
   "lenses": ["ARCHITECT", "UX"],
   "status": "PLANNING",

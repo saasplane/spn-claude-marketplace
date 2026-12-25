@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "stack-refs",
-  "variant": "construct",
+  "type": "construct",
   "title": "Refs",
   "lenses": ["SERVER_DEV", "ARCHITECT"],
   "status": "PLANNING",

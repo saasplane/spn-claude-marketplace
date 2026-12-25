@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "estate-plugin",
-  "variant": "construct",
+  "type": "construct",
   "title": "Plugin",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",

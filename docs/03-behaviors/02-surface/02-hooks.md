@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-surface-hooks",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Hooks",
   "lenses": ["ARCHITECT", "UX"],
   "status": "PLANNING",

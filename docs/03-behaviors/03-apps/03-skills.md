@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-stack-skills",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Skills",
   "lenses": ["SERVER_DEV", "WEB_DEV"],
   "status": "PLANNING",

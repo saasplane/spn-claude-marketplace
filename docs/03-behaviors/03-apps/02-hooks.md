@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-apps-hooks",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Hooks",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "estate-hooks",
-  "variant": "construct",
+  "type": "construct",
   "title": "Hooks",
   "lenses": ["INFRA", "TRUST"],
   "status": "PLANNING",

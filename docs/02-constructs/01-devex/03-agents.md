@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "agent-set",
-  "variant": "construct",
+  "type": "construct",
   "title": "Agents",
   "lenses": ["LEAD", "ARCHITECT"],
   "status": "PLANNING",

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "plugin-set",
-  "variant": "construct",
+  "type": "construct",
   "title": "The Plugin",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
@@ -83,7 +83,7 @@ Installing reads an entry, copies that plugin's folder, and stores it where a se
 
 A plugin folder holds any mix of the constructs this domain names, and owes none of them. Each construct is named by its own page, and none of them is described here. The folders to open are these:
 
-:::records{view=rows name=Plugin}
+:::items{view=rows name=Plugin}
 - **`spn-devex`** — every construct except `providers/`, which is why it is the folder to open to see what a full plugin looks like
 - **`spn-apps` and `spn-infra`** — a `providers/` folder each, and no `agents/`
 :::

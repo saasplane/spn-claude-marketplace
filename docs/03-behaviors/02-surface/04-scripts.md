@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-surface-scripts",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Scripts",
   "lenses": ["WEB_DEV", "ARCHITECT"],
   "status": "PLANNING",

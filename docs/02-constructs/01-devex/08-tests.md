@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "tests",
-  "variant": "construct",
+  "type": "construct",
   "title": "Tests",
   "lenses": ["QA", "SERVER_DEV"],
   "status": "IMPLEMENTING",

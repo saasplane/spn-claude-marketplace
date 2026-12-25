@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-estate-plugin",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Plugin",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "surface-refs",
-  "variant": "construct",
+  "type": "construct",
   "title": "Refs",
   "lenses": ["UX", "ARCHITECT"],
   "status": "PLANNING",

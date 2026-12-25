@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "ref-set",
-  "variant": "construct",
+  "type": "construct",
   "title": "Refs",
   "lenses": ["VOICE", "ARCHITECT"],
   "status": "PLANNING",
@@ -83,7 +83,7 @@ A check that walks only the block can validate only what the file declared, so a
 
 ### Restatement failures — Three ways a restatement fails, and they are not the same finding
 
-:::records{view=rows name=Finding}
+:::items{view=rows name=Finding}
 - **Undeclared** — prose naming a source the block leaves out, which no run can see
 - **Unstamped** — a file saying what it restates and carrying no block at all, so nothing machine-readable exists to compare
 - **Unread** — a name no check can resolve to a file, which is an under-report rather than a hidden fault

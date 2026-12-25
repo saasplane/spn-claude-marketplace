@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-checks",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Scripts",
   "lenses": ["SERVER_DEV", "ARCHITECT"],
   "status": "PLANNING",

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "apps-plugin",
-  "variant": "construct",
+  "type": "construct",
   "title": "The Plugin",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",

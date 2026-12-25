@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-estate-skills",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Skills",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",

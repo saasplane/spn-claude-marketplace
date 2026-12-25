@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "surface-tests",
-  "variant": "construct",
+  "type": "construct",
   "title": "Tests",
   "lenses": ["QA", "WEB_DEV"],
   "status": "PLANNING",

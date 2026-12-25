@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-provider-set",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Providers",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "hook-set",
-  "variant": "construct",
+  "type": "construct",
   "title": "Hooks",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "IMPLEMENTING",

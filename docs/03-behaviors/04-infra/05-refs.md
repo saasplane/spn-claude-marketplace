@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-estate-refs",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Refs",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-estate-tests",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Tests",
   "lenses": ["INFRA", "QA"],
   "status": "PLANNING",

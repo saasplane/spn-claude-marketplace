@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-apps-providers",
-  "variant": "behaviors",
+  "type": "behaviors",
   "title": "Behaviors — Providers",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "stack-checks",
-  "variant": "construct",
+  "type": "construct",
   "title": "Scripts",
   "lenses": ["SERVER_DEV", "WEB_DEV"],
   "status": "IMPLEMENTING",
