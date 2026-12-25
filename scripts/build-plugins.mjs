@@ -177,7 +177,14 @@ async function writeRules() {
   // SPN_BOOK names a book that is not the sibling `spn-foundation`, as a worktree set holds it beside its checkouts.
   const book = findBook(process.env.SPN_BOOK || undefined, ROOT);
   if (book === null) return { book: null };
-  return { book, ...writeRulesIndex(book, ROOT) };
+  const result = writeRulesIndex(book, ROOT);
+  // A book that gives no rules is the wrong book, never an empty rule set: what it wrote is put back from git and the
+  // build stops, so a plugin never ships with an empty rules index (12-26: a book worktree read 0 rules and emptied it).
+  if (result.rules === 0) {
+    if (result.written.length) execFileSync("git", ["checkout", "--", ...result.written], { cwd: ROOT, stdio: "ignore" });
+    throw new Error(`the book at ${book} gives 0 rules: build from the merged book beside this checkout, or point SPN_BOOK at one that reads`);
+  }
+  return { book, ...result };
 }
 
 /**
