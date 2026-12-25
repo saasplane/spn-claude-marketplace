@@ -1,3 +1,20 @@
+<!-- spn:plugin
+{
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "The sources of a site — data and artifacts",
+        "seen": "e0fc25e6"
+      }
+    ],
+    "decisions": [],
+    "files": null
+  }
+}
+-->
+
 <!-- This file states no rule of the book: it is how the agent prepares and keeps an artifact site, written from the contract's `saasplane/devex/artifact.ts` and from what `spnutils artifacts` refuses. The book's pages chapter holds the shape (§ The sources of a site — data and artifacts), and this file restates it. -->
 # Artifact sites — preparing one and keeping it current
 

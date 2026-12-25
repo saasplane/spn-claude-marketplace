@@ -1,38 +1,41 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8bfe1687"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/README.md",
-      "seen": "f02f7943"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-      "seen": "0df1f09f"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-      "seen": "a33129ff"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
-      "seen": "effe1877"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-      "section": "A task has three possible fates, and promotion is only one of them",
-      "seen": "2c989bf3"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-      "section": "Repo tasks",
-      "seen": "4f718a18"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "The consumer first, and the share of the way each lens carries",
+        "seen": "8bfe1687"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/README.md",
+        "seen": "f02f7943"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
+        "seen": "0df1f09f"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+        "seen": "a33129ff"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
+        "seen": "effe1877"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
+        "section": "A task has three possible fates, and promotion is only one of them",
+        "seen": "2c989bf3"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
+        "section": "Repo tasks",
+        "seen": "4f718a18"
+      }
+    ]
+  }
 }
 -->
 

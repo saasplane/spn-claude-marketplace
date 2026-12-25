@@ -1,22 +1,62 @@
-<!-- spn:runbook
+<!-- spn:plugin
 {
   "id": "close-and-retire",
+  "type": "RUNBOOK",
   "title": "Close or retire a window",
   "stage": "window",
   "owner": "spn-devex",
   "version": 1,
-  "triggers": ["the developer says to retire this window", "a workstream is closed", "a window ends with its work delivered"],
-  "steps": [
-    { "id": "shape", "do": "Pick the closing shape from the closing moments table", "command": null, "rule": "RULE.DEVEX.WORKSPACE.206" },
-    { "id": "close-gate", "do": "For a workstream, run the close; it checks the gate, stamps DONE and moves the folder", "command": "spn-devex workstream close", "rule": "RULE.DEVEX.WORKSPACE.313" },
-    { "id": "worktree", "do": "Remove the worktree set before the close, never after", "command": "spnutils workspace worktree remove", "rule": "RULE.DEVEX.WORKSPACE.325" },
-    { "id": "message", "do": "Write the closing message in its shape", "command": null, "rule": "RULE.DEVEX.WORKSPACE.452" }
+  "triggers": [
+    "the developer says to retire this window",
+    "a workstream is closed",
+    "a window ends with its work delivered"
   ],
-  "doneWhen": { "check": "close-message", "artifact": "the reply after a close command's success text" },
+  "steps": [
+    {
+      "id": "shape",
+      "do": "Pick the closing shape from the closing moments table",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.206"
+    },
+    {
+      "id": "close-gate",
+      "do": "For a workstream, run the close; it checks the gate, stamps DONE and moves the folder",
+      "command": "spn-devex workstream close",
+      "rule": "RULE.DEVEX.WORKSPACE.313"
+    },
+    {
+      "id": "worktree",
+      "do": "Remove the worktree set before the close, never after",
+      "command": "spnutils workspace worktree remove",
+      "rule": "RULE.DEVEX.WORKSPACE.325"
+    },
+    {
+      "id": "message",
+      "do": "Write the closing message in its shape",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.452"
+    }
+  ],
+  "doneWhen": {
+    "check": "close-message",
+    "artifact": "the reply after a close command's success text"
+  },
   "blocking": true,
-  "trust": false
+  "trust": false,
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/close-and-retire.md",
+        "section": null,
+        "seen": "82fd3347"
+      }
+    ]
+  }
 }
 -->
+
 # Close or retire a window
 
 `Runbook: window · spn-devex · v1`

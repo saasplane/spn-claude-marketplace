@@ -1,15 +1,18 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/05-surface/10-architecture-layouts.md",
-      "seen": "ec2cbb9e"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/10-architecture-layouts/",
-      "seen": "6e292bbc"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/05-surface/10-architecture-layouts.md",
+        "seen": "ec2cbb9e"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/10-architecture-layouts/",
+        "seen": "6e292bbc"
+      }
+    ]
+  }
 }
 -->
 

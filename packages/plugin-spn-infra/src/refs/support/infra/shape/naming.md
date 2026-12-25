@@ -1,21 +1,24 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/01-shape/02-coordinates.md",
-      "seen": "e154fad5"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/06-modules/02-config.md",
-      "section": "The published vocabulary",
-      "seen": "89632ac6"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/04-infra/06-modules.md",
-      "section": "The rungs",
-      "seen": "10174c8d"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/01-shape/02-coordinates.md",
+        "seen": "e154fad5"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/06-modules/02-config.md",
+        "section": "The published vocabulary",
+        "seen": "89632ac6"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/04-infra/06-modules.md",
+        "section": "The rungs",
+        "seen": "10174c8d"
+      }
+    ]
+  }
 }
 -->
 

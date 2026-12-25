@@ -1,78 +1,96 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/home-template.md",
+        "section": null,
+        "seen": "7f25c151"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "DOCS_HOME",
+      "GUIDE_HOME",
+      "HELP_HOME",
+      "CHANGELOG_HOME",
+      "BLOG_HOME",
+      "SURFACE_HOME",
+      "INSIGHTS_HOME",
+      "WORKSTREAMS_HOME"
+    ],
+    "head": "HOME",
+    "rail": false,
+    "drawn": {
+      "DOCS": [
+        "intro with search",
+        "categories, up to six cards, then View all",
+        "popular pages",
+        "latest pages"
+      ],
+      "GUIDE": [
+        "intro",
+        "categories, up to six cards, then View all",
+        "popular guides",
+        "latest guides"
+      ],
+      "HELP": [
+        "intro with the search bar",
+        "categories",
+        "picks"
+      ],
+      "CHANGELOG": [
+        "intro",
+        "newest releases, from the feed"
+      ],
+      "BLOG": [
+        "intro",
+        "latest posts, from the feed",
+        "categories",
+        "authors"
+      ],
+      "SURFACE": [
+        "an area for each language, with where to start in it"
+      ],
+      "INSIGHTS": [
+        "search",
+        "a door to the organization; with one product it opens the product's page",
+        "a door to products",
+        "a door to functions",
+        "a door to teams",
+        "a door to repositories",
+        "a door to measures"
+      ],
+      "WORKSTREAMS": [
+        "every workstream by status"
+      ]
+    },
+    "sections": [
+      {
+        "free": true,
+        "min": 0,
+        "note": "A home keeps no body: the site draws it, an INSIGHTS home too, from the workspace's data.",
+        "divide": {
+          "one": "one door or one short passage that sends the reader on, with a link",
+          "split": "when a passage holds two doors",
+          "merge": "when a passage is one sentence, it joins the one before",
+          "order": "the order the reader should visit the pages"
+        }
+      }
+    ]
+  },
+  "page": null
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The sources of a site — content, data and artifacts · § The docs site — drawn from the seats by one map · § The templates — the pages, and the two seat files behind them
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "DOCS_HOME",
-    "GUIDE_HOME",
-    "HELP_HOME",
-    "CHANGELOG_HOME",
-    "BLOG_HOME",
-    "SURFACE_HOME",
-    "INSIGHTS_HOME",
-    "WORKSTREAMS_HOME"
-  ],
-  "head": "HOME",
-  "rail": false,
-  "drawn": {
-    "DOCS": [
-      "intro with search",
-      "categories, up to six cards, then View all",
-      "popular pages",
-      "latest pages"
-    ],
-    "GUIDE": [
-      "intro",
-      "categories, up to six cards, then View all",
-      "popular guides",
-      "latest guides"
-    ],
-    "HELP": [
-      "intro with the search bar",
-      "categories",
-      "picks"
-    ],
-    "CHANGELOG": [
-      "intro",
-      "newest releases, from the feed"
-    ],
-    "BLOG": [
-      "intro",
-      "latest posts, from the feed",
-      "categories",
-      "authors"
-    ],
-    "SURFACE": [
-      "an area for each language, with where to start in it"
-    ],
-    "INSIGHTS": [
-      "search",
-      "a door to the organization; with one product it opens the product's page",
-      "a door to products",
-      "a door to functions",
-      "a door to teams",
-      "a door to repositories",
-      "a door to measures"
-    ],
-    "WORKSTREAMS": [
-      "every workstream by status"
-    ]
-  },
-  "sections": [
-    {
-      "free": true,
-      "min": 0,
-      "note": "A home keeps no body: the site draws it, an INSIGHTS home too, from the workspace's data.",
-      "divide": {
-        "one": "one door or one short passage that sends the reader on, with a link",
-        "split": "when a passage holds two doors",
-        "merge": "when a passage is one sentence, it joins the one before",
-        "order": "the order the reader should visit the pages"
-      }
-    }
-  ]
-} -->
 <!-- A SITE'S HOME PAGE: the home `SITE_PAGE` record of data/sites/<code>/, one to a site. `spnutils data site page add`
      writes it as a head and no body, and a home keeps no body: the site draws its picks, its feed and its
      doors from the site's settings and its items. Its page type is HOME.

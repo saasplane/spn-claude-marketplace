@@ -1,15 +1,18 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/05-surface/09-architecture-containers.md",
-      "seen": "a937ec1f"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/09-architecture-containers/",
-      "seen": "bb8afef1"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/05-surface/09-architecture-containers.md",
+        "seen": "a937ec1f"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/09-architecture-containers/",
+        "seen": "bb8afef1"
+      }
+    ]
+  }
 }
 -->
 

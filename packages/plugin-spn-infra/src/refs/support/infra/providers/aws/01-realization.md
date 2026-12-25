@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/01-realization.md",
-      "seen": "541877cb"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/01-realization.md",
+        "seen": "541877cb"
+      }
+    ]
+  }
 }
 -->
+
 # Realization — what AWS renders today, and what it binds
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/aws/01-realization.md`. Read this as the restatement; that node governs.

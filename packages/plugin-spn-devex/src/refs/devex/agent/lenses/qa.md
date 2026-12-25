@@ -1,36 +1,39 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8bfe1687"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
-      "seen": "7d07319c"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
-      "section": "Code coverage is reported, never enforced",
-      "seen": "64be0e7c"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
-      "section": "The behaviour rows are the denominator",
-      "seen": "a998b228"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
-      "section": "What a run owes",
-      "seen": "2f301486"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
-      "section": "Scope — where you stand decides what runs",
-      "seen": "dd119739"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "The consumer first, and the share of the way each lens carries",
+        "seen": "8bfe1687"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "seen": "7d07319c"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "section": "Code coverage is reported, never enforced",
+        "seen": "64be0e7c"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "section": "The behaviour rows are the denominator",
+        "seen": "a998b228"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "section": "What a run owes",
+        "seen": "2f301486"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/06-tests/README.md",
+        "section": "Scope — where you stand decides what runs",
+        "seen": "dd119739"
+      }
+    ]
+  }
 }
 -->
 

@@ -61,9 +61,9 @@ const overview = (doors, extra = "") => `<!-- spn:doc
 ${LINK}
 <div class="sds-page"><p>Who this is for: an architect.</p>
 ${doors.map((d) => `<p><a href="${d}">Read it</a></p>`).join("\n")}
-<!-- spn:generated glossary — do not edit inside these markers; \`docs.ts face\` writes it -->
+<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"glossary\",\"by\":\"docs.ts face\"} -->
 <a href="constructs/gloss-construct.html">gloss</a>
-<!-- /spn:generated -->
+<!-- /spn:region -->
 <p><a href="https://example.com/x">out</a> <a href="#s1">in</a></p>
 </div>
 `;

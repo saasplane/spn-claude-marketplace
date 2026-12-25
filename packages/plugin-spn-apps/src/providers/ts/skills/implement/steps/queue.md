@@ -1,3 +1,23 @@
+<!-- spn:plugin
+{
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/03-entry/02-queue.md",
+        "seen": "43cfedae"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
+        "seen": "6c590122"
+      }
+    ],
+    "decisions": [],
+    "files": null
+  }
+}
+-->
+
 # Step: queue — the consuming side of async work
 
 A queue entry is an entry like any other: it parses a message, calls a contract service method, and holds no business logic. What makes it its own step is that the producing side is authorization-checked and the consuming side is not, so the seam between them carries rules a controller never needs.

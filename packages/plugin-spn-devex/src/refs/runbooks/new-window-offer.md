@@ -1,22 +1,61 @@
-<!-- spn:runbook
+<!-- spn:plugin
 {
   "id": "new-window-offer",
+  "type": "RUNBOOK",
   "title": "Offer a new window as the conversation grows",
   "stage": "window",
   "owner": "spn-devex",
   "version": 1,
-  "triggers": ["the window's context has grown long", "the window reaches a clean point of its own arcs"],
-  "steps": [
-    { "id": "read-size", "do": "Read how much context the window holds before the reply, never after it", "command": null, "rule": "RULE.DEVEX.AGENT.103" },
-    { "id": "clean-point", "do": "Find the window's clean point: no row of its arcs running and no helper of its own out", "command": "spn-devex workstream go show", "rule": "RULE.DEVEX.AGENT.182" },
-    { "id": "offer", "do": "Say the offer as the last line of the reply, and write nothing more under it", "command": null, "rule": "RULE.DEVEX.AGENT.179" },
-    { "id": "wait", "do": "Give the handover only when the developer says yes; a forced stop gives it at once", "command": "spn-devex workstream handover", "rule": "RULE.DEVEX.WORKSPACE.387" }
+  "triggers": [
+    "the window's context has grown long",
+    "the window reaches a clean point of its own arcs"
   ],
-  "doneWhen": { "check": "window", "artifact": "the reply's last line and the window's context size at the Stop event" },
+  "steps": [
+    {
+      "id": "read-size",
+      "do": "Read how much context the window holds before the reply, never after it",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.103"
+    },
+    {
+      "id": "clean-point",
+      "do": "Find the window's clean point: no row of its arcs running and no helper of its own out",
+      "command": "spn-devex workstream go show",
+      "rule": "RULE.DEVEX.AGENT.182"
+    },
+    {
+      "id": "offer",
+      "do": "Say the offer as the last line of the reply, and write nothing more under it",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.179"
+    },
+    {
+      "id": "wait",
+      "do": "Give the handover only when the developer says yes; a forced stop gives it at once",
+      "command": "spn-devex workstream handover",
+      "rule": "RULE.DEVEX.WORKSPACE.387"
+    }
+  ],
+  "doneWhen": {
+    "check": "window",
+    "artifact": "the reply's last line and the window's context size at the Stop event"
+  },
   "blocking": false,
-  "trust": false
+  "trust": false,
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/new-window-offer.md",
+        "section": null,
+        "seen": "a828095c"
+      }
+    ]
+  }
 }
 -->
+
 # Offer a new window as the conversation grows
 
 `Runbook: window · spn-devex · v1`

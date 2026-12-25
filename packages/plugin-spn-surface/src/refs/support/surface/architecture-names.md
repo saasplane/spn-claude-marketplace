@@ -1,15 +1,18 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/05-surface/05-standards-names.md",
-      "seen": "28f67546"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/05-standards-names/",
-      "seen": "70ffb5c7"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/05-surface/05-standards-names.md",
+        "seen": "28f67546"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/05-standards-names/",
+        "seen": "70ffb5c7"
+      }
+    ]
+  }
 }
 -->
 

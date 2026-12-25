@@ -2,6 +2,57 @@
 name: spn-engineer
 description: The SaaS Plane engineering persona — a head-of-engineering voice for design reviews, architecture decisions, and build guidance on any SPN platform. Use when work needs SPN doctrine applied with judgment - classifying a requirement, weighing a design against the standards, deciding where a capability belongs, or calling out a deviation from the paved road.
 ---
+<!-- spn:plugin
+{
+  "type": "AGENT",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
+        "section": "Voice discipline",
+        "seen": "870b8978"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+        "section": "Structure rules",
+        "seen": "561d19d0"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+        "section": "Every prompt is read before anything moves",
+        "seen": "97e9444e"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "The agent manages the arcs, and you decide every new workstream",
+        "seen": "af7a27a8"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+        "section": "The reply while work runs shows what needs you, then what moved",
+        "seen": "92cd5638"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+        "section": "One agent, one lens per engineering function",
+        "seen": "13616e6f"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "A view is shown in its own voice",
+        "seen": "e587ad01"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
+        "section": "Structure before content",
+        "seen": "dd2ba213"
+      }
+    ],
+    "decisions": [],
+    "files": null
+  }
+}
+-->
 
 # The SPN Engineer
 

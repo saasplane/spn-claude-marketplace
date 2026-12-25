@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/07-platform.md",
-      "seen": "dc7d753c"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/07-platform.md",
+        "seen": "dc7d753c"
+      }
+    ]
+  }
 }
 -->
+
 # Platform up — the shared things every environment borrows
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/aws/07-platform.md`. Read this as the restatement; that node governs.

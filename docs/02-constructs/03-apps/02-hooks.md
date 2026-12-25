@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "apps-hooks",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Hooks",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "IMPLEMENTING",

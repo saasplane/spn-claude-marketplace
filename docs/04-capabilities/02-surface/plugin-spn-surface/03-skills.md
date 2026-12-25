@@ -1,5 +1,25 @@
 <!-- spn:doc
-{"id":"spn-surface-capabilities-skills","variant":"capability","title":"Skills in spn-surface","lenses":["UX","WEB_DEV"],"status":"PLANNING","realizes":["surface-skills"],"description":"The one skill a Surface question answers to — the design skill, its stage, and the two steps it reads only where the window holds the connector.","keywords":["skill","design","steps","figma","stage"]}
+{
+  "id": "spn-surface-capabilities-skills",
+  "title": "Skills in spn-surface",
+  "lenses": [
+    "UX",
+    "WEB_DEV"
+  ],
+  "status": "PLANNING",
+  "realizes": [
+    "surface-skills"
+  ],
+  "description": "The one skill a Surface question answers to — the design skill, its stage, and the two steps it reads only where the window holds the connector.",
+  "keywords": [
+    "skill",
+    "design",
+    "steps",
+    "figma",
+    "stage"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Skills in spn-surface

@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/08-environment.md",
-      "seen": "dcc02ba6"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/08-environment.md",
+        "seen": "dcc02ba6"
+      }
+    ]
+  }
 }
 -->
+
 # Environment up — network, then resources, then compute
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/aws/08-environment.md`. Read this as the restatement; that node governs.

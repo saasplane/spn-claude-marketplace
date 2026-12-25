@@ -1,32 +1,35 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/04-infra/06-modules.md",
-      "section": "The rungs",
-      "seen": "10174c8d"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/02-packages/01-manifests.md",
-      "section": "Intent and resolved state",
-      "seen": "abb5fef1"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/02-packages/01-manifests.md",
-      "section": "Providers are a pattern, at both scopes",
-      "seen": "39ae767e"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/02-packages/01-manifests.md",
-      "section": "One packages declaration; the registry derives",
-      "seen": "14f72855"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/04-resources/02-vendors.md",
-      "section": "The blueprint is also a library, and a module's world is its own",
-      "seen": "31aec928"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/04-infra/06-modules.md",
+        "section": "The rungs",
+        "seen": "10174c8d"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/02-packages/01-manifests.md",
+        "section": "Intent and resolved state",
+        "seen": "abb5fef1"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/02-packages/01-manifests.md",
+        "section": "Providers are a pattern, at both scopes",
+        "seen": "39ae767e"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/02-packages/01-manifests.md",
+        "section": "One packages declaration; the registry derives",
+        "seen": "14f72855"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/04-resources/02-vendors.md",
+        "section": "The blueprint is also a library, and a module's world is its own",
+        "seen": "31aec928"
+      }
+    ]
+  }
 }
 -->
 

@@ -3,7 +3,7 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The generated copies of a changed book file, so a change sheet names every file the build will move (s59):
-//   - each ref or skill step of the plugins that restates the file (its `spn:restates` block cites the book path),
+//   - each ref or skill step of the plugins that restates the file (its `spn:plugin` head's `restates` cites the book path),
 //   - the plugins' rules index, `refs/rules.json`, when the file states a rule,
 //   - for a template, the plugin's copy of it, and the templates folder's `README.md` and `index.md`.
 // A workspace with no marketplace checkout beside it has no copies to name.
@@ -72,7 +72,7 @@ export function generatedCopiesOf(root: string, entryFile: string): string[] {
 }
 
 /**
- * Whether a copy's restates stamp already reads current for a book file: its `spn:restates` block cites the file, and every `seen` it
+ * Whether a copy's restates stamp already reads current for a book file: its `spn:plugin` head's `restates` cites the file, and every `seen` it
  * carries for it (whole file or one section) is the hash of what the book holds now. A copy with no block, or a stamp that moved, is not.
  */
 function stampReadsCurrent(root: string, copy: string, path: string): boolean {

@@ -1,36 +1,39 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8bfe1687"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/README.md",
-      "seen": "d43c1211"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/02-support/02-web/README.md",
-      "seen": "a0046184"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/07-comments/README.md",
-      "seen": "31da7966"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/11-architecture-app/01-common/01-contexts.md",
-      "seen": "d28b007e"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/02-standards-interaction/01-common/01-interaction.md",
-      "seen": "c8497499"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/01-standards-core/01-common/02-accessibility.md",
-      "seen": "74c7d5c2"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "The consumer first, and the share of the way each lens carries",
+        "seen": "8bfe1687"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/README.md",
+        "seen": "d43c1211"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/02-support/02-web/README.md",
+        "seen": "a0046184"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/07-comments/README.md",
+        "seen": "31da7966"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/11-architecture-app/01-common/01-contexts.md",
+        "seen": "d28b007e"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/02-standards-interaction/01-common/01-interaction.md",
+        "seen": "c8497499"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/01-standards-core/01-common/02-accessibility.md",
+        "seen": "74c7d5c2"
+      }
+    ]
+  }
 }
 -->
 

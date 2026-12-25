@@ -1,19 +1,22 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/04-infra/01-shape.md",
-      "seen": "90bc79dd"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "ccbbc660"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/03-blueprints/01-layers.md",
-      "seen": "1250398e"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/04-infra/01-shape.md",
+        "seen": "90bc79dd"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+        "seen": "ccbbc660"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/03-blueprints/01-layers.md",
+        "seen": "1250398e"
+      }
+    ]
+  }
 }
 -->
 

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "surface-hooks",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Hooks",
   "lenses": ["ARCHITECT", "UX"],
   "status": "PLANNING",

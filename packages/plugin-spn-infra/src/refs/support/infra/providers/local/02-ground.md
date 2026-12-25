@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/02-ground.md",
-      "seen": "3e481ca8"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/02-ground.md",
+        "seen": "3e481ca8"
+      }
+    ]
+  }
 }
 -->
+
 # Ground — nothing is brought to a machine
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/local/02-ground.md`. Read this as the restatement; that node governs.

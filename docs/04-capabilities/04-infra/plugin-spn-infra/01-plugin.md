@@ -1,5 +1,27 @@
 <!-- spn:doc
-{"id":"spn-infra-capabilities-estate-plugin","variant":"capability","title":"Plugin in spn-infra","lenses":["INFRA","ARCHITECT"],"status":"DONE","realizes":["estate-plugin"],"description":"The estate plugin as a delivery unit — the manifest that names it, the description a session matches against, the version it carries in step with its two…","summary":"The estate plugin as a delivery unit — the manifest that names it, the description a session matches against, the version it carries in step with its two siblings, and the construct folders it ships.","keywords":["plugin","manifest","version","lockstep","description","INFRA"]}
+{
+  "id": "spn-infra-capabilities-estate-plugin",
+  "title": "Plugin in spn-infra",
+  "lenses": [
+    "INFRA",
+    "ARCHITECT"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "estate-plugin"
+  ],
+  "description": "The estate plugin as a delivery unit — the manifest that names it, the description a session matches against, the version it carries in step with its two…",
+  "summary": "The estate plugin as a delivery unit — the manifest that names it, the description a session matches against, the version it carries in step with its two siblings, and the construct folders it ships.",
+  "keywords": [
+    "plugin",
+    "manifest",
+    "version",
+    "lockstep",
+    "description",
+    "INFRA"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Plugin in spn-infra

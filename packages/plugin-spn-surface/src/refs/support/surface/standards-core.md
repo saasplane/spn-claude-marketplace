@@ -1,19 +1,22 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/05-surface/01-standards-core.md",
-      "seen": "e4561a35"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/01-standards-core/",
-      "seen": "07abef71"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/01-surface-types.md",
-      "seen": "1ab9ffae"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/05-surface/01-standards-core.md",
+        "seen": "e4561a35"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/01-standards-core/",
+        "seen": "07abef71"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/01-surface-types.md",
+        "seen": "1ab9ffae"
+      }
+    ]
+  }
 }
 -->
 

@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "467e16ab"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/04-test.md",
-      "seen": "62239cb2"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
+        "seen": "467e16ab"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/04-test.md",
+        "seen": "62239cb2"
+      }
+    ]
+  }
 }
 -->
+
 # Test — the proof half of a contract the documents already made
 
 **Source of truth:** the foundation's `02-constructs/01-devex/01-lifecycle/04-test.md` and `04-capabilities/01-devex/01-lifecycle/04-test.md`. Read this as the restatement; the book governs.

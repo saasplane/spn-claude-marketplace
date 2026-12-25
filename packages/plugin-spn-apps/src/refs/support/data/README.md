@@ -1,15 +1,18 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/02-data/README.md",
-      "seen": "ee372a2b"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/02-data/README.md",
-      "seen": "00c18814"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/02-data/README.md",
+        "seen": "ee372a2b"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/02-data/README.md",
+        "seen": "00c18814"
+      }
+    ]
+  }
 }
 -->
 

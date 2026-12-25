@@ -1,11 +1,14 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md",
-      "seen": "645a5564"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md",
+        "seen": "645a5564"
+      }
+    ]
+  }
 }
 -->
 

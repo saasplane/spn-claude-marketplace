@@ -53,7 +53,7 @@ writeFileSync(join(book, "CONCEPT.md"), "# concept\n");
 writeFileSync(join(book, "docs", POCKET.registers, "decisions.md"), "| # | Decision | Why | Date |\n| --- | --- | --- | --- |\n");
 writeFileSync(join(book, "docs", SEAT.constructs, "01-thing.md"), "# A thing\n\nIt is stated here, once.\n");
 writeFileSync(join(market, "packages", "plugin-spn-devex", "refs", "thing.md"),
-  `<!-- spn:restates\n{\n  "docs": [\n    { "path": "spn-foundation/docs/${SEAT.constructs}/01-thing.md", "seen": "deadbeef" }\n  ]\n}\n-->\n\n# Thing — quick reference\n`);
+  `<!-- spn:plugin\n{"type":"REFERENCE","restates":{\n  "docs": [\n    { "path": "spn-foundation/docs/${SEAT.constructs}/01-thing.md", "seen": "deadbeef" }\n  ]\n}}\n-->\n\n# Thing — quick reference\n`);
 
 console.log("\n=== it finds the plugins from the workspace, not only from the repository that holds them");
 
@@ -98,7 +98,7 @@ console.log("\n=== a stamp under packages/plugin-<name>/ is inside a plugin, not
   // whole file (no trailing blank line, matching what `normalize` strips).
   const seen = createHash("sha256").update(thingBody, "utf8").digest("hex").slice(0, 8);
   writeFileSync(join(market2, "packages", "plugin-spn-devex", "refs", "thing.md"),
-    `<!-- spn:restates\n{\n  "docs": [\n    { "path": "spn-foundation/docs/${SEAT.constructs}/01-thing.md", "seen": "${seen}" }\n  ]\n}\n-->\n\n# Thing — quick reference\n`);
+    `<!-- spn:plugin\n{"type":"REFERENCE","restates":{\n  "docs": [\n    { "path": "spn-foundation/docs/${SEAT.constructs}/01-thing.md", "seen": "${seen}" }\n  ]\n}}\n-->\n\n# Thing — quick reference\n`);
 
   const out = run([book2], market2);
   one("a real plugin file under packages/plugin-<name>/ is not read as a stray stamp",
@@ -110,7 +110,7 @@ console.log("\n=== the book is the workspace's own spn-foundation, and the first
 {
   const body = "# A thing\n\nIt is stated here, once.";
   const seen = createHash("sha256").update(body, "utf8").digest("hex").slice(0, 8);
-  const stamp = (cited, at) => `<!-- spn:restates\n{\n  "docs": [\n    { "path": "${cited}", "seen": "${at}" }\n  ]\n}\n-->\n\n# Thing — quick reference\n`;
+  const stamp = (cited, at) => `<!-- spn:plugin\n{"type":"REFERENCE","restates":{\n  "docs": [\n    { "path": "${cited}", "seen": "${at}" }\n  ]\n}}\n-->\n\n# Thing — quick reference\n`;
   /** A workspace: `.spndevex`, the folders named, each a book when it carries a register. */
   const workspace = (name, books) => {
     const w = join(BASE, name);
@@ -182,7 +182,7 @@ console.log("\n=== a finding is exit 1, whatever the count, and a typing fault i
 {
   // A second stale citation: two findings, and the exit code stays 1, because 2 is a fault in how the command was typed.
   writeFileSync(join(market, "packages", "plugin-spn-devex", "refs", "second.md"),
-    `<!-- spn:restates\n{\n  "docs": [\n    { "path": "spn-foundation/docs/${SEAT.constructs}/01-thing.md", "seen": "deadbeef" }\n  ]\n}\n-->\n\n# Second — quick reference\n`);
+    `<!-- spn:plugin\n{"type":"REFERENCE","restates":{\n  "docs": [\n    { "path": "spn-foundation/docs/${SEAT.constructs}/01-thing.md", "seen": "deadbeef" }\n  ]\n}}\n-->\n\n# Second — quick reference\n`);
   const two = run([book], market);
   one("[MKT.REFS.14] known-bad: two drifted stamps are reported, and `restates check` exits 1, never the count",
     /\b2 drift\b/.test(two.out) && two.code === 1);

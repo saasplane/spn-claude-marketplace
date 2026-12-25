@@ -1,71 +1,75 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/01-agent.md",
-      "section": "Warm line — A warm line always",
-      "seen": "88307311"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
-      "section": "The reply while work runs shows what needs you, then what moved",
-      "seen": "39f8910c"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "fdba0914"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "seen": "45b945c4"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "A review's findings and the developer's corrections are records",
-      "seen": "698f4b01"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "A row says where, what work, and how",
-      "seen": "0a1a369e"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "Closing a workstream is a check; closing a window is nothing",
-      "seen": "5aae33ed"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "An order is one delegated execution, and every order follows the same rules",
-      "seen": "85c801c8"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "An arc carries its specification, or names the note that holds it",
-      "seen": "f8f718a3"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "Placing something new",
-      "seen": "ad9da47c"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "A prompt while an arc runs",
-      "seen": "25adff56"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "Written from a layout",
-      "seen": "dc88cf46"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "05645ab4"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/01-agent.md",
+        "section": "Warm line — A warm line always",
+        "seen": "88307311"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+        "section": "The reply while work runs shows what needs you, then what moved",
+        "seen": "39f8910c"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
+        "seen": "fdba0914"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "seen": "45b945c4"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "A review's findings and the developer's corrections are records",
+        "seen": "698f4b01"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "A row says where, what work, and how",
+        "seen": "0a1a369e"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "Closing a workstream is a check; closing a window is nothing",
+        "seen": "5aae33ed"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "An order is one delegated execution, and every order follows the same rules",
+        "seen": "85c801c8"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "An arc carries its specification, or names the note that holds it",
+        "seen": "f8f718a3"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "Placing something new",
+        "seen": "ad9da47c"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "A prompt while an arc runs",
+        "seen": "25adff56"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "Written from a layout",
+        "seen": "dc88cf46"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "seen": "05645ab4"
+      }
+    ]
+  }
 }
 -->
+
 # The Workstream Loop — What The Agent Does, And When
 
 How a session decides what to do: how it opens, how it reads each prompt, the states a workstream

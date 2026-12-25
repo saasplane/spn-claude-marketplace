@@ -1,3 +1,27 @@
+<!-- spn:plugin
+{
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/03-entry/01-api.md",
+        "seen": "f00713d2"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/03-entry/02-queue.md",
+        "seen": "43cfedae"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/03-entry/03-cli.md",
+        "seen": "3130ea93"
+      }
+    ],
+    "decisions": [],
+    "files": null
+  }
+}
+-->
+
 # Step: entry — thin adapters, one grammar
 
 Entries parse transport input into a Command, execute the contract service method, render the State. **Zero business logic** — an entry that cannot be rewritten for a new transport without touching a service is a defect. Follow the route grammar below as the standard; its provenance is the foundation book's information-architecture chapter. Controllers and queue listeners are **classes**, thin and delegating — never free functions.

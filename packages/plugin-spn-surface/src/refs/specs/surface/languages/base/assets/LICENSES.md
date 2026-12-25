@@ -1,14 +1,3 @@
-<!-- spn:doc
-{
-  "id": "specs-surface-base-assets-licenses",
-  "title": "Pictures of the base language: sources and licences",
-  "lenses": ["WEB_DEV"],
-  "status": "DONE",
-  "summary": "Where the pictures of the base design language come from and under what licence: drawn for the language and owned by this repository, with the faces taken from a CC0 avatar set, and no stock photograph.",
-  "keywords": ["base", "pictures", "licences", "CC0", "illustrations", "faces", "assets"]
-}
--->
-
 # Pictures of the base language: sources and licences
 
 `For: Web developer` · `Status: ✅ DONE`

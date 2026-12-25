@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "estate-guard",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Scripts",
   "lenses": ["INFRA", "TRUST"],
   "status": "PLANNING",

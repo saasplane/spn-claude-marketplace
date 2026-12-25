@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/04-infra/10-providers.md",
-      "seen": "a66d1014"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/",
-      "seen": "2252ecbc"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/04-infra/10-providers.md",
+        "seen": "a66d1014"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/",
+        "seen": "2252ecbc"
+      }
+    ]
+  }
 }
 -->
+
 # Infra providers — one declaration, rendered twice, naming no vendor
 
 **Source of truth:** the foundation's `02-constructs/02-support/04-infra/10-providers.md` and its capability chapters. Read this as the restatement; the book governs.

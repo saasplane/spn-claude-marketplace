@@ -1,3 +1,32 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/capabilities/surface-map-template.md",
+        "section": null,
+        "seen": "6ee05bdc"
+      }
+    ]
+  },
+  "template": null,
+  "page": {
+    "id": "{{package}}-surface-map",
+    "variant": "surface_map",
+    "title": "Surface Map — {{package}}",
+    "lenses": [
+      "{{LENS}}"
+    ],
+    "status": "DONE",
+    "summary": "{{One sentence: what the package exports, grouped by folder, and the contract terms its surfaces serve.}}",
+    "keywords": []
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § The web half maps what it does own
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
@@ -7,17 +36,6 @@
      it by hand and checks it against the package's barrel.
      Placeholders: {{package}} the web package · {{LENS}} the derived lens · {{folder}} a folder under `ui/` · {{Surface}}
      a name the barrel exports · {{Term}} the contract term the surface serves, or `—` where it is generic. -->
-<!-- spn:doc
-{
-  "id": "{{package}}-surface-map",
-  "variant": "surface_map",
-  "title": "Surface Map — {{package}}",
-  "lenses": ["{{LENS}}"],
-  "status": "DONE",
-  "summary": "{{One sentence: what the package exports, grouped by folder, and the contract terms its surfaces serve.}}",
-  "keywords": []
-}
--->
 
 # Surface Map — {{package}}
 

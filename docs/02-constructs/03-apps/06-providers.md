@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "apps-providers",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Providers",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "IMPLEMENTING",

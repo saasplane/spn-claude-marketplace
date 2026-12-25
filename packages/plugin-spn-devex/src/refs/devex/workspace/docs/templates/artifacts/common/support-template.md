@@ -1,42 +1,60 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/common/support-template.md",
+        "section": null,
+        "seen": "141b862d"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "CUSTOM_SUPPORT"
+    ],
+    "head": "SUPPORT",
+    "rail": false,
+    "sections": [
+      {
+        "heading": "Overview",
+        "required": true,
+        "note": "What the site's support covers and who answers, in a short paragraph and the way to reach a person first.",
+        "depth": {
+          "lines": 3
+        }
+      },
+      {
+        "heading": "Ways to reach us",
+        "required": true,
+        "note": "Every way to reach a person, drawn from the product's and the company's contact records: a channel, its address, and when it answers.",
+        "depth": {
+          "items": 1,
+          "block": "dataset"
+        }
+      },
+      {
+        "heading": "Try first",
+        "required": false,
+        "note": "The pages that answer most questions before anyone is asked, as links.",
+        "depth": {
+          "items": 3,
+          "block": "list"
+        }
+      }
+    ]
+  },
+  "page": null
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The pages of a site, as a reader meets them · § The templates — the pages, and the two seat files behind them
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "CUSTOM_SUPPORT"
-  ],
-  "head": "SUPPORT",
-  "rail": false,
-  "sections": [
-    {
-      "heading": "Overview",
-      "required": true,
-      "note": "What the site's support covers and who answers, in a short paragraph and the way to reach a person first.",
-      "depth": {
-        "lines": 3
-      }
-    },
-    {
-      "heading": "Ways to reach us",
-      "required": true,
-      "note": "Every way to reach a person, drawn from the product's and the company's contact records: a channel, its address, and when it answers.",
-      "depth": {
-        "items": 1,
-        "block": "dataset"
-      }
-    },
-    {
-      "heading": "Try first",
-      "required": false,
-      "note": "The pages that answer most questions before anyone is asked, as links.",
-      "depth": {
-        "items": 3,
-        "block": "list"
-      }
-    }
-  ]
-} -->
 <!-- A SUPPORT PAGE: the page of a site that tells a reader every way to reach a person, then the pages to try first. Read this outline, collect, then write it as a page of the site with a TOPIC head. The channels are never typed by hand: the contact records hold them and a `::dataset` block draws them.
      Placeholders: {{PRODUCT}} the product or company the site speaks for · {{POINT}} what support covers, in one sentence. -->
 # Support page

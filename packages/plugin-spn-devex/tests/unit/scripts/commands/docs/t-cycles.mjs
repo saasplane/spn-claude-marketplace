@@ -297,7 +297,7 @@ ${linesFor("1.0.0").script}
     ok("[MKT.SCRIPTS.79] one table, one badge and one heading are replaced, each exactly once",
       count(after, "<table") === count(before, "<table") && count(after, "sds-badge sds-status") === 1 + count(after, '<td><span class="sds-badge sds-status') && count(after, "<h2") === count(before, "<h2") &&
       count(after, "<th>Arc</th>") === 1 && !after.includes("<th>Previews</th>") && after.includes("a table that is not Cycles") && after.includes("<h2>Deferred &mdash; parked</h2>"));
-    ok("[MKT.SCRIPTS.79] it adds no generated marker to the page", !after.includes("spn:generated"));
+    ok("[MKT.SCRIPTS.79] it adds no generated marker to the page", !after.includes("spn:region"));
     const writtenAt = stamp(page);
     const again = await capture(["docs", "cycles", "write", "050-write"], { SPN_WORKSPACE: TMP });
     ok("[MKT.SCRIPTS.79] a second `write` changes no byte, and the file's time does not move",
@@ -323,7 +323,7 @@ ${linesFor("1.0.0").script}
 
     // A page whose Open is a generated block with no card raised: `write` fills the block with the heading the doc check asks for.
     const blockPage = PAGE({ status: "IMPLEMENTING", glyph: "&#x1F6A7;", cyclesBody: PLAN(OLD_TABLE) })
-      .replace(/<section id="s4">[\s\S]*?<\/section>/, `<section id="s4">\n<!-- spn:generated open -->\n<!-- /spn:generated -->\n</section>`);
+      .replace(/<section id="s4">[\s\S]*?<\/section>/, `<section id="s4">\n<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"open\",\"by\":\"the docs build\"} -->\n<!-- /spn:region -->\n</section>`);
     const blank = build("open", "057-no-card", blockPage);
     const blankWrote = await capture(["docs", "cycles", "write", blank], { SPN_WORKSPACE: TMP });
     const blankText = readFileSync(join(blank, "approach.html"), "utf8");

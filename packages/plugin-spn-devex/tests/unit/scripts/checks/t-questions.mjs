@@ -91,7 +91,7 @@ console.log("\n=== same — each page's card equal to its record's (state check)
   ok("an answer takes the card off both pages", answered.code === 0 && /Q1 · answered A · off 2 pages · owed: N001's construct in What, its Log line/.test(answered.out), answered.out);
   const after = readQuestions(ws);
   ok("green: nothing differs once the card is off every page", cardsDiffer(ws, after).length === 0 && openWithoutCard(ws, after).length === 0, cardsDiffer(ws, after).join(" | "));
-  writeFileSync(page, readFileSync(page, "utf8").replace("<!-- /spn:generated -->\n</section>\n</div>", `${cardHtml(after[0], "  ")}\n  <!-- /spn:generated -->\n</section>\n</div>`));
+  writeFileSync(page, readFileSync(page, "utf8").replace("<!-- /spn:region -->\n</section>\n</div>", `${cardHtml(after[0], "  ")}\n  <!-- /spn:region -->\n</section>\n</div>`));
   ok("red: an answered card left in Open fails", cardsDiffer(ws, after).includes("Q1 is answered and its card still stands on approach.html"), cardsDiffer(ws, after).join(" | "));
 }
 
@@ -112,26 +112,26 @@ console.log("\n=== a preview's Open follows the records on every write");
   // The template's Open, as `arc edit` copies it into a new preview: the block's markers around slots.
   const templateOpen = [
     `<section id="s5" data-block="reasons">`,
-    `  <!-- spn:generated open — do not edit inside these markers; \`workstream question show\` writes it from questions.jsonl -->`,
+    `  <!-- spn:region {"type":"GENERATED","kind":"open","by":"workstream question show"} -->`,
     `  <div class="sds-section-head"><h2>Open &mdash; Q{{n}} &middot; Q{{n}}</h2></div>`,
     `  <div class="sds-open"><h4 id="q{{n}}">Q{{n}} &middot; {{The question}}</h4></div>`,
-    `  <!-- /spn:generated -->`,
+    `  <!-- /spn:region -->`,
     `</section>`,
   ].join("\n");
   const bare = readFileSync(preview, "utf8");
-  ok("the preview holds no Open once its last card is answered", !bare.includes("spn:generated open"));
+  ok("the preview holds no Open once its last card is answered", !bare.includes('"kind":"open"'));
   writeFileSync(preview, bare.replace(/<\/div>\s*$/, `${templateOpen}\n</div>\n`));
   writePreviewStatus(ws);
   const cleared = readFileSync(preview, "utf8");
   ok("[MKT.HOOKS.83] red first: a workstream write drops the template's empty Open from a preview no card is shown on",
-    !cleared.includes("spn:generated open") && !cleared.includes("{{"), cleared.slice(-400));
+    !cleared.includes('"kind":"open"') && !cleared.includes("{{"), cleared.slice(-400));
   put(root, "card2.json", JSON.stringify({ ...CARD, title: "a second probe" }));
   cli(root, ["workstream", "question", "raise", "031/N001", "--file", "card2.json"]);
   cli(root, ["workstream", "question", "show", "031/q2", "--in", "notes/N001/preview.html"]);
   writePreviewStatus(ws);
   const kept = readFileSync(preview, "utf8");
   ok("[MKT.HOOKS.83] green: a preview showing an open card keeps its Open through the same write",
-    kept.includes("spn:generated open") && cardsOn(kept).some((card) => card.id === "q2"), JSON.stringify(cardsOn(kept).map((card) => card.id)));
+    kept.includes('"kind":"open"') && cardsOn(kept).some((card) => card.id === "q2"), JSON.stringify(cardsOn(kept).map((card) => card.id)));
 }
 
 console.log("\n=== a card that asks how the work runs is refused at raise, unless the workstream changes the agent");

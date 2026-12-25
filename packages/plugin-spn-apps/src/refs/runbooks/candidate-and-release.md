@@ -1,26 +1,85 @@
-<!-- spn:runbook
+<!-- spn:plugin
 {
   "id": "candidate-and-release",
+  "type": "RUNBOOK",
   "title": "Cut a candidate and release with consumer proof",
   "stage": "deliver",
   "owner": "spn-apps",
   "version": 1,
-  "triggers": ["the developer gives the go for a release", "a candidate is due before a release"],
-  "steps": [
-    { "id": "go", "do": "Confirm the developer's go for the release, and for a major in particular", "command": null, "rule": "RULE.DEVEX.FUNCTION.067" },
-    { "id": "symbols", "do": "Generate the symbols for each node before the dry run, since the dry run does not", "command": "spnutils apps gen-symbols", "rule": null },
-    { "id": "showcase", "do": "For every design-system unit or prop added in the release, confirm the showcase has a case that shows it", "command": null, "rule": "RULE.SUPPORT.SURFACE.408" },
-    { "id": "dry-run", "do": "Run the release as a dry run and read what it would publish", "command": "spnutils apps release --dry-run", "rule": "RULE.DEVEX.FUNCTION.075" },
-    { "id": "candidate", "do": "Publish a candidate and prove it in a consumer that pins it", "command": "spnutils apps release --candidate", "rule": null },
-    { "id": "release", "do": "Release, with NX_DAEMON=false", "command": "NX_DAEMON=false spnutils apps release", "rule": null },
-    { "id": "artifact", "do": "Check every package published at one version and none is empty", "command": null, "rule": null },
-    { "id": "milestone", "do": "Log the milestone", "command": null, "rule": "RULE.DEVEX.WORKSPACE.275" }
+  "triggers": [
+    "the developer gives the go for a release",
+    "a candidate is due before a release"
   ],
-  "doneWhen": { "check": null, "artifact": "the published packages, each at the one version and none empty" },
+  "steps": [
+    {
+      "id": "go",
+      "do": "Confirm the developer's go for the release, and for a major in particular",
+      "command": null,
+      "rule": "RULE.DEVEX.FUNCTION.067"
+    },
+    {
+      "id": "symbols",
+      "do": "Generate the symbols for each node before the dry run, since the dry run does not",
+      "command": "spnutils apps gen-symbols",
+      "rule": null
+    },
+    {
+      "id": "showcase",
+      "do": "For every design-system unit or prop added in the release, confirm the showcase has a case that shows it",
+      "command": null,
+      "rule": "RULE.SUPPORT.SURFACE.408"
+    },
+    {
+      "id": "dry-run",
+      "do": "Run the release as a dry run and read what it would publish",
+      "command": "spnutils apps release --dry-run",
+      "rule": "RULE.DEVEX.FUNCTION.075"
+    },
+    {
+      "id": "candidate",
+      "do": "Publish a candidate and prove it in a consumer that pins it",
+      "command": "spnutils apps release --candidate",
+      "rule": null
+    },
+    {
+      "id": "release",
+      "do": "Release, with NX_DAEMON=false",
+      "command": "NX_DAEMON=false spnutils apps release",
+      "rule": null
+    },
+    {
+      "id": "artifact",
+      "do": "Check every package published at one version and none is empty",
+      "command": null,
+      "rule": null
+    },
+    {
+      "id": "milestone",
+      "do": "Log the milestone",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.275"
+    }
+  ],
+  "doneWhen": {
+    "check": null,
+    "artifact": "the published packages, each at the one version and none empty"
+  },
   "blocking": true,
-  "trust": true
+  "trust": true,
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/candidate-and-release.md",
+        "section": null,
+        "seen": "8c03d75d"
+      }
+    ]
+  }
 }
 -->
+
 # Cut a candidate and release with consumer proof
 
 `Runbook: deliver · spn-apps · v1`

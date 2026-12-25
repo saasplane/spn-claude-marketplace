@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "estate-hooks",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Hooks",
   "lenses": ["INFRA", "TRUST"],
   "status": "PLANNING",

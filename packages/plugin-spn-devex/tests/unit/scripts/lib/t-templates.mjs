@@ -6,6 +6,8 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { PLUGIN } from "../../../helpers/harness.mjs";
+import { pluginCopyOf } from "../../../../../plugin-support-lib/src/lib/plugin-copy.ts";
+import { seenHash } from "../../../../../plugin-support-lib/src/lib/seen.ts";
 
 const { findBook } = await import("../../../../src/scripts/commands/restates/check.ts");
 
@@ -35,7 +37,13 @@ console.log("=== the plugin's templates are the book's, byte for byte");
     const from = join(book, BOOK_TEMPLATES);
     // The folder's own index.md, which records each template's hash, stays in the book; the plugin keeps its README.md instead.
     const files = filesUnder(from).filter((file) => file !== "index.md");
-    const differing = files.filter((file) => !existsSync(join(COPY, file)) || !readFileSync(join(COPY, file)).equals(readFileSync(join(from, file))));
+    // A page template is carried under its own `spn:plugin` head naming the book page and its hash; every other file is the book's, byte for byte.
+    const expected = (file) => {
+      const original = readFileSync(join(from, file));
+      const copy = file.endsWith(".md") ? pluginCopyOf(original.toString("utf8"), `spn-foundation/${BOOK_TEMPLATES.split("\\").join("/")}/${file}`, seenHash(original.toString("utf8")), true) : null;
+      return copy === null ? original : Buffer.from(copy);
+    };
+    const differing = files.filter((file) => !existsSync(join(COPY, file)) || !readFileSync(join(COPY, file)).equals(expected(file)));
     ok("[MKT.SCRIPTS.407] every template of the book's templates folder is in the plugin's, equal byte for byte", files.length > 0 && differing.length === 0, differing.join(", "));
     ok("[MKT.SCRIPTS.407] the book's own index of its templates is not copied into the plugin", !existsSync(join(COPY, "index.md")));
   }

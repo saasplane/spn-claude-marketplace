@@ -1,12 +1,15 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md",
-      "section": "A site's review walks the site",
-      "seen": "bc859df5"
-    }
-  ]
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/12-language-design-language/01-common/01-design-language.md",
+        "section": "A site's review walks the site",
+        "seen": "bc859df5"
+      }
+    ]
+  }
 }
 -->
 

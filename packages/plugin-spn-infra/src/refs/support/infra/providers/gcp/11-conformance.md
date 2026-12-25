@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/11-conformance.md",
-      "seen": "ce0ace59"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/11-conformance.md",
+        "seen": "ce0ace59"
+      }
+    ]
+  }
 }
 -->
+
 # Conformance — nothing runs, so nothing is proven
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/gcp/11-conformance.md`. Read this as the restatement; that node governs.

@@ -1,22 +1,26 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
-      "seen": "d9563d63"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "seen": "e01dd864"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
-      "section": "The agent loads what the work needs",
-      "seen": "ea88a470"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
+        "seen": "d9563d63"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "seen": "e01dd864"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+        "section": "The agent loads what the work needs",
+        "seen": "ea88a470"
+      }
+    ]
+  }
 }
 -->
+
 # Lenses — worn while the work is made, convened where judgment decides
 
 **Source of truth:** the foundation's `02-constructs/01-devex/03-agent/03-lenses.md` and `04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`. Read this as the restatement; the book governs.

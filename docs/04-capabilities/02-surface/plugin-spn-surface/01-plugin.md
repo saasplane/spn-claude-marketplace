@@ -1,5 +1,25 @@
 <!-- spn:doc
-{"id":"spn-surface-capabilities-plugin","variant":"capability","title":"Plugin in spn-surface","lenses":["ARCHITECT","UX"],"status":"PLANNING","realizes":["surface-plugin"],"description":"How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder,…","summary":"How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder, and the version its first release publishes.","keywords":["plugin","manifest","version","description"]}
+{
+  "id": "spn-surface-capabilities-plugin",
+  "title": "Plugin in spn-surface",
+  "lenses": [
+    "ARCHITECT",
+    "UX"
+  ],
+  "status": "PLANNING",
+  "realizes": [
+    "surface-plugin"
+  ],
+  "description": "How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder,…",
+  "summary": "How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder, and the version its first release publishes.",
+  "keywords": [
+    "plugin",
+    "manifest",
+    "version",
+    "description"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Plugin in spn-surface

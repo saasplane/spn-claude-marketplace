@@ -20,7 +20,7 @@ type Repeated = { kind: "repeat"; depth?: Depth; min: number; max: number | null
 type Free = { kind: "free"; depth?: Depth; min: number };
 type Entry = Fixed | Repeated | Free;
 
-/** One template, its `spn:template` header read. */
+/** One template, its `spn:plugin` TEMPLATE head read. */
 export type Template = { file: string; kinds: string[]; areas: string[]; head: string | null; data: boolean; sections: Entry[]; variants?: { by: string; sets: Record<string, Entry[]> } };
 
 type Json = Record<string, unknown>;
@@ -60,10 +60,13 @@ function readVariants(value: unknown): Template["variants"] {
 }
 
 export function parseTemplate(file: string, text: string): Template | null {
-  const match = /<!--\s*spn:template\s*(\{[\s\S]*?\})\s*-->/.exec(text);
+  const match = /<!--\s*spn:plugin\s*(\{[\s\S]*?\})\s*-->/.exec(text);
   if (!match) return null;
   try {
-    const raw: unknown = JSON.parse(match[1]);
+    const head: unknown = JSON.parse(match[1]);
+    // The outline is the `template` of the file's `spn:plugin` head of type TEMPLATE.
+    if (!isRecord(head) || head.type !== "TEMPLATE") return null;
+    const raw: unknown = head.template;
     // The book's header names a template's page codes under `pages` (`kinds` before the 12-24 rename).
     const served = isRecord(raw) ? (Array.isArray(raw.pages) ? raw.pages : raw.kinds) : undefined;
     if (!isRecord(raw) || !Array.isArray(served) || !Array.isArray(raw.sections)) return null;

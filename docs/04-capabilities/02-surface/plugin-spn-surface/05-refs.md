@@ -1,5 +1,24 @@
 <!-- spn:doc
-{"id":"spn-surface-capabilities-refs","variant":"capability","title":"Refs in spn-surface","lenses":["UX","ARCHITECT"],"status":"PLANNING","realizes":["surface-refs"],"description":"What this plugin carries from the foundation book — the Surface standards, patterns, architecture and delivery, and the two folders of specs a page starts from.","keywords":["ref","restatement","surface","specs"]}
+{
+  "id": "spn-surface-capabilities-refs",
+  "title": "Refs in spn-surface",
+  "lenses": [
+    "UX",
+    "ARCHITECT"
+  ],
+  "status": "PLANNING",
+  "realizes": [
+    "surface-refs"
+  ],
+  "description": "What this plugin carries from the foundation book — the Surface standards, patterns, architecture and delivery, and the two folders of specs a page starts from.",
+  "keywords": [
+    "ref",
+    "restatement",
+    "surface",
+    "specs"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Refs in spn-surface

@@ -1,26 +1,44 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/category-template.md",
+        "section": null,
+        "seen": "d77dd689"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "DOCS_CATEGORY_INDEX",
+      "GUIDE_CATEGORY_INDEX",
+      "GUIDE_CATEGORY",
+      "HELP_CATEGORY_INDEX",
+      "HELP_CATEGORY",
+      "BLOG_CATEGORY_INDEX",
+      "BLOG_CATEGORY"
+    ],
+    "head": null,
+    "rail": false,
+    "data": {
+      "file": "data/datasets/<items dataset>/records/<site type>-category.json",
+      "key": "categories",
+      "entry": "one category"
+    },
+    "sections": []
+  },
+  "page": null
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The sources of a site — content, data and artifacts · § The templates — the pages, and the two seat files behind them
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "DOCS_CATEGORY_INDEX",
-    "GUIDE_CATEGORY_INDEX",
-    "GUIDE_CATEGORY",
-    "HELP_CATEGORY_INDEX",
-    "HELP_CATEGORY",
-    "BLOG_CATEGORY_INDEX",
-    "BLOG_CATEGORY"
-  ],
-  "head": null,
-  "rail": false,
-  "data": {
-    "file": "data/datasets/<items dataset>/records/<site type>-category.json",
-    "key": "categories",
-    "entry": "one category"
-  },
-  "sections": []
-} -->
 <!-- A CATEGORY: one entry of the category records of the items dataset, on a DOCS, GUIDE,
      HELP or BLOG site. A page names its category by id, and the category's `slug` is its address. The
      site draws the category's door, its chip, its breadcrumb and its own page from the entry. It is a data entry

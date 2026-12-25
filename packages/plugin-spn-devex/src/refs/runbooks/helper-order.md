@@ -1,22 +1,61 @@
-<!-- spn:runbook
+<!-- spn:plugin
 {
   "id": "helper-order",
+  "type": "RUNBOOK",
   "title": "Write a helper's order",
   "stage": "build",
   "owner": "spn-devex",
   "version": 1,
-  "triggers": ["a part of a go is about to be delegated", "a helper is about to be launched"],
-  "steps": [
-    { "id": "write", "do": "Write the brief from a part of the plan, naming its rows and entries", "command": "spn-devex workstream go write", "rule": "RULE.DEVEX.WORKSPACE.327" },
-    { "id": "template", "do": "Copy the order template, and name the page template for any page the helper writes", "command": null, "rule": "RULE.DEVEX.WORKSPACE.554" },
-    { "id": "limits", "do": "State the helper's limits and what it never does, and name its model", "command": null, "rule": "RULE.DEVEX.WORKSPACE.515" },
-    { "id": "fold", "do": "Fold the helper's report before any new work", "command": "spn-devex workstream report write", "rule": "RULE.DEVEX.WORKSPACE.462" }
+  "triggers": [
+    "a part of a go is about to be delegated",
+    "a helper is about to be launched"
   ],
-  "doneWhen": { "check": "pretooluse", "artifact": "the order naming its row and entries, and the launch naming its model" },
+  "steps": [
+    {
+      "id": "write",
+      "do": "Write the brief from a part of the plan, naming its rows and entries",
+      "command": "spn-devex workstream go write",
+      "rule": "RULE.DEVEX.WORKSPACE.327"
+    },
+    {
+      "id": "template",
+      "do": "Copy the order template, and name the page template for any page the helper writes",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.554"
+    },
+    {
+      "id": "limits",
+      "do": "State the helper's limits and what it never does, and name its model",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.515"
+    },
+    {
+      "id": "fold",
+      "do": "Fold the helper's report before any new work",
+      "command": "spn-devex workstream report write",
+      "rule": "RULE.DEVEX.WORKSPACE.462"
+    }
+  ],
+  "doneWhen": {
+    "check": "pretooluse",
+    "artifact": "the order naming its row and entries, and the launch naming its model"
+  },
   "blocking": false,
-  "trust": false
+  "trust": false,
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/helper-order.md",
+        "section": null,
+        "seen": "9c1f39d2"
+      }
+    ]
+  }
 }
 -->
+
 # Write a helper's order
 
 `Runbook: build · spn-devex · v1`

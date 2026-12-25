@@ -1,45 +1,63 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/flow-template.md",
+        "section": null,
+        "seen": "72839bd2"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "SURFACE_TOPIC"
+    ],
+    "type": "FLOW",
+    "head": "TOPIC",
+    "rail": false,
+    "sections": [
+      {
+        "heading": null,
+        "required": true,
+        "blocks": [
+          "PARAGRAPH"
+        ]
+      },
+      {
+        "repeat": {
+          "min": 1,
+          "max": null
+        },
+        "heading": {
+          "pattern": null,
+          "from": "one step of the flow, named as what the person does"
+        },
+        "divide": {
+          "one": "one step: one screen the person reaches, with its preview",
+          "split": "when a step shows two screens",
+          "merge": "a step that shows the screen of its neighbour joins it",
+          "order": "the order the person walks"
+        },
+        "blocks": [
+          "PARAGRAPH",
+          "SURFACE_SCREEN",
+          "SURFACE_TREE"
+        ]
+      }
+    ]
+  },
+  "page": null
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — an authored site per repository
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "SURFACE_TOPIC"
-  ],
-  "type": "FLOW",
-  "head": "TOPIC",
-  "rail": false,
-  "sections": [
-    {
-      "heading": null,
-      "required": true,
-      "blocks": [
-        "PARAGRAPH"
-      ]
-    },
-    {
-      "repeat": {
-        "min": 1,
-        "max": null
-      },
-      "heading": {
-        "pattern": null,
-        "from": "one step of the flow, named as what the person does"
-      },
-      "divide": {
-        "one": "one step: one screen the person reaches, with its preview",
-        "split": "when a step shows two screens",
-        "merge": "a step that shows the screen of its neighbour joins it",
-        "order": "the order the person walks"
-      },
-      "blocks": [
-        "PARAGRAPH",
-        "SURFACE_SCREEN",
-        "SURFACE_TREE"
-      ]
-    }
-  ]
-} -->
 <!-- A SURFACE FLOW PAGE: the screens a person walks in order, one step each. A written page of a SURFACE site. Read
      this outline, collect, then add the page record with slug language/flows/<flow> or apps/<app package>/flows/<task>, a TOPIC page, and write its body;
      `artifacts check` refuses a broken block.

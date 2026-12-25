@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "estate-refs",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Refs",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",

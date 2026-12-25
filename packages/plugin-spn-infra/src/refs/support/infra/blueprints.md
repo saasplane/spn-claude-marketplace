@@ -1,15 +1,18 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/04-infra/03-blueprints.md",
-      "seen": "6286b128"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/03-blueprints/",
-      "seen": "e4ce0514"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/04-infra/03-blueprints.md",
+        "seen": "6286b128"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/03-blueprints/",
+        "seen": "e4ce0514"
+      }
+    ]
+  }
 }
 -->
 

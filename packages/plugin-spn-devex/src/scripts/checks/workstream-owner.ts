@@ -141,7 +141,7 @@ export function pageRefusal(payload: Payload): string | null {
 
 function blockRefusal(kind: string): string {
   const writer = kind === "progress" ? "`spn-devex workstream progress write`" : "the `spn-devex workstream question` commands";
-  return `Denied: this write touches the generated \`${kind}\` block, between \`<!-- spn:generated ${kind} -->\` and its closing ` +
+  return `Denied: this write touches the generated \`${kind}\` block, between its \`<!-- spn:region {"type":"GENERATED","kind":"${kind}"…} -->\` marker and its closing ` +
     `marker. ${writer} write it, and a hand edit there is lost at the next write. Every other part of the page is yours.`;
 }
 

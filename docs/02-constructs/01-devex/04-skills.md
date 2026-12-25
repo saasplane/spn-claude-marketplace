@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "skill-set",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Skills",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "IMPLEMENTING",

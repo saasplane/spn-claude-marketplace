@@ -81,7 +81,7 @@ console.log("\n=== library catalogue command — a workspace of its own: `check`
   ok("[MKT.SCRIPTS.180] the table names the published package with its version, and leaves the private one out",
     text.includes("| `@spn/utility-ts` | `1.2.3` | Shared helpers |") && !text.includes("@spn/secret"), text);
   ok("[MKT.SCRIPTS.180] the marker names the command that writes the table, with its action",
-    text.includes("do not edit inside these markers; `spn-apps library catalogue write` writes it -->"), text.slice(0, 400));
+    text.includes('<!-- spn:region {"type":"GENERATED","kind":"libraries","by":"spn-apps library catalogue write"} -->'), text.slice(0, 400));
   const again = run(CLI, "library", "catalogue", "check", workspace);
   ok("[MKT.SCRIPTS.180] after the write a `check` reads the table as current and exits 0", again.code === 0 && again.out.includes("current"), again.out);
 }

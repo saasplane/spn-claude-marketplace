@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/03-apps/10-providers.md",
-      "seen": "f5cbd0a8"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/",
-      "seen": "3e474bbf"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/03-apps/10-providers.md",
+        "seen": "f5cbd0a8"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/",
+        "seen": "3e474bbf"
+      }
+    ]
+  }
 }
 -->
+
 # Apps providers — what a stack is, and what it may never do
 
 **Source of truth:** the foundation's `02-constructs/02-support/03-apps/10-providers.md` and its capability chapters. Read this as the restatement; the book governs.

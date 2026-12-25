@@ -46,7 +46,7 @@
 // signature}]}` is written to spn-devex's `refs/spnutils-commands.json`, which the shown-command check reads beside the plugin tables. With
 // no `spnutils` on the PATH, or no output that reads, the committed file stays.
 //
-// THE TEMPLATES ARE COPIED HERE TOO (RULE.DEVEX.WORKSPACE.490): every file of the book's `04-docs/templates/` folder is copied into
+// THE TEMPLATES ARE COPIED HERE TOO (RULE.DEVEX.WORKSPACE.490): every file of the book's `04-docs/templates/` folder is copied, under a `spn:plugin` TEMPLATE head, into
 // spn-devex's `refs/devex/workspace/docs/templates/`, subfolders kept, from the same book. A template is changed in the book and nowhere
 // else; a file only the plugin holds is reported and never deleted, and with no book beside the checkout the plugin's copy stays as committed.
 //
@@ -60,6 +60,8 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { bannerFor, pluginSourceHash } from "./lib/source-hash.mjs";
 import { copyRunbooks } from "./lib/runbooks.mjs";
+import { pluginCopyOf } from "../packages/plugin-support-lib/src/lib/plugin-copy.ts";
+import { seenHash } from "../packages/plugin-support-lib/src/lib/seen.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
@@ -152,7 +154,10 @@ async function writeCommandsRef(pluginName, outdir) {
   const bundle = join(outdir, "cli.mjs");
   if (!isFile(bundle)) return null;
   const { commandsRef } = await import(pathToFileURL(bundle).href);
-  const text = (await commandsRef()).replace(/\n+$/, "") + "\n";
+  // The file is written from the plugin's own command line, so its head says which program at which version: a `program` stamp.
+  const manifest = JSON.parse(readFileSync(join(PACKAGES, pluginName, "src", ".claude-plugin", "plugin.json"), "utf8"));
+  const head = `<!-- spn:plugin\n${JSON.stringify({ type: "REFERENCE", restates: { docs: [], decisions: [], files: null, program: { name: manifest.name, version: manifest.version } } }, null, 2)}\n-->\n\n`;
+  const text = head + (await commandsRef()).replace(/\n+$/, "") + "\n";
   const target = join(PACKAGES, pluginName, "src", "refs", "commands.md");
   mkdirSync(dirname(target), { recursive: true });
   const same = isFile(target) && readFileSync(target, "utf8") === text;
@@ -227,7 +232,9 @@ function copyTemplates(book) {
   const written = [];
   const copied = filesUnder(from).filter((file) => file !== BOOK_TEMPLATES_INDEX);
   for (const file of copied) {
-    const source = readFileSync(join(from, file));
+    // A page template goes under its own `spn:plugin` TEMPLATE head, which holds the `files` stamp naming the book page and its hash.
+    const original = readFileSync(join(from, file), "utf8");
+    const source = Buffer.from((file.endsWith(".md") ? pluginCopyOf(original, `spn-foundation/${BOOK_TEMPLATES.split("\\").join("/")}/${file}`, seenHash(original), true) : null) ?? original);
     const target = join(PLUGIN_TEMPLATES, file);
     if (isFile(target) && readFileSync(target).equals(source)) continue;
     mkdirSync(dirname(target), { recursive: true });
@@ -282,7 +289,9 @@ async function copySpecs(book) {
   else if (problems.length) throw new Error(`the book's surface specs do not read against the contract:\n  ${problems.join("\n  ")}`);
   const written = [];
   for (const file of files) {
-    const source = readFileSync(join(book, BOOK_SPECS, file));
+    // A Markdown page of a spec folder (a licence note) is the book's text without the book's `spn:doc` head: a doc head belongs to a repository's `docs/`, never to a plugin's file.
+    const read = readFileSync(join(book, BOOK_SPECS, file));
+    const source = file.endsWith(".md") ? Buffer.from(read.toString("utf8").replace(/^<!--\s*spn:doc[\s\S]*?-->\n\n?/, "")) : read;
     const target = join(PLUGIN_SPECS, file);
     if (isFile(target) && readFileSync(target).equals(source)) continue;
     mkdirSync(dirname(target), { recursive: true });

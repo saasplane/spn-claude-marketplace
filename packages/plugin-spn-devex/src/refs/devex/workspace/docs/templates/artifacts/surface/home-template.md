@@ -1,35 +1,53 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/home-template.md",
+        "section": null,
+        "seen": "367fef33"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "SURFACE_HOME"
+    ],
+    "head": "HOME",
+    "rail": false,
+    "sections": [
+      {
+        "heading": null,
+        "required": true,
+        "blocks": [
+          "PARAGRAPH"
+        ]
+      },
+      {
+        "heading": "What it holds",
+        "required": true,
+        "blocks": [
+          "TABLE",
+          "PARAGRAPH"
+        ]
+      },
+      {
+        "heading": "Where the records come from",
+        "required": true
+      }
+    ]
+  },
+  "page": null
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — an authored site per repository
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "SURFACE_HOME"
-  ],
-  "head": "HOME",
-  "rail": false,
-  "sections": [
-    {
-      "heading": null,
-      "required": true,
-      "blocks": [
-        "PARAGRAPH"
-      ]
-    },
-    {
-      "heading": "What it holds",
-      "required": true,
-      "blocks": [
-        "TABLE",
-        "PARAGRAPH"
-      ]
-    },
-    {
-      "heading": "Where the records come from",
-      "required": true
-    }
-  ]
-} -->
 <!-- A SURFACE HOME PAGE: what the site shows: its design language, its modules and its apps. A written page of a SURFACE
      site. Read this outline, collect, then write the home page record of data/sites/surface/, a HOME page, in the repository that
      owns the site; `artifacts check` refuses a broken link.

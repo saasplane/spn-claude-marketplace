@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-skill-set",
-  "type": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Skills",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",

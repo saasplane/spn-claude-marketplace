@@ -1,61 +1,75 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/compass/compass-organization-template.md",
+        "section": null,
+        "seen": "3f931b47"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "DOCS_SEAT_COMPASS"
+    ],
+    "head": "TOPIC",
+    "rail": false,
+    "sections": [
+      {
+        "heading": "Accounts and tools",
+        "required": true,
+        "note": "Above the environment switch. Doors, `:::items{view=grid}`: one door for each account and tool the organization uses, with its full address."
+      },
+      {
+        "heading": "Repositories",
+        "required": true,
+        "note": "Above the switch. One full-width table: repository, product, role."
+      },
+      {
+        "heading": "Product Compasses",
+        "required": false,
+        "note": "Above the switch. A short list of links, one for each product's Compass, laid side by side in `::::columns{count=2}`."
+      },
+      {
+        "heading": "Artifacts",
+        "required": false,
+        "note": "Inside each environment's tab. One full-width table of the organization's sites and datasets: name, kind, address."
+      },
+      {
+        "heading": "Resources",
+        "required": false,
+        "note": "Inside each tab. One small full-width table of the organization's own stores, secret and parameter stores included, as console links only: never a name, a value or a count."
+      },
+      {
+        "heading": "Observability",
+        "required": false,
+        "note": "Inside each tab. A short list of links."
+      },
+      {
+        "heading": "Start",
+        "required": false,
+        "note": "Inside the Local tab only. One callout: to bring it up, ask the agent. A Live tab shows no sign-in."
+      }
+    ]
+  },
+  "page": {
+    "id": "{{org-code}}-compass",
+    "type": "compass",
+    "title": "{{Organization}} Compass",
+    "description": "{{One plain sentence of at most 160 characters: where every address of the organization is.}}"
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Compass — where every address of an organization or a product is
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "DOCS_SEAT_COMPASS"
-  ],
-  "head": "TOPIC",
-  "rail": false,
-  "sections": [
-    {
-      "heading": "Accounts and tools",
-      "required": true,
-      "note": "Above the environment switch. Doors, `:::items{view=grid}`: one door for each account and tool the organization uses, with its full address."
-    },
-    {
-      "heading": "Repositories",
-      "required": true,
-      "note": "Above the switch. One full-width table: repository, product, role."
-    },
-    {
-      "heading": "Product Compasses",
-      "required": false,
-      "note": "Above the switch. A short list of links, one for each product's Compass, laid side by side in `::::columns{count=2}`."
-    },
-    {
-      "heading": "Artifacts",
-      "required": false,
-      "note": "Inside each environment's tab. One full-width table of the organization's sites and datasets: name, kind, address."
-    },
-    {
-      "heading": "Resources",
-      "required": false,
-      "note": "Inside each tab. One small full-width table of the organization's own stores, secret and parameter stores included, as console links only: never a name, a value or a count."
-    },
-    {
-      "heading": "Observability",
-      "required": false,
-      "note": "Inside each tab. A short list of links."
-    },
-    {
-      "heading": "Start",
-      "required": false,
-      "note": "Inside the Local tab only. One callout: to bring it up, ask the agent. A Live tab shows no sign-in."
-    }
-  ]
-}
--->
 <!-- THE ORGANIZATION'S COMPASS: the file `docs/02-constructs/compass.md`, a root entry beside Concept. -->
-<!-- spn:doc
-{
-  "id": "{{org-code}}-compass",
-  "type": "compass",
-  "title": "{{Organization}} Compass",
-  "description": "{{One plain sentence of at most 160 characters: where every address of the organization is.}}"
-}
--->
 
 ## Accounts and tools
 <!-- ABOVE THE SWITCH. What does not change by environment stands here, before the tabs. DOORS: the main places. -->

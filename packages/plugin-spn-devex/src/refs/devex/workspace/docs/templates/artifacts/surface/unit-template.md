@@ -1,29 +1,47 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/unit-template.md",
+        "section": null,
+        "seen": "44827f83"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "SURFACE_TOPIC"
+    ],
+    "type": "UNIT",
+    "head": "TOPIC",
+    "rail": false,
+    "sections": [
+      {
+        "heading": null,
+        "required": true,
+        "blocks": [
+          "SURFACE_UNIT"
+        ]
+      },
+      {
+        "free": true,
+        "min": 0,
+        "note": "More blocks of the same unit or its siblings, and a short paragraph only where the page needs words."
+      }
+    ]
+  },
+  "page": null
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — an authored site per repository
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "SURFACE_TOPIC"
-  ],
-  "type": "UNIT",
-  "head": "TOPIC",
-  "rail": false,
-  "sections": [
-    {
-      "heading": null,
-      "required": true,
-      "blocks": [
-        "SURFACE_UNIT"
-      ]
-    },
-    {
-      "free": true,
-      "min": 0,
-      "note": "More blocks of the same unit or its siblings, and a short paragraph only where the page needs words."
-    }
-  ]
-} -->
 <!-- A SURFACE UNIT PAGE: one built unit of the repository, drawn on the dataset. Add the page record with slug modules/<code>/<layer>/<UnitName>, a TOPIC page and its body, one for each unit; siblings, such as one record's state badges, may share a page.
      Placeholders: {{UNIT}} the unit's exported name · {{LAYER}} pages, containers, widgets or components. -->
 

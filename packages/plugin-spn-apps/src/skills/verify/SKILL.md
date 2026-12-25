@@ -2,22 +2,25 @@
 name: verify
 description: Prove SaaS Plane TS work is sound by running gates. Use when the ask names a target to run against - "verify this package", "verify the app", "clean reset and verify". Modes - package (conformance gates and tests, no running stack), app (health checks on what is running), reset (rebuild from a clean state, destructive). If the ask is a claim about what the code does rather than a target to run, hand to the check skill instead.
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-      "seen": "467e16ab"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/",
-      "seen": "67aae231"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
+        "seen": "467e16ab"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/",
+        "seen": "67aae231"
+      }
+    ]
+  }
 }
 -->
 

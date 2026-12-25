@@ -1,3 +1,81 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/order-template.md",
+        "section": null,
+        "seen": "b7acb1b8"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "WORKSTREAM_ORDER"
+    ],
+    "head": null,
+    "rail": false,
+    "sections": [
+      {
+        "heading": null,
+        "required": true,
+        "note": "The repo and arc table, the launch lines, the references to read first and the things the order never does.",
+        "depth": {
+          "lines": 4,
+          "block": "table"
+        }
+      },
+      {
+        "heading": "The files",
+        "required": true,
+        "note": "One bullet for each file the order changes, by absolute path, and what changes in it.",
+        "depth": {
+          "items": 1,
+          "block": "list"
+        }
+      },
+      {
+        "heading": "The rule",
+        "required": true,
+        "note": "The one rule the work follows, in a sentence or a short list.",
+        "depth": {
+          "lines": 1
+        }
+      },
+      {
+        "heading": "The constructs (new prop, token, rule or construct only)",
+        "required": false,
+        "note": "Each new prop, token, rule or construct the order adds, and its shape.",
+        "depth": {
+          "lines": 1
+        }
+      },
+      {
+        "heading": "Acceptance",
+        "required": true,
+        "note": "What is true when the order is done, each as a check an agent can run.",
+        "depth": {
+          "items": 1,
+          "block": "list"
+        }
+      },
+      {
+        "heading": "Report",
+        "required": false,
+        "note": "Where the report is saved, and the lines it holds.",
+        "depth": {
+          "lines": 1
+        }
+      }
+    ]
+  },
+  "page": null
+}
+-->
+
 ---
 go: "{{lead}}"                         # the go whose plan this order carries out; {{lead}} stands for the lead arc's whole address, N<nnn>, ideate or follow-ups
 part: "{{part}}"                        # the part; the file is orders/{{part}}.md, written by `workstream go write`
@@ -14,66 +92,6 @@ facts: [{{f<n>}}]                       # the facts it rests on, by id, from the
      This file carries rules it does not own. The chapters above are the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "WORKSTREAM_ORDER"
-  ],
-  "head": null,
-  "rail": false,
-  "sections": [
-    {
-      "heading": null,
-      "required": true,
-      "note": "The repo and arc table, the launch lines, the references to read first and the things the order never does.",
-      "depth": {
-        "lines": 4,
-        "block": "table"
-      }
-    },
-    {
-      "heading": "The files",
-      "required": true,
-      "note": "One bullet for each file the order changes, by absolute path, and what changes in it.",
-      "depth": {
-        "items": 1,
-        "block": "list"
-      }
-    },
-    {
-      "heading": "The rule",
-      "required": true,
-      "note": "The one rule the work follows, in a sentence or a short list.",
-      "depth": {
-        "lines": 1
-      }
-    },
-    {
-      "heading": "The constructs (new prop, token, rule or construct only)",
-      "required": false,
-      "note": "Each new prop, token, rule or construct the order adds, and its shape.",
-      "depth": {
-        "lines": 1
-      }
-    },
-    {
-      "heading": "Acceptance",
-      "required": true,
-      "note": "What is true when the order is done, each as a check an agent can run.",
-      "depth": {
-        "items": 1,
-        "block": "list"
-      }
-    },
-    {
-      "heading": "Report",
-      "required": false,
-      "note": "Where the report is saved, and the lines it holds.",
-      "depth": {
-        "lines": 1
-      }
-    }
-  ]
-} -->
 <!-- AN ORDER IS ONE DELEGATED EXECUTION: a child session in this workspace, or a window of its own in another
      repository. Every path is absolute, so either can resolve it. It is saved as `notes/<arc>/orders/<part>.md`, and
      the front matter above comes first, because the commands read it and never the prose below it. -->

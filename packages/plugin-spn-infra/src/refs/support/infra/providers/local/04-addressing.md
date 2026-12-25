@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/04-addressing.md",
-      "seen": "0ddf429d"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/04-addressing.md",
+        "seen": "0ddf429d"
+      }
+    ]
+  }
 }
 -->
+
 # Addressing — the same grammar, one environment wide
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/local/04-addressing.md`. Read this as the restatement; that node governs.

@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "files": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/site-container-kinds",
-      "seen": "579921b6"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/site-container-kinds",
+        "seen": "579921b6"
+      }
+    ]
+  }
 }
 -->
+
 # The specs of the site patterns, as a partner has them
 
 **The book owns every file here and this folder is a copy.** They are byte-identical to

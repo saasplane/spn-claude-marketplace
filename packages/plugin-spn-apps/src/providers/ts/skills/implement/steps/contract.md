@@ -1,9 +1,16 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    { "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md", "section": "Evolution — the change classification", "seen": "6cae03ca" }
-  ],
-  "decisions": []
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
+        "section": "Evolution — the change classification",
+        "seen": "6cae03ca"
+      }
+    ],
+    "decisions": []
+  }
 }
 -->
 

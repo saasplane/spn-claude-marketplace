@@ -1,5 +1,26 @@
 <!-- spn:doc
-{"id":"spn-devex-capabilities-provider-set","variant":"capability","title":"Provider in spn-devex","lenses":["ARCHITECT","LEAD"],"status":"PLANNING","realizes":["provider-set"],"description":"How the provider shape is realized across the four plugins — which of them carry provider folders, which halves each carries, and why spn-devex itself carries…","summary":"How the provider shape is realized across the four plugins — which of them carry provider folders, which halves each carries, and why spn-devex itself carries none.","keywords":["provider","instance","gate","stack","cloud"]}
+{
+  "id": "spn-devex-capabilities-provider-set",
+  "title": "Provider in spn-devex",
+  "lenses": [
+    "ARCHITECT",
+    "LEAD"
+  ],
+  "status": "PLANNING",
+  "realizes": [
+    "provider-set"
+  ],
+  "description": "How the provider shape is realized across the four plugins — which of them carry provider folders, which halves each carries, and why spn-devex itself carries…",
+  "summary": "How the provider shape is realized across the four plugins — which of them carry provider folders, which halves each carries, and why spn-devex itself carries none.",
+  "keywords": [
+    "provider",
+    "instance",
+    "gate",
+    "stack",
+    "cloud"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Provider in spn-devex

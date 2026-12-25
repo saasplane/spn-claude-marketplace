@@ -1,3 +1,20 @@
+<!-- spn:plugin
+{
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/specs/surface/tokens/README.md",
+        "section": null,
+        "seen": "90cd7204"
+      }
+    ]
+  }
+}
+-->
+
 # The token spec
 
 `sptokens.json` is every token the design system's blocks may read: each one by its family and its tier, with its job and its default values. It sits beside the catalogue (`../catalogue/`) and the design languages (`../languages/`), and it is data, so a tool reads it and nobody writes a token twice.

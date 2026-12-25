@@ -1,27 +1,30 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/02-app/01-services.md",
-      "seen": "0e6d22ee"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/02-app/02-repositories.md",
-      "seen": "639c01bc"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
-      "seen": "6c590122"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/07-data.md",
-      "seen": "32fe9301"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/03-structure.md",
-      "seen": "d0b94339"
-    }
-  ]
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/02-app/01-services.md",
+        "seen": "0e6d22ee"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/02-app/02-repositories.md",
+        "seen": "639c01bc"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
+        "seen": "6c590122"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/07-data.md",
+        "seen": "32fe9301"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/03-structure.md",
+        "seen": "d0b94339"
+      }
+    ]
+  }
 }
 -->
 

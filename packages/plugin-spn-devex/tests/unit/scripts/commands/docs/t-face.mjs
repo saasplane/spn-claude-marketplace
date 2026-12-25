@@ -148,7 +148,7 @@ console.log("\n=== face writes no tag line for a chapter that only TEACHES the m
 // happened to a rules file carrying no block of its own — the audit half of this same fixture (the
 // example's block is not read as the document's own) lives in t-audit.mjs.
 {
-  const teaches = "<!-- spn:restates\n{}\n-->\n\n# How A Block Is Written\n\n" +
+  const teaches = "<!-- spn:plugin\n{\"type\":\"REFERENCE\",\"restates\":{}}\n-->\n\n# How A Block Is Written\n\n" +
     "Every document opens with one:\n\n```markdown\n" +
     block({ id: "an-example", title: "Human Title", lenses: ["ARCHITECT"], status: "DONE", summary: "s." }) +
     "\n# Human Title\n```\n";
@@ -235,7 +235,7 @@ console.log("\n=== a concept names its domains as cards, and a domain README is 
     [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }),
     [`docs/${SEAT.constructs}/01-alpha/README.md`]:
       doc({ id: "a", title: "Alpha", lenses: ["ARCHITECT"], status: "PLANNING" },
-        `Hand-written intro.\n\n${"<!-- spn:generated constructs — do not edit inside these markers; `docs.ts face` writes it -->"}\nold\n<!-- /spn:generated -->\n\n## The chapter\n\nHand-written section.\n`),
+        `Hand-written intro.\n\n${"<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"constructs\",\"by\":\"docs.ts face\"} -->"}\nold\n<!-- /spn:region -->\n\n## The chapter\n\nHand-written section.\n`),
     [`docs/${SEAT.constructs}/02-beta/README.md`]:
       doc({ id: "b", title: "Beta", lenses: ["ARCHITECT"], status: "PLANNING" }, "Hand-written, no markers.\n"),
     [`docs/${SEAT.constructs}/01-alpha/one.md`]:
@@ -253,7 +253,7 @@ console.log("\n=== a concept names its domains as cards, and a domain README is 
   one("and the hand-written intro and section are untouched",
     alpha, (a) => a.includes("Hand-written intro.") && a.includes("## The chapter\n\nHand-written section."));
   one("an overview with no markers gets none added — nothing is written into it",
-    readAt(root, `docs/${SEAT.constructs}/02-beta/README.md`).includes("spn:generated constructs"), false);
+    readAt(root, `docs/${SEAT.constructs}/02-beta/README.md`).includes("\"kind\":\"constructs\""), false);
   void betaBefore; void alphaBefore;
   one("the concept's prose is not copied into a card-named domain as a bridge", alpha, lacks("The book has two domains."));
 }
@@ -292,7 +292,7 @@ console.log("\n=== a concept names its domains as cards, and a domain README is 
   const root = repo({
     "CONCEPT.md": "# c\n",
     [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" },
-      "<!-- spn:generated surface-catalogue — do not edit inside these markers; `docs.ts face` writes it -->\n<!-- /spn:generated -->\n"),
+      "<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"surface-catalogue\",\"by\":\"docs.ts face\"} -->\n<!-- /spn:region -->\n"),
   });
   one("a surface-catalogue marker looks for the catalogue in docs/specs/surface/catalogue/",
     run(root, ["face", "check", "docs"]), has("specs/surface/catalogue"));
@@ -383,7 +383,7 @@ console.log("\n=== a domain's face carries no glossary: the site builds one from
   one("a Terms row writes nothing on its domain's face: the site builds one Glossary from the Terms tables",
     domain, (g) => !g.includes("sign-in") && !g.includes("SPSession"));
   one("the domain's face carries no Glossary heading and no generated glossary region",
-    domain, (g) => !g.includes("## Glossary") && !g.includes("spn:generated glossary"));
+    domain, (g) => !g.includes("## Glossary") && !g.includes("\"kind\":\"glossary\""));
   one("a term the domain's data model names reaches no face either", domain, lacks("sp_session"));
   one("the seat face carries the domain table and no dictionary",
     readAt(root, `docs/${SEAT.constructs}/README.md`), lacks("sign-in"));
@@ -392,10 +392,10 @@ console.log("\n=== a domain's face carries no glossary: the site builds one from
   // THE REGION THE OLD SHAPE LEFT BEHIND. A generated region nothing regenerates goes stale rather
   // than standing still, so the run takes it off the seat face instead of writing past it.
   const stale =
-    "<!-- spn:generated glossary — do not edit inside these markers; `docs.ts face` writes it -->\n" +
+    "<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"glossary\",\"by\":\"docs.ts face\"} -->\n" +
     "| Term | Contract term | Where it is stored | From |\n| --- | --- | --- | --- |\n" +
     "| sign-in | `SPSession` | `${APP}_JOB_SCHEDULER_PROVIDER` | Session |\n" +
-    "<!-- /spn:generated -->\n";
+    "<!-- /spn:region -->\n";
   const root = repo({
     "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n",
     [`docs/${SEAT.constructs}/README.md`]:
@@ -406,7 +406,7 @@ console.log("\n=== a domain's face carries no glossary: the site builds one from
   const seat = readAt(root, `docs/${SEAT.constructs}/README.md`);
   one("a dictionary left on a seat face by the old shape is removed", seat, lacks("Where it is stored"));
   one("and the markers go with it, so nothing invites an edit inside a region nobody writes",
-    seat, lacks("spn:generated dictionary"));
+    seat, lacks("\"kind\":\"dictionary\""));
   one("the author's own prose around it is untouched", seat, has("Some prose."));
   one("and the run reports the file it rewrote", out, has(`${SEAT.constructs}/README.md`));
 }
@@ -414,9 +414,9 @@ console.log("\n=== a domain's face carries no glossary: the site builds one from
 {
   // A domain face that still carries the generated glossary of the old shape is stale; the run takes the region out and keeps the prose.
   const region =
-    "<!-- spn:generated glossary — do not edit inside these markers; `docs.ts face` writes it -->\n" +
+    "<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"glossary\",\"by\":\"docs.ts face\"} -->\n" +
     "## Glossary\n\n| Term | Contract term | Description |\n| --- | --- | --- |\n| sign-in | `SPSession` | old |\n" +
-    "<!-- /spn:generated -->\n";
+    "<!-- /spn:region -->\n";
   const root = repo({
     "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n",
     [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }),
@@ -424,7 +424,7 @@ console.log("\n=== a domain's face carries no glossary: the site builds one from
   });
   const out = run(root, ["face", "write", "docs"]);
   const domain = readAt(root, `docs/${SEAT.constructs}/01-core/README.md`);
-  one("a generated glossary left on a domain face is removed", domain, (g) => !g.includes("spn:generated glossary") && !g.includes("| sign-in |"));
+  one("a generated glossary left on a domain face is removed", domain, (g) => !g.includes("\"kind\":\"glossary\"") && !g.includes("| sign-in |"));
   one("the author's prose around it is untouched", domain, has("Domain prose."));
   one("and the run names the face it rewrote", out, has("01-core/README.md"));
 }
@@ -443,12 +443,12 @@ console.log("\n=== a Map is a list of mirrors, so an authored seat has none");
   const derived = repo(files);
   run(derived, ["face", "write", "docs"]);
   one("where the seat is derived from source, the face carries a Contents table",
-    readAt(derived, `docs/${SEAT.capabilities}/README.md`), has("spn:generated contents"));
+    readAt(derived, `docs/${SEAT.capabilities}/README.md`), has("\"kind\":\"contents\""));
 
   const authored = repo(files, { type: "FOUNDATION" });
   run(authored, ["face", "write", "docs"]);
   one("where the seat is AUTHORED, no Contents table is invented — there is no src/ for a row to name",
-    readAt(authored, `docs/${SEAT.capabilities}/README.md`), lacks("spn:generated contents"));
+    readAt(authored, `docs/${SEAT.capabilities}/README.md`), lacks("\"kind\":\"contents\""));
 }
 
 
@@ -524,8 +524,8 @@ console.log("\n=== an overview's HTML page is never given a generated glossary")
       `${linesFor("1.0.0").stylesheet}\n<h2>Overview</h2>\n<p>x</p>\n`,
   });
   run(root, ["face", "write", "docs"]);
-  one("the overview gains no generated region", readAt(root, ovPath), lacks("spn:generated"));
-  one("and the face beside it gains none either", readAt(root, `docs/${SEAT.constructs}/01-core/README.md`), lacks("spn:generated glossary"));
+  one("the overview gains no generated region", readAt(root, ovPath), lacks("spn:region"));
+  one("and the face beside it gains none either", readAt(root, `docs/${SEAT.constructs}/01-core/README.md`), lacks("\"kind\":\"glossary\""));
 }
 
 
@@ -620,7 +620,7 @@ console.log("\n=== a narrow path reads and writes only the regions it feeds");
   one("a seat file feeds its domain's face and its own tag line, and no other file changes",
     changed(before, after), (got) => JSON.stringify(got) === JSON.stringify([`${CORE}/README.md`, `${CORE}/session.md`]));
   one("the domain's face gains its map and no glossary", after[`${CORE}/README.md`],
-    (got) => !got.includes("apple") && got.includes("spn:generated constructs") && got.includes("[Session](session.md)"));
+    (got) => !got.includes("apple") && got.includes("\"kind\":\"constructs\"") && got.includes("[Session](session.md)"));
   one("the domain's face keeps its stale tag line, because the path is the seat file and a tag line is fed by its own file",
     after[`${CORE}/README.md`], has("`Status: ✅ DONE`"));
   one("the seat file's own tag line is rendered", after[`${CORE}/session.md`], has("`Status: 🔮 PLANNING`"));
@@ -668,8 +668,8 @@ console.log("\n=== `--block` reads and writes one generated block");
   };
   const stale = bytesOf(twoDomains());
   const carries = (files) => ({
-    constructs: files[core].includes("spn:generated constructs"),
-    contents: files[mirrors].includes("spn:generated contents"),
+    constructs: files[core].includes("\"kind\":\"constructs\""),
+    contents: files[mirrors].includes("\"kind\":\"contents\""),
     tags: files[core].includes("`Status: 🔮 PLANNING`"),
   });
   const only = (block) => ({ constructs: false, contents: false, tags: false, [block]: true });

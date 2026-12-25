@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
-      "seen": "6a8980e1"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
+        "seen": "6a8980e1"
+      }
+    ]
+  }
 }
 -->
+
 # Skills — the closed vocabulary, and why a value spells its owner
 
 **Source of truth:** the foundation's `02-constructs/01-devex/03-agent/02-skills.md` and `04-capabilities/01-devex/03-agent/02-skills/01-skills.md`. Read this as the restatement; the book governs.

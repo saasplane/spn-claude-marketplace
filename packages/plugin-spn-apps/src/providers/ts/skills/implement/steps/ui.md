@@ -1,3 +1,23 @@
+<!-- spn:plugin
+{
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/08-web.md",
+        "seen": "e020e88e"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/README.md",
+        "seen": "d43c1211"
+      }
+    ],
+    "decisions": [],
+    "files": null
+  }
+}
+-->
+
 # Step: ui — `MODULE_WEB` plug-in points and permission gating
 
 Frontend modules are plain packages composed by each app's router — no runtime module registry. Layering: `web-*-ts` app (route table, nav, vite build) → `module-web-<mod>-ts` (pages/components/hooks/URL helpers for ONE module). That module package sits on the shared FE kernel package — app manager, session, auth gates, shell, nav builder. The kernel sits on the web runtime + design system + **API client**. Where a workspace documents its own frontend architecture, that document governs its app composition; this layering is the rule in every case.

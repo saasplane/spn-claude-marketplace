@@ -1,5 +1,27 @@
 <!-- spn:doc
-{"id":"spn-devex-capabilities-skill-set","variant":"capability","title":"Skills in spn-devex","lenses":["ARCHITECT","LEAD"],"status":"DONE","realizes":["skill-set"],"description":"One folder per stack-agnostic DevEx stage, each holding a single SKILL.md whose description is written to be matched against a turn's work rather than browsed…","summary":"One folder per stack-agnostic DevEx stage, each holding a single SKILL.md whose description is written to be matched against a turn's work rather than browsed by a person.","keywords":["skill","command","description","stage","stack-agnostic","interactive"]}
+{
+  "id": "spn-devex-capabilities-skill-set",
+  "title": "Skills in spn-devex",
+  "lenses": [
+    "ARCHITECT",
+    "LEAD"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "skill-set"
+  ],
+  "description": "One folder per stack-agnostic DevEx stage, each holding a single SKILL.md whose description is written to be matched against a turn's work rather than browsed…",
+  "summary": "One folder per stack-agnostic DevEx stage, each holding a single SKILL.md whose description is written to be matched against a turn's work rather than browsed by a person.",
+  "keywords": [
+    "skill",
+    "command",
+    "description",
+    "stage",
+    "stack-agnostic",
+    "interactive"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Skills in spn-devex

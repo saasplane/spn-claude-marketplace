@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/15-conformance.md",
-      "seen": "83cad19b"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/15-conformance.md",
+        "seen": "83cad19b"
+      }
+    ]
+  }
 }
 -->
+
 # Conformance — what this stack must prove
 
 **Source of truth:** the foundation's `10-providers/ts/15-conformance.md`. Read this as the restatement; that chapter governs.

@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/07-audit-log.md",
-      "seen": "10c107c1"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/07-audit-log/",
-      "seen": "7922f47b"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/07-audit-log.md",
+        "seen": "10c107c1"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/07-audit-log/",
+        "seen": "7922f47b"
+      }
+    ]
+  }
 }
 -->
+
 # Audit log — a record is never edited
 
 **Source of truth:** the foundation's `02-constructs/03-platform/02-modules/07-audit-log.md` and its capability chapters. Read this as the restatement; the book governs.

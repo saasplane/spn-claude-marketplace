@@ -1,5 +1,27 @@
 <!-- spn:doc
-{"id":"spn-devex-capabilities-tests","variant":"capability","title":"Tests in spn-devex","lenses":["ARCHITECT","QA"],"status":"DONE","realizes":["tests"],"description":"How this plugin proves itself — the tier folders it borrows from the TypeScript convention without its framework, the mirror that files a suite where its…","summary":"How this plugin proves itself — the tier folders it borrows from the TypeScript convention without its framework, the mirror that files a suite where its source sits, and the rule that no suite may count a path depth.","keywords":["tests","tier","mirror","harness","runner","suite"]}
+{
+  "id": "spn-devex-capabilities-tests",
+  "title": "Tests in spn-devex",
+  "lenses": [
+    "ARCHITECT",
+    "QA"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "tests"
+  ],
+  "description": "How this plugin proves itself — the tier folders it borrows from the TypeScript convention without its framework, the mirror that files a suite where its…",
+  "summary": "How this plugin proves itself — the tier folders it borrows from the TypeScript convention without its framework, the mirror that files a suite where its source sits, and the rule that no suite may count a path depth.",
+  "keywords": [
+    "tests",
+    "tier",
+    "mirror",
+    "harness",
+    "runner",
+    "suite"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Tests in spn-devex

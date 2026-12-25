@@ -1,36 +1,39 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8bfe1687"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/01-standards-core/01-common/01-standards.md",
-      "section": "The words of a page, by what it is for",
-      "seen": "55fed4ca"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/01-surface-types.md",
-      "section": "Who an app is for",
-      "seen": "564d69aa"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
-      "section": "The kinds of page, by level",
-      "seen": "11bffa50"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md",
-      "section": "What holds across",
-      "seen": "39a5928a"
-    },
-    {
-      "path": "spn-foundation/docs/01-purpose/04-what.md",
-      "seen": "88e0de2b"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "The consumer first, and the share of the way each lens carries",
+        "seen": "8bfe1687"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/01-standards-core/01-common/01-standards.md",
+        "section": "The words of a page, by what it is for",
+        "seen": "55fed4ca"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/01-surface-types.md",
+        "section": "Who an app is for",
+        "seen": "564d69aa"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
+        "section": "The kinds of page, by level",
+        "seen": "11bffa50"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md",
+        "section": "What holds across",
+        "seen": "39a5928a"
+      },
+      {
+        "path": "spn-foundation/docs/01-purpose/04-what.md",
+        "seen": "88e0de2b"
+      }
+    ]
+  }
 }
 -->
 

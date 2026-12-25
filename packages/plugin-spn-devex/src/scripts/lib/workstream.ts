@@ -17,6 +17,7 @@ import { contentHash } from "../checks/push-tiers.ts";
 import { withOffset } from "./clock.ts";
 import { arcFromWire, arcToWire, lineFromWire, lineToWire } from "./workstream-wire.ts";
 import { isDir, isFile, listdir, workspaceRoot } from "./payload.ts";
+import { REGION_CLOSE, generatedOpen, generatedOpenPattern } from "../../../../plugin-support-lib/src/lib/tags.ts";
 import { APPROACH_PAGE, ARCS, PLUGIN_TEMPLATES, WORKSTREAM_STATES, isApproachPage, workstreamPrefixSource, workstreamsDir, type WorkstreamState } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import {
   ARC_ID, BUILD_ARC_ID, DONE_STATES, QUESTION_ID, SCHEMA_VERSION, VERSIONED_RECORDS, arcFaults, cardName, parentIds, recordVersionFault, versioned,
@@ -760,18 +761,24 @@ export function restamped(text: string, arc: string, stamp: string): string | nu
 /** The two generated kinds a workstream's pages hold; a kind is added only with the developer's approval. */
 export const GENERATED_KINDS = ["progress", "open"] as const;
 export type GeneratedKind = (typeof GENERATED_KINDS)[number];
-const BLOCK_END = "<!-- /spn:generated -->";
+const BLOCK_END = REGION_CLOSE;
+/** The closing marker of a page written before the move to `spn:region`: an .html page is moved by hand, so it is read as it stands. */
+const RETIRED_BLOCK_END = "<!-- /spn:generated -->";
 
 /** Where one generated block sits: its opening marker's line, its inside, and its closing marker. */
 export function blockAt(text: string, kind: GeneratedKind): { from: number; inner: number; innerEnd: number; to: number } | null {
   // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp -- pattern built from this script's own constants and escaped text, never outside input
-  const open = new RegExp(`^[ \\t]*<!--\\s*spn:generated\\s+${kind}\\b[^\\n]*-->[ \\t]*$`, "m").exec(text);
-  if (!open) return null;
-  const inner = open.index + open[0].length + 1;
-  const end = text.indexOf(BLOCK_END, inner);
+  const open = generatedOpenPattern(kind).exec(text);
+  // An .html approach page is not moved by the doc-tags script, so a page still holding `spn:generated` is read as it stands.
+  const retired = open ? null : new RegExp(`^[ \\t]*<!--\\s*spn:generated\\s+${kind}\\b[^\\n]*-->[ \\t]*$`, "m").exec(text);
+  const found = open ?? retired;
+  if (!found) return null;
+  const closing = open ? BLOCK_END : RETIRED_BLOCK_END;
+  const inner = found.index + found[0].length + 1;
+  const end = text.indexOf(closing, inner);
   if (end < 0) return null;
   const lineStart = text.lastIndexOf("\n", end) + 1;
-  return { from: open.index, inner, innerEnd: lineStart, to: end + BLOCK_END.length };
+  return { from: found.index, inner, innerEnd: lineStart, to: end + closing.length };
 }
 
 /** Every generated region of a page, of either kind. */
@@ -1139,7 +1146,7 @@ export function previewOpenInside(ws: string, preview: string, questions: readon
   ].join("\n") + "\n";
 }
 
-const OPEN_SECTION_MARKER = "<!-- spn:generated open — do not edit inside these markers; `workstream question show` writes it from questions.jsonl -->";
+const OPEN_SECTION_MARKER = generatedOpen("open", "workstream question show");
 
 /**
  * The id of the section the tool adds for a preview's `Open`. A page numbers its own sections

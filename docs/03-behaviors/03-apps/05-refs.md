@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-stack-refs",
-  "type": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Refs",
   "lenses": ["SERVER_DEV", "ARCHITECT"],
   "status": "PLANNING",

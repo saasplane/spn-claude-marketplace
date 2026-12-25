@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/06-organization.md",
-      "seen": "f658defd"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/06-organization.md",
+        "seen": "f658defd"
+      }
+    ]
+  }
 }
 -->
+
 # Organization up — the account tree, the guardrails, and identity
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/aws/06-organization.md`. Read this as the restatement; that node governs.

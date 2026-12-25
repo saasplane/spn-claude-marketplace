@@ -1,19 +1,22 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md",
-      "seen": "71ba6cab"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/02-web/02-site-container-kinds.md",
-      "seen": "c0fde4f2"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
-      "seen": "91c47384"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/04-site-container-kinds.md",
+        "seen": "71ba6cab"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/02-web/02-site-container-kinds.md",
+        "seen": "c0fde4f2"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/02-site-page-kinds.md",
+        "seen": "91c47384"
+      }
+    ]
+  }
 }
 -->
 

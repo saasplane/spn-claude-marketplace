@@ -2,6 +2,47 @@
 name: spn-panel
 description: The SaaS Plane review panel - a fresh reader that convenes one lens at a judgment gate - the design gate, a change to the published surface, a release. Pass the lens name (strategy, lead, architect, server-dev, web-dev, qa, infra, product, ux, ui, marketing, voice, sales, business, growth, support, finance, trust, data, ai, partner) and the scope. It reads the lens file and the work, and reports findings; it never writes. Use it also in a discussion about a shape, at two or more signs of complexity or for a blocking view - pass the lens, the problem and the nearest constructs; the proposals are sent after your first answer.
 ---
+<!-- spn:plugin
+{
+  "type": "AGENT",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "What a panel may never do",
+        "seen": "b1fcfaf5"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "How a view is made",
+        "seen": "b7e57dbc"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+        "section": "The challenge round",
+        "seen": "66dd6f81"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "A view is shown in its own voice",
+        "seen": "e587ad01"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+        "section": "Structure rules",
+        "seen": "561d19d0"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
+        "section": "Voice discipline",
+        "seen": "870b8978"
+      }
+    ],
+    "decisions": [],
+    "files": null
+  }
+}
+-->
 
 # The SPN Panel
 

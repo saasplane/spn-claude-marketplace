@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/03-notifications.md",
-      "seen": "da386bf0"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/03-notifications/",
-      "seen": "cbb6b653"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/03-notifications.md",
+        "seen": "da386bf0"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/03-notifications/",
+        "seen": "cbb6b653"
+      }
+    ]
+  }
 }
 -->
+
 # Notifications — composed once, delivered through a seam
 
 **Source of truth:** the foundation's `02-constructs/03-platform/02-modules/03-notifications.md` and its capability chapters. Read this as the restatement; the book governs.

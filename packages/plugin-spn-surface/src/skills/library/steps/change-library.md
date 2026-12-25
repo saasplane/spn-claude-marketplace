@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/14-delivery-library/",
-      "seen": "86a38e9a"
-    }
-  ]
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/14-delivery-library/",
+        "seen": "86a38e9a"
+      }
+    ]
+  }
 }
 -->
+
 # Step: change-library — a change of a library file, through the connector
 
 Read this step when the library lacks a block, a property or a value, and the window holds the Figma connector. **Every rule is stated in `refs/support/surface/delivery-library.md`, under the heading each line names.** A line here says what to do, and the heading says why and how far it holds. Read the heading before you do the line.

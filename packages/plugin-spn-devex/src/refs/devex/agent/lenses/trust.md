@@ -1,36 +1,39 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8bfe1687"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/02-trust.md",
-      "seen": "9b7cb547"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-      "seen": "7da1e142"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/03-control-map.md",
-      "seen": "595892f8"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/08-agent-surface/README.md",
-      "seen": "95011dbc"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-      "seen": "be4cbc22"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
-      "seen": "0da17b30"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "The consumer first, and the share of the way each lens carries",
+        "seen": "8bfe1687"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/02-trust.md",
+        "seen": "9b7cb547"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
+        "seen": "7da1e142"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/03-control-map.md",
+        "seen": "595892f8"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/08-agent-surface/README.md",
+        "seen": "95011dbc"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
+        "seen": "be4cbc22"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
+        "seen": "0da17b30"
+      }
+    ]
+  }
 }
 -->
 

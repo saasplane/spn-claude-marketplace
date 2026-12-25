@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/01-realization.md",
-      "seen": "41ba1ecc"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/01-realization.md",
+        "seen": "41ba1ecc"
+      }
+    ]
+  }
 }
 -->
+
 # Realization — what local is, and what it binds
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/local/01-realization.md`. Read this as the restatement; that node governs.

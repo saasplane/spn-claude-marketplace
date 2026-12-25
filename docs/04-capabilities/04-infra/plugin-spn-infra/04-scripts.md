@@ -1,5 +1,27 @@
 <!-- spn:doc
-{"id":"spn-infra-capabilities-estate-guard","variant":"capability","title":"Scripts in spn-infra","lenses":["INFRA","TRUST"],"status":"DONE","realizes":["estate-guard"],"description":"A dispatcher wired to every write, a gate that discovers which clouds judge it, and named rule bodies over what an estate edit would add — denying the ways…","summary":"A dispatcher wired to every write, a gate that discovers which clouds judge it, and named rule bodies over what an estate edit would add — denying the ways one leaks a secret or pins something a driver should discover, and allowing the call on anything it cannot read.","keywords":["scripts","secret","ARN","account id","dist","provider string"]}
+{
+  "id": "spn-infra-capabilities-estate-guard",
+  "title": "Scripts in spn-infra",
+  "lenses": [
+    "INFRA",
+    "TRUST"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "estate-guard"
+  ],
+  "description": "A dispatcher wired to every write, a gate that discovers which clouds judge it, and named rule bodies over what an estate edit would add — denying the ways…",
+  "summary": "A dispatcher wired to every write, a gate that discovers which clouds judge it, and named rule bodies over what an estate edit would add — denying the ways one leaks a secret or pins something a driver should discover, and allowing the call on anything it cannot read.",
+  "keywords": [
+    "scripts",
+    "secret",
+    "ARN",
+    "account id",
+    "dist",
+    "provider string"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Scripts in spn-infra

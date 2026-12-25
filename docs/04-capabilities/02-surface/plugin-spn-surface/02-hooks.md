@@ -1,5 +1,26 @@
 <!-- spn:doc
-{"id":"spn-surface-capabilities-hooks","variant":"capability","title":"Hooks in spn-surface","lenses":["ARCHITECT","UX"],"status":"PLANNING","realizes":["surface-hooks"],"description":"One PreToolUse entry for the Figma connector's script runner and for a write to Surface code, behind which one process reads the script or the file before the…","summary":"One PreToolUse entry for the Figma connector's script runner and for a write to Surface code, behind which one process reads the script or the file before the call.","keywords":["hook","hooks.json","PreToolUse","connector","dispatcher"]}
+{
+  "id": "spn-surface-capabilities-hooks",
+  "title": "Hooks in spn-surface",
+  "lenses": [
+    "ARCHITECT",
+    "UX"
+  ],
+  "status": "PLANNING",
+  "realizes": [
+    "surface-hooks"
+  ],
+  "description": "One PreToolUse entry for the Figma connector's script runner and for a write to Surface code, behind which one process reads the script or the file before the…",
+  "summary": "One PreToolUse entry for the Figma connector's script runner and for a write to Surface code, behind which one process reads the script or the file before the call.",
+  "keywords": [
+    "hook",
+    "hooks.json",
+    "PreToolUse",
+    "connector",
+    "dispatcher"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Hooks in spn-surface

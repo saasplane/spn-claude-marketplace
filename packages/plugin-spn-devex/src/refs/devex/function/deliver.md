@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-      "seen": "492f430e"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-      "seen": "a33129ff"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
+        "seen": "492f430e"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+        "seen": "a33129ff"
+      }
+    ]
+  }
 }
 -->
+
 # Deliver — a version is stamped, never chosen
 
 **Source of truth:** the foundation's `02-constructs/01-devex/01-lifecycle/05-deliver.md` and `04-capabilities/01-devex/01-lifecycle/05-deliver.md`. Read this as the restatement; the book governs.

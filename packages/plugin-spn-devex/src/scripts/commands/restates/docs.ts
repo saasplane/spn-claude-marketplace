@@ -18,7 +18,7 @@ import { dirname, join, relative } from "node:path";
 import { type Action, REQUIRED, UsageFault, onePath, readWords, scopeOf } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { isFile, read } from "../../lib/payload.ts";
 import {
-  BLOCK_COMMENT, DEC_ID_SRC, type Citation, check as checkKind, isDir, parse,
+  DEC_ID_SRC, type Block, type Citation, check as checkKind, isDir, parse, replaceStamp,
   sectionText, seenHash, treeHash, undeclared,
 } from "../../lib/restates.ts";
 import { bookLine, findBook, noBookReason, pluginDocuments } from "./check.ts";
@@ -69,7 +69,7 @@ function writeOne(refPath: string): number {
   }
   if (restamped) {
     const src = readFileSync(refPath, "utf8");
-    const next = src.replace(BLOCK_COMMENT, `<!-- spn:restates\n${JSON.stringify(block, null, 2)}\n-->`);
+    const next = replaceStamp(src, block as Block);
     writeFileSync(refPath, next, "utf8");
   }
   console.log(`${refPath}: ${restamped} doc(s) restamped` +
@@ -113,7 +113,7 @@ export function main(argv: string[], root: string): number {
     for (const one of unrewritten) console.log(`              ${one}`);
   }
   console.log();
-  console.log(`${documents.length} plugin document(s) · ${stamped} carrying spn:restates · ` +
+  console.log(`${documents.length} plugin document(s) · ${stamped} carrying a restates stamp · ` +
     `${findings.length} owe a rewrite · ${unrewritten.length} undeclared — book at ${book}`);
   return findings.length + unrewritten.length;
 }

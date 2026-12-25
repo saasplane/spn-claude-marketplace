@@ -1,12 +1,42 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/capabilities/design-language-capability-template.md",
+        "section": null,
+        "seen": "46d6f8a6"
+      }
+    ]
+  },
+  "template": null,
+  "page": {
+    "id": "<app>-capabilities-design-language",
+    "variant": "capability",
+    "title": "{{App}} Design Language",
+    "lenses": [
+      "UX",
+      "WEB_DEV"
+    ],
+    "status": "DONE",
+    "realizes": [
+      "design-language"
+    ],
+    "summary": "{{One sentence: which language this app follows and where its data and drawings live.}}",
+    "keywords": []
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/02-support/05-surface/03-standards-patterns/01-common/05-design-languages.md § The parts · § Where media go · § Media size by placement · § Text alignment and items · 02-support/02-apps/03-module/02-web/README.md § assets beside entry
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A DESIGN LANGUAGE CAPABILITY CHAPTER, in the capability shape: the places, then what departs from the construct.
      The construct's Model table says which language an app follows; this chapter says where that app keeps it. -->
-<!-- spn:doc
-{"id": "<app>-capabilities-design-language", "variant": "capability", "title": "{{App}} Design Language", "lenses": ["UX", "WEB_DEV"], "status": "DONE", "realizes": ["design-language"], "summary": "{{One sentence: which language this app follows and where its data and drawings live.}}", "keywords": []}
--->
 
 # {{App}} Design Language
 

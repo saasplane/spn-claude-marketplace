@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/09-errors.md",
-      "seen": "c62f226e"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/09-errors.md",
+        "seen": "c62f226e"
+      }
+    ]
+  }
 }
 -->
+
 # Errors — how an error is raised, and how a log is written
 
 **Source of truth:** the foundation's `10-providers/ts/09-errors.md`. Read this as the restatement; that chapter governs.

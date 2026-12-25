@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/05-records.md",
-      "seen": "c2c4f189"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/05-records/",
-      "seen": "0830cffa"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/05-records.md",
+        "seen": "c2c4f189"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/05-records/",
+        "seen": "0830cffa"
+      }
+    ]
+  }
 }
 -->
+
 # Records — the patterns every record type can opt into
 
 **Source of truth:** the foundation's `02-constructs/03-platform/02-modules/05-records.md` and its capability chapters. Read this as the restatement; the book governs.

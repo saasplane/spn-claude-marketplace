@@ -2,18 +2,21 @@
 name: run
 description: Realize the estate - bring a layer up, take it down, read its status, and register an app into the local realization. Use when the ask is to start, stop, restart or check the local stack, to stand a cloud layer up, or to bootstrap an app's schemas, certificates and ingress. Not for reading a plan back before an apply (review skill) and not for the validate and test gates (verify skill).
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-      "seen": "a86aba57"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
+        "seen": "a86aba57"
+      }
+    ]
+  }
 }
 -->
 

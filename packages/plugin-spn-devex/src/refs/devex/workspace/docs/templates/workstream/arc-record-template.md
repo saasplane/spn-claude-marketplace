@@ -1,51 +1,69 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/arc-record-template.md",
+        "section": null,
+        "seen": "2fb20698"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "WORKSTREAM_ARC_RECORD"
+    ],
+    "head": null,
+    "rail": false,
+    "sections": [
+      {
+        "heading": "Open it — the commands write `arcs/{{arc}}/`",
+        "required": true,
+        "note": "The commands that open the arc, one for each fact it needs.",
+        "depth": {
+          "lines": 3,
+          "block": "code"
+        }
+      },
+      {
+        "heading": "What the commands keep — `arcs/{{arc}}/state.json`",
+        "required": true,
+        "note": "The file's shape, with a sample.",
+        "depth": {
+          "lines": 3,
+          "block": "code"
+        }
+      },
+      {
+        "heading": "What the agent writes — `notes/{{arc}}/`",
+        "required": true,
+        "note": "The agent's own files for the arc, one line each.",
+        "depth": {
+          "lines": 3
+        }
+      },
+      {
+        "heading": "Before the rows work out LANDED",
+        "required": false,
+        "note": "What must hold before a row's state reads LANDED.",
+        "depth": {
+          "lines": 2
+        }
+      }
+    ]
+  },
+  "page": null
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The arc · § A row says where, what work, and how · § An arc's status is one of six, stored or worked out · § An arc carries its specification, or names the note that holds it · § The workstream is kept as data, and every file has one owner · § The folder · § The formats · § The commands · § The life of an arc, and every file it touches · § The approach page keeps up with its arcs
      and docs/04-capabilities/02-support/03-apps/06-tests/README.md § When a whole tier runs
      This file carries rules it does not own. The chapters above are the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "WORKSTREAM_ARC_RECORD"
-  ],
-  "head": null,
-  "rail": false,
-  "sections": [
-    {
-      "heading": "Open it — the commands write `arcs/{{arc}}/`",
-      "required": true,
-      "note": "The commands that open the arc, one for each fact it needs.",
-      "depth": {
-        "lines": 3,
-        "block": "code"
-      }
-    },
-    {
-      "heading": "What the commands keep — `arcs/{{arc}}/state.json`",
-      "required": true,
-      "note": "The file's shape, with a sample.",
-      "depth": {
-        "lines": 3,
-        "block": "code"
-      }
-    },
-    {
-      "heading": "What the agent writes — `notes/{{arc}}/`",
-      "required": true,
-      "note": "The agent's own files for the arc, one line each.",
-      "depth": {
-        "lines": 3
-      }
-    },
-    {
-      "heading": "Before the rows work out LANDED",
-      "required": false,
-      "note": "What must hold before a row's state reads LANDED.",
-      "depth": {
-        "lines": 2
-      }
-    }
-  ]
-} -->
 <!-- AN ARC IS KEPT AS DATA, IN TWO FOLDERS NAMED BY ONE ADDRESS. A numbered build arc is `N<nnn>`; the other two arcs, `ideate` and `follow-ups`, are named by their role and written by `workstream open`. `{{arc}}` stands for the arc's address, `N<nnn>`, `ideate` or `follow-ups`, and takes the place of `N{{nnn}}`; the state.json sample keeps `N{{nnn}}` as a build arc's id. `arcs/<arc>/` holds what the commands write:
      `state.json`, `log.jsonl`, `facts.jsonl` and `<subject>.md`, the arc's name file. Nobody types in it, and the
      PreToolUse hook refuses an edit there. The arc's address is its row on the approach page, `approach.html#<arc>`,

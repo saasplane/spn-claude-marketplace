@@ -1,3 +1,22 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/plugin/lens-template.md",
+        "section": null,
+        "seen": "b62b51b5"
+      }
+    ]
+  },
+  "template": null,
+  "page": null
+}
+-->
+
 <!-- restates: {{the chapters this role produces to}} @ {{hash}} -->
 <!-- RESTATES: spn-foundation docs/02-constructs/01-devex/03-agent/03-lenses.md § A lens is a senior teammate, in one shape
      This file carries rules it does not own. The chapter above is the source of truth.

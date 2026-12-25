@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-hook-set",
-  "type": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Hooks",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",

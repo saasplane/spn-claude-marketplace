@@ -26,7 +26,7 @@ console.log("=== the day-zero order is a step of the skills that take an idea in
   const ideate = read("skills", "ideate", "SKILL.md"), bootstrap = read("skills", "bootstrap", "SKILL.md"), ref = read("refs", "devex", "function", "ideate.md");
   ok("[MKT.SCRIPTS.437] the ideate skill carries the seven steps in order, citing the rule with its full parenthesis", ideate.includes(cited) && inOrder(ideate));
   ok("[MKT.SCRIPTS.437] the bootstrap skill carries the seven steps in order, citing the rule with its full parenthesis", bootstrap.includes(cited) && inOrder(bootstrap));
-  ok("[MKT.SCRIPTS.437] the ideate ref restates the rule and the seven steps, and keeps its restates header", ref.includes("RULE.DEVEX.FUNCTION.098") && inOrder(ref) && ref.startsWith("<!-- spn:restates"));
+  ok("[MKT.SCRIPTS.437] the ideate ref restates the rule and the seven steps, and keeps its restates header", ref.includes("RULE.DEVEX.FUNCTION.098") && inOrder(ref) && ref.startsWith("<!-- spn:plugin"));
   ok("[MKT.SCRIPTS.437] known-bad: steps out of order are caught", !inOrder([...ORDER].reverse().map((step) => `**${step}`).join("\n")));
 }
 

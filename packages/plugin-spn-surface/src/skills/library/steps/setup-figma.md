@@ -1,3 +1,19 @@
+<!-- spn:plugin
+{
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/16-delivery-providers/01-figma/",
+        "seen": "412c49c2"
+      }
+    ],
+    "decisions": [],
+    "files": null
+  }
+}
+-->
+
 # Step: setup-figma — the agent sets Figma up with the person
 
 Read this step when the person asks to set up Figma, for a partner as for a builder, and when the check before drawing in `change-library.md` finds a font or anything else missing. The rules are stated in `refs/support/surface/delivery-library.md`, under "The agent sets Figma up with the person". This step says the order.

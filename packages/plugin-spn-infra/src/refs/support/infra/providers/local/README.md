@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/README.md",
-      "seen": "9bd2db27"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/README.md",
+        "seen": "9bd2db27"
+      }
+    ]
+  }
 }
 -->
+
 # Local — the estate on one machine
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/local/README.md`. Read this as the restatement; that node governs.

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-surface-refs",
-  "type": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Refs",
   "lenses": ["UX", "ARCHITECT"],
   "status": "PLANNING",

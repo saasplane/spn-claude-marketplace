@@ -1,3 +1,32 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/capabilities/data-model-template.md",
+        "section": null,
+        "seen": "9a3b1962"
+      }
+    ]
+  },
+  "template": null,
+  "page": {
+    "id": "{{package}}-data-model",
+    "variant": "data_model",
+    "title": "Data Model — {{DOMAIN}}",
+    "lenses": [
+      "{{LENS}}"
+    ],
+    "status": "DONE",
+    "summary": "{{One sentence: the tables the domain stores and the indexes beside them.}}",
+    "keywords": []
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § The web half maps what it does own · § Only the server half stores
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
@@ -9,17 +38,6 @@
      Placeholders: {{DOMAIN}} the domain in capitals · {{package}} the package that owns `src/migrations` · {{LENS}} the
      derived lens · {{Term}} a contract term, written as the construct declares it · {{table}} · {{index}} the names
      the migrations give. -->
-<!-- spn:doc
-{
-  "id": "{{package}}-data-model",
-  "variant": "data_model",
-  "title": "Data Model — {{DOMAIN}}",
-  "lenses": ["{{LENS}}"],
-  "status": "DONE",
-  "summary": "{{One sentence: the tables the domain stores and the indexes beside them.}}",
-  "keywords": []
-}
--->
 
 # Data Model — {{DOMAIN}}
 

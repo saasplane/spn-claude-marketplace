@@ -1,14 +1,18 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/14-libraries.md",
-      "seen": "3cce4adc"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/14-libraries.md",
+        "seen": "3cce4adc"
+      }
+    ]
+  }
 }
 -->
-<!-- spn:generated libraries — do not edit inside these markers; `spn-apps library catalogue write` writes it -->
+
+<!-- spn:region {"type":"GENERATED","kind":"libraries","by":"spn-apps library catalogue write"} -->
 # Libraries — the published packages a node may depend on
 
 **Source of truth:** the foundation's `10-providers/ts/14-libraries.md`. **That chapter states the rule and this ref carries the list**, which is the one entry where the book and this folder answer the same question differently. How a package travels in this stack — the scopes, the registry each one publishes to, and why a consumer pins an exact version rather than a range — is the book's. Which packages exist is nobody's to write by hand, because the set moves at every release.
@@ -31,7 +35,7 @@
 
 **Depend on a published name, never on a path into a sibling checkout.** A path resolves only for somebody holding both repositories, and a partner holds one.
 
-<!-- /spn:generated -->
+<!-- /spn:region -->
 
 ## The shared contract types are searched before a field is written
 

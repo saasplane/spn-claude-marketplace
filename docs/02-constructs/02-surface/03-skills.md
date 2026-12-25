@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "surface-skills",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Skills",
   "lenses": ["UX", "WEB_DEV"],
   "status": "PLANNING",

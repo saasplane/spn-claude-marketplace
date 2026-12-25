@@ -2,18 +2,21 @@
 name: build
 description: The contract-first build loop and the repository standard it is built inside - the declaration a node makes, the order work is done in, what each layer may and may not do, what must be regenerated before anything is committed, and how a repository is wired for the agent. Use when creating a repo or project, adding a package or app, implementing a capability, changing an existing one, or judging whether code sits in the right layer. Stack-agnostic; the domain plugin supplies the scaffold and validate commands, the per-layer step files and the commands.
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "21f019f6"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-      "seen": "a86aba57"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "21f019f6"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
+        "seen": "a86aba57"
+      }
+    ]
+  }
 }
 -->
 

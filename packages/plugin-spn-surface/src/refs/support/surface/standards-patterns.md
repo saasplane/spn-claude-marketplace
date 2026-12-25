@@ -1,28 +1,31 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/05-surface/04-standards-patterns.md",
-      "seen": "2428149a"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/04-standards-patterns/",
-      "seen": "c3c21161"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/03-app-page-kinds.md",
-      "seen": "43ac0eb2"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/02-web/01-app-page-kinds.md",
-      "seen": "b9cfd887"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
-      "section": "`SKELETON` — a mock of a layout",
-      "seen": "82ccbc41"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/05-surface/04-standards-patterns.md",
+        "seen": "2428149a"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/04-standards-patterns/",
+        "seen": "c3c21161"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/03-app-page-kinds.md",
+        "seen": "43ac0eb2"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/02-web/01-app-page-kinds.md",
+        "seen": "b9cfd887"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
+        "section": "`SKELETON` — a mock of a layout",
+        "seen": "82ccbc41"
+      }
+    ]
+  }
 }
 -->
 

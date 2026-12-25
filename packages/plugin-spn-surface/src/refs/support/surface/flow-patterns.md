@@ -1,15 +1,18 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/04-standards-patterns/01-common/02-flow-patterns.md",
-      "seen": "93a3676f"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/04-standards-patterns/02-web/02-flow-patterns.md",
-      "seen": "cb827d67"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/04-standards-patterns/01-common/02-flow-patterns.md",
+        "seen": "93a3676f"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/04-standards-patterns/02-web/02-flow-patterns.md",
+        "seen": "cb827d67"
+      }
+    ]
+  }
 }
 -->
 

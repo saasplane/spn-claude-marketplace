@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/07-data.md",
-      "seen": "32fe9301"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/07-data.md",
+        "seen": "32fe9301"
+      }
+    ]
+  }
 }
 -->
+
 # Data — persistence, schemas and migrations
 
 **Source of truth:** the foundation's `10-providers/ts/07-data.md`. Read this as the restatement; that chapter governs, and it carries the worked index arithmetic this ref summarizes.

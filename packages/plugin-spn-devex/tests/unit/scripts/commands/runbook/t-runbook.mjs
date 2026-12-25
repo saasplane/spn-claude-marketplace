@@ -17,7 +17,7 @@ const ok = (label, condition, detail = "") => {
 };
 
 const head = (id, triggers, steps = [{ id: "s", do: "Do the thing", command: "spnutils do", rule: "RULE.X.1" }]) =>
-  `<!-- spn:runbook\n${JSON.stringify({ id, title: `Title of ${id}`, stage: "deliver", owner: "spn-devex", version: 1, triggers, steps, doneWhen: { check: "my-check", artifact: null }, blocking: true, trust: false }, null, 2)}\n-->\n# ${id}\n`;
+  `<!-- spn:plugin\n${JSON.stringify({ id, type: "RUNBOOK", title: `Title of ${id}`, stage: "deliver", owner: "spn-devex", version: 1, triggers, steps, doneWhen: { check: "my-check", artifact: null }, blocking: true, trust: false, restates: { files: [{ path: "spn-foundation/docs/x/runbooks/x.md", section: null, seen: "00000000" }] } }, null, 2)}\n-->\n# ${id}\n`;
 const config = join(BASE, "config"), install = join(BASE, "install", "spn-devex");
 mkdirSync(join(install, "refs", "runbooks"), { recursive: true });
 mkdirSync(join(config, "plugins"), { recursive: true });

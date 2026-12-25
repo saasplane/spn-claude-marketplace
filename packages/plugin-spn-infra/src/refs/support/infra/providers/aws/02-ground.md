@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/02-ground.md",
-      "seen": "7f25bcc2"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/02-ground.md",
+        "seen": "7f25bcc2"
+      }
+    ]
+  }
 }
 -->
+
 # Ground — the manual minimum no software can make for you
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/aws/02-ground.md`. Read this as the restatement; that node governs.

@@ -15,6 +15,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { DEVEX, PLUGIN_TEMPLATES, WORKSTREAM_STATES, workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { REGION_CLOSE, generatedOpen } from "../../../../../plugin-support-lib/src/lib/tags.ts";
 import { escapeHtml, titleCase, workspaceOf, writeWhole } from "../../lib/workstream.ts";
 import { subjectFault } from "../../lib/workstream-schema.ts";
 import { type KpiLine, assertKpis, writeValue } from "../../lib/workstream-value.ts";
@@ -101,8 +102,8 @@ function pageFrom(text: string, block: Block, number: string, workspace: string,
     `    <tbody>`,
     `    </tbody>`,
     `  </table></div>`,
-    `  <!-- spn:generated progress — do not edit inside these markers; \`workstream progress write\` writes it from the arcs -->`,
-    `  <!-- /spn:generated -->`,
+    `  ${generatedOpen("progress", "workstream progress write")}`,
+    `  ${REGION_CLOSE}`,
     `</section>`,
     ``,
     `<section id="s3" data-block="sequence">`,
@@ -110,9 +111,9 @@ function pageFrom(text: string, block: Block, number: string, workspace: string,
     `</section>`,
     ``,
     `<section id="s4" data-block="reasons">`,
-    `  <!-- spn:generated open — do not edit inside these markers; \`workstream question\` writes it from questions.jsonl -->`,
+    `  ${generatedOpen("open", "workstream question")}`,
     `  <div class="sds-section-head"><h2>Open &mdash; no card is open</h2></div>`,
-    `  <!-- /spn:generated -->`,
+    `  ${REGION_CLOSE}`,
     `</section>`,
     ``,
     `</div>`,

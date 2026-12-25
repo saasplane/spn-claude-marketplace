@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/08-environment.md",
-      "seen": "447c864a"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/08-environment.md",
+        "seen": "447c864a"
+      }
+    ]
+  }
 }
 -->
+
 # Environment — derived already, rendered nowhere
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/gcp/08-environment.md`. Read this as the restatement; that node governs.

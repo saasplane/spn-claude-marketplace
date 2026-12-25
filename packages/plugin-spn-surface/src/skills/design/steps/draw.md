@@ -1,25 +1,29 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/14-delivery-library/",
-      "seen": "86a38e9a"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/05-standards-names/",
-      "seen": "70ffb5c7"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/09-architecture-containers/",
-      "seen": "bb8afef1"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/10-architecture-layouts/",
-      "seen": "6e292bbc"
-    }
-  ]
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/14-delivery-library/",
+        "seen": "86a38e9a"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/05-standards-names/",
+        "seen": "70ffb5c7"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/09-architecture-containers/",
+        "seen": "bb8afef1"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/10-architecture-layouts/",
+        "seen": "6e292bbc"
+      }
+    ]
+  }
 }
 -->
+
 # Step: draw — the page in Figma, from the published libraries
 
 Read this step when the tree of the page is written and the window holds the Figma connector. **The tree is the source, and the drawing follows it.** A change of mind goes into the tree first, and then into the drawing.

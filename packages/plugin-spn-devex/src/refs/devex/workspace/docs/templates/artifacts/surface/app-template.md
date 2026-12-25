@@ -1,43 +1,61 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/app-template.md",
+        "section": null,
+        "seen": "d8dadf89"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "SURFACE_TOPIC"
+    ],
+    "type": "APP",
+    "head": "TOPIC",
+    "rail": false,
+    "sections": [
+      {
+        "heading": null,
+        "required": true,
+        "blocks": [
+          "PARAGRAPH"
+        ]
+      },
+      {
+        "heading": "Who it is for",
+        "required": true,
+        "blocks": [
+          "PARAGRAPH"
+        ]
+      },
+      {
+        "heading": "Its menu",
+        "required": true,
+        "blocks": [
+          "TABLE"
+        ]
+      },
+      {
+        "free": true,
+        "min": 0,
+        "note": "Any further sections the overview needs, each a level-2 heading with its blocks."
+      }
+    ]
+  },
+  "page": null
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — an authored site per repository
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "SURFACE_TOPIC"
-  ],
-  "type": "APP",
-  "head": "TOPIC",
-  "rail": false,
-  "sections": [
-    {
-      "heading": null,
-      "required": true,
-      "blocks": [
-        "PARAGRAPH"
-      ]
-    },
-    {
-      "heading": "Who it is for",
-      "required": true,
-      "blocks": [
-        "PARAGRAPH"
-      ]
-    },
-    {
-      "heading": "Its menu",
-      "required": true,
-      "blocks": [
-        "TABLE"
-      ]
-    },
-    {
-      "free": true,
-      "min": 0,
-      "note": "Any further sections the overview needs, each a level-2 heading with its blocks."
-    }
-  ]
-} -->
 <!-- A SURFACE APP OVERVIEW: what an app is, who it is for, and its menu. Add the page record with slug apps/<app package>/overview, a TOPIC page, and write its body. A marketing website has no overview here: it is reviewed on its preview.
      Placeholders: {{APP}} the app as people call it · {{PERSON}} the person its category names. -->
 

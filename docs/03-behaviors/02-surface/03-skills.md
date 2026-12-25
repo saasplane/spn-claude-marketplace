@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-surface-skills",
-  "type": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Skills",
   "lenses": ["UX", "WEB_DEV"],
   "status": "PLANNING",

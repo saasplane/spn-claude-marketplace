@@ -1,34 +1,38 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "section": "The approach document — a workstream's, never a repository's",
-      "seen": "ed08cf45"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "A card is only for what the rules leave open",
-      "seen": "1e89055f"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
-      "section": "The reply while work runs shows what needs you, then what moved",
-      "seen": "39f8910c"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
-      "section": "A proposal shows its choice as a preview, and the first one follows eight rules",
-      "seen": "b7706e01"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "Questions are records, and every card is one rendered",
-      "seen": "18d558ff"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "The approach document — a workstream's, never a repository's",
+        "seen": "ed08cf45"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "A card is only for what the rules leave open",
+        "seen": "1e89055f"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+        "section": "The reply while work runs shows what needs you, then what moved",
+        "seen": "39f8910c"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+        "section": "A proposal shows its choice as a preview, and the first one follows eight rules",
+        "seen": "b7706e01"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "Questions are records, and every card is one rendered",
+        "seen": "18d558ff"
+      }
+    ]
+  }
 }
 -->
+
 # Decision cards — the shape, and where it is defined
 
 **The book owns this grammar.** It is stated in the foundation's

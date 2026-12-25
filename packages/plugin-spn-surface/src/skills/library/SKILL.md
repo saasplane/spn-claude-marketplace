@@ -2,22 +2,25 @@
 name: library
 description: Change the design system's own Figma library, or set Figma up with a person. Use when the ask is to add a component, a widget, a container or a layout to the Figma library, to draw a unit the code already has but the library does not, to change a set, a version, a token or a value a library file holds, to read a library file back against its records, or to set Figma up (the connector, the fonts, the library copy), for a partner as for a builder. Also use it when drawing a page finds that the library lacks a block, a property or a value. Not for drawing a page from the published library (the `design` skill), not for a design language (the `language` skill) and not for reviewing pages that exist (the `review` skill).
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "9fcbeb4a"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
-      "seen": "4a808267"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
+        "seen": "9fcbeb4a"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
+        "seen": "4a808267"
+      }
+    ]
+  }
 }
 -->
 

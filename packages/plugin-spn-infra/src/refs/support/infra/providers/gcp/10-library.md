@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/10-library.md",
-      "seen": "85c33c39"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/10-library.md",
+        "seen": "85c33c39"
+      }
+    ]
+  }
 }
 -->
+
 # Library — no blueprint package ships for this cloud
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/gcp/10-library.md`. Read this as the restatement; that node governs.

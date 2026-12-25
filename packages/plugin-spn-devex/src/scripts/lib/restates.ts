@@ -56,9 +56,35 @@ import { decisionsRegister, docsOf } from "../../../../plugin-support-lib/src/li
 import { type RuleEntry, type RuleMark, type RulesIndex, classOf, compareMarks, formatMark, holderFaults, readMarks }
   from "../../../../plugin-support-lib/src/lib/rule-mark.ts";
 
-const BLOCK = /<!--\s*spn:restates\s*(\{[\s\S]*?\})\s*-->/;
-/** The whole `spn:restates` comment, for a writer that replaces it with a re-serialized block. */
+/**
+ * THE HEAD A STAMP LIVES IN: the plugin file's one `spn:plugin` head, `{ "type": …, "restates": { docs, decisions, files } }`. A
+ * `SKILL.md` and an agent definition keep Claude Code's frontmatter first, and the head follows it. The old `spn:restates` comment is
+ * no tag any more; `OLD_BLOCK` finds one only so a check can refuse it.
+ */
+const BLOCK = /<!--\s*spn:plugin\s*(\{[\s\S]*?\})\s*-->/;
+/** The whole `spn:plugin` comment, for a writer that replaces it with a re-serialized head. */
 export const BLOCK_COMMENT = BLOCK;
+/** The retired `spn:restates` comment: found only to be reported as refused. */
+export const OLD_BLOCK = /<!--\s*spn:restates\b/;
+/** A plugin file's head parsed, or null where it has none or it is not strict JSON. */
+export function readPluginHead(text: string): Record<string, unknown> | null {
+  const found = BLOCK.exec(text);
+  if (found === null) return null;
+  try { const head = JSON.parse(found[1]); return head !== null && typeof head === "object" && !Array.isArray(head) ? head : null; }
+  catch { return null; }
+}
+/** The stamp of a file's text, or null where the file has no head, or the head carries none that parses. */
+export function readStampText(text: string): Block | null {
+  const head = readPluginHead(text);
+  const restates = head?.restates;
+  return restates !== null && typeof restates === "object" && !Array.isArray(restates) ? restates as Block : null;
+}
+/** The text with its head's `restates` replaced by `block`, the head's other fields kept. A file with no head is returned unchanged. */
+export function replaceStamp(text: string, block: Block): string {
+  const head = readPluginHead(text);
+  if (head === null) return text;
+  return text.replace(BLOCK, () => `<!-- spn:plugin\n${JSON.stringify({ ...head, restates: block }, null, 2)}\n-->`);
+}
 // The DECLARATION form, which carries a colon. Bare prose does not declare anything, and one skill
 // says *a node that restates what its kind already implies has introduced a second source of truth*
 // — a sentence about the defect, matched as a declaration by a looser rule.
@@ -106,31 +132,22 @@ export type DecisionCitation = { repo?: string; row?: string; seen?: string };
  */
 export type Block = {
   docs?: Citation[];               // rewritten in the ref's own words
-  files?: Citation[];              // copied rather than rewritten; a path may name a folder
+  files?: Citation[] | null;       // copied rather than rewritten; a path may name a folder
   decisions?: DecisionCitation[];  // a register row, named by the register it lives in and its id
+  program?: ProgramCitation | null; // the command-line tool a generated file lists, at the version it was written at
 };
+/** The program a generated file was written from: `commands.md` names the plugin's own command line and its version. */
+export type ProgramCitation = { name?: string; version?: string };
+/** Whether a stamp names nothing at all: no doc, decision, file or program. An empty stamp is refused, since it restates nothing and stamps nothing. */
+export const isEmptyStamp = (block: Block): boolean =>
+  !(block.docs?.length || block.decisions?.length || block.files?.length || block.program);
 
 /** Every citation kind whose entries are objects carrying a `path` and a `seen`. */
 export const PATH_KINDS = ["docs", "files"] as const;
 
-/**
- * What a hash is taken over.
- *
- * Trailing whitespace and surrounding blank lines are invisible to a reader, so a change to them is
- * not a change to the rule. Everything else counts, including a reordering — a rule list whose order
- * changed is a rule list the restatement may now get wrong.
- */
-export function normalize(text: string): string {
-  const lines = text.replace(/\r\n/g, "\n").split("\n").map((line) => line.replace(/\s+$/, ""));
-  while (lines.length && !lines[0]) lines.shift();
-  while (lines.length && !lines[lines.length - 1]) lines.pop();
-  return lines.join("\n");
-}
-
-/** Eight hex characters. Long enough that a collision is not the failure you will meet. */
-export function seenHash(text: string): string {
-  return createHash("sha256").update(normalize(text), "utf8").digest("hex").slice(0, 8);
-}
+/** What a hash is taken over, and the hash itself: one implementation, shared with the build (`plugin-support-lib/src/lib/seen.ts`). */
+export { normalize, seenHash } from "../../../../plugin-support-lib/src/lib/seen.ts";
+import { normalize, seenHash } from "../../../../plugin-support-lib/src/lib/seen.ts";
 
 /**
  * A WHOLE FOLDER's hash — every file's path and every file's content, in one stamp.
@@ -195,22 +212,27 @@ export function sectionText(document: string, section: string): string | null {
 
 /** The block in one file. Returns [block, error] — exactly one of them is null. */
 export function parse(path: string): [Block | null, string | null] {
-  const found = BLOCK.exec(read(path));
-  if (found === null) return [null, null];
-  let block: Block;
-  try { block = JSON.parse(found[1]); }
-  catch (broken) { return [null, `spn:restates is not valid JSON — ${(broken as Error).message}`]; }
+  const text = read(path);
+  const found = BLOCK.exec(text);
+  if (found === null) return [null, OLD_BLOCK.test(text) ? "a `spn:restates` comment is refused: the stamp is the `restates` of the file's `spn:plugin` head" : null];
+  let head: Record<string, unknown>;
+  try { head = JSON.parse(found[1]); }
+  catch (broken) { return [null, `spn:plugin is not valid JSON — ${(broken as Error).message}`]; }
+  if (head === null || typeof head !== "object" || Array.isArray(head)) return [null, "spn:plugin is not a JSON object"];
+  if (head.restates === undefined) return [null, "spn:plugin carries no `restates`"];
+  const block = head.restates as Block;
+  if (block === null || typeof block !== "object" || Array.isArray(block)) return [null, "spn:plugin `restates` is not an object"];
   for (const kind of PATH_KINDS)
-    if (block[kind] !== undefined && !Array.isArray(block[kind]))
-      return [null, `spn:restates \`${kind}\` must be a list of citations`];
+    if (block[kind] !== undefined && block[kind] !== null && !Array.isArray(block[kind]))
+      return [null, `spn:plugin restates \`${kind}\` must be a list of citations`];
   if (block.decisions !== undefined) {
     if (!Array.isArray(block.decisions))
-      return [null, "spn:restates `decisions` must be a list of citations"];
+      return [null, "spn:plugin restates `decisions` must be a list of citations"];
     // NO BARE-STRING FORM IS ACCEPTED. A citation naming only an id has no register to check it
     // against, so a moved row is invisible to this file for as long as it stays that way.
     for (const citation of block.decisions)
       if (typeof citation !== "object" || citation === null || Array.isArray(citation))
-        return [null, "spn:restates `decisions` entries must be objects with `repo`, `row` and `seen` — not a bare id"];
+        return [null, "spn:plugin restates `decisions` entries must be objects with `repo`, `row` and `seen` — not a bare id"];
   }
   return [block, null];
 }

@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/README.md",
-      "seen": "81c61b47"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/README.md",
+        "seen": "81c61b47"
+      }
+    ]
+  }
 }
 -->
+
 # The estate on AWS — the folder, entry by entry
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/aws/README.md`. Read this as the restatement; that node governs.

@@ -535,8 +535,8 @@ console.log("\n=== 011 — the arcs table moves out of How's Cycles subsection i
   ok("[MKT.SCRIPTS.401] the plugin ships 011 after 010, at 0.105.0, with a script and no steps",
     MIGRATIONS[10]?.id === "011" && m011?.version === "0.105.0" && m011.changed.endsWith(".") && typeof m011.script === "function" && !m011.steps?.length);
   const page = (plan) => `<!doctype html>\n<header class="sds-masthead"><h1>Probe</h1></header>\n<section id="s3" data-block="sequence">\n  <div class="sds-section-head"><h2>How</h2></div>\n  <h3 id="h1">spn-x</h3>\n  <p>One line.</p>\n` +
-    (plan ? `</section>\n\n<section id="arcs" data-block="sequence">\n  <div class="sds-section-head"><h2>Plan</h2></div>\n  <p>Order.</p>\n  <div class="sds-scroll"><table><tr><td>N001</td></tr></table></div>\n  <!-- spn:generated progress -->\n  <!-- /spn:generated -->\n</section>\n`
-      : `  <h3 id="h9">Cycles</h3>\n  <p>Order.</p>\n  <div class="sds-scroll"><table><tr><td>N001</td></tr></table></div>\n  <!-- spn:generated progress -->\n  <!-- /spn:generated -->\n</section>\n`) +
+    (plan ? `</section>\n\n<section id="arcs" data-block="sequence">\n  <div class="sds-section-head"><h2>Plan</h2></div>\n  <p>Order.</p>\n  <div class="sds-scroll"><table><tr><td>N001</td></tr></table></div>\n  <!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"progress\",\"by\":\"the docs build\"} -->\n  <!-- /spn:region -->\n</section>\n`
+      : `  <h3 id="h9">Cycles</h3>\n  <p>Order.</p>\n  <div class="sds-scroll"><table><tr><td>N001</td></tr></table></div>\n  <!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"progress\",\"by\":\"the docs build\"} -->\n  <!-- /spn:region -->\n</section>\n`) +
     `<section id="s4"><div class="sds-section-head"><h2>Open</h2></div></section>\n`;
   const WS = ".spndevex/workstreams";
   const root = workspace("m011", {

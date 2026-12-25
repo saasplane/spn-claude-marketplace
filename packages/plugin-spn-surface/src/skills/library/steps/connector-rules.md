@@ -1,3 +1,19 @@
+<!-- spn:plugin
+{
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/16-delivery-providers/01-figma/",
+        "seen": "412c49c2"
+      }
+    ],
+    "decisions": [],
+    "files": null
+  }
+}
+-->
+
 # Step: connector-rules — what a child agent needs to send `use_figma`
 
 Read this step when you are an agent started by another and you are to send `use_figma` to change a component set. A child cannot read the connector's own skill resource, so these are the rules from it that a change of a set meets, in our words. The facts about how the connector behaves are in `refs/support/surface/delivery-library.md`, under "The connector's facts". Pass `skillNames: "resource:figma-use"` on each call; it is a name for logging, and it does not load the skill.

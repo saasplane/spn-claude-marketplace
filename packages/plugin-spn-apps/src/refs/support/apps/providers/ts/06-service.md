@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
-      "seen": "6c590122"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
+        "seen": "6c590122"
+      }
+    ]
+  }
 }
 -->
+
 # Service — the canonical service
 
 **Source of truth:** the foundation's `10-providers/ts/06-service.md`. Read this as the restatement; that chapter governs, and it carries the worked code this ref summarizes.

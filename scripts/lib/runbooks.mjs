@@ -1,18 +1,28 @@
 // RESTATES: nothing. This carries no rule of its own: it copies the book's runbook pages into the plugin that owns each
 // (spn-foundation docs/02-constructs/01-devex/01-lifecycle/07-operate.md § Runbooks), the way the templates are copied.
 //
-// A runbook is one Markdown page in a `runbooks/` folder of the book, led by a JSON head inside `<!-- spn:runbook … -->`. The head's
-// `owner` names the plugin that carries the page, and the page is copied there byte for byte under `refs/runbooks/`. Nothing is
-// stamped inside a copy. A runbook is changed in the book and nowhere else.
+// A runbook is one Markdown page in a `runbooks/` folder of the book, led by a JSON head: `<!-- spn:doc … -->` of type DOMAIN_RUNBOOK (the
+// retired `<!-- spn:runbook … -->` is read too, until the book's pages move). The head's `owner` names the plugin that carries the page, and
+// the copy lands there under `refs/runbooks/` with a `spn:plugin` head of type RUNBOOK: the runbook's own fields and a `files` stamp naming
+// the book page and the hash it was copied at (`plugin-support-lib/src/lib/plugin-copy.ts`). Everything after the head is the book's text.
+// A runbook is changed in the book and nowhere else.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, join, relative } from "node:path";
+import { pluginCopyOf } from "../../packages/plugin-support-lib/src/lib/plugin-copy.ts";
+import { seenHash } from "../../packages/plugin-support-lib/src/lib/seen.ts";
 
-/** The head of a runbook page: the JSON between `<!-- spn:runbook` and `-->`, or null where the page has none that reads. */
+/**
+ * The head of a runbook page, or null where the page has none that reads: the `spn:doc` head of type DOMAIN_RUNBOOK, the `spn:plugin` head
+ * of type RUNBOOK, or the retired `spn:runbook` block.
+ */
 export function runbookHead(text) {
-  const found = /^<!-- spn:runbook\s*\n([\s\S]*?)\n-->/.exec(text);
+  const found = /^<!--\s*spn:(runbook|doc|plugin)\s*(\{[\s\S]*?\}|\n[\s\S]*?)\s*-->/.exec(text);
   if (!found) return null;
-  try { return JSON.parse(found[1]); } catch { return null; }
+  let head;
+  try { head = JSON.parse(found[2]); } catch { return null; }
+  if (found[1] === "runbook") return head;
+  return /^(DOMAIN_)?RUNBOOK$/.test(String(head?.type)) ? head : null;
 }
 
 /** Every `runbooks/*.md` page under the book's `docs/`: { file, name, head } with the head null where the page has none that reads. */
@@ -47,7 +57,7 @@ export function runbookProblems(pages) {
   const triggers = new Map();
   for (const page of pages) {
     const head = page.head;
-    if (!head) { problems.push(`${page.name}: no spn:runbook head that reads`); continue; }
+    if (!head) { problems.push(`${page.name}: no runbook head that reads (a spn:doc of type DOMAIN_RUNBOOK)`); continue; }
     if (typeof head.id !== "string" || typeof head.owner !== "string" || !Array.isArray(head.triggers) || !head.triggers.length) {
       problems.push(`${page.name}: the head needs an id, an owner and triggers`);
       continue;
@@ -64,7 +74,7 @@ export function runbookProblems(pages) {
 }
 
 /**
- * The book's runbooks copied byte for byte into `<packages>/plugin-<owner>/src/refs/runbooks/`. Throws, naming each problem and writing
+ * The book's runbooks copied, each under a `spn:plugin` RUNBOOK head, into `<packages>/plugin-<owner>/src/refs/runbooks/`. Throws, naming each problem and writing
  * nothing, where the pages do not merge or an owner has no plugin. Returns { written, pluginOnly }, or null where the book holds no runbooks.
  */
 export function copyRunbooks(book, packages) {
@@ -80,7 +90,8 @@ export function copyRunbooks(book, packages) {
   for (const page of pages) {
     const folder = join(packages, `plugin-${page.head.owner}`, "src", "refs", "runbooks");
     held.set(folder, [...(held.get(folder) ?? []), page.name]);
-    const source = readFileSync(page.file);
+    const original = readFileSync(page.file, "utf8");
+    const source = Buffer.from(pluginCopyOf(original, `spn-foundation/${relative(book, page.file).split("\\").join("/")}`, seenHash(original)) ?? original);
     const target = join(folder, page.name);
     if (existsSync(target) && readFileSync(target).equals(source)) continue;
     mkdirSync(folder, { recursive: true });

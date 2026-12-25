@@ -1,39 +1,57 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/blog/post-template.md",
+        "section": null,
+        "seen": "1e0260e1"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "BLOG_POST"
+    ],
+    "head": "POST",
+    "rail": true,
+    "sections": [
+      {
+        "heading": null,
+        "required": true
+      },
+      {
+        "heading": null,
+        "required": true
+      },
+      {
+        "heading": null,
+        "required": true
+      },
+      {
+        "free": true,
+        "min": 0,
+        "note": "Any further sections the body needs, each a level-2 heading with its blocks; the three parts above may stand under such headings instead of in the opening.",
+        "divide": {
+          "one": "one idea the reader needs, under one heading",
+          "split": "when a section holds two ideas or runs past about six blocks",
+          "merge": "a section of one sentence joins its neighbour",
+          "order": "the order the reader needs the ideas"
+        }
+      }
+    ]
+  },
+  "page": null
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The sources of a site — content, data and artifacts · § The docs site — drawn from the seats by one map · § The templates — the pages, and the two seat files behind them
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "BLOG_POST"
-  ],
-  "head": "POST",
-  "rail": true,
-  "sections": [
-    {
-      "heading": null,
-      "required": true
-    },
-    {
-      "heading": null,
-      "required": true
-    },
-    {
-      "heading": null,
-      "required": true
-    },
-    {
-      "free": true,
-      "min": 0,
-      "note": "Any further sections the body needs, each a level-2 heading with its blocks; the three parts above may stand under such headings instead of in the opening.",
-      "divide": {
-        "one": "one idea the reader needs, under one heading",
-        "split": "when a section holds two ideas or runs past about six blocks",
-        "merge": "a section of one sentence joins its neighbour",
-        "order": "the order the reader needs the ideas"
-      }
-    }
-  ]
-} -->
 <!-- A BLOG POST: what the organization shipped or learned, and why, for anyone. Read this outline, collect,
      then add the `BLOG_POST` record with slug <slug> in the blog items dataset, a POST page, and write its body file, in the repository that owns the blog;
      `artifacts gen blog` builds it.

@@ -1,41 +1,44 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8bfe1687"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
-      "seen": "4a808267"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/14-delivery-library/01-common/01-library.md",
-      "section": "Each shared state has one picture",
-      "seen": "184bb3ff"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
-      "section": "A frame is drawn once",
-      "seen": "ae46f916"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/11-architecture-app/01-common/02-settings-and-theme.md",
-      "section": "The theme",
-      "seen": "002f854e"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/04-standards-patterns/01-common/01-task-patterns.md",
-      "section": "Interrupt",
-      "seen": "17c63eb1"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
-      "section": "The three parts",
-      "seen": "fe69dda2"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "The consumer first, and the share of the way each lens carries",
+        "seen": "8bfe1687"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
+        "seen": "4a808267"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/14-delivery-library/01-common/01-library.md",
+        "section": "Each shared state has one picture",
+        "seen": "184bb3ff"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/09-architecture-containers/01-common/01-container.md",
+        "section": "A frame is drawn once",
+        "seen": "ae46f916"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/11-architecture-app/01-common/02-settings-and-theme.md",
+        "section": "The theme",
+        "seen": "002f854e"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/04-standards-patterns/01-common/01-task-patterns.md",
+        "section": "Interrupt",
+        "seen": "17c63eb1"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/10-architecture-layouts/01-common/01-layout.md",
+        "section": "The three parts",
+        "seen": "fe69dda2"
+      }
+    ]
+  }
 }
 -->
 

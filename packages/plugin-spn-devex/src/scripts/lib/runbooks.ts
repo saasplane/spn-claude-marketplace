@@ -1,7 +1,7 @@
 // RESTATES: spn-foundation docs/02-constructs/01-devex/01-lifecycle/07-operate.md § Runbooks — one construct for every recurring moment
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-// The runbooks the installed plugins carry, read from the heads of their pages. A runbook is a page of the book, copied byte for byte into the
+// The runbooks the installed plugins carry, read from the heads of their pages. A runbook is a page of the book, copied into the
 // plugin that owns it under `refs/runbooks/`; this reads those copies and authors nothing. `spn-devex runbook list|show` print them, and the hooks
 // name one at its moment through `momentOf` and `runbookLine`.
 
@@ -27,12 +27,13 @@ export type Runbook = {
 /** The plugins whose references a runbook may sit in (`PLUGIN_OF` in work-map.ts names the same four, and this plugin). */
 const PLUGINS = ["devex", "apps", "surface", "infra"];
 
-/** The head of a runbook page, or null where it has none that reads. */
+/** The head of a runbook page (the `spn:plugin` head of type RUNBOOK), or null where it has none that reads. */
 export function parseRunbook(text: string, file: string): Runbook | null {
-  const found = /^<!-- spn:runbook\s*\n([\s\S]*?)\n-->/.exec(text);
+  const found = /^<!--\s*spn:plugin\s*(\{[\s\S]*?\})\s*-->/.exec(text);
   if (!found) return null;
   try {
-    const head = JSON.parse(found[1]) as Partial<Runbook>;
+    const head = JSON.parse(found[1]) as Partial<Runbook> & { type?: string };
+    if (head.type !== "RUNBOOK") return null;
     if (typeof head.id !== "string" || typeof head.title !== "string" || !Array.isArray(head.triggers) || !Array.isArray(head.steps)) return null;
     return {
       id: head.id, title: head.title, stage: String(head.stage ?? ""), owner: String(head.owner ?? ""), version: head.version,

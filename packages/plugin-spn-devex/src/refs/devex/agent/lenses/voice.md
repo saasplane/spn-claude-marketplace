@@ -1,96 +1,99 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8bfe1687"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/01-standards-core/01-common/01-standards.md",
-      "section": "The words of a page, by what it is for",
-      "seen": "55fed4ca"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-      "seen": "0f92b6f1"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-      "seen": "f06f1c51"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-      "seen": "8218ca6c"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "section": "The masthead, and the opening",
-      "seen": "f78e60b7"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "section": "The words a report uses",
-      "seen": "aa9dbb74"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-      "section": "Voice discipline",
-      "seen": "870b8978"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-      "section": "Structure rules",
-      "seen": "561d19d0"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-      "section": "The readability bar",
-      "seen": "3bb79d79"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-      "section": "The behaviour row",
-      "seen": "a98fd7e0"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-      "section": "Naming rules",
-      "seen": "c71759d8"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "section": "This book divides by area; every other repository divides by domain",
-      "seen": "b3da8612"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "section": "A construct types no proof, and its rows sit at its own path",
-      "seen": "822eb6ee"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-      "section": "Upkeep discipline",
-      "seen": "526408cb"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-      "section": "Counting discipline",
-      "seen": "0c413a96"
-    }
-  ],
-  "decisions": [
-    {
-      "repo": "spn-foundation",
-      "row": "DEC.DEVEX.AGENT.032",
-      "seen": "9a4272b7"
-    },
-    {
-      "repo": "spn-foundation",
-      "row": "DEC.DEVEX.WORKSPACE.143",
-      "seen": "93b88949"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "The consumer first, and the share of the way each lens carries",
+        "seen": "8bfe1687"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/01-standards-core/01-common/01-standards.md",
+        "section": "The words of a page, by what it is for",
+        "seen": "55fed4ca"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
+        "seen": "0f92b6f1"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+        "seen": "f06f1c51"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
+        "seen": "8218ca6c"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "The masthead, and the opening",
+        "seen": "f78e60b7"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "The words a report uses",
+        "seen": "aa9dbb74"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
+        "section": "Voice discipline",
+        "seen": "870b8978"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+        "section": "Structure rules",
+        "seen": "561d19d0"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
+        "section": "The readability bar",
+        "seen": "3bb79d79"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+        "section": "The behaviour row",
+        "seen": "a98fd7e0"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
+        "section": "Naming rules",
+        "seen": "c71759d8"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
+        "section": "This book divides by area; every other repository divides by domain",
+        "seen": "b3da8612"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "A construct types no proof, and its rows sit at its own path",
+        "seen": "822eb6ee"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
+        "section": "Upkeep discipline",
+        "seen": "526408cb"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
+        "section": "Counting discipline",
+        "seen": "0c413a96"
+      }
+    ],
+    "decisions": [
+      {
+        "repo": "spn-foundation",
+        "row": "DEC.DEVEX.AGENT.032",
+        "seen": "9a4272b7"
+      },
+      {
+        "repo": "spn-foundation",
+        "row": "DEC.DEVEX.WORKSPACE.143",
+        "seen": "93b88949"
+      }
+    ]
+  }
 }
 -->
 

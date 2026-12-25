@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/13-tests.md",
-      "seen": "c29456f0"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/13-tests.md",
+        "seen": "c29456f0"
+      }
+    ]
+  }
 }
 -->
+
 # Tests — which runner per tier, and where a case lives
 
 **Source of truth:** the foundation's `10-providers/ts/13-tests.md`. Read this as the restatement; that chapter governs.

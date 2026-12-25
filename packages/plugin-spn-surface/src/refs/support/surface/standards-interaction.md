@@ -1,15 +1,18 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/05-surface/02-standards-interaction.md",
-      "seen": "fdbd8226"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/02-standards-interaction/",
-      "seen": "8a7d4eac"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/05-surface/02-standards-interaction.md",
+        "seen": "fdbd8226"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/02-standards-interaction/",
+        "seen": "8a7d4eac"
+      }
+    ]
+  }
 }
 -->
 

@@ -1,36 +1,39 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8bfe1687"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/01-shape/README.md",
-      "seen": "66cfd3a9"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/README.md",
-      "seen": "0bda0028"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/README.md",
-      "seen": "d95a3a38"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/README.md",
-      "seen": "37fe6575"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-      "seen": "7da1e142"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/02-app/01-services.md",
-      "seen": "0e6d22ee"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "The consumer first, and the share of the way each lens carries",
+        "seen": "8bfe1687"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/01-shape/README.md",
+        "seen": "66cfd3a9"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/README.md",
+        "seen": "0bda0028"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/README.md",
+        "seen": "d95a3a38"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/README.md",
+        "seen": "37fe6575"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
+        "seen": "7da1e142"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/02-app/01-services.md",
+        "seen": "0e6d22ee"
+      }
+    ]
+  }
 }
 -->
 

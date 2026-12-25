@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/05-tagging.md",
-      "seen": "bf71d646"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/05-tagging.md",
+        "seen": "bf71d646"
+      }
+    ]
+  }
 }
 -->
+
 # Tagging — the coordinates are fixed and the rendering is not
 
 **Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/gcp/05-tagging.md`. Read this as the restatement; that node governs.

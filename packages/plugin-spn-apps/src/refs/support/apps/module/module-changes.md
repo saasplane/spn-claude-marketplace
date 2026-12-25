@@ -1,19 +1,22 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/01-shape/03-architecture.md",
-      "seen": "d9666243"
-    },
-    {
-      "path": "spn-foundation/docs/registers/conformance.md",
-      "seen": "e57611ea"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
-      "seen": "0da17b30"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/01-shape/03-architecture.md",
+        "seen": "d9666243"
+      },
+      {
+        "path": "spn-foundation/docs/registers/conformance.md",
+        "seen": "e57611ea"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
+        "seen": "0da17b30"
+      }
+    ]
+  }
 }
 -->
 
