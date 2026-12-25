@@ -69,6 +69,12 @@ spn-devex docs cycles show <workstream> [--json] — print the Cycles table of a
 
 spn-devex docs cycles write <workstream> — write the parts of a workstream's page that its arcs decide
 
+spn-devex docs domain list [<book>] [--json] — the category tree of the constructs seat: each folder's depth (domain, then subdomains at any level), its README's title and its construct count, with a hint where one may be divided or folded
+
+spn-devex docs domain add <path> "<title>" [--book <folder>] [--dry-run] — make a domain or a subdomain: its folder at the next free number among its siblings, its README from the template, and the same folders in the behaviours and capabilities seats; refuses a parent that is no category
+
+spn-devex docs domain move <from> <to> [--renumber] [--dry-run] [--book <folder>] [--plugins <marketplace>] — move a construct folder or file with its behaviours and capabilities, renumbering siblings with --renumber, rewrite every link in the book and every book path in the plugins' references, and name the pages to produce again
+
 spn-devex docs face check [<path>] [--block constructs|contents|tags|surface-catalogue|surface-design-language] — report the generated regions a write would change, and write nothing
 
 spn-devex docs face write <path> [--block constructs|contents|tags|surface-catalogue|surface-design-language] — write the generated regions the path feeds
