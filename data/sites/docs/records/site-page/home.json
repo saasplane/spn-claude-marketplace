@@ -1,0 +1,14 @@
+{
+  "id": "home",
+  "isActive": true,
+  "mtype": "HOME",
+  "slug": "",
+  "title": "docs",
+  "description": null,
+  "summary": null,
+  "keywords": [],
+  "media": null,
+  "sections": null,
+  "picks": null,
+  "body": null
+}

@@ -22,6 +22,7 @@
     "isActive": true,
     "mtype": "CONTRACT",
     "contract": "SPDSTSitePage",
+    "layout": "PER_RECORD",
     "item": {
       "titleFieldCode": "title",
       "descriptionFieldCode": "description",

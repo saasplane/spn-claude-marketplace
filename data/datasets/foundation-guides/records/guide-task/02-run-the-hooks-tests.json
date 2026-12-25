@@ -1,0 +1,25 @@
+{
+  "id": "02-run-the-hooks-tests",
+  "isActive": true,
+  "code": "PROVE_RUN_THE_HOOKS_TESTS",
+  "slug": "02-run-the-hooks-tests",
+  "status": "PUBLISHED",
+  "name": null,
+  "categoryId": "prove",
+  "language": "en-US",
+  "title": "Run the Suites",
+  "description": "Run the plugins' own suites over the source, and read the behaviour cells a run is allowed to write.",
+  "summary": null,
+  "keywords": [
+    "tests",
+    "hooks",
+    "suites",
+    "behaviours"
+  ],
+  "image": null,
+  "banner": null,
+  "tagIds": [],
+  "personaCodes": [],
+  "relatedIds": [],
+  "body": "file:body.md"
+}
