@@ -8,14 +8,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/constructs/design-language-construct-template.md",
         "section": null,
-        "seen": "da3555bd"
+        "seen": "4147d397"
       }
     ]
   },
   "template": null,
   "page": {
     "id": "design-language",
-    "type": "construct",
+    "type": "DOMAIN_CONSTRUCT",
     "title": "{{Owner}} Design Language",
     "lenses": [
       "UX",

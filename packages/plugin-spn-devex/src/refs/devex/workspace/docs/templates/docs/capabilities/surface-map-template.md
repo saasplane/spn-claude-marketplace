@@ -8,14 +8,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/capabilities/surface-map-template.md",
         "section": null,
-        "seen": "6ee05bdc"
+        "seen": "bbe5c7d4"
       }
     ]
   },
   "template": null,
   "page": {
     "id": "{{package}}-surface-map",
-    "variant": "surface_map",
+    "type": "DOMAIN_CAPABILITY",
     "title": "Surface Map — {{package}}",
     "lenses": [
       "{{LENS}}"

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "b3a3d372"
+    "commit": "966ef884"
   },
   "rules": [
     {
@@ -12835,7 +12835,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "A page uses the decided words: `command`, never `verb`, and `sign-in`, `device`, `client` or `caller`, never `browser`, for evidence or sessions",
-      "chapter": "registers/naming.md",
+      "chapter": "02-constructs/01-devex/05-workspace/07-naming.md",
       "heading": "Core vocabulary",
       "decision": null,
       "restated": []
@@ -15926,7 +15926,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "Only a Markdown document carries `spn:doc`, and an artifact source carries `spn:page` instead",
+      "sentence": "Only a Markdown document carries `spn:doc` (a plugin source carries `spn:plugin`), and the body of a page record carries no head",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "heading": "Metadata",
       "decision": null,
@@ -18879,6 +18879,205 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.736",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "Purpose is written at three levels, and a level exists only when it says something its parent does not",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The levels",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.737",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every page opens on Overview, and the sections after it are fixed for the page",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The one structure",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.738",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "Each page's sections run in the order a reader asks, and the README and Goals follow the table above",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The one structure",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.739",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A section holds what its level owns, and nothing from the level above",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "What each section holds",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.740",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each thing is said once, at the highest level that owns it, and lower levels link up",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The rules",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.741",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "The core sections are always written, and the rest are written once they are real",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The rules",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.742",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "CONCEPT.md is generated from the pages and never written",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The rules",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.743",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A public page never links to a private one",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The rules",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.744",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A section heading is its bare name, and a sub-section heading is a short topic",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The rules",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.745",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "The pages use four words, and each means one thing",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The rules",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.746",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "The two sides of Who are persona kinds",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The rules",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.747",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "The pages stay in the plain voice",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The rules",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.748",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A figure is drawn only where the words walk through a shape",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The blocks",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.749",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "There is one template for each page, and a starter",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The templates",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.750",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "Goals are written only as workspace records, and Insights shows them",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
+      "heading": "Why — purpose: the repository's Why, written as a story",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.751",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "Each Purpose page has its own seat type",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+      "heading": "The rules",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.752",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A category is the Purpose section, a domain, or a subdomain nested under a domain at any depth",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The sources of a site — data and artifacts",
+      "decision": null,
+      "restated": []
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
@@ -34409,7 +34608,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "Every section of a page is one [container](../../09-architecture-containers/01-common/01-container.md), with its parts in the panel's order: the header, the content, then the footer",
+      "sentence": "Every section of a page is one [container](../../../02-architecture/04-containers/01-common/01-container.md), with its parts in the panel's order: the header, the content, then the footer",
       "chapter": "04-capabilities/02-support/03-surface/05-delivery/02-showcase/01-common/01-showcase.md",
       "heading": "A section is a panel",
       "decision": null,
@@ -39706,9 +39905,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "`DSSitePage` wraps one site's page, and it is the only thing that marks a page as a site's",
-      "chapter": "04-capabilities/02-support/03-surface/03-packages/01-base/01-common/18-layouts.md",
-      "heading": "DSSitePage",
+      "sentence": "The theme's typefaces: `TEXT`, `DISPLAY` and `CODE`, named by their job, and no text names a font",
+      "chapter": "04-capabilities/02-support/03-surface/02-architecture/06-app/01-common/02-settings-and-theme.md",
+      "heading": "The typeface",
       "decision": null,
       "restated": [
         {
@@ -42445,7 +42644,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A showcase's sidebar opens on one page, Home, then holds seven sections in this order: Core, App, Layout, Container, Widget, Components and Packs.",
+      "sentence": "The toolbar picks a package, Base │ Data · Analytics · Content · Artifacts, and the sidebar shows that package alone. Base's sidebar opens on one page, Home, then holds six sections in this order: Core, App, Layout, Container, Widget and Components.",
       "chapter": "04-capabilities/02-support/03-surface/05-delivery/02-showcase/01-common/01-showcase.md",
       "heading": "The layers, the groups and the units",
       "decision": null,
@@ -45485,7 +45684,7 @@
         "skill": "spn-surface/library"
       },
       "class": "stated in a skill",
-      "sentence": "Surface and Strength take their variables from [the modes of the collections](../../06-architecture-core/01-common/01-tokens.md#the-modes-of-the-collections), as Treatment and Color do: a cell of a surface table sets both modes. `PRIMARY`'s `SOLID` fill holds the result of the brand formula at the default seed. The four theme collections of the panel look hold the default theme's mode first, and a designer sets another on a frame",
+      "sentence": "Surface and Strength take their variables from [the modes of the collections](../../../02-architecture/01-core/01-common/01-tokens.md#the-modes-of-the-collections), as Treatment and Color do: a cell of a surface table sets both modes. `PRIMARY`'s `SOLID` fill holds the result of the brand formula at the default seed. The four theme collections of the panel look hold the default theme's mode first, and a designer sets another on a frame",
       "chapter": "04-capabilities/02-support/03-surface/05-delivery/03-providers/01-figma/04-drawing.md",
       "heading": "The variables of a collection",
       "decision": "DEC.SUPPORT.SURFACE.413",
@@ -48426,7 +48625,7 @@
       "sentence": "`DSApp` takes the app's themes, `src/spn.surface.json`'s `themes`, as `dsContext.themes`, applies the main category's theme at the root, and holds the setting for the pages below",
       "chapter": "04-capabilities/02-support/03-surface/02-architecture/06-app/01-common/02-settings-and-theme.md",
       "heading": "The category's theme",
-      "decision": null,
+      "decision": "DEC.SUPPORT.SURFACE.602",
       "restated": [
         {
           "plugin": "spn-surface",
@@ -49062,7 +49261,7 @@
         "skill": "spn-surface/language"
       },
       "class": "stated in a skill",
-      "sentence": "A dataset is a folder of record definitions, records and assets, in the fixed form [Datasets](../../../02-data/04-datasets/01-datasets.md) states",
+      "sentence": "A dataset is a folder of record definitions, records and assets, in the fixed form [Datasets](../../../../02-data/04-datasets/01-datasets.md) states",
       "chapter": "04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
       "heading": "The parts",
       "decision": null,
@@ -49957,7 +50156,7 @@
       "class": "stated in a skill",
       "sentence": null,
       "chapter": "02-constructs/02-support/03-surface/03-packages/03-analytics.md",
-      "heading": "The groups",
+      "heading": "The units",
       "decision": null,
       "restated": [
         {
@@ -50050,7 +50249,7 @@
       "class": "stated in a skill",
       "sentence": null,
       "chapter": "02-constructs/02-support/03-surface/03-packages/04-content.md",
-      "heading": "The groups",
+      "heading": "The units",
       "decision": null,
       "restated": [
         {
@@ -50206,9 +50405,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A name from code in a fact is a `CODE` fact, set in the code face, as a `CODE` text part is in running words",
+      "sentence": "A record's controls belong to the host that holds it",
       "chapter": "04-capabilities/02-support/03-surface/03-packages/01-base/01-common/07-components-composites.md",
-      "heading": "DSItemFacts",
+      "heading": "The three layouts",
       "decision": null,
       "restated": [
         {
@@ -50225,9 +50424,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "An `OVERLAY` stands each cell over its first child, which is the base and sets the size",
+      "sentence": "The head of a group, in a form, a card, a popover or a builder, is a `DSItem` at `GROUP`, its title and the line on what the group holds as its description",
       "chapter": "04-capabilities/02-support/03-surface/03-packages/01-base/01-common/09-components-display.md",
-      "heading": "DSArrange",
+      "heading": "DSItem",
       "decision": null,
       "restated": [
         {
@@ -50540,7 +50739,7 @@
       "class": "stated in a skill",
       "sentence": null,
       "chapter": "04-capabilities/02-support/03-surface/03-packages/05-artifacts/01-common/01-shared-components.md",
-      "heading": "The Artifact pack",
+      "heading": "The Artifacts package",
       "decision": null,
       "restated": [
         {
@@ -50579,7 +50778,7 @@
       "class": "guidance",
       "sentence": "`DSArtifactSitePage` on a SURFACE site shows one case for each page kind",
       "chapter": "04-capabilities/02-support/03-surface/03-packages/05-artifacts/01-common/01-shared-components.md",
-      "heading": "The Artifact pack",
+      "heading": "The Artifacts package",
       "decision": null,
       "restated": []
     },

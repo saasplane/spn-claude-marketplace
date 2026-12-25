@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/guides/move-template.md",
         "section": null,
-        "seen": "8b27958e"
+        "seen": "aa408817"
       }
     ]
   },
@@ -60,6 +60,7 @@
   "page": {
     "id": "{{ID}}",
     "title": "Move to {{SUBJECT}}",
+    "type": "DOMAIN_CAPABILITY",
     "lenses": [],
     "status": "PLANNING",
     "summary": "{{WHAT BREAKS}}",

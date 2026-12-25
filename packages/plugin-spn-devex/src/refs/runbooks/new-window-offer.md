@@ -49,7 +49,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/new-window-offer.md",
         "section": null,
-        "seen": "a828095c"
+        "seen": "449f694e"
       }
     ]
   }

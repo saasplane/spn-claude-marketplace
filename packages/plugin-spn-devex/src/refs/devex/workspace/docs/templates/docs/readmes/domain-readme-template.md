@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/readmes/domain-readme-template.md",
         "section": null,
-        "seen": "a844f817"
+        "seen": "38003473"
       }
     ]
   },

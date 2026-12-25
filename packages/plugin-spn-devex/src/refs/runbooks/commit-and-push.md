@@ -43,7 +43,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/commit-and-push.md",
         "section": null,
-        "seen": "7c7605da"
+        "seen": "b0d7f65f"
       }
     ]
   }

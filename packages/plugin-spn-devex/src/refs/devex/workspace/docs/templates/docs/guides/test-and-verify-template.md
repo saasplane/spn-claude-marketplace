@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/guides/test-and-verify-template.md",
         "section": null,
-        "seen": "bd057696"
+        "seen": "de44140b"
       }
     ]
   },
@@ -73,7 +73,8 @@
     ],
     "stages": [
       "TEST"
-    ]
+    ],
+    "type": "DOMAIN_CAPABILITY"
   }
 }
 -->

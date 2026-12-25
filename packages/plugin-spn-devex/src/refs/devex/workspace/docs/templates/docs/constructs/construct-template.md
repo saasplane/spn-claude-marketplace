@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/constructs/construct-template.md",
         "section": null,
-        "seen": "15bacd8a"
+        "seen": "207c589d"
       }
     ]
   },
@@ -88,7 +88,7 @@
   },
   "page": {
     "id": "{{slug}}",
-    "type": "construct",
+    "type": "DOMAIN_CONSTRUCT",
     "title": "{{NAME}}",
     "lenses": [
       "{{LENS}}"

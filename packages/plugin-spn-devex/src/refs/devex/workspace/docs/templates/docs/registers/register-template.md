@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/registers/register-template.md",
         "section": null,
-        "seen": "577695b0"
+        "seen": "3690b21f"
       }
     ]
   },
@@ -50,6 +50,7 @@
   "page": {
     "id": "decisions",
     "title": "Decision Register — {{NODE}}",
+    "type": "DOMAIN_CAPABILITY",
     "lenses": [
       "ARCHITECT"
     ],

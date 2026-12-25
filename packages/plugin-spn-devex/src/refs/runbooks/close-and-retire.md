@@ -50,7 +50,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/close-and-retire.md",
         "section": null,
-        "seen": "82fd3347"
+        "seen": "54e7d568"
       }
     ]
   }

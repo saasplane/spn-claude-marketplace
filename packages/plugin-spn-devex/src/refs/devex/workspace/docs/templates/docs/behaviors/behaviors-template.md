@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/behaviors/behaviors-template.md",
         "section": null,
-        "seen": "a80cc358"
+        "seen": "adcf4d5d"
       }
     ]
   },
@@ -52,6 +52,7 @@
   "page": {
     "id": "behaviors-{{domain}}-{{name}}",
     "title": "{{Topic}} — What It Promises",
+    "type": "DOMAIN_BEHAVIORS",
     "lenses": [
       "{{LENS}}"
     ],

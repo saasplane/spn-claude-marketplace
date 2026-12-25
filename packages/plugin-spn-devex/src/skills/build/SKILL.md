@@ -282,5 +282,6 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **Each site has one purpose, and the repository's kind decides what it covers** (`RULE.DEVEX.WORKSPACE.730` · MUST · skill:spn-devex/build)
 - **The workstreams of the devex repository are records of the known dataset `<org>-workstreams`, written only by the workstream commands through the seam, and the check refuses a hand edit.** (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build)
 - **A site appears inside any app, or on its own subdomain as the artifact app** (`RULE.DEVEX.WORKSPACE.734` · MUST · skill:spn-devex/build)
+- **CONCEPT.md is generated from the pages and never written** (`RULE.DEVEX.WORKSPACE.742` · MUST · skill:spn-devex/build)
 - **Each standard measure has one word, and a lens file, a goal and a report use that word and no other for it** (`RULE.SUPPORT.ANALYTICS.020` · MUST · skill:spn-devex/build)
 - **A target lives in Product › Goals, as [RULE.SUPPORT.PRODUCT.021](../../01-product/08-goals/01-goals.md) says, and Lifecycle › Measure reads the measure against it** (`RULE.SUPPORT.ANALYTICS.023` · MUST · skill:spn-devex/build)

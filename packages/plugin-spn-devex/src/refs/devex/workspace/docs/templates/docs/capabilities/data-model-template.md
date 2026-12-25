@@ -8,14 +8,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/capabilities/data-model-template.md",
         "section": null,
-        "seen": "9a3b1962"
+        "seen": "15455c32"
       }
     ]
   },
   "template": null,
   "page": {
     "id": "{{package}}-data-model",
-    "variant": "data_model",
+    "type": "DOMAIN_CAPABILITY",
     "title": "Data Model — {{DOMAIN}}",
     "lenses": [
       "{{LENS}}"

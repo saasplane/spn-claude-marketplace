@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/capabilities/capability-template.md",
         "section": null,
-        "seen": "ecb26f20"
+        "seen": "4cfd905f"
       }
     ]
   },
@@ -88,7 +88,6 @@
   },
   "page": {
     "id": "<package>-capabilities-<construct>",
-    "variant": "capability",
     "title": "<Construct> in <package>",
     "lenses": [
       "SERVER_DEV"
@@ -98,7 +97,8 @@
       "<construct id>"
     ],
     "summary": "<One sentence: what this package does for the construct, and the one thing about it that is not the pattern.>",
-    "keywords": []
+    "keywords": [],
+    "type": "DOMAIN_CAPABILITY"
   }
 }
 -->

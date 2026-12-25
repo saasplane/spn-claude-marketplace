@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/guides/guide-template.md",
         "section": null,
-        "seen": "3d9a0431"
+        "seen": "1c73dbec"
       }
     ]
   },
@@ -87,6 +87,7 @@
   "page": {
     "id": "{{ID}}",
     "title": "{{TASK}}",
+    "type": "DOMAIN_CAPABILITY",
     "lenses": [],
     "status": "PLANNING",
     "summary": "{{OUTCOME}}",

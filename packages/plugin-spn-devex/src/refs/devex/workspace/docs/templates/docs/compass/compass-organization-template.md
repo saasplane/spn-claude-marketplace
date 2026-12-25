@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/compass/compass-organization-template.md",
         "section": null,
-        "seen": "3f931b47"
+        "seen": "00e466f6"
       }
     ]
   },
@@ -58,7 +58,7 @@
   },
   "page": {
     "id": "{{org-code}}-compass",
-    "type": "compass",
+    "type": "WORKSPACE_COMPASS",
     "title": "{{Organization}} Compass",
     "description": "{{One plain sentence of at most 160 characters: where every address of the organization is.}}"
   }

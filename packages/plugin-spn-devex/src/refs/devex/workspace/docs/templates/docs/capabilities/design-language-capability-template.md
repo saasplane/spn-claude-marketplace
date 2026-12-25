@@ -8,14 +8,13 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/capabilities/design-language-capability-template.md",
         "section": null,
-        "seen": "46d6f8a6"
+        "seen": "560f1c74"
       }
     ]
   },
   "template": null,
   "page": {
     "id": "<app>-capabilities-design-language",
-    "variant": "capability",
     "title": "{{App}} Design Language",
     "lenses": [
       "UX",
@@ -26,7 +25,8 @@
       "design-language"
     ],
     "summary": "{{One sentence: which language this app follows and where its data and drawings live.}}",
-    "keywords": []
+    "keywords": [],
+    "type": "DOMAIN_CAPABILITY"
   }
 }
 -->

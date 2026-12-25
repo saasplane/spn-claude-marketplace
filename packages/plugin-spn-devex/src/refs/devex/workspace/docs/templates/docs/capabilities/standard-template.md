@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/capabilities/standard-template.md",
         "section": null,
-        "seen": "afbc9464"
+        "seen": "36ce3dc8"
       }
     ]
   },
@@ -67,7 +67,9 @@
       }
     ]
   },
-  "page": null
+  "page": {
+    "type": "DOMAIN_CAPABILITY"
+  }
 }
 -->
 

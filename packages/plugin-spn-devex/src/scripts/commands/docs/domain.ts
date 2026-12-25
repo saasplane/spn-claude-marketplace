@@ -242,6 +242,16 @@ function move(args: string[]): number {
   for (const one of renames)
     for (const mirror of MIRRORS)
       if (existsSync(join(docs, mirror, ...one.from.split("/")))) steps.push({ seat: mirror, from: `${mirror}/${one.from}`, to: `${mirror}/${one.to}` });
+  // A construct FILE `<n>-<name>.md` has its chapters in the folder `<n>-<name>/` of the capabilities seat (and of the behaviours seat, where a behaviour is split), and that folder moves with it.
+  for (const one of renames) {
+    if (!one.from.endsWith(".md") || !one.to.endsWith(".md")) continue;
+    const folderFrom = one.from.slice(0, -3);
+    for (const mirror of [SEAT.behaviors, SEAT.capabilities]) {
+      const there = join(docs, mirror, ...folderFrom.split("/"));
+      if (existsSync(there) && statSync(there).isDirectory())
+        steps.push({ seat: mirror, from: `${mirror}/${folderFrom}`, to: `${mirror}/${one.to.slice(0, -3)}` });
+    }
+  }
   // A target of the plan that already stands in a mirror and is not itself moved away is a clash.
   for (const step of steps) {
     const target = join(docs, step.to);

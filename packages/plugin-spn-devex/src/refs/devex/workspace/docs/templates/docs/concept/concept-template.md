@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/concept/concept-template.md",
         "section": null,
-        "seen": "16892abb"
+        "seen": "f7c2e6ea"
       }
     ]
   },
@@ -134,6 +134,7 @@
   "page": {
     "id": "concept",
     "title": "{{The punchline: what the reader gets, in the words a reader would say.}}",
+    "type": "DOMAIN_CAPABILITY",
     "description": "{{The statement: what the node is, in one sentence.}}",
     "summary": "{{One paragraph: what the node holds, why to read on, how the page is laid out.}}",
     "personaCodes": [

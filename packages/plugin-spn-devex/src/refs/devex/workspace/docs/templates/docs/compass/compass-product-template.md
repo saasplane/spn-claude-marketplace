@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/compass/compass-product-template.md",
         "section": null,
-        "seen": "6fbc2670"
+        "seen": "2b18c59b"
       }
     ]
   },
@@ -53,7 +53,7 @@
   },
   "page": {
     "id": "{{product-code}}-compass",
-    "type": "compass",
+    "type": "WORKSPACE_COMPASS",
     "product": "{{the product's code, as the workspace's products file writes it}}",
     "title": "{{Product}} Compass",
     "description": "{{One plain sentence of at most 160 characters: where every address of the product is.}}"

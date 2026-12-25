@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/arc-record-template.md",
         "section": null,
-        "seen": "2fb20698"
+        "seen": "ec0ec1a3"
       }
     ]
   },

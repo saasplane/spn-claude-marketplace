@@ -131,5 +131,24 @@ console.log("\n=== docs domain move — mirrors, links and references follow");
   one("a missing source is refused", run(third, ["move", "01-core/09-x.md", "02-more/09-x.md"]), (g) => g.code === 1 && g.out.includes("not in the constructs seat"));
 }
 
+console.log("\n=== docs domain move — a construct file's capability folder follows it");
+{
+  const cap = { "docs/04-capabilities/01-core/01-boot/01-one.md": "# One\n\nSee [two](02-two.md).\n", "docs/04-capabilities/01-core/01-boot/02-two.md": "# Two\n",
+    "docs/02-constructs/01-core/01-boot.md": "# Boot\n\nChapters: [one](../../04-capabilities/01-core/01-boot/01-one.md).\n" };
+  const { repo } = book(cap);
+  const dry = run(repo, ["move", "01-core/01-boot.md", "02-more/02-boot.md", "--dry-run"]);
+  one("--dry-run names the capability folder among the paths it would move", dry, (g) => g.code === 0 && g.out.includes("would move 3 paths") && g.out.includes("docs/04-capabilities/01-core/01-boot → docs/04-capabilities/02-more/02-boot"));
+  one("--dry-run leaves the capability folder where it is", existsSync(join(repo, "docs/04-capabilities/01-core/01-boot/01-one.md")), true);
+  const out = run(repo, ["move", "01-core/01-boot.md", "02-more/02-boot.md"]);
+  one("the capability folder moves with the construct file", [out.code, existsSync(join(repo, "docs/04-capabilities/02-more/02-boot/01-one.md")), existsSync(join(repo, "docs/04-capabilities/01-core/01-boot"))].join(), "0,true,false");
+  one("the link from the moved construct into its chapters is rewritten", read(repo, "docs/02-constructs/02-more/02-boot.md"), has("(../../04-capabilities/02-more/02-boot/01-one.md)"));
+  one("a link between chapters inside the moved folder is untouched", read(repo, "docs/04-capabilities/02-more/02-boot/01-one.md"), has("[two](02-two.md)"));
+}
+{
+  const { repo } = book({ "docs/04-capabilities/02-more/01-m/01-x.md": "# X\n", "docs/02-constructs/02-more/02-n.md": "# N\n", "docs/04-capabilities/02-more/02-n/01-y.md": "# Y\n" });
+  const out = run(repo, ["move", "02-more/01-m.md", "01-core/03-m.md", "--renumber"]);
+  one("--renumber renumbers a sibling's capability folder as it renumbers the sibling", [out.code, existsSync(join(repo, "docs/04-capabilities/02-more/01-n/01-y.md")), existsSync(join(repo, "docs/04-capabilities/01-core/03-m/01-x.md"))].join(), "0,true,true");
+}
+
 console.log(failed ? `\n  ${failed} of ${n} FAILED — docs domain` : `\n  all ${n} passed — docs domain`);
 process.exit(failed ? 1 : 0);
