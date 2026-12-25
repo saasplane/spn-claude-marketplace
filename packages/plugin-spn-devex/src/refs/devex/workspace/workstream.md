@@ -471,6 +471,11 @@ ancestor, the stylesheet and selector of each rule that sets a property, and the
 order that asks for a screenshot cites the developer's ask in a line containing *the developer asked to
 see*, or in a quoted ask with its time; a hook refuses an order that asks for one and cites none.
 
+**A long check runs on a static build, and hot reload serves only the change being made** (`RULE.DEVEX.WORKSPACE.753` · MUST · short). While a change is being made, its page is checked on the hot-reload
+server, one change at a time. A pass that walks many pages, widths or sites, and every order that checks pages
+in a browser, runs on a static build of the commit it proves: hot reload compiles each page as it is opened, so a
+long walk on it is slow, and what it serves is not what ships.
+
 ## Placing something new
 
 **One order of questions places anything new, and you stop at the first yes — MUST**
