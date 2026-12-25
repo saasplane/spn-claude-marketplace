@@ -1,5 +1,10 @@
 <!-- spn:doc
-{"id": "x", "title": "T", "status": "PLANNING", "variant": "purpose"}
+{
+  "id": "x",
+  "title": "T",
+  "status": "PLANNING",
+  "type": "PURPOSE_WHY"
+}
 -->
 
 # T
