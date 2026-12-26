@@ -81,7 +81,7 @@
 - **No part holds a pointer in place of its rule, and a part with nothing of the app's own names the design system's default it follows** (`RULE.SUPPORT.SURFACE.590` · MUST · skill:spn-surface/language)
 - **A sample page draws each drawing in a frame that scales it whole and carries the app's own tokens** (`RULE.SUPPORT.SURFACE.591` · MUST · skill:spn-surface/language)
 - **A design language is a spec and nothing else: `docs/specs/surface/languages/<name>/spdl.json`** (`RULE.SUPPORT.SURFACE.628` · MUST · skill:spn-surface/language)
-- **A dataset is a folder of record definitions, records and assets, in the fixed form [Datasets](../../../02-data/04-datasets/01-datasets.md) states** (`RULE.SUPPORT.SURFACE.629` · MUST · skill:spn-surface/language)
+- **A dataset is a folder of record definitions, records and assets, in the fixed form [Datasets](../../../../02-data/04-datasets/01-datasets.md) states** (`RULE.SUPPORT.SURFACE.629` · MUST · skill:spn-surface/language)
 - **A design language, its data and the catalogue are never versioned; they only grow** (`RULE.SUPPORT.SURFACE.630` · MUST · skill:spn-surface/language)
 - **A child names its parent alone, `extends: "base"`, and what it inherits is the vocabulary** (`RULE.SUPPORT.SURFACE.631` · MUST · skill:spn-surface/language)
 - **Specs sit under `docs/specs/`, in the folder of the domain that states them, and Surface's are `docs/specs/surface/catalogue/`, `docs/specs/surface/tokens/` and `docs/specs/surface/languages/<name>/`** (`RULE.SUPPORT.SURFACE.632` · MUST · skill:spn-surface/language)

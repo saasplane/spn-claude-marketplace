@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "30288b69"
+    "commit": "cc0022e0"
   },
   "rules": [
     {
@@ -16866,7 +16866,7 @@
       "class": "stated in a skill",
       "sentence": "A docs home opens with a Start here section, then the categories, then the popular and the latest pages",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "Written pages and data pages",
+      "heading": "Each page kind, and the template it starts from",
       "decision": null,
       "restated": [
         {
@@ -19084,6 +19084,30 @@
       "heading": "The sources of a site — data and artifacts",
       "decision": null,
       "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.753",
+      "level": "MUST",
+      "params": {
+        "short": true
+      },
+      "class": "stated",
+      "sentence": "A long check runs on a static build, and hot reload serves only the change being made",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "A page is proved by its values, in the arc's final row",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A workstream works on one branch per repository"
+        }
+      ],
+      "line": {
+        "text": "A long check runs on a static build, and hot reload serves only the change being made.",
+        "ref": "refs/devex/workspace/workstream.md",
+        "heading": "A workstream works on one branch per repository"
+      }
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
@@ -34709,7 +34733,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": null,
+      "sentence": "The facts are the layer as a badge, then the link to the unit's drawing in the library, then the link to its Playground",
       "chapter": "04-capabilities/02-support/03-surface/05-delivery/02-showcase/01-common/01-showcase.md",
       "heading": "The opening of a main page",
       "decision": null,
@@ -36402,7 +36426,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A showcase also shows the units its stack provides on its own, and marks each one as the stack's own",
+      "sentence": "A showcase also shows the units its stack provides on its own, beside the catalogue's units and drawn the same way",
       "chapter": "04-capabilities/02-support/03-surface/05-delivery/02-showcase/01-common/01-showcase.md",
       "heading": "The layers, the groups and the units",
       "decision": null,
@@ -50845,6 +50869,19 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.713",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A row pads by its own size and room, and its floor is its own.",
+      "chapter": "02-constructs/02-support/03-surface/02-architecture/01-core.md",
+      "heading": "Rows",
+      "decision": null,
+      "restated": []
     }
   ]
 }
