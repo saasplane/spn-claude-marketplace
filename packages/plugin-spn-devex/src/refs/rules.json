@@ -3022,6 +3022,11 @@
         {
           "plugin": "spn-apps",
           "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "Fixture rules"
         },
         {
@@ -3033,11 +3038,6 @@
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "3. Walk the steps"
-        },
-        {
-          "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-apps",
@@ -18891,7 +18891,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "heading": "The levels",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.737",
@@ -18904,7 +18910,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "heading": "The one structure",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.738",
@@ -18939,7 +18951,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "heading": "The rules",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.741",
@@ -18982,7 +19000,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "heading": "The rules",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.744",
@@ -19061,7 +19085,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
       "heading": "Why — purpose: the repository's Why, written as a story",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.751",
@@ -22661,7 +22691,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -22806,7 +22836,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -23258,7 +23288,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -23277,7 +23307,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -23296,7 +23326,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -23350,7 +23380,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -23489,7 +23519,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         },
         {
@@ -23607,7 +23637,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -23773,7 +23803,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         },
         {
@@ -23816,7 +23846,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -23854,7 +23884,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         },
         {
@@ -23878,7 +23908,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         },
         {
@@ -24084,13 +24114,13 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "refs/support/apps/tests.md",
-          "heading": "Coverage: what a release-gating sweep must reach"
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
+          "path": "refs/support/apps/tests.md",
+          "heading": "Coverage: what a release-gating sweep must reach"
         },
         {
           "plugin": "spn-apps",
@@ -24506,7 +24536,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/ui.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -24850,13 +24880,13 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "refs/support/apps/module/README.md",
-          "heading": "How the outside reaches it — entry"
+          "path": "providers/ts/skills/implement/steps/entry.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
+          "path": "refs/support/apps/module/README.md",
+          "heading": "How the outside reaches it — entry"
         }
       ]
     },
@@ -24874,7 +24904,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "providers/ts/skills/implement/steps/service.md",
+          "path": "providers/ts/skills/implement/steps/queue.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -24893,7 +24923,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "providers/ts/skills/implement/steps/service.md",
+          "path": "providers/ts/skills/implement/steps/queue.md",
           "heading": "The rules this step holds"
         },
         {
@@ -24930,13 +24960,13 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "refs/support/apps/module/README.md",
-          "heading": "How the outside reaches it — entry"
+          "path": "providers/ts/skills/implement/steps/entry.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
+          "path": "refs/support/apps/module/README.md",
+          "heading": "How the outside reaches it — entry"
         },
         {
           "plugin": "spn-infra",
@@ -26075,7 +26105,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         },
         {
@@ -26224,13 +26254,13 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "refs/support/apps/tests.md",
-          "heading": "The selective loop: what runs while work is under way"
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
+          "path": "refs/support/apps/tests.md",
+          "heading": "The selective loop: what runs while work is under way"
         },
         {
           "plugin": "spn-devex",
@@ -26311,13 +26341,13 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "refs/support/apps/providers/ts/10-configuration.md",
-          "heading": "Resource blocks"
+          "path": "providers/ts/skills/implement/steps/env.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
+          "path": "refs/support/apps/providers/ts/10-configuration.md",
+          "heading": "Resource blocks"
         }
       ]
     },
@@ -26364,13 +26394,13 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "refs/support/apps/module/README.md",
-          "heading": "Config is one namespace the module carries with it"
+          "path": "providers/ts/skills/implement/steps/env.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
+          "path": "refs/support/apps/module/README.md",
+          "heading": "Config is one namespace the module carries with it"
         }
       ]
     },
@@ -26760,13 +26790,13 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "refs/support/apps/module/README.md",
-          "heading": "Migrations travel with the module"
+          "path": "providers/ts/skills/implement/steps/entry.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
+          "path": "refs/support/apps/module/README.md",
+          "heading": "Migrations travel with the module"
         }
       ]
     },
@@ -26813,13 +26843,13 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "refs/support/apps/module/README.md",
-          "heading": "How the outside reaches it — entry"
+          "path": "providers/ts/skills/implement/steps/entry.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
+          "path": "refs/support/apps/module/README.md",
+          "heading": "How the outside reaches it — entry"
         }
       ]
     },
@@ -26958,7 +26988,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "providers/ts/skills/implement/steps/service.md",
+          "path": "providers/ts/skills/implement/steps/queue.md",
           "heading": "The rules this step holds"
         },
         {
@@ -27016,6 +27046,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/entry.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "refs/support/apps/module/README.md",
           "heading": "How the outside reaches it — entry"
         },
@@ -27023,11 +27058,6 @@
           "plugin": "spn-apps",
           "path": "refs/support/apps/providers/ts/10-configuration.md",
           "heading": "The app-shell namespaces"
-        },
-        {
-          "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-devex",
@@ -27410,7 +27440,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28450,7 +28480,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28469,7 +28499,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28488,7 +28518,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28507,7 +28537,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28526,7 +28556,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28545,7 +28575,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28564,7 +28594,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28594,7 +28624,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         },
         {
@@ -28618,7 +28648,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28637,7 +28667,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28656,7 +28686,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         },
         {
@@ -28680,13 +28710,13 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "refs/support/apps/tests.md",
-          "heading": "The selective loop: what runs while work is under way"
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
+          "path": "refs/support/apps/tests.md",
+          "heading": "The selective loop: what runs while work is under way"
         },
         {
           "plugin": "spn-devex",
@@ -28709,7 +28739,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28728,7 +28758,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28747,7 +28777,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28766,7 +28796,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28785,7 +28815,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -34737,7 +34767,13 @@
       "chapter": "04-capabilities/02-support/03-surface/05-delivery/02-showcase/01-common/01-showcase.md",
       "heading": "The opening of a main page",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.021",
@@ -46265,7 +46301,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/design/steps/mock.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -50496,7 +50532,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/design/steps/mock.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -50881,7 +50917,13 @@
       "chapter": "02-constructs/02-support/03-surface/02-architecture/01-core.md",
       "heading": "Rows",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     }
   ]
 }
