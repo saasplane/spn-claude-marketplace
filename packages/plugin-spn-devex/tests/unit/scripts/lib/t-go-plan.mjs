@@ -463,7 +463,7 @@ const wsDir = (spec) => {
       if (node.estate) put(`${repo}/${folder}/src/spestate.json`, { type: node.estate });
       put(`${repo}/${folder}/package.json`, { name: node.name });
     }
-    if (one.restates) put(`${repo}/packages/plugin/refs/a.md`, `<!-- spn:restates ${JSON.stringify({ docs: one.restates.map((path) => ({ path })) })} -->\n`);
+    if (one.restates) put(`${repo}/packages/plugin/refs/a.md`, `<!-- spn:plugin ${JSON.stringify({ type: "REFERENCE", restates: { docs: one.restates.map((path) => ({ path })) } })} -->\n`);
   }
   return root;
 };

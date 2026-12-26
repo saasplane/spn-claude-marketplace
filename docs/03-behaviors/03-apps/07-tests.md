@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-apps-tests",
-  "type": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Tests",
   "lenses": ["QA", "SERVER_DEV"],
   "status": "PLANNING",

@@ -2,22 +2,25 @@
 name: language
 description: Read, start, write or change a SaaS Plane design language, the one folder of `spdl.json`, `types.json`, `samples.json`, `data/` and `assets/` that says how a repository's pages are built, look and move. Use when the user asks to make a design language for a platform, an app or a partner, to take a reference site into one, to fold a round of decisions into one, to resolve which language a node is designed in, to check or compare one, or to fill a language construct's figures. Also use it before any page is drawn, to find the language the page starts from. Not for drawing a page (the `design` skill), not for the Figma library (the `library` skill) and not for reviewing pages that exist (the `review` skill).
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "9fcbeb4a"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
-      "seen": "4a808267"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
+        "seen": "9fcbeb4a"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
+        "seen": "4a808267"
+      }
+    ]
+  }
 }
 -->
 

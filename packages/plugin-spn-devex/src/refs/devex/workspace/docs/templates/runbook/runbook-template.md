@@ -1,3 +1,42 @@
+<!-- spn:plugin
+{
+  "id": "{{kebab-case id, the file's name}}",
+  "type": "RUNBOOK",
+  "title": "{{the moment, in the reader's words}}",
+  "stage": "{{bootstrap · ideate · build · test · deliver · measure · operate · window}}",
+  "owner": "{{the plugin that carries it: spn-devex, spn-apps or spn-infra}}",
+  "version": 1,
+  "triggers": [
+    "{{what starts it, as the reader would say it}}"
+  ],
+  "steps": [
+    {
+      "id": "{{step id}}",
+      "do": "{{one action}}",
+      "command": "{{the command that does it, or null}}",
+      "rule": "{{RULE.DEVEX.… that decides it, or null}}"
+    }
+  ],
+  "doneWhen": {
+    "check": "{{the check's name that reads an artifact, or null}}",
+    "artifact": "{{what that check reads}}"
+  },
+  "blocking": false,
+  "trust": false,
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/runbook/runbook-template.md",
+        "section": null,
+        "seen": "c46d87c2"
+      }
+    ]
+  }
+}
+-->
+
 <!-- A runbook is the written steps for a moment that recurs, followed rather than remembered. One file, a JSON head and a body.
      It is one of five kinds an agent's rule can take: rule · skill · runbook · command · check. A rule says what holds, a skill
      does one unit of work, a command does the mechanical part, a check reads the result, and a runbook orders the steps of a
@@ -8,22 +47,6 @@
      step, the closing message, the reason with the symptom of skipping it. A page points at its check by name and holds no
      check text. A trigger is claimed by one runbook only; two claims fail the merge.
      Not parts of a runbook: Who and Checks. Who is folded into Trigger, Checks into Done when. -->
-<!-- spn:runbook
-{
-  "id": "{{kebab-case id, the file's name}}",
-  "title": "{{the moment, in the reader's words}}",
-  "stage": "{{bootstrap · ideate · build · test · deliver · measure · operate · window}}",
-  "owner": "{{the plugin that carries it: spn-devex, spn-apps or spn-infra}}",
-  "version": 1,
-  "triggers": ["{{what starts it, as the reader would say it}}"],
-  "steps": [
-    { "id": "{{step id}}", "do": "{{one action}}", "command": "{{the command that does it, or null}}", "rule": "{{RULE.DEVEX.… that decides it, or null}}" }
-  ],
-  "doneWhen": { "check": "{{the check's name that reads an artifact, or null}}", "artifact": "{{what that check reads}}" },
-  "blocking": false,
-  "trust": false
-}
--->
 # {{Title}}
 
 `Runbook: {{stage}} · {{owner}} · v{{version}}`

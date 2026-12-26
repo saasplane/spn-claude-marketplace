@@ -1,97 +1,120 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/arc-build-template.md",
+        "section": null,
+        "seen": "fa87d16f"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "WORKSTREAMS_ARC"
+    ],
+    "head": "ARC",
+    "rail": true,
+    "sections": [
+      {
+        "heading": "Today",
+        "required": true,
+        "note": "What exists now, one level-3 heading for each domain the arc touches (two to four), as an explanation in plain words with no code.",
+        "subsections": [
+          {
+            "repeat": {
+              "min": 1,
+              "max": 4
+            },
+            "heading": {
+              "pattern": null,
+              "from": "one domain the arc touches, as one word from the domain list"
+            },
+            "blocks": [
+              "PARAGRAPH",
+              "LIST",
+              "TABLE"
+            ],
+            "divide": {
+              "one": "one domain: what exists, what goes wrong and where it sits, in plain words, with at most one block and no code",
+              "split": "never: a domain is one heading",
+              "merge": "a domain of one sentence joins the domain it explains",
+              "order": "the domain list's order"
+            },
+            "depth": {
+              "lines": 1
+            }
+          }
+        ]
+      },
+      {
+        "heading": "Proposed",
+        "required": true,
+        "note": "The change, by domain, only the domains changed, in the order Product, Data, Server, Web, Infra, Surface, Analytics, DevEx; under each one level-4 heading for each change, a noun.",
+        "subsections": [
+          {
+            "repeat": {
+              "min": 1,
+              "max": 8
+            },
+            "heading": {
+              "pattern": null,
+              "from": "one domain the arc changes, as one word from the domain list"
+            },
+            "divide": {
+              "one": "one domain: its changes, each a noun with its block",
+              "split": "never: a domain is one heading",
+              "merge": "a domain with one change joins no other; it stands with its one change",
+              "order": "Product, Data, Server, Web, Infra, Surface, Analytics, DevEx"
+            },
+            "subsections": [
+              {
+                "repeat": {
+                  "min": 1,
+                  "max": null
+                },
+                "heading": {
+                  "pattern": null,
+                  "from": "one change, a noun of at most three words (Booking, Payout job, Course page)"
+                },
+                "blocks": [
+                  "DIFF",
+                  "CODE",
+                  "TREE",
+                  "SURFACE_PREVIEW",
+                  "TABLE",
+                  "DIAGRAM",
+                  "LIST"
+                ],
+                "divide": {
+                  "one": "one change: one or two sentences, then its block (a diff, a new file, a screen, a table of values or a figure) and nothing after it",
+                  "split": "when a change touches two files for two reasons",
+                  "merge": "two changes in one file that change for one reason",
+                  "order": "the order the changes connect, each after the one it depends on"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "page": {
+    "id": "template-workstreams-arc-build",
+    "title": "Build arc page",
+    "description": "The outline a build arc page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The workstream page and the arc page, as page files
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "WORKSTREAMS_ARC"
-  ],
-  "head": "ARC",
-  "rail": true,
-  "sections": [
-    {
-      "heading": "Today",
-      "required": true,
-      "note": "What exists now, one level-3 heading for each domain the arc touches (two to four), as an explanation in plain words with no code.",
-      "subsections": [
-        {
-          "repeat": {
-            "min": 1,
-            "max": 4
-          },
-          "heading": {
-            "pattern": null,
-            "from": "one domain the arc touches, as one word from the domain list"
-          },
-          "blocks": [
-            "PARAGRAPH",
-            "LIST",
-            "TABLE"
-          ],
-          "divide": {
-            "one": "one domain: what exists, what goes wrong and where it sits, in plain words, with at most one block and no code",
-            "split": "never: a domain is one heading",
-            "merge": "a domain of one sentence joins the domain it explains",
-            "order": "the domain list's order"
-          },
-          "depth": {
-            "lines": 1
-          }
-        }
-      ]
-    },
-    {
-      "heading": "Proposed",
-      "required": true,
-      "note": "The change, by domain, only the domains changed, in the order Product, Data, Server, Web, Infra, Surface, Analytics, DevEx; under each one level-4 heading for each change, a noun.",
-      "subsections": [
-        {
-          "repeat": {
-            "min": 1,
-            "max": 8
-          },
-          "heading": {
-            "pattern": null,
-            "from": "one domain the arc changes, as one word from the domain list"
-          },
-          "divide": {
-            "one": "one domain: its changes, each a noun with its block",
-            "split": "never: a domain is one heading",
-            "merge": "a domain with one change joins no other; it stands with its one change",
-            "order": "Product, Data, Server, Web, Infra, Surface, Analytics, DevEx"
-          },
-          "subsections": [
-            {
-              "repeat": {
-                "min": 1,
-                "max": null
-              },
-              "heading": {
-                "pattern": null,
-                "from": "one change, a noun of at most three words (Booking, Payout job, Course page)"
-              },
-              "blocks": [
-                "DIFF",
-                "CODE",
-                "TREE",
-                "SURFACE_PREVIEW",
-                "TABLE",
-                "DIAGRAM",
-                "LIST"
-              ],
-              "divide": {
-                "one": "one change: one or two sentences, then its block (a diff, a new file, a screen, a table of values or a figure) and nothing after it",
-                "split": "when a change touches two files for two reasons",
-                "merge": "two changes in one file that change for one reason",
-                "order": "the order the changes connect, each after the one it depends on"
-              }
-            }
-          ]
-        }
-      ]
-    }
-  ]
-} -->
 <!-- A BUILD PAGE: one build arc of a workstream, at workstreams/<workstream folder>/arcs/N<nnn>/arc.md, an ARC
      page, written for the developer who reads it to decide and approve. It has three zones. The HEADER (breadcrumb,
      ARC <n> eyebrow, title, summary, badges) and the AFTER containers (Landing, Questions) are drawn from records

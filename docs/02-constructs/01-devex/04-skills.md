@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "skill-set",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Skills",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "IMPLEMENTING",
@@ -61,7 +61,7 @@ A large skill therefore costs nothing on a turn that never needed it, which is w
 
 A frontmatter block naming `name` and `description`, then instructions in markdown. The frontmatter carries those two fields and nothing more for a stack-agnostic skill. Everything a session decides about whether to read the file is decided from those first lines.
 
-**The frontmatter is the file's first line, and the stamp comes after it**. The runtime reads frontmatter only at the start of the file. A skill that opens with anything else, its `spn:restates` stamp included, is still a command a person can type, but the session is never offered it, so no ask in plain words reaches it. A suite case reads every `SKILL.md` of the four plugins and fails on one whose first line is not `---`. It reads no partner's file.
+**The frontmatter is the file's first line, and the stamp comes after it**. The runtime reads frontmatter only at the start of the file. A skill that opens with anything else, its `spn:plugin` stamp included, is still a command a person can type, but the session is never offered it, so no ask in plain words reaches it. A suite case reads every `SKILL.md` of the four plugins and fails on one whose first line is not `---`. It reads no partner's file.
 
 ### Outgrowing one file — A skill that outgrows one file
 

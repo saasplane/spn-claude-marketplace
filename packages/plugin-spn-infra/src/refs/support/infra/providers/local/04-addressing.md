@@ -1,16 +1,20 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/local/04-addressing.md",
-      "seen": "0ddf429d"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/local/04-addressing.md",
+        "seen": "0ddf429d"
+      }
+    ]
+  }
 }
 -->
+
 # Addressing — the same grammar, one environment wide
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/local/04-addressing.md`. Read this as the restatement; that node governs.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/05-infra/10-providers/local/04-addressing.md`. Read this as the restatement; that node governs.
 
 **Every name here composes from coordinates, exactly as it does in the cloud.** What changes is which coordinates are in scope and what the name resolves to. The grammar itself is [`naming.md`](../../shape/naming.md)'s, and this page states only its local rendering.
 

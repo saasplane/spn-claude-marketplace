@@ -2,6 +2,7 @@
 {
   "id": "spn-claude-marketplace-decisions",
   "title": "Decisions — Marketplace-Scoped",
+  "type": "REGISTER_DECISIONS",
   "lenses": ["ARCHITECT", "VOICE"],
   "status": "DONE",
   "description": "The decision register for this repository — choices that bind the marketplace and are not derivable from the foundation book, and every conflict found between…",

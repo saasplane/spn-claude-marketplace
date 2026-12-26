@@ -1,39 +1,62 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/help/article-template.md",
+        "section": null,
+        "seen": "57012a8f"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "HELP_TOPIC"
+    ],
+    "head": "TOPIC",
+    "rail": true,
+    "sections": [
+      {
+        "heading": null,
+        "required": true
+      },
+      {
+        "heading": null,
+        "required": true
+      },
+      {
+        "heading": null,
+        "required": false
+      },
+      {
+        "free": true,
+        "min": 0,
+        "note": "Any further sections the body needs, each a level-2 heading with its blocks; the three parts above may stand under such headings instead of in the opening.",
+        "divide": {
+          "one": "one idea the reader needs, under one heading",
+          "split": "when a section holds two ideas or runs past about six blocks",
+          "merge": "a section of one sentence joins its neighbour",
+          "order": "the order the reader needs the ideas"
+        }
+      }
+    ]
+  },
+  "page": {
+    "id": "template-help-article",
+    "title": "Help article",
+    "description": "The outline a help article is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The sources of a site — content, data and artifacts · § The docs site — drawn from the seats by one map · § The templates — the pages, and the two seat files behind them
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "HELP_TOPIC"
-  ],
-  "head": "TOPIC",
-  "rail": true,
-  "sections": [
-    {
-      "heading": null,
-      "required": true
-    },
-    {
-      "heading": null,
-      "required": true
-    },
-    {
-      "heading": null,
-      "required": false
-    },
-    {
-      "free": true,
-      "min": 0,
-      "note": "Any further sections the body needs, each a level-2 heading with its blocks; the three parts above may stand under such headings instead of in the opening.",
-      "divide": {
-        "one": "one idea the reader needs, under one heading",
-        "split": "when a section holds two ideas or runs past about six blocks",
-        "merge": "a section of one sentence joins its neighbour",
-        "order": "the order the reader needs the ideas"
-      }
-    }
-  ]
-} -->
 <!-- A HELP ARTICLE: one question a person who uses the product asks, answered in their words. Read this
      outline, collect, then add the `HELP_ARTICLE` record with slug <slug> in the help items dataset, a TOPIC page, and write its body file, in the product's
      platform repository; `artifacts gen help` builds it.

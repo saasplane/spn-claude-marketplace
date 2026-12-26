@@ -1,5 +1,5 @@
-// The runbook copy of the build (`scripts/lib/runbooks.mjs`): each runbook page of the book goes byte for byte into the plugin its head's `owner`
-// names, under `refs/runbooks/`; two runbooks that claim one trigger stop the copy before it writes anything. Every case builds a book and a
+// The runbook copy of the build (`scripts/lib/runbooks.mjs`): each runbook page of the book goes into the plugin its head's `owner`
+// names, under `refs/runbooks/` and a `spn:plugin` RUNBOOK head; two runbooks that claim one trigger stop the copy before it writes anything. Every case builds a book and a
 // packages folder of its own in a temporary folder.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -16,7 +16,7 @@ const ok = (label, condition, detail = "") => {
   console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`);
 };
 
-const page = (id, owner, triggers) => `<!-- spn:runbook\n${JSON.stringify({ id, title: id, stage: "build", owner, triggers, steps: [], doneWhen: { check: null, artifact: null }, blocking: false, trust: false }, null, 2)}\n-->\n# ${id}\n\nBody  with two spaces \n`;
+const page = (id, owner, triggers) => `<!-- spn:doc\n${JSON.stringify({ id, type: "DOMAIN_RUNBOOK", title: id, stage: "build", owner, triggers, steps: [], doneWhen: { check: null, artifact: null }, blocking: false, trust: false }, null, 2)}\n-->\n# ${id}\n\nBody  with two spaces \n`;
 let made = 0;
 function world(files, plugins = ["spn-devex", "spn-apps"]) {
   made += 1;
@@ -33,7 +33,12 @@ console.log("=== the build copies the book's runbooks into the plugin that owns 
   const done = copyRunbooks(book, packages);
   const one = join(packages, "plugin-spn-devex", "src", "refs", "runbooks", "one.md");
   const two = join(packages, "plugin-spn-apps", "src", "refs", "runbooks", "two.md");
-  ok("each page lands in the plugin its owner names, byte for byte", existsSync(one) && existsSync(two) && readFileSync(one).equals(Buffer.from(files["a/runbooks/one.md"])) && readFileSync(two).equals(Buffer.from(files["b/c/runbooks/two.md"])));
+  const copied = (path) => readFileSync(path, "utf8");
+  ok("each page lands in the plugin its owner names, under a spn:plugin RUNBOOK head with a files stamp naming the book page", existsSync(one) && existsSync(two)
+    && copied(one).startsWith("<!-- spn:plugin\n") && JSON.parse(/<!-- spn:plugin\n([\s\S]*?)\n-->/.exec(copied(one))[1]).type === "RUNBOOK"
+    && JSON.parse(/<!-- spn:plugin\n([\s\S]*?)\n-->/.exec(copied(one))[1]).restates.files[0].path === "spn-foundation/docs/a/runbooks/one.md"
+    && /^[0-9a-f]{8}$/.test(JSON.parse(/<!-- spn:plugin\n([\s\S]*?)\n-->/.exec(copied(one))[1]).restates.files[0].seen));
+  ok("the book's text after the head is carried as it stands", copied(one).endsWith("# one\n\nBody  with two spaces \n") && copied(two).endsWith("# two\n\nBody  with two spaces \n"));
   ok("a page outside a runbooks folder is not copied", !existsSync(join(packages, "plugin-spn-devex", "src", "refs", "runbooks", "other.md")));
   ok("the files written are named, and a second copy writes none", done.written.length === 2 && copyRunbooks(book, packages).written.length === 0);
   writeFileSync(join(packages, "plugin-spn-devex", "src", "refs", "runbooks", "mine.md"), "kept");

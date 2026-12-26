@@ -1,5 +1,23 @@
 <!-- spn:doc
-{"id":"spn-infra-capabilities","variant":"capability","title":"Capabilities — spn-infra","lenses":["INFRA","ARCHITECT"],"status":"DONE","description":"The three constructs of the estate domain, one chapter each: the single guard script wired to every write, the four estate skills, and the four cards that…","summary":"The three constructs of the estate domain, one chapter each: the single guard script wired to every write, the four estate skills, and the four cards that hold the estate's vocabulary.","keywords":["spn-infra","capabilities","guard","skills","refs","estate"]}
+{
+  "id": "spn-infra-capabilities",
+  "title": "Capabilities — spn-infra",
+  "lenses": [
+    "INFRA",
+    "ARCHITECT"
+  ],
+  "status": "DONE",
+  "description": "The three constructs of the estate domain, one chapter each: the single guard script wired to every write, the four estate skills, and the four cards that…",
+  "summary": "The three constructs of the estate domain, one chapter each: the single guard script wired to every write, the four estate skills, and the four cards that hold the estate's vocabulary.",
+  "keywords": [
+    "spn-infra",
+    "capabilities",
+    "guard",
+    "skills",
+    "refs",
+    "estate"
+  ]
+}
 -->
 
 # Capabilities — spn-infra
@@ -36,7 +54,7 @@ Source folders, one per chapter:
 
 This plugin ships no `agents/` and no `scripts/tools/`, and each absence says so.
 
-<!-- spn:generated contents — do not edit inside these markers; `docs.ts face` writes it -->
+<!-- spn:region {"type":"GENERATED","kind":"contents","by":"docs.ts face"} -->
 | Chapter | Realizes | Carries | Status |
 | --- | --- | --- | --- |
 | [01-plugin.md](01-plugin.md) | `estate-plugin` | The estate plugin as a delivery unit — the manifest that names it, the description a session matches against, the version it carries in step with its two… | ✅ |
@@ -46,4 +64,4 @@ This plugin ships no `agents/` and no `scripts/tools/`, and each absence says so
 | [05-refs.md](05-refs.md) | `estate-refs` | The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates, the laws a… | ✅ |
 | [06-providers.md](06-providers.md) | `estate-providers` | One folder per cloud, each holding a scripts half and no skills half — the validators a gate dispatches into, the spellings that belong to each cloud, and why… | ✅ |
 | [07-tests.md](07-tests.md) | `estate-tests` | How this plugin proves its own gate — a tree filed by tier and then by what a suite proves, a runner that walks, a harness that drives a real process and… | ✅ |
-<!-- /spn:generated -->
+<!-- /spn:region -->

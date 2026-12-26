@@ -1,37 +1,40 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-      "seen": "adb9df7f"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "ccbbc660"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "section": "`infra` — the estate",
-      "seen": "e0c2dcdc"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "section": "The machine's own layout",
-      "seen": "d24e37e9"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
-      "section": "The state file has a node for each owner",
-      "seen": "e68250f5"
-    }
-  ],
-  "decisions": [
-    {
-      "repo": "spn-foundation",
-      "row": "DEC.DEVEX.WORKSPACE.180",
-      "seen": "85afe267"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
+        "seen": "adb9df7f"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+        "seen": "ccbbc660"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+        "section": "`infra` — the estate",
+        "seen": "e0c2dcdc"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+        "section": "The machine's own layout",
+        "seen": "d24e37e9"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
+        "section": "The state file has a node for each owner",
+        "seen": "e68250f5"
+      }
+    ],
+    "decisions": [
+      {
+        "repo": "spn-foundation",
+        "row": "DEC.DEVEX.WORKSPACE.180",
+        "seen": "85afe267"
+      }
+    ]
+  }
 }
 -->
 

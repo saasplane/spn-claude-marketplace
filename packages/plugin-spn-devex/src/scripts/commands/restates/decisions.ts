@@ -15,7 +15,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative } from "node:path";
 import { type Action, REQUIRED, UsageFault, onePath, readWords, scopeOf } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { BLOCK_COMMENT, DEC_ID_SRC, check as checkKind, type DecisionCitation, parse, registerPath, rowHash, undeclared } from "../../lib/restates.ts";
+import { DEC_ID_SRC, type Block, check as checkKind, type DecisionCitation, parse, registerPath, replaceStamp, rowHash, undeclared } from "../../lib/restates.ts";
 import { bookLine, findBook, noBookReason, pluginDocuments } from "./check.ts";
 
 const IS_ROW = new RegExp(`^${DEC_ID_SRC}$`);
@@ -50,7 +50,7 @@ function writeOne(refPath: string): number {
   }
   if (restamped) {
     const src = readFileSync(refPath, "utf8");
-    const next = src.replace(BLOCK_COMMENT, `<!-- spn:restates\n${JSON.stringify(block, null, 2)}\n-->`);
+    const next = replaceStamp(src, block as Block);
     writeFileSync(refPath, next, "utf8");
   }
   console.log(`${refPath}: ${restamped} row(s) restamped` +
@@ -94,7 +94,7 @@ export function main(argv: string[], root: string): number {
     for (const one of unread) console.log(`              ${one}`);
   }
   console.log();
-  console.log(`${documents.length} plugin document(s) · ${stamped} carrying spn:restates · ` +
+  console.log(`${documents.length} plugin document(s) · ${stamped} carrying a restates stamp · ` +
     `${findings.length} owe a re-read · ${unread.length} undeclared — book at ${book}`);
   return findings.length + unread.length;
 }

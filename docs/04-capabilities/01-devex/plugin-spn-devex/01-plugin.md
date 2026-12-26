@@ -1,5 +1,26 @@
 <!-- spn:doc
-{"id":"spn-devex-capabilities-plugin-set","variant":"capability","title":"Plugin in spn-devex","lenses":["ARCHITECT","LEAD"],"status":"DONE","realizes":["plugin-set"],"description":"One manifest, one marketplace row, and the widest of the four folders — with a version field that names what is published rather than what is being worked on.","keywords":["plugin","manifest","marketplace","version","cache","install"]}
+{
+  "id": "spn-devex-capabilities-plugin-set",
+  "title": "Plugin in spn-devex",
+  "lenses": [
+    "ARCHITECT",
+    "LEAD"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "plugin-set"
+  ],
+  "description": "One manifest, one marketplace row, and the widest of the four folders — with a version field that names what is published rather than what is being worked on.",
+  "keywords": [
+    "plugin",
+    "manifest",
+    "marketplace",
+    "version",
+    "cache",
+    "install"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Plugin in spn-devex

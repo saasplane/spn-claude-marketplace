@@ -1,21 +1,24 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/04-infra/02-packages.md",
-      "seen": "66d5d6fd"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/02-packages/01-manifests.md",
-      "seen": "72129229"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/05-infra/02-packages.md",
+        "seen": "66d5d6fd"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
+        "seen": "72129229"
+      }
+    ]
+  }
 }
 -->
 
 # Estate manifests — quick reference
 
-**Source of truth:** the foundation book's `docs/02-constructs/02-support/04-infra/02-packages.md` and `docs/04-capabilities/02-support/04-infra/02-packages/01-manifests.md`. Read this card as the restatement; the book governs.
+**Source of truth:** the foundation book's `docs/02-constructs/02-support/05-infra/02-packages.md` and `docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md`. Read this card as the restatement; the book governs.
 
 ## Two files per node
 

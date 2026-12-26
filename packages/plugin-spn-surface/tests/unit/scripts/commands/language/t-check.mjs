@@ -20,7 +20,7 @@ const run = (command, ...args) => {
 
 const dir = mkdtempSync(join(tmpdir(), "language-check-"));
 const construct = join(dir, "design-language.md");
-const text = (language) => ["# Design Language", "", "### The language as data", "", "```json", JSON.stringify({ language }, null, 2), "```", "", "#### Drawing style", "<!-- spn:part media-style.drawing-style status=SET applies=SITE samples=none -->", "", "{{Filled by `spn-surface language write`.}}", ""].join("\n");
+const text = (language) => ["# Design Language", "", "### The language as data", "", "```json", JSON.stringify({ language }, null, 2), "```", "", "#### Drawing style", "<!-- spn:region {\"type\":\"TEMPLATE_PART\",\"part\":\"media-style.drawing-style\",\"status\":\"SET\",\"applies\":\"SITE\",\"samples\":\"none\"} -->", "", "{{Filled by `spn-surface language write`.}}", ""].join("\n");
 const LANGUAGE = { template: 2, mediaStyle: { drawingStyle: [{ element: "Tile", style: "radius 10" }] } };
 
 console.log("=== language check — the filled tables against the block");
@@ -43,11 +43,11 @@ ok("[MKT.SCRIPTS.619] a block of template 9 is refused naming the version", futu
 
 console.log("\n=== language check — a part holds its rule, never a pointer to it");
 writeFileSync(construct, filled);
-const pointerText = filled + "\n#### Colour and strength\n<!-- spn:part media-style.colour-and-strength status=SET applies=SITE samples=none -->\n\nDecided in 041 N008.\n";
+const pointerText = filled + "\n#### Colour and strength\n<!-- spn:region {\"type\":\"TEMPLATE_PART\",\"part\":\"media-style.colour-and-strength\",\"status\":\"SET\",\"applies\":\"SITE\",\"samples\":\"none\"} -->\n\nDecided in 041 N008.\n";
 writeFileSync(construct, pointerText);
 const pointer = run("check", dir, "--construct", construct);
 ok("[MKT.SCRIPTS.621] a part that reads only a pointer is refused naming its id", pointer.code === 1 && pointer.out.includes("REFUSED language-pointer") && pointer.out.includes("media-style.colour-and-strength"), pointer.out);
-writeFileSync(construct, filled + "\n#### Colour and strength\n<!-- spn:part media-style.colour-and-strength status=DEFAULT applies=SITE samples=none -->\n\nThe design system's neutral ramp, with the accent on one unit.\n");
+writeFileSync(construct, filled + "\n#### Colour and strength\n<!-- spn:region {\"type\":\"TEMPLATE_PART\",\"part\":\"media-style.colour-and-strength\",\"status\":\"DEFAULT\",\"applies\":\"SITE\",\"samples\":\"none\"} -->\n\nThe design system's neutral ramp, with the accent on one unit.\n");
 const named = run("check", dir, "--construct", construct);
 ok("[MKT.SCRIPTS.621] a part that names the default it follows passes", named.code === 0, named.out);
 

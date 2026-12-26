@@ -1,74 +1,77 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-      "seen": "f09def4b"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-      "seen": "fdba0914"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "seen": "ccbbc660"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "The agent is updated first, and reloaded before anything runs",
-      "seen": "76fa33f5"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "An arc's status is one of six, stored or worked out",
-      "seen": "6433fcd7"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "section": "A landed arc is never reopened",
-      "seen": "93b7aacd"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
-      "section": "Two dot-homes",
-      "seen": "98c39382"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
-      "section": "The state file has a node for each owner",
-      "seen": "e68250f5"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
-      "section": "The worktree set",
-      "seen": "91d6dde8"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
-      "section": "When an edit becomes behaviour",
-      "seen": "6eb0cc3d"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-      "section": "Scope control",
-      "seen": "36cc08d5"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-      "section": "Restatement discipline",
-      "seen": "20f00be8"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
-      "section": "DevEx Workspace — One Window, Laws by Declaration",
-      "seen": "95ade0d0"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "section": "Five regions, one writer each",
-      "seen": "43bebbaf"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
+        "seen": "f09def4b"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
+        "seen": "fdba0914"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+        "seen": "ccbbc660"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "The agent is updated first, and reloaded before anything runs",
+        "seen": "76fa33f5"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "An arc's status is one of six, stored or worked out",
+        "seen": "6433fcd7"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+        "section": "A landed arc is never reopened",
+        "seen": "93b7aacd"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
+        "section": "Two dot-homes",
+        "seen": "98c39382"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
+        "section": "The state file has a node for each owner",
+        "seen": "e68250f5"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
+        "section": "The worktree set",
+        "seen": "91d6dde8"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
+        "section": "When an edit becomes behaviour",
+        "seen": "6eb0cc3d"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
+        "section": "Scope control",
+        "seen": "36cc08d5"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
+        "section": "Restatement discipline",
+        "seen": "20f00be8"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
+        "section": "DevEx Workspace — One Window, Laws by Declaration",
+        "seen": "95ade0d0"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+        "section": "Five regions, one writer each",
+        "seen": "43bebbaf"
+      }
+    ]
+  }
 }
 -->
 

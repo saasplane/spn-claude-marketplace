@@ -1,25 +1,43 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/handover-template.md",
+        "section": null,
+        "seen": "98e4555b"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "WORKSTREAM_HANDOVER"
+    ],
+    "head": null,
+    "rail": false,
+    "sections": [
+      {
+        "heading": null,
+        "required": true,
+        "note": "The nine labels in a fenced text block, in order, each with its value.",
+        "depth": {
+          "lines": 9,
+          "block": "code"
+        }
+      }
+    ]
+  },
+  "page": null
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Stopping in the middle is a handover · § The reload is the one stop you do not choose
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "WORKSTREAM_HANDOVER"
-  ],
-  "head": null,
-  "rail": false,
-  "sections": [
-    {
-      "heading": null,
-      "required": true,
-      "note": "The nine labels in a fenced text block, in order, each with its value.",
-      "depth": {
-        "lines": 9,
-        "block": "code"
-      }
-    }
-  ]
-} -->
 <!-- The reply that hands over is `## ✈️ Handing over <arc> (<title>)`, `### 📦 What we delivered`, `### 🧠 What we learned`, a
      literal `&nbsp;` line, this block in a fence, a literal `&nbsp;` line, then one short paragraph that says where the next
      window picks up, ends on `Thank you 👍`, and asks the developer to retire this window. The nine labels, their order (`open:` last), the column and the fenced block stay as they are. On `continue:`, a row

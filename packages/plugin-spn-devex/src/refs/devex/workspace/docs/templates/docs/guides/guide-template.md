@@ -1,79 +1,105 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/guides/guide-template.md",
+        "section": null,
+        "seen": "1c73dbec"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "GUIDE_TOPIC"
+    ],
+    "head": "TOPIC",
+    "rail": true,
+    "sections": [
+      {
+        "heading": null,
+        "required": false,
+        "note": "The For line, and a sentence or two the guide opens on before its Overview."
+      },
+      {
+        "heading": "Overview",
+        "required": true
+      },
+      {
+        "heading": "Before you start",
+        "required": true
+      },
+      {
+        "repeat": {
+          "min": 1,
+          "max": null
+        },
+        "heading": {
+          "pattern": null,
+          "from": "a stage, named for what is true when it ends"
+        },
+        "divide": {
+          "one": "one stage: a state the reader reaches, with its steps",
+          "split": "when a stage holds two outcomes, or more than about six steps",
+          "merge": "a stage of one step joins the stage before it",
+          "order": "the order the reader works"
+        },
+        "subsections": [
+          {
+            "repeat": {
+              "min": 1,
+              "max": null
+            },
+            "heading": {
+              "pattern": null,
+              "from": "a step, named for what the reader does"
+            },
+            "divide": {
+              "one": "one thing the reader does and can then check",
+              "split": "when it holds two actions, or runs past about five blocks",
+              "merge": "a step of one sentence joins the step before it",
+              "order": "the order the reader works"
+            }
+          }
+        ]
+      },
+      {
+        "heading": "Result",
+        "required": false
+      },
+      {
+        "heading": "If something fails",
+        "required": false
+      },
+      {
+        "heading": "Where to go next",
+        "required": true
+      },
+      {
+        "heading": "Related",
+        "required": false
+      }
+    ]
+  },
+  "page": {
+    "id": "{{ID}}",
+    "title": "{{TASK}}",
+    "type": "DOMAIN_CAPABILITY",
+    "lenses": [],
+    "status": "PLANNING",
+    "summary": "{{OUTCOME}}",
+    "keywords": []
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The guide page — stages, and steps that number themselves · § The templates — the pages, and the two seat files behind them
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "GUIDE_TOPIC"
-  ],
-  "head": "TOPIC",
-  "rail": true,
-  "sections": [
-    {
-      "heading": null,
-      "required": false,
-      "note": "The For line, and a sentence or two the guide opens on before its Overview."
-    },
-    {
-      "heading": "Overview",
-      "required": true
-    },
-    {
-      "heading": "Before you start",
-      "required": true
-    },
-    {
-      "repeat": {
-        "min": 1,
-        "max": null
-      },
-      "heading": {
-        "pattern": null,
-        "from": "a stage, named for what is true when it ends"
-      },
-      "divide": {
-        "one": "one stage: a state the reader reaches, with its steps",
-        "split": "when a stage holds two outcomes, or more than about six steps",
-        "merge": "a stage of one step joins the stage before it",
-        "order": "the order the reader works"
-      },
-      "subsections": [
-        {
-          "repeat": {
-            "min": 1,
-            "max": null
-          },
-          "heading": {
-            "pattern": null,
-            "from": "a step, named for what the reader does"
-          },
-          "divide": {
-            "one": "one thing the reader does and can then check",
-            "split": "when it holds two actions, or runs past about five blocks",
-            "merge": "a step of one sentence joins the step before it",
-            "order": "the order the reader works"
-          }
-        }
-      ]
-    },
-    {
-      "heading": "Result",
-      "required": false
-    },
-    {
-      "heading": "If something fails",
-      "required": false
-    },
-    {
-      "heading": "Where to go next",
-      "required": true
-    },
-    {
-      "heading": "Related",
-      "required": false
-    }
-  ]
-} -->
 <!-- A GUIDE: one task, as stages of steps, as a `GUIDE_TASK` record of the guides items dataset, its text in the record's body file. You write that file;
      a guides site copies it word for word as a GUIDE page, and the site's page unit draws its head from
      the block below (the title, the For line from `readers`, the outcome, the level and the minutes).
@@ -81,16 +107,6 @@
      Placeholders: {{TASK}} the task, named as the task · {{OUTCOME}} what you have at the end, in the
      reader's own terms · {{STAGE}} a stage, named for what is true when it ends · {{STEP}} a step, named
      for what you do. -->
-<!-- spn:doc
-{
-  "id": "{{ID}}",
-  "title": "{{TASK}}",
-  "lenses": [],
-  "status": "PLANNING",
-  "summary": "{{OUTCOME}}",
-  "keywords": []
-}
--->
 
 # {{TASK}}
 

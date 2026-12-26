@@ -1,5 +1,27 @@
 <!-- spn:doc
-{"id":"spn-apps-capabilities-tests","variant":"capability","title":"Tests in spn-apps","lenses":["QA","SERVER_DEV"],"status":"DONE","realizes":["apps-tests"],"description":"How this plugin proves itself — one tier, mirrored exactly on its own source, behind a runner that walks and judges on an exit code, and a harness that drives…","summary":"How this plugin proves itself — one tier, mirrored exactly on its own source, behind a runner that walks and judges on an exit code, and a harness that drives the real scripts against a throwaway tree without counting a single depth.","keywords":["tests","tier","mirror","runner","harness","discovery"]}
+{
+  "id": "spn-apps-capabilities-tests",
+  "title": "Tests in spn-apps",
+  "lenses": [
+    "QA",
+    "SERVER_DEV"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "apps-tests"
+  ],
+  "description": "How this plugin proves itself — one tier, mirrored exactly on its own source, behind a runner that walks and judges on an exit code, and a harness that drives…",
+  "summary": "How this plugin proves itself — one tier, mirrored exactly on its own source, behind a runner that walks and judges on an exit code, and a harness that drives the real scripts against a throwaway tree without counting a single depth.",
+  "keywords": [
+    "tests",
+    "tier",
+    "mirror",
+    "runner",
+    "harness",
+    "discovery"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Tests in spn-apps

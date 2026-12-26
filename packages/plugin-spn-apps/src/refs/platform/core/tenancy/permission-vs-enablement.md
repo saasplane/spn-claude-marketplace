@@ -1,21 +1,24 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-      "seen": "be4cbc22"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-      "section": "Enablement: what an organization's category is offered",
-      "seen": "f625f76d"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/06-service.md",
-      "section": "`@SPAuthorize` + the module `_AUTHZ` table",
-      "seen": "6f3d3f50"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
+        "seen": "be4cbc22"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
+        "section": "Enablement: what an organization's category is offered",
+        "seen": "f625f76d"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/06-service.md",
+        "section": "`@SPAuthorize` + the module `_AUTHZ` table",
+        "seen": "6f3d3f50"
+      }
+    ]
+  }
 }
 -->
 

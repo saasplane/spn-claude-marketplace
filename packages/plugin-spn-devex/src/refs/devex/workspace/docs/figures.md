@@ -1,24 +1,28 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
-      "section": "The figures — what sits inside a block, and the closed set of them",
-      "seen": "fb7f61b5"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
-      "section": "A rendered unit is written as a tree",
-      "seen": "82887bca"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
-      "section": "A render belongs on a surface sample page",
-      "seen": "851bcff8"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
+        "section": "The figures — what sits inside a block, and the closed set of them",
+        "seen": "fb7f61b5"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
+        "section": "A rendered unit is written as a tree",
+        "seen": "82887bca"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
+        "section": "A render belongs on a surface sample page",
+        "seen": "851bcff8"
+      }
+    ]
+  }
 }
 -->
+
 # Figures, in the spelling you actually write
 
 **Source of truth:** the foundation's `04-capabilities/01-devex/05-workspace/04-docs/07-figures.md` — *The figures — what sits inside a block, and the closed set of them* and *A rendered unit is written as a tree*. This file restates them for an agent that ships without the book beside it; where the two disagree, the book wins. The block a figure sits in is restated in the blocks ref beside this file.

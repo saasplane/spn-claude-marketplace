@@ -2,22 +2,25 @@
 name: design
 description: Design a page of a SaaS Plane app from the blocks of the design system. Use when the user asks to design, lay out or draw a page, a screen or a flow of pages, in words, in Figma, or as a mock with no Figma; also when the user brings a design of the page (a Figma link, an image, a PDF or slides, a sketch, a page of their product, or HTML), or points at a page to follow, which the given-design mode reads into the same tree (`steps/given-design.md`). It first names who the app is for and the flow the page is a step of, then picks the layout, writes down the facts of the data and of the person, chooses the app page kind or each section's site container kind, decides the containers, chooses the pattern for each task, and then the blocks, and states the page as a tree of named blocks with their props; with the Figma connector it draws that tree from the published libraries, and with none it draws the tree as a mock, a unit the design system builds drawn by the render and a unit, variant or page shape not built yet drawn as a skeleton marked planned, each page drawn once with its errors in place and its other states in words, with a flow file that orders the pages (step 8). Not for writing or reading a design language (the `language` skill), not for changing the design system's Figma library or setting Figma up (the `library` skill), not for reviewing the pages of a site or an app that exist (the `review` skill), not for deciding what a feature is (the `ideate` skill) and not for writing the code of a screen (the `implement` skill).
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "9fcbeb4a"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
-      "seen": "4a808267"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
+        "seen": "9fcbeb4a"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
+        "seen": "4a808267"
+      }
+    ]
+  }
 }
 -->
 

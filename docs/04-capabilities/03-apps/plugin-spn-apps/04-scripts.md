@@ -1,5 +1,27 @@
 <!-- spn:doc
-{"id":"spn-apps-capabilities-scripts","variant":"capability","title":"Scripts in spn-apps","lenses":["SERVER_DEV","QA"],"status":"DONE","realizes":["stack-checks"],"description":"Everything this plugin executes — the gate that resolves a write to the declared stack without naming one, the single process behind the wired entry, the…","summary":"Everything this plugin executes — the gate that resolves a write to the declared stack without naming one, the single process behind the wired entry, the shared reading and hashing both halves use, and the commands run by name over an apps repository's own registers.","keywords":["gate","subject","dispatcher","register","action","stamp"]}
+{
+  "id": "spn-apps-capabilities-scripts",
+  "title": "Scripts in spn-apps",
+  "lenses": [
+    "SERVER_DEV",
+    "QA"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "stack-checks"
+  ],
+  "description": "Everything this plugin executes — the gate that resolves a write to the declared stack without naming one, the single process behind the wired entry, the…",
+  "summary": "Everything this plugin executes — the gate that resolves a write to the declared stack without naming one, the single process behind the wired entry, the shared reading and hashing both halves use, and the commands run by name over an apps repository's own registers.",
+  "keywords": [
+    "gate",
+    "subject",
+    "dispatcher",
+    "register",
+    "action",
+    "stamp"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Scripts in spn-apps

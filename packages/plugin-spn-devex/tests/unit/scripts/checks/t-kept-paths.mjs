@@ -35,7 +35,7 @@ console.log("=== writes it refuses, each naming the corrected form");
   ok("a path wildcard written into settings is refused, naming agent-sync", kind(allow) === "deny" && allow.deny.includes("agent-sync"), JSON.stringify(allow));
   const bashAllow = checkKeptPaths(write(`${WS}/spn-x/.claude/settings.json`, '{"permissions":{"allow":["Bash(/opt/bin/*)"]}}'));
   ok("a Bash rule with a path wildcard is refused", kind(bashAllow) === "deny", JSON.stringify(bashAllow));
-  const kindRefused = checkKeptPaths(write(`${WS}/spn-foundation/docs/a.md`, "<!-- spn:generated tallies -->\nx\n<!-- /spn:generated -->"));
+  const kindRefused = checkKeptPaths(write(`${WS}/spn-foundation/docs/a.md`, "<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"tallies\",\"by\":\"the docs build\"} -->\nx\n<!-- /spn:region -->"));
   ok("a new generated block kind is refused, naming the developer's approval", kind(kindRefused) === "deny" && kindRefused.deny.includes("approval"), JSON.stringify(kindRefused));
 }
 
@@ -44,7 +44,7 @@ console.log("\n=== writes it lets through");
   ok("a write into an open workstream passes", kind(checkKeptPaths(write(`${WS}/.spndevex/workstreams/open/036-x/notes/N001/plan.md`))) === "silent");
   ok("the agent's memory folder under projects passes", kind(checkKeptPaths(write(`${HOME}/.claude/projects/-opt-work/memory/a.md`))) === "silent");
   ok("a settings edit without a path wildcard passes", kind(checkKeptPaths(edit(`${WS}/spn-x/.claude/settings.local.json`, '"Bash(git status:*)",'))) === "silent");
-  ok("a known generated block kind passes", kind(checkKeptPaths(write(`${WS}/a.md`, "<!-- spn:generated progress -->\nx\n<!-- /spn:generated -->"))) === "silent");
+  ok("a known generated block kind passes", kind(checkKeptPaths(write(`${WS}/a.md`, "<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"progress\",\"by\":\"the docs build\"} -->\nx\n<!-- /spn:region -->"))) === "silent");
   ok("an ordinary source file passes", kind(checkKeptPaths(write(`${WS}/spn-x/src/a.ts`))) === "silent");
   ok("a call that is not a write is not read", kind(checkKeptPaths({ tool_name: "Read", tool_input: { file_path: `${WS}/.spndevex/workstreams/closed/x.md` } })) === "silent");
   ok("an ordinary source path does not apply", applies(`${WS}/spn-x/src/a.ts`) === false);

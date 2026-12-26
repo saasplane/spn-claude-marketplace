@@ -1,21 +1,44 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/blog/author-template.md",
+        "section": null,
+        "seen": "202b80a7"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "BLOG_AUTHOR",
+      "BLOG_AUTHOR_INDEX"
+    ],
+    "head": null,
+    "rail": false,
+    "data": {
+      "file": "data/datasets/<blog items dataset>/records/blog-author.json",
+      "key": "authors",
+      "entry": "one author"
+    },
+    "sections": []
+  },
+  "page": {
+    "id": "template-blog-author",
+    "title": "Blog author",
+    "description": "The outline a blog author is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The sources of a site — content, data and artifacts · § The templates — the pages, and the two seat files behind them
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "BLOG_AUTHOR",
-    "BLOG_AUTHOR_INDEX"
-  ],
-  "head": null,
-  "rail": false,
-  "data": {
-    "file": "data/datasets/<blog items dataset>/records/blog-author.json",
-    "key": "authors",
-    "entry": "one author"
-  },
-  "sections": []
-} -->
 <!-- A BLOG AUTHOR: one entry of the author records of the blog items dataset, which a post names in its
      `authorCodes`. The site draws the byline, the author's card and the author's own page from it. It is a data
      entry and not a page, so the header lists no section.

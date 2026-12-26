@@ -1,3 +1,23 @@
+<!-- spn:plugin
+{
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/05-config/01-env.md",
+        "seen": "272cb455"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/10-configuration.md",
+        "seen": "7ad7c6b6"
+      }
+    ],
+    "decisions": [],
+    "files": null
+  }
+}
+-->
+
 # Step: env — where a key goes in an APPS · TS node
 
 **The stack's half of the docs step.** Closing the doc set is the same work in any language and is stated once, in the **spn-devex** plugin's `refs/devex/workspace/docs/doc-sets.md`. What a TypeScript repository's env files look like is not, and it is here.

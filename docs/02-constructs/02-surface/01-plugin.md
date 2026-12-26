@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "surface-plugin",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "The Plugin",
   "lenses": ["ARCHITECT", "UX"],
   "status": "PLANNING",

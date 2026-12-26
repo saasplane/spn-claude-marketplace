@@ -2,18 +2,21 @@
 name: review
 description: Ideate stage - read a product's shape back against the book before Build takes the approved pages. Use when the pages of a product are written and about to be approved, when someone asks whether a product is ready for Build, when a decision is about to enter its register, or when a design tree is about to enter the build.
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-product/09-ships/",
-      "seen": "32ddea38"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/01-product/09-ships/",
+        "seen": "32ddea38"
+      }
+    ]
+  }
 }
 -->
 

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "spn-claude-marketplace-purpose-vision",
-  "type": "purpose",
+  "type": "PURPOSE_VISION",
   "title": "Vision",
   "lenses": ["ARCHITECT"],
   "status": "DONE",

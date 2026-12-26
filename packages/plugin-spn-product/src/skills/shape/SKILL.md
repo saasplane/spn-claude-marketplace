@@ -2,18 +2,21 @@
 name: shape
 description: Ideate stage - write a product's purpose, people, domains, journeys, requirements and goals as pages, a product's own in its lead repository and the organization's and the map of its products in the org's workspace repository, one agreed page at a time. Use when a product or a new part of one is being decided, when a requirement needs a new domain or a moved boundary, when a requirement needs to become planned rows, when the domain map begins from an idea, a reference or a migration, or when the developer asks what the product is, who it serves or what its journeys are.
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-product/",
-      "seen": "be22aa4e"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/01-product/",
+        "seen": "be22aa4e"
+      }
+    ]
+  }
 }
 -->
 

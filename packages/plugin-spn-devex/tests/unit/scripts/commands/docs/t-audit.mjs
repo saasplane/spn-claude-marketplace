@@ -333,7 +333,7 @@ console.log("\n=== a chapter that TEACHES the metadata block does not thereby de
 // `face` rendered a tag line FOR THE EXAMPLE and wrote it into the file. That is exactly what
 // happened to a rules file carrying no block of its own.
 {
-  const teaches = "<!-- spn:restates\n{}\n-->\n\n# How A Block Is Written\n\n" +
+  const teaches = "<!-- spn:plugin\n{\"type\":\"REFERENCE\",\"restates\":{}}\n-->\n\n# How A Block Is Written\n\n" +
     "Every document opens with one:\n\n```markdown\n" +
     block({ id: "an-example", title: "Human Title", lenses: ["ARCHITECT"], status: "DONE", description: "s." }) +
     "\n# Human Title\n```\n";
@@ -407,11 +407,11 @@ console.log("\n=== a Governs cell names a folder that exists, and the audit says
     [`docs/${SEAT.capabilities}/README.md`]:
       doc({ id: "f", title: "Capabilities", lenses: ["ARCHITECT"], status: "DONE" }, "Lead.\n",
           "`For: Architect` · `Status: ✅ DONE`") +
-      "\n<!-- spn:generated contents — do not edit inside these markers; `docs.ts face` writes it -->\n" +
+      "\n<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"contents\",\"by\":\"docs.ts face\"} -->\n" +
       "| File | Governs | Carries | Status |\n| --- | --- | --- | --- |\n" +
       "| [app.md](app.md) | `src/app/` | The app layer. | ✅ |\n" +
       "| [ghost.md](ghost.md) | `src/01-core/01-server/ghost/` | A folder nobody has. | ✅ |\n" +
-      "<!-- /spn:generated -->\n",
+      "<!-- /spn:region -->\n",
     "src/app/index.ts": "export const a = 1;\n",
     // The Map's own links resolve, because a generated Map names files it walked. What is under test
     // is the Governs CELL, and a fixture whose links dangle would be reporting something else.
@@ -436,10 +436,10 @@ console.log("\n=== a Governs cell names a folder that exists, and the audit says
     [`docs/${SEAT.capabilities}/README.md`]:
       doc({ id: "f", title: "Capabilities", lenses: ["ARCHITECT"], status: "DONE" }, "Lead.\n",
           "`For: Architect` · `Status: ✅ DONE`") +
-      "\n<!-- spn:generated contents — do not edit inside these markers; `docs.ts face` writes it -->\n" +
+      "\n<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"contents\",\"by\":\"docs.ts face\"} -->\n" +
       "| File | Governs | Carries | Status |\n| --- | --- | --- | --- |\n" +
       "| [app.md](app.md) | `src/app/` | The app layer. | ✅ |\n" +
-      "<!-- /spn:generated -->\n",
+      "<!-- /spn:region -->\n",
     "src/app/index.ts": "export const a = 1;\n",
   });
   one("a Map whose every cell resolves reports nothing", run(root, ["audit", "check", "docs"]), lacks("SOFT map"));
@@ -451,10 +451,10 @@ console.log("\n=== a Governs cell names a folder that exists, and the audit says
     [`docs/${SEAT.capabilities}/README.md`]:
       doc({ id: "f", title: "Capabilities", lenses: ["ARCHITECT"], status: "DONE" }, "Lead.\n",
           "`For: Architect` · `Status: ✅ DONE`") +
-      "\n<!-- spn:generated contents — do not edit inside these markers; `docs.ts face` writes it -->\n" +
+      "\n<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"contents\",\"by\":\"docs.ts face\"} -->\n" +
       "| File | Governs | Carries | Status |\n| --- | --- | --- | --- |\n" +
       "| — | — | this layer carries no mirror yet | 🔮 |\n" +
-      "<!-- /spn:generated -->\n",
+      "<!-- /spn:region -->\n",
   });
   one("`this layer carries no mirror yet` is the right answer, not a finding",
     run(root, ["audit", "check", "docs"]), lacks("SOFT map"));
@@ -1072,7 +1072,7 @@ console.log("\n=== a surface map carries one table per ui/ folder, and a surface
 console.log("\n=== a generated column is read against its own heading (N37 step 7)");
 {
   const face = (region) => doc({ id: "c", title: "Core", lenses: ["ARCHITECT"] }, "Lead.\n\n" +
-    "<!-- spn:generated glossary — do not edit inside these markers; `docs.ts face` writes it -->\n" + region + "<!-- /spn:generated -->\n",
+    "<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"glossary\",\"by\":\"docs.ts face\"} -->\n" + region + "<!-- /spn:region -->\n",
     "`For: Architect`");
   const at = `docs/${SEAT.constructs}/01-core/README.md`;
   const mk = (region) => repo({ "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n", [at]: face(region) });

@@ -1,25 +1,28 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8bfe1687"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/README.md",
-      "seen": "0bda0028"
-    },
-    {
-      "path": "spn-foundation/docs/03-behaviors/README.md",
-      "seen": "bc38cdb1"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/01-surface-types.md",
-      "section": "Who an app is for",
-      "seen": "564d69aa"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "The consumer first, and the share of the way each lens carries",
+        "seen": "8bfe1687"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/README.md",
+        "seen": "0bda0028"
+      },
+      {
+        "path": "spn-foundation/docs/03-behaviors/README.md",
+        "seen": "bc38cdb1"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/01-surface-types.md",
+        "section": "Who an app is for",
+        "seen": "564d69aa"
+      }
+    ]
+  }
 }
 -->
 
@@ -28,7 +31,7 @@
 **Consumer first:** the persona in the behaviour row — the merchant, the member, the operator.
 **Persona:** a head of product with 10 years and more shipping B2B and B2B2C workflows, who sets what the product is for and leads Product, Design and Data; the product manager shares the lens and its craft. **Carries:** the SaaS Plane way 1 · 2 · 14 (`refs/devex/agent/way.md`).
 **Worn** while writing purpose and behaviour seats. **Convened** at the design gate, on a plan before its rows land. **Advises — never blocks.**
-**Source of truth:** the behaviour grammar (`03-behaviors/README.md` and the doc-sets reference), the four journeys, the glossary grammar (`02-constructs/README.md`), who an app is for (`04-capabilities/02-support/05-surface/03-standards-surface-catalogue/01-common/01-surface-types.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the behaviour grammar (`03-behaviors/README.md` and the doc-sets reference), the four journeys, the glossary grammar (`02-constructs/README.md`), who an app is for (`04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/01-surface-types.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 A product manager may never open the book: asks arrive loose, not as specs in platform words. This lens turns a loose ask into behaviours written in product terms. It speaks as the Product leader, who decides the areas of Product, Design and Data unless the workspace names someone else, and leaves direction and any choice that crosses functions to `STRATEGY`.
 

@@ -1,3 +1,22 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/constructs/design-language-reference-template.md",
+        "section": null,
+        "seen": "4aee90e1"
+      }
+    ]
+  },
+  "template": null,
+  "page": null
+}
+-->
+
 <!-- A REFERENCE READ, one for each site a design language learned from. It is kept beside the language's construct, and the construct's
      References table points at it. The read is of one site, on one day, at one viewport, and it never copies the site's words, pictures
      or branding. Each subsection is read into the same five parts and the same ids as the language, so an agent compares a site with

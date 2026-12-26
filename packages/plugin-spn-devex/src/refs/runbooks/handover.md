@@ -1,23 +1,68 @@
-<!-- spn:runbook
+<!-- spn:plugin
 {
   "id": "handover",
+  "type": "RUNBOOK",
   "title": "Write a handover",
   "stage": "window",
   "owner": "spn-devex",
   "version": 1,
-  "triggers": ["the developer says yes to a new window", "the window must stop and its rows stand", "a plugin reload ends the window"],
-  "steps": [
-    { "id": "stop-work", "do": "Stop starting work: a handover ends the window's work", "command": null, "rule": "RULE.DEVEX.WORKSPACE.393" },
-    { "id": "run-once", "do": "Run the command once and read what it printed", "command": "spn-devex workstream handover", "rule": "RULE.DEVEX.WORKSPACE.473" },
-    { "id": "live-now", "do": "Set `live now:` from the helpers actually running, not from the go's plan", "command": null, "rule": "RULE.DEVEX.WORKSPACE.473" },
-    { "id": "lines", "do": "Add only the lines the data cannot say, in the nine labels' order and one column", "command": null, "rule": "RULE.DEVEX.WORKSPACE.444" },
-    { "id": "one-block", "do": "Give the block once, in the reply, in a fence, with the closing paragraph", "command": null, "rule": "RULE.DEVEX.AGENT.175" }
+  "triggers": [
+    "the developer says yes to a new window",
+    "the window must stop and its rows stand",
+    "a plugin reload ends the window"
   ],
-  "doneWhen": { "check": "handover", "artifact": "the reply's fenced block and its nine labels" },
+  "steps": [
+    {
+      "id": "stop-work",
+      "do": "Stop starting work: a handover ends the window's work",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.393"
+    },
+    {
+      "id": "run-once",
+      "do": "Run the command once and read what it printed",
+      "command": "spn-devex workstream handover",
+      "rule": "RULE.DEVEX.WORKSPACE.473"
+    },
+    {
+      "id": "live-now",
+      "do": "Set `live now:` from the helpers actually running, not from the go's plan",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.473"
+    },
+    {
+      "id": "lines",
+      "do": "Add only the lines the data cannot say, in the nine labels' order and one column",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.444"
+    },
+    {
+      "id": "one-block",
+      "do": "Give the block once, in the reply, in a fence, with the closing paragraph",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.175"
+    }
+  ],
+  "doneWhen": {
+    "check": "handover",
+    "artifact": "the reply's fenced block and its nine labels"
+  },
   "blocking": true,
-  "trust": false
+  "trust": false,
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/handover.md",
+        "section": null,
+        "seen": "3e8cee6d"
+      }
+    ]
+  }
 }
 -->
+
 # Write a handover
 
 `Runbook: window · spn-devex · v1`

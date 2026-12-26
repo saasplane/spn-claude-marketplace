@@ -4,7 +4,7 @@
 //
 // The book's construct template marks each figure this command owns as `{{Filled by `spn-surface language write`…}}` under a `###` or a
 // `####` heading. The data is the construct's own fenced `json` block whose top key is `language`, under `### The language as data`.
-// A placeholder is found by the nearest `<!-- spn:part <part>.<subsection> … -->` marker above it, and the id names a list of rows in the
+// A placeholder is found by the nearest `<!-- spn:region {"type":"TEMPLATE_PART","part":"<part>.<subsection>"…} -->` marker above it, and the id names a list of rows in the
 // block (`media-style.drawing-style` is `language.mediaStyle.drawingStyle`). A heading with no marker above its placeholder falls back to
 // its words (`Drawing style` is `language.drawingStyle`). The rows become one table between `<!-- spn:filled <key> -->` markers, its columns
 // the keys of the first row. A later run fills the same markers again. Nothing outside a placeholder or a marked block is read or changed,
@@ -39,7 +39,7 @@ export function run(args: string[]): number {
     return `<!-- spn:filled ${found.key} -->\n${lead}${tableOf(found.rows)}\n<!-- /spn:filled -->`;
   };
   // THE PLACEHOLDERS FIRST, each under the `###` or `####` heading that holds it, then the blocks an earlier run marked.
-  // The nearest `spn:part` marker under a heading names its id; with none, the heading's words do.
+  // The nearest TEMPLATE_PART `spn:region` marker under a heading names its id; with none, the heading's words do.
   let current = "";
   let byWords = "";
   const lines = source.split("\n").map((line) => {

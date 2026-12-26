@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/README.md",
-      "seen": "0eb31cdd"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/02-contract.md",
-      "seen": "8927e1bd"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/README.md",
+        "seen": "0eb31cdd"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/02-contract.md",
+        "seen": "8927e1bd"
+      }
+    ]
+  }
 }
 -->
+
 # The TypeScript stack — the reference realization
 
 **Source of truth:** the foundation's `10-providers/ts/README.md` and the stack contract in `10-providers/02-contract.md`. Read this as the restatement; those chapters govern.

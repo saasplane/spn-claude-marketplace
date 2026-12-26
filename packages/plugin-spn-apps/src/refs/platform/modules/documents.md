@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/04-documents.md",
-      "seen": "e24a76ca"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/04-documents/",
-      "seen": "5dc4d67c"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/04-documents.md",
+        "seen": "e24a76ca"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/04-documents/",
+        "seen": "5dc4d67c"
+      }
+    ]
+  }
 }
 -->
+
 # Documents — a key is derived, and its first segment is the access class
 
 **Source of truth:** the foundation's `02-constructs/03-platform/02-modules/04-documents.md` and its capability chapters. Read this as the restatement; the book governs.

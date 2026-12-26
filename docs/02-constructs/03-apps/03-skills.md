@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "stack-skills",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Skills",
   "lenses": ["SERVER_DEV", "WEB_DEV"],
   "status": "PLANNING",

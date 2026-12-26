@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "checks",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Scripts",
   "lenses": ["SERVER_DEV", "ARCHITECT"],
   "status": "IMPLEMENTING",

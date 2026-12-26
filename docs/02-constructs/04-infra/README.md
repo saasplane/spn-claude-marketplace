@@ -15,7 +15,7 @@ The model for the estate world, whatever cloud sits behind it. One file per cons
 
 The estate domain is the smallest of the four domains, and the boundary is what holds it together: nothing here changes a cloud. The guard refuses, the cards explain, and each skill names the tool's command that does the work through the tool's own doors.
 
-<!-- spn:generated constructs — do not edit inside these markers; `docs.ts face` writes it -->
+<!-- spn:region {"type":"GENERATED","kind":"constructs","by":"docs.ts face"} -->
 
 | Construct | What it is |
 | --- | --- |
@@ -26,4 +26,4 @@ The estate domain is the smallest of the four domains, and the boundary is what 
 | [Refs](05-refs.md) | This domain's own words, explained for a reader who has never opened the book. |
 | [Providers](06-providers.md) | One folder per cloud, holding only what changes between them. |
 | [Tests](07-tests.md) | How this plugin proves the rules it refuses a bad file on. |
-<!-- /spn:generated -->
+<!-- /spn:region -->

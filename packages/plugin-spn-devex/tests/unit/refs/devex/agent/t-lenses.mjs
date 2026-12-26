@@ -44,8 +44,8 @@ const check = (label, ok, detail = "") => {
   );
 };
 
-/** A file's text with its `spn:restates` block taken off: the part a reader loads. */
-const body = (text) => text.replace(/<!--\s*spn:restates[\s\S]*?-->\s*/, "");
+/** A file's text with its `spn:plugin` head taken off: the part a reader loads. */
+const body = (text) => text.replace(/<!--\s*spn:plugin[\s\S]*?-->\s*/, "");
 /** `SERVER_DEV` is `server-dev.md`. */
 const fileOf = (lens) => `${lens.toLowerCase().replace(/_/g, "-")}.md`;
 

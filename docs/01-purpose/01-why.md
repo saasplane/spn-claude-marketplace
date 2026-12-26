@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "spn-claude-marketplace-purpose-why",
-  "type": "purpose",
+  "type": "PURPOSE_WHY",
   "title": "Why",
   "lenses": ["ARCHITECT"],
   "status": "DONE",

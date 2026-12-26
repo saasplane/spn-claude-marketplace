@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "estate-providers",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Providers",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",

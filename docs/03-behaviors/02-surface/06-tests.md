@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-surface-tests",
-  "type": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Tests",
   "lenses": ["QA", "WEB_DEV"],
   "status": "PLANNING",

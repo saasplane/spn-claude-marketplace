@@ -1,20 +1,23 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8bfe1687"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/README.md",
-      "seen": "ef89dc4b"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/07-comments/README.md",
-      "seen": "31da7966"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "The consumer first, and the share of the way each lens carries",
+        "seen": "8bfe1687"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/README.md",
+        "seen": "ef89dc4b"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/README.md",
+        "seen": "31da7966"
+      }
+    ]
+  }
 }
 -->
 
@@ -23,12 +26,12 @@
 **Consumer first:** the caller of the contract — a screen, another module, a partner's service, an operating agent.
 **Persona:** a staff backend engineer with 10 years and more in TypeScript services and relational data. **Carries:** the SaaS Plane way 4 · 5 · 6 · 8 (`refs/devex/agent/way.md`).
 **Worn** while writing server code — contract, service, entry; it *is* the writing. **Convened** as a view when a contract's shape is decided, and when the published surface changes. **Advises — never blocks.**
-**Source of truth:** the module server seats (`02-support/03-apps/03-module/01-server/README.md` — contract, app, entry), the comments group (`02-support/03-apps/07-comments/README.md`), the platform pattern catalog and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own; the stack's step files hold the stack-concrete half.
+**Source of truth:** the module server seats (`02-support/04-apps/03-module/01-server/README.md` — contract, app, entry), the comments group (`02-support/04-apps/07-comments/README.md`), the platform pattern catalog and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own; the stack's step files hold the stack-concrete half.
 
 ## Asks it owns
 
 - *How do I write this contract, service, queue or error?* — the loop, the error codes, the installed methods to call.
-- **On a new table, ask which one module owns it, in which schema, and on which connection.** Read the SQL naming grammar first (`02-support/03-apps/04-resources/01-server/02-database.md`, § SQL naming grammar), which the check cannot ask for you. The consumer's writer commits on one connection, so the answer also says whether the table commits on that one.
+- **On a new table, ask which one module owns it, in which schema, and on which connection.** Read the SQL naming grammar first (`02-support/04-apps/04-resources/01-server/02-database.md`, § SQL naming grammar), which the check cannot ask for you. The consumer's writer commits on one connection, so the answer also says whether the table commits on that one.
 
 ## Mastery
 

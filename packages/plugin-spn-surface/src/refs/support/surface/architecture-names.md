@@ -1,21 +1,24 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/05-surface/05-standards-names.md",
-      "seen": "28f67546"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/05-standards-names/",
-      "seen": "70ffb5c7"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/03-surface/01-standards/05-names.md",
+        "seen": "28f67546"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/05-names/",
+        "seen": "70ffb5c7"
+      }
+    ]
+  }
 }
 -->
 
 # Names — One Name for a Block, a Prop and a Value
 
-Source of truth: the foundation's Names construct (`docs/02-constructs/02-support/05-surface/05-standards-names.md`) and its capability chapters (`docs/04-capabilities/02-support/05-surface/05-standards-names/`). Names is the fifth of sixteen Surface constructs, and the last of the Standards group — what every surface owes, and the catalogue of what can exist.
+Source of truth: the foundation's Names construct (`docs/02-constructs/02-support/03-surface/01-standards/05-names.md`) and its capability chapters (`docs/04-capabilities/02-support/03-surface/01-standards/05-names/`). Names is the fifth of sixteen Surface constructs, and the last of the Standards group — what every surface owes, and the catalogue of what can exist.
 
 > **Built.** `@saasplane/support-web-ds-ts` carries the names `DSFeatureGridSectionContainer`, `DSDataTablePanelContainer`, `IDSGrid`, `IDSBoxLook`, `SPSurfaceBoxPartType` and the props `look`, `section`, `panel`, `heading` and `grid` from support 5.22.0, and the library is owed.
 

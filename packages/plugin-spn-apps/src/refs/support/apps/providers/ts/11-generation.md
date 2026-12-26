@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/11-generation.md",
-      "seen": "e33f72b4"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/11-generation.md",
+        "seen": "e33f72b4"
+      }
+    ]
+  }
 }
 -->
+
 # Generation — what is generated, and which command regenerates it
 
 **Source of truth:** the foundation's `10-providers/ts/11-generation.md`. Read this as the restatement; that chapter governs.

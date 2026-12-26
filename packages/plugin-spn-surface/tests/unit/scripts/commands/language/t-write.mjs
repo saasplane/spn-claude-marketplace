@@ -54,7 +54,7 @@ ok("[MKT.SCRIPTS.615] a construct with no language block is refused naming it an
 
 console.log("\n=== language write — a placeholder found by its part id, a template it does not read, the default construct");
 const BYID = { mediaStyle: { drawingStyle: [{ element: "Tile", style: "radius 10" }] }, drawingStyle: [{ element: "Wire", style: "by words" }] };
-const idText = (language) => ["# Design Language", "", ...block(language), "#### Drawing style", "<!-- spn:part media-style.drawing-style status=SET applies=SITE samples=none -->", "", "{{Filled by `spn-surface language write`.}}", ""].join("\n");
+const idText = (language) => ["# Design Language", "", ...block(language), "#### Drawing style", "<!-- spn:region {\"type\":\"TEMPLATE_PART\",\"part\":\"media-style.drawing-style\",\"status\":\"SET\",\"applies\":\"SITE\",\"samples\":\"none\"} -->", "", "{{Filled by `spn-surface language write`.}}", ""].join("\n");
 writeFileSync(construct, idText({ template: 2, ...BYID }));
 const byId = run(dir, "--construct", construct);
 const idAfter = readFileSync(construct, "utf8");

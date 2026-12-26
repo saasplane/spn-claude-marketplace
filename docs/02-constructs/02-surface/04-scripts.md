@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "surface-scripts",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Scripts",
   "lenses": ["WEB_DEV", "ARCHITECT"],
   "status": "PLANNING",

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "plugin-set",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "The Plugin",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",

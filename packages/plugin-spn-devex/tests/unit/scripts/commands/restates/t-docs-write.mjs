@@ -51,10 +51,10 @@ console.log("=== known-bad first — a citation that cannot resolve is left as f
 {
   const refPath = join(workspace, "bad.md");
   writeFileSync(refPath,
-    '<!-- spn:restates\n{\n  "docs": [\n' +
+    '<!-- spn:plugin\n{"type":"REFERENCE","restates":{\n  "docs": [\n' +
     `    { "path": "spn-foundation/docs/${SEAT.constructs}/ghost.md", "seen": "deadbeef" },\n` +
     `    { "path": "spn-foundation/docs/${SEAT.constructs}/thing.md", "section": "No Such Heading", "seen": "deadbeef" }\n` +
-    "  ]\n}\n-->\n\n# a ref\n");
+    "  ]\n}}\n-->\n\n# a ref\n");
   const before = readFileSync(refPath, "utf8");
   const result = write(refPath);
   one("the writer does not crash on an unresolved citation", result.code, 0);
@@ -69,9 +69,9 @@ console.log("\n=== a section citation is hashed by its own section, never the wh
   const refPath = join(workspace, "section.md");
   const sectionHash = seenHash(sectionText(chapterBody, "First section"));
   writeFileSync(refPath,
-    '<!-- spn:restates\n{\n  "docs": [\n' +
+    '<!-- spn:plugin\n{"type":"REFERENCE","restates":{\n  "docs": [\n' +
     `    { "path": "spn-foundation/docs/${SEAT.constructs}/thing.md", "section": "First section", "seen": "${sectionHash}" }\n` +
-    "  ]\n}\n-->\n\n# a ref\n\nProse untouched by the writer.\n");
+    "  ]\n}}\n-->\n\n# a ref\n\nProse untouched by the writer.\n");
 
   // KNOWN-BAD FIRST: editing the OTHER section leaves this citation's stamp current — if the hash
   // covered the whole file, this edit would drift it, and the writer would wrongly restamp.
@@ -106,9 +106,9 @@ console.log("\n=== the writer touches only the ref named on the command line, ne
   const refA = join(workspace, "citer-a.md");
   const refB = join(workspace, "citer-b.md");
   const body = (marker) =>
-    '<!-- spn:restates\n{\n  "docs": [\n' +
+    '<!-- spn:plugin\n{"type":"REFERENCE","restates":{\n  "docs": [\n' +
     `    { "path": "spn-foundation/docs/${SEAT.constructs}/thing.md", "seen": "deadbeef" }\n` +
-    `  ]\n}\n-->\n\n# ${marker}\n`;
+    `  ]\n}}\n-->\n\n# ${marker}\n`;
   writeFileSync(refA, body("citer A"));
   writeFileSync(refB, body("citer B"));
   const beforeB = readFileSync(refB, "utf8");
@@ -127,9 +127,9 @@ console.log("\n=== a folder citation restamps by its tree hash, exactly as `chec
   writeFileSync(join(folder, "two.md"), "two\n");
   const refPath = join(workspace, "folder.md");
   writeFileSync(refPath,
-    '<!-- spn:restates\n{\n  "docs": [\n' +
+    '<!-- spn:plugin\n{"type":"REFERENCE","restates":{\n  "docs": [\n' +
     `    { "path": "spn-foundation/docs/${SEAT.capabilities}/01-devex/${TEMPLATES}", "seen": "deadbeef" }\n` +
-    "  ]\n}\n-->\n\n# a ref\n");
+    "  ]\n}}\n-->\n\n# a ref\n");
   const result = write(refPath);
   one("a folder citation restamps", result.out, (g) => /1 doc\(s\) restamped/.test(g));
   const [block] = parse(refPath);
@@ -140,7 +140,7 @@ console.log("\n=== a folder citation restamps by its tree hash, exactly as `chec
 console.log("\n=== a ref beside no book is refused with exit 1, and its bytes stay");
 {
   const refPath = join(BASE, "outside.md");
-  const body = '<!-- spn:restates\n{\n  "docs": [\n    { "path": "spn-foundation/docs/ghost.md", "seen": "deadbeef" }\n  ]\n}\n-->\n\n# a ref\n';
+  const body = '<!-- spn:plugin\n{"type":"REFERENCE","restates":{\n  "docs": [\n    { "path": "spn-foundation/docs/ghost.md", "seen": "deadbeef" }\n  ]\n}}\n-->\n\n# a ref\n';
   writeFileSync(refPath, body);
   const result = write(refPath);
   one("[MKT.SCRIPTS.208] a ref with no book above it is refused by name, with exit 1 and never 2", [result.code, result.out.includes("holds an spn-foundation with a decisions register")], (g) => g.join() === "1,true");

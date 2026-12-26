@@ -2,38 +2,41 @@
 name: ideate
 description: Decide what a node IS, and design a requirement inside that shape - its boundary, its domains, its surfaces, its architecture, captured in the repo's CONCEPT.md at the repository root (a concept belongs to a repo root, never to a node). Use when starting a platform, repo, module, app or package; when someone wants to conceptualize or think something through before building; or when a requirement turns out to need a new domain, a moved boundary, or a split module; or when a node's docs have moved ahead of its concept and someone asks for the concept to be brought up to date. Interactive by design - it works one agreed block at a time and never drafts a whole concept in one pass. Stack-agnostic.
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "9fcbeb4a"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
-      "section": "The challenge round",
-      "seen": "66dd6f81"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "section": "The masthead, and the opening",
-      "seen": "f78e60b7"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
-      "section": "The outline is fixed for an argument and borrowed for an explanation",
-      "seen": "2c6b68b6"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "section": "A page is written in two passes",
-      "seen": "74415945"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
+        "seen": "9fcbeb4a"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+        "section": "The challenge round",
+        "seen": "66dd6f81"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "The masthead, and the opening",
+        "seen": "f78e60b7"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
+        "section": "The outline is fixed for an argument and borrowed for an explanation",
+        "seen": "2c6b68b6"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "A page is written in two passes",
+        "seen": "74415945"
+      }
+    ]
+  }
 }
 -->
 

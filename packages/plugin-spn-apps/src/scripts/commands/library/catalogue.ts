@@ -28,6 +28,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Action, REQUIRED, onePath, readWords, scopeOf } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { REGION_CLOSE, generatedOpen } from "../../../../../plugin-support-lib/src/lib/tags.ts";
 import { seenHash } from "../../lib/stamp.ts";
 import { capabilitiesDir, docsOf, slashes } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 
@@ -91,8 +92,8 @@ function render(found: Library[], bookSeen: string): string {
   // the book's rule alone, and never this script: a ref in the marketplace citing a script in the
   // marketplace has no distance to measure, because both move in the same commit. The marker under
   // the block names the command that writes the table.
-  let out = `<!-- spn:restates\n{\n  "docs": [\n    { "path": "${BOOK_RULE}", "seen": "${bookSeen}" }\n  ]\n}\n-->\n`;
-  out += `<!-- spn:generated libraries — do not edit inside these markers; \`spn-apps library catalogue write\` writes it -->\n`;
+  let out = `<!-- spn:plugin\n${JSON.stringify({ type: "REFERENCE", restates: { docs: [{ path: BOOK_RULE, seen: bookSeen }] } }, null, 2)}\n-->\n`;
+  out += `${generatedOpen("libraries", "spn-apps library catalogue write")}\n`;
   out += `# Libraries — the published packages a node may depend on\n\n`;
   out += `**Source of truth:** the foundation's \`10-providers/ts/14-libraries.md\`. **That chapter states the rule and this ref carries the list**, which is the one entry where the book and this folder answer the same question differently. How a package travels in this stack — the scopes, the registry each one publishes to, and why a consumer pins an exact version rather than a range — is the book's. Which packages exist is nobody's to write by hand, because the set moves at every release.\n\n`;
   out += `**This table is generated from the support repository's own manifests**, and it moves every release. **${found.length} package(s) are published.**\n\n`;
@@ -101,7 +102,7 @@ function render(found: Library[], bookSeen: string): string {
   for (const library of found) out += `| \`${library.name}\` | \`${library.version}\` | ${library.description} |\n`;
   out += `\n**Depend on a published name, never on a path into a sibling checkout.** A path resolves only for somebody holding both repositories, and a partner holds one.\n`;
   out += `\n## The shared contract types are searched before a field is written\n\n**\`support-contract-ts\` holds the contract types every module shares, in \`src/contract/states/global\` (14 files: address, currency, country, language, date, number, reach and others), and the folder is searched before a field is written.** A field of the same meaning as one of them takes its type, as the module chapter's section *Fields: how a state names and types them* (\`module/README.md\`) rules, and a second type for an address or a currency is not made.\n`;
-  out += `\n<!-- /spn:generated -->\n`;
+  out += `\n${REGION_CLOSE}\n`;
   return out;
 }
 

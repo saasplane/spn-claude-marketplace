@@ -34,7 +34,7 @@ writeFileSync(registerFile,
 console.log("=== a bare-string decisions entry is refused, known-bad first");
 {
   const refPath = join(BASE, "bare.md");
-  writeFileSync(refPath, '<!-- spn:restates\n{\n  "decisions": ["DEC.SUPPORT.APPS.086"]\n}\n-->\n\n# a ref\n');
+  writeFileSync(refPath, '<!-- spn:plugin\n{"type":"REFERENCE","restates":{\n  "decisions": ["DEC.SUPPORT.APPS.086"]\n}}\n-->\n\n# a ref\n');
   const [block, broken] = parse(refPath);
   one("a bare id in the decisions list is refused, not silently accepted", block, null);
   one("and the refusal names the shape it wants", broken, (g) => /object/.test(g) && /repo/.test(g) && /row/.test(g));
@@ -75,7 +75,7 @@ console.log("\n=== check() — the four decisions findings, known-bad first");
   const currentSeen = rowHash(registerFile, "DEC.SUPPORT.APPS.086");
 
   const findingsFor = (decisions) => {
-    writeFileSync(refPath, `<!-- spn:restates\n${JSON.stringify({ decisions })}\n-->\n\n# a ref\n`);
+    writeFileSync(refPath, `<!-- spn:plugin\n{"type":"REFERENCE","restates":${JSON.stringify({ decisions })}}\n-->\n\n# a ref\n`);
     const [block] = parse(refPath);
     return check(refPath, workspace, block, ["decisions"]);
   };
@@ -121,7 +121,7 @@ console.log("\n=== undeclared() — a row named in prose the block's object cita
 {
   const refPath = join(BASE, "prose.md");
   writeFileSync(refPath,
-    '<!-- spn:restates\n{\n  "decisions": [\n    { "repo": "spn-foundation", "row": "DEC.SUPPORT.APPS.086", "seen": "x" }\n  ]\n}\n-->\n\n' +
+    '<!-- spn:plugin\n{"type":"REFERENCE","restates":{\n  "decisions": [\n    { "repo": "spn-foundation", "row": "DEC.SUPPORT.APPS.086", "seen": "x" }\n  ]\n}}\n-->\n\n' +
     "# a ref\n\nSource of truth: DEC.SUPPORT.APPS.086 and DEC.SUPPORT.APPS.087.\n");
   const [block] = parse(refPath);
   const missing = undeclared(refPath, block);
@@ -138,7 +138,7 @@ console.log("\n=== restates decisions write — restamps after the developer's r
   const reg = registerPath(devexRoot, "spn-foundation");
   writeFileSync(reg, `# Decisions\n\n${ROW_LINE}\n`);
   const refPath2 = join(devexRoot, "ref.md");
-  const staleBody = '<!-- spn:restates\n{\n  "decisions": [\n    {\n      "repo": "spn-foundation",\n      "row": "DEC.SUPPORT.APPS.086",\n      "seen": "deadbeef"\n    }\n  ]\n}\n-->\n\n# a ref\n\nProse untouched by the writer.\n';
+  const staleBody = '<!-- spn:plugin\n{"type":"REFERENCE","restates":{\n  "decisions": [\n    {\n      "repo": "spn-foundation",\n      "row": "DEC.SUPPORT.APPS.086",\n      "seen": "deadbeef"\n    }\n  ]\n}}\n-->\n\n# a ref\n\nProse untouched by the writer.\n';
   writeFileSync(refPath2, staleBody);
   const TOOL = join(import.meta.dirname, "..", "..", "..", "..", "src", "scripts", "cli.ts");
   const out = execFileSync("node", [TOOL, "restates", "decisions", "write", refPath2], { encoding: "utf8", stdio: "pipe", env: { ...process.env, SPN_TELEMETRY: "off" } });

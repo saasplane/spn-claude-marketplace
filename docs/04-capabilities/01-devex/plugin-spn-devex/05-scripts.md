@@ -1,5 +1,27 @@
 <!-- spn:doc
-{"id":"spn-devex-capabilities-checks","variant":"capability","title":"Scripts in spn-devex","lenses":["SERVER_DEV","ARCHITECT"],"status":"DONE","realizes":["checks"],"description":"The stack-agnostic checks the dispatcher composes, the tools reached by their own path, and the library both read — including the renderer, the drawer and the…","summary":"The stack-agnostic checks the dispatcher composes, the tools reached by their own path, and the library both read — including the renderer, the drawer and the figure checker that produce every page in the workspace.","keywords":["script","check","tool","audit","drift","render"]}
+{
+  "id": "spn-devex-capabilities-checks",
+  "title": "Scripts in spn-devex",
+  "lenses": [
+    "SERVER_DEV",
+    "ARCHITECT"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "checks"
+  ],
+  "description": "The stack-agnostic checks the dispatcher composes, the tools reached by their own path, and the library both read — including the renderer, the drawer and the…",
+  "summary": "The stack-agnostic checks the dispatcher composes, the tools reached by their own path, and the library both read — including the renderer, the drawer and the figure checker that produce every page in the workspace.",
+  "keywords": [
+    "script",
+    "check",
+    "tool",
+    "audit",
+    "drift",
+    "render"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Scripts in spn-devex

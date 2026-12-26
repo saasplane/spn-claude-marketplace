@@ -2,43 +2,46 @@
 name: report
 description: Write one of the four reports on a repository — progress (how far it has got: how much is written, built and proved), setup (is it set up the way the standard says), code (where the source departs from the stack's standards) or docs (where the documents depart from the docs standards) — as records of the insights dataset, which the workspace's Insights site draws as a data page (the agent writes data and the optional note, never a page, and never a number, a unit or a band); the fifth report type, the Test run page, shows one run from the run's own files and has no page file. Use when the user asks where a repository stands, how finished it is, what is proved or unproved, whether it is set up right, or what breaks the standards. Never run unasked, and never publish the page unless asked. Stack-agnostic; the domain plugin supplies the commands a code or setup report runs.
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-      "seen": "2532f0f4"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "section": "The masthead, and the opening",
-      "seen": "f78e60b7"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "section": "Reports and templates",
-      "seen": "90c004f9"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "section": "The header — two lines, six fields, produced from the block",
-      "seen": "c680717f"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "section": "Nothing is published unless the developer asks",
-      "seen": "ca82b47a"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "section": "A page is written in two passes",
-      "seen": "74415945"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
+        "seen": "2532f0f4"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "The masthead, and the opening",
+        "seen": "f78e60b7"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "Reports and templates",
+        "seen": "90c004f9"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "The header — two lines, six fields, produced from the block",
+        "seen": "c680717f"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "Nothing is published unless the developer asks",
+        "seen": "ca82b47a"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "A page is written in two passes",
+        "seen": "74415945"
+      }
+    ]
+  }
 }
 -->
 

@@ -1,5 +1,21 @@
 <!-- spn:doc
-{"id":"spn-surface-capabilities","variant":"capability","title":"Capabilities — spn-surface","lenses":["UX","WEB_DEV"],"status":"PLANNING","description":"The six constructs of the Surface domain plugin, one chapter each: the plugin, its one hook, its design skill, its scripts, its refs and its tests.","keywords":["spn-surface","capabilities","hooks","skills","refs"]}
+{
+  "id": "spn-surface-capabilities",
+  "title": "Capabilities — spn-surface",
+  "lenses": [
+    "UX",
+    "WEB_DEV"
+  ],
+  "status": "PLANNING",
+  "description": "The six constructs of the Surface domain plugin, one chapter each: the plugin, its one hook, its design skill, its scripts, its refs and its tests.",
+  "keywords": [
+    "spn-surface",
+    "capabilities",
+    "hooks",
+    "skills",
+    "refs"
+  ]
+}
 -->
 
 # Capabilities — spn-surface
@@ -29,7 +45,7 @@ Source folders, one per chapter:
 
 This plugin ships no `agents/` and no `providers/`, and the absence is the statement.
 
-<!-- spn:generated contents — do not edit inside these markers; `docs.ts face` writes it -->
+<!-- spn:region {"type":"GENERATED","kind":"contents","by":"docs.ts face"} -->
 | Chapter | Realizes | Carries | Status |
 | --- | --- | --- | --- |
 | [01-plugin.md](01-plugin.md) | `surface-plugin` | How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder,… | 🔮 |
@@ -38,4 +54,4 @@ This plugin ships no `agents/` and no `providers/`, and the absence is the state
 | [04-scripts.md](04-scripts.md) | `surface-scripts` | Everything this plugin executes — the process behind the wired entry, the connector check, the Surface check, the command line that scans Surface code, and… | 🔮 |
 | [05-refs.md](05-refs.md) | `surface-refs` | What this plugin carries from the foundation book — the Surface standards, patterns, architecture and delivery, and the two folders of specs a page starts from. | 🔮 |
 | [06-tests.md](06-tests.md) | `surface-tests` | How this plugin proves itself — one tier, mirrored on its own source, behind a runner that walks and judges on an exit code. | 🔮 |
-<!-- /spn:generated -->
+<!-- /spn:region -->

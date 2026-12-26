@@ -1,20 +1,23 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8bfe1687"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/01-data.md",
-      "seen": "e59727c4"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/07-operate.md",
-      "seen": "5eaff8f6"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "The consumer first, and the share of the way each lens carries",
+        "seen": "8bfe1687"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/01-data.md",
+        "seen": "e59727c4"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/07-operate.md",
+        "seen": "5eaff8f6"
+      }
+    ]
+  }
 }
 -->
 
@@ -28,7 +31,7 @@
 ## Asks it owns
 
 - *What should we measure, and which events does this emit?* — the events, the metric the feature is judged by, the report a tenant needs.
-- **On a new table, ask which one module owns it, in which schema, and on which connection.** Read the SQL naming grammar first (`02-support/03-apps/04-resources/01-server/02-database.md`, § SQL naming grammar), which the check cannot ask for you. The consumer's writer commits on one connection, so the answer also says whether the table commits on that one.
+- **On a new table, ask which one module owns it, in which schema, and on which connection.** Read the SQL naming grammar first (`02-support/04-apps/04-resources/01-server/02-database.md`, § SQL naming grammar), which the check cannot ask for you. The consumer's writer commits on one connection, so the answer also says whether the table commits on that one.
 
 ## Mastery
 

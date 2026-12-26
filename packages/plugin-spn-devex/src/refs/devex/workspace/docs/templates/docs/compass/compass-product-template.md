@@ -1,57 +1,71 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/compass/compass-product-template.md",
+        "section": null,
+        "seen": "2b18c59b"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "DOCS_SEAT_COMPASS"
+    ],
+    "head": "TOPIC",
+    "rail": false,
+    "sections": [
+      {
+        "heading": "Delivery",
+        "required": true,
+        "note": "Above the environment switch: it does not change by environment. Short link lists side by side, in `::::columns{count=2}`: the repositories and their actions, then the releases and the packages."
+      },
+      {
+        "heading": "Apps",
+        "required": false,
+        "note": "Inside each environment's tab. Doors, `:::items{view=grid}`: the app's title as the link, one line saying who it is for, its full address as the third line. Local tabs list an app's sample accounts under it; a Live tab shows no sign-in."
+      },
+      {
+        "heading": "Artifacts",
+        "required": false,
+        "note": "Inside each tab. One full-width table of the product's sites and datasets: name, kind, address."
+      },
+      {
+        "heading": "Resources",
+        "required": false,
+        "note": "Inside each tab. One full-width table, a row for each store the estate stands for the product, secret and parameter stores included: its endpoint and its console link. A secret or parameter store carries its console only, never a name, a value or a count."
+      },
+      {
+        "heading": "Observability",
+        "required": false,
+        "note": "Inside each tab. A short list of links: the dashboards on a cloud tab, the inbox where sign-up codes land on Local."
+      },
+      {
+        "heading": "Start",
+        "required": false,
+        "note": "Inside the Local tab only. One callout: to bring it up, ask the agent."
+      }
+    ]
+  },
+  "page": {
+    "id": "{{product-code}}-compass",
+    "type": "WORKSPACE_COMPASS",
+    "product": "{{the product's code, as the workspace's products file writes it}}",
+    "title": "{{Product}} Compass",
+    "description": "{{One plain sentence of at most 160 characters: where every address of the product is.}}"
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Compass — where every address of an organization or a product is
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "DOCS_SEAT_COMPASS"
-  ],
-  "head": "TOPIC",
-  "rail": false,
-  "sections": [
-    {
-      "heading": "Delivery",
-      "required": true,
-      "note": "Above the environment switch: it does not change by environment. Short link lists side by side, in `::::columns{count=2}`: the repositories and their actions, then the releases and the packages."
-    },
-    {
-      "heading": "Apps",
-      "required": false,
-      "note": "Inside each environment's tab. Doors, `:::items{view=grid}`: the app's title as the link, one line saying who it is for, its full address as the third line. Local tabs list an app's sample accounts under it; a Live tab shows no sign-in."
-    },
-    {
-      "heading": "Artifacts",
-      "required": false,
-      "note": "Inside each tab. One full-width table of the product's sites and datasets: name, kind, address."
-    },
-    {
-      "heading": "Resources",
-      "required": false,
-      "note": "Inside each tab. One full-width table, a row for each store the estate stands for the product, secret and parameter stores included: its endpoint and its console link. A secret or parameter store carries its console only, never a name, a value or a count."
-    },
-    {
-      "heading": "Observability",
-      "required": false,
-      "note": "Inside each tab. A short list of links: the dashboards on a cloud tab, the inbox where sign-up codes land on Local."
-    },
-    {
-      "heading": "Start",
-      "required": false,
-      "note": "Inside the Local tab only. One callout: to bring it up, ask the agent."
-    }
-  ]
-}
--->
 <!-- ONE PRODUCT'S COMPASS: the file `docs/<product's page>/compass.md`, a child of the product's page. The head below names the product by its code. -->
-<!-- spn:doc
-{
-  "id": "{{product-code}}-compass",
-  "type": "compass",
-  "product": "{{the product's code, as the workspace's products file writes it}}",
-  "title": "{{Product}} Compass",
-  "description": "{{One plain sentence of at most 160 characters: where every address of the product is.}}"
-}
--->
 
 ## Delivery
 <!-- ABOVE THE SWITCH. What does not change by environment stands here, before the tabs. Short lists side by side. -->

@@ -419,7 +419,7 @@ console.log("\n=== a changed book file: its generated copies are named (MKT.SCRI
   mkdirSync(join(root, "spn-foundation", "docs/04-capabilities/01-devex"), { recursive: true });
   writeFileSync(join(root, "spn-foundation", book), "# Foo\n\n**A rule** (rule RULE.DEVEX.WORKSPACE.999 · MUST · check:x).\n");
   mkdirSync(join(root, base), { recursive: true });
-  writeFileSync(join(root, base, "foo.md"), `<!-- spn:restates\n{ "docs": [ { "path": "spn-foundation/${book}", "seen": "00000000" } ] }\n-->\n# Foo\n`);
+  writeFileSync(join(root, base, "foo.md"), `<!-- spn:plugin\n{"type":"REFERENCE","restates":{ "docs": [ { "path": "spn-foundation/${book}", "seen": "00000000" } ] }}\n-->\n# Foo\n`);
   writeFileSync(join(root, base, "rules.json"), "{}\n");
   const bookEntry = entry("E1", { file: `spn-foundation:${book}` });
   const without = sheet("write", "N001", "--file", put("book-a.json", sheetOf([bookEntry])), "--because", "the developer: a book change");
@@ -624,7 +624,7 @@ console.log("\n=== generated copies as missingCopies reads them today (MKT.SCRIP
   writeFileSync(stateFile, before);
   ok("[MKT.SCRIPTS.506] a landed row's copy entry is not asked for the book line: what landed stands", landedCopy.code === 0 && !landedCopy.out.includes("book` line does not name"), landedCopy.out);
   const stamp = createHash("sha256").update("# Bar\n\nplain prose, no rule.", "utf8").digest("hex").slice(0, 8);
-  writeFileSync(join(root, base, "bar.md"), `<!-- spn:restates\n{ "docs": [ { "path": "spn-foundation/${book}", "seen": "${stamp}" } ] }\n-->\n# Bar\n`);
+  writeFileSync(join(root, base, "bar.md"), `<!-- spn:plugin\n{"type":"REFERENCE","restates":{ "docs": [ { "path": "spn-foundation/${book}", "seen": "${stamp}" } ] }}\n-->\n# Bar\n`);
   const current = sheet("write", "N001", "--file", put("c-d.json", sheetOf([bookEntry])), "--because", "the developer: a book change");
   ok("[MKT.SCRIPTS.506] a copy whose stamp reads current is not asked for", current.code === 0 && !current.out.includes("bar.md"), current.out);
 }

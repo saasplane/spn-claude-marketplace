@@ -1,26 +1,85 @@
-<!-- spn:runbook
+<!-- spn:plugin
 {
   "id": "candidate-and-release",
+  "type": "RUNBOOK",
   "title": "Cut a candidate and release with consumer proof",
   "stage": "deliver",
   "owner": "spn-apps",
   "version": 1,
-  "triggers": ["the developer gives the go for a release", "a candidate is due before a release"],
-  "steps": [
-    { "id": "go", "do": "Confirm the developer's go for the release, and for a major in particular", "command": null, "rule": "RULE.DEVEX.FUNCTION.067" },
-    { "id": "symbols", "do": "Generate the symbols for each node before the dry run, since the dry run does not", "command": "spnutils apps gen-symbols", "rule": null },
-    { "id": "showcase", "do": "For every design-system unit or prop added in the release, confirm the showcase has a case that shows it", "command": null, "rule": "RULE.SUPPORT.SURFACE.408" },
-    { "id": "dry-run", "do": "Run the release as a dry run and read what it would publish", "command": "spnutils apps release --dry-run", "rule": "RULE.DEVEX.FUNCTION.075" },
-    { "id": "candidate", "do": "Publish a candidate and prove it in a consumer that pins it", "command": "spnutils apps release --candidate", "rule": null },
-    { "id": "release", "do": "Release, with NX_DAEMON=false", "command": "NX_DAEMON=false spnutils apps release", "rule": null },
-    { "id": "artifact", "do": "Check every package published at one version and none is empty", "command": null, "rule": null },
-    { "id": "milestone", "do": "Log the milestone", "command": null, "rule": "RULE.DEVEX.WORKSPACE.275" }
+  "triggers": [
+    "the developer gives the go for a release",
+    "a candidate is due before a release"
   ],
-  "doneWhen": { "check": null, "artifact": "the published packages, each at the one version and none empty" },
+  "steps": [
+    {
+      "id": "go",
+      "do": "Confirm the developer's go for the release, and for a major in particular",
+      "command": null,
+      "rule": "RULE.DEVEX.FUNCTION.067"
+    },
+    {
+      "id": "symbols",
+      "do": "Generate the symbols for each node before the dry run, since the dry run does not",
+      "command": "spnutils apps gen-symbols",
+      "rule": null
+    },
+    {
+      "id": "showcase",
+      "do": "For every design-system unit or prop added in the release, confirm the showcase has a case that shows it",
+      "command": null,
+      "rule": "RULE.SUPPORT.SURFACE.408"
+    },
+    {
+      "id": "dry-run",
+      "do": "Run the release as a dry run and read what it would publish",
+      "command": "spnutils apps release --dry-run",
+      "rule": "RULE.DEVEX.FUNCTION.075"
+    },
+    {
+      "id": "candidate",
+      "do": "Publish a candidate and prove it in a consumer that pins it",
+      "command": "spnutils apps release --candidate",
+      "rule": null
+    },
+    {
+      "id": "release",
+      "do": "Release, with NX_DAEMON=false",
+      "command": "NX_DAEMON=false spnutils apps release",
+      "rule": null
+    },
+    {
+      "id": "artifact",
+      "do": "Check every package published at one version and none is empty",
+      "command": null,
+      "rule": null
+    },
+    {
+      "id": "milestone",
+      "do": "Log the milestone",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.275"
+    }
+  ],
+  "doneWhen": {
+    "check": null,
+    "artifact": "the published packages, each at the one version and none empty"
+  },
   "blocking": true,
-  "trust": true
+  "trust": true,
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/candidate-and-release.md",
+        "section": null,
+        "seen": "8c03d75d"
+      }
+    ]
+  }
 }
 -->
+
 # Cut a candidate and release with consumer proof
 
 `Runbook: deliver · spn-apps · v1`
@@ -52,4 +111,4 @@ Never `npm publish` or `pnpm publish`; `publish-lockstep` refuses both.
 
 SPNHiring 1.10.0 was half published on 12-21. `apps release` publishes package by package, `gen-symbols` failed after six, and the dry run had not run the step that failed. The book says every releasable project publishes together or none does; step 2 is how the tool is brought to that.
 
-The developer, 12-22: "why agent missed showcase for units updates and went for release". Step 3 is the answer: a unit or prop added in the release has its showcase case before the dry run, and not after the release. The rule is [RULE.SUPPORT.SURFACE.408](../../../02-support/05-surface/15-delivery-showcase/01-common/01-showcase.md).
+The developer, 12-22: "why agent missed showcase for units updates and went for release". Step 3 is the answer: a unit or prop added in the release has its showcase case before the dry run, and not after the release. The rule is [RULE.SUPPORT.SURFACE.408](../../../02-support/03-surface/05-delivery/02-showcase/01-common/01-showcase.md).

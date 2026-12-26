@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "provider-set",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Providers",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",

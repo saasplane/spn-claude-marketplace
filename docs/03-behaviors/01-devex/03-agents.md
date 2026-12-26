@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-agent-set",
-  "type": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Agents",
   "lenses": ["LEAD", "ARCHITECT"],
   "status": "PLANNING",

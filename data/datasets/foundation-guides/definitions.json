@@ -6,6 +6,8 @@
     "isActive": true,
     "mtype": "CONTRACT",
     "contract": "SPDSTGuideTask",
+    "layout": "PER_RECORD",
+    "partitionBy": null,
     "item": {
       "titleFieldCode": "title",
       "descriptionFieldCode": "description",

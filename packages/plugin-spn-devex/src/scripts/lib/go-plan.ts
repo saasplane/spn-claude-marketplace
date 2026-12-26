@@ -113,7 +113,7 @@ export function workspaceMapOf(root: string): WorkspaceMap {
   return { repos, order, unplaced };
 }
 
-/** The `spn:restates` header paths a CLAUDE_MARKETPLACE repository's plugin text cites, each as its path from the workspace. */
+/** The `spn:plugin` head's `restates` paths a CLAUDE_MARKETPLACE repository's plugin text cites, each as its path from the workspace. */
 function restatedPathsOf(top: string): string[] {
   const out = new Set<string>();
   const walk = (dir: string, depth: number): void => {
@@ -124,8 +124,8 @@ function restatedPathsOf(top: string): string[] {
       if (one.name.startsWith(".") || one.name === "node_modules" || one.name === "dist") continue;
       if (one.isDirectory()) walk(join(dir, one.name), depth + 1);
       else if (one.name.endsWith(".md")) {
-        const block = /<!--\s*spn:restates\s*(\{[\s\S]*?\})\s*-->/.exec(readFileSync(join(dir, one.name), "utf8"));
-        try { for (const doc of (JSON.parse(block?.[1] ?? "{}").docs ?? []) as Array<{ path?: string }>) if (doc.path) out.add(doc.path); } catch { /* an unreadable block is the restates check's to name */ }
+        const block = /<!--\s*spn:plugin\s*(\{[\s\S]*?\})\s*-->/.exec(readFileSync(join(dir, one.name), "utf8"));
+        try { for (const doc of (JSON.parse(block?.[1] ?? "{}").restates?.docs ?? []) as Array<{ path?: string }>) if (doc.path) out.add(doc.path); } catch { /* an unreadable block is the restates check's to name */ }
       }
     }
   };

@@ -1,5 +1,27 @@
 <!-- spn:doc
-{"id":"spn-apps-capabilities-hooks","variant":"capability","title":"Hooks in spn-apps","lenses":["ARCHITECT","SERVER_DEV"],"status":"DONE","realizes":["apps-hooks"],"description":"One PreToolUse entry narrowed to the calls that change a file, behind which a single process resolves what to run from the repository's own declaration — and…","summary":"One PreToolUse entry narrowed to the calls that change a file, behind which a single process resolves what to run from the repository's own declaration — and the measurement that made one entry the design rather than several.","keywords":["hook","hooks.json","PreToolUse","entry","dispatcher","timeout"]}
+{
+  "id": "spn-apps-capabilities-hooks",
+  "title": "Hooks in spn-apps",
+  "lenses": [
+    "ARCHITECT",
+    "SERVER_DEV"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "apps-hooks"
+  ],
+  "description": "One PreToolUse entry narrowed to the calls that change a file, behind which a single process resolves what to run from the repository's own declaration — and…",
+  "summary": "One PreToolUse entry narrowed to the calls that change a file, behind which a single process resolves what to run from the repository's own declaration — and the measurement that made one entry the design rather than several.",
+  "keywords": [
+    "hook",
+    "hooks.json",
+    "PreToolUse",
+    "entry",
+    "dispatcher",
+    "timeout"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Hooks in spn-apps

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "estate-skills",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Skills",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",

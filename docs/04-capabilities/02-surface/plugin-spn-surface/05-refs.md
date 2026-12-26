@@ -1,5 +1,24 @@
 <!-- spn:doc
-{"id":"spn-surface-capabilities-refs","variant":"capability","title":"Refs in spn-surface","lenses":["UX","ARCHITECT"],"status":"PLANNING","realizes":["surface-refs"],"description":"What this plugin carries from the foundation book — the Surface standards, patterns, architecture and delivery, and the two folders of specs a page starts from.","keywords":["ref","restatement","surface","specs"]}
+{
+  "id": "spn-surface-capabilities-refs",
+  "title": "Refs in spn-surface",
+  "lenses": [
+    "UX",
+    "ARCHITECT"
+  ],
+  "status": "PLANNING",
+  "realizes": [
+    "surface-refs"
+  ],
+  "description": "What this plugin carries from the foundation book — the Surface standards, patterns, architecture and delivery, and the two folders of specs a page starts from.",
+  "keywords": [
+    "ref",
+    "restatement",
+    "surface",
+    "specs"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Refs in spn-surface
@@ -19,12 +38,12 @@ A partner holding this plugin has no checkout of the foundation book beside it, 
 | The delivery | `src/refs/support/surface/delivery-library.md`, `delivery-showcase.md`, `providers.md` | the Figma library, the showcase, and what a provider owes |
 | A guide for a partner | `src/refs/support/surface/guide-bring-a-feature.md` | bringing a feature in words, with a design, or with a page to follow, in plain words |
 | The specs | `src/refs/support/surface/app-patterns/` and `site-patterns/` | skeleton specs, byte-identical to the book's, with an index each |
-| A stamp | the `spn:restates` block at the top of each ref | each chapter restated, and the hash last read from it |
+| A stamp | the `spn:plugin` block at the top of each ref | each chapter restated, and the hash last read from it |
 | The snapshot | `src/refs/support/surface/construct.snapshot.json` | the CONSTRUCT snapshot of the book each release is cut from, written by `spnutils apps surface construct --out`; `source.readFrom` names the book's commit, and `unit show` reads it |
 
 ## Follows the pattern
 
-- The `spn:restates` block, the stamp and what drift means — [The Ref](../../../02-constructs/01-devex/06-refs.md)
+- The `spn:plugin` block, the stamp and what drift means — [The Ref](../../../02-constructs/01-devex/06-refs.md)
 - How a ref is stamped, parsed and compared — [Ref in spn-devex](../../01-devex/plugin-spn-devex/06-refs.md)
 
 ## Special handling

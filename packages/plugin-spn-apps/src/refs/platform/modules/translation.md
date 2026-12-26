@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/02-translation.md",
-      "seen": "176d53b4"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/02-translation/",
-      "seen": "728f6f05"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/02-translation.md",
+        "seen": "176d53b4"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/02-translation/",
+        "seen": "728f6f05"
+      }
+    ]
+  }
 }
 -->
+
 # Translation — two halves that look symmetrical and are not
 
 **Source of truth:** the foundation's `02-constructs/03-platform/02-modules/02-translation.md` and its capability chapters. Read this as the restatement; the book governs.

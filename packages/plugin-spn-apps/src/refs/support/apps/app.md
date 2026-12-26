@@ -1,26 +1,29 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/03-apps/05-app.md",
-      "seen": "fab451d4"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/05-app/",
-      "seen": "b339b414"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/02-web/03-entry/01-pages.md",
-      "section": "The address of a screen",
-      "seen": "38333dc5"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/04-apps/05-app.md",
+        "seen": "fab451d4"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/05-app/",
+        "seen": "b339b414"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/03-entry/01-pages.md",
+        "section": "The address of a screen",
+        "seen": "38333dc5"
+      }
+    ]
+  }
 }
 -->
 
 # The application — what it is, how it boots, and what it ships
 
-Source of truth: the foundation's application-lifecycle construct (`docs/02-constructs/02-support/03-apps/05-app.md`) and its capability chapters (`docs/04-capabilities/02-support/03-apps/05-app/`).
+Source of truth: the foundation's application-lifecycle construct (`docs/02-constructs/02-support/04-apps/05-app.md`) and its capability chapters (`docs/04-capabilities/02-support/04-apps/05-app/`).
 
 An application is the final runtime. Contracts, modules and support packages are all means to an end; the thing a platform actually runs is an application. **An app is `config + providers + modules`.** A module never carries that shape — a module has no providers of its own and boots nothing. Reach for this file when you compose an application, decide what boots before what, or work out what an application owes on release that a module never owes.
 

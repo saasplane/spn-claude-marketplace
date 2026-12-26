@@ -1,12 +1,15 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "section": "The surface preview",
-      "seen": "365ca7ff"
-    }
-  ]
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "The surface preview",
+        "seen": "365ca7ff"
+      }
+    ]
+  }
 }
 -->
 

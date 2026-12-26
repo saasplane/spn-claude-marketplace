@@ -37,6 +37,20 @@ ok("a check line counts nothing", rows.every((r) => r.dimensions.DAY !== undefin
 ok("the rows pass the source's own check", checkRows(rows).length === 0, checkRows(rows).join(" · "));
 ok("a row with no day and a stage outside the set are refused", checkRows([{ metricCode: "DVX.WORK.TOKENS", value: 1, dimensions: { DAY: "", WORKSTREAM: "1", STAGE: "BOOTSTRAP" }, labels: null }]).length === 2);
 
+console.log("\n=== cost");
+{
+  const priced = ledgerRows([
+    { mtype: "TURN", at: "2026-12-21T09:00:00Z", ms: 1000, workstream: 42, stage: "BUILD", model: "claude-opus-5-5", tokens: { in: 1000000, out: 1000000, cacheRead: 0, cacheWrite: 0 } },
+    { mtype: "TURN", at: "2026-12-21T09:05:00Z", ms: 1000, workstream: 42, stage: "BUILD", model: "claude-opus-5-5", tokens: { in: 1000000, out: 0, cacheRead: 0, cacheWrite: 0 } },
+    { mtype: "TURN", at: "2026-12-21T09:10:00Z", ms: 1000, workstream: 42, stage: "BUILD", model: "<synthetic>", tokens: { in: 5, out: 5, cacheRead: 0, cacheWrite: 0 } },
+  ]);
+  const cost = priced.rows.find((r) => r.metricCode === "DVX.WORK.COST" && r.dimensions.STAGE === "BUILD")?.value;
+  ok("a turn's tokens cost what the price table says, summed by day, workstream and stage", Math.abs(cost - 28) < 1e-9, String(cost));
+  ok("a turn on a model with no price adds no cost, and is noted", priced.notes.unpriced === 1 && /1 turn\(s\) on a model with no price/.test(describeNotes(priced.notes) ?? ""), describeNotes(priced.notes));
+  ok("a turn with no model adds no cost, so the cost stays a gap and never a zero", ledgerRows([{ mtype: "TURN", at: "2026-12-21T09:00:00Z", ms: 1, tokens: { in: 5 } }]).rows.every((r) => r.metricCode !== "DVX.WORK.COST"));
+  ok("cost rows pass the source's own check", checkRows(priced.rows).length === 0, checkRows(priced.rows).join(" · "));
+}
+
 console.log("\n=== the version gate");
 ok("25.3.0 and later read the ledger", atLeast("25.3.0") && atLeast("25.10.1") && atLeast("26.0.0"));
 ok("an earlier version, or none, does not", !atLeast("25.2.9") && !atLeast("24.9.0") && !atLeast(null) && !atLeast("x"));

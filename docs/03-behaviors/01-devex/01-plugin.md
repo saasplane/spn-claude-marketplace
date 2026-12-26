@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-plugin-set",
-  "type": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — The Plugin",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",

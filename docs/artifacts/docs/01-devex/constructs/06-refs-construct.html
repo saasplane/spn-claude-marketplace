@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <title>Refs</title>
 <!-- spn:doc
-{"id":"ref-set","variant":"construct","title":"Refs","lenses":["VOICE","ARCHITECT"],"status":"PLANNING","dependsOn":["plugin-set"],"description":"A copy of a rule that says the moment it has fallen behind.","summary":"A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read.","keywords":["ref","spn:restates","seen","hash","drift","unstamped"]}
+{"id":"ref-set","type":"DOMAIN_CONSTRUCT","title":"Refs","lenses":["VOICE","ARCHITECT"],"status":"PLANNING","dependsOn":["plugin-set"],"description":"A copy of a rule that says the moment it has fallen behind.","summary":"A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read.","keywords":["ref","spn:plugin","seen","hash","drift","unstamped"]}
 -->
 <!-- Produced by `docs.ts page` from the seat file. Never edit this page: edit the seat file and produce it again. -->
 <link rel="stylesheet" href="https://saasplane.github.io/spn-claude-marketplace/assets/docs/1.17.6/docs-language.css" integrity="sha384-xIw5L/RfpVKrPhSyfPvdYyPA0BwCPMBWU75DnZK51/WZd0nu73vhL4sps3hMxGya" crossorigin="anonymous">
@@ -13,15 +13,16 @@
 <div class="sds-wrap">
 <header class="sds-masthead">
   <!-- Rendered from the spn:doc block by `docs.ts page`. Never typed: a header that disagreed with its block is what this removes. -->
-  <div class="sds-eyebrow"><span class="sds-line1"><a href="../../concept-overview.html">SaaS Plane</a> &middot; <a href="../devex-overview.html">Claude Marketplace</a> &middot; Refs</span><span class="sds-line"><span class="sds-label">Type:</span> <span class="sds-badge sds-type">Construct</span><span class="sds-separator">|</span><span class="sds-label">For:</span> <span class="sds-audience"><span class="sds-badge sds-lens">Editor</span><span class="sds-badge sds-lens">Architect</span></span><span class="sds-state"><span class="sds-label">Status:</span> <span class="sds-badge sds-status sds-planning">&#x1F52E; PLANNING</span></span></span></div>
+  <div class="sds-eyebrow"><span class="sds-line1"><a href="../../concept-overview.html">SaaS Plane</a> &middot; <a href="../devex-overview.html">Claude Marketplace</a> &middot; Refs</span><span class="sds-line"><span class="sds-label">Type:</span> <span class="sds-badge sds-type"></span><span class="sds-separator">|</span><span class="sds-label">For:</span> <span class="sds-audience"><span class="sds-badge sds-lens">Editor</span><span class="sds-badge sds-lens">Architect</span></span><span class="sds-state"><span class="sds-label">Status:</span> <span class="sds-badge sds-status sds-planning">&#x1F52E; PLANNING</span></span></span></div>
   <h1>Refs</h1>
   <p class="sds-subtitle">A copy of a rule that says the moment it has fallen behind.</p>
-  <p class="sds-standfirst">A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read. Read this page before you write a new ref, or when a drift check tells you one has fallen behind. It explains how the hash lets a run report a chapter that moved, and the three ways a restatement can fail to be comparable at all.</p>
+
 </header>
 
 <!-- 00 -->
 <section id="s0">
   <div class="sds-section-head"><h2>Overview</h2></div>
+  <p>A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read. Read this page before you write a new ref, or when a drift check tells you one has fallen behind. It explains how the hash lets a run report a chapter that moved, and the three ways a restatement can fail to be comparable at all.</p>
   <p>A citation nobody checks is a promise nobody keeps. The chapter it names moves on, the words copied from it quietly stop being true, and nobody finds out until it matters. A ref is how this repository keeps that promise: the hash lets a run say <em>this chapter moved since I copied it</em>.</p>
   <p>A ref exists because a reader may hold the plugins and never hold the book. It is a copy, made deliberately, under a stamp. It adds no rule; where a ref and its chapter disagree, the chapter wins and the ref is rewritten.</p>
   <p>This construct realizes the book's <code>01-devex/02-agent/04-plugins</code>.</p>
@@ -34,7 +35,7 @@
     <thead><tr><th>Term</th><th>Contract term</th><th>Description</th></tr></thead>
     <tbody>
       <tr><td><strong>a ref</strong></td><td></td><td>a markdown file under a plugin's <code>refs/</code>, restating part of the foundation book for a reader who cannot open it</td></tr>
-      <tr><td><strong>the block</strong></td><td><code>spn:restates</code></td><td>a comment at the top of that file, holding strict JSON, naming what the file restates</td></tr>
+      <tr><td><strong>the block</strong></td><td><code>spn:plugin</code></td><td>a comment at the top of that file, holding strict JSON, naming what the file restates</td></tr>
       <tr><td><strong>a stamp</strong></td><td><code>Citation</code></td><td>one entry of the block — a chapter's path, an optional section, and the hash last read there</td></tr>
       <tr><td><strong>the hash</strong></td><td><code>seen</code></td><td>eight characters over the cited text, with trailing spaces and surrounding blank lines removed</td></tr>
       <tr><td><strong>drift</strong></td><td></td><td>a stamp whose hash no longer matches the chapter's text today</td></tr>
@@ -110,14 +111,13 @@
   <h3 id="block-credit-a-block-used-to-get-credit-">Block credit — A block used to get credit for what it left out</h3>
   <p>A check that walks only the block can validate only what the file declared, so a source named in the file's own prose and omitted from the block was unreachable rather than unstamped, and both runs printed green over it. The check now reads the file's own source line and compares it against the block. The comparison is loose in one direction only: a name in prose counts as declared when some declared path contains it.</p>
   <h3 id="restatement-failures-three-ways-a-restat">Restatement failures — Three ways a restatement fails, and they are not the same finding</h3>
-  <div class="sds-tiles" data-layout="LIST">
-    <div class="sds-tile"><div class="sds-tile-body"><h4>Undeclared</h4><p>prose naming a source the block leaves out, which no run can see</p>
-      </div></div>
-    <div class="sds-tile"><div class="sds-tile-body"><h4>Unstamped</h4><p>a file saying what it restates and carrying no block at all, so nothing machine-readable exists to compare</p>
-      </div></div>
-    <div class="sds-tile"><div class="sds-tile-body"><h4>Unread</h4><p>a name no check can resolve to a file, which is an under-report rather than a hidden fault</p>
-      </div></div>
-  </div>
+  <p>:::items{view=rows name=Finding}</p>
+  <ul>
+    <li><strong>Undeclared</strong> — prose naming a source the block leaves out, which no run can see</li>
+    <li><strong>Unstamped</strong> — a file saying what it restates and carrying no block at all, so nothing machine-readable exists to compare</li>
+    <li><strong>Unread</strong> — a name no check can resolve to a file, which is an under-report rather than a hidden fault</li>
+  </ul>
+  <p>:::</p>
   <p>Follow one file through the checks. A file that says what it restates is asked its questions in turn. Does it carry a block? If not, it is Unstamped. Does its prose name a source the block omits? If so, it is Undeclared. Does every name resolve to a file? If not, it is Unread. Only then do the checks compare the stamps. Each finding falls out at its own question, which is why they are separate findings and not one.</p>
 <figure class="dl-figure">
 <div class="dl-frame">

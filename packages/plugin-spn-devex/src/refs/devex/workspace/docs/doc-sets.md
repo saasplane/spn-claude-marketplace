@@ -1,48 +1,51 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/README.md",
-      "seen": "828cfedf"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "seen": "05645ab4"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "section": "The masthead, and the opening",
-      "seen": "f78e60b7"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
-      "section": "The outline is fixed for an argument and borrowed for an explanation",
-      "seen": "2c6b68b6"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "seen": "1af7efc6"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-      "seen": "f06f1c51"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-      "seen": "64e463fc"
-    },
-    {
-      "path": "spn-foundation/CONCEPT.md",
-      "seen": "e030a4da"
-    }
-  ],
-  "decisions": [
-    {
-      "repo": "spn-foundation",
-      "row": "DEC.DEVEX.WORKSPACE.143",
-      "seen": "93b88949"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/README.md",
+        "seen": "828cfedf"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "seen": "05645ab4"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "The masthead, and the opening",
+        "seen": "f78e60b7"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
+        "section": "The outline is fixed for an argument and borrowed for an explanation",
+        "seen": "2c6b68b6"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
+        "seen": "1af7efc6"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+        "seen": "f06f1c51"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
+        "seen": "64e463fc"
+      },
+      {
+        "path": "spn-foundation/CONCEPT.md",
+        "seen": "e030a4da"
+      }
+    ],
+    "decisions": [
+      {
+        "repo": "spn-foundation",
+        "row": "DEC.DEVEX.WORKSPACE.143",
+        "seen": "93b88949"
+      }
+    ]
+  }
 }
 -->
 

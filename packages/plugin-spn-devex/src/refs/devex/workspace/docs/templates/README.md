@@ -1,17 +1,22 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "files": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates",
-      "seen": "409c9568"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates",
+        "seen": "d8325e00"
+      }
+    ]
+  }
 }
 -->
 # The templates, as a partner has them
 
-**The book owns every file here and this folder is a copy.** They are byte-identical to
-`spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/`, and when the two
+**The book owns every file here and this folder is a copy.** Each carries the book's text of
+`spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/` exactly, under its own `spn:plugin` head that names the book page and its hash, and when the two
 disagree the book wins. `restates files write` writes them and `restates check` reports a copy
 that has fallen behind, so a builder's edit reaches every partner with the next plugin release
 rather than being discovered by somebody's first session going wrong.

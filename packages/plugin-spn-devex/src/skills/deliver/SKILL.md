@@ -2,18 +2,21 @@
 name: deliver
 description: How a change reaches a running setup - the delivery path and the branch targets, what must be true before a release, what a version means, what is never part of the payload, and how a cloud layer is planned and applied. Use when publishing a package, cutting a release, promoting a change, opening a pull request, or judging whether work is releasable. Stack-agnostic; the domain plugin supplies the release commands and lifecycle bins.
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-      "seen": "492f430e"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
+        "seen": "492f430e"
+      }
+    ]
+  }
 }
 -->
 

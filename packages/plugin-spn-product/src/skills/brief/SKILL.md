@@ -2,22 +2,25 @@
 name: brief
 description: Ideate stage - research a partner's industry lens by lens from named, dated sources, and write the industry brief into the purpose part of the workspace repository; refresh a part that has gone stale. Use when a partner describes its business and no brief exists yet, before the boundary of a concept is drawn, when a lens needs an industry fact the brief does not hold, when a goal needs a measure or a research source, or when a part of the brief is older than the work leaning on it.
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-product/02-purpose/",
-      "seen": "d952c756"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-product/10-providers/",
-      "seen": "227ce143"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/01-product/02-purpose/",
+        "seen": "d952c756"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/01-product/10-providers/",
+        "seen": "227ce143"
+      }
+    ]
+  }
 }
 -->
 

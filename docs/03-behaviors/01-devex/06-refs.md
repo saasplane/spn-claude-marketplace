@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-ref-set",
-  "type": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Refs",
   "lenses": ["VOICE", "ARCHITECT"],
   "status": "PLANNING",

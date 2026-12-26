@@ -1,5 +1,26 @@
 <!-- spn:doc
-{"id":"spn-apps-capabilities-plugin","variant":"capability","title":"Plugin in spn-apps","lenses":["ARCHITECT","LEAD"],"status":"DONE","realizes":["apps-plugin"],"description":"How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder,…","summary":"How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder, and the version it shares with every other plugin here.","keywords":["plugin","manifest","marketplace","version","description"]}
+{
+  "id": "spn-apps-capabilities-plugin",
+  "title": "Plugin in spn-apps",
+  "lenses": [
+    "ARCHITECT",
+    "LEAD"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "apps-plugin"
+  ],
+  "description": "How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder,…",
+  "summary": "How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder, and the version it shares with every other plugin here.",
+  "keywords": [
+    "plugin",
+    "manifest",
+    "marketplace",
+    "version",
+    "description"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Plugin in spn-apps

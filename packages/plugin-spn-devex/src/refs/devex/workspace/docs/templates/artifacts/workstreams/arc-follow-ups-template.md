@@ -1,47 +1,70 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/arc-follow-ups-template.md",
+        "section": null,
+        "seen": "a410437e"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "WORKSTREAMS_ARC"
+    ],
+    "head": "ARC",
+    "rail": true,
+    "sections": [
+      {
+        "heading": "Outcome",
+        "required": true,
+        "note": "Written at close: what shipped against the goal, what changed from the plan and why, one level-3 heading for each domain.",
+        "subsections": [
+          {
+            "repeat": {
+              "min": 1,
+              "max": null
+            },
+            "heading": {
+              "pattern": null,
+              "from": "one domain the workstream shipped in, as one word from the domain list"
+            },
+            "blocks": [
+              "PARAGRAPH",
+              "LIST",
+              "TABLE"
+            ],
+            "divide": {
+              "one": "one domain: what shipped against the goal, then what changed from the plan and why",
+              "split": "never: a domain is one heading",
+              "merge": "a domain of one sentence joins the domain nearest to it",
+              "order": "the domain list's order"
+            },
+            "depth": {
+              "lines": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "page": {
+    "id": "template-workstreams-arc-follow-ups",
+    "title": "Follow-ups arc page",
+    "description": "The outline a follow-ups arc page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The workstream page and the arc page, as page files
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "WORKSTREAMS_ARC"
-  ],
-  "head": "ARC",
-  "rail": true,
-  "sections": [
-    {
-      "heading": "Outcome",
-      "required": true,
-      "note": "Written at close: what shipped against the goal, what changed from the plan and why, one level-3 heading for each domain.",
-      "subsections": [
-        {
-          "repeat": {
-            "min": 1,
-            "max": null
-          },
-          "heading": {
-            "pattern": null,
-            "from": "one domain the workstream shipped in, as one word from the domain list"
-          },
-          "blocks": [
-            "PARAGRAPH",
-            "LIST",
-            "TABLE"
-          ],
-          "divide": {
-            "one": "one domain: what shipped against the goal, then what changed from the plan and why",
-            "split": "never: a domain is one heading",
-            "merge": "a domain of one sentence joins the domain nearest to it",
-            "order": "the domain list's order"
-          },
-          "depth": {
-            "lines": 1
-          }
-        }
-      ]
-    }
-  ]
-} -->
 <!-- A FOLLOW-UPS PAGE: the follow-ups arc of a workstream, at workstreams/<workstream folder>/arcs/follow-ups/arc.md,
      an ARC page, written for the developer who reads it to decide whether the workstream can close. The HEADER and
      the AFTER containers are drawn from records and never written. The CONTENT is this Markdown: Outcome, written at

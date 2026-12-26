@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "estate-tests",
-  "type": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Tests",
   "lenses": ["INFRA", "QA"],
   "status": "PLANNING",

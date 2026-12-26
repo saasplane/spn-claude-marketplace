@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/08-web.md",
-      "seen": "e020e88e"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/08-web.md",
+        "seen": "e020e88e"
+      }
+    ]
+  }
 }
 -->
+
 # Web — the canonical component, hook and screen
 
 **Source of truth:** the foundation's `10-providers/ts/08-web.md`. Read this as the restatement; that chapter governs.
