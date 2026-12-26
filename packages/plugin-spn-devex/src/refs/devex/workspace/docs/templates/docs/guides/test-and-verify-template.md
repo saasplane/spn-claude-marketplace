@@ -1,48 +1,88 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/guides/test-and-verify-template.md",
+        "section": null,
+        "seen": "de44140b"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "GUIDE_TOPIC"
+    ],
+    "head": "TOPIC",
+    "rail": true,
+    "sections": [
+      {
+        "heading": null,
+        "required": true
+      },
+      {
+        "heading": "Before you start",
+        "required": true
+      },
+      {
+        "repeat": {
+          "min": 1,
+          "max": null
+        },
+        "heading": {
+          "pattern": "Step {n} — {task}",
+          "from": "the steps of the repository's full run"
+        },
+        "divide": {
+          "one": "one thing the reader does and can then check",
+          "split": "when it holds two actions, or runs past about five blocks",
+          "merge": "a step of one sentence joins the step before it",
+          "order": "the order the reader works"
+        }
+      },
+      {
+        "heading": "Clean reset and verify",
+        "required": true
+      },
+      {
+        "heading": "If something fails",
+        "required": true
+      }
+    ]
+  },
+  "page": {
+    "id": "<repo>-test-and-verify",
+    "title": "Test and Verify",
+    "lenses": [
+      "SERVER_DEV",
+      "WEB_DEV",
+      "QA"
+    ],
+    "status": "DONE",
+    "summary": "<One sentence: what a full run of this repository covers, and what it needs running first.>",
+    "keywords": [
+      "test",
+      "verify",
+      "clean reset",
+      "migrations",
+      "servers",
+      "spnenv"
+    ],
+    "stages": [
+      "TEST"
+    ],
+    "type": "DOMAIN_CAPABILITY"
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § Guides — the site beside the tree
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "GUIDE_TOPIC"
-  ],
-  "head": "TOPIC",
-  "rail": true,
-  "sections": [
-    {
-      "heading": null,
-      "required": true
-    },
-    {
-      "heading": "Before you start",
-      "required": true
-    },
-    {
-      "repeat": {
-        "min": 1,
-        "max": null
-      },
-      "heading": {
-        "pattern": "Step {n} — {task}",
-        "from": "the steps of the repository's full run"
-      },
-      "divide": {
-        "one": "one thing the reader does and can then check",
-        "split": "when it holds two actions, or runs past about five blocks",
-        "merge": "a step of one sentence joins the step before it",
-        "order": "the order the reader works"
-      }
-    },
-    {
-      "heading": "Clean reset and verify",
-      "required": true
-    },
-    {
-      "heading": "If something fails",
-      "required": true
-    }
-  ]
-} -->
 <!-- The one guide every repository that can run owes
      (RULE.DEVEX.WORKSPACE.181), as the `GUIDE_TASK` record `test-and-verify` of the guides items dataset.
      Write it for a person at a terminal. Every step is the same three things: a sentence or two
@@ -54,9 +94,6 @@
      Keep the four headings that are not steps: Before you start, the steps, Clean reset and
      verify, and If something fails. A link never leaves the repository, so the guide cites no
      other repository's guide: an apps repository runs its own reset from its own pin. -->
-<!-- spn:doc
-{"id": "<repo>-test-and-verify", "title": "Test and Verify", "lenses": ["SERVER_DEV", "WEB_DEV", "QA"], "status": "DONE", "summary": "<One sentence: what a full run of this repository covers, and what it needs running first.>", "keywords": ["test", "verify", "clean reset", "migrations", "servers", "spnenv"], "stages": ["TEST"]}
--->
 
 # Test and Verify
 

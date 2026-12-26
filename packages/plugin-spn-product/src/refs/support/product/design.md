@@ -1,15 +1,18 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/01-product/07-design.md",
-      "seen": "50056917"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-product/07-design/",
-      "seen": "bdf3cc3a"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/01-product/07-design.md",
+        "seen": "50056917"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/01-product/07-design/",
+        "seen": "bdf3cc3a"
+      }
+    ]
+  }
 }
 -->
 

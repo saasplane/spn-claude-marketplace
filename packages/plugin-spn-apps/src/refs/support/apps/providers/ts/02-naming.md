@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/02-naming.md",
-      "seen": "0b367a33"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/02-naming.md",
+        "seen": "0b367a33"
+      }
+    ]
+  }
 }
 -->
+
 # Naming — every layer a name lives in
 
 **Source of truth:** the foundation's `10-providers/ts/02-naming.md`. Read this as the restatement; that chapter governs.

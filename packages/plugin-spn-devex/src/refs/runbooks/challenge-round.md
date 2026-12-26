@@ -1,22 +1,61 @@
-<!-- spn:runbook
+<!-- spn:plugin
 {
   "id": "challenge-round",
+  "type": "RUNBOOK",
   "title": "Run the challenge round before proposing a shape",
   "stage": "ideate",
   "owner": "spn-devex",
   "version": 1,
-  "triggers": ["a shape is about to be proposed in chat", "a go's first plan is about to be written"],
-  "steps": [
-    { "id": "frame", "do": "Write the problem and the nearest constructs, and no proposal", "command": "spn-devex workstream question brief", "rule": "RULE.DEVEX.FUNCTION.115" },
-    { "id": "panel", "do": "Convene the fresh lenses and wait for their first answers", "command": null, "rule": "RULE.DEVEX.FUNCTION.116" },
-    { "id": "cut", "do": "Cut the draft from what the lenses said, then propose once", "command": null, "rule": "RULE.DEVEX.AGENT.124" },
-    { "id": "record", "do": "End the proposal as a card or a suggestion, and keep one proposal current", "command": "spn-devex workstream question raise", "rule": "RULE.DEVEX.AGENT.185" }
+  "triggers": [
+    "a shape is about to be proposed in chat",
+    "a go's first plan is about to be written"
   ],
-  "doneWhen": { "check": "split-plan", "artifact": "a panel verdict on record before a go's first plan" },
+  "steps": [
+    {
+      "id": "frame",
+      "do": "Write the problem and the nearest constructs, and no proposal",
+      "command": "spn-devex workstream question brief",
+      "rule": "RULE.DEVEX.FUNCTION.115"
+    },
+    {
+      "id": "panel",
+      "do": "Convene the fresh lenses and wait for their first answers",
+      "command": null,
+      "rule": "RULE.DEVEX.FUNCTION.116"
+    },
+    {
+      "id": "cut",
+      "do": "Cut the draft from what the lenses said, then propose once",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.124"
+    },
+    {
+      "id": "record",
+      "do": "End the proposal as a card or a suggestion, and keep one proposal current",
+      "command": "spn-devex workstream question raise",
+      "rule": "RULE.DEVEX.AGENT.185"
+    }
+  ],
+  "doneWhen": {
+    "check": "split-plan",
+    "artifact": "a panel verdict on record before a go's first plan"
+  },
   "blocking": false,
-  "trust": false
+  "trust": false,
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/challenge-round.md",
+        "section": null,
+        "seen": "d57cba3a"
+      }
+    ]
+  }
 }
 -->
+
 # Run the challenge round before proposing a shape
 
 `Runbook: ideate · spn-devex · v1`

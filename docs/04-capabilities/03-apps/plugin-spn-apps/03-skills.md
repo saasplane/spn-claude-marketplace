@@ -1,5 +1,27 @@
 <!-- spn:doc
-{"id":"spn-apps-capabilities-skills","variant":"capability","title":"Skills in spn-apps","lenses":["SERVER_DEV","WEB_DEV"],"status":"DONE","realizes":["stack-skills"],"description":"The skills an apps repository answers to — one folder each, one stage each, the build loop that classifies before it sequences and reads its steps from the…","summary":"The skills an apps repository answers to — one folder each, one stage each, the build loop that classifies before it sequences and reads its steps from the provider for the declared stack, and the deliberate absence where deciding what a node is would be.","keywords":["skill","implement","steps","mode","stage","stamp"]}
+{
+  "id": "spn-apps-capabilities-skills",
+  "title": "Skills in spn-apps",
+  "lenses": [
+    "SERVER_DEV",
+    "WEB_DEV"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "stack-skills"
+  ],
+  "description": "The skills an apps repository answers to — one folder each, one stage each, the build loop that classifies before it sequences and reads its steps from the…",
+  "summary": "The skills an apps repository answers to — one folder each, one stage each, the build loop that classifies before it sequences and reads its steps from the provider for the declared stack, and the deliberate absence where deciding what a node is would be.",
+  "keywords": [
+    "skill",
+    "implement",
+    "steps",
+    "mode",
+    "stage",
+    "stamp"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Skills in spn-apps
@@ -19,7 +41,7 @@ Each folder under this plugin's `skills/` is named for a command of the `apps` g
 | Proving | `src/skills/verify/SKILL.md` | three modes: package, app, and a destructive reset |
 | Publishing | `src/skills/release/SKILL.md` | the repository's releasable projects, in lockstep, scoped to the repository and never one package |
 | The steps the build loop names | `src/providers/ts/skills/implement/steps/` | one file per layer, held by the provider for the declared stack |
-| What each one restates | the `spn:restates` block right after the frontmatter of each `SKILL.md` | the skills chapter, and the chapter of the one stage that skill serves |
+| What each one restates | the `spn:plugin` block right after the frontmatter of each `SKILL.md` | the skills chapter, and the chapter of the one stage that skill serves |
 | The absent planning skill's material | `src/providers/ts/skills/ideate/plan.md` | the part of the core `ideate` walk only this stack can answer, held by the provider rather than under `skills/` |
 
 ## Follows the pattern

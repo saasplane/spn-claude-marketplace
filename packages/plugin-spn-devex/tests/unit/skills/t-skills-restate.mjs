@@ -28,11 +28,11 @@ for (const plugin of readdirSync(PACKAGES).filter((name) => name.startsWith("plu
   walk(join(PACKAGES, plugin, "src", "providers"));
 }
 
-/** The book chapters a skill's restates block names, each with the hash last read from it. */
+/** The book chapters a skill's `spn:plugin` head's `restates` names, each with the hash last read from it. */
 const cited = (text) => {
-  const block = /<!-- spn:restates\s*(\{[\s\S]*?\})\s*-->/.exec(text);
+  const block = /<!--\s*spn:plugin\s*(\{[\s\S]*?\})\s*-->/.exec(text);
   if (!block) return [];
-  try { return (JSON.parse(block[1]).docs ?? []).filter((doc) => /^spn-foundation\/docs\//.test(doc.path) && /^[0-9a-f]{8}$/.test(doc.seen)); }
+  try { return (JSON.parse(block[1]).restates?.docs ?? []).filter((doc) => /^spn-foundation\/docs\//.test(doc.path) && /^[0-9a-f]{8}$/.test(doc.seen)); }
   catch { return []; }
 };
 

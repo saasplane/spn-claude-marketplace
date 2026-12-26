@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-      "seen": "a86aba57"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-      "seen": "0df1f09f"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
+        "seen": "a86aba57"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
+        "seen": "0df1f09f"
+      }
+    ]
+  }
 }
 -->
+
 # Build — the contract first, and the repository it is built inside
 
 **Source of truth:** the foundation's `02-constructs/01-devex/01-lifecycle/03-build.md` and `04-capabilities/01-devex/01-lifecycle/03-build.md`. Read this as the restatement; the book governs.

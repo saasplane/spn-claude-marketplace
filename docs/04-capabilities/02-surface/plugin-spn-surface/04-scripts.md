@@ -1,5 +1,25 @@
 <!-- spn:doc
-{"id":"spn-surface-capabilities-scripts","variant":"capability","title":"Scripts in spn-surface","lenses":["WEB_DEV","ARCHITECT"],"status":"PLANNING","realizes":["surface-scripts"],"description":"Everything this plugin executes — the process behind the wired entry, the connector check, the Surface check, the command line that scans Surface code, and…","summary":"Everything this plugin executes — the process behind the wired entry, the connector check, the Surface check, the command line that scans Surface code, and the shared helpers it imports.","keywords":["dispatcher","check","cli","support-lib"]}
+{
+  "id": "spn-surface-capabilities-scripts",
+  "title": "Scripts in spn-surface",
+  "lenses": [
+    "WEB_DEV",
+    "ARCHITECT"
+  ],
+  "status": "PLANNING",
+  "realizes": [
+    "surface-scripts"
+  ],
+  "description": "Everything this plugin executes — the process behind the wired entry, the connector check, the Surface check, the command line that scans Surface code, and…",
+  "summary": "Everything this plugin executes — the process behind the wired entry, the connector check, the Surface check, the command line that scans Surface code, and the shared helpers it imports.",
+  "keywords": [
+    "dispatcher",
+    "check",
+    "cli",
+    "support-lib"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Scripts in spn-surface

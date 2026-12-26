@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/01-reference-data.md",
-      "seen": "9de47500"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/01-reference-data/",
-      "seen": "f0f51772"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/01-reference-data.md",
+        "seen": "9de47500"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/01-reference-data/",
+        "seen": "f0f51772"
+      }
+    ]
+  }
 }
 -->
+
 # Reference data — one list, one place to fix it
 
 **Source of truth:** the foundation's `02-constructs/03-platform/02-modules/01-reference-data.md` and its capability chapters. Read this as the restatement; the book governs.

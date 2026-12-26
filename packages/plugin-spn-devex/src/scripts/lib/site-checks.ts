@@ -159,14 +159,22 @@ const PAGE_OF_KIND: Record<string, string> = {
   face: "OVERVIEW/", overview: "OVERVIEW/",
 };
 
-/** The kind a Markdown file's own `spn:doc` header names: its `kind`, or its `variant`. Null where it has none. */
+/**
+ * The kind a Markdown file's own `spn:doc` header names, read from its `type` (the page model's head key): `PURPOSE_*` is `purpose`,
+ * `DOMAIN_CONSTRUCT` is `construct`, `DOMAIN_BEHAVIORS` is `behaviors` and `REGISTER_*` is `register`. Any other type is its own words
+ * lower-cased, a kind that maps to no page. A header with no `type` reads its `kind` where it has one. Null where it names neither.
+ */
 export function headerKindOf(text: string): string | null {
   const header = /<!--\s*spn:doc\s*([\s\S]*?)-->/.exec(text)?.[1];
   if (!header) return null;
   try {
     const read = JSON.parse(header) as Json;
-    const kind = read.kind ?? read.variant;
-    return typeof kind === "string" ? kind : null;
+    if (typeof read.type === "string") {
+      if (/^PURPOSE_/.test(read.type)) return "purpose";
+      if (/^REGISTER_/.test(read.type)) return "register";
+      return read.type.replace(/^DOMAIN_/, "").toLowerCase();
+    }
+    return typeof read.kind === "string" ? read.kind : null;
   } catch { return null; }
 }
 

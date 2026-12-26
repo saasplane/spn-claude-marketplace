@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "spn-claude-marketplace-purpose-how",
-  "variant": "purpose",
+  "type": "PURPOSE_HOW",
   "title": "How",
   "lenses": ["ARCHITECT"],
   "status": "DONE",
@@ -10,10 +10,6 @@
   "keywords": ["purpose", "how", "way", "restate", "install", "release"]
 }
 -->
-
-# How
-
-`For: Architect` · `Status: ✅ DONE`
 
 ## Overview
 

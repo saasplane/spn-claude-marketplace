@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "surface-plugin",
-  "variant": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "The Plugin",
   "lenses": ["ARCHITECT", "UX"],
   "status": "PLANNING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# The Plugin
-
-`For: Architect · UX designer` · `Status: 🔮 PLANNING`
+## Overview
 
 This plugin is the one folder everything in the Surface domain ships from, and the folder an install copies whole. Read this page to see what it claims about itself, who is entitled to load it, and what its version number means. It covers the manifest, the world that earns it, and the version rule it shares with the marketplace's other plugins.
-
-## Overview
 
 Surface is what a person sees and touches, and it is stated before any stack is chosen: the standards of content and interaction, the patterns a page starts from, the names, and the design system with its library and its delivery. A different act needs different instructions, and drawing a page is a different act from wiring a web module, so the plugin that carries it is its own.
 

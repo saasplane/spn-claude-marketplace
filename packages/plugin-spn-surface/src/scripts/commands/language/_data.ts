@@ -7,7 +7,8 @@ import { DOCS, SEAT, constructsDir } from "../../../../../plugin-support-lib/src
 export const PLACEHOLDER = /^\{\{Filled by `spn-surface language write`[^}]*\}\}$/;
 /** A fresh pattern each call: a global pattern keeps its position between uses. */
 export const markedBlocks = (): RegExp => /<!-- spn:filled ([\w.-]+) -->\n([\s\S]*?)<!-- \/spn:filled -->/g;
-export const PART_MARKER = /^<!--\s*spn:part\s+([a-z][a-z0-9-]*\.[a-z][a-z0-9-]*)(?:\s[^>]*)?-->\s*$/;
+/** A `spn:region` marker of type TEMPLATE_PART on a line of its own; group 1 is the part id, written `<part>.<subsection>`. */
+export const PART_MARKER = /^<!--\s*spn:region\s*\{(?=[^\n]*"type"\s*:\s*"TEMPLATE_PART")[^\n]*?"part"\s*:\s*"([a-z][a-z0-9-]*\.[a-z][a-z0-9-]*)"[^\n]*\}\s*-->\s*$/;
 /** The versions of the construct template whose `language` block these commands read. A block with no `template` key is the first. */
 export const READS_TEMPLATES: readonly number[] = [1, 2];
 /** A construct's place under the constructs folder: a `surfaces` domain folder, whatever its number, holding the construct. */

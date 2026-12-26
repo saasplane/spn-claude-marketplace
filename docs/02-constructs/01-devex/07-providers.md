@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "provider-set",
-  "variant": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Providers",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# Providers
-
-`For: Architect · Engineering leader` · `Status: 🔮 PLANNING`
+## Overview
 
 A provider is one folder per instance — one stack, or one cloud — holding everything about that instance that varies, inside a plugin that otherwise stays the same for every one of them. Read this page before you add a new stack or a new cloud, or when you are deciding where a piece of stack-specific knowledge belongs. It explains the two halves a provider can contribute, and where the line sits between what a provider states and what it does.
-
-## Overview
 
 A plugin that knows its stack by name is a plugin the second stack cannot join. So the question is never whether a plugin holds that knowledge, but **which part of the plugin is allowed to** — and a provider is where it goes: adding an instance becomes adding a folder rather than editing a gate.
 

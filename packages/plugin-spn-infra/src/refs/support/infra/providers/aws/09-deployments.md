@@ -1,16 +1,20 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/aws/09-deployments.md",
-      "seen": "e115c820"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/aws/09-deployments.md",
+        "seen": "e115c820"
+      }
+    ]
+  }
 }
 -->
+
 # Deployments — there is no layer command, and that is the ruling
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/aws/09-deployments.md`. Read this as the restatement; that node governs.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/05-infra/10-providers/aws/09-deployments.md`. Read this as the restatement; that node governs.
 
 ## What is not here
 

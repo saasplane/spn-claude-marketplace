@@ -1,5 +1,23 @@
 <!-- spn:doc
-{"id":"spn-apps-capabilities","variant":"capability","title":"Capabilities — spn-apps","lenses":["SERVER_DEV","WEB_DEV"],"status":"DONE","description":"The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the five skills, and the single planning…","summary":"The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the five skills, and the single planning layer a stack-agnostic skill loads.","keywords":["spn-apps","capabilities","checks","tools","skills","refs"]}
+{
+  "id": "spn-apps-capabilities",
+  "title": "Capabilities — spn-apps",
+  "lenses": [
+    "SERVER_DEV",
+    "WEB_DEV"
+  ],
+  "status": "DONE",
+  "description": "The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the five skills, and the single planning…",
+  "summary": "The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the five skills, and the single planning layer a stack-agnostic skill loads.",
+  "keywords": [
+    "spn-apps",
+    "capabilities",
+    "checks",
+    "tools",
+    "skills",
+    "refs"
+  ]
+}
 -->
 
 # Capabilities — spn-apps
@@ -37,7 +55,7 @@ Source folders, one per chapter:
 
 This plugin ships no `agents/`, and the absence is the statement.
 
-<!-- spn:generated contents — do not edit inside these markers; `docs.ts face` writes it -->
+<!-- spn:region {"type":"GENERATED","kind":"contents","by":"docs.ts face"} -->
 | Chapter | Realizes | Carries | Status |
 | --- | --- | --- | --- |
 | [01-plugin.md](01-plugin.md) | `apps-plugin` | How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder,… | ✅ |
@@ -47,4 +65,4 @@ This plugin ships no `agents/`, and the absence is the statement.
 | [05-refs.md](05-refs.md) | `stack-refs` | What this plugin carries from the foundation book — one folder per book domain, a leaf complete enough to read with no book beside it, one folder per stack… | ✅ |
 | [06-providers.md](06-providers.md) | `apps-providers` | One folder for the stack this domain serves, carrying both halves — the build steps and the material a core skill loads, and the two doors whose private rules… | ✅ |
 | [07-tests.md](07-tests.md) | `apps-tests` | How this plugin proves itself — one tier, mirrored exactly on its own source, behind a runner that walks and judges on an exit code, and a harness that drives… | ✅ |
-<!-- /spn:generated -->
+<!-- /spn:region -->

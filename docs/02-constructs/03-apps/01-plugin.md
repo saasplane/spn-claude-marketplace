@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "apps-plugin",
-  "variant": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "The Plugin",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# The Plugin
-
-`For: Architect · Engineering leader` · `Status: 🔮 PLANNING`
+## Overview
 
 This plugin is the one folder everything in the apps domain ships from, and the folder an install copies whole. Read this page to see what it claims about itself, who is entitled to load it, and what its version number means. It covers the manifest, the world that earns it, and the version rule it shares with the marketplace's other three plugins.
-
-## Overview
 
 Two things about a plugin are worth separating before anything else. **Its identity is its own** — the name and the description, which say what this plugin carries and therefore whether the work at hand has anything to do with it. **Its version is not its own** — every plugin in this marketplace carries the same number, and a release moves all of them together.
 

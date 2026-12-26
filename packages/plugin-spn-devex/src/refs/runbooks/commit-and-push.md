@@ -1,21 +1,55 @@
-<!-- spn:runbook
+<!-- spn:plugin
 {
   "id": "commit-and-push",
+  "type": "RUNBOOK",
   "title": "Commit and push",
   "stage": "deliver",
   "owner": "spn-devex",
   "version": 1,
-  "triggers": ["a change is ready to commit", "a branch is ready to push"],
-  "steps": [
-    { "id": "gates", "do": "Run the repository's gates on the tree, and format only what the gate names; never run Prettier on Markdown", "command": "spnutils apps test", "rule": "RULE.DEVEX.WORKSPACE.281" },
-    { "id": "commit", "do": "Commit by explicit path, on the workstream's branch, never in a main checkout", "command": "git commit", "rule": "RULE.DEVEX.WORKSPACE.382" },
-    { "id": "push", "do": "Push once per repository per pass, from the typed command and never from inside a script", "command": "git push", "rule": "RULE.DEVEX.WORKSPACE.318" }
+  "triggers": [
+    "a change is ready to commit",
+    "a branch is ready to push"
   ],
-  "doneWhen": { "check": "push-tiers", "artifact": "a whole green run recorded at the tree being pushed" },
+  "steps": [
+    {
+      "id": "gates",
+      "do": "Run the repository's gates on the tree, and format only what the gate names; never run Prettier on Markdown",
+      "command": "spnutils apps test",
+      "rule": "RULE.DEVEX.WORKSPACE.281"
+    },
+    {
+      "id": "commit",
+      "do": "Commit by explicit path, on the workstream's branch, never in a main checkout",
+      "command": "git commit",
+      "rule": "RULE.DEVEX.WORKSPACE.382"
+    },
+    {
+      "id": "push",
+      "do": "Push once per repository per pass, from the typed command and never from inside a script",
+      "command": "git push",
+      "rule": "RULE.DEVEX.WORKSPACE.318"
+    }
+  ],
+  "doneWhen": {
+    "check": "push-tiers",
+    "artifact": "a whole green run recorded at the tree being pushed"
+  },
   "blocking": true,
-  "trust": true
+  "trust": true,
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/commit-and-push.md",
+        "section": null,
+        "seen": "b0d7f65f"
+      }
+    ]
+  }
 }
 -->
+
 # Commit and push
 
 `Runbook: deliver · spn-devex · v1`

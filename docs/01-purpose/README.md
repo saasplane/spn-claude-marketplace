@@ -1,7 +1,6 @@
 <!-- spn:doc
 {
   "id": "spn-claude-marketplace-purpose",
-  "variant": "purpose",
   "title": "This repository",
   "lenses": ["ARCHITECT"],
   "status": "DONE",
@@ -10,10 +9,6 @@
   "keywords": ["purpose", "marketplace", "scope", "holds", "refuses", "built", "proved", "product"]
 }
 -->
-
-# This repository
-
-`For: Architect` · `Status: ✅ DONE`
 
 ## Overview
 

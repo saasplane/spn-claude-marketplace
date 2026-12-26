@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "surface-tests",
-  "variant": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Tests",
   "lenses": ["QA", "WEB_DEV"],
   "status": "PLANNING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# Tests
-
-`For: Quality engineer · Web developer` · `Status: 🔮 PLANNING`
+## Overview
 
 This plugin ships a rule that runs on a person's design file, so it owes proof of its own. Read this page to see how the proof is arranged: one tier, mirrored on the source, behind a runner that walks the folder and judges each suite on its exit code.
-
-## Overview
 
 A test sits at the path of the file it proves, under `tests/unit/`, and a suite is a file named `t-<name>.mjs`. The runner finds every suite by walking, so a new suite runs the day it exists. **The design skill's scripts are proven here too**, because they ship in this plugin and are read by the Figma connector.
 

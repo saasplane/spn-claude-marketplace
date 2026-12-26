@@ -1,0 +1,29 @@
+{
+  "id": "01-install-the-plugins",
+  "isActive": true,
+  "code": "SET_UP_INSTALL_THE_PLUGINS",
+  "slug": "01-install-the-plugins",
+  "status": "PUBLISHED",
+  "name": null,
+  "categoryId": "set-up",
+  "language": "en-US",
+  "title": "Install the Plugins",
+  "description": "Put the plugin set into a workspace from a directory or from git, refresh it so the installed bytes are replaced, and prove which version a session is running.",
+  "summary": null,
+  "keywords": [
+    "install",
+    "plugins",
+    "marketplace",
+    "agent-sync",
+    "scope",
+    "cache",
+    "refresh",
+    "verify"
+  ],
+  "image": null,
+  "banner": null,
+  "tagIds": [],
+  "personaCodes": [],
+  "relatedIds": [],
+  "body": "file:body.md"
+}

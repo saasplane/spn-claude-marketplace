@@ -56,12 +56,12 @@ function filesOnDisk(base, path) {
   return readdirSync(at).filter((name) => !name.startsWith(".")).flatMap((name) => filesOnDisk(base, join(path, name)));
 }
 
-/** The book paths a package's files restate, read from their `spn:restates` stamps, each as its path from the workspace. */
+/** The book paths a package's files restate, read from the `restates` of their `spn:plugin` heads (the `docs` they restate and the `files` they copy), each as its path from the workspace. */
 export function restatedOf(root, label) {
   const out = new Set();
   for (const rel of filesUnder(root, join("packages", label)).filter((one) => one.endsWith(".md"))) {
-    const block = /<!--\s*spn:restates\s*(\{[\s\S]*?\})\s*-->/.exec(readFileSync(join(root, rel), "utf8"));
-    try { for (const doc of JSON.parse(block?.[1] ?? "{}").docs ?? []) if (typeof doc.path === "string") out.add(doc.path); } catch { /* the restates check names an unreadable block */ }
+    const block = /<!--\s*spn:plugin\s*(\{[\s\S]*?\})\s*-->/.exec(readFileSync(join(root, rel), "utf8"));
+    try { const restates = JSON.parse(block?.[1] ?? "{}").restates ?? {}; for (const doc of [...(restates.docs ?? []), ...(restates.files ?? [])]) if (typeof doc.path === "string") out.add(doc.path); } catch { /* the restates check names an unreadable block */ }
   }
   return [...out].sort();
 }

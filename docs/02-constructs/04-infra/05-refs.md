@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "estate-refs",
-  "variant": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Refs",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# Refs
-
-`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 Refs is where the estate's own vocabulary — the words for the infrastructure a product runs on — is restated in full, as cards, for a reader who may never open the foundation book. Read this page before you write a value into an estate declaration, or when a word in one is unfamiliar. It covers which file marks each part, which layer owns which action, how a resource name is composed, and what a declaration must never contain.
-
-## Overview
 
 An estate is declared in a small vocabulary, and every one of the words is precise: get one wrong and the mistake is expensive rather than embarrassing.
 

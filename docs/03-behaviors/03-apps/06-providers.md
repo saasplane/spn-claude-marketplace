@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-apps-providers",
-  "variant": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Providers",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Providers
-
-`For: Architect · Backend developer` · `Status: 🔮 PLANNING`
+## Overview
 
 The table below lists the promises [Providers](../../02-constructs/03-apps/06-providers.md) makes. A row says what somebody can do and what they see when they do it.
 

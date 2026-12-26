@@ -119,7 +119,7 @@ ok("a report page has no template, so a report with no Recommendations is told n
 
 console.log("\n=== variants: a template's sections, then the set its head's field picks");
 const sec = (heading) => ({ heading, required: true });
-const variantTemplate = parseTemplate("x-template.md", "<!-- spn:template " + JSON.stringify({ kinds: ["X"], head: "DASHBOARD", sections: [sec("Summary")], variants: { by: "dashboardType", sets: { ORG: [sec("Teams")], REPO: [sec("Packages")], "": [sec("Notes")] } } }) + " -->");
+const variantTemplate = parseTemplate("x-template.md", "<!-- spn:plugin " + JSON.stringify({ type: "TEMPLATE", restates: {}, template: { kinds: ["X"], head: "DASHBOARD", sections: [sec("Summary")], variants: { by: "dashboardType", sets: { ORG: [sec("Teams")], REPO: [sec("Packages")], "": [sec("Notes")] } } }, page: null }) + " -->");
 const dash = (type, body) => `<!-- spn:page\n{ "mtype": "DASHBOARD"${type ? `, "dashboardType": "${type}"` : ""} }\n-->\n\n# D\n\n${body}`;
 const vfound = (type, body) => checkAgainst("d.md", dash(type, body), variantTemplate);
 ok("a dashboard of type ORG holding Summary and Teams has no finding", vfound("ORG", "## Summary\n\nx\n\n## Teams\n\nx\n").length === 0, vfound("ORG", "## Summary\n\nx\n\n## Teams\n\nx\n").join("\n"));
@@ -127,7 +127,7 @@ ok("a dashboard of type ORG without Teams is told so, and is not asked for Packa
 const unknown = vfound("MOON", "## Summary\n\nx\n");
 ok("an unknown type is a finding that names the known values", unknown.some((m) => m.includes("MOON") && m.includes("ORG, REPO") && !m.includes(", ,")), unknown.join("\n"));
 ok("a dashboard with no type takes the empty set", vfound("", "## Summary\n\nx\n\n## Notes\n\nx\n").length === 0, vfound("", "## Summary\n\nx\n\n## Notes\n\nx\n").join("\n"));
-ok("a template with no variants behaves as before", checkAgainst("d.md", "# D\n\n## Summary\n\nx\n", parseTemplate("y-template.md", "<!-- spn:template " + JSON.stringify({ kinds: ["Y"], sections: [sec("Summary")] }) + " -->")).length === 0);
+ok("a template with no variants behaves as before", checkAgainst("d.md", "# D\n\n## Summary\n\nx\n", parseTemplate("y-template.md", "<!-- spn:plugin " + JSON.stringify({ type: "TEMPLATE", restates: {}, template: { kinds: ["Y"], sections: [sec("Summary")] }, page: null }) + " -->")).length === 0);
 
 console.log("\n=== the hook never blocks");
 ok("[a thin concept] the verdict is a note and never a deny", verdictOf(checkPageTemplate(write(conceptPath, thinConcept))) === "note");

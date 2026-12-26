@@ -1,22 +1,63 @@
-<!-- spn:runbook
+<!-- spn:plugin
 {
   "id": "milestone",
+  "type": "RUNBOOK",
   "title": "Mark a milestone",
   "stage": "build",
   "owner": "spn-devex",
   "version": 1,
-  "triggers": ["a pull request merges", "a release ships", "an arc lands", "a workstream closes"],
-  "steps": [
-    { "id": "rows", "do": "Stamp the rows the milestone moved", "command": "spn-devex workstream row state", "rule": "RULE.DEVEX.WORKSPACE.275" },
-    { "id": "note", "do": "Write the milestone in the arc's log as a note", "command": "spn-devex workstream row note", "rule": "RULE.DEVEX.WORKSPACE.275" },
-    { "id": "progress", "do": "Write the progress line", "command": "spn-devex workstream progress write", "rule": null },
-    { "id": "warm", "do": "Tell it to the developer as a teammate would, in one warm line", "command": null, "rule": "RULE.DEVEX.WORKSPACE.206" }
+  "triggers": [
+    "a pull request merges",
+    "a release ships",
+    "an arc lands",
+    "a workstream closes"
   ],
-  "doneWhen": { "check": null, "artifact": "a log note dated after the pull request or the release" },
+  "steps": [
+    {
+      "id": "rows",
+      "do": "Stamp the rows the milestone moved",
+      "command": "spn-devex workstream row state",
+      "rule": "RULE.DEVEX.WORKSPACE.275"
+    },
+    {
+      "id": "note",
+      "do": "Write the milestone in the arc's log as a note",
+      "command": "spn-devex workstream row note",
+      "rule": "RULE.DEVEX.WORKSPACE.275"
+    },
+    {
+      "id": "progress",
+      "do": "Write the progress line",
+      "command": "spn-devex workstream progress write",
+      "rule": null
+    },
+    {
+      "id": "warm",
+      "do": "Tell it to the developer as a teammate would, in one warm line",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.206"
+    }
+  ],
+  "doneWhen": {
+    "check": null,
+    "artifact": "a log note dated after the pull request or the release"
+  },
   "blocking": false,
-  "trust": false
+  "trust": false,
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/milestone.md",
+        "section": null,
+        "seen": "0dca43b6"
+      }
+    ]
+  }
 }
 -->
+
 # Mark a milestone
 
 `Runbook: build · spn-devex · v1`

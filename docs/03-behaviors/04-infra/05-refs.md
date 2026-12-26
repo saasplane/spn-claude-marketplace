@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-estate-refs",
-  "variant": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Refs",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Refs
-
-`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 This page lists the promises [Refs](../../02-constructs/04-infra/05-refs.md) makes. A row says what somebody can do and what they see when they do it.
 

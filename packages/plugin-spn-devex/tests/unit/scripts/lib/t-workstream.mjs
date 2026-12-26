@@ -244,16 +244,16 @@ console.log("\n=== a preview's Open takes the id `open` — S169");
   ok("a second write finds it current", lib.previewWithOpen(ws, preview, added, open) === added);
   const dropped = lib.previewWithOpen(ws, preview, added, answered);
   ok("the card answered drops the `open` section and leaves the page's s5", !dropped.includes('id="open"') && !dropped.includes("sds-open") && dropped.includes("<p>kept</p>"), dropped);
-  const marker = "  <!-- spn:generated open — do not edit inside these markers; `workstream question show` writes it from questions.jsonl -->";
-  const before = taken.replace("</div>\n", `<section id="s5" data-block="reasons">\n${marker}\n  <p>stale</p>\n  <!-- /spn:generated -->\n</section>\n</div>\n`);
+  const marker = "  <!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"open\",\"by\":\"workstream question show\"} -->";
+  const before = taken.replace("</div>\n", `<section id="s5" data-block="reasons">\n${marker}\n  <p>stale</p>\n  <!-- /spn:region -->\n</section>\n</div>\n`);
   const updated = lib.previewWithOpen(ws, preview, before, open);
   ok("a page written with the block in a second s5 updates, and that section takes the id `open`",
     updated.includes('<h4 id="q8">') && !updated.includes("<p>stale</p>") && updated.includes('<section id="open" data-block="reasons">') && updated.split('id="s5"').length === 2, updated);
-  const template = `<section id="s1"><h2>Overview</h2></section>\n<section id="s5" data-block="reasons">\n${marker}\n  <p>stale</p>\n  <!-- /spn:generated -->\n</section>\n`;
+  const template = `<section id="s1"><h2>Overview</h2></section>\n<section id="s5" data-block="reasons">\n${marker}\n  <p>stale</p>\n  <!-- /spn:region -->\n</section>\n`;
   const fromTemplate = lib.previewWithOpen(ws, preview, template, open);
   ok("a template page holding its Open as its only s5 updates and keeps s5", fromTemplate.includes('<h4 id="q8">') && fromTemplate.includes('<section id="s5" data-block="reasons">'), fromTemplate);
   ok("and the card answered drops that s5 section", !lib.previewWithOpen(ws, preview, fromTemplate, answered).includes("<section id=\"s5\""));
-  const authored = `<section id="s3"><h2>Mine</h2>\n${marker}\n  <p>stale</p>\n  <!-- /spn:generated -->\n<p>my words</p>\n</section>\n`;
+  const authored = `<section id="s3"><h2>Mine</h2>\n${marker}\n  <p>stale</p>\n  <!-- /spn:region -->\n<p>my words</p>\n</section>\n`;
   const authoredDropped = lib.previewWithOpen(ws, preview, authored, answered);
   ok("a block inside a section of another id loses the block alone, never the section", authoredDropped.includes("<p>my words</p>") && !authoredDropped.includes("stale"), authoredDropped);
 }

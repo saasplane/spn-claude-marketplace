@@ -16,7 +16,7 @@ export type Summarised = { page: string; seen: string };
 
 const BLOCK = /<!--\s*spn:doc\s*([\s\S]*?)-->/;
 /** A generated region is written by a command, so a door inside it is the command's, not the overview's own (a glossary links every construct). */
-const GENERATED = /<!-- spn:generated [\s\S]*?<!-- \/spn:generated -->/g;
+const GENERATED = /<!-- spn:region [\s\S]*?<!-- \/spn:region -->/g;
 
 /** The `summarises` list an overview's block carries, or null where it carries none (or no readable block). */
 export function summarisesOf(text: string): Summarised[] | null {

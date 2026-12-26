@@ -9,15 +9,13 @@
 }
 -->
 
-# spn-surface
-
-`For: UX designer · Web developer` · `Status: 🔮 PLANNING`
+## Overview
 
 The model for everything a plugin can say about what a person sees and touches before a stack is chosen. One file per construct, in an order where nothing appears before something it depends on.
 
 Each construct here is the Surface form of one in the core domain, so read its counterpart there first. The shape a check takes, what a skill is, and how a ref is stamped are all settled in the core domain and are not restated in this one.
 
-<!-- spn:generated constructs — do not edit inside these markers; `docs.ts face` writes it -->
+<!-- spn:region {"type":"GENERATED","kind":"constructs","by":"docs.ts face"} -->
 
 | Construct | What it is |
 | --- | --- |
@@ -27,7 +25,7 @@ Each construct here is the Surface form of one in the core domain, so read its c
 | [Scripts](04-scripts.md) | Every file this plugin runs, sorted by what calls it. |
 | [Refs](05-refs.md) | The foundation book's Surface rules, carried inside this plugin for a reader with no other copy. |
 | [Tests](06-tests.md) | How this plugin proves the check and the scripts it ships. |
-<!-- /spn:generated -->
+<!-- /spn:region -->
 
 ## surface
 

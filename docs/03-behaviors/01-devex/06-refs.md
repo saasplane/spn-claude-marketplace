@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-ref-set",
-  "variant": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Refs",
   "lenses": ["VOICE", "ARCHITECT"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Refs
-
-`For: Editor · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 [Refs](../../02-constructs/01-devex/06-refs.md) makes the promises below. A row says what somebody can do and what they see when they do it.
 

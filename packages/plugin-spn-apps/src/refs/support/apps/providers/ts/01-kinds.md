@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/01-kinds.md",
-      "seen": "d58410d5"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/01-kinds.md",
+        "seen": "d58410d5"
+      }
+    ]
+  }
 }
 -->
+
 # Kinds — what this stack realizes, and what it derives
 
 **Source of truth:** the foundation's `10-providers/ts/01-kinds.md`. Read this as the restatement; that chapter governs.

@@ -2,18 +2,21 @@
 name: review
 description: Read an estate plan or a declaration diff back before anything applies - what a plan must name, what it must never contain, and how a declaration change is presented as one line per choice. Use before any --apply or --approve, when a plan output needs a verdict, or when checking that a declaration change renders exactly what was intended and nothing more.
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-      "seen": "a86aba57"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
+        "seen": "a86aba57"
+      }
+    ]
+  }
 }
 -->
 

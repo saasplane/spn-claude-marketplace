@@ -1,54 +1,58 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "section": "The masthead, and the opening",
-      "seen": "f78e60b7"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "section": "The blocks — what a page reaches for instead of prose",
-      "seen": "a59381e6"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "section": "One dialect, and one reader that holds it",
-      "seen": "ecd1779d"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "section": "Each block, once",
-      "seen": "8fe6880a"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "section": "Which block a content takes, and how its fence is written",
-      "seen": "99a81868"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "section": "Records, panels and tabs in full",
-      "seen": "158e65a1"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "section": "Code on a page is read from a file",
-      "seen": "e2bdf683"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "section": "Figures, and when a section earns one",
-      "seen": "ebac5832"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-      "section": "A domain README is the overview",
-      "seen": "6dd042bb"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "The masthead, and the opening",
+        "seen": "f78e60b7"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "The blocks — what a page reaches for instead of prose",
+        "seen": "a59381e6"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "One dialect, and one reader that holds it",
+        "seen": "ecd1779d"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "Each block, once",
+        "seen": "8fe6880a"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "Which block a content takes, and how its fence is written",
+        "seen": "99a81868"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "Records, panels and tabs in full",
+        "seen": "158e65a1"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "Code on a page is read from a file",
+        "seen": "e2bdf683"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "Figures, and when a section earns one",
+        "seen": "ebac5832"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "A domain README is the overview",
+        "seen": "6dd042bb"
+      }
+    ]
+  }
 }
 -->
+
 # Blocks, in the one dialect you actually write
 
 **Source of truth:** the foundation's `04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md` — *The blocks*, *One dialect, and one reader that holds it*, *Each block, once* and *Which block a content takes, and how its fence is written* — and `05-pages.md` — *The masthead, and the opening*. This file restates them for an agent that ships without the book beside it; where the two disagree, the book wins. The figures a block holds are restated in the figures ref beside this file.

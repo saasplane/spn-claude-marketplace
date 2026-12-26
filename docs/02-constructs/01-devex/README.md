@@ -9,15 +9,13 @@
 }
 -->
 
-# spn-devex
-
-`For: Architect · Backend developer` · `Status: 🔮 PLANNING`
+## Overview
 
 The model for the plugin every repository loads, whatever world it declares. One file per construct, in an order where nothing appears before something it depends on.
 
 Read the first two before anything else. The plugin is the container, and the hook is the shape every piece of running code here takes. Everything below them is one kind of thing that container can hold.
 
-<!-- spn:generated constructs — do not edit inside these markers; `docs.ts face` writes it -->
+<!-- spn:region {"type":"GENERATED","kind":"constructs","by":"docs.ts face"} -->
 
 | Construct | What it is |
 | --- | --- |
@@ -29,7 +27,7 @@ Read the first two before anything else. The plugin is the container, and the ho
 | [Scripts](05-scripts.md) | Every file a plugin can run lives in one folder, sorted by what calls it. |
 | [Providers](07-providers.md) | Everything that changes with a stack or a cloud lives in one folder, and nowhere else. |
 | [Tests](08-tests.md) | A suite sits at the same path as the file it proves, so nothing has to be searched for. |
-<!-- /spn:generated -->
+<!-- /spn:region -->
 
 ## devex
 

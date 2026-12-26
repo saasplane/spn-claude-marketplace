@@ -2,18 +2,21 @@
 name: new
 description: Stand up a new estate node or a new estate repository with spnutils infra scaffold - choosing the type, placing it, and knowing what its manifest must carry. Use when an estate repo must be minted, when an organization or platform node is needed, or when a platform needs a new lifecycle module package. Not for changing an existing node's declaration (implement skill) and not for publishing one (release skill).
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-      "seen": "492f430e"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
+        "seen": "492f430e"
+      }
+    ]
+  }
 }
 -->
 

@@ -1,24 +1,20 @@
 <!-- spn:doc
 {
   "id": "ref-set",
-  "variant": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Refs",
   "lenses": ["VOICE", "ARCHITECT"],
   "status": "PLANNING",
   "dependsOn": ["plugin-set"],
   "description": "A copy of a rule that says the moment it has fallen behind.",
   "summary": "A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read.",
-  "keywords": ["ref", "spn:restates", "seen", "hash", "drift", "unstamped"]
+  "keywords": ["ref", "spn:plugin", "seen", "hash", "drift", "unstamped"]
 }
 -->
 
-# Refs
-
-`For: Editor · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 A ref is a markdown restatement of one or more foundation chapters, carrying a hash of the exact text it last read. Read this page before you write a new ref, or when a drift check tells you one has fallen behind. It explains how the hash lets a run report a chapter that moved, and the three ways a restatement can fail to be comparable at all.
-
-## Overview
 
 A citation nobody checks is a promise nobody keeps. The chapter it names moves on, the words copied from it quietly stop being true, and nobody finds out until it matters. A ref is how this repository keeps that promise: the hash lets a run say *this chapter moved since I copied it*.
 
@@ -31,7 +27,7 @@ This construct realizes the book's `01-devex/02-agent/04-plugins`.
 | Term | Contract term | What it means |
 | --- | --- | --- |
 | a ref | — | a markdown file under a plugin's `refs/`, restating part of the foundation book for a reader who cannot open it |
-| the block | `spn:restates` | a comment at the top of that file, holding strict JSON, naming what the file restates |
+| the block | `spn:plugin` | a comment at the top of that file, holding strict JSON, naming what the file restates |
 | a stamp | `Citation` | one entry of the block — a chapter's path, an optional section, and the hash last read there |
 | the hash | `seen` | eight characters over the cited text, with trailing spaces and surrounding blank lines removed |
 | drift | — | a stamp whose hash no longer matches the chapter's text today |
@@ -87,7 +83,7 @@ A check that walks only the block can validate only what the file declared, so a
 
 ### Restatement failures — Three ways a restatement fails, and they are not the same finding
 
-:::records{view=rows name=Finding}
+:::items{view=rows name=Finding}
 - **Undeclared** — prose naming a source the block leaves out, which no run can see
 - **Unstamped** — a file saying what it restates and carrying no block at all, so nothing machine-readable exists to compare
 - **Unread** — a name no check can resolve to a file, which is an under-report rather than a hidden fault

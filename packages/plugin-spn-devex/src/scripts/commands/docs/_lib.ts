@@ -30,6 +30,7 @@ import { GUIDE_PAGE_SUFFIX, ARTIFACT_FOLDERS, VISIBILITY, VISIBILITY_OF, visibil
 import { ANY_SERVED_NAMES, OWN_COPY, PAGE_SCRIPT, STYLESHEET, anyNameOf, cutVersions, linksSharedStyles,
   stylesDir, BUNDLED_SUFFIX } from "../../../../../plugin-support-lib/src/lib/page-styles.ts";
 import { under } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { REGION_CLOSE, generatedOpen, regionKind } from "../../../../../plugin-support-lib/src/lib/tags.ts";
 export type Grade = "RULE" | "SOFT";
 /**
  * One finding. `file` is the file it is printed against. `about` is set where the finding compares
@@ -523,9 +524,10 @@ export const COLUMN_READING: Record<string, { says: string; ok: (cell: string) =
 export function checkGeneratedColumns(file: string, src: string): Finding[] {
   const f: Finding[] = [];
   if (!file.endsWith(".md")) return f;
-  const re = /<!-- spn:generated (\S+)[^>]*-->([\s\S]*?)<!-- \/spn:generated -->/g;
+  const re = /<!--\s*spn:region\s*(\{[^\n]*?"type"\s*:\s*"GENERATED"[^\n]*?\})\s*-->([\s\S]*?)<!--\s*\/spn:region\s*-->/g;
   for (const m of src.matchAll(re)) {
-    const kind = m[1];
+    const kind = regionKind(m[1]);
+    if (kind === null) continue;
     for (const t of headedTables(m[2])) {
       t.head.forEach((heading, col) => {
         const reading = COLUMN_READING[heading];
@@ -1169,8 +1171,8 @@ export function checkGovernsMap(file: string, src: string): Finding[] {
   const f: Finding[] = [];
   const repo = repoOf(file);
   if (!repo) return f;
-  for (const region of src.matchAll(/<!-- spn:generated contents[^>]*-->([\s\S]*?)<!-- \/spn:generated -->/g)) {
-    const rows = region[1].split("\n").map((l) => l.trim()).filter((l) => l.startsWith("|"))
+  for (const region of src.matchAll(/<!--\s*spn:region\s*(\{[^\n]*?"kind"\s*:\s*"contents"[^\n]*?\})\s*-->([\s\S]*?)<!--\s*\/spn:region\s*-->/g)) {
+    const rows = region[2].split("\n").map((l) => l.trim()).filter((l) => l.startsWith("|"))
       .map((l) => l.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim()));
     const column = (rows[0] ?? []).findIndex((c) => c.toLowerCase() === "governs");
     if (column < 0) continue;
@@ -1701,8 +1703,12 @@ export function checkVocabularyCoverage(
 
 // What is generated is generated, and it sits between markers so the prose around it is a person's.
 // `face` writes the same bytes on every run: it reads, renders, and replaces the marked region only.
-export const BEGIN = (what: string) => `<!-- spn:generated ${what} — do not edit inside these markers; \`docs.ts face\` writes it -->`;
-export const END = "<!-- /spn:generated -->";
+// `what` is the kind, then any `key=value` parameter a block takes (`surface-design-language spec=<path>`): the marker is a GENERATED `spn:region`.
+export const BEGIN = (what: string) => {
+  const [kind, ...params] = what.split(" ");
+  return generatedOpen(kind, "docs.ts face", Object.fromEntries(params.map((one) => [one.slice(0, one.indexOf("=")), one.slice(one.indexOf("=") + 1)])));
+};
+export const END = REGION_CLOSE;
 
 export function replaceRegion(src: string, what: string, body: string): string {
   const begin = BEGIN(what);
@@ -2163,7 +2169,11 @@ export function domainFaces(tree: string, concept: string | null): { faces: Map<
 export const FACE_BLOCKS = ["constructs", "contents", "tags", "surface-catalogue", "surface-design-language"] as const;
 
 /** A marker of the two surface blocks: `surface-catalogue`, or `surface-design-language spec=<path from docs/>`. */
-const SURFACE_MARKER = /<!-- spn:generated (surface-catalogue|surface-design-language)((?: [\w-]+=\S+)*) —/g;
+const SURFACE_MARKER = /<!--\s*spn:region\s*(\{[^\n]*?"kind"\s*:\s*"(surface-catalogue|surface-design-language)"[^\n]*?\})\s*-->/g;
+/** The `what` a surface marker names: its kind, then `spec=<path>` where it carries one. */
+const surfaceWhat = (json: string, kind: string): string => {
+  try { const spec = (JSON.parse(json) as { spec?: unknown }).spec; return typeof spec === "string" ? `${kind} spec=${spec}` : kind; } catch { return kind; }
+};
 
 /**
  * The surface blocks: each marker in a seat names what it draws, and a marker that cannot be resolved is a finding, never a skip.
@@ -2173,8 +2183,8 @@ function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: 
   const carriers: Array<{ file: string; src: string; markers: Array<{ block: string; what: string; spec: string | null }> }> = [];
   for (const file of walkFiles(tree, (p) => p.endsWith(".md"))) {
     const src = readFileSync(file, "utf8");
-    if (!src.includes("spn:generated surface-")) continue;
-    const markers = [...src.matchAll(SURFACE_MARKER)].map((m) => ({ block: m[1], what: m[1] + m[2], spec: /(?:^| )spec=(\S+)/.exec(m[2])?.[1] ?? null }));
+    if (!src.includes('"kind":"surface-')) continue;
+    const markers = [...src.matchAll(SURFACE_MARKER)].map((m) => { const what = surfaceWhat(m[1], m[2]); return { block: m[2], what, spec: /(?:^| )spec=(\S+)/.exec(what)?.[1] ?? null }; });
     if (markers.length) carriers.push({ file, src, markers });
   }
   const catalogueFile = join(tree, "specs", "surface", "catalogue", "spcatalogue.json");

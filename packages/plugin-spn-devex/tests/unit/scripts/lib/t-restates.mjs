@@ -36,7 +36,7 @@ put(join(book, "docs", SEAT.constructs, "01-rules.md"), [
 ].join("\n"));
 put(join(market, "packages", "plugin-spn-devex", "src", "refs", "agent.md"),
   "# Agent\n\n## The rules of a reply\n\n**A reply starts with the answer.** (`RULE.DEVEX.AGENT.901` · MUST · short)\n");
-const cited = `<!-- spn:restates\n{ "docs": [ { "path": "spn-foundation/docs/${SEAT.constructs}/01-rules.md", "seen": "x" } ] }\n-->\n\n# Contract\n\nSteps.\n`;
+const cited = `<!-- spn:plugin\n{"type":"REFERENCE","restates":{ "docs": [ { "path": "spn-foundation/docs/${SEAT.constructs}/01-rules.md", "seen": "x" } ] }}\n-->\n\n# Contract\n\nSteps.\n`;
 put(join(market, "packages", "plugin-spn-apps", "src", "skills", "implement", "steps", "contract.md"), cited);
 put(join(market, "packages", "plugin-spn-apps", "src", "skills", "implement", "steps", "ui.md"), "# UI\n\nSteps.\n");
 put(join(market, "packages", "plugin-spn-apps", "src", "skills", "implement", "SKILL.md"), "---\nname: implement\ndescription: The skill.\n---\n\nThe skill.\n");

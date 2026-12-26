@@ -9,15 +9,13 @@
 }
 -->
 
-# spn-apps
-
-`For: Backend developer · Web developer` · `Status: 🔮 PLANNING`
+## Overview
 
 The model for everything that can only be said about one stack. One file per construct, in an order where nothing appears before something it depends on.
 
 Each construct here is the stack-concrete form of one in the core domain, so read its counterpart there first. The shape a check takes, what a tool is, and how a skill is matched are all settled in the core domain and are not restated in this one.
 
-<!-- spn:generated constructs — do not edit inside these markers; `docs.ts face` writes it -->
+<!-- spn:region {"type":"GENERATED","kind":"constructs","by":"docs.ts face"} -->
 
 | Construct | What it is |
 | --- | --- |
@@ -28,4 +26,4 @@ Each construct here is the stack-concrete form of one in the core domain, so rea
 | [Refs](05-refs.md) | The foundation book's rules, carried inside this plugin for a reader with no other copy. |
 | [Providers](06-providers.md) | The one folder where a language may be named at all. |
 | [Tests](07-tests.md) | How this plugin proves the rules it holds every other repository to. |
-<!-- /spn:generated -->
+<!-- /spn:region -->

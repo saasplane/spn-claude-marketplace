@@ -1,15 +1,18 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/03-platform/01-core/01-tenancy.md",
-      "seen": "6cf6d47f"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/",
-      "seen": "e6dad8bb"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/03-platform/01-core/01-tenancy.md",
+        "seen": "6cf6d47f"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/",
+        "seen": "e6dad8bb"
+      }
+    ]
+  }
 }
 -->
 

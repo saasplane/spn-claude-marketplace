@@ -1,15 +1,18 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",
-      "seen": "1b0dc795"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/05-measures/",
-      "seen": "51c7e14c"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",
+        "seen": "1b0dc795"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/05-measures/",
+        "seen": "51c7e14c"
+      }
+    ]
+  }
 }
 -->
 

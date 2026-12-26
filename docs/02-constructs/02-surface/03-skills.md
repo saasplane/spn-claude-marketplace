@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "surface-skills",
-  "variant": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Skills",
   "lenses": ["UX", "WEB_DEV"],
   "status": "PLANNING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# Skills
-
-`For: UX designer · Web developer` · `Status: 🔮 PLANNING`
+## Overview
 
 A skill belongs to this domain when it describes work on what a person sees and touches before any code is written, which today is one skill: `design`. Read this page to see what the skill produces, which steps it reads only when the work reaches them, and why it serves the ideate stage. It explains the skill's shape and leaves its rules to the refs.
-
-## Overview
 
 The design skill answers a request to design, lay out or draw a page, a screen or a flow of pages. **Its result is a tree of named blocks, one tree for each page**, and it writes no code. The decisions it orders are the ones the Surface standards order, and the blocks come last:
 

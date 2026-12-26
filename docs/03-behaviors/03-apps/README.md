@@ -9,9 +9,7 @@
 }
 -->
 
-# spn-apps — What It Promises
-
-`For: Backend developer · Web developer` · `Status: 🔮 PLANNING`
+## Overview
 
 Each file here holds the rows of one construct, and it sits at the same path and the same number as the construct that states them.
 

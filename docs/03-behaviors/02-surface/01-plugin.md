@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-surface-plugin",
-  "variant": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — The Plugin",
   "lenses": ["ARCHITECT", "UX"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — The Plugin
-
-`For: Architect · UX designer` · `Status: 🔮 PLANNING`
+## Overview
 
 The table below lists the promises [The Plugin](../../02-constructs/02-surface/01-plugin.md) makes. A row says what somebody can do and what they see when they do it.
 

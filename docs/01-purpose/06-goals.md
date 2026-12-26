@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "spn-claude-marketplace-purpose-goals",
-  "variant": "purpose",
+  "type": "PURPOSE_GOALS",
   "title": "Goals",
   "lenses": ["ARCHITECT"],
   "status": "DONE",
@@ -10,10 +10,6 @@
   "keywords": ["purpose", "goals", "proof", "drift", "suites"]
 }
 -->
-
-# Goals
-
-`For: Architect` · `Status: ✅ DONE`
 
 ## Overview
 

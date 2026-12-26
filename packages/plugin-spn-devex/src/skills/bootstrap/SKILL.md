@@ -2,18 +2,21 @@
 name: bootstrap
 description: Open the door of an empty workspace and start a partner's new platform short - three paths (start a new platform, join an existing one, just look around); for a new platform a few questions in chat, then the organization workstream written from the layout data, one product's shape and its first build when the partner takes them, the ground's accounts checked when the work first needs each, and each answer recorded once; at the first build the acts that bring the organization up, make and release the estate, create the platform repo and its skeletons, name the provider keys and run the stack; for a joiner one question, then the workspace, the clones, the sign-ins, the running stack and an onboarding read. Use when the workspace holds no sprepo.json at all, when someone is starting a new organization or platform from nothing, when a new developer is joining a team's platform from a fresh workspace, or when the session orientation reports day-0 mode. Interactive by design - you ask, they answer, and no act runs on an answer nobody gave. Stack-agnostic. It also brings the local stack up again after a reset (the layers in order, a hosted vendor as a module, the destructive operations, diagnosing) and wires the workspace one level above the repo (workspace commands, the saasplane env, when work earns a workstream).
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
-      "seen": "4d19f9db"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
+        "seen": "4d19f9db"
+      }
+    ]
+  }
 }
 -->
 

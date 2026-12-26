@@ -1,5 +1,27 @@
 <!-- spn:doc
-{"id":"spn-infra-capabilities-estate-refs","variant":"capability","title":"Refs in spn-infra","lenses":["INFRA","ARCHITECT"],"status":"DONE","realizes":["estate-refs"],"description":"The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates, the laws a…","summary":"The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates, the laws a declaration must hold to, and what each cloud calls the things the model names.","keywords":["ref","manifest","layer","naming","laws","coordinates"]}
+{
+  "id": "spn-infra-capabilities-estate-refs",
+  "title": "Refs in spn-infra",
+  "lenses": [
+    "INFRA",
+    "ARCHITECT"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "estate-refs"
+  ],
+  "description": "The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates, the laws a…",
+  "summary": "The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates, the laws a declaration must hold to, and what each cloud calls the things the model names.",
+  "keywords": [
+    "ref",
+    "manifest",
+    "layer",
+    "naming",
+    "laws",
+    "coordinates"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Refs in spn-infra
@@ -24,7 +46,7 @@ The cards sit under `packages/plugin-spn-infra/src/refs/support/infra/`. Each re
 
 ## Follows the pattern
 
-- The `spn:restates` block, the stamp and what drift means — [Refs](../../../02-constructs/01-devex/06-refs.md)
+- The `spn:plugin` block, the stamp and what drift means — [Refs](../../../02-constructs/01-devex/06-refs.md)
 - How a ref is stamped, parsed and compared — [Refs in spn-devex](../../01-devex/plugin-spn-devex/06-refs.md)
 
 ## Special handling

@@ -2,18 +2,21 @@
 name: build
 description: The contract-first build loop and the repository standard it is built inside - the declaration a node makes, the order work is done in, what each layer may and may not do, what must be regenerated before anything is committed, and how a repository is wired for the agent. Use when creating a repo or project, adding a package or app, implementing a capability, changing an existing one, or judging whether code sits in the right layer. Stack-agnostic; the domain plugin supplies the scaffold and validate commands, the per-layer step files and the commands.
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "21f019f6"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-      "seen": "a86aba57"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "21f019f6"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
+        "seen": "a86aba57"
+      }
+    ]
+  }
 }
 -->
 
@@ -279,5 +282,6 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **Each site has one purpose, and the repository's kind decides what it covers** (`RULE.DEVEX.WORKSPACE.730` · MUST · skill:spn-devex/build)
 - **The workstreams of the devex repository are records of the known dataset `<org>-workstreams`, written only by the workstream commands through the seam, and the check refuses a hand edit.** (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build)
 - **A site appears inside any app, or on its own subdomain as the artifact app** (`RULE.DEVEX.WORKSPACE.734` · MUST · skill:spn-devex/build)
+- **CONCEPT.md is generated from the pages and never written** (`RULE.DEVEX.WORKSPACE.742` · MUST · skill:spn-devex/build)
 - **Each standard measure has one word, and a lens file, a goal and a report use that word and no other for it** (`RULE.SUPPORT.ANALYTICS.020` · MUST · skill:spn-devex/build)
 - **A target lives in Product › Goals, as [RULE.SUPPORT.PRODUCT.021](../../01-product/08-goals/01-goals.md) says, and Lifecycle › Measure reads the measure against it** (`RULE.SUPPORT.ANALYTICS.023` · MUST · skill:spn-devex/build)

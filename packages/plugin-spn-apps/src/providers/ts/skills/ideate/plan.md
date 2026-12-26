@@ -1,3 +1,27 @@
+<!-- spn:plugin
+{
+  "type": "STEP",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+        "seen": "c5f347f6"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/README.md",
+        "seen": "ef89dc4b"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/README.md",
+        "seen": "d43c1211"
+      }
+    ],
+    "decisions": [],
+    "files": null
+  }
+}
+-->
+
 # Planning in an APPS · TS node
 
 **This skill carries the stack's half of `DEVEX_IDEATE`, and nothing more.** How a requirement becomes `🔮 planned` rows, what a row holds and where the seats are is the skill's own — stated once, in `spn-devex`, which reads this file when the node's `sprepo.json` declares `TS`. **There is no `APPS_PLAN`**: `RULE.DEVEX.FUNCTION.062` folded planning into `ideate`, and the skill set is closed.

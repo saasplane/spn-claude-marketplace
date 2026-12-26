@@ -28,9 +28,9 @@ const skills = readdirSync(PACKAGES)
 
 console.log("=== a skill opens with its frontmatter, so the session is offered it");
 {
-  const stampFirst = "<!-- spn:restates\n{\"docs\": []}\n-->\n---\nname: x\ndescription: Do x.\n---\nSteps.\n";
+  const stampFirst = "<!-- spn:plugin\n{\"type\":\"SKILL\",\"restates\":{\"docs\": []}}\n-->\n---\nname: x\ndescription: Do x.\n---\nSteps.\n";
   ok("[MKT.SKILLS.08] known-bad: a skill that opens with its stamp is caught", !offered(stampFirst));
-  const frontmatterFirst = "---\nname: x\ndescription: Do x.\n---\n<!-- spn:restates\n{\"docs\": []}\n-->\nSteps.\n";
+  const frontmatterFirst = "---\nname: x\ndescription: Do x.\n---\n<!-- spn:plugin\n{\"type\":\"SKILL\",\"restates\":{\"docs\": []}}\n-->\nSteps.\n";
   ok("[MKT.SKILLS.08] a skill that opens with its frontmatter, the stamp after it, passes", offered(frontmatterFirst));
 
   const stamped = skills.filter((file) => !offered(readFileSync(file, "utf8")));

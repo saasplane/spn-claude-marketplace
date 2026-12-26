@@ -2,18 +2,21 @@
 name: release
 description: Publish this repository's releasable projects, in lockstep, through `apps release`. Use when the developer asks to cut, ship, or publish a release, or to preview what one would do before running it. Not for releasing a single package — the scope is always the repository — and not for an estate package, which is the `spn-infra` plugin's own `release` skill.
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-      "seen": "492f430e"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
+        "seen": "492f430e"
+      }
+    ]
+  }
 }
 -->
 

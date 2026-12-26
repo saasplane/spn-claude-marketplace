@@ -468,8 +468,9 @@ export function notesFiles(arc: string): string[] {
 // A region a command writes inside a page, and the section that holds nothing else: `question answer` rewrites a
 // preview's `open` block itself, and drops its section once no card is shown, so a preview whose only change is
 // that has not been brought current by the agent.
-const GENERATED_SECTION = /<section\b[^>]*>\s*<!--\s*spn:generated\b[\s\S]*?<!--\s*\/spn:generated\s*-->\s*<\/section>/g;
-const GENERATED_REGION = /<!--\s*spn:generated\b[\s\S]*?<!--\s*\/spn:generated\s*-->/g;
+// An .html page is not moved by the doc-tags script, so a page still holding the retired `spn:generated` pair is read as it stands.
+const GENERATED_SECTION = /<section\b[^>]*>\s*<!--\s*spn:(?:region|generated)\b[\s\S]*?<!--\s*\/spn:(?:region|generated)\s*-->\s*<\/section>/g;
+const GENERATED_REGION = /<!--\s*spn:(?:region|generated)\b[\s\S]*?<!--\s*\/spn:(?:region|generated)\s*-->/g;
 
 /** A preview's text as the agent wrote it: without the regions a command writes, its spaces collapsed. */
 export const previewAsWritten = (text: string): string =>

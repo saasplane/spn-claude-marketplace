@@ -2,22 +2,25 @@
 name: design
 description: Design a page of a SaaS Plane app from the blocks of the design system. Use when the user asks to design, lay out or draw a page, a screen or a flow of pages, in words, in Figma, or as a mock with no Figma; also when the user brings a design of the page (a Figma link, an image, a PDF or slides, a sketch, a page of their product, or HTML), or points at a page to follow, which the given-design mode reads into the same tree (`steps/given-design.md`). It first names who the app is for and the flow the page is a step of, then picks the layout, writes down the facts of the data and of the person, chooses the app page kind or each section's site container kind, decides the containers, chooses the pattern for each task, and then the blocks, and states the page as a tree of named blocks with their props; with the Figma connector it draws that tree from the published libraries, and with none it draws the tree as a mock, a unit the design system builds drawn by the render and a unit, variant or page shape not built yet drawn as a skeleton marked planned, each page drawn once with its errors in place and its other states in words, with a flow file that orders the pages (step 8). Not for writing or reading a design language (the `language` skill), not for changing the design system's Figma library or setting Figma up (the `library` skill), not for reviewing the pages of a site or an app that exist (the `review` skill), not for deciding what a feature is (the `ideate` skill) and not for writing the code of a screen (the `implement` skill).
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-      "seen": "9fcbeb4a"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/05-surface/",
-      "seen": "4a808267"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
+        "seen": "9fcbeb4a"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
+        "seen": "4a808267"
+      }
+    ]
+  }
 }
 -->
 
@@ -481,11 +484,12 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **The code of an example is shown whole, and is never cut.** (`RULE.SUPPORT.SURFACE.012` · MUST · skill:spn-surface/design)
 - **Every page of a showcase follows the same rules of words, size and width** (`RULE.SUPPORT.SURFACE.013` · MUST · skill:spn-surface/design)
 - **The main page explains each object in general, and a scenario page explains the one config that makes its scenario.** (`RULE.SUPPORT.SURFACE.014` · MUST · skill:spn-surface/design)
-- **Every section of a page is one [container](../../09-architecture-containers/01-common/01-container.md), with its parts in the panel's order: the header, the content, then the footer** (`RULE.SUPPORT.SURFACE.015` · MUST · skill:spn-surface/design)
+- **Every section of a page is one [container](../../../02-architecture/04-containers/01-common/01-container.md), with its parts in the panel's order: the header, the content, then the footer** (`RULE.SUPPORT.SURFACE.015` · MUST · skill:spn-surface/design)
 - **The sizes of a unit are tabs of the page or the section that shows the unit, and a unit never has a page for its sizes alone.** (`RULE.SUPPORT.SURFACE.016` · MUST · skill:spn-surface/design)
 - **Every control, text, row of tabs, container, table and code view on a page of a showcase is a unit of the design system the showcase proves.** (`RULE.SUPPORT.SURFACE.017` · MUST · skill:spn-surface/design)
 - **No panel stands inside another panel.** (`RULE.SUPPORT.SURFACE.018` · MUST · skill:spn-surface/design)
 - **A choice that a unit has under another prop's name is a tab of Cases.** (`RULE.SUPPORT.SURFACE.019` · MUST · skill:spn-surface/design)
+- **The facts are the layer as a badge, then the link to the unit's drawing in the library, then the link to its Playground** (`RULE.SUPPORT.SURFACE.020` · MUST · skill:spn-surface/design)
 - **A showcase names no chapter of the book, no file or folder of a repository's documents, and no row of a register.** (`RULE.SUPPORT.SURFACE.021` · MUST · skill:spn-surface/design)
 - **A unit stands in its preview by its declared showcase layout, and an example never sets an alignment or a width to place it.** (`RULE.SUPPORT.SURFACE.022` · MUST · skill:spn-surface/design)
 - **The showcase's Core pages Colour, Type, Scale, Icons and States each cover every section that the design library's Core page of the same name has** (`RULE.SUPPORT.SURFACE.034` · MUST · skill:spn-surface/design)
@@ -505,7 +509,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **Both parts are in view at a desktop only** (`RULE.SUPPORT.SURFACE.079` · MUST · skill:spn-surface/design)
 - **A stack's design system builds every core unit, and it can provide further units of its own that help build apps** (`RULE.SUPPORT.SURFACE.081` · MUST · skill:spn-surface/design)
 - **The order binds a core unit and its props, which are the ones this book names. It does not bind a unit that a stack provides on its own** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design)
-- **A showcase also shows the units its stack provides on its own, and marks each one as the stack's own** (`RULE.SUPPORT.SURFACE.083` · MUST · skill:spn-surface/design)
+- **A showcase also shows the units its stack provides on its own, beside the catalogue's units and drawn the same way** (`RULE.SUPPORT.SURFACE.083` · MUST · skill:spn-surface/design)
 - **A mark supports three shapes: round, rounded and square. It is round by default** (`RULE.SUPPORT.SURFACE.085` · MUST · skill:spn-surface/design)
 - **The line of facts is given to `facts`, and the block places it after the title and the description** (`RULE.SUPPORT.SURFACE.086` · MUST · skill:spn-surface/design)
 - **`DSConfirmDialog` asks a person to confirm an act, and it stays open while the act runs** (`RULE.SUPPORT.SURFACE.088` · MUST · skill:spn-surface/design)
@@ -588,7 +592,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A subject's `actions` stand in its own head cell, at the end beside its item, and take their size and their look from the place as the actions in the head of a card do** (`RULE.SUPPORT.SURFACE.193` · MUST · skill:spn-surface/design)
 - **A mark among the item line's pictures takes its default variant from the level: `QUIET` at `PAGE` and `CONTAINER`, and `SUBTLE` at `WIDGET`, `GROUP`, `CONTENT` and `INLINE`** (`RULE.SUPPORT.SURFACE.194` · MUST · skill:spn-surface/design)
 - **A field carries no space around it, and whoever places the fields spaces them** (`RULE.SUPPORT.SURFACE.195` · MUST · skill:spn-surface/design)
-- **`DSSitePage` wraps one site's page, and it is the only thing that marks a page as a site's** (`RULE.SUPPORT.SURFACE.196` · MUST · skill:spn-surface/design)
+- **The theme's typefaces: `TEXT`, `DISPLAY` and `CODE`, named by their job, and no text names a font** (`RULE.SUPPORT.SURFACE.196` · MUST · skill:spn-surface/design)
 - **A group of avatars overlaps its avatars as the design library draws it, and an overlapped avatar centres its initials in what shows** (`RULE.SUPPORT.SURFACE.197` · MUST · skill:spn-surface/design)
 - **A slider shows its value on its handle** (`RULE.SUPPORT.SURFACE.198` · MUST · skill:spn-surface/design)
 - **The surface a block stands on is one value, a `color` and a `strength`, set by what draws a fill and read by the tokens** (`RULE.SUPPORT.SURFACE.199` · MUST · skill:spn-surface/design)
@@ -644,7 +648,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **The side of a sign is one box per level, whatever lines the feature has** (`RULE.SUPPORT.SURFACE.274` · MUST · skill:spn-surface/design)
 - **A framed feature takes each key of its `look` left out from `FEATURE_SURFACE_DEFAULT`, and the theme holds no feature look and never reaches a feature** (`RULE.SUPPORT.SURFACE.277` · MUST · skill:spn-surface/design)
 - **A unit's look stands in the theme only where the unit frames by default and repeats across an app** (`RULE.SUPPORT.SURFACE.279` · MUST · skill:spn-surface/design)
-- **A showcase's sidebar opens on one page, Home, then holds seven sections in this order: Core, App, Layout, Container, Widget, Components and Packs.** (`RULE.SUPPORT.SURFACE.280` · MUST · skill:spn-surface/design)
+- **The toolbar picks a package, Base │ Data · Analytics · Content · Artifacts, and the sidebar shows that package alone. Base's sidebar opens on one page, Home, then holds six sections in this order: Core, App, Layout, Container, Widget and Components.** (`RULE.SUPPORT.SURFACE.280` · MUST · skill:spn-surface/design)
 - **`XWIDE` stands at most 1400 px, the widest step that still leaves a margin on a 1440 laptop** (`RULE.SUPPORT.SURFACE.281` · MUST · skill:spn-surface/design)
 - **A reveal plays once, in the order words, media, items, and leaves the words shown without a script** (`RULE.SUPPORT.SURFACE.282` · MUST · skill:spn-surface/design)
 - **`DSList` can take a `title`, and it starts where the words of the rows start** (`RULE.SUPPORT.SURFACE.283` · MUST · skill:spn-surface/design)
@@ -689,6 +693,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **The header and the footer each take one shape, `{ node, isSticky? }`.** (`RULE.SUPPORT.SURFACE.417` · MUST · skill:spn-surface/design)
 - **A top bar and a dock stand one size step above the app's size where the config gives none.** (`RULE.SUPPORT.SURFACE.418` · MUST · skill:spn-surface/design)
 - **A page's title is one step larger only on the page that leads.** (`RULE.SUPPORT.SURFACE.424` · MUST · skill:spn-surface/design)
+- **Art, a picture or the product running, keeps the level's gap in every form** (`RULE.SUPPORT.SURFACE.434` · MUST · skill:spn-surface/design)
 - **A cell that the library plans for a unit and the unit's Main page does not draw is a gap of the showcase, and it is fixed on the unit's page before its library page is read** (`RULE.SUPPORT.SURFACE.446` · MUST · skill:spn-surface/design)
 - **The showcase hands its units to the reader** (`RULE.SUPPORT.SURFACE.449` · MUST · skill:spn-surface/design)
 - **Whatever stands boxed in a grid stands as tall as the tallest of its row, and a grid's cell hands its height to what it holds** (`RULE.SUPPORT.SURFACE.530` · MUST · skill:spn-surface/design)
@@ -743,8 +748,9 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **The row draws Clear only where it saves work: two filters or more, and one of them off its default** (`RULE.SUPPORT.SURFACE.688` · MUST · skill:spn-surface/design)
 - **`lookParts` frames one part, and a frame round the whole feature is `DSFeatureCard`'s** (`RULE.SUPPORT.SURFACE.689` · MUST · skill:spn-surface/design)
 - **A card pads nothing, and the unit it holds is the whole of it** (`RULE.SUPPORT.SURFACE.690` · MUST · skill:spn-surface/design)
-- **A name from code in a fact is a `CODE` fact, set in the code face, as a `CODE` text part is in running words** (`RULE.SUPPORT.SURFACE.692` · MUST · skill:spn-surface/design)
-- **An `OVERLAY` stands each cell over its first child, which is the base and sets the size** (`RULE.SUPPORT.SURFACE.693` · MUST · skill:spn-surface/design)
+- **A record's controls belong to the host that holds it** (`RULE.SUPPORT.SURFACE.692` · MUST · skill:spn-surface/design)
+- **The head of a group, in a form, a card, a popover or a builder, is a `DSItem` at `GROUP`, its title and the line on what the group holds as its description** (`RULE.SUPPORT.SURFACE.693` · MUST · skill:spn-surface/design)
+- **The theme holds no feature look, and its card look reaches records at `WIDGET`** (`RULE.SUPPORT.SURFACE.695` · MUST · skill:spn-surface/design)
 - **One size sets the density of every content block, and each block stands a fixed number of steps from it by its role** (`RULE.SUPPORT.SURFACE.697` · MUST · skill:spn-surface/design)
 - **The families keep their jobs apart.** (`RULE.SUPPORT.SURFACE.698` · MUST · skill:spn-surface/design)
 - **A hue role holds a contrast, and a block never mixes its own.** (`RULE.SUPPORT.SURFACE.699` · MUST · skill:spn-surface/design)
@@ -756,3 +762,4 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A record's units are one `<State>Item` and one `<State>Feature` for each state, with variants named `<JOB>_<FORM>` for where they stand, and no `<State>Widget`** (`RULE.SUPPORT.SURFACE.705` · MUST · skill:spn-surface/design)
 - **A chart's look belongs to the theme, and a chart states only what it changes** (`RULE.SUPPORT.SURFACE.706` · MUST · skill:spn-surface/design)
 - **The code of a page kind is the site type, an underscore and the page type, generated and never typed.** (`RULE.SUPPORT.SURFACE.712` · MUST · skill:spn-surface/design)
+- **A row pads by its own size and room, and its floor is its own.** (`RULE.SUPPORT.SURFACE.713` · MUST · skill:spn-surface/design)

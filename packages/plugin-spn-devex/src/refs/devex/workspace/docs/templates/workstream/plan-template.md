@@ -1,35 +1,53 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/plan-template.md",
+        "section": null,
+        "seen": "9d1d83b7"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "WORKSTREAM_PLAN"
+    ],
+    "head": null,
+    "rail": false,
+    "sections": [
+      {
+        "heading": "Traps — read before any row",
+        "required": true,
+        "note": "One line for each kind of work, naming its precedent, then each trap with what to do instead.",
+        "depth": {
+          "items": 1,
+          "block": "list"
+        }
+      },
+      {
+        "heading": "Commands, and what green looks like",
+        "required": false,
+        "note": "Only where a row's acceptance needs more than its own line: one row for each check.",
+        "depth": {
+          "items": 1,
+          "block": "table"
+        }
+      }
+    ]
+  },
+  "page": null
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An arc carries its specification, or names the note that holds it · § A row names every surface the change reaches, and how you would know · § Documents first, and the order they are written in · § An order is one delegated execution, and every order follows the same rules
-     and docs/04-capabilities/02-support/03-apps/06-tests/README.md § When a whole tier runs
+     and docs/04-capabilities/02-support/04-apps/06-tests/README.md § When a whole tier runs
      This file carries rules it does not own. The chapters above are the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "WORKSTREAM_PLAN"
-  ],
-  "head": null,
-  "rail": false,
-  "sections": [
-    {
-      "heading": "Traps — read before any row",
-      "required": true,
-      "note": "One line for each kind of work, naming its precedent, then each trap with what to do instead.",
-      "depth": {
-        "items": 1,
-        "block": "list"
-      }
-    },
-    {
-      "heading": "Commands, and what green looks like",
-      "required": false,
-      "note": "Only where a row's acceptance needs more than its own line: one row for each check.",
-      "depth": {
-        "items": 1,
-        "block": "table"
-      }
-    }
-  ]
-} -->
 <!-- A PLAN IS OPTIONAL, AND WRITTEN AT THE GO. It keeps the traps and the commands only: the specification, the sets and
      moves, and what a change reaches live in the arc's change sheet, which `workstream sheet show` prints. An arc keeps a plan
      only when it has traps or commands to hold, and never while it is PROPOSED; the rows are the work,

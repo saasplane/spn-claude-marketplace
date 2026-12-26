@@ -4,6 +4,22 @@ description: Rewrites flagged prose so a reader understands it on the first pass
 model: sonnet
 tools: Read, Edit, Bash, Grep, Glob
 ---
+<!-- spn:plugin
+{
+  "type": "AGENT",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+        "section": "The masthead, and the opening",
+        "seen": "4344e9a0"
+      }
+    ],
+    "decisions": [],
+    "files": null
+  }
+}
+-->
 
 # Prose rewriter
 

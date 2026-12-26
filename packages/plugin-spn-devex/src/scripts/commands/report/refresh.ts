@@ -39,7 +39,7 @@ import { dirname, join, resolve } from "node:path";
 import { type Action, VALUE, readWords, repositoryOf, UsageFault } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { constructsDir, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { withOffset } from "../../lib/clock.ts";
-import { KPI_METRICS, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, lastDayIn, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
+import { KPI_METRICS, LEDGER_COST, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, lastDayIn, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
 import { foundationAbsence as coverageAbsence, levelRows, measure as measureCoverage } from "../coverage/measure.ts";
 
@@ -687,9 +687,10 @@ function run(args: string[], write: boolean): number {
   const unreachable = ledgerReachable(workspace) ?? (ledgerFolder === null ? "no workspace root (a folder with the workspace's `.spndevex`) above the workspace repository, so there is no ledger to read" : null);
   if (unreachable !== null || ledgerFolder === null) notes.push(`! DVX.WORK: not written; ${unreachable}`);
   else {
-    const today = at.slice(0, 10), after = lastDayIn(workFile);
+    const today = at.slice(0, 10), after = lastDayIn(workFile), afterCost = lastDayIn(workFile, [LEDGER_COST]);
     const all = ledgerRows(readLines(ledgerFolder));
-    const fresh = all.rows.filter((row) => row.dimensions.DAY < today && (after === null || row.dimensions.DAY > after));
+    // The cost was added after the other metrics, so its own last day decides which of its days are new: the days already written for time and tokens get their cost once.
+    const fresh = all.rows.filter((row) => { const since = row.metricCode === LEDGER_COST ? afterCost : after; return row.dimensions.DAY < today && (since === null || row.dimensions.DAY > since); });
     const refused = checkRows(fresh);
     if (refused.length) notes.push(`! DVX.WORK: not written; ${refused[0]}`);
     else if (fresh.length) add(WORK_READING, { id: idOf("DVX.WORK", stamp), isActive: true, source: "DVX.WORK", measuredAt: at, caller, rows: fresh, note: describeNotes(all.notes) });

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-agent-set",
-  "variant": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Agents",
   "lenses": ["LEAD", "ARCHITECT"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Agents
-
-`For: Engineering leader · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 The table below lists the promises [Agents](../../02-constructs/01-devex/03-agents.md) makes. A row says what somebody can do and what they see when they do it.
 

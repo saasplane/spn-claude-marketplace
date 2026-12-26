@@ -22,6 +22,8 @@
     "isActive": true,
     "mtype": "CONTRACT",
     "contract": "SPDSTSitePage",
+    "layout": "PER_RECORD",
+    "partitionBy": null,
     "item": {
       "titleFieldCode": "title",
       "descriptionFieldCode": "description",

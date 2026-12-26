@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "estate-skills",
-  "variant": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Skills",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# Skills
-
-`For: DevOps engineer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 The skills here are how an estate — the infrastructure a product runs on — gets changed: by editing what it declares itself to be, then letting a tool render and apply that declaration. Read this page before you make a change, or when you want to know which skill covers which step. It covers saying what the estate is, reading a rendering before anyone approves it, writing a new piece for it to run, and publishing a finished piece.
-
-## Overview
 
 They share one boundary, and each of them restates it. **No skill here changes a cloud.** Each names the tool's command that does, and the caution the workspace states everywhere — a cloud is changed only through the tool's own doors — is repeated rather than worked around.
 

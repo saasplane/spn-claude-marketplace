@@ -1,23 +1,26 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/01-product/README.md",
-      "seen": "113c8f30"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/01-product/01-shape.md",
-      "seen": "1b07e031"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-product/README.md",
-      "seen": "83996c81"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/01-product/01-shape/",
-      "seen": "58c96e75"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/01-product/README.md",
+        "seen": "113c8f30"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/01-product/01-shape.md",
+        "seen": "1b07e031"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/01-product/README.md",
+        "seen": "83996c81"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/01-product/01-shape/",
+        "seen": "58c96e75"
+      }
+    ]
+  }
 }
 -->
 

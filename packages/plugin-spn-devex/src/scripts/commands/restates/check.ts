@@ -26,7 +26,7 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { isDir, isFile, read, workspaceRoot } from "../../lib/payload.ts";
 import { capabilitiesDir, decisionsRegister, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
-import { check, declaresASource, headerSources, nameIndex, namedSources, parenFindings, parse, resolveSource, ruleMarks, undeclared,
+import { type Block, check, declaresASource, isEmptyStamp, headerSources, nameIndex, namedSources, parenFindings, parse, resolveSource, ruleMarks, undeclared,
   writeRulesIndex } from "../../lib/restates.ts";
 
 /** The build writes the rules index through this bundle, as it writes `refs/commands.md` through `cli.mjs`. */
@@ -69,6 +69,22 @@ export function marketplaceOf(root: string): string | null {
     if (pluginsFolder(sibling)) return sibling;
   }
   return null;
+}
+
+/**
+ * What is wrong with a stamp's `program`: the version it names is not the version of the plugin's own command line it was written from.
+ * Only a plugin's own program is read here (`spn-devex` for the `spn-devex` plugin); a name no plugin here answers to is reported.
+ */
+export function programFindings(shown: string, path: string, block: Block): string[] {
+  const program = block.program;
+  if (!program) return [];
+  const own = /(^|\/)packages\/(plugin-[^/]+)\/src\//.exec(path.split("\\").join("/"));
+  if (!own) return [`${shown}: a program stamp sits outside a plugin's source`];
+  const manifest = join(path.slice(0, path.indexOf(own[0]) + own[0].length), ".claude-plugin", "plugin.json");
+  let name = "", version = "";
+  try { const one = JSON.parse(readFileSync(manifest, "utf8")) as { name?: string; version?: string }; name = one.name ?? ""; version = one.version ?? ""; } catch { return [`${shown}: its plugin has no manifest to read the program's version from`]; }
+  if (program.name !== name) return [`${shown}: the program stamp names \`${program.name}\`, and the plugin's own command line is \`${name}\``];
+  return program.version === version ? [] : [`${shown}: written at ${name} ${program.version}, and the plugin is at ${version} — run the build, which writes the file`];
 }
 
 /** Every markdown file under the plugins, sorted, relative to where the tool was run. */
@@ -242,7 +258,7 @@ export function repoName(dir: string): string {
 }
 
 /**
- * A `spn:restates` header anywhere but a marketplace plugin, and any citation pointing at the
+ * A `spn:plugin` head anywhere but a marketplace plugin, and any citation pointing at the
  * plugin's own repository (`RULE.DEVEX.AGENT.073`).
  *
  * `marketplaceRoot` IS THE MARKETPLACE REPOSITORY ITSELF, and every real plugin file sits under
@@ -288,9 +304,11 @@ function strayStamps(workspace: string, marketplaceRoot: string): string[] {
         if (text.trim().startsWith("```")) { fence = !fence; continue; }
         if (text.includes("<pre")) pre = true;
         if (text.includes("</pre>")) { pre = false; continue; }
-        if (!fence && !pre && /^[ \t]*<!-- spn:restates/.test(text))
-          out.push(`${relative(workspace, full)}:${line}: a spn:restates header outside the plugins — ` +
+        if (!fence && !pre && /^[ \t]*<!-- spn:plugin/.test(text))
+          out.push(`${relative(workspace, full)}:${line}: a spn:plugin head outside the plugins — ` +
             `a restatement measures the distance between two repositories, and this one has none`);
+        if (!fence && !pre && /^[ \t]*<!-- spn:restates/.test(text))
+          out.push(`${relative(workspace, full)}:${line}: a spn:restates comment is refused — the stamp is the \`restates\` of the file's \`spn:plugin\` head`);
       }
     }
   };
@@ -349,6 +367,8 @@ export function main(argv: string[], root: string): number {
       continue;
     }
     stamped += 1;
+    if (isEmptyStamp(block)) { findings.push(`${shown(path)}: the stamp is empty — a plugin that names the book as its source of truth names what each file restates, and a file that restates nothing carries no \`spn:plugin\` head`); continue; }
+    findings.push(...programFindings(shown(path), path, block));
     // A citation names its repository, so it resolves from the WORKSPACE — the folder the
     // sibling checkouts sit in, which is the book's parent (RULE.DEVEX.AGENT.072).
     findings.push(...check(shown(path), dirname(book), block));
@@ -414,14 +434,14 @@ export function main(argv: string[], root: string): number {
   }
 
   console.log();
-  console.log(`${documents.length} plugin document(s) · ${stamped} carrying spn:restates · ` +
+  console.log(`${documents.length} plugin document(s) · ${stamped} carrying a restates stamp · ` +
     `${findings.length} drift · ${parens.length} level · ${omissions.length} undeclared · ${unstamped.length} unstamped · ` +
     `${unclassified.size} unread name(s) · ${headers.length} broken header(s) · ` +
     `${strays.length + selves.length} misplaced (SOFT) — book at ${book}`);
   return findings.length + parens.length + omissions.length + headers.length + strays.length + selves.length;
 }
 
-export const describe = "all four spn:restates kinds at once, plugins against the book — the release gate";
+export const describe = "all four restates kinds at once, plugins against the book — the release gate";
 export const usage = "[<book>]";
 
 export function run(args: string[]): number {

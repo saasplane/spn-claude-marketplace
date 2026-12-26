@@ -1,0 +1,20 @@
+{
+  "id": "home",
+  "isActive": true,
+  "mtype": "HOME",
+  "slug": "",
+  "title": "Marketplace guides",
+  "description": "Each guide is named for the task it carries out.",
+  "summary": "The tasks somebody follows against these plugins: putting them into a workspace, and running the suites that prove them.",
+  "keywords": [],
+  "media": null,
+  "sections": null,
+  "picks": {
+    "featured": [
+      "01-install-the-plugins",
+      "02-run-the-hooks-tests"
+    ],
+    "popular": []
+  },
+  "body": null
+}

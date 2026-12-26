@@ -1,16 +1,37 @@
-<!-- spn:doc
+<!-- spn:plugin
 {
-  "id": "design-language",
-  "variant": "construct",
-  "title": "{{Owner}} Design Language",
-  "lenses": ["UX", "UI"],
-  "status": "PLANNING",
-  "dependsOn": ["surfaces"],
-  "description": "{{One plain sentence: what is true for you once this exists. Example: every page and drawing of the platform looks like one hand made it.}}",
-  "summary": "{{The Description's first sentence, word for word.}}"
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/constructs/design-language-construct-template.md",
+        "section": null,
+        "seen": "4147d397"
+      }
+    ]
+  },
+  "template": null,
+  "page": {
+    "id": "design-language",
+    "type": "DOMAIN_CONSTRUCT",
+    "title": "{{Owner}} Design Language",
+    "lenses": [
+      "UX",
+      "UI"
+    ],
+    "status": "PLANNING",
+    "dependsOn": [
+      "surfaces"
+    ],
+    "description": "{{One plain sentence: what is true for you once this exists. Example: every page and drawing of the platform looks like one hand made it.}}",
+    "summary": "{{The Description's first sentence, word for word.}}"
+  }
 }
 -->
-<!-- RESTATES: spn-foundation docs/04-capabilities/02-support/05-surface/03-standards-patterns/01-common/05-design-languages.md § A design language · § The parts · § One source for the platform's look · § The drawing scale · § How blocks meet · § Where media go · § A section's two layers · § Which layer takes a medium · § Media by kind of section · § A section's scene · § Media size by placement · § Text alignment and items · § Items with a medium
+
+<!-- RESTATES: spn-foundation docs/04-capabilities/02-support/03-surface/03-standards-patterns/01-common/05-design-languages.md § A design language · § The parts · § One source for the platform's look · § The drawing scale · § How blocks meet · § Where media go · § A section's two layers · § Which layer takes a medium · § Media by kind of section · § A section's scene · § Media size by placement · § Text alignment and items · § Items with a medium
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
@@ -98,7 +119,7 @@
 ### Page templates
 
 #### Templates by category
-<!-- spn:part page-templates.templates-by-category status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"page-templates.templates-by-category","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{One row for each category of page the language builds. The question is the one the reader brings to that page, and the next step is the one thing the page asks of them.}}
 
@@ -107,7 +128,7 @@
 | {{a landing page}} | {{Visitor}} | {{first visit}} | {{what is this, and is it for me}} | {{start with the demo}} | {{hero, claims, proof, closing call}} | {{BASE, then DEFAULT}} |
 
 #### Section patterns
-<!-- spn:part page-templates.section-patterns status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"page-templates.section-patterns","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 {{For each pattern a page is built from: the frame of its words, its calls to action, and the proof it carries. Voice, banned words and the status of each claim are the app's, in Voice and claims.}}
 
@@ -125,7 +146,7 @@
 | {{logo, quote, badge}} | {{under the claim, or in the closing band}} | {{a named source}} |
 
 #### Page and sections
-<!-- spn:part page-templates.page-and-sections status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"page-templates.page-and-sections","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 | Pick | Choice |
 | --- | --- |
@@ -137,12 +158,12 @@
 ### Section style
 
 #### Grounds
-<!-- spn:part section-style.grounds status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"section-style.grounds","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{Filled by `spn-surface language write`: none, dots, a scene's own ground and a plate, each with when to use it.}}
 
 #### Surfaces and tones
-<!-- spn:part section-style.surfaces-and-tones status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"section-style.surfaces-and-tones","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{One row for each surface, and a second row where web and native differ.}}
 
@@ -151,7 +172,7 @@
 | {{a card}} | `{{--card}}` | {{tone}} | {{one small shadow in light; none in dark}} | {{10}} |
 
 #### Units and props
-<!-- spn:part section-style.units-and-props status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"section-style.units-and-props","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{The units a section is built from, with the props and sizes this language sets. A unit that takes the design system's default says so.}}
 
@@ -160,7 +181,7 @@
 | {{card, button, chip, form, accordion, quote}} | {{the design system's props this language sets}} | {{the sizes it uses}} |
 
 #### Emphasis
-<!-- spn:part section-style.emphasis status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"section-style.emphasis","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 {{How a section is made to stand out: flat, a gradient, or an inverse band or stage. Say how many a page may hold and where none stands.}}
 
@@ -170,7 +191,7 @@
 | {{inverse band or stage}} | {{the one section the page leads to}} | {{one}} | {{a form, a table}} |
 
 #### Dark mode
-<!-- spn:part section-style.dark-mode status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"section-style.dark-mode","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{What flips in dark and what stays.}}
 
@@ -180,7 +201,7 @@
 | {{the one shadow, a scene's sky}} | {{stays, or is dropped}} |
 
 #### A section's two layers
-<!-- spn:part section-style.two-layers status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"section-style.two-layers","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 A section has two layers, and they are separate. The section's background is nothing, a pattern such as {{dots}}, or a scene that fills the section edge to edge on its ground. The feature's own media stands beside, under or over its words. A section may use both. Three questions say which layer a medium takes:
 
@@ -206,20 +227,20 @@ A section has two layers, and they are separate. The section's background is not
 A page has at most one scene. A scene never stands behind a section whose feature also has media. On a phone a section's scene moves under the words.
 
 #### A section's scene
-<!-- spn:part section-style.scene status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"section-style.scene","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 A scene is drawn at 1:1 and never stretched. Its land runs past the content box on both sides to {{2560}} wide, fading at its far ends. Its subjects stand inside the content box. The section keeps the scene's height under its words, so the words and the actions stand in the sky.
 
 ### Media style
 
 #### Drawing style
-<!-- spn:part media-style.drawing-style status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"media-style.drawing-style","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 <!-- Filled by spn-surface language write: each element as the pages draw it. Line weights, tiles, wire and pulse, plate, focus, angle. -->
 {{Filled by `spn-surface language write`.}}
 
 #### Colour and strength
-<!-- spn:part media-style.colour-and-strength status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"media-style.colour-and-strength","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 | Element | Token | Strength |
 | --- | --- | --- |
@@ -228,12 +249,12 @@ A scene is drawn at 1:1 and never stretched. Its land runs past the content box 
 | {{Shade}} | `{{--ds-drawing-shade}}` | {{one small shadow in light; none in dark}} |
 
 #### Characters
-<!-- spn:part media-style.characters status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"media-style.characters","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 {{Filled by `spn-surface language write`: people and the agent at the sizes the pages use, and the tile, wire, group, step and chip, each drawn and counted across the app's drawings.}}
 
 #### How the blocks meet
-<!-- spn:part media-style.how-the-blocks-meet status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"media-style.how-the-blocks-meet","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 How the blocks meet is part of the style of a drawn medium, and a drawing is checked against it before it ships. {{Drop this part where the language uses no drawn media.}}
 
@@ -247,7 +268,7 @@ How the blocks meet is part of the style of a drawn medium, and a drawing is che
 | Code in a drawing | Real and valid, in the shape the product writes it, never a sketch of it. |
 
 #### Drawing scale
-<!-- spn:part media-style.drawing-scale status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"media-style.drawing-scale","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 Every medium takes one scale, and each value in it is a token, so a name reads the same size on every page. A medium picks its step from where it sits: {{S in a card, M beside or under a section's words and in every docs figure, L in a hero}}. Its text never shrinks to fit, each medium is made at 1:1 for its frame, and no word renders below {{9}}px. The values below are SaaS Plane's defaults; a language may change any of them.
 
@@ -307,12 +328,12 @@ S takes these at {{0.85}} and L at {{1.2}}, rounded to the {{4}} grid.
 Every edge and baseline sits on a {{4}} grid. Tiles in a row share their top and their height, and tiles in a column share their left edge. A row's tiles share their plate's width, so no tile stands with empty room beside it: one tile spans the row, two take half each, three take a third. A wire runs straight between centres that line up, and no wire crosses another wire.
 
 #### Drawing kinds
-<!-- spn:part media-style.drawing-kinds status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"media-style.drawing-kinds","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 {{Filled by `spn-surface language write`: one drawing of each kind the app uses, from its real files, and when to reach for it.}}
 
 #### Icons
-<!-- spn:part media-style.icons status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"media-style.icons","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{The icon set, its size, its stroke and the tile an icon sits on.}}
 
@@ -321,7 +342,7 @@ Every edge and baseline sits on a {{4}} grid. Tiles in a row share their top and
 | {{lucide}} | {{16 in a tile, 20 stacked}} | {{1.5}} | {{none, or the tile's face}} |
 
 #### Photos and product views
-<!-- spn:part media-style.photos-and-product-views status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"media-style.photos-and-product-views","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{How a photo or a product view is framed.}}
 
@@ -330,7 +351,7 @@ Every edge and baseline sits on a {{4}} grid. Tiles in a row share their top and
 | {{a product view}} | {{the window's own outline}} | {{10}} | {{the top of its page}} |
 
 #### Where media go
-<!-- spn:part media-style.where-media-go status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"media-style.where-media-go","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 | Media | Placed on | Through |
 | --- | --- | --- |
@@ -339,7 +360,7 @@ Every edge and baseline sits on a {{4}} grid. Tiles in a row share their top and
 | A small picture | an item | the item's media |
 
 #### Media size by placement
-<!-- spn:part media-style.media-size-by-placement status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"media-style.media-size-by-placement","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 A medium's size follows where it is placed, and each size is read from the design system's container that holds it, never guessed. A drawing is made for its frame, never scaled from another placement, and never cut: it fits its frame whole on its ground, and only empty sky is trimmed. A screenshot inside a drawn window crops to the top of its page. {{The widths are at the desktop, in the app's body width, less its room on each side.}}
 
@@ -353,7 +374,7 @@ A medium's size follows where it is placed, and each size is read from the desig
 | An item's picture | the item's media box: {{size with a title and a line}}, {{size with a title alone}} | the same box |
 
 #### Media kinds
-<!-- spn:part media-style.media-kinds status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"media-style.media-kinds","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{One row for each kind of medium the language uses.}}
 
@@ -364,17 +385,17 @@ A medium's size follows where it is placed, and each size is read from the desig
 ### Interaction style
 
 #### Motion
-<!-- spn:part interaction-style.motion status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"interaction-style.motion","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{What moves, at what speed, and the frame it holds still on for a reader who asks for less motion.}}
 
 #### Angles and arrival
-<!-- spn:part interaction-style.angles-and-arrival status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"interaction-style.angles-and-arrival","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 {{Filled by `spn-surface language write`: the front and isometric angles, and how parts arrive.}}
 
 #### States
-<!-- spn:part interaction-style.states status={{SET}} applies={{APP}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"interaction-style.states","status":"{{SET}}","applies":"{{APP}}","samples":"{{…}}"} -->
 
 {{Each state a unit takes, its look, and the way back from a failure or a refusal.}}
 
@@ -390,7 +411,7 @@ A medium's size follows where it is placed, and each size is read from the desig
 ### Density
 
 #### Page text
-<!-- spn:part density.page-text status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"density.page-text","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{Each role of a page's words, its element or class and the design system's type step it reads; the faces and the weights; and the type ladder.}}
 
@@ -401,7 +422,7 @@ A medium's size follows where it is placed, and each size is read from the desig
 | Weights | {{which of the design system's four weights each role takes, and that no weight sits between them}} |
 
 #### Room and layouts
-<!-- spn:part density.room-and-layouts status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"density.room-and-layouts","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{How much room a section takes, the density step, the data views, and the layout type each kind of page takes.}}
 
@@ -413,7 +434,7 @@ A medium's size follows where it is placed, and each size is read from the desig
 | Layout type | {{TOPNAV for a site; RAIL, DOCK or CANVAS for an app}} |
 
 #### Alignment and items
-<!-- spn:part density.alignment-and-items status={{SET}} applies={{SITE}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"density.alignment-and-items","status":"{{SET}}","applies":"{{SITE}}","samples":"{{…}}"} -->
 
 Start-aligned is the default. A section's words centre only where they frame something short, and one carrier holds each claim: the items, or the medium's labels, never both.
 
@@ -431,7 +452,7 @@ Start-aligned is the default. A section's words centre only where they frame som
 | Where a reader scans to decide | start-aligned always | kept: {{the value list near the top, the claims, the closing call}} |
 
 #### Tablet and phone
-<!-- spn:part density.tablet-and-phone status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"density.tablet-and-phone","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 | Drawing form | When |
 | --- | --- |
@@ -445,17 +466,17 @@ Start-aligned is the default. A section's words centre only where they frame som
 {{What the language does not decide, so an agent flags a missing value and never invents one.}}
 
 #### Not in the language
-<!-- spn:part gaps.not-in-the-language status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"gaps.not-in-the-language","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{A list of the choices the language leaves out, one line each.}}
 
 #### Design-system gaps
-<!-- spn:part gaps.design-system-gaps status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"gaps.design-system-gaps","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{A list of the values the language wants and the design system does not yet hold, one line each.}}
 
 #### What the agent must ask
-<!-- spn:part gaps.what-the-agent-must-ask status={{SET}} applies={{BOTH}} samples={{…}} -->
+<!-- spn:region {"type":"TEMPLATE_PART","part":"gaps.what-the-agent-must-ask","status":"{{SET}}","applies":"{{BOTH}}","samples":"{{…}}"} -->
 
 {{A list of the questions the agent asks the person before it draws, one line each.}}
 

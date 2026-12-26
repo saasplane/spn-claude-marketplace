@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "stack-refs",
-  "variant": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "Refs",
   "lenses": ["SERVER_DEV", "ARCHITECT"],
   "status": "PLANNING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# Refs
-
-`For: Backend developer · Architect` · `Status: 🔮 PLANNING`
+## Overview
 
 Refs carries, inside this plugin, the foundation-book rules a partner needs but has no checkout to read. Read this page before you write a new ref here, or when you want to know how the folder is arranged. It explains the one folder per book domain, why each leaf stands on its own, and the stamp that shows a copy has fallen behind.
-
-## Overview
 
 Two rules keep the folder honest. **A ref states and never executes** — it says what is true of an apps node, and anything a skill performs lives elsewhere. And **a ref restates and adds nothing** — the book governs, the copy carries, and the copy says which version of the book it was read at, so a copy that has fallen behind can be reported rather than believed.
 
@@ -32,7 +28,7 @@ This construct realizes the book's `01-devex/02-agent/04-plugins`.
 | a domain folder | — | one folder per book domain, and the only kind of folder this tree holds at its top |
 | a group | — | a folder under a domain; a file under it is named for a construct the book states |
 | the face | `README.md` | a folder's own subject, which is what makes a folder a subject rather than a bucket |
-| the stamp | `spn:restates` | the block at the top naming each chapter this file restates and the hash last read from it |
+| the stamp | `spn:plugin` | the block at the top naming each chapter this file restates and the hash last read from it |
 | drift | — | the state where a stamped hash no longer matches the chapter, which is what a run reports |
 | a stack entry | `providers/<stack>/` | what is **true** of one stack — its kinds, naming, generation, tests and conformance |
 

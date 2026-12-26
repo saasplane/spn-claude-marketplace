@@ -1,17 +1,21 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/06-jobs.md",
-      "seen": "70997332"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/06-jobs/",
-      "seen": "845b475d"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/06-jobs.md",
+        "seen": "70997332"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/06-jobs/",
+        "seen": "845b475d"
+      }
+    ]
+  }
 }
 -->
+
 # Jobs — a schedule is not an entry
 
 **Source of truth:** the foundation's `02-constructs/03-platform/02-modules/06-jobs.md` and its capability chapters. Read this as the restatement; the book governs.

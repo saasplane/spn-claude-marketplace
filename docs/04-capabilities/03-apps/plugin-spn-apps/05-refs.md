@@ -1,5 +1,27 @@
 <!-- spn:doc
-{"id":"spn-apps-capabilities-refs","variant":"capability","title":"Refs in spn-apps","lenses":["SERVER_DEV","ARCHITECT"],"status":"DONE","realizes":["stack-refs"],"description":"What this plugin carries from the foundation book — one folder per book domain, a leaf complete enough to read with no book beside it, one folder per stack…","summary":"What this plugin carries from the foundation book — one folder per book domain, a leaf complete enough to read with no book beside it, one folder per stack answering the same questions under the same file names, and the one file a command writes.","keywords":["ref","restatement","domain","stamp","stack","generated"]}
+{
+  "id": "spn-apps-capabilities-refs",
+  "title": "Refs in spn-apps",
+  "lenses": [
+    "SERVER_DEV",
+    "ARCHITECT"
+  ],
+  "status": "DONE",
+  "realizes": [
+    "stack-refs"
+  ],
+  "description": "What this plugin carries from the foundation book — one folder per book domain, a leaf complete enough to read with no book beside it, one folder per stack…",
+  "summary": "What this plugin carries from the foundation book — one folder per book domain, a leaf complete enough to read with no book beside it, one folder per stack answering the same questions under the same file names, and the one file a command writes.",
+  "keywords": [
+    "ref",
+    "restatement",
+    "domain",
+    "stamp",
+    "stack",
+    "generated"
+  ],
+  "type": "DOMAIN_CAPABILITY"
+}
 -->
 
 # Refs in spn-apps
@@ -20,11 +42,11 @@ A partner holding this plugin has no checkout of the foundation book beside it, 
 | What this stack does | `src/refs/support/apps/providers/ts/` | a face plus the numbered entries, from kinds through conformance |
 | The generated table | `src/refs/support/apps/providers/ts/14-libraries.md` | the published packages a node may depend on, written by a command |
 | The command that writes it | `src/scripts/commands/library/catalogue.ts` | produces the generated table; re-running it is how a reader checks the file |
-| A stamp | the `spn:restates` block at the top of `src/refs/support/apps/shape.md` | each chapter restated, and the hash last read from it |
+| A stamp | the `spn:plugin` block at the top of `src/refs/support/apps/shape.md` | each chapter restated, and the hash last read from it |
 
 ## Follows the pattern
 
-- The `spn:restates` block, the stamp and what drift means — [The Ref](../../../02-constructs/01-devex/06-refs.md)
+- The `spn:plugin` block, the stamp and what drift means — [The Ref](../../../02-constructs/01-devex/06-refs.md)
 - How a ref is stamped, parsed and compared — [Ref in spn-devex](../../01-devex/plugin-spn-devex/06-refs.md)
 
 ## Special handling

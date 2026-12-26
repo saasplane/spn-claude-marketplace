@@ -9,9 +9,7 @@
 }
 -->
 
-# spn-devex — What It Promises
-
-`For: Architect · Backend developer` · `Status: 🔮 PLANNING`
+## Overview
 
 Each file here holds the rows of one construct, and it sits at the same path and the same number as the construct that states them. So a row and the page it belongs to are found from each other by path rather than by search.
 

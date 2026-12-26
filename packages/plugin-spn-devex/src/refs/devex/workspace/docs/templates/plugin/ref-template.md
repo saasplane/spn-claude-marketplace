@@ -1,3 +1,22 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/plugin/ref-template.md",
+        "section": null,
+        "seen": "9ccd483e"
+      }
+    ]
+  },
+  "template": null,
+  "page": null
+}
+-->
+
 <!-- restates: {{docs/04-capabilities/<domain>/<chapter>.md}} @ {{hash}} · read by: {{skill}}, {{hook}} -->
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md § Restatement discipline
      This file carries rules it does not own. The chapter above is the source of truth.

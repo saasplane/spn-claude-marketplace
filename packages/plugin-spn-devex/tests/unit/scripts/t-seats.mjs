@@ -376,8 +376,8 @@ console.log("\n=== `face` over a capability seat writes the chapters' own shape"
     "<!-- spn:doc\n" + JSON.stringify({ id: "pkg-capabilities", variant: "capability", title,
       lenses: ["SERVER_DEV"], status: "DONE", summary: "The constructs pkg-ts realizes." }) + "\n-->\n\n" +
     `# ${title}\n\n\`For: Backend developer\` · \`Status: ✅ DONE\`\n\n` +
-    "<!-- spn:generated contents — do not edit inside these markers; `docs.ts face` writes it -->\n" +
-    "<!-- /spn:generated contents -->\n";
+    "<!-- spn:region {\"type\":\"GENERATED\",\"kind\":\"contents\",\"by\":\"docs.ts face\"} -->\n" +
+    "<!-- /spn:region -->\n";
 
   const ws = repo({
     "CONCEPT.md": "# c\n",

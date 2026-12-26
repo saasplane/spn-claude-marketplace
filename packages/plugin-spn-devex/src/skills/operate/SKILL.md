@@ -2,18 +2,21 @@
 name: operate
 description: How a running platform is observed, responded to, and maintained - what a service must emit to be operable, what an incident owes back to the standards, and what may never be done to a running estate by hand. Use when investigating a live problem, judging whether a change is observable, handling an incident, or planning routine maintenance. Stack-agnostic; the domain plugin supplies the log and metric wiring.
 ---
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-      "seen": "6d6ca455"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/07-operate.md",
-      "seen": "63d62d11"
-    }
-  ]
+  "type": "SKILL",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
+        "seen": "6d6ca455"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/07-operate.md",
+        "seen": "63d62d11"
+      }
+    ]
+  }
 }
 -->
 

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-stack-checks",
-  "variant": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Scripts",
   "lenses": ["SERVER_DEV", "QA"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Scripts
-
-`For: Backend developer · Quality engineer` · `Status: 🔮 PLANNING`
+## Overview
 
 The table below lists the promises [Scripts](../../02-constructs/03-apps/04-scripts.md) makes. A row says what somebody can do and what they see when they do it.
 

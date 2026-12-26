@@ -1,21 +1,24 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/02-constructs/02-support/04-infra/06-modules.md",
-      "seen": "ff591994"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/06-modules/",
-      "seen": "0b0b271c"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/02-constructs/02-support/05-infra/06-modules.md",
+        "seen": "ff591994"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/06-modules/",
+        "seen": "0b0b271c"
+      }
+    ]
+  }
 }
 -->
 
 # Estate modules and config — what `implement` reads when authoring an estate module
 
-**Source of truth:** the foundation book's `docs/02-constructs/02-support/04-infra/06-modules.md` and `docs/04-capabilities/02-support/04-infra/06-modules/`. Read this card as the restatement; the book governs.
+**Source of truth:** the foundation book's `docs/02-constructs/02-support/05-infra/06-modules.md` and `docs/04-capabilities/02-support/05-infra/06-modules/`. Read this card as the restatement; the book governs.
 
 ## A module is the estate's one extension point
 

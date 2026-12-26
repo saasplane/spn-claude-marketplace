@@ -28,7 +28,7 @@ function fixture() {
   }
   put(root, "packages/plugin-aa/src/a.ts", "export const a = 1;\n");
   put(root, "packages/plugin-bb/src/b.ts", 'import { a } from "../../plugin-aa/src/a.ts";\n');
-  put(root, "packages/plugin-cc/src/refs/c.md", '<!-- spn:restates\n{ "docs": [ { "path": "spn-foundation/docs/ch.md", "seen": "00000000" } ] }\n-->\n# c\n');
+  put(root, "packages/plugin-cc/src/refs/c.md", '<!-- spn:plugin\n{"type":"REFERENCE","restates":{ "docs": [ { "path": "spn-foundation/docs/ch.md", "seen": "00000000" } ] }}\n-->\n# c\n');
   put(home, "spn-foundation/docs/ch.md", "# the chapter\n");
   put(root, ".gitignore", "**/tests/.output/\n");
   const git = (...args) => execFileSync("git", ["-C", root, ...args], { stdio: "ignore", env: { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" } });
@@ -42,7 +42,7 @@ console.log("=== what a package reads");
 {
   const f = fixture();
   ok("[MKT.SCRIPTS.664] a package's imports are the other packages its files name", JSON.stringify(importsOf(f.root, "plugin-bb")) === '["plugin-aa"]' && importsOf(f.root, "plugin-aa").length === 0);
-  ok("[MKT.SCRIPTS.664] a package's restated chapters are read from its spn:restates stamps", JSON.stringify(restatedOf(f.root, "plugin-cc")) === '["spn-foundation/docs/ch.md"]');
+  ok("[MKT.SCRIPTS.664] a package's restated chapters are read from the stamps of its spn:plugin heads", JSON.stringify(restatedOf(f.root, "plugin-cc")) === '["spn-foundation/docs/ch.md"]');
 }
 
 console.log("\n=== which suites run");

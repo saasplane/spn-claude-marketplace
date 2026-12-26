@@ -1,13 +1,17 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/10-providers/ts/05-code.md",
-      "seen": "f716bcb7"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/05-code.md",
+        "seen": "f716bcb7"
+      }
+    ]
+  }
 }
 -->
+
 # Code — the patterns a reviewer expects in any file
 
 **Source of truth:** the foundation's `10-providers/ts/05-code.md`. Read this as the restatement; that chapter governs.

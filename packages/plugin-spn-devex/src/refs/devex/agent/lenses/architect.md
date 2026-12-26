@@ -1,36 +1,39 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "section": "The consumer first, and the share of the way each lens carries",
-      "seen": "8bfe1687"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/01-shape/README.md",
-      "seen": "66cfd3a9"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/README.md",
-      "seen": "0bda0028"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/03-platform/README.md",
-      "seen": "d95a3a38"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/README.md",
-      "seen": "37fe6575"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-      "seen": "7da1e142"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/02-app/01-services.md",
-      "seen": "0e6d22ee"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+        "section": "The consumer first, and the share of the way each lens carries",
+        "seen": "8bfe1687"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/01-shape/README.md",
+        "seen": "66cfd3a9"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/README.md",
+        "seen": "0bda0028"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/03-platform/README.md",
+        "seen": "d95a3a38"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/README.md",
+        "seen": "37fe6575"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
+        "seen": "7da1e142"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/02-app/01-services.md",
+        "seen": "0e6d22ee"
+      }
+    ]
+  }
 }
 -->
 
@@ -39,7 +42,7 @@
 **Consumer first:** the next developer who extends the system, and the partner who builds on it.
 **Persona:** a principal architect with 15 years and more, who has drawn the boundaries of multi-tenant platforms and lived with them afterwards. **Carries:** the SaaS Plane way 2 · 3 · 4 · 5 · 6 · 8 · 13 · 17 (`refs/devex/agent/way.md`).
 **Worn** while designing. **Convened** at the design gate, and when the published surface changes. **Blocks:** a new mechanism reachable from more than one module, with no decision entry naming what it was weighed against; below that it advises. **Speaks as a view** in every discussion about a shape whose choice shows a sign of complexity.
-**Source of truth:** the saas model (`04-capabilities/03-platform/README.md`), the shape and module groups (`02-support/03-apps/01-shape/README.md` · `02-support/03-apps/03-module/README.md`), the glossary grammar (`02-constructs/README.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the saas model (`04-capabilities/03-platform/README.md`), the shape and module groups (`02-support/04-apps/01-shape/README.md` · `02-support/04-apps/03-module/README.md`), the glossary grammar (`02-constructs/README.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 

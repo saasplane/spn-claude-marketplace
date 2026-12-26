@@ -1,16 +1,20 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/04-infra/10-providers/gcp/04-addressing.md",
-      "seen": "0dbeb9c7"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/gcp/04-addressing.md",
+        "seen": "0dbeb9c7"
+      }
+    ]
+  }
 }
 -->
+
 # Addressing — the formula computes the same here
 
-**Source of truth:** the foundation's `docs/04-capabilities/02-support/04-infra/10-providers/gcp/04-addressing.md`. Read this as the restatement; that node governs.
+**Source of truth:** the foundation's `docs/04-capabilities/02-support/05-infra/10-providers/gcp/04-addressing.md`. Read this as the restatement; that node governs.
 
 **Nothing states which network objects a computed block becomes on Google Cloud.** There is no network, subnet, routing or endpoint rendering here.
 

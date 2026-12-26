@@ -68,10 +68,10 @@ export const PLUGIN_SUBJECTS: Record<string, Record<string, string[]>> = {
   "spn-devex": {
     behaviours: ["coverage", "ids", "stamp"],
     debug: ["cost", "hooks", "store", "switch", "time", "window"],
-    docs: ["audit", "blocks", "book", "coherence", "cycles", "face", "figure", "guide", "id", "index", "page", "parity", "prose", "sds", "status", "styles", "topics"],
+    docs: ["audit", "blocks", "book", "coherence", "cycles", "domain", "face", "figure", "guide", "id", "index", "page", "parity", "prose", "sds", "status", "styles", "topics"],
     plugin: ["migration", "partner", "paths"],
     report: ["refresh"],
-    restates: ["decisions", "docs", "files"],
+    restates: ["decisions", "docs", "files", "program"],
     workstream: ["arc", "correction", "decision", "fact", "finding", "go", "layout", "progress", "question", "report", "row", "rows", "sheet", "state", "suggestion", "usage", "value", "work"],
   },
   "spn-surface": { language: ["samples"] },

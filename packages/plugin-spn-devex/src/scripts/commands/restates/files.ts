@@ -13,16 +13,17 @@
 // THE COPY FOLLOWS THE BOOK BOTH WAYS. A template the book deleted is a copy somebody still copies
 // from, so `check` reports it as drift and `write` removes it.
 //
-// THE COPY IS BYTE-IDENTICAL AND THAT IS DELIBERATE. Nothing is stamped INSIDE a template, because
-// these are five file types and a header in each would be four comment syntaxes and four ways to
-// corrupt a file somebody copies verbatim. The stamps live in one `README.md` beside them, which
-// `restates check` already knows how to read.
+// A PAGE TEMPLATE IS COPIED UNDER ITS OWN `spn:plugin` HEAD: type TEMPLATE, the template's outline and the head a page starts with, and a
+// `restates.files` stamp naming the book original and the hash it was copied at. Everything after the head is the book's text. A copy of
+// a spec (a pattern, a site pattern) stays byte-identical, and its stamp lives in the one `README.md` beside the folder, which
+// `restates check` reads.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
 import { type Action, REQUIRED, onePath, readWords, scopeOf } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { seenHash, treeHash } from "../../lib/restates.ts";
+import { pluginCopyOf } from "../../../../../plugin-support-lib/src/lib/plugin-copy.ts";
 import { bookLine } from "./check.ts";
 import { BOOK_PATTERNS, BOOK_SITE_PATTERNS, BOOK_TEMPLATES, PLUGIN_PATTERNS, PLUGIN_SITE_PATTERNS, PLUGIN_TEMPLATES } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 
@@ -80,7 +81,7 @@ export type DocBlock = { id: string; title: string; lenses: string[]; status: st
  * page it writes by hand about the folder. `bookDoc` is the block the book's index opens with when the
  * folder sits inside the book's docs tree, where the audit reads every page; a folder outside it has none.
  */
-export type CopySet = { from: string; noun: string; bookOwn: string[]; bookDoc?: DocBlock; bookIndex: (rows: string[]) => string[]; copyIndex: (from: string, rows: string[]) => string[] };
+export type CopySet = { headed?: boolean; from: string; noun: string; bookOwn: string[]; bookDoc?: DocBlock; bookIndex: (rows: string[]) => string[]; copyIndex: (from: string, rows: string[]) => string[] };
 
 /** A `spn:doc` block in the spelling the book's hand-written pages use: one field a line, a list on one line. */
 function renderDocBlock(doc: DocBlock): string[] {
@@ -177,8 +178,8 @@ function renderIndex(book: string, names: string[], set: CopySet): string {
     ? held.map((f) => `| [\`${f}\`](${f}) |`).join("\n")
     : `| \`${group}/\` | ${held.map((f) => `[\`${f}\`](${group}/${f})`).join(" · ")} |`);
   return [
-    "<!-- spn:restates",
-    JSON.stringify({ files }, null, 2),
+    "<!-- spn:plugin",
+    JSON.stringify({ type: "REFERENCE", restates: { docs: [], decisions: [], files } }, null, 2),
     "-->",
     ...set.copyIndex(set.from, rows),
   ].join("\n");
@@ -188,8 +189,8 @@ function renderIndex(book: string, names: string[], set: CopySet): string {
 const templatesCopyIndex = (from: string, rows: string[]): string[] => [
     "# The templates, as a partner has them",
     "",
-    "**The book owns every file here and this folder is a copy.** They are byte-identical to",
-    `\`spn-foundation/${from}/\`, and when the two`,
+    "**The book owns every file here and this folder is a copy.** Each carries the book's text of",
+    `\`spn-foundation/${from}/\` exactly, under its own \`spn:plugin\` head that names the book page and its hash, and when the two`,
     "disagree the book wins. `restates files write` writes them and `restates check` reports a copy",
     "that has fallen behind, so a builder's edit reaches every partner with the next plugin release",
     "rather than being discovered by somebody's first session going wrong.",
@@ -218,7 +219,7 @@ const templatesCopyIndex = (from: string, rows: string[]): string[] => [
   ];
 
 /** The book's page templates, carried by this plugin. */
-export const TEMPLATES_SET: CopySet = { from: BOOK_TEMPLATES, noun: "template", bookOwn: [BOOK_INDEX], bookIndex: templatesBookIndex, copyIndex: templatesCopyIndex };
+export const TEMPLATES_SET: CopySet = { headed: true, from: BOOK_TEMPLATES, noun: "template", bookOwn: [BOOK_INDEX], bookIndex: templatesBookIndex, copyIndex: templatesCopyIndex };
 
 /** The book's own index of a folder of specs: the same words for each set, but for its title. */
 const specsBookIndex = (title: string, readers: string) => (rows: string[]): string[] => [
@@ -323,7 +324,10 @@ export function exportTemplates(book: string, out: string, write: boolean, say: 
   for (const name of names) {
     const from = join(book, set.from, name);
     const to = join(out, name);
-    const source = readFileSync(from);
+    // A page template is carried under its own `spn:plugin` TEMPLATE head, which holds the `files` stamp naming the book page and its hash.
+    const original = readFileSync(from);
+    const headed = set.headed && name.endsWith(".md") ? pluginCopyOf(original.toString("utf8"), `spn-foundation/${set.from}/${name}`, seenHash(original.toString("utf8")), true) : null;
+    const source = headed === null ? original : Buffer.from(headed);
     const current = existsSync(to) ? readFileSync(to) : null;
     if (current !== null && current.equals(source)) continue;
     stale.push(name);

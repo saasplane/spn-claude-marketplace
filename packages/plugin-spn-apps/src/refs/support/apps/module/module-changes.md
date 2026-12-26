@@ -1,25 +1,28 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/01-shape/03-architecture.md",
-      "seen": "d9666243"
-    },
-    {
-      "path": "spn-foundation/docs/registers/conformance.md",
-      "seen": "e57611ea"
-    },
-    {
-      "path": "spn-foundation/docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md",
-      "seen": "0da17b30"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/01-shape/03-architecture.md",
+        "seen": "d9666243"
+      },
+      {
+        "path": "spn-foundation/docs/registers/conformance.md",
+        "seen": "e57611ea"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/01-contract/01-states.md",
+        "seen": "0da17b30"
+      }
+    ]
+  }
 }
 -->
 
 # Changing a published contract — the review gate
 
-Use these rules as the review gate for any SaaS Plane contract surface, in any stack. Source of truth: the foundation book, `docs/04-capabilities/02-support/03-apps/03-module/01-server/01-contract/01-states.md` (constructs), `docs/04-capabilities/02-support/03-apps/01-shape/03-architecture.md` (evolution and the generation chain), and `docs/registers/conformance.md` in `spn-foundation`. Apply these to every API change; a rule that fails blocks the change until it is fixed or recorded as a versioned, planned exception.
+Use these rules as the review gate for any SaaS Plane contract surface, in any stack. Source of truth: the foundation book, `docs/04-capabilities/02-support/04-apps/03-module/01-server/01-contract/01-states.md` (constructs), `docs/04-capabilities/02-support/04-apps/01-shape/03-architecture.md` (evolution and the generation chain), and `docs/registers/conformance.md` in `spn-foundation`. Apply these to every API change; a rule that fails blocks the change until it is fixed or recorded as a versioned, planned exception.
 
 ## The chain
 

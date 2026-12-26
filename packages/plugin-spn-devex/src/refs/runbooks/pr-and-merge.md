@@ -1,22 +1,61 @@
-<!-- spn:runbook
+<!-- spn:plugin
 {
   "id": "pr-and-merge",
+  "type": "RUNBOOK",
   "title": "Open a pull request and merge it",
   "stage": "deliver",
   "owner": "spn-devex",
   "version": 1,
-  "triggers": ["a pushed branch needs a pull request", "a green pull request is ready to merge"],
-  "steps": [
-    { "id": "name-both", "do": "Open the pull request with the repository and the head branch named, never the working folder's guess", "command": "gh pr create -R <repo> --head <branch>", "rule": "RULE.DEVEX.WORKSPACE.616" },
-    { "id": "diff", "do": "Compare the pull request's files with the tested commit before it merges", "command": "spnutils repo promote", "rule": "RULE.DEVEX.WORKSPACE.617" },
-    { "id": "merge", "do": "Merge only once the checks are green, then remove the branch's worktree set", "command": "gh pr merge", "rule": "RULE.DEVEX.WORKSPACE.659" },
-    { "id": "milestone", "do": "Log the milestone", "command": null, "rule": "RULE.DEVEX.WORKSPACE.275" }
+  "triggers": [
+    "a pushed branch needs a pull request",
+    "a green pull request is ready to merge"
   ],
-  "doneWhen": { "check": null, "artifact": "the pull request's changed files, equal to the tested commit's" },
+  "steps": [
+    {
+      "id": "name-both",
+      "do": "Open the pull request with the repository and the head branch named, never the working folder's guess",
+      "command": "gh pr create -R <repo> --head <branch>",
+      "rule": "RULE.DEVEX.WORKSPACE.616"
+    },
+    {
+      "id": "diff",
+      "do": "Compare the pull request's files with the tested commit before it merges",
+      "command": "spnutils repo promote",
+      "rule": "RULE.DEVEX.WORKSPACE.617"
+    },
+    {
+      "id": "merge",
+      "do": "Merge only once the checks are green, then remove the branch's worktree set",
+      "command": "gh pr merge",
+      "rule": "RULE.DEVEX.WORKSPACE.659"
+    },
+    {
+      "id": "milestone",
+      "do": "Log the milestone",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.275"
+    }
+  ],
+  "doneWhen": {
+    "check": null,
+    "artifact": "the pull request's changed files, equal to the tested commit's"
+  },
   "blocking": true,
-  "trust": true
+  "trust": true,
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/pr-and-merge.md",
+        "section": null,
+        "seen": "640b7426"
+      }
+    ]
+  }
 }
 -->
+
 # Open a pull request and merge it
 
 `Runbook: deliver · spn-devex · v1`

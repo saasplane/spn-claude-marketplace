@@ -1,87 +1,110 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/changelog/release-template.md",
+        "section": null,
+        "seen": "d7feb78d"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "CHANGELOG_RELEASE"
+    ],
+    "head": "RELEASE",
+    "rail": true,
+    "sections": [
+      {
+        "heading": null,
+        "required": false,
+        "blocks": [
+          "PARAGRAPH",
+          "ITEMS"
+        ],
+        "note": "The opening: a paragraph before the first heading, saying who the release reaches and whether anything breaks; a records block of the release's details may follow it."
+      },
+      {
+        "heading": "Breaking",
+        "required": false,
+        "blocks": [
+          "LIST"
+        ]
+      },
+      {
+        "heading": "Added",
+        "required": false,
+        "blocks": [
+          "LIST",
+          "IMAGE"
+        ]
+      },
+      {
+        "heading": "Changed",
+        "required": false,
+        "blocks": [
+          "LIST"
+        ]
+      },
+      {
+        "heading": "Deprecated",
+        "required": false,
+        "blocks": [
+          "LIST"
+        ]
+      },
+      {
+        "heading": "Removed",
+        "required": false,
+        "blocks": [
+          "LIST"
+        ]
+      },
+      {
+        "heading": "Fixed",
+        "required": false,
+        "blocks": [
+          "LIST"
+        ]
+      },
+      {
+        "heading": "Security",
+        "required": false,
+        "blocks": [
+          "LIST"
+        ]
+      },
+      {
+        "heading": "For developers",
+        "required": false
+      },
+      {
+        "heading": null,
+        "required": false,
+        "blocks": [
+          "CALLOUT"
+        ],
+        "note": "The Upgrading callout; leave it out when nothing breaks."
+      }
+    ]
+  },
+  "page": {
+    "id": "template-changelog-release",
+    "title": "Changelog release",
+    "description": "The outline a changelog release is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The sources of a site — content, data and artifacts · § The docs site — drawn from the seats by one map · § The templates — the pages, and the two seat files behind them
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "CHANGELOG_RELEASE"
-  ],
-  "head": "RELEASE",
-  "rail": true,
-  "sections": [
-    {
-      "heading": null,
-      "required": false,
-      "blocks": [
-        "PARAGRAPH",
-        "ITEMS"
-      ],
-      "note": "The opening: a paragraph before the first heading, saying who the release reaches and whether anything breaks; a records block of the release's details may follow it."
-    },
-    {
-      "heading": "Breaking",
-      "required": false,
-      "blocks": [
-        "LIST"
-      ]
-    },
-    {
-      "heading": "Added",
-      "required": false,
-      "blocks": [
-        "LIST",
-        "IMAGE"
-      ]
-    },
-    {
-      "heading": "Changed",
-      "required": false,
-      "blocks": [
-        "LIST"
-      ]
-    },
-    {
-      "heading": "Deprecated",
-      "required": false,
-      "blocks": [
-        "LIST"
-      ]
-    },
-    {
-      "heading": "Removed",
-      "required": false,
-      "blocks": [
-        "LIST"
-      ]
-    },
-    {
-      "heading": "Fixed",
-      "required": false,
-      "blocks": [
-        "LIST"
-      ]
-    },
-    {
-      "heading": "Security",
-      "required": false,
-      "blocks": [
-        "LIST"
-      ]
-    },
-    {
-      "heading": "For developers",
-      "required": false
-    },
-    {
-      "heading": null,
-      "required": false,
-      "blocks": [
-        "CALLOUT"
-      ],
-      "note": "The Upgrading callout; leave it out when nothing breaks."
-    }
-  ]
-} -->
 <!-- A RELEASE: one version, what changed, for whom, and what to do. Read this outline, collect, then write
      the record docs/releases/versions/<version>.md and its page
      the `CHANGELOG_RELEASE` record for <version> in the changelog items dataset, with its body file. `artifacts gen changelog` builds it

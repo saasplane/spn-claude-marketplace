@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-plugin-set",
-  "variant": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — The Plugin",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — The Plugin
-
-`For: Architect · Engineering leader` · `Status: 🔮 PLANNING`
+## Overview
 
 This page lists the promises [The Plugin](../../02-constructs/01-devex/01-plugin.md) makes. A row says what somebody can do and what they see when they do it.
 

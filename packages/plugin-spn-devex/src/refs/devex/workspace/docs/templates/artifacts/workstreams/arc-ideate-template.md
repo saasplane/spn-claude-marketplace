@@ -1,15 +1,38 @@
+<!-- spn:plugin
+{
+  "type": "TEMPLATE",
+  "restates": {
+    "docs": [],
+    "decisions": [],
+    "files": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/arc-ideate-template.md",
+        "section": null,
+        "seen": "b34bce21"
+      }
+    ]
+  },
+  "template": {
+    "pages": [
+      "WORKSTREAMS_ARC"
+    ],
+    "head": "ARC",
+    "rail": true,
+    "sections": []
+  },
+  "page": {
+    "id": "template-workstreams-arc-ideate",
+    "title": "Ideate arc page",
+    "description": "The outline a ideate arc page is written to: its sections, in order, and the blocks each holds.",
+    "status": "DONE"
+  }
+}
+-->
+
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The workstream page and the arc page, as page files
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- spn:template {
-  "pages": [
-    "WORKSTREAMS_ARC"
-  ],
-  "head": "ARC",
-  "rail": true,
-  "sections": []
-} -->
 <!-- AN IDEATE PAGE: the ideate arc of a workstream, at workstreams/<workstream folder>/arcs/ideate/arc.md, an ARC
      page, drawn whole. It has no written section: the direction is written once, on the approach page, and the
      suggestions, the finds and the decisions the arc collects are shown from the records. The page is for the developer

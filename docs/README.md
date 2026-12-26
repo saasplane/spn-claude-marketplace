@@ -4,15 +4,10 @@
   "title": "Docs — spn-claude-marketplace",
   "lenses": ["ARCHITECT"],
   "status": "PLANNING",
-  "description": "The docs tree of spn-claude-marketplace — its five seats, and what each answers."
+  "description": "The docs tree of spn-claude-marketplace — its five seats, and what each answers.",
+  "summary": "The public marketplace that delivers the instruments of the SaaS Plane agent. The foundation states the rules; this repository carries the machinery that reads them — and `plugins/` is source, so the capabilities seat mirrors it folder for folder."
 }
 -->
-
-# Docs — spn-claude-marketplace
-
-`For: Architect` · `Status: 🔮 PLANNING`
-
-The public marketplace that delivers the instruments of the SaaS Plane agent. The foundation states the rules; this repository carries the machinery that reads them — and `plugins/` is source, so the capabilities seat mirrors it folder for folder.
 
 ## The map
 

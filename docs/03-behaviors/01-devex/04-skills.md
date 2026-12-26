@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "behaviors-skill-set",
-  "variant": "behaviors",
+  "type": "DOMAIN_BEHAVIORS",
   "title": "Behaviors — Skills",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
@@ -11,9 +11,7 @@
 }
 -->
 
-# Behaviors — Skills
-
-`For: Architect · Engineering leader` · `Status: 🔮 PLANNING`
+## Overview
 
 [Skills](../../02-constructs/01-devex/04-skills.md) makes these promises. A row says what somebody can do and what they see when they do it.
 

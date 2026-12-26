@@ -1,5 +1,24 @@
 <!-- spn:doc
-{"id":"spn-devex-capabilities","variant":"capability","title":"Capabilities — spn-devex","lenses":["ARCHITECT","SERVER_DEV"],"status":"DONE","description":"The ten constructs of the core domain, one chapter each: the plugin that delivers them, the hook frame and the five moments it wires, the checks and tools,…","summary":"The ten constructs of the core domain, one chapter each: the plugin that delivers them, the hook frame and the five moments it wires, the checks and tools, the page production, and the skills, refs, lenses and agent briefs a session loads.","keywords":["spn-devex","capabilities","plugin","hooks","skills","refs","agents"]}
+{
+  "id": "spn-devex-capabilities",
+  "title": "Capabilities — spn-devex",
+  "lenses": [
+    "ARCHITECT",
+    "SERVER_DEV"
+  ],
+  "status": "DONE",
+  "description": "The ten constructs of the core domain, one chapter each: the plugin that delivers them, the hook frame and the five moments it wires, the checks and tools,…",
+  "summary": "The ten constructs of the core domain, one chapter each: the plugin that delivers them, the hook frame and the five moments it wires, the checks and tools, the page production, and the skills, refs, lenses and agent briefs a session loads.",
+  "keywords": [
+    "spn-devex",
+    "capabilities",
+    "plugin",
+    "hooks",
+    "skills",
+    "refs",
+    "agents"
+  ]
+}
 -->
 
 # Capabilities — spn-devex
@@ -39,7 +58,7 @@ Source folders, one per chapter:
 
 This plugin carries no `providers/`, because it answers to no stack and no cloud; the Providers chapter states the shape the other two obey.
 
-<!-- spn:generated contents — do not edit inside these markers; `docs.ts face` writes it -->
+<!-- spn:region {"type":"GENERATED","kind":"contents","by":"docs.ts face"} -->
 | Chapter | Realizes | Carries | Status |
 | --- | --- | --- | --- |
 | [01-plugin.md](01-plugin.md) | `plugin-set` | One manifest, one marketplace row, and the widest of the four folders — with a version field that names what is published rather than what is being worked on. | ✅ |
@@ -50,4 +69,4 @@ This plugin carries no `providers/`, because it answers to no stack and no cloud
 | [06-refs.md](06-refs.md) | `ref-set` | Restatements a reader with no book checkout can still read in full, filed by the part of the book they restate and each stamped with the hash of what it last… | ✅ |
 | [07-providers.md](07-providers.md) | `provider-set` | How the provider shape is realized across the four plugins — which of them carry provider folders, which halves each carries, and why spn-devex itself carries… | 🔮 |
 | [08-tests.md](08-tests.md) | `tests` | How this plugin proves itself — the tier folders it borrows from the TypeScript convention without its framework, the mirror that files a suite where its… | ✅ |
-<!-- /spn:generated -->
+<!-- /spn:region -->

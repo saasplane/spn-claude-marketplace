@@ -18,7 +18,7 @@ const ok = (label, condition, detail = "") => {
 /** A checkout holding the build script, a lockfile pinning 0.25.12, one plugin to bundle, and an esbuild of the version given. */
 function checkout(installed) {
   const root = mkdtempSync(join(tmpdir(), "build-plugins-"));
-  for (const file of ["scripts/build-plugins.mjs", "scripts/lib/source-hash.mjs", "scripts/lib/runbooks.mjs"]) {
+  for (const file of ["scripts/build-plugins.mjs", "scripts/lib/source-hash.mjs", "scripts/lib/runbooks.mjs", "packages/plugin-support-lib/src/lib/plugin-copy.ts", "packages/plugin-support-lib/src/lib/seen.ts"]) {
     mkdirSync(dirname(join(root, file)), { recursive: true });
     copyFileSync(join(REPO, file), join(root, file));
   }

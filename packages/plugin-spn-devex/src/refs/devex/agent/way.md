@@ -1,16 +1,19 @@
-<!-- spn:restates
+<!-- spn:plugin
 {
-  "docs": [
-    {
-      "path": "spn-foundation/docs/01-purpose/05-how.md",
-      "seen": "84e07838"
-    },
-    {
-      "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
-      "section": "The ask router",
-      "seen": "967a40ca"
-    }
-  ]
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/01-purpose/05-how.md",
+        "seen": "84e07838"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
+        "section": "The ask router",
+        "seen": "967a40ca"
+      }
+    ]
+  }
 }
 -->
 

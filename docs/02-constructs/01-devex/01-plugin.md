@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "plugin-set",
-  "variant": "construct",
+  "type": "DOMAIN_CONSTRUCT",
   "title": "The Plugin",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
@@ -12,13 +12,9 @@
 }
 -->
 
-# The Plugin
-
-`For: Architect · Engineering leader` · `Status: 🔮 PLANNING`
+## Overview
 
 A plugin carries one of this repository's standards into a running session, in one folder: its manifest, its entry in the marketplace list, the installed copy a session actually reads, and the version field that names which bytes those are. Read this page before you edit a manifest, or when a change does not seem to take effect. It names the three files involved, then walks through what each one holds and how they connect.
-
-## Overview
 
 A rule an agent cannot load is a rule it cannot follow, however well the rule is written. So this folder is one small manifest and one entry in a list this repository keeps by hand, and every other construct in this domain sits inside it as a folder of its own.
 
@@ -87,7 +83,7 @@ Installing reads an entry, copies that plugin's folder, and stores it where a se
 
 A plugin folder holds any mix of the constructs this domain names, and owes none of them. Each construct is named by its own page, and none of them is described here. The folders to open are these:
 
-:::records{view=rows name=Plugin}
+:::items{view=rows name=Plugin}
 - **`spn-devex`** — every construct except `providers/`, which is why it is the folder to open to see what a full plugin looks like
 - **`spn-apps` and `spn-infra`** — a `providers/` folder each, and no `agents/`
 :::
