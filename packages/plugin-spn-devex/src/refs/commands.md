@@ -39,6 +39,8 @@ spn-devex debug cost review <workstream>/N<nnn> [--json] — an arc's cells agai
 
 spn-devex debug hooks show [--json] — every hook check's, then every event's, runs, time, bytes and the size they carried
 
+spn-devex debug loop show [--work <workstream/arc>] [--since <date>] [--json] — per step of the loop: fired, acted on, escaped, and the escape rate
+
 spn-devex debug store show [--json] — each container of the store: files, size, lifetime
 
 spn-devex debug store reset — remove usage.jsonl, hooks.jsonl and their .1 files, and nothing else
@@ -177,6 +179,10 @@ spn-devex restates program check — report each generated file whose program ve
 
 spn-devex restates program write — say which step writes the generated files: the plugins build writes each plugin's `refs/commands.md` from its own command line
 
+spn-devex rules place <kind>[:<place>] [--for <subject>] — where a new file of a kind goes, with the subject put into its place
+
+spn-devex rules show --path <file> | --unknown [<repository>] — the file kind of a path: its place, name, header, template and rules, with each rule's sentence
+
 spn-devex runbook list [--json] — every runbook the installed plugins carry: id, title, stage and triggers
 
 spn-devex runbook show <id|trigger> — one runbook's steps, each with its command or rule, and its done-when
@@ -187,7 +193,7 @@ spn-devex workstream arc delete <workstream>/<arc> --note "…" — delete an ar
 
 spn-devex workstream close <workstream> — close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/
 
-spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> — log a correction you made on something already answered, and print the map row or reference to amend
+spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>] — log a correction you made on something already answered, and print the map row or reference to amend
 
 spn-devex workstream decision write <workstream>/<arc> --said "…" --because rule|book|code|purpose --ref <file[:line]> --reverse "…" — log an engineering call the agent decided, with what settles it and the one line that reverses it
 

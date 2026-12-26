@@ -81,7 +81,7 @@ console.log("\n=== presence — the clock line, by the hour");
 
 console.log("\n=== presence — the welcome check keeps its fixed lines and allows the clock line");
 {
-  const lines = welcome("Dhruv", false).join("\n");
+  const lines = welcome("Dhruv", true).join("\n");
   const status = "1 repo · 2 workstreams open";
   check("[MKT.HOOKS.520] welcome check: the whole welcome, the status line and the clock line under it is let through", checkWelcome(`${lines}\n\n${status}\n\nIt's 2 a.m. for you, a late one.\n\nThe answer.`, "whole").length === 0);
   check("[MKT.HOOKS.520] welcome check: the clock line does not stand in for a fixed line: a welcome missing the roles line is still sent back", checkWelcome(`${lines.split("\n").slice(0, -1).join("\n")}\n\n${status}\n\nIt's 2 a.m. for you, a late one.`, "whole").length === 1);

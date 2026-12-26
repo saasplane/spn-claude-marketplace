@@ -224,7 +224,8 @@ console.log("\n=== the generated blocks — progress and open");
   const html = lib.cardHtml({ id: "q7", title, card });
   ok("a card renders the template's markup: heading, the four keys, options, recommended",
     html.includes('<h4 id="q7">Q7 &middot; Which way the <code>probe</code> goes</h4>') && html.includes('<span class="sds-key">Why it matters</span>') &&
-    html.includes("<tr><td><strong>A</strong></td><td>one way</td><td>little</td></tr>") && html.includes("<b>Recommended: A.</b> It costs less."), html);
+    html.includes("<tr><td><strong>A \u2605</strong></td><td>one way</td><td>little</td></tr>") && html.includes("<b>Recommended: A.</b> It costs less."), html);
+  ok("[RULE.DEVEX.AGENT.233] the page marks the recommended key's row with a star and no other", html.split("\u2605").length === 2 && !/<strong>B[^<]*\u2605/.test(html), html);
   ok("the heading names each open card", lib.openHeading([{ id: "q7" }, { id: "q9" }]) === "Open &mdash; Q7 &middot; Q9");
   ok("and says so when none is open", lib.openHeading([]) === "Open &mdash; no card is open");
 }

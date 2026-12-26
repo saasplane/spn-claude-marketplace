@@ -1,0 +1,151 @@
+// `lib/review-gates.ts` and the window ledger — gate 0 (the marks on a proposal, a form check) and gate 2 (a claim of done or ready
+// while the patch ledger holds commits no review followed). Each case is one a check could get wrong.
+import { join } from "node:path";
+import { LIB } from "../../../helpers/harness.mjs";
+
+const { checkActClaims, actsClaimed, checkShownFile, checkFileChangeTable, checkProposalMarks, checkChangeReviewed, pastFloor, claimsDone, proposes, gatesOn, proofsMissing, patchCommits } = await import(join(LIB, "review-gates.ts"));
+
+let total = 0, failed = 0;
+const ok = (label, condition, detail = "") => {
+  total += 1;
+  if (condition) { console.log(`  PASS  ${label}`); return; }
+  failed += 1;
+  console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`);
+};
+
+console.log("=== gate 0: the marks on a proposal");
+ok("[RULE.DEVEX.AGENT.202] a proposal with no marks is sent back", checkProposalMarks("I propose a new table.\n| Part | Why |\n| a | b |", false).length === 1);
+ok("a proposal whose parts are marked and sourced passes", checkProposalMarks("I propose this.\n| Today | The hook reads pages | checks/page-template.ts:5 |\n| New | A card, which adds the first-write rule | extends checks/page-template.ts:5 |", false).length === 0);
+ok("a Today line with no source is sent back", checkProposalMarks("I propose this.\n| Today | The hook reads pages | nowhere |\n| New | A card | why |", false)[0]?.message.includes("no source"));
+ok("a status reply that says `recommended` or `the proposal` is left alone", checkProposalMarks("The recommended build ran; the proposal page is in the notes.", false).length === 0);
+ok("lettered options alone are a card, and a card carries no marks", !proposes("A or B?", true) && checkProposalMarks("A or B?", true).length === 0);
+ok("a reply that carries a card is not asked for marks even when it says I recommend", checkProposalMarks("Q14 Title\nI recommend A.\n**Options**\nA. x\nB. y", false).length === 0);
+
+console.log("=== gate 2 and the proof, read from the ledger");
+const c = (at, ...paths) => ({ at, paths, project: "p" });
+const BIG = { commits: [c(10, "a.ts", "b.ts"), c(11, "c.ts", "d.ts")] };
+const passed = (at, kind = "vitest", project = "p") => ({ at, kind, project, ok: true });
+const word = (ledger) => checkChangeReviewed("All done.", ledger, true);
+ok("[RULE.DEVEX.AGENT.206] a patch past the file floor is checked at a claim of done", word(BIG).length === 1);
+ok("a claim of ready is sent back for a big patch", checkChangeReviewed("The PR is ready for review.", BIG, true).length === 1);
+ok("a small code patch is checked only at a claim of ready", word({ commits: [c(10, "src/a.ts")] }).length === 0 && checkChangeReviewed("The PR is ready for review.", { commits: [c(10, "src/a.ts")] }, true).length === 1);
+ok("a review started after the last commit, and a passing proof, clear the claim", word({ ...BIG, reviewAt: 12, proofs: [passed(13)] }).length === 0);
+ok("a commit made after the review is a new patch that owes one", word({ commits: [c(10, "a.ts", "b.ts", "c.ts", "d.ts"), c(20, "e.ts", "f.ts", "g.ts", "h.ts")], reviewAt: 12, proofs: [passed(21)] }).length === 1);
+ok("a reviewed patch whose code has no passing proof is still sent back", word({ commits: [c(10, "a.ts", "b.ts", "c.ts", "d.ts")], reviewAt: 12 }).length === 1);
+ok("the claim with no proof is told what proof is owed", checkChangeReviewed("All done.", { commits: [c(10, "a.ts", "b.ts", "c.ts", "d.ts")], reviewAt: 20 }, true)[0].message.includes("a type check or a test run in p"));
+ok("a proof run before the last commit does not answer it", proofsMissing({ commits: [c(10, "a.ts")], proofs: [passed(5)] }).length === 1);
+ok("a failed proof does not answer", proofsMissing({ commits: [c(10, "a.ts")], proofs: [{ ...passed(11), ok: false }] }).length === 1);
+ok("a passing proof of the project answers", proofsMissing({ commits: [c(10, "a.ts")], proofs: [passed(11)] }).length === 0);
+ok("a proof in another project does not answer", proofsMissing({ commits: [c(10, "a.ts")], proofs: [passed(11, "vitest", "other")] }).length === 1);
+const estate = (...proofs) => ({ commits: [{ at: 10, paths: ["manifest.json"], project: "spn-infra" }], proofs });
+ok("estate work with only a validate run still owes the test run", proofsMissing(estate(passed(11, "infra-validate", "spn-infra"))).length === 1 && proofsMissing(estate(passed(11, "infra-validate", "spn-infra"))).join().includes("infra test"));
+ok("estate work with both runs passing owes nothing", proofsMissing(estate(passed(11, "infra-validate", "spn-infra"), passed(12, "infra-test", "spn-infra"))).length === 0);
+ok("a read-only answer that claims something is never refused for a missing review", checkChangeReviewed("All done.", { commits: BIG.commits, work: { steps: ["read"], stepAt: { read: 1 } } }, true).length === 0);
+ok("a discussion (read and discuss) is never refused for a missing review either", checkChangeReviewed("All done.", { commits: BIG.commits, work: { steps: ["read", "discuss"], stepAt: { read: 1, discuss: 1 } } }, true).length === 0);
+ok("a window that began as a question and then wrote is checked from its first write", checkChangeReviewed("All done.", { commits: BIG.commits, work: { steps: ["read", "write", "prove"], stepAt: { read: 1, write: 5, prove: 5 } } }, true).length === 1);
+ok("a step gained late is never backdated: a commit before it is not owed", checkChangeReviewed("All done.", { commits: BIG.commits, work: { steps: ["read", "write", "prove"], stepAt: { read: 1, write: 50, prove: 50 } } }, true).length === 0);
+ok("a book page owes the book check", proofsMissing({ commits: [c(10, "docs/x/y.md")], proofs: [passed(11)] })[0]?.includes("book check"));
+ok("a patch that touches a doc or a contract is past the floor", pastFloor([c(1, "docs/x/y.md")]) && pastFloor([c(1, "pkg/src/contract/states/a.ts")]));
+ok("a patch of more than a hundred changed lines is past the floor, one of fewer is not", pastFloor([{ at: 1, paths: ["a.ts"], lines: 101 }]) && !pastFloor([{ at: 1, paths: ["a.ts"], lines: 100 }]));
+ok("a commit that names no path counts as past the floor", pastFloor([c(1)]));
+ok("an empty ledger owes nothing", checkChangeReviewed("The PR is ready for review.", { commits: [] }, true).length === 0);
+ok("a reply that claims nothing passes", checkChangeReviewed("Working on the next row.", BIG, true).length === 0);
+ok("`rows ready to run` is not a claim", !claimsDone("Three rows ready to run next."));
+ok("the check is silent where the gates are off", checkChangeReviewed("All done.", BIG, false).length === 0);
+ok("a window off the builders' workspace has the refusal off", gatesOn("/no/such/workspace", {}) === false);
+ok("SPN_REVIEW_GATES=on turns it on, and off turns it off", gatesOn("/no/such/workspace", { SPN_REVIEW_GATES: "on" }) && !gatesOn("/no/such/workspace", { SPN_REVIEW_GATES: "off" }));
+ok("a Decided line with no anchor is sent back", checkProposalMarks("I propose this.\n| Decided | Notes only | nothing |\n", false).length === 1);
+ok("a Decided line that quotes the developer passes", checkProposalMarks("I propose this.\n| Decided | Notes only | \"never a refusal\" |\n", false).length === 0);
+
+console.log("=== the ledger the hooks keep");
+const { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } = await import("node:fs");
+const { tmpdir } = await import("node:os");
+const W = await import(join(LIB, "window.ts"));
+const BASE = realpathSync(mkdtempSync(join(tmpdir(), "spn-devex-ledger-")));
+process.on("exit", () => rmSync(BASE, { recursive: true, force: true }));
+mkdirSync(join(BASE, ".spndevex", ".debug", "sessions", "s1"), { recursive: true });
+writeFileSync(join(BASE, ".spndevex", ".debug", "sessions", "s1", "window.json"), JSON.stringify({ workstreams: {}, wrote: {}, told: {}, repos: {}, goes: {} }));
+ok("the paths a commit names after `--` are read", W.commitPaths("git -C r commit -m 'x y' -- a.ts docs/b.md").join() === "a.ts,docs/b.md");
+ok("a commit naming no path reads as none", W.commitPaths("git commit -m x").length === 0);
+W.noteCommit(BASE, "s1", "git commit -m x -- a.ts", "1a2b3c4", BASE);
+W.noteCommit(BASE, "s1", "git commit -m y -- b.ts", "5d6e7f8", BASE);
+ok("[RULE.DEVEX.AGENT.205] two commits are on the ledger, each with its sha", W.patchOf(BASE, "s1").commits.length === 2 && W.patchOf(BASE, "s1").commits[0].sha === "1a2b3c4");
+await new Promise((done) => setTimeout(done, 5));
+W.noteReview(BASE, "s1");
+ok("a review launch covers them and counts itself", patchCommits(W.patchOf(BASE, "s1")).length === 0 && W.patchOf(BASE, "s1").reviews === 1);
+W.noteRead(BASE, "s1", "/r/a.md"); W.noteProof(BASE, "s1", "vitest", "p", true);
+ok("reads and proofs are kept on the ledger beside the commits", W.patchOf(BASE, "s1").read.includes("/r/a.md") && W.patchOf(BASE, "s1").proofs[0].ok === true && W.patchOf(BASE, "s1").commits.length === 2);
+ok("an infra command is recognised as a proof run", W.proofKind("spnutils infra validate") === "infra-validate" && W.proofKind("spnutils infra test run-1") === "infra-test");
+ok("a proof command is told by its kind", W.proofKind("npx vitest run") === "vitest" && W.proofKind("spn-devex docs book check") === "book-check" && W.proofKind("ls") === null);
+ok("an order's purpose, anchors and scope are read from its text", (() => { const w = W.workOfOrder("# Order 162: x\n\n| Field | Value |\n| --- | --- |\n| Repositories | `spn-foundation` |\n| Asked by | the developer: \"every touched file updated\" |\n", "/p/o.md"); return w.purpose.startsWith("Order 162") && w.anchors.includes("every touched file updated") && w.scope[0] === "spn-foundation"; })());
+W.setWork(BASE, "s1", { purpose: "from an order", anchors: ["/p/o.md"], scope: [], source: "order" });
+W.setWork(BASE, "s1", { purpose: "a later request", anchors: [], scope: [], source: "request" });
+ok("[RULE.DEVEX.AGENT.213] the last request does not replace the work an order set", W.patchOf(BASE, "s1").work.purpose === "from an order");
+const began = performance.now();
+for (let i = 0; i < 200; i += 1) checkChangeReviewed("All done.", W.patchOf(BASE, "s1"), true);
+const each = (performance.now() - began) / 200;
+ok(`the stop check reads the ledger in under 1 ms (measured ${each.toFixed(2)} ms)`, each < 1);
+
+const { linesOf } = await import(join(LIB, "..", "events", "closed.ts"));
+ok("a commit's changed lines are read from its numstat", await (async () => {
+  const { execFileSync } = await import("node:child_process");
+  const repo = join(BASE, "repo");
+  mkdirSync(repo, { recursive: true });
+  const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", env: { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" } });
+  git("init", "-q"); writeFileSync(join(repo, "a.txt"), "1\n2\n3\n"); git("add", "a.txt"); git("commit", "-q", "-m", "x");
+  return linesOf(repo, git("rev-parse", "HEAD").trim()) === 3;
+})());
+ok("a sha that is not there leaves the count out", linesOf(join(BASE, "repo"), "deadbeef") === undefined);
+
+console.log("=== a New part names its neighbour, and a shown file cites a real one");
+const GOOD = "I propose this.\n| Today | The settings stand | contract/states/site.ts:40 |\n";
+ok("[RULE.DEVEX.AGENT.221] a New part with no neighbour and no search is sent back", checkProposalMarks(`${GOOD}| New | A settings shape | it is simpler |\n`, false)[0]?.message.includes("nearest existing"));
+ok("a New part that cites the nearest file and lines passes", checkProposalMarks(`${GOOD}| New | One more slot | extends contract/states/site.ts:40-52, adds the guard |\n`, false).length === 0);
+ok("a New part that says the search found none passes", checkProposalMarks(`${GOOD}| New | A queue | searched the contract and found none |\n`, false).length === 0);
+ok("a rule id alone is not a neighbour", checkProposalMarks(`${GOOD}| New | A card | follows RULE.DEVEX.AGENT.190 |\n`, false).length === 1);
+const SETTINGS = '```json\n{ "identity": {}, "look": {}, "serving": {}, "guard": {} }\n```';
+ok("a settings-shaped block with no real file cited gets the note", checkShownFile(`The settings would be:\n${SETTINGS}\n`)[0]?.message.includes("rules show --path"));
+ok("the same block passes beside the real file it follows", checkShownFile(`Following packages/support-ts/src/contract/states/site/site-settings.ts:12:\n${SETTINGS}\n`).length === 0);
+ok("a node manifest, a repository manifest and a contract state are known shapes", checkShownFile('```json\n{ "kind": "MODULE_SERVER", "config": null }\n```').length === 1 && checkShownFile('```json\n{ "type": "APPS" }\n```').length === 1 && checkShownFile("```ts\nexport interface SPOrderState { id: string }\n```").length === 1);
+ok("a block of no known kind says nothing, and a path inside the fence alone is no citation", checkShownFile('```json\n{ "a": 1 }\n```').length === 0 && checkShownFile('```json\n{ "identity": 1, "look": 1, "serving": 1, "note": "packages/x/y.json" }\n```').length === 1);
+ok("a reply with no block says nothing", checkShownFile("Plain words about identity and look.").length === 0);
+
+console.log("=== file changes are a tree, never a table");
+const TABLE3 = "Files:\n| File | Change |\n| --- | --- |\n| packages/a/src/x.ts | new |\n| packages/a/src/y.ts | changed |\n| docs/z/README.md | removed |\n";
+ok("[RULE.DEVEX.AGENT.224] three file paths with new, changed or removed marks in a table are told to be a tree", checkFileChangeTable(TABLE3)[0]?.message.includes("tree of real paths"));
+ok("two paths in a table are not told", checkFileChangeTable("| packages/a/x.ts | new |\n| packages/a/y.ts | changed |\n").length === 0);
+ok("a table of paths with no change marks (a reading list) is not told", checkFileChangeTable("| packages/a/x.ts | holds the check |\n| packages/a/y.ts | holds the lib |\n| docs/z/README.md | the chapter |\n").length === 0);
+ok("a tree of marked paths is not told", checkFileChangeTable("```\n+ packages/a/src/x.ts   the new check\n~ packages/a/src/y.ts   the card\n\u2212 docs/z/README.md   gone\n```\n").length === 0);
+ok("a table in a fence is left alone", checkFileChangeTable("```\n" + TABLE3 + "```").length === 0);
+
+console.log("=== the acts: push, pull request, merge, release");
+const PUSHED = "To github.com:o/r.git\n   1a2b3c4..5d6e7f8  feat/x -> feat/x\n";
+ok("[RULE.DEVEX.AGENT.218] a push is an act only on its success line", W.actOf("git push origin feat/x", PUSHED)?.kind === "push" && W.actOf("git push origin feat/x", PUSHED).ref === "feat/x");
+ok("a new branch push is an act, and an up-to-date push is too", W.actOf("git -C r push -u origin b", " * [new branch]      b -> b\n")?.kind === "push" && W.actOf("git push", "Everything up-to-date\n")?.kind === "push");
+ok("a rejected push is no act", W.actOf("git push", " ! [rejected]        b -> b (non-fast-forward)\nerror: failed to push some refs\n") === null);
+ok("a push command with no success line is no act", W.actOf("git push", "") === null);
+ok("a dry run is no act", W.actOf("git push --dry-run", PUSHED) === null);
+ok("a pull request is opened when its address is printed", W.actOf("gh pr create --title x", "https://github.com/o/r/pull/440\n")?.ref === "https://github.com/o/r/pull/440" && W.actOf("gh pr create", "") === null);
+ok("a merge says it merged", W.actOf("gh pr merge 440 --merge", "✓ Merged pull request o/r#440\n")?.kind === "merge" && W.actOf("gh pr merge 440", "X Pull request is not mergeable\n") === null);
+ok("a git merge is an act on its success line, a conflict is none", W.actOf("git merge develop", "Merge made by the 'ort' strategy.\n")?.kind === "merge" && W.actOf("git merge develop", "CONFLICT (content): Merge conflict in a.ts\n") === null);
+ok("a release is an act when the command says it published, and a preview is none", W.actOf("spnutils apps release", "published 1.2.0\n")?.kind === "release" && W.actOf("spnutils apps release --dry-run", "published 1.2.0\n") === null && W.actOf("spnutils apps release", "nothing to publish\n") === null);
+ok("an ordinary command is no act", W.actOf("ls -la", "x") === null && W.actOf("git status", "On branch x") === null);
+W.noteAct(BASE, "s1", "push", "p", "feat/x");
+ok("an act is kept on the ledger with its project and reference", W.patchOf(BASE, "s1").acts[0].kind === "push" && W.patchOf(BASE, "s1").acts[0].ref === "feat/x");
+const none = { commits: [], acts: [] };
+ok("a claim of pushed with no push on the ledger is sent back once, naming the true words", checkActClaims("I pushed the branch.", none, true)[0]?.message.includes("committed, not pushed"));
+ok("a claim of merged and released is held to each kind", checkActClaims("The PR was merged and I released it.", { commits: [], acts: [{ kind: "merge" }] }, true).length === 1);
+ok("a claim a ledger act backs passes", checkActClaims("I pushed the branch.", { commits: [], acts: [{ kind: "push" }] }, true).length === 0);
+ok("a plan, a negation and a condition are not claims", ["Nothing is merged or released.", "I will push it after the review.", "It is not pushed yet.", "Once the PR is merged, release it.", "The PR must be merged first."].every((t) => actsClaimed(t).length === 0));
+ok("somebody else's act and a past reading are not claims", actsClaimed("PR 438 merged on 12-25 by the developer.").length === 0 && actsClaimed("Plugins 0.183.0 released earlier.").length === 0);
+ok("a read-only ask is never held to the ledger", checkActClaims("I pushed it.", { commits: [], acts: [], work: { steps: ["read"], stepAt: { read: 1 } } }, true).length === 0);
+ok("the check is silent where the gates are off", checkActClaims("I pushed it.", none, false).length === 0);
+ok("a code block's words are not a claim", actsClaimed("```\nI pushed it\n```").length === 0);
+
+console.log("=== the loop stream");
+const L = await import(join(LIB, "loop-log.ts"));
+ok("a work's name is read from an order's path", L.workName("/w/.spndevex/workstreams/open/042-restructure/notes/N031/orders/review-gates-158.md") === "042-restructure/N031#review-gates-158");
+ok("a path that is no order has no work name", L.workName("/x/y.md") === "");
+
+console.log(`\n${total - failed}/${total} passed`);
+process.exit(failed ? 1 : 0);

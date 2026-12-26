@@ -34,6 +34,18 @@
       "do": "Fold the helper's report before any new work",
       "command": "spn-devex workstream report write",
       "rule": "RULE.DEVEX.WORKSPACE.462"
+    },
+    {
+      "id": "facts",
+      "do": "Ask for the facts the helper read, each recorded with workstream fact write, and name the change and its owner",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.228"
+    },
+    {
+      "id": "tree",
+      "do": "Show the files as a diff tree, and make the acceptance include a fresh review of the patch",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.205"
     }
   ],
   "doneWhen": {
@@ -49,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/helper-order.md",
         "section": null,
-        "seen": "7a580cc9"
+        "seen": "9f091e45"
       }
     ]
   }
@@ -72,6 +84,8 @@ A go is running and a part of it goes to a helper, or a page is to be written by
 2. Start from the [order template](../05-workspace/04-docs/templates/workstream/order-template.md). Name the row and the entries, and name the template for every page the helper will write.
 3. State what the helper never does, and the model it runs on.
 4. When the report returns, fold it with `spn-devex workstream report write` before starting new work.
+5. Ask for the facts the helper read, each recorded with workstream fact write, and name the change and its owner.
+6. Show the files as a diff tree, and make the acceptance include a fresh review of the patch.
 
 ## Done when
 

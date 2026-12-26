@@ -1105,7 +1105,7 @@ export function cardHtml(question: Pick<Question, "id" | "title"> & { card: Card
     `  <div class="sds-scroll"><table>`,
     `    <thead><tr><th></th><th>What it does</th><th>What it costs</th></tr></thead>`,
     `    <tbody>`,
-    ...card.options.map((option) => `      <tr><td><strong>${inline(option.key)}</strong></td><td>${inline(option.does)}</td><td>${inline(option.costs)}</td></tr>`),
+    ...card.options.map((option) => `      <tr><td><strong>${inline(option.key)}${option.key === card.recommended.key ? " \u2605" : ""}</strong></td><td>${inline(option.does)}</td><td>${inline(option.costs)}</td></tr>`),
     `    </tbody>`,
     `  </table></div>`,
     `  <div class="sds-recommended"><b>Recommended: ${inline(card.recommended.key)}.</b> ${inline(card.recommended.reason)}</div>`,

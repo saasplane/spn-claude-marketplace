@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/order-template.md",
         "section": null,
-        "seen": "0e264237"
+        "seen": "61f17275"
       }
     ]
   },
@@ -151,6 +151,8 @@ the repository's full run, which reads each named id → `SUCCESS`; an id it doe
 *nothing proves this*. A code part runs the formatter on the files it wrote before its proof. The
 go shows each new case red once, after the web tests pass, on a worktree at the base holding only the new test files; then one full run per repository.
 Stamp with `spn-devex behaviours stamp write {{fresh run name}} {{repo}}`, never with `--reach repository`.}}
+
+List the facts you read, and record each with `workstream fact write` (RULE.DEVEX.AGENT.228).
 
 ---
 

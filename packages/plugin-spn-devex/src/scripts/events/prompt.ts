@@ -51,7 +51,9 @@ import { begin, end, span, tagsOf } from "../../../../plugin-support-lib/src/lib
 import { WORKSTREAM_NAME, handoverLines } from "./stop.ts";
 import { releaseGoOf, runbookFor, runbookLine } from "../lib/runbooks.ts";
 import { ARC_AFTER, ARC_PART, opensWithWorkstream, workstreamFolder, workstreamOfNumber, workstreamsOfLine } from "../lib/handover-continue.ts";
-import { bindNamed, bindVisited, noteStay, readWindow, windowSet } from "../lib/window.ts";
+import { isBuilderWorkspace } from "../lib/builder.ts";
+import { askLineOf } from "../lib/reply-kinds.ts";
+import { alreadyTold, bindNamed, bindVisited, noteStay, patchOf, readWindow, setWork, windowSet } from "../lib/window.ts";
 import { clockLine, deliveredPrompt, nextState, presenceWords, readNode, stampMessage, staysInWindow, writeState } from "../lib/presence.ts";
 /** An arc as a handover text writes it: `N011`, `ideate` or `follow-ups`, not inside a longer word or a folder name. */
 const ARC_NAME = new RegExp(`(?<![\\w-])(?:${ARC_PART})(?![\\w-])`);
@@ -305,7 +307,15 @@ export function answerFor(payload: Payload, start: string): string {
     try { mkdirSync(dirname(areaFile), { recursive: true }); writeFileSync(areaFile, JSON.stringify(areas), "utf8"); } catch { /* a window that cannot keep them is checked without them */ }
   }
   // The mid-run reminder leads: while a go runs, what a message changes is read first.
-  const reminder = [back, midRunReminder(root, windowSet(root, session)), areaReminder(areas), releaseGoReminder(prompt)].filter(Boolean).join("\n\n");
+  // THE WORK CONTEXT (RULE.DEVEX.AGENT.213): an order or a go sets it, and a window that has none takes the last request as its purpose. One line names it.
+  let workLine = "";
+  try {
+    setWork(root, session, { purpose: prompt.replace(/\s+/g, " ").trim().slice(0, 160), anchors: [], scope: [], source: "request" });
+    const work = patchOf(root, session).work;
+    // ONE LINE, ONLY WHEN AN ORDER OR A GO SET IT AND THE WINDOW HAS NOT BEEN TOLD: no standing bytes, and the last request is kept silently.
+    if (work && work.source !== "request" && !alreadyTold(root, session, "work-context", work.purpose)) workLine = `Work context: ${work.purpose}${work.anchors.length ? ` — rests on ${work.anchors.slice(0, 2).map((one) => (one.startsWith("/") ? one.slice(one.lastIndexOf("/") + 1) : `"${one}"`)).join(", ")}` : ""}.`;
+  } catch { /* a window that cannot keep it hears no line */ }
+  const reminder = [back, midRunReminder(root, windowSet(root, session)), areaReminder(areas), releaseGoReminder(prompt), workLine, isBuilderWorkspace(root) ? askLineOf(prompt) : ""].filter(Boolean).join("\n\n");
   const file = recordFile(root, session);
   let give = file ? nameToGive(sessionName(prompt, root), readRecord(file)) : null;
   if (file && give) {

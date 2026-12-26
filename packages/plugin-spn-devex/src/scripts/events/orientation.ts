@@ -515,9 +515,12 @@ export const WELCOME_SPACER = "\n&nbsp;\n";
  */
 export const WELCOME_LEAD =
   "Your first reply opens with the welcome below, word for word and whole, before any tool call and before " +
-  "any other text, whatever the prompt — a question and a pasted handover included: the heading, the italic " +
+  "any other text, whatever the prompt — a question and a pasted handover included. A first visit's is the heading, the italic " +
   "line, and the 🤖, 🧭 and 👥 lines, each whole, with the `&nbsp;` spacer line after the italic line and after " +
-  "each of the three, then the status line. Trim nothing. A clock line under it is said with it. The prompt is answered after it, never instead of it.";
+  "each of the three, then the status line and the clock line. A return's is the heading, the status line and the clock line, nothing more. " +
+  "Where the first message is a handover, the heading is `# 👋 Picking up where we left off, <name>: <workstream number> · <what's next>`, " +
+  "then three list items — what was picked up and whether the model and pins match, what is live, what is next — then the clock line. " +
+  "Trim nothing. The prompt is answered after it, never instead of it.";
 
 /**
  * The line the agent reads first on a start that continues a window (a compaction or a resume): that window's first reply
@@ -535,20 +538,21 @@ export function welcomeDue(source?: string): boolean {
   return source !== "compact" && source !== "resume";
 }
 
-export function welcome(who: string | null, firstVisit: boolean, builder = false): string[] {
+export function welcome(who: string | null, firstVisit: boolean, builder = false, awaySince: string | null = null): string[] {
   const name = who ? `, ${who}` : "";
+  // A return is the heading alone; the status line and the clock line follow it in the start (`orient`). After a night away the
+  // heading says since when, and the catch-up the agent writes goes between it and the status line.
+  if (!firstVisit) return [`# 👋 Welcome back${name}.${awaySince ? ` You've been away since ${awaySince}.` : ""}`];
   return [
-    firstVisit
-      ? `# 👋 Welcome to SaaS Plane${name}. Let's build something great.`
-      : `# 👋 Good to see you again${name}. Welcome back to SaaS Plane!`,
+    `# 👋 Welcome to SaaS Plane${name}. Let's build something great.`,
     "",
     "*The AI-native, DevEx-first foundation for building and launching secure, scalable, compliance-ready SaaS products.*",
     WELCOME_SPACER,
-    `🤖 **I'm your DevEx agent${name}.** Think of me as the teammate who has read every standard in this workspace, so your time goes to the product.`,
+    "🤖 I'm your DevEx agent. I've read every standard in this workspace, so you can spend your time on the product, not on the rules.",
     WELCOME_SPACER,
-    "🧭 I hold every stage to its own standards, and we prove each step together: **Start** (Bootstrap, Source control) · **Plan** (Ideate) · **Build** (Develop, Test) · **Ship** (Provision, Deliver) · **Run** (Operate).",
+    "🧭 We'll take things from the first idea to a running product together, one stage at a time, and I'll make sure each step is proven before we move on.",
     WELCOME_SPACER,
-    `👥 I bring every role's view to the table as we talk the work through: **Leadership** (Chief executive, Product leader, Engineering leader) · **Product and design** (Product, Business, Growth, Marketing, UX, UI) · **Engineering** (Architect, Backend, Web) · **Quality, DevOps and Security**, each with its lead · **Data and AI** · **Editor**, across every function · **Go-to-market and finance** (Sales, Customer success, Finance).${builder ? " And I speak for every partner who builds on SaaS Plane, so nothing we change breaks them without a version and a way across." : ""}`,
+    `👥 When we talk something through, I'll bring in the voices you'd want in the room: product and design, engineering, quality and security, data, and the people who sell and support it.${builder ? " I'll also speak up for the partners who build on what we ship." : ""}`,
   ];
 }
 
@@ -959,7 +963,9 @@ export function orient(root: string, cwd: string, whole = true, now: number = Da
   // THE WELCOME'S WORDS ARE KEPT IN THE CODE, as the DevEx agent construct's § The welcome opens states them, and the plugin reads
   // no message from a repo or the book at run time: a partner's workspace holds no book, so a banner read from it would render
   // empty for the reader who needs it most. Everything below the welcome is discovered, and the welcome alone is declared here.
-  const greeting = welcome(who, streams.length === 0, isBuilderWorkspace(root));
+  const firstVisit = streams.length === 0;
+  const builder = isBuilderWorkspace(root);
+  const greeting = welcome(who, firstVisit, builder);
   const clean = (lines: string[]) => lines.map((line) => line.replace(/[ \t]+$/, "")).join("\n");
 
   if (!governed.length) {
@@ -1028,14 +1034,21 @@ export function orient(root: string, cwd: string, whole = true, now: number = Da
   // THE CLOCK LINE GOES UNDER THE STATUS LINE of a whole welcome, and only where the workspace names the developer's clock.
   // The welcome's own lines and the stop check that holds the first reply to them are unchanged.
   const clock = whole ? clockLine(root, who, now) : null;
-  const message = whole ? clean([...greeting, WELCOME_SPACER, statusLine(ground), ...(clock ? ["", clock.line] : [])]) : statusLine(ground);
+  // THE FORM FOLLOWS THE VISIT: a first visit is the whole welcome, a return is the heading, the status line and the clock line, and
+  // a return after 6 hours or more carries since when in its heading, so the clock line is not said twice and the catch-up the agent
+  // writes goes between the heading and the status line. A handover opens the fourth form, which only the agent can tell from the prompt.
+  const heading = !firstVisit && clock?.catchUp ? welcome(who, false, builder, clock.since ?? null) : greeting;
+  const clockUnder = clock && !(clock.catchUp && !firstVisit) ? ["", clock.line] : [];
+  const message = whole
+    ? clean(firstVisit ? [...heading, WELCOME_SPACER, statusLine(ground), ...clockUnder] : [...heading, "", statusLine(ground), ...clockUnder])
+    : statusLine(ground);
 
   // THE GROUND IS READ ON ASKING. The members, their law, the wiring and every workstream are one command
   // away (`spnutils workspace status`), and no first reply needs them: a window carries what the first
   // reply needs and nothing else (RULE.DEVEX.AGENT.105).
   const lines: string[] = [];
   if (clock?.catchUp)
-    lines.push("The developer was away: under the clock line, give the catch-up in a few plain lines — what landed, what needs them, what is next — before anything else.", "");
+    lines.push("The developer was away: between the heading and the status line, give the catch-up as a list — what landed ✅, what is running ⏳, what needs the developer ❓ — before anything else.", "");
   const problems = groundLine(ground);
   if (problems) lines.push(problems, "");
   if (behind)

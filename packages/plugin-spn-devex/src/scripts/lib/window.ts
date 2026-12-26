@@ -38,7 +38,47 @@ export type WindowNote = {
   stay?: boolean;
   /** The one-line offer of a new window after a compaction summary (RULE.DEVEX.AGENT.182) was said in this window. Absent before this field. */
   compactOffered?: boolean;
+  /** The patch ledger (RULE.DEVEX.AGENT.206): the commits since the last change review was started, as the paths each named. Absent before this field. */
+  patch?: PatchLedger;
 };
+
+/** What the work is for: its purpose, the anchors it rests on (an order file, an answered card, a quoted developer line), and its scope. Every check takes its purpose and anchors from here. */
+export type WorkContext = {
+  purpose: string; anchors: string[]; scope: string[]; source: "order" | "go" | "card" | "request";
+  /** The steps of the loop this work reaches, decided before the agent acts: a question reads, a discussion reads and discusses, a small fix reads, writes and proves, a change or a go takes all four. */
+  steps?: LoopStep[];
+  /** When each step was gained, so a step gained late is checked from there and never backdated. */
+  stepAt?: Partial<Record<LoopStep, number>>;
+};
+
+export type LoopStep = "read" | "discuss" | "write" | "prove";
+export const ALL_STEPS: readonly LoopStep[] = ["read", "discuss", "write", "prove"];
+
+/** A proof run recorded at PostToolUse: what ran, in which project, and whether it passed. */
+export type ProofRun = { at: number; kind: string; project: string; ok: boolean };
+
+/**
+ * The window's ledger, kept in its note so it survives a compaction: the commits since the last change review (the paths each named, its
+ * sha and project), the reviews started and finished, the paths read, the proof runs, and the work context. Each list is capped.
+ */
+export type PatchLedger = {
+  commits: Array<{ at: number; paths: string[]; sha?: string; project?: string; lines?: number }>;
+  reviews: number;
+  /** When the last change review was started: commits before it are covered by it. */
+  reviewAt?: number;
+  /** The change reviews that reported, by when and by which helper (written by SubagentStop). */
+  reviewed?: Array<{ at: number; agent: string }>;
+  read?: string[];
+  proofs?: ProofRun[];
+  /** The acts that changed the world beyond the working tree: a push, a pull request opened, a merge, a release. Each is recorded from a command's own success output. */
+  acts?: ActRun[];
+  work?: WorkContext;
+};
+
+/** The four acts the ledger holds, and what a claim of each is held to. */
+export type ActKind = "push" | "pr-open" | "merge" | "release";
+/** One act that succeeded: when, which kind, in which project, and the reference its output named (a branch, a pull request address, a tag). */
+export type ActRun = { at: number; kind: ActKind; project: string; ref?: string };
 
 const empty = (): WindowNote => ({ workstreams: {}, wrote: {}, told: {}, repos: {}, goes: {} });
 
@@ -71,6 +111,7 @@ export function readWindow(root: string, session: string | undefined): WindowNot
     if (held?.welcome === "whole" || held?.welcome === "short") note.welcome = held.welcome;
     if (held?.stay === true) note.stay = true;
     if (held?.compactOffered === true) note.compactOffered = true;
+    if (held?.patch && Array.isArray(held.patch.commits)) note.patch = { ...held.patch, commits: held.patch.commits.slice(-40), reviews: Number(held.patch.reviews) || 0 };
     return note;
   } catch { return empty(); }
 }
@@ -395,4 +436,178 @@ export function named(workstream: string, text: string, tie: Tie = "owns"): stri
 export function fromWorkspace(root: string, path: string): string {
   const within = relative(root, path);
   return within && !within.startsWith("..") ? within : basename(path);
+}
+
+/** The most each ledger list keeps. */
+const KEEP = { commits: 40, read: 200, proofs: 30, reviewed: 20, acts: 30 };
+
+/** Read the ledger, change it, and write the note back; a window with no note keeps nothing. */
+function amend(root: string, session: string | undefined, change: (ledger: PatchLedger) => void): void {
+  if (!windowFile(root, session)) return;
+  const note = readWindow(root, session);
+  const ledger: PatchLedger = note.patch ?? { commits: [], reviews: 0 };
+  change(ledger);
+  note.patch = ledger;
+  save(root, session, note);
+}
+
+/**
+ * The paths a `git commit` command names after `--`, the form every commit of this workspace takes (commit by path). A commit that names
+ * none names none here, and the stop check then counts it as one unnamed file.
+ */
+export function commitPaths(command: string): string[] {
+  const at = command.indexOf(" -- ");
+  if (at < 0) return [];
+  const tail = command.slice(at + 4).split(/&&|\|\||[;|\n]/)[0];
+  return tail.trim().split(/\s+/).map((word) => word.replace(/^['"]|['"]$/g, "")).filter((word) => word && !word.startsWith("-")).slice(0, 40);
+}
+
+/** The folder name of the repository a path sits in: the nearest folder above it holding `.git`, else its own last folder. */
+export function projectOf(cwd: string): string {
+  let dir = cwd;
+  for (let i = 0; i < 12; i += 1) {
+    if (existsSync(join(dir, ".git"))) return basename(dir);
+    const up = dirname(dir);
+    if (up === dir) break;
+    dir = up;
+  }
+  return basename(cwd);
+}
+
+/**
+ * Put a commit on the window's patch ledger. Written at PostToolUse, from a `git commit` whose result shows a success line, so a commit
+ * that failed is never counted; `sha` is that line's hash. The stop check reads this small note and never the transcript.
+ */
+export function noteCommit(root: string, session: string | undefined, command: string, sha = "", cwd = "", lines?: number): void {
+  amend(root, session, (ledger) => {
+    ledger.commits.push({ at: Date.now(), paths: commitPaths(command), ...(sha ? { sha } : {}), ...(cwd ? { project: projectOf(cwd) } : {}), ...(lines !== undefined ? { lines } : {}) });
+    ledger.commits = ledger.commits.slice(-KEEP.commits);
+  });
+}
+
+/** Record that a change review was started: the commits so far are covered by it, and the next patch begins after it. */
+export function noteReview(root: string, session: string | undefined): void {
+  amend(root, session, (ledger) => { ledger.reviewAt = Date.now(); ledger.reviews += 1; });
+}
+
+/** Record that a change review reported, written by SubagentStop. */
+export function noteReviewed(root: string, session: string | undefined, agent: string): void {
+  amend(root, session, (ledger) => { ledger.reviewed = [...(ledger.reviewed ?? []), { at: Date.now(), agent }].slice(-KEEP.reviewed); });
+}
+
+/** Record a path the window read: a cheap append, kept to the last 200, so a reviewer can spot a claim about a file nobody opened. */
+export function noteRead(root: string, session: string | undefined, path: string): void {
+  amend(root, session, (ledger) => {
+    const read = ledger.read ?? [];
+    if (read[read.length - 1] === path) return;
+    ledger.read = [...read.filter((one) => one !== path), path].slice(-KEEP.read);
+  });
+}
+
+/** Record a proof run with its project and whether it passed. */
+export function noteProof(root: string, session: string | undefined, kind: string, project: string, ok: boolean): void {
+  amend(root, session, (ledger) => { ledger.proofs = [...(ledger.proofs ?? []), { at: Date.now(), kind, project, ok }].slice(-KEEP.proofs); });
+}
+
+/** Record an act that succeeded, from a command's own success output. */
+export function noteAct(root: string, session: string | undefined, kind: ActKind, project: string, ref?: string): void {
+  amend(root, session, (ledger) => { ledger.acts = [...(ledger.acts ?? []), { at: Date.now(), kind, project, ...(ref ? { ref } : {}) }].slice(-KEEP.acts); });
+}
+
+/**
+ * The act a Bash command did, read from the command AND its own output, or null. A line of success is required, never the command alone:
+ * a push shows the `a..b branch -> branch` line (or says everything is up to date), a pull request shows its address, a merge says it merged,
+ * a release says it published or shows the release address. A dry run, a preview and a failed call (which never reach PostToolUse) are no act.
+ */
+export function actOf(command: string, output: string): { kind: ActKind; ref?: string } | null {
+  if (/--dry-run|\s--preview\b|\s-n\s/.test(command)) return null;
+  if (/(?:^|[\s;&|(])git(?:\s+-C\s+\S+)?\s+push\b/.test(command)) {
+    if (/\b(?:rejected|error:|fatal:)\b/.test(output)) return null;
+    const line = /^\s*(?:[0-9a-f]{7,40}\.\.\.?[0-9a-f]{7,40}|\+\s+[0-9a-f]{7,40}\.\.\.[0-9a-f]{7,40}|\*\s+\[new (?:branch|tag)\])\s+\S+\s+->\s+(\S+)/m.exec(output);
+    if (line) return { kind: "push", ref: line[1] };
+    if (/Everything up-to-date/.test(output)) return { kind: "push" };
+    return null;
+  }
+  if (/\bgh\s+pr\s+create\b/.test(command)) {
+    const url = /https:\/\/\S+\/pull\/\d+/.exec(output)?.[0];
+    return url ? { kind: "pr-open", ref: url } : null;
+  }
+  if (/\bgh\s+pr\s+merge\b/.test(command)) {
+    const done = /(?:Merged|Squashed and merged|Rebased and merged)\s+pull request\s+\S*#?(\d+)|Pull request\s+\S*#?(\d+)\s+(?:was\s+)?merged/i.exec(output);
+    return done ? { kind: "merge", ref: `#${done[1] ?? done[2]}` } : null;
+  }
+  if (/(?:^|[\s;&|(])git(?:\s+-C\s+\S+)?\s+merge\b/.test(command) && !/--abort|--continue/.test(command))
+    return /^(?:Merge made by|Fast-forward\b|Updating [0-9a-f]+\.\.[0-9a-f]+)/m.test(output) ? { kind: "merge" } : null;
+  if (/\bgh\s+release\s+create\b/.test(command)) {
+    const url = /https:\/\/\S+\/releases\/\S+/.exec(output)?.[0];
+    return url ? { kind: "release", ref: url } : null;
+  }
+  if (/\b(?:spnutils|spn-devex)\s+(?:apps|infra|plugin|plugins)\s+release\b|\bspnutils\s+release\b/.test(command))
+    return /\b(?:published|released)\b/i.test(output) && !/\b(?:nothing to|would publish|would release|no changes|failed)\b/i.test(output) ? { kind: "release" } : null;
+  return null;
+}
+
+/** Set the work context: what the work is for and what it rests on. A context from an order, a go or a card is not replaced by the last request. */
+export function setWork(root: string, session: string | undefined, work: WorkContext): void {
+  amend(root, session, (ledger) => {
+    const held = ledger.work;
+    if (held && held.source !== "request" && work.source === "request") return;
+    if (held && held.purpose === work.purpose && held.source === work.source) return;
+    // An order, a go or a card takes all four steps; the last request reads only, until the window writes.
+    const steps = work.steps ?? (work.source === "request" ? ["read"] : [...ALL_STEPS]);
+    const now = Date.now();
+    // A step the window already gained keeps its time: a new request never takes a step away or backdates one.
+    const kept = held?.stepAt ?? {};
+    const stepAt: Partial<Record<LoopStep, number>> = {};
+    const all = new Set<LoopStep>([...steps, ...(held?.steps ?? [])] as LoopStep[]);
+    for (const step of all) stepAt[step] = kept[step] ?? now;
+    ledger.work = { ...work, steps: [...all], stepAt };
+  });
+}
+
+/**
+ * An ask can move up a step, a question turning into "so fix it": the work context gains the step, and its check starts there, never backdated.
+ * A window that writes a file gains Write and Prove from that write on.
+ */
+export function addSteps(root: string, session: string | undefined, gained: readonly LoopStep[]): void {
+  amend(root, session, (ledger) => {
+    const work: WorkContext = ledger.work ?? { purpose: "", anchors: [], scope: [], source: "request", steps: ["read"], stepAt: { read: Date.now() } };
+    const have = new Set<LoopStep>(work.steps ?? ["read"]);
+    const stepAt = { ...(work.stepAt ?? {}) };
+    let changed = false;
+    for (const step of gained) if (!have.has(step)) { have.add(step); stepAt[step] = Date.now(); changed = true; }
+    if (!changed && ledger.work) return;
+    ledger.work = { ...work, steps: [...have], stepAt };
+  });
+}
+
+/** The window's patch ledger: commits not yet covered by a review, the reads, the proofs and the work context. Empty where none is kept. */
+export function patchOf(root: string, session: string | undefined): PatchLedger {
+  return readWindow(root, session).patch ?? { commits: [], reviews: 0 };
+}
+
+/** The proof commands a ledger records, by name: the pattern over a command, and the kind it is recorded as. */
+export const PROOFS: ReadonlyArray<[RegExp, string]> = [
+  [/\btsc\b(?!\w)/, "tsc"], [/\bvitest\b/, "vitest"], [/\bspnutils\s+apps\s+(?:test|check|verify)\b/, "apps-test"],
+  [/\bstorybook\s+build\b/, "storybook-build"], [/\bspnutils\s+data\s+dataset\s+check\b/, "dataset-check"],
+  [/\bspnutils\s+artifacts\s+check\b/, "artifacts-check"], [/\bdocs\s+book\s+check\b/, "book-check"],
+  [/\bnode\s+\S*run\.mjs\b/, "plugin-suites"],
+  [/\binfra\s+validate\b/, "infra-validate"], [/\binfra\s+test\b/, "infra-test"],
+];
+
+/** The kind of proof a command runs, or null. */
+export function proofKind(command: string): string | null {
+  for (const [pattern, kind] of PROOFS) if (pattern.test(command)) return kind;
+  return null;
+}
+
+/** The purpose, anchors and scope an order file states: its title, the developer's words in its "Asked by" row, and the repositories it names. Null where it has no title. */
+export function workOfOrder(text: string, file: string): WorkContext | null {
+  const title = /^#\s+(.+)$/m.exec(text)?.[1]?.trim();
+  if (!title) return null;
+  const asked = /^\|\s*Asked by\s*\|\s*(.+?)\s*\|\s*$/m.exec(text)?.[1] ?? "";
+  const repos = /^\|\s*Repositor(?:y|ies)\s*\|\s*(.+?)\s*\|\s*$/m.exec(text)?.[1] ?? "";
+  const quoted = [...asked.matchAll(/"([^"]{12,160})"/g)].map((one) => one[1]).slice(0, 4);
+  const scope = [...repos.matchAll(/`([^`]+)`/g)].map((one) => one[1]).slice(0, 4);
+  return { purpose: title.slice(0, 200), anchors: [file, ...quoted], scope, source: "order" };
 }
