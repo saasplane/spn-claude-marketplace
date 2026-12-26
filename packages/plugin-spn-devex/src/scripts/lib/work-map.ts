@@ -92,13 +92,29 @@ export function refFile(path: string): string {
   }
 }
 
+/** The parsed map by file, held for the life of the process: a hook process reads the table once however many checks ask. */
+const MAPS = new Map<string, MapRow[]>();
+
 export function mapRows(file = refFile("devex/agent/work-map.md")): MapRow[] {
-  try { return parseMap(readFileSync(file, "utf8")); } catch { return []; }
+  const held = MAPS.get(file);
+  if (held) return held;
+  let rows: MapRow[] = [];
+  try { rows = parseMap(readFileSync(file, "utf8")); } catch { return []; }
+  MAPS.set(file, rows);
+  return rows;
 }
 
 /** A glob of a `write:` mark as a pattern: `**` crosses folders, `*` does not. */
+const COMPILED = new Map<string, RegExp>();
 export function globToRegExp(glob: string): RegExp {
-  const source = glob.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*\*\//g, "\u0000").replace(/\*\*/g, "\u0001").replace(/\*/g, "[^/]*").replace(/\u0000/g, "(?:.*/)?").replace(/\u0001/g, ".*");
+  const held = COMPILED.get(glob);
+  if (held) return held;
+  const made = compileGlob(glob);
+  COMPILED.set(glob, made);
+  return made;
+}
+function compileGlob(glob: string): RegExp {
+  const source = glob.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*\*\//g, "\u0000").replace(/\*\*/g, "\u0001").replace(/\*/g, "[^/]*").replace(/\u0000/g, "(?:.*/)?").replace(/\u0001/g, ".*").replace(/\\\[0-9\\\]/g, "[0-9]");
   return new RegExp(`(?:^|/)${source}$`);
 }
 

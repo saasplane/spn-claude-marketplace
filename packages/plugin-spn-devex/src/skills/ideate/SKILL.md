@@ -316,6 +316,7 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **The agent reads the organization's stage from its record, and the business steps follow the stage** (`RULE.DEVEX.AGENT.197` · MUST · skill:spn-devex/ideate)
 - **The seats of a partner's leadership speak by stage, each only on decided ground** (`RULE.DEVEX.AGENT.198` · MUST · skill:spn-devex/ideate)
 - **Nothing in the business is invented, and every figure carries one of four source marks** (`RULE.DEVEX.AGENT.199` · MUST · skill:spn-devex/ideate)
+- **A choice is discussed enough when the lenses were convened fresh, the open part is a card, and the marks say which parts you have not decided** (`RULE.DEVEX.AGENT.203` · MUST · skill:spn-devex/ideate)
 - **spec-first** (`RULE.DEVEX.FUNCTION.007` · MUST · skill:spn-devex/ideate)
 - **`IDEATE` decides the shape, and designing a requirement inside that shape is part of it** (`RULE.DEVEX.FUNCTION.016` · MUST · skill:spn-devex/ideate)
 - **The DevEx stages are seven, and this phase covers both deciding a node's shape and designing a requirement inside it** (`RULE.DEVEX.FUNCTION.062` · MUST · skill:spn-devex/ideate)

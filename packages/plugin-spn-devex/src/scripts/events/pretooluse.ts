@@ -32,7 +32,7 @@ import { emit, eventWorkspace, readPayload, type Payload, type Verdict } from ".
 import { arcIdsOf, logEvent, readArc, readSheet, writeWhole } from "../lib/workstream.ts";
 import { changedEntries, goFileOf, readGo, type ScopeSheet } from "../lib/go-plan.ts";
 import { runbookNote } from "../lib/runbooks.ts";
-import { alreadyTold, commandWrites, fromWorkspace, recordGoes, recordWrites } from "../lib/window.ts";
+import { alreadyTold, commandWrites, fromWorkspace, addSteps, noteRead, noteReview, patchOf, recordGoes, recordWrites, setWork, workOfOrder } from "../lib/window.ts";
 import { checkSaasplaneEnv } from "../checks/saasplane-env.ts";
 import { checkDoc, bashWrites } from "../checks/doc-check.ts";
 import { gateDocumentsFirst, gateClose, moves } from "../checks/split-plan.ts";
@@ -68,6 +68,8 @@ import { checkFigureSpacing } from "../checks/figure-spacing.ts";
 import { applies as guideCommandsApply, checkGuideCommands } from "../checks/guide-commands.ts";
 import { applies as pageTitleApplies, checkPageTitle } from "../checks/page-title.ts";
 import { applies as pageTemplateApplies, checkPageTemplate } from "../checks/page-template.ts";
+import { applies as fileKindApplies, checkFileKind } from "../checks/file-kind.ts";
+import { loopEvent, workName } from "../lib/loop-log.ts";
 import { applies as shellPageApplies, checkShellPage } from "../checks/shell-page.ts";
 import { applies as sqlSampleApplies, checkSqlSample } from "../checks/sql-sample.ts";
 import { checkRestatesFirst } from "../checks/restates-first.ts";
@@ -173,6 +175,9 @@ const CHECKS: Check[] = [
   { name: { group: "no-history", action: "no-history" }, run: checkNoHistory, needs: ["file_path"], applies: (path) => noHistoryApplies(path) },
   { name: { group: "guide-commands", action: "guide-commands" }, run: checkGuideCommands, needs: ["file_path"], applies: (path) => guideCommandsApply(path) },
   { name: { group: "page-template", action: "page-template" }, run: checkPageTemplate, needs: ["file_path"], applies: (path) => pageTemplateApplies(path) },
+  // The standard of a kind of file, told once for a window, and three checks a machine can answer; a note, never a refusal. Its fast
+  // path is the kind lookup over the path, which a path no kind names fails at once.
+  { name: { group: "file-kind", action: "file-kind" }, run: checkFileKind, needs: ["file_path"], applies: (path) => fileKindApplies(path) },
   { name: { group: "page-title", action: "page-title" }, run: checkPageTitle, needs: ["file_path"], applies: (path) => pageTitleApplies(path) },
   { name: { group: "sql-sample", action: "sql-sample" }, run: checkSqlSample, needs: ["file_path"], applies: (path) => sqlSampleApplies(path) },
   { name: { group: "report-asked", action: "report-asked" }, run: checkReportAsked, needs: ["file_path"], applies: () => true },
@@ -543,7 +548,7 @@ export function triggersOf(payload: Payload): Trigger[] {
  * draws change. It names what to read (each reference resolved to a path, a row that resolves to nothing dropped), where to search,
  * and what past corrections taught. IT NEVER DENIES, and a call it has nothing to say about gets null.
  */
-export function workNote(payload: Payload): string | null {
+export function workNote(payload: Payload, budget: number = NOTE_BYTES): string | null {
   const triggers = triggersOf(payload);
   if (!triggers.length) return null;
   const rows = mapRows();
@@ -564,7 +569,7 @@ export function workNote(payload: Payload): string | null {
   const subject = fresh.find((row) => row.work !== "preview") ?? fresh[0];
   const tail = [`Search first: spn-devex precedent find "<the nouns you use>" --work ${subject.work}${/^server-/.test(subject.work) ? " --code" : ""}`];
   // The note stays under its budget: the middle lines go first, from the end; the first line and the tail stay.
-  while (Buffer.byteLength([...lines, ...tail].join("\n")) > NOTE_BYTES && lines.length > 1) lines.pop();
+  while (Buffer.byteLength([...lines, ...tail].join("\n")) > budget && lines.length > 1) lines.pop();
   lines.push(...tail);
   return lines.join("\n");
 }
@@ -578,6 +583,14 @@ export function dispatch(payload: Payload): Verdict {
   }
   // A LAUNCH OF A HELPER AGENT has no path or command, so nothing below has anything to read in it.
   if (payload.tool_name === "Agent" || payload.tool_name === "Task") {
+    // A launch of the change reviewer covers the commits so far: the next patch begins empty (RULE.DEVEX.AGENT.206).
+    try {
+      const root = eventWorkspace(payload.cwd ?? process.cwd());
+      if (root && payload.session_id && String((payload.tool_input as { subagent_type?: unknown } | undefined)?.subagent_type ?? "").endsWith("spn-change-reviewer")) {
+        noteReview(root, payload.session_id);
+        loopEvent(root, payload.session_id, workName(patchOf(root, payload.session_id).work?.anchors[0]), { step: "write", event: "review", outcome: "started" });
+      }
+    } catch { /* a ledger that cannot be written is a window that is nudged less */ }
     let refused: Verdict = null;
     try { refused = span({ group: "agent-model", action: "agent-model" }, () => checkAgentModel(payload)); } catch { refused = null; }
     if (refused) return refusedBy("agent-model", refused);
@@ -623,6 +636,18 @@ export function dispatch(payload: Payload): Verdict {
     if (root && payload.session_id) {
       recordWrites(root, payload.session_id, cwd, bindingPaths(payload));
       if (supplied.command) recordGoes(root, payload.session_id, cwd, supplied.command);
+      // THE READ LEDGER AND THE WORK CONTEXT (RULE.DEVEX.AGENT.213): a path read is a cheap append to the window note, and an order file read or
+      // written sets what the work is for. A commit is put on the patch ledger after it succeeds, at PostToolUse, in `events/closed.ts`.
+      if (payload.tool_name === "Read" && supplied.file_path) noteRead(root, payload.session_id, supplied.file_path);
+      // A WINDOW THAT WRITES A FILE GAINS WRITE AND PROVE FROM THAT WRITE ON (never backdated); its own debug folder is no work.
+      if (supplied.file_path && FILE_WRITERS.has(payload.tool_name ?? "") && !/\/\.spndevex\/\.debug\//.test(supplied.file_path)) addSteps(root, payload.session_id, ["write", "prove"]);
+      if (supplied.file_path && /\/notes\/[^/]+\/orders\/[^/]+\.md$/.test(supplied.file_path) && !/\.report\.md$/.test(supplied.file_path)) {
+        try {
+          const text = payload.tool_name === "Write" && typeof supplied.content === "string" ? supplied.content : readFileSync(supplied.file_path, "utf8");
+          const work = workOfOrder(text, supplied.file_path);
+          if (work) setWork(root, payload.session_id, work);
+        } catch { /* an order that cannot be read sets no context */ }
+      }
     }
   } catch { /* a binding that cannot be written is a window that hears less */ }
 
@@ -647,7 +672,9 @@ export function dispatch(payload: Payload): Verdict {
     if (verdict.note) notes.push(verdict.note);
   }
   // THE WORK NOTE only advises: it is added after every check has passed and never refuses.
-  try { const work = workNote(payload); if (work) notes.push(work); } catch { /* a note that cannot be made is a window that hears less */ }
+  // THE KIND'S CARD AND THE WORK NOTE SHARE ONE CAP (RULE.DEVEX.AGENT.203): the work note takes what the card left of 1,800 bytes, never less than 600.
+  const kindBytes = Buffer.byteLength(notes.filter((note) => note.startsWith("File kind")).join("\n"));
+  try { const work = workNote(payload, kindBytes ? Math.max(600, 1800 - kindBytes) : NOTE_BYTES); if (work) notes.push(work); } catch { /* a note that cannot be made is a window that hears less */ }
   try { const book = runbookNote(payload); if (book) notes.push(book); } catch { /* a note that cannot be made is a window that hears less */ }
   if (asked) return { ask: asked, ...(notes.length ? { note: notes.join("\n\n") } : {}) };
   return notes.length ? { note: notes.join("\n\n") } : null;

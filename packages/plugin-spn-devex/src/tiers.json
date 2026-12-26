@@ -11,6 +11,7 @@
     "presence": "allow",
     "report": "allow",
     "restates": "allow",
+    "rules": "allow",
     "runbook": "allow",
     "workstream": "allow"
   },

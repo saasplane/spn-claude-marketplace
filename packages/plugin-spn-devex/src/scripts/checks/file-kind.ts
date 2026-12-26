@@ -1,0 +1,143 @@
+#!/usr/bin/env node
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Write properly: the standard at the write, and one reader for each patch
+//           docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md § How an entry reads
+// The chapters are the source of truth. A rule change is edited there first, then here, in the same change.
+//
+// The standard of a kind of file, told as the file is written, and the three checks a machine can answer without a model.
+//
+// IT EXTENDS THREE EXISTING PIECES AND ADDS NO SECOND MECHANISM. The kind comes from the file-kind index, which nests under the
+// work map's rows (`lib/file-kinds.ts`). "Told once for a window" is the window note's `alreadyTold`, the store the work note uses.
+// The doc-comment finding is the one `comment-check` stopped short of, because a fragment cannot know what its package
+// publishes; the kind says it, for the kinds that are published surface.
+//
+// WHAT IT SAYS. The first write of a kind in a window gets the kind's card (about nine lines, at most 900 bytes). A later write of
+// the kind says nothing unless a finding is made. Then, for a code file of a kind that asks for them, up to three findings:
+//   1  the file's name departs from its kind's pattern
+//   2  an exported declaration this write adds has no doc comment (contract states and web module pages only)
+//   3  a comment names an exported symbol that this same edit removed
+//
+// A NOTE, NEVER A REFUSAL. No finding refuses. A finding graduates to a refusal only after a count against the tree shows the tree
+// clean of it. A path that matches no kind says nothing, and a missing index reads as no kinds. There is no model call and no
+// read beyond the file being written.
+//
+//   called by: events/pretooluse.ts, on a Write or Edit call
+
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { emit, eventWorkspace, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
+import { alreadyTold, patchOf } from "../lib/window.ts";
+import { loopEvent, workName } from "../lib/loop-log.ts";
+import { cardOf, kindOf, nameFollows, noteOf, refusalOf, type FileKind } from "../lib/file-kinds.ts";
+import { span } from "../../../../plugin-support-lib/src/lib/timing.ts";
+
+/** The most of a file read from disk to judge an edit, in bytes; a larger file is judged by its name alone. */
+export const READ_BYTES = 256 * 1024;
+/** A soft deadline for the findings: past it, the rest are dropped and the note says what it has (never a refusal). */
+export const SOFT_MS = 50;
+
+/** The kinds whose every exported declaration is published surface, so each owes a doc comment. */
+const OWES_DOC_COMMENT = new Set(["contract-state", "web-module-page"]);
+/** File names that no kind's pattern holds to: a folder's README and the generated index of a folder. */
+const FREE_NAMES = /^(?:README\.md|index\.[a-z]+)$/;
+const CODE = /\.(?:ts|tsx)$/;
+const EXPORT = /^\s*export\s+(?:declare\s+)?(?:const|function|class|interface|type|enum|abstract class)\s+([A-Za-z_$][\w$]*)/;
+
+export function applies(path: string): boolean { return path.length > 0 && kindOf(path) !== null; }
+
+/** The text this call writes, and the text that was there: a Write's content over the file on disk, or an Edit's replacement. */
+function writing(payload: Payload): { added: string; before: string; after: string } | null {
+  const input = payload.tool_input ?? {};
+  const path = input.file_path ?? "";
+  let disk = "";
+  try { if (path && existsSync(path) && statSync(path).size <= READ_BYTES) disk = readFileSync(path, "utf8"); else if (path && existsSync(path)) return null; } catch { return null; }
+  if (typeof input.content === "string") return { added: input.content, before: disk, after: input.content };
+  if (typeof input.new_string !== "string" || typeof input.old_string !== "string") return null;
+  const after = input.replace_all ? disk.split(input.old_string).join(input.new_string) : disk.replace(input.old_string, () => input.new_string ?? "");
+  return { added: input.new_string, before: disk, after };
+}
+
+/** The exported names a text declares. */
+export function exportsOf(text: string): string[] {
+  return text.split("\n").map((line) => EXPORT.exec(line)?.[1] ?? "").filter(Boolean);
+}
+
+/** The exported declarations of a fragment with no doc comment on the line before; the first line of an Edit's fragment is not judged, since its line before is not in hand. */
+export function undocumented(fragment: string, wholeFile: boolean): string[] {
+  const lines = fragment.split("\n");
+  const found: string[] = [];
+  lines.forEach((line, at) => {
+    const name = EXPORT.exec(line)?.[1];
+    if (!name || (at === 0 && !wholeFile)) return;
+    let up = at - 1;
+    // Decorators and blank lines between a comment and its declaration do not break the pair.
+    while (up >= 0 && (/^\s*$/.test(lines[up]) || /^\s*@/.test(lines[up]))) up -= 1;
+    if (up < 0 || !/\*\/\s*$/.test(lines[up])) found.push(name);
+  });
+  return found;
+}
+
+/** Comment lines of the text that mention a symbol as a whole word. */
+export function commentsNaming(text: string, symbol: string): string[] {
+  const word = new RegExp(`(?<![\\w$])${symbol.replace(/\$/g, "\\$")}(?![\\w$])`);
+  return text.split("\n").filter((line) => /^\s*(?:\/\/|\/?\*)/.test(line) && word.test(line)).map((line) => line.trim().slice(0, 80));
+}
+
+/** Findings for a write of one kind: each says the file, the name and the one change. */
+export function findings(kind: FileKind, path: string, written: { added: string; before: string; after: string }): string[] {
+  const out: string[] = [];
+  const base = path.slice(path.lastIndexOf("/") + 1);
+  if (!FREE_NAMES.test(base) && !nameFollows(kind, path))
+    out.push(`Rename ${base}: the ${kind.id} kind names its files ${kind.name.text || kind.name.pattern}`);
+  if (!CODE.test(path)) return out;
+  if (OWES_DOC_COMMENT.has(kind.id)) {
+    const bare = undocumented(written.added, written.added === written.after).slice(0, 4);
+    if (bare.length) out.push(`Add a one-line doc comment above ${bare.map((name) => `"${name}"`).join(", ")} in ${base}: the ${kind.id} kind owes one for each exported declaration`);
+  }
+  const gone = exportsOf(written.before).filter((name) => !exportsOf(written.after).includes(name));
+  for (const name of gone.slice(0, 3)) {
+    const left = commentsNaming(written.after, name);
+    if (left.length) out.push(`Rewrite the comment in ${base} that names "${name}": this edit removes it, and the comment "${left[0]}" now describes code that is gone`);
+  }
+  return out;
+}
+
+export function checkFileKind(payload: Payload): Verdict {
+  const tool = payload.tool_name;
+  if (tool !== "Write" && tool !== "Edit") return null;
+  const path = payload.tool_input?.file_path ?? "";
+  const kind = kindOf(path);
+  if (!kind) return null;
+  // A HAND EDIT OF A COMMAND-WRITTEN FILE IS REFUSED, naming its command; a built or never-touched path is a note, so this release breaks no flow.
+  const refused = refusalOf(kind, path);
+  if (refused) return { deny: refused };
+  const kept = noteOf(kind, path);
+  if (kept) return { note: kept };
+  const root = eventWorkspace(payload.cwd ?? process.cwd());
+  // Told once for a window: the first write of a kind gets the card. A later write of it says nothing, unless a check found something.
+  const first = !(root && payload.session_id && alreadyTold(root, payload.session_id, `kind|${kind.id}`, "card"));
+  const lines: string[] = first ? [cardOf(kind)] : [];
+  // The work context's purpose, one line, on the first write of a kind: what this write is for, so the file is brought up to date for it.
+  const work = root && payload.session_id ? patchOf(root, payload.session_id).work : undefined;
+  if (first && work?.purpose) lines.push(`Purpose of this work: ${work.purpose.slice(0, 120)}${work.anchors[1] ? ` (rests on: "${work.anchors[1].slice(0, 80)}")` : ""}`);
+  const workId = workName(work?.anchors[0]);
+  if (first) loopEvent(root, payload.session_id, workId, { step: "write", event: "kind-card", kind: kind.id });
+  const began = Date.now();
+  const written = writing(payload);
+  if (written && Date.now() - began < SOFT_MS) {
+    const found = span({ group: "file-kind", action: "findings" }, () => findings(kind, path, written));
+    if (Date.now() - began < SOFT_MS) {
+      lines.push(...found.map((one) => `  - ${one}.`));
+      for (const one of found) loopEvent(root, payload.session_id, workId, { step: "write", event: "note", kind: one.startsWith("Rename") ? "name" : one.startsWith("Add a one-line") ? "doc-comment" : "stale-comment", path: kind.id });
+    }
+  }
+  if (!lines.length) return null;
+  // THE SAME FINDING ABOUT THE SAME FILE IS SAID ONCE IN A WINDOW (RULE.DEVEX.AGENT.092), as a doc finding is.
+  const heard = root && payload.session_id ? alreadyTold(root, payload.session_id, `kind-found|${path}`, lines.slice(first ? 1 : 0).join("\n")) : false;
+  if (!first && heard) return null;
+  if (!first) lines.unshift(`File kind ${kind.id}:`);
+  return { note: lines.join("\n") };
+}
+
+if (runAlone("file-kind.ts")) {
+  try { emit(checkFileKind(readPayload())); } catch { /* a check never takes the chain down */ }
+  process.exit(0);
+}

@@ -39,6 +39,8 @@ spn-devex debug cost review <workstream>/N<nnn> [--json] — an arc's cells agai
 
 spn-devex debug hooks show [--json] — every hook check's, then every event's, runs, time, bytes and the size they carried
 
+spn-devex debug loop show [--work <workstream/arc>] [--since <date>] [--json] — per step of the loop: fired, acted on, escaped, and the escape rate
+
 spn-devex debug store show [--json] — each container of the store: files, size, lifetime
 
 spn-devex debug store reset — remove usage.jsonl, hooks.jsonl and their .1 files, and nothing else
@@ -176,6 +178,10 @@ spn-devex restates files write <book> — copy the book's templates into this pl
 spn-devex restates program check — report each generated file whose program version is not the plugin's own, and write nothing
 
 spn-devex restates program write — say which step writes the generated files: the plugins build writes each plugin's `refs/commands.md` from its own command line
+
+spn-devex rules place <kind> [--for <subject>] — where a new file of a kind goes, with the subject put into its place
+
+spn-devex rules show --path <file> | --unknown [<repository>] — the file kind of a path: its place, name, header, template and rules, with each rule's sentence
 
 spn-devex runbook list [--json] — every runbook the installed plugins carry: id, title, stage and triggers
 

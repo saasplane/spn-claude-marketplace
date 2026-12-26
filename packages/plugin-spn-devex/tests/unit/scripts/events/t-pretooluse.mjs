@@ -713,8 +713,8 @@ console.log("\n=== pretooluse — the chain's cost per call");
   console.log(`  ${denied.length ? "FAIL" : "PASS"}  [MKT.HOOKS.497] no trigger ever denies: ${triggers.length} triggers, ${verdicts.map(([kind]) => kind).join(" ")}\n        ${denied.map(([, said]) => said.slice(0, 200)).join(" | ")}`);
   n += 1;
   const sizes = verdicts.filter((_, index) => triggers[index].tool_name !== "Write").map(([, said]) => Buffer.byteLength(said));
-  if (sizes.some((size) => size > 1500)) failed += 1;
-  console.log(`  ${sizes.some((size) => size > 1500) ? "FAIL" : "PASS"}  [MKT.HOOKS.497] a note stays within 1,500 bytes: ${sizes.join(", ")}`);
+  if (sizes.some((size) => size > 1800)) failed += 1;
+  console.log(`  ${sizes.some((size) => size > 1800) ? "FAIL" : "PASS"}  [MKT.HOOKS.497] a note stays within its cap (1,800 bytes shared by a kind's card and the work note): ${sizes.join(", ")}`);
 }
 
 {

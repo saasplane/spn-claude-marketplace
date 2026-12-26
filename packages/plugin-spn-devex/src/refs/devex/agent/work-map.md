@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "The agent loads what the work needs",
-        "seen": "ea88a470"
+        "seen": "959b40ac"
       }
     ]
   }
@@ -32,13 +32,15 @@ One row for each kind of work: which skill covers it, which references to read f
 | Figma | library → page → component set → variant → property | the design library (`04-capabilities/02-support/03-surface/05-delivery/01-library/README.md`) |
 | artifact site | docs → site → page kind → section → block | the docs site map (`04-capabilities/01-devex/05-workspace/04-docs/05-pages.md#the-docs-site--drawn-from-the-seats-by-one-map`) |
 
+**The file-kind index extends this map.** `refs/file-kinds.json` is written from the book's file-kinds chapter and each kind names the row above it belongs to (`work`); a write of a kind is told that kind's card once for a window, and `spn-devex rules show --path <file>` prints the whole entry. The map keeps the skill, the first reads and the lessons.
+
 **A card, a suggestion or a proposal in chat carries one short block.** The card row says it once: each option's code, a few lines for each option, and a Today block only where real code exists and an option changes it, at most about 15 lines in all, only what differs, elided with `...`, with real names and a name not yet defined marked as proposed. Plugin mechanics show as a journey and an outcome, never as code. A diagram follows the figure row.
 
 **A public page states the site's hierarchy and the use case before it proposes an address.** The job-portal, careers-site, ecommerce, marketplace, content-site and directory rows each point at their section of the public chapter in the web app seat.
 
 | Work | Seen when | Skill | Read first | Look in | Unfolds into | Learned |
 | --- | --- | --- | --- | --- | --- | --- |
-| server-contract | skill:spn-apps:implement · write:**/contract/states/*.ts · layer:server-contract | spn-apps:implement | apps providers/ts/02-naming.md · module/README.md · providers/ts/05-code.md | support-contract-ts src/contract/states/global for shared types first; a sibling module's contract/states for the same noun | repository → project → module → layer → file → symbol | a boolean reads yes or no, isActive, never a status enum for on and off; an address is SPAddress or SPAddressRegion; a fee that is a percent or an amount is a base plus mtype |
+| server-contract | skill:spn-apps:implement · write:**/contract/states/**/*.ts · layer:server-contract | spn-apps:implement | apps providers/ts/02-naming.md · module/README.md · providers/ts/05-code.md | support-contract-ts src/contract/states/global for shared types first; a sibling module's contract/states for the same noun | repository → project → module → layer → file → symbol | a boolean reads yes or no, isActive, never a status enum for on and off; an address is SPAddress or SPAddressRegion; a fee that is a percent or an amount is a base plus mtype |
 | server-app | write:**/app/services/*.ts · write:**/app/repositories/*.ts · layer:server-app | spn-apps:implement | apps providers/ts/06-service.md · providers/ts/07-data.md | a sibling module's app/services and repositories | repository → project → module → layer → file → symbol | — |
 | server-entry | write:**/entry/api/*.ts · write:**/entry/queue/*.ts · layer:server-entry | spn-apps:implement | apps module/README.md · providers/ts/09-errors.md | a sibling module's entry/api and entry/queue | repository → project → module → layer → file → symbol | — |
 | queue-events | write:**/entry/queue/** · write:**/migrations/*queue-topics.ts | spn-apps:implement | apps module/README.md § entry (the queue listener) · resources.md § topics | a sibling module's entry/queue and its queue-topics migration; queues.ts in the platform's server domain package for the shared names | repository → project → module → layer → file → symbol | — |
@@ -56,7 +58,7 @@ One row for each kind of work: which skill covers it, which references to read f
 | card | — | spn-devex:ideate | devex workspace/docs/decision-cards.md · agent/lenses.md | every workstream's answered cards and the decisions register | — | a card or a suggestion about code shows each option as a few lines of code, only what differs |
 | doc-page | — | — | devex workspace/docs/doc-sets.md · workspace/docs/blocks.md · workspace/docs/figures.md · workspace/artifacts.md (a page of an artifact site) | the sibling pages of the same set | repository → seat → domain → construct → section → block | — |
 | book-change | — | spn-devex:build | devex workspace/workstream.md | the chapter and the ref that restates it | — | — |
-| commit-pr | command:git commit · command:gh pr create | spn-devex:build | devex function/build.md | git log of the repository for its message form | — | — |
+| commit-pr | command:git commit · command:gh pr create | spn-devex:build | devex function/build.md · devex agent/review-gates.md | git log of the repository for its message form | — | the commit message is the patch's purpose: say what the patch is for in its first line; then start the change reviewer in the background |
 | release | skill:spn-apps:release | spn-apps:release | devex function/deliver.md | the repository's last release commit | — | — |
 | workstream | — | spn-devex:execute | devex workspace/workstream.md · workspace/docs/templates/workstream/order-template.md | the workstream's own closed questions | — | — |
 | plugin-change | write:**/packages/plugin-*/src/** | — | devex agent/plugins.md · agent/skills.md | the plugin's own tests and the sibling seat | — | — |

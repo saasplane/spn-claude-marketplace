@@ -31,6 +31,8 @@ import { type Block, check, declaresASource, isEmptyStamp, headerSources, nameIn
 
 /** The build writes the rules index through this bundle, as it writes `refs/commands.md` through `cli.mjs`. */
 export { writeRulesIndex };
+/** And the file-kind index, from the book's file-kinds chapter, beside the rules index. */
+export { writeFileKindsIndex } from "../../lib/file-kinds.ts";
 
 const SKIP = new Set(["node_modules", ".git", "dist", "build", ".nx", "coverage", "__pycache__"]);
 

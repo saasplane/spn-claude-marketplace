@@ -13,6 +13,8 @@ import { arcIdsOf, logEvent, logLinesOf } from "../../lib/workstream.ts";
 import { ANSWERED_BY, CORRECTION_KIND, type LogLine } from "../../lib/workstream-schema.ts";
 import { mapRows, rowOf } from "../../lib/work-map.ts";
 import { arcNamed } from "./_shared.ts";
+import { loopEvent } from "../../lib/loop-log.ts";
+import { workspaceRoot } from "../../../../../plugin-support-lib/src/lib/timing.ts";
 
 export const describe = "a correction the developer made on something already answered, logged and counted";
 
@@ -34,7 +36,7 @@ export function correctionsOf(ws: string): Corrections {
 }
 
 function write(args: string[]): number {
-  const words = readWords(args, { said: VALUE, "answered-by": ANSWERED_BY, ref: VALUE, work: VALUE });
+  const words = readWords(args, { said: VALUE, "answered-by": ANSWERED_BY, ref: VALUE, work: VALUE, step: VALUE });
   if (words.paths.length !== 1) throw new UsageFault("takes one arc: `correction write <workstream>/<arc> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind>`.");
   const { ws, arc } = arcNamed(words.paths[0]);
   const said = words.value("said");
@@ -46,6 +48,10 @@ function write(args: string[]): number {
   const row = rowOf(rows, work);
   if (!row) throw new UsageFault(`finds no kind of work \`${work}\` in the work map: ${rows.map((one) => one.work).join(", ")}.`);
   logEvent(ws, arc, CORRECTION_KIND, null, said, { answeredBy: by, ref, work });
+  // AN ESCAPE IS RECORDED ONLY HERE, from the step the developer's correction says should have caught it, and never guessed (RULE.DEVEX.AGENT.213).
+  const step = words.value("step");
+  if (step === "read" || step === "discuss" || step === "write" || step === "prove")
+    loopEvent(workspaceRoot(process.cwd()), undefined, `${ws.split("/").pop() ?? ws}/${arc}`, { step: "escape", event: "correction", kind: step, path: ref });
   const counts = correctionsOf(ws);
   if (by === "none") console.log("logged · decided by nothing written · does not count");
   else {

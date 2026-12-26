@@ -38,7 +38,10 @@ import { eventWorkspace, isDir, readPayload, runAlone, workspaceRoot, type Paylo
 import { ARCS, SESSIONS, WORKSTREAM_STATES, WORKSTREAMS } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { HELD_STATE, closing, moves, stateOf, subjectFolders, subjectPages, workstreamPlan } from "../checks/split-plan.ts";
 import { begin, callOf, end, span, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
+import { execFileSync } from "node:child_process";
 import { finishCommand, finishFile } from "../lib/bash-timing.ts";
+import { noteCommit, noteProof, patchOf, proofKind, projectOf } from "../lib/window.ts";
+import { loopEvent, workName } from "../lib/loop-log.ts";
 
 const STRUCTURE = new Set<string>([WORKSTREAMS, SESSIONS, ARCS, ...WORKSTREAM_STATES, ""]);
 
@@ -99,6 +102,46 @@ export function closingMessage(payload: Payload): string | null {
   return null;
 }
 
+/** The text of what a Bash call returned: a string, or its stdout and stderr. */
+function outputOf(payload: Payload): string {
+  const response = payload.tool_response as { stdout?: unknown; stderr?: unknown } | string | undefined;
+  if (typeof response === "string") return response;
+  return `${typeof response?.stdout === "string" ? response.stdout : ""}\n${typeof response?.stderr === "string" ? response.stderr : ""}`;
+}
+
+/**
+ * The lines a commit changed, added and removed: one `git show --numstat` of its sha, about 10 ms, so the stop check can hold the 100-line floor.
+ * A binary file counts as nothing, and a call that fails leaves the count out, so the floor then goes by files alone.
+ */
+export function linesOf(cwd: string, sha: string): number | undefined {
+  try {
+    const out = execFileSync("git", ["-C", cwd, "show", "--numstat", "--format=", sha], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 2000 });
+    return out.split("\n").reduce((sum, line) => { const [add, del] = line.split("\t"); return sum + (Number(add) || 0) + (Number(del) || 0); }, 0);
+  } catch { return undefined; }
+}
+
+/** Put a successful commit or a proof run on the window's ledger, and say so on the loop stream. */
+export function recordLedger(payload: Payload, failed: boolean): void {
+  const command = payload.tool_input?.command ?? "";
+  if (payload.tool_name !== "Bash" || !command || !payload.session_id) return;
+  const root = eventWorkspace(payload.cwd ?? process.cwd());
+  if (!root) return;
+  const cwd = payload.cwd ?? process.cwd();
+  const work = (): string => workName(patchOf(root, payload.session_id).work?.anchors[0]);
+  if (!failed && /(?:^|[\s;&|(])git(?:\s+-C\s+\S+)?\s+commit\b/.test(command)) {
+    const sha = /^\[[^\]\n]+ ([0-9a-f]{7,40})\]/m.exec(outputOf(payload))?.[1];
+    if (!sha) return;
+    noteCommit(root, payload.session_id, command, sha, cwd, linesOf(cwd, sha));
+    loopEvent(root, payload.session_id, work(), { step: "write", event: "commit", path: projectOf(cwd) });
+    return;
+  }
+  const kind = proofKind(command);
+  if (kind) {
+    noteProof(root, payload.session_id, kind, projectOf(cwd), !failed);
+    loopEvent(root, payload.session_id, work(), { step: "prove", event: "proof", kind, outcome: failed ? "fail" : "pass", path: projectOf(cwd) });
+  }
+}
+
 if (runAlone("closed.ts")) {
   const payload = readPayload();
   const failed = payload.hook_event_name === "PostToolUseFailure";
@@ -113,6 +156,9 @@ if (runAlone("closed.ts")) {
   if (!failed) {
     try { message = span({ group: "closed", action: "closed" }, () => closingMessage(payload)); } catch { message = null; }
   }
+  // THE LEDGER (RULE.DEVEX.AGENT.206, .207): a `git commit` whose result shows a success line goes on the patch ledger with its sha, and a proof
+  // command goes on it with its exit; a failed commit is never counted. Each is a cheap append to the window note, and a failure writes nothing.
+  try { recordLedger(payload, failed); } catch { /* a ledger that cannot be written is a window that is nudged less */ }
   const responded = finishCommand(payload, failed);
   if (!failed) finishFile(payload);
   // A failed call runs no check, so it writes no hook row and no whole-run line.

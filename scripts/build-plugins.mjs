@@ -38,6 +38,7 @@
 // two sets of bundles from the same sources, and a byte-for-byte comparison cannot say why. So the build
 // reads the version `pnpm-lock.yaml` pins and stops, naming the install, when the one it imports differs.
 //
+// THE FILE-KIND INDEX (`refs/file-kinds.json`) IS WRITTEN BESIDE THE RULES INDEX, from the book's file-kinds chapter.
 // THE RULES INDEX AND THE SKILL BLOCKS ARE WRITTEN HERE TOO. Once spn-devex is bundled, its restates bundle
 // writes `refs/rules.json` and each skill step's rules block from the book beside this checkout, the way
 // `refs/commands.md` is written from `cli.mjs`. With no book there, both stay as committed.
@@ -173,7 +174,7 @@ async function writeCommandsRef(pluginName, outdir) {
 async function writeRules() {
   const bundle = join(PACKAGES, "plugin-spn-devex", "src", "dist", "commands", "restates", "check.mjs");
   if (!isFile(bundle)) return null;
-  const { findBook, writeRulesIndex } = await import(pathToFileURL(bundle).href);
+  const { findBook, writeRulesIndex, writeFileKindsIndex } = await import(pathToFileURL(bundle).href);
   // SPN_BOOK names a book that is not the sibling `spn-foundation`, as a worktree set holds it beside its checkouts.
   const book = findBook(process.env.SPN_BOOK || undefined, ROOT);
   if (book === null) return { book: null };
@@ -184,7 +185,10 @@ async function writeRules() {
     if (result.written.length) execFileSync("git", ["checkout", "--", ...result.written], { cwd: ROOT, stdio: "ignore" });
     throw new Error(`the book at ${book} gives 0 rules: build from the merged book beside this checkout, or point SPN_BOOK at one that reads`);
   }
-  return { book, ...result };
+  // THE FILE-KIND INDEX is written beside it, from the book's file-kinds chapter. A kind that names a work row the map does not hold stops the build.
+  const kinds = writeFileKindsIndex(book, ROOT, result.commit);
+  if (kinds.faults.length) throw new Error(`the file-kind index has faults:\n  ${kinds.faults.join("\n  ")}`);
+  return { book, ...result, written: [...result.written, ...kinds.written], kinds: kinds.kinds };
 }
 
 /**

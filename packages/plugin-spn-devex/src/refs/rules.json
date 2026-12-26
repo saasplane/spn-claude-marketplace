@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "cc0022e0"
+    "commit": "68794e52"
   },
   "rules": [
     {
@@ -1013,7 +1013,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "Work is produced to its standards by the lens that owns it, and there is no reviewer lens and no review agent after the fact",
+      "sentence": "Work is produced to its standards by the lens that owns it, and there is no reviewer lens and no review agent after every edit; one reader looks at each patch for what no machine checks",
       "chapter": "04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "heading": "Built right while it is made, so nothing needs a review after",
       "decision": null,
@@ -2799,6 +2799,269 @@
       "sentence": null,
       "chapter": "02-constructs/01-devex/02-team/02-roles.md",
       "heading": "Team tools are roles",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.201",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each step of the loop closes with an enough check, and an ask reaches only the steps it needs",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "The loop is the spine, and each step closes with an enough check",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.202",
+      "level": "MUST",
+      "params": {
+        "check": "stop"
+      },
+      "class": "checked",
+      "sentence": "A proposal marks each of its parts Today, Decided or New, and every statement about today cites what the agent read",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Read enough: sources before a claim",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.203",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "A choice is discussed enough when the lenses were convened fresh, the open part is a card, and the marks say which parts you have not decided",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Discuss enough: marks, a challenge round and cards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.204",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "On the first write of a kind of file in a window, the agent is told that kind's standard with the work's purpose; a later write of the kind says nothing unless a check found something",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Write properly: the standard at the write, and one reader for each patch",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.205",
+      "level": "MUST",
+      "params": {
+        "check": "stop"
+      },
+      "class": "checked",
+      "sentence": "A change reviewer reads each patch once, in the background, and reports to a file",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Write properly: the standard at the write, and one reader for each patch",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.206",
+      "level": "MUST",
+      "params": {
+        "check": "stop"
+      },
+      "class": "checked",
+      "sentence": "A window does not say *ready* while its patch has no review started after it, or the proof its work owes has no passing run",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Prove properly: a review and a proof on record before ready",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.207",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "An arc is ready when its changed files have been read whole once more, its pages have been walked on a static build, and the proof run has passed",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Prove properly: a review and a proof on record before ready",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.208",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every file the agent touches is brought fully up to date for the change's purpose, never fixed in one line while the rest of the file goes stale",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Two rules every window carries",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.209",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "When the direction is clear the agent acts and asks only the decisions that are yours",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Two rules every window carries",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.210",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each kind of file is stated in one table with the same eight parts, and the plugin generates its index from these tables",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md",
+      "heading": "How an entry reads",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.211",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "The standard of a kind of file reaches the agent when it writes the file",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+      "heading": "The agent loads what the work needs",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.212",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "No check may slow the agent past its budget, and a check that fails, times out or reads a bad index passes",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "What each check may cost",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.213",
+      "level": "MUST",
+      "params": {
+        "check": "pretooluse"
+      },
+      "class": "checked",
+      "sentence": "Each window keeps one small work context, and every check takes its purpose and its anchors from it",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "The work context is what every check reads",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.214",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every check writes one line to the loop stream, and the headline number is the escape rate for each step",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "What the loop records, and what it shows",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.215",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "The file-kind index is the workspace map, and the agent reads it before it writes, not only at the write",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md",
+      "heading": "The map: where each kind may stand",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.216",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "There are three levels, and a read is the first",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "A review is owed by what an act changes, never by a read",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.217",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each of the twelve things the agent manages has three parts, like a file kind: a card of what it must hold and who may make it, a gate before the act, and a proof after",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Everything the agent makes or changes has a card, a gate and a proof",
       "decision": null,
       "restated": []
     },

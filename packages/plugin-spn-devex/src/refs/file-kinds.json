@@ -1,0 +1,1151 @@
+{
+  "schemaVersion": 1,
+  "book": {
+    "repository": "spn-foundation",
+    "commit": "68794e52"
+  },
+  "kinds": [
+    {
+      "id": "contract-state",
+      "title": "Contract state",
+      "work": "server-contract",
+      "paths": [
+        "**/contract/states/**/*.ts"
+      ],
+      "lives": "A contract package's `src/contract/states/`, in the lowest folder that can hold the shape.",
+      "name": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*\\.ts$",
+        "text": "one kebab-case file for each entity, American spelling; symbols start `SP`, inputs end `Command`, closed lists end `Type`."
+      },
+      "header": "No file header and no function. Every published type and config carries a doc comment, each enum member a line (mandatory on ERROR and PERMISSION), and a comment is the API description.",
+      "template": "",
+      "rules": [
+        "RULE.SUPPORT.APPS.009",
+        "RULE.SUPPORT.APPS.059",
+        "RULE.SUPPORT.APPS.137",
+        "RULE.SUPPORT.APPS.275",
+        "RULE.SUPPORT.APPS.276",
+        "RULE.SUPPORT.APPS.305"
+      ],
+      "checks": "name and exported doc comment at write; `apps validate` for the intent finding",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": "<contract package>/src/contract/states/<folder>/<entity>.ts"
+    },
+    {
+      "id": "server-service",
+      "title": "Service",
+      "work": "server-app",
+      "paths": [
+        "**/app/services/*.ts"
+      ],
+      "lives": "A server module's `src/app/services/`, private to the module.",
+      "name": {
+        "pattern": "^[A-Z]{2,5}[A-Za-z0-9]+Service\\.ts$",
+        "text": "one class for each file, named for the class, the module code uppercase."
+      },
+      "header": "No file header; the contract method's comment is the capability's intent, and the class owes a comment only where it says how the contract is realized.",
+      "template": "",
+      "rules": [
+        "RULE.SUPPORT.APPS.046",
+        "RULE.SUPPORT.APPS.106",
+        "RULE.SUPPORT.APPS.232"
+      ],
+      "checks": "name at write; read-verb naming and await-sequencing checks",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "server-entry",
+      "title": "Entry (API, queue)",
+      "work": "server-entry",
+      "paths": [
+        "**/entry/api/**/*.ts",
+        "**/entry/queue/**/*.ts"
+      ],
+      "lives": "A server module's `src/entry/api/controllers/` or `src/entry/queue/listeners/`.",
+      "name": {
+        "pattern": "^[A-Z]{2,5}[A-Za-z0-9]+(Controller|Listener)\\.ts$",
+        "text": "a controller or a listener, never both."
+      },
+      "header": "No file header; a controller and a listener are exempt from doc comments, and the gate sits on the service, never the entry.",
+      "template": "",
+      "rules": [
+        "RULE.SUPPORT.APPS.005",
+        "RULE.SUPPORT.APPS.046",
+        "RULE.SUPPORT.APPS.232"
+      ],
+      "checks": "name at write",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "migration",
+      "title": "Migration",
+      "work": "server-data",
+      "paths": [
+        "**/migrations/*.ts"
+      ],
+      "lives": "A server module's `src/migrations/`; the only path that changes a schema.",
+      "name": {
+        "pattern": "^\\d{13}-[a-z0-9]+(-[a-z0-9]+)*\\.ts$",
+        "text": "an epoch in milliseconds, then the name."
+      },
+      "header": "No mandated header; one line may say what the migration does. A migration is self-contained and schema-explicit.",
+      "template": "",
+      "rules": [
+        "RULE.SUPPORT.APPS.251",
+        "RULE.SUPPORT.APPS.254"
+      ],
+      "checks": "name at write; the SQL grammar check",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "web-module-page",
+      "title": "Web module page",
+      "work": "web-module",
+      "paths": [
+        "**/entry/ui/**/*.tsx"
+      ],
+      "lives": "A web module's `src/entry/ui/` in `pages/`, `components/`, `containers/` or `widgets/`.",
+      "name": {
+        "pattern": "^[A-Z][A-Za-z0-9]*(Page|Container|Widget|Dialog|Form|Step|Entry|Item)?\\.tsx$",
+        "text": "one component for each file, named for it; a page ends `Page`."
+      },
+      "header": "No file header; a page, a component and a hook each owe one line saying what a person can do or what is returned.",
+      "template": "",
+      "rules": [
+        "RULE.SUPPORT.APPS.202",
+        "RULE.SUPPORT.APPS.203",
+        "RULE.SUPPORT.APPS.186"
+      ],
+      "checks": "name and exported doc comment at write",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "test-spec",
+      "title": "Test spec",
+      "work": "tests",
+      "paths": [
+        "**/tests/unit/**/*.spec.ts",
+        "**/tests/integration/**/*.int.spec.ts",
+        "**/tests/journeys/**/*.spec.ts"
+      ],
+      "lives": "A node's `tests/`, never beside `src/`; a unit test sits at the path of the file it proves.",
+      "name": {
+        "pattern": "\\.spec\\.tsx?$",
+        "text": "the suffix selects the tier; a case title opens with its behaviour id, then the sentence."
+      },
+      "header": "No header; an assertion message names what was expected and what would explain its absence.",
+      "template": "",
+      "rules": [
+        "RULE.SUPPORT.APPS.021",
+        "RULE.SUPPORT.APPS.035",
+        "RULE.DEVEX.FUNCTION.064"
+      ],
+      "checks": "title id by the behaviour join",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "docs-seat-page",
+      "title": "Docs seat page",
+      "work": "doc-page",
+      "paths": [
+        "**/docs/02-constructs/**/*.md",
+        "**/docs/03-behaviors/**/*.md",
+        "**/docs/04-capabilities/**/*.md"
+      ],
+      "lives": "One docs tree for each repository; construct pages in `02-constructs/<domain>/`, capability chapters in `04-capabilities/<domain>/<package>/`.",
+      "name": {
+        "pattern": "^\\d{2}-[a-z0-9-]+\\.md$",
+        "text": "a number orders the file; a README and the fixed names are never numbered."
+      },
+      "header": "An invisible `spn:doc` head with id, title, lenses, status, summary and keywords; then the title, the For line, and a why-first paragraph. One warm plain voice; no history words.",
+      "template": "`templates/docs/` for the page's seat",
+      "rules": [
+        "RULE.DEVEX.WORKSPACE.082",
+        "RULE.DEVEX.WORKSPACE.142",
+        "RULE.DEVEX.WORKSPACE.156"
+      ],
+      "checks": "head and voice by the doc check; sections by the page template check",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": "<repository>/docs/<seat>/<domain>/<NN-name>.md"
+    },
+    {
+      "id": "workstream-order",
+      "title": "Workstream order",
+      "work": "workstream",
+      "paths": [
+        "**/notes/N*/orders/*.md"
+      ],
+      "lives": "An arc's `notes/N<nnn>/orders/`, beside the report the helper hands back.",
+      "name": {
+        "pattern": "^[A-Za-z0-9-]+(\\.report|\\.ledger)?\\.md$",
+        "text": "the row's id."
+      },
+      "header": "Opens with a table of its row, model and touches, then the files, the one rule and the acceptance; states what it launches, what it reads and the hand-back length.",
+      "template": "`templates/workstream/order-template.md`",
+      "rules": [
+        "RULE.DEVEX.WORKSPACE.495",
+        "RULE.DEVEX.WORKSPACE.226"
+      ],
+      "checks": "sections by the page template check",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": "<workstreams>/open/<NNN-subject>/notes/<arc>/orders/<row>.md"
+    },
+    {
+      "id": "dataset-record",
+      "title": "Dataset record",
+      "work": "",
+      "paths": [
+        "**/data/datasets/*/records/*/*/body.md"
+      ],
+      "lives": "`data/datasets/<code>/records/<record type>/<id>/`, started with `spnutils data record add`.",
+      "name": {
+        "pattern": "^[a-z][a-z0-9-]*$",
+        "text": "for the record type folder; a readable, stable id."
+      },
+      "header": "A body carries no head; Markdown in the book's one dialect, no raw HTML, no section or layout written.",
+      "template": "`templates/artifacts/` for the record type",
+      "rules": [
+        "RULE.DEVEX.WORKSPACE.680"
+      ],
+      "checks": "`spnutils data dataset check`",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "site-page",
+      "title": "Site page",
+      "work": "",
+      "paths": [
+        "**/data/sites/*/records/site-page/*/body.md"
+      ],
+      "lives": "`data/sites/<code>/records/site-page/<id>/`, started with `spnutils data site page add`.",
+      "name": {
+        "pattern": "body\\.md$",
+        "text": "in a record folder named by its id."
+      },
+      "header": "A body carries no head or masthead; headings are nouns of one or two words; a public page says only what is real and decided.",
+      "template": "`templates/artifacts/` for the page type",
+      "rules": [
+        "RULE.DEVEX.WORKSPACE.651",
+        "RULE.DEVEX.WORKSPACE.721"
+      ],
+      "checks": "`spnutils data site check` and `artifacts check`",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "design-language",
+      "title": "Design language",
+      "work": "",
+      "paths": [
+        "**/docs/specs/surface/languages/*/spdl.json"
+      ],
+      "lives": "`docs/specs/surface/languages/<name>/`, the folder named for the language.",
+      "name": {
+        "pattern": "^spdl\\.json$",
+        "text": "the folder's name is the language's."
+      },
+      "header": "A JSON spec with no prose head; seven parts for each surface category, each with its source and why.",
+      "template": "`templates/docs/specs/design-language-spec-template.json`",
+      "rules": [
+        "RULE.SUPPORT.SURFACE.628",
+        "RULE.SUPPORT.SURFACE.642"
+      ],
+      "checks": "`spn-surface language check`",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "plugin-agent",
+      "title": "Plugin agent",
+      "work": "plugin-change",
+      "paths": [
+        "**/plugin-*/src/agents/*.md"
+      ],
+      "lives": "A plugin's `src/agents/`.",
+      "name": {
+        "pattern": "^spn-[a-z]+(-[a-z]+)*\\.md$",
+        "text": "the file name equals the `name:` in its front matter."
+      },
+      "header": "Front matter with name, description, model and tools; then a `spn:plugin` stamp; the brief says what it reads, what it reports and that it never edits.",
+      "template": "",
+      "rules": [
+        "RULE.DEVEX.AGENT.104"
+      ],
+      "checks": "model by the agent-model check",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "domain-readme",
+      "title": "Domain README",
+      "work": "doc-page",
+      "paths": [
+        "**/docs/*/*/README.md"
+      ],
+      "lives": "A domain's folder under a docs seat; its overview, written by hand and moved in the same arc as any chapter change.",
+      "name": {
+        "pattern": "^README\\.md$",
+        "text": "fixed, never numbered."
+      },
+      "header": "The same `spn:doc` head as a chapter; then an overview, a figure, one short section for each chapter and a table of the rules the domain shares. Sections are headed by their name in at most three words.",
+      "template": "`templates/docs/readmes/domain-readme-template.md`",
+      "rules": [],
+      "checks": "head and voice by the doc check; sections by the page-template check",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "approach-page",
+      "title": "Approach page",
+      "work": "workstream",
+      "paths": [
+        "**/workstreams/*/*/approach.html"
+      ],
+      "lives": "The root of a workstream's folder; the argument, the decisions and the open cards. Written by the agent, with its progress block and cards rendered from the records.",
+      "name": {
+        "pattern": "approach.html",
+        "text": ", or `<subject>-approach.html` once closed."
+      },
+      "header": "HTML on the shared stylesheet; a masthead of title, summary and description; the sections Why, What, Plan, How, Open, Deferred in that order.",
+      "template": "`templates/workstream/approach-template.html`",
+      "rules": [],
+      "checks": "doc check, no-history, page-title, questions",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "arc-preview",
+      "title": "Arc preview",
+      "work": "workstream",
+      "paths": [
+        "**/notes/N*/arc.html",
+        "**/notes/N*/preview.html"
+      ],
+      "lives": "The root of an arc's notes folder; one page for each arc, every proposal a section.",
+      "name": {
+        "pattern": "arc.html",
+        "text": "; older arcs keep `preview.html`."
+      },
+      "header": "HTML on the shared stylesheet; the sections Overview, Today, Proposed and Where it lands; a placeholder is a fault.",
+      "template": "`templates/workstream/arc-template.html`",
+      "rules": [],
+      "checks": "doc check, where-tree, workstream-state",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "arc-plan",
+      "title": "Arc plan",
+      "work": "workstream",
+      "paths": [
+        "**/notes/N*/plan.md"
+      ],
+      "lives": "The root of an arc's notes folder; kept only when the arc has traps, a set or a move table.",
+      "name": {
+        "pattern": "plan.md",
+        "text": ""
+      },
+      "header": "No head; the sections Traps and Commands, and what green looks like.",
+      "template": "`templates/workstream/plan-template.md`",
+      "rules": [],
+      "checks": "sections by the page-template check",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": "<workstreams>/open/<NNN-subject>/notes/<arc>/plan.md"
+    },
+    {
+      "id": "runbook",
+      "title": "Runbook",
+      "work": "doc-page",
+      "paths": [
+        "**/runbooks/*.md"
+      ],
+      "lives": "In the book under the chapter that owns the moment; the build copies it into the plugin its owner names.",
+      "name": {
+        "pattern": "",
+        "text": "kebab-case id equal to the file name."
+      },
+      "header": "A `spn:doc` head with its triggers, steps and done-when; a runbook states no rule, a step names the rule that decides it.",
+      "template": "`templates/runbook/runbook-template.md`",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "estate-manifest",
+      "title": "Estate manifest",
+      "work": "estate",
+      "paths": [
+        "**/spinfrapkg.json"
+      ],
+      "lives": "An estate node's package manifest in an infra repository. The agent writes the declaration only; applying it is the pipeline's, and the cloud is what the declaration resolves to, never a place the agent writes.",
+      "name": {
+        "pattern": "spinfrapkg.json",
+        "text": "fixed name `spinfrapkg.json`."
+      },
+      "header": "JSON declaration: one choice for each line of the diff; a plan names what it creates and never holds a secret.",
+      "template": "",
+      "rules": [],
+      "checks": "`spnutils infra validate`, then `spnutils infra test <run>`, then the plan read back against the spn-infra review skill; a claim of ready on estate work needs all three on the ledger",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "server-repository",
+      "title": "Server repository",
+      "work": "",
+      "paths": [
+        "**/app/repositories/*.ts"
+      ],
+      "lives": "A server module's `src/app/repositories/`, the only code that touches storage.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "web-hook",
+      "title": "Web hook",
+      "work": "",
+      "paths": [
+        "**/entry/ui/hooks/**/*.ts"
+      ],
+      "lives": "A web module's `src/entry/ui/hooks/`; a container or a widget is a web module page's kind.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "record-unit",
+      "title": "Record unit and DS unit",
+      "work": "",
+      "paths": [
+        "**/*.stories.tsx"
+      ],
+      "lives": "A design-system unit and its stories.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "script",
+      "title": "Script",
+      "work": "",
+      "paths": [
+        "**/scripts/**/*.mjs",
+        "**/scripts/**/*.sh"
+      ],
+      "lives": "A repository's scripts folder.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "repo-manifest",
+      "title": "Repository manifests",
+      "work": "",
+      "paths": [
+        "**/sprepo.json",
+        "**/spkind.json",
+        "**/spsurface.json"
+      ],
+      "lives": "A repository's and a node's declarations; the agent's wiring reads them.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "package-manifest",
+      "title": "Package manifest",
+      "work": "",
+      "paths": [
+        "**/package.json"
+      ],
+      "lives": "A project's package declaration.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "env-file",
+      "title": "Env files and key lists",
+      "work": "",
+      "paths": [
+        "**/*.env"
+      ],
+      "lives": "A key list; the keys, never a value the agent has read.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "concept",
+      "title": "Concept",
+      "work": "",
+      "paths": [
+        "**/CONCEPT.md"
+      ],
+      "lives": "A repository's concept, at its root.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "guide-page",
+      "title": "Guide and move guide",
+      "work": "",
+      "paths": [
+        "**/docs/05-guides/**/*.md"
+      ],
+      "lives": "A guide page in a docs site beside the tree.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "dataset-files",
+      "title": "Dataset definition files",
+      "work": "",
+      "paths": [
+        "**/data/datasets/*/dataset.json",
+        "**/data/datasets/*/definitions.json",
+        "**/data/datasets/*/assets.json"
+      ],
+      "lives": "A dataset's own files.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "asset",
+      "title": "Dataset asset",
+      "work": "",
+      "paths": [
+        "**/data/datasets/*/assets/**"
+      ],
+      "lives": "An asset a dataset record names.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "site-files",
+      "title": "Site settings, menu, part and login",
+      "work": "",
+      "paths": [
+        "**/data/sites/*/dataset.json",
+        "**/data/sites/*/definitions.json"
+      ],
+      "lives": "A site's own records.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "surface-language-files",
+      "title": "Design language data",
+      "work": "",
+      "paths": [
+        "**/docs/specs/surface/languages/*/types.json",
+        "**/docs/specs/surface/languages/*/samples.json"
+      ],
+      "lives": "A language's types and samples, read for one release beside spdl.json.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "estate-module",
+      "title": "Lifecycle module",
+      "work": "",
+      "paths": [
+        "**/spn-support-infra/**/*.ts"
+      ],
+      "lives": "A lifecycle plug-in package of the estate.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "plugin-skill",
+      "title": "Plugin skill",
+      "work": "",
+      "paths": [
+        "**/plugin-*/src/skills/**/*.md"
+      ],
+      "lives": "A plugin's skills and their step files.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "plugin-ref",
+      "title": "Plugin ref",
+      "work": "",
+      "paths": [
+        "**/plugin-*/src/refs/**/*.md"
+      ],
+      "lives": "A plugin's references, each a restatement of a chapter, and its lens files.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "plugin-hook",
+      "title": "Plugin hook script and command",
+      "work": "",
+      "paths": [
+        "**/plugin-*/src/scripts/**/*.ts"
+      ],
+      "lives": "A plugin's hook checks, events and commands.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "plugin-manifest",
+      "title": "Plugin and marketplace manifests",
+      "work": "",
+      "paths": [
+        "**/plugin.json",
+        "**/marketplace.json"
+      ],
+      "lives": "A plugin's manifest and the marketplace listing.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "workstream-sample",
+      "title": "Workstream sample, script and work note",
+      "work": "",
+      "paths": [
+        "**/notes/N*/samples/**",
+        "**/notes/N*/scripts/**",
+        "**/notes/N*/work/**"
+      ],
+      "lives": "An arc's notes: samples, mechanical scripts and what the work leaves behind.",
+      "name": {
+        "pattern": "",
+        "text": "needs a card"
+      },
+      "header": "needs a card",
+      "template": "",
+      "rules": [],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "needs a card",
+      "place": ""
+    },
+    {
+      "id": "workstream-state",
+      "title": "Workstream state, logs and sheets",
+      "work": "",
+      "paths": [
+        "**/arcs/*/state.json",
+        "**/arcs/*/log.jsonl",
+        "**/arcs/*/facts.jsonl",
+        "**/arcs/*/sheet.json"
+      ],
+      "lives": "Each arc's rows, log, facts and change sheet.",
+      "name": {
+        "pattern": "",
+        "text": "written by the command"
+      },
+      "header": "never edited by hand",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses a hand edit and names the command",
+      "family": "command-written",
+      "command": "spn-devex workstream",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "workstream-records",
+      "title": "Questions and suggestions records",
+      "work": "",
+      "paths": [
+        "**/workstreams/*/*/questions.jsonl",
+        "**/workstreams/*/*/suggestions.jsonl"
+      ],
+      "lives": "A workstream's card and suggestion records.",
+      "name": {
+        "pattern": "",
+        "text": "written by the command"
+      },
+      "header": "never edited by hand",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses a hand edit and names the command",
+      "family": "command-written",
+      "command": "spn-devex workstream question",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "generated-validators",
+      "title": "Contract validators",
+      "work": "",
+      "paths": [
+        "**/contract/validators/**/*.ts"
+      ],
+      "lives": "Zod validators generated from the contract states.",
+      "name": {
+        "pattern": "",
+        "text": "written by the command"
+      },
+      "header": "never edited by hand",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses a hand edit and names the command",
+      "family": "command-written",
+      "command": "spnutils apps gen-validators",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "generated-barrel",
+      "title": "Package barrels and symbols",
+      "work": "",
+      "paths": [
+        "**/src/index.ts",
+        "**/symbols.json"
+      ],
+      "lives": "A package's barrel and symbol index.",
+      "name": {
+        "pattern": "",
+        "text": "written by the command"
+      },
+      "header": "never edited by hand",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses a hand edit and names the command",
+      "family": "command-written",
+      "command": "spnutils apps gen-barrel",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "generated-openapi",
+      "title": "OpenAPI and command lists",
+      "work": "",
+      "paths": [
+        "**/openapi.json",
+        "**/cli/commands.json"
+      ],
+      "lives": "The documents generated from routes and commands.",
+      "name": {
+        "pattern": "",
+        "text": "written by the command"
+      },
+      "header": "never edited by hand",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses a hand edit and names the command",
+      "family": "command-written",
+      "command": "spnutils apps openapi emit",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "generated-rules",
+      "title": "Generated rules and managed blocks",
+      "work": "",
+      "paths": [
+        "**/rules.md",
+        "**/CODEOWNERS",
+        "**/.gitattributes"
+      ],
+      "lives": "Files a repository's sync writes.",
+      "name": {
+        "pattern": "",
+        "text": "written by the command"
+      },
+      "header": "never edited by hand",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses a hand edit and names the command",
+      "family": "command-written",
+      "command": "spnutils repo agent-sync",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "dataset-listing",
+      "title": "Dataset listings",
+      "work": "",
+      "paths": [
+        "**/data/**/files.jsonl"
+      ],
+      "lives": "A dataset's file listings.",
+      "name": {
+        "pattern": "",
+        "text": "written by the command"
+      },
+      "header": "never edited by hand",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses a hand edit and names the command",
+      "family": "command-written",
+      "command": "spnutils data dataset check",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "telemetry",
+      "title": "Telemetry and window notes",
+      "work": "",
+      "paths": [
+        "**/.debug/telemetry/**",
+        "**/.debug/workspace/**"
+      ],
+      "lives": "The agent's own telemetry; hooks only.",
+      "name": {
+        "pattern": "",
+        "text": "written by the command"
+      },
+      "header": "never edited by hand",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses a hand edit and names the command",
+      "family": "command-written",
+      "command": "spn-devex debug",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "built-artifacts",
+      "title": "Built artifacts",
+      "work": "",
+      "paths": [
+        "**/artifacts/public/**",
+        "**/artifacts/generated/**"
+      ],
+      "lives": "Built sites; rebuild them.",
+      "name": {
+        "pattern": "",
+        "text": "built"
+      },
+      "header": "never edited or committed: rebuild",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses a hand edit",
+      "family": "built",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "built-dist",
+      "title": "Built distribution",
+      "work": "",
+      "paths": [
+        "**/dist/**"
+      ],
+      "lives": "Bundled output; rebuild it.",
+      "name": {
+        "pattern": "",
+        "text": "built"
+      },
+      "header": "never edited or committed: rebuild",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses a hand edit",
+      "family": "built",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "window-sessions",
+      "title": "Window session folders",
+      "work": "",
+      "paths": [
+        "**/.debug/sessions/**"
+      ],
+      "lives": "A window's own notes, swept after 14 days.",
+      "name": {
+        "pattern": "",
+        "text": "built"
+      },
+      "header": "never edited or committed: rebuild",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses a hand edit",
+      "family": "built",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "machine-cache",
+      "title": "Machine cache and state",
+      "work": "",
+      "paths": [
+        "**/.saasplane/**"
+      ],
+      "lives": "The machine's cache, run and state under the home folder.",
+      "name": {
+        "pattern": "",
+        "text": "built"
+      },
+      "header": "never edited or committed: rebuild",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses a hand edit",
+      "family": "built",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "secrets",
+      "title": "Secrets and signing files",
+      "work": "",
+      "paths": [
+        "**/allowed-signers",
+        "**/*.pem",
+        "**/credentials.json"
+      ],
+      "lives": "Signing files and secrets; never touched.",
+      "name": {
+        "pattern": "",
+        "text": "never touched"
+      },
+      "header": "never touched",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses the write",
+      "family": "never",
+      "command": "",
+      "card": "full",
+      "place": ""
+    },
+    {
+      "id": "personal-settings",
+      "title": "Personal settings",
+      "work": "",
+      "paths": [
+        "**/settings.local.json"
+      ],
+      "lives": "A person's own settings; never touched.",
+      "name": {
+        "pattern": "",
+        "text": "never touched"
+      },
+      "header": "never touched",
+      "template": "",
+      "rules": [],
+      "checks": "the write hook refuses the write",
+      "family": "never",
+      "command": "",
+      "card": "full",
+      "place": ""
+    }
+  ]
+}

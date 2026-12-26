@@ -15,6 +15,8 @@
 // It writes nothing while recording is off, says nothing to the child and never blocks it.
 
 import { eventWorkspace, readPayload, runAlone } from "../lib/payload.ts";
+import { noteReviewed } from "../lib/window.ts";
+import { loopEvent } from "../lib/loop-log.ts";
 // launchedWork is added by E41 (lib/usage.ts): it reads the order a helper's first prompt names.
 import { launchedWork, recordUsage } from "../lib/usage.ts";
 import { elapsedOf, firstPrompt, isPanel, lastFirstLine, lensOf, namedWork, verdictOf } from "../lib/panel.ts";
@@ -53,6 +55,13 @@ if (runAlone("subagentstop.ts")) {
     begin(facts, root);
     recordUsage(root, facts, event.agent_transcript_path);
     recordPanel(root, event, facts);
+    // A change review that reported is written on the window's ledger, so the stop check and the loop view read it (RULE.DEVEX.AGENT.205).
+    try {
+      if ((event.agent_type ?? "").endsWith("spn-change-reviewer") && event.session_id) {
+        noteReviewed(root, event.session_id, event.agent_id ?? "");
+        loopEvent(root, event.session_id, "", { step: "write", event: "review", outcome: "reported" });
+      }
+    } catch { /* a review that cannot be recorded is still a review */ }
     end(null, true);
   } catch { /* a child never fails because its cost could not be logged */ }
   process.exit(0);
