@@ -38,7 +38,7 @@ ok("the note names the reference to take", checkReplySkeleton(CORRECTION.replace
 ok("a plain short reply is never noted", checkReplySkeleton("Done. The suite passes.").length === 0);
 
 console.log("=== the kinds from welcome to handover");
-const WELCOME = "# 👋 Good to see you again, Dhruv. Welcome back to SaaS Plane!\nAfternoon, Dhruv.\nPicking up the review. Model and pins match.\nThe build is live.\nNext: your review.";
+const WELCOME = "# 👋 Picking up where we left off, Dhruv: 042 · your review\n\n- Picked up the review. Model and pins match.\n- The build is live.\n- Next: your review.\n\nAfternoon, Dhruv.";
 const READY = "### ✅ The showcase is ready for your review: http://127.0.0.1:9449\n- In it: all pages.\n- Not yet: the labels.\n- Look first at: Site.";
 const CLOSING = "### ✅ Atelier's labels and filters are in\n\n#### 📦 What landed\nEvery type uses Atelier's words.\n\n#### 🔭 What's next\nNothing for you.";
 const HANDOVER = "```\ncontinue:     the review\nmodel:        claude-opus-5-5\nread first:   notes\npins:         a at sha\nstate:        build\nlive now:     :9449\ndone when:    reviewed\ndo not touch: shots\nopen:         none\n```";

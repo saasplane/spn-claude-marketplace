@@ -41,7 +41,7 @@
 //   migration  a migration the workspace's ledger lacks still finds old shapes, in any window
 //   in-flight  a reply whose last paragraph waits on a run, while a background shell this window started has no completion notice
 //              yet, and does not say `Nothing unlocked is left:`, is sent back with the work a run does not lock (RULE.DEVEX.WORKSPACE.499)
-//   welcome    a session's first turn opens with the welcome, word for word: the heading and its four lines; the clock line
+//   welcome    a session's first turn opens with the welcome, word for word: a first visit's heading and its three lines, a return's or a handover's heading alone; the clock line
 //              under the status line (`orientation.ts`) is allowed and not required
 //   hold       while the developer is AWAY (`lib/presence.ts`), a reply that ends on a question or a hold while a decided arc of the
 //              window has a ready row is sent back with the row named: a hold is carried, never a stop
@@ -2026,13 +2026,14 @@ export function checkCloseMessage(reply: string, results: readonly string[]): Wa
  * every word of it is there.
  */
 export function missingWelcome(text: string): string[] {
-  // The 🤖 line carries the name as the heading does, so it is matched with the name's clause taken out.
-  const said = plain(text).replace(/(I'm your DevEx agent), [^.]{1,21}\./, "$1.");
-  const [, , tagline, , agent, , stages, , roles] = welcome(null, false).map(plain);
+  const said = plain(text);
+  // A return and a handover are short forms: the heading says which, and nothing under it is a fixed line.
+  if (/👋 (Picking up where we left off|Welcome back)/.test(said)) return [];
+  const [, , tagline, , agent, , stages, , roles] = welcome(null, true).map(plain);
   // A builder's 👥 line carries the partner sentence, so either variant is the whole line.
-  const builderRoles = plain(welcome(null, false, true)[8]);
+  const builderRoles = plain(welcome(null, true, true)[8]);
   const missing: string[] = [];
-  if (!/Welcome back to SaaS Plane!|Let's build something great\./.test(said)) missing.push("the heading");
+  if (!/Let's build something great\./.test(said)) missing.push("the heading");
   for (const [name, line] of [["the italic line", tagline], ["the 🤖 line", agent], ["the 🧭 line", stages]] as const)
     if (!said.includes(line)) missing.push(name);
   if (!said.includes(roles) && !said.includes(builderRoles)) missing.push("the 👥 line");

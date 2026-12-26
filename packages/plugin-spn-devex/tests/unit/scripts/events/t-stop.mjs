@@ -914,15 +914,15 @@ console.log("\n=== welcome — a session's first turn opens with the welcome, wo
 {
   const { missingWelcome, checkWelcome, firstTurnText } = await import("../../../../src/scripts/events/stop.ts");
   const { welcome } = await import("../../../../src/scripts/events/orientation.ts");
-  const whole = welcome("Dhruv", false).join("\n");
+  const whole = welcome("Dhruv", true).join("\n");
   const firstVisit = welcome("Dhruv", true).join("\n");
-  const cut = whole.replace(" · **Go-to-market and finance** (Sales, Customer success, Finance).", "");
+  const cut = whole.replace("the people who sell and support it.", "");
   const headingOnly = whole.split("\n")[0] + "\n\nLooking into how ports are picked.";
   const plainText = whole.replace(/\*\*/g, "").replace(/^\*|\*$/gm, "").replace(/^# /, "");
   for (const [what, got, expected] of [
     ["the whole welcome, then the answer", missingWelcome(whole + "\n\n7 repos · 1 workstream open\n\nThe answer.").length, 0],
     ["the first-visit heading counts", missingWelcome(firstVisit).length, 0],
-    ["a builder's welcome, the partner sentence inside its 👥 line, counts", missingWelcome(welcome("Dhruv", false, true).join("\n")).length, 0],
+    ["a builder's welcome, the partner sentence inside its 👥 line, counts", missingWelcome(welcome("Dhruv", true, true).join("\n")).length, 0],
     ["the same words without the markdown emphasis count", missingWelcome(plainText).length, 0],
     ["known-bad: a pasted handover answered with no welcome", missingWelcome("I'll start by reading the arc file.").join(","), "the heading,the italic line,the 🤖 line,the 🧭 line,the 👥 line"],
     ["known-bad: a question answered under the heading alone", missingWelcome(headingOnly).length, 4],
@@ -947,7 +947,7 @@ console.log("\n=== welcome — the hook reads the first turn from the transcript
   const root = build("f1-welcome", { pageOpts: {} });
   const bad = join(root, "bad.jsonl"), good = join(root, "good.jsonl");
   writeFileSync(bad, lines(["I'll start by reading the arc file.", "Done."]), "utf8");
-  writeFileSync(good, lines([welcome("Dhruv", false).join("\n") + "\n\n7 repos", "Done."]), "utf8");
+  writeFileSync(good, lines([welcome("Dhruv", true).join("\n") + "\n\n7 repos", "Done."]), "utf8");
   noteWelcome(root, "f1-bad", "whole");
   noteWelcome(root, "f1-good", "whole");
   one("known-bad: a first turn with no welcome warns", root, "warns",
@@ -2114,7 +2114,7 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
   if (telemetryWas === undefined) delete process.env.SPN_TELEMETRY; else process.env.SPN_TELEMETRY = telemetryWas;
 
   // THE WELCOME IS HELD TO THE WHOLE ONLY WHERE THE SESSION START SENT IT (s47).
-  const cut = welcome("Dhruv", false).join("\n").replace(" · **Go-to-market and finance** (Sales, Customer success, Finance).", "");
+  const cut = welcome("Dhruv", true).join("\n").replace("the people who sell and support it.", "");
   check("[MKT.HOOKS.342] checkWelcome judges a cut welcome where the note says whole", stopModule.checkWelcome(cut, "whole").length === 1);
   check("[MKT.HOOKS.342] and is silent where the note says short", stopModule.checkWelcome(cut, "short").length === 0);
   check("[MKT.HOOKS.342] and where the note holds no welcome", stopModule.checkWelcome(cut, undefined).length === 0);
