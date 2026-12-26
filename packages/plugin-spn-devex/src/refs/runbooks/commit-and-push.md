@@ -28,6 +28,12 @@
       "do": "Push once per repository per pass, from the typed command and never from inside a script",
       "command": "git push",
       "rule": "RULE.DEVEX.WORKSPACE.318"
+    },
+    {
+      "id": "ledger",
+      "do": "The commit goes on the ledger with its sha and its changed lines; a push is an outside change, recorded when it succeeds, and a claim of pushed is checked against it",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.218"
     }
   ],
   "doneWhen": {
@@ -43,7 +49,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/commit-and-push.md",
         "section": null,
-        "seen": "b0d7f65f"
+        "seen": "7821cea0"
       }
     ]
   }
@@ -66,6 +72,7 @@ A change is done and you are about to commit it, or a branch is about to go to o
 2. Format only the files the gate names. Markdown in the book belongs to the docs tooling, so run no Prettier on a `.md` file.
 3. Commit by explicit path. A backtick in a `-m` message goes through a heredoc, not the shell line.
 4. Push from the typed command, once per repository per pass.
+5. The commit goes on the ledger with its sha and its changed lines; a push is an outside change, recorded when it succeeds, and a claim of pushed is checked against it.
 
 ## Done when
 

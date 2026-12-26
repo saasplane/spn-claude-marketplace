@@ -70,6 +70,7 @@ import { applies as pageTitleApplies, checkPageTitle } from "../checks/page-titl
 import { applies as pageTemplateApplies, checkPageTemplate } from "../checks/page-template.ts";
 import { applies as fileKindApplies, checkFileKind } from "../checks/file-kind.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
+import { currentFactFor } from "../lib/facts-current.ts";
 import { applies as shellPageApplies, checkShellPage } from "../checks/shell-page.ts";
 import { applies as sqlSampleApplies, checkSqlSample } from "../checks/sql-sample.ts";
 import { checkRestatesFirst } from "../checks/restates-first.ts";
@@ -638,7 +639,14 @@ export function dispatch(payload: Payload): Verdict {
       if (supplied.command) recordGoes(root, payload.session_id, cwd, supplied.command);
       // THE READ LEDGER AND THE WORK CONTEXT (RULE.DEVEX.AGENT.213): a path read is a cheap append to the window note, and an order file read or
       // written sets what the work is for. A commit is put on the patch ledger after it succeeds, at PostToolUse, in `events/closed.ts`.
-      if (payload.tool_name === "Read" && supplied.file_path) noteRead(root, payload.session_id, supplied.file_path);
+      if (payload.tool_name === "Read" && supplied.file_path) {
+        // A READ OF A FILE WHOSE FACT STILL HOLDS IS A REREAD (RULE.DEVEX.AGENT.228): counted on the loop stream, so the tokens spent reading again show.
+        try {
+          const held = currentFactFor(root, payload.session_id, supplied.file_path);
+          if (held) loopEvent(root, payload.session_id, workName(patchOf(root, payload.session_id).work?.anchors[0]), { step: "read", event: "reread", kind: held.id, path: supplied.file_path });
+        } catch { /* a count that cannot be made is a count missing */ }
+        noteRead(root, payload.session_id, supplied.file_path);
+      }
       // A WINDOW THAT WRITES A FILE GAINS WRITE AND PROVE FROM THAT WRITE ON (never backdated); its own debug folder is no work.
       if (supplied.file_path && FILE_WRITERS.has(payload.tool_name ?? "") && !/\/\.spndevex\/\.debug\//.test(supplied.file_path)) addSteps(root, payload.session_id, ["write", "prove"]);
       if (supplied.file_path && /\/notes\/[^/]+\/orders\/[^/]+\.md$/.test(supplied.file_path) && !/\.report\.md$/.test(supplied.file_path)) {

@@ -77,7 +77,9 @@
 // you should continue when there is no blocker.* Reporting is not stopping. A milestone line belongs
 // between steps, in the same turn as the next step.
 
-import { checkChangeReviewed, checkProposalMarks, claimsDone, gatesOn } from "../lib/review-gates.ts";
+import { cardsShown, checkCardBatch, checkCardRepeat, checkShortCard, checkLinksBlock, checkReplyTitle, checkRenderable, checkSpacing, checkCardStar, checkJoinedLines, checkProseInFence, checkReplySkeleton, checkWaitingEnd, replyKindOf, replyKindsOf } from "../lib/reply-kinds.ts";
+import { checkProposalCode } from "../lib/proposal-checks.ts";
+import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkProposalMarks, claimsDone, gatesOn } from "../lib/review-gates.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
 import { readFileSync, readdirSync, rmSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -108,7 +110,7 @@ import { cacheState, goStandings, welcome } from "./orientation.ts";
 import { begin, span, end, settle, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { recordUsage, windowSize } from "../lib/usage.ts";
 import { outsideStageNote } from "../lib/person.ts";
-import { arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
+import { alreadyTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
 import { type PresenceState, readPresence } from "../lib/presence.ts";
 import { runbookFor, runbookLine, unmetMoments } from "../lib/runbooks.ts";
 
@@ -2341,7 +2343,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "proposal-marks" }, () => {
       if (event.agent_id) return [];
       const found = checkProposalMarks(reply, setsOutOptions(reply) || asksEitherOr(reply));
-      if (found.length) loopEvent(root, session, workName(patchOf(root, session).work?.anchors[0]), { step: "discuss", event: /Decided line/.test(found[0].message) ? "decided-without-anchor" : /no source/.test(found[0].message) ? "uncited-claim" : "unmarked-part" });
+      if (found.length) loopEvent(root, session, workName(patchOf(root, session).work?.anchors[0]), { step: "discuss", event: /Decided line/.test(found[0].message) ? "decided-without-anchor" : /no source/.test(found[0].message) ? "uncited-claim" : /nearest existing/.test(found[0].message) ? "new-without-neighbour" : "unmarked-part" });
       return found;
     }),
     ...span({ group: "stop", action: "change-review" }, () => {
@@ -2353,6 +2355,61 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
         return refused;
       } catch { return []; }
     }),
+    // A CLAIM OF PUSHED, MERGED OR RELEASED NEEDS THE ACT ON THE LEDGER (RULE.DEVEX.AGENT.218); a main window only, and the ledger only, never the transcript.
+    ...span({ group: "stop", action: "act-claim" }, () => {
+      if (event.agent_id || !gatesOn(root)) return [];
+      try {
+        const ledger = patchOf(root, session);
+        const refused = checkActClaims(reply, ledger, true);
+        if (refused.length) loopEvent(root, session, workName(ledger.work?.anchors[0]), { step: "prove", event: "act-refused" });
+        return refused;
+      } catch { return []; }
+    }),
+    // A BLOCK THAT SHOWS A FILE OF A KNOWN KIND CITES A REAL FILE OF IT (RULE.DEVEX.AGENT.222): a form check, a main window only.
+    ...span({ group: "stop", action: "shown-file" }, () => {
+      if (event.agent_id) return [];
+      const found = checkShownFile(reply);
+      if (found.length) loopEvent(root, session, workName(patchOf(root, session).work?.anchors[0]), { step: "read", event: "shown-file-uncited" });
+      return found;
+    }),
+    // FILE CHANGES ARE A TREE, NEVER A TABLE (RULE.DEVEX.AGENT.224): a note, a main window only.
+    ...span({ group: "stop", action: "file-change-table" }, () => {
+      if (event.agent_id) return [];
+      const found = checkFileChangeTable(reply);
+      if (found.length) loopEvent(root, session, workName(patchOf(root, session).work?.anchors[0]), { step: "discuss", event: "file-change-table" });
+      return found;
+    }),
+    // A REPLY TAKES ITS KIND'S SKELETON (RULE.DEVEX.AGENT.225): a note for a missing part, a main window only. A card is the card command's.
+    ...span({ group: "stop", action: "reply-kind" }, () => {
+      if (event.agent_id) return [];
+      // THE LOOP LOG RECORDS EACH REPLY'S KIND, so a correction can be counted against the kind it corrected.
+      const startedAt = Date.now();
+      const kinds = replyKindsOf(reply);
+      const found = checkReplySkeleton(reply);
+      if (kinds.length) loopEvent(root, session, workName(patchOf(root, session).work?.anchors[0]), { step: "discuss", event: "reply", kind: kinds.join("+"), ms: Date.now() - startedAt });
+      return found;
+    }),
+    // CARDS COME IN BATCHES OF AT MOST THREE, A CARD SHOWN WHOLE BEFORE IS SHOWN SHORT, AND LINKS COME AS A BLOCK (RULE.DEVEX.AGENT.229, .230): notes, a main window only.
+    ...span({ group: "stop", action: "reply-cards" }, () => {
+      if (event.agent_id) return [];
+      // A card shown whole by an EARLIER reply is a repeat; the same reply checked again (the hook runs twice after a refusal) is not.
+      const mark = String(reply.length) + ":" + reply.slice(0, 40);
+      const earlier = new Set<string>();
+      for (const one of cardsShown(reply)) {
+        if (!one.whole) continue;
+        const slot = `card-whole|${one.number}`;
+        const had = readWindow(root, session).told?.[slot];
+        if (had !== undefined && had !== mark) earlier.add(one.number);
+        alreadyTold(root, session, slot, mark);
+      }
+      const repeat = checkCardRepeat(reply, (number) => earlier.has(number));
+      return [...checkCardBatch(reply), ...repeat, ...checkCardStar(reply), ...checkShortCard(reply, (number) => typeof readWindow(root, session).told?.[`card-whole|${number}`] === "string"), ...checkLinksBlock(reply), ...checkRenderable(reply), ...checkSpacing(reply), ...checkJoinedLines(reply), ...checkProseInFence(reply), ...checkReplyTitle(reply, ((ledger) => ledger.commits.length === 0 || (ledger.proofs ?? []).some((run) => run.ok))(patchOf(root, session)))];
+    }),
+    // A REPLY THAT ENDS WAITING SAYS WHAT RUNS AND WHEN THE DEVELOPER HEARS (RULE.DEVEX.AGENT.227): a note, a main window only.
+    ...span({ group: "stop", action: "waiting-end" }, () => (event.agent_id ? [] : checkWaitingEnd(reply))),
+    // A PROPOSAL IS READ AS A FILE IS (RULE.DEVEX.AGENT.226): names, labels, paths and diffs, as a note; a main window only, and only for a proposal.
+    ...span({ group: "stop", action: "proposal-code" }, () => (event.agent_id || replyKindOf(reply) !== "proposal" ? [] : checkProposalCode(reply, { root })))
+,
     ...span({ group: "stop", action: "area-views" }, () => checkAreaViews(reply, readAreas(root, session))),
     ...span({ group: "stop", action: "handover" }, () => withRunbook(checkHandover(reply, root, mine, given, turn.earlier), "handover")),
     ...span({ group: "stop", action: "how-it-runs" }, () => checkHowItRuns(withoutFences(reply), root)),

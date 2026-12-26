@@ -40,7 +40,7 @@ import { HELD_STATE, closing, moves, stateOf, subjectFolders, subjectPages, work
 import { begin, callOf, end, span, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { execFileSync } from "node:child_process";
 import { finishCommand, finishFile } from "../lib/bash-timing.ts";
-import { noteCommit, noteProof, patchOf, proofKind, projectOf } from "../lib/window.ts";
+import { actOf, noteAct, noteCommit, noteProof, patchOf, proofKind, projectOf } from "../lib/window.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
 
 const STRUCTURE = new Set<string>([WORKSTREAMS, SESSIONS, ARCS, ...WORKSTREAM_STATES, ""]);
@@ -133,6 +133,13 @@ export function recordLedger(payload: Payload, failed: boolean): void {
     if (!sha) return;
     noteCommit(root, payload.session_id, command, sha, cwd, linesOf(cwd, sha));
     loopEvent(root, payload.session_id, work(), { step: "write", event: "commit", path: projectOf(cwd) });
+    return;
+  }
+  // THE ACTS (RULE.DEVEX.AGENT.218): a push, a pull request opened, a merge and a release go on the ledger from the command's own success output.
+  const act = failed ? null : actOf(command, outputOf(payload));
+  if (act) {
+    noteAct(root, payload.session_id, act.kind, projectOf(cwd), act.ref);
+    loopEvent(root, payload.session_id, work(), { step: "prove", event: act.kind, path: projectOf(cwd) });
     return;
   }
   const kind = proofKind(command);

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "68794e52"
+    "commit": "371fa960"
   },
   "kinds": [
     {
@@ -31,7 +31,13 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": "<contract package>/src/contract/states/<folder>/<entity>.ts"
+      "place": "<contract package>/src/contract/states/<folder>/<entity>.ts",
+      "places": [
+        {
+          "name": "",
+          "path": "<contract package>/src/contract/states/<folder>/<entity>.ts"
+        }
+      ]
     },
     {
       "id": "server-service",
@@ -56,7 +62,13 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "<server module>/src/app/services/<Name>Service.ts",
+      "places": [
+        {
+          "name": "",
+          "path": "<server module>/src/app/services/<Name>Service.ts"
+        }
+      ]
     },
     {
       "id": "server-entry",
@@ -82,7 +94,17 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "<server module>/src/entry/api/controllers/<Name>Controller.ts",
+      "places": [
+        {
+          "name": "",
+          "path": "<server module>/src/entry/api/controllers/<Name>Controller.ts"
+        },
+        {
+          "name": "listener",
+          "path": "<server module>/src/entry/queue/listeners/<Name>Listener.ts"
+        }
+      ]
     },
     {
       "id": "migration",
@@ -106,7 +128,43 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
+    },
+    {
+      "id": "record-unit",
+      "title": "Record unit and DS unit",
+      "work": "web-module",
+      "paths": [
+        "**/*.stories.tsx"
+      ],
+      "lives": "A record type's own `<State>Item` and `<State>Feature` stand in the web package of the module that owns the record, in `src/entry/ui/components/<folder>/`, and a path glob names them as web module pages; this kind holds the stories of every unit, which the showcase scans (`apps/web-surface-ts`, under `src/modules/showcase/entry/ui/pages/`).",
+      "name": {
+        "pattern": "^[A-Z][A-Za-z0-9]*(\\.stories)?\\.tsx$",
+        "text": "a story is named for the unit it exercises and ends `.stories.tsx`, the glob Storybook scans; a record unit is `<State>Item` or `<State>Feature`."
+      },
+      "header": "A record unit takes the record and a variant and nothing else; each variant is named `<JOB>_<FORM>` and carries one line saying the place it is for; a page writes no level, look, look parts, media placement or framing on it, and its controls belong to the host. A story file is one file for each exported unit, with the unit's own playground export on the same page.",
+      "template": "",
+      "rules": [
+        "RULE.SUPPORT.SURFACE.696",
+        "RULE.SUPPORT.SURFACE.691",
+        "RULE.SUPPORT.SURFACE.692"
+      ],
+      "checks": "none yet",
+      "family": "hand-written",
+      "command": "",
+      "card": "full",
+      "place": "<web module>/src/entry/ui/components/<folder>/<Name>Item.tsx",
+      "places": [
+        {
+          "name": "",
+          "path": "<web module>/src/entry/ui/components/<folder>/<Name>Item.tsx"
+        },
+        {
+          "name": "feature",
+          "path": "<web module>/src/entry/ui/components/<folder>/<Name>Feature.tsx"
+        }
+      ]
     },
     {
       "id": "web-module-page",
@@ -131,7 +189,13 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "<web module>/src/entry/ui/pages/<folder>/<Name>Page.tsx",
+      "places": [
+        {
+          "name": "",
+          "path": "<web module>/src/entry/ui/pages/<folder>/<Name>Page.tsx"
+        }
+      ]
     },
     {
       "id": "test-spec",
@@ -158,7 +222,13 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "<server module>/tests/unit/<path of the file under test>.spec.ts",
+      "places": [
+        {
+          "name": "",
+          "path": "<server module>/tests/unit/<path of the file under test>.spec.ts"
+        }
+      ]
     },
     {
       "id": "docs-seat-page",
@@ -185,7 +255,13 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": "<repository>/docs/<seat>/<domain>/<NN-name>.md"
+      "place": "<repository>/docs/<seat>/<domain>/<NN-name>.md",
+      "places": [
+        {
+          "name": "",
+          "path": "<repository>/docs/<seat>/<domain>/<NN-name>.md"
+        }
+      ]
     },
     {
       "id": "workstream-order",
@@ -209,7 +285,17 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": "<workstreams>/open/<NNN-subject>/notes/<arc>/orders/<row>.md"
+      "place": "<workstreams>/open/<NNN-subject>/notes/<arc>/orders/<row>.md",
+      "places": [
+        {
+          "name": "",
+          "path": "<workstreams>/open/<NNN-subject>/notes/<arc>/orders/<row>.md"
+        },
+        {
+          "name": "report",
+          "path": "<workstreams>/open/<NNN-subject>/notes/<arc>/orders/<row>.report.md"
+        }
+      ]
     },
     {
       "id": "dataset-record",
@@ -232,7 +318,13 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "<repository>/data/datasets/<code>/records/<record type>/<id>/body.md",
+      "places": [
+        {
+          "name": "",
+          "path": "<repository>/data/datasets/<code>/records/<record type>/<id>/body.md"
+        }
+      ]
     },
     {
       "id": "site-page",
@@ -256,7 +348,13 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "<repository>/data/sites/<code>/records/site-page/<id>/body.md",
+      "places": [
+        {
+          "name": "",
+          "path": "<repository>/data/sites/<code>/records/site-page/<id>/body.md"
+        }
+      ]
     },
     {
       "id": "design-language",
@@ -280,7 +378,8 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "plugin-agent",
@@ -303,7 +402,8 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "domain-readme",
@@ -324,7 +424,8 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "approach-page",
@@ -345,7 +446,8 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "arc-preview",
@@ -367,7 +469,8 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "arc-plan",
@@ -388,7 +491,13 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": "<workstreams>/open/<NNN-subject>/notes/<arc>/plan.md"
+      "place": "<workstreams>/open/<NNN-subject>/notes/<arc>/plan.md",
+      "places": [
+        {
+          "name": "",
+          "path": "<workstreams>/open/<NNN-subject>/notes/<arc>/plan.md"
+        }
+      ]
     },
     {
       "id": "runbook",
@@ -409,7 +518,8 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "estate-manifest",
@@ -430,70 +540,68 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "server-repository",
       "title": "Server repository",
-      "work": "",
+      "work": "server-app",
       "paths": [
         "**/app/repositories/*.ts"
       ],
-      "lives": "A server module's `src/app/repositories/`, the only code that touches storage.",
+      "lives": "A server module's `src/app/repositories/`, the only code that queries or saves the module's storage; only the module's own services call it.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "^[A-Z]{2,5}[A-Za-z0-9]+Repository\\.ts$",
+        "text": "one class for each file, named for the class, the module code uppercase (`IAMOrgRepository.ts`); methods are `get<Entity>ById`, `get<Entity>sByIds`, `search<Entity>s`, `save<Entity>`, with private `_prepare<Entity>Where` and `_prepare<Entity>Sort` helpers."
       },
-      "header": "needs a card",
+      "header": "No file header. It takes and returns entities, never contract states; the tenant scope is the first parameter of every scoped method; the bulk get throws on a missing id and the single get delegates to it; search returns ids and the total only; filter and sort input is parameter-bound; it never opens a transaction and never reads the call context. A comment cites only names that exist now.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.SUPPORT.APPS.032",
+        "RULE.SUPPORT.APPS.236"
+      ],
+      "checks": "name at write; none yet for the method families",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "<server module>/src/app/repositories/<Name>Repository.ts",
+      "places": [
+        {
+          "name": "",
+          "path": "<server module>/src/app/repositories/<Name>Repository.ts"
+        }
+      ]
     },
     {
       "id": "web-hook",
       "title": "Web hook",
-      "work": "",
+      "work": "web-module",
       "paths": [
         "**/entry/ui/hooks/**/*.ts"
       ],
-      "lives": "A web module's `src/entry/ui/hooks/`; a container or a widget is a web module page's kind.",
+      "lives": "A web module's `src/entry/ui/hooks/<folder>/`, the layer that owns the module's data fetching and state composition; pages invoke hooks and components take the results as props.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "^use[A-Z][A-Za-z0-9]*\\.ts$",
+        "text": "one hook for each file, the file named exactly for the hook (`useJobRunDetails.ts`, `useJobRunSearch.ts`); an option source is `use<State>OptionSource`."
       },
-      "header": "needs a card",
+      "header": "No file header. One hook answers one question: a detail read, a search that feeds a table, or a mutation flow. It reaches data through the generated API client only, never a hand-rolled request; session, user and permission facts come from the web support framework and the two contexts, never from props. After a mutation it reloads, and never patches fetched state by hand.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
-      "family": "hand-written",
-      "command": "",
-      "card": "needs a card",
-      "place": ""
-    },
-    {
-      "id": "record-unit",
-      "title": "Record unit and DS unit",
-      "work": "",
-      "paths": [
-        "**/*.stories.tsx"
+      "rules": [
+        "RULE.SUPPORT.APPS.223",
+        "RULE.SUPPORT.APPS.236"
       ],
-      "lives": "A design-system unit and its stories.",
-      "name": {
-        "pattern": "",
-        "text": "needs a card"
-      },
-      "header": "needs a card",
-      "template": "",
-      "rules": [],
       "checks": "none yet",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "<web module>/src/entry/ui/hooks/<folder>/use<Name>.ts",
+      "places": [
+        {
+          "name": "",
+          "path": "<web module>/src/entry/ui/hooks/<folder>/use<Name>.ts"
+        }
+      ]
     },
     {
       "id": "script",
@@ -503,19 +611,20 @@
         "**/scripts/**/*.mjs",
         "**/scripts/**/*.sh"
       ],
-      "lives": "A repository's scripts folder.",
+      "lives": "A repository's `scripts/` folder; a script a workstream row runs stands in the arc's own `notes/<arc>/scripts/` and is the workstream sample kind.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "build-plugins.mjs",
+        "text": "the book states no name pattern for a repository script; follow its neighbours in the same folder (`build-plugins.mjs`, `release-plugins.mjs`)."
       },
-      "header": "needs a card",
+      "header": "The book states no header standard; a script says in its first lines what it does and what it reads. It never commits or pushes: a commit or a push inside a script is read by no hook, which is how a push once skipped the gate. Run the command from the call instead.",
       "template": "",
       "rules": [],
-      "checks": "none yet",
+      "checks": "none yet; the push, commit and permanent-branch checks read only the call text, so a script is not seen",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "repo-manifest",
@@ -526,19 +635,25 @@
         "**/spkind.json",
         "**/spsurface.json"
       ],
-      "lives": "A repository's and a node's declarations; the agent's wiring reads them.",
+      "lives": "`sprepo.json` at a repository's root declares its world; `spkind.json` at a node's root declares its kind; `spsurface.json` declares a surface node. One reader reads each manifest.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "sprepo.json",
+        "text": "fixed names `sprepo.json`, `spkind.json` and `spsurface.json`."
       },
-      "header": "needs a card",
+      "header": "JSON. A repository declares its world as a value, one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA or CLAUDE_MARKETPLACE; a world with nothing to claim writes its config empty. A node's `spkind.json` is `{ \"kind\": …, \"config\": … }`: a module kind carries its mnemonic, an app kind its app code, and every kind that adds nothing has `config` null, never an empty object. It declares nothing derivable: not the runtime, the folder, the publish shape or the stack. Name and folder are checked against it, never used to infer it. A package reference uses one grammar.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.DEVEX.WORKSPACE.464",
+        "RULE.DEVEX.WORKSPACE.584",
+        "RULE.DEVEX.WORKSPACE.398",
+        "RULE.DEVEX.WORKSPACE.399"
+      ],
+      "checks": "read by the workspace map, the plugin's wiring and `apps validate`; no check at write",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "package-manifest",
@@ -547,82 +662,96 @@
       "paths": [
         "**/package.json"
       ],
-      "lives": "A project's package declaration.",
+      "lives": "A project's package declaration, at its root; a `spkind.json` beside it declares its kind.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "package.json",
+        "text": "fixed name `package.json`."
       },
-      "header": "needs a card",
+      "header": "JSON. The version is a placeholder and the real one is stamped at publish, so a release touches no manifest in git; internal dependencies use the workspace protocol, rewritten on publish; a consuming repository pins a published version. The manifest replaces the old `saasplane` key, so nothing the kind manifest declares is repeated here.",
       "template": "",
       "rules": [],
-      "checks": "none yet",
+      "checks": "none yet; the release stamps the version",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "env-file",
       "title": "Env files and key lists",
-      "work": "",
+      "work": "server-app",
       "paths": [
         "**/*.env"
       ],
-      "lives": "A key list; the keys, never a value the agent has read.",
+      "lives": "An environment's key list in an app; the keys and their grouping, never a value the agent has read. The estate writes its own keys (resource, organization, platform, remote service, deployment); the team writes `{APP}_{MODULE}_*` and the app-shell keys.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "^[A-Za-z0-9._-]*\\.env$",
+        "text": "named for the setup `APP_ENV` selects."
       },
-      "header": "needs a card",
+      "header": "A key follows one grammar: `{APP}_{MODULE}_*` for a module's own, `{APP}_LOG_*`, `{APP}_API_*` and `{APP}_AUTH_*` for the app shell. A key never types the app code or the infra prefix inline. `APP_ENV` and `APP_MODE` are the only unprefixed keys and are set by the operator, never inside the file. A module lists the keys its service reads as `<MOD>_ENV_KEY_SET`, never an estate key. Boot refuses a retired key and names its new name. Code never branches on an environment name.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.SUPPORT.APPS.271",
+        "RULE.SUPPORT.APPS.056",
+        "RULE.SUPPORT.APPS.273",
+        "RULE.SUPPORT.APPS.274",
+        "RULE.SUPPORT.APPS.283"
+      ],
+      "checks": "boot refuses a retired key; the agent reads keys, never values",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "concept",
       "title": "Concept",
-      "work": "",
+      "work": "doc-page",
       "paths": [
         "**/CONCEPT.md"
       ],
-      "lives": "A repository's concept, at its root.",
+      "lives": "A repository's concept, at its root; the docs build writes it from the Purpose pages.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "CONCEPT.md",
+        "text": "fixed name `CONCEPT.md`."
       },
-      "header": "needs a card",
-      "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "header": "It is generated from the pages and never written by hand: each section is a page's Overview lead and one link (Overview, Problem, Vision, The Way, Approach, People, Goals, Domains, Start here), and a repository that ships adds Release, Conformance, Known deviations and Sample. It opens on its first `##` after the head block, with no title, lead paragraph, For line or Status line. Change the Purpose page, then rebuild.",
+      "template": "`templates/docs/concept/concept-template.md`",
+      "rules": [
+        "RULE.DEVEX.WORKSPACE.742"
+      ],
+      "checks": "head and voice by the doc check",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "guide-page",
       "title": "Guide and move guide",
-      "work": "",
+      "work": "doc-page",
       "paths": [
         "**/docs/05-guides/**/*.md"
       ],
-      "lives": "A guide page in a docs site beside the tree.",
+      "lives": "A repository's test-and-verify and move guides in `docs/05-guides/`; a guide task for a guides site is a `GUIDE_TASK` record of the guides dataset, its text in the record's body file. A guide page in `docs/artifacts/public/guides/` is produced from the guide and never edited.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "^[a-z0-9-]+\\.md$",
+        "text": "named for the task, as the task (`test-and-verify`)."
       },
-      "header": "needs a card",
-      "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "header": "A guide is stages, and a stage is steps; a step holds three things in one order: why, the command as typed, and what you see. A step numbers itself and nobody types a number. The sections are Overview, Before you start, one section for each stage, and Where to go next, with Result, If something fails and Related around the last. A guide page has no status and no step carries a mark.",
+      "template": "`templates/docs/guides/guide-template.md`, `move-template.md`, `test-and-verify-template.md`",
+      "rules": [
+        "RULE.DEVEX.WORKSPACE.218"
+      ],
+      "checks": "doc check on the page; sections by the page-template check",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "dataset-files",
@@ -633,19 +762,25 @@
         "**/data/datasets/*/definitions.json",
         "**/data/datasets/*/assets.json"
       ],
-      "lives": "A dataset's own files.",
+      "lives": "A dataset's folder `data/datasets/<code>/` holds `dataset.json`, `definitions.json`, `records/`, `assets/` and `assets.json`; a command writes it, and a check refuses everything else.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "dataset.json",
+        "text": "fixed names `dataset.json`, `definitions.json` and `assets.json`; a record type's file name is its code in lowercase with dashes."
       },
-      "header": "needs a card",
+      "header": "JSON. `dataset.json` names the dataset and carries no kind of its own: what it is for is read from a known dataset's States, never a member. `definitions.json` gives each record type a CONTRACT or a FIELD definition in one layout, ARRAY, PER_RECORD or LOG; a LOG is append-only, split by one `partitionBy` field, and an update or a delete of one record is refused. A site reads a dataset only through `dataset:{repo}/{code}/{record-type}/{id}`.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.SUPPORT.APPS.324",
+        "RULE.SUPPORT.APPS.325",
+        "RULE.SUPPORT.APPS.344",
+        "RULE.SUPPORT.APPS.345"
+      ],
+      "checks": "`spnutils data dataset check`",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "asset",
@@ -654,19 +789,23 @@
       "paths": [
         "**/data/datasets/*/assets/**"
       ],
-      "lives": "An asset a dataset record names.",
+      "lives": "A dataset's `assets/`: `brand/`, `pictures/<record-type>/<key>.webp` and `drawings/`, beside `LICENSES.md`; `assets.json` gives each file an id and names its source and licence.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "pictures/<record-type>/<key>.webp",
+        "text": "for a picture, the key readable and stable; the other folders name by what the file is."
       },
-      "header": "needs a card",
+      "header": "A binary or a drawing, with no header. A file nobody can account for is not an asset: `assets.json` names where it came from and its licence. A record names a picture by an IMAGE field holding the asset id; a picture with no file yet is no asset, its field stays empty and the dataset's README lists it as awaited. Gen copies the files into the built bundle.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.SUPPORT.SURFACE.635",
+        "RULE.SUPPORT.SURFACE.645"
+      ],
+      "checks": "`spnutils data dataset check`",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "site-files",
@@ -674,21 +813,28 @@
       "work": "",
       "paths": [
         "**/data/sites/*/dataset.json",
-        "**/data/sites/*/definitions.json"
+        "**/data/sites/*/definitions.json",
+        "**/data/sites/*/records/site-*.json"
       ],
-      "lives": "A site's own records.",
+      "lives": "A site is a dataset of the site contract in `data/sites/<code>/`: `SITE_SETTINGS`, `SITE_PAGE`, `SITE_MENU`, `SITE_PART` and, for a Surface site, `SITE_LOGIN`, each in a record file `records/site-<type>.json`; a page's body is a site page record. A Surface site is an authored site: the agent writes its pages as records, never a generator.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "dataset.json",
+        "text": "fixed names `dataset.json`, `definitions.json` and `records/site-settings.json`, `site-page.json`, `site-menu.json`, `site-part.json`, `site-login.json`."
       },
-      "header": "needs a card",
+      "header": "JSON records, each row a valid contract state. Settings name the site's language and the product it speaks for; a page's slug is its path in the site; a folder exists only where it holds something. A login holds its permissions in the open, since no identity service runs on a static site.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.DEVEX.WORKSPACE.652",
+        "RULE.DEVEX.WORKSPACE.687",
+        "RULE.DEVEX.WORKSPACE.680",
+        "RULE.SUPPORT.APPS.325"
+      ],
+      "checks": "`spnutils data site check` and `artifacts check`",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "surface-language-files",
@@ -698,148 +844,194 @@
         "**/docs/specs/surface/languages/*/types.json",
         "**/docs/specs/surface/languages/*/samples.json"
       ],
-      "lives": "A language's types and samples, read for one release beside spdl.json.",
+      "lives": "Nowhere new: a design language is `spdl.json` alone. A `types.json` or a `samples.json` in a language folder is read for one release with a warning that names the new path; the records are a dataset beside the repository's sites, and the samples are pages of its Surface site.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "types.json",
+        "text": "fixed names `types.json` and `samples.json`, which no new file takes."
       },
-      "header": "needs a card",
+      "header": "Do not write a new one. Move the records to a dataset and the samples to a Surface site page, then delete the file. The language holds no `data/` and no `assets/` either.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.SUPPORT.SURFACE.628"
+      ],
+      "checks": "`spn-surface language check` warns",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "estate-module",
       "title": "Lifecycle module",
-      "work": "",
+      "work": "estate",
       "paths": [
-        "**/spn-support-infra/**/*.ts"
+        "**/infra-module-*/src/**/*.ts"
       ],
-      "lives": "A lifecycle plug-in package of the estate.",
+      "lives": "An INFRA repository's `infra-module-<code>` package, a lifecycle plug-in an organization's `modules[]` row references; it attaches at one layer and step and publishes only at its own seat in the configuration plane.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "infra-module-<code>",
+        "text": "the package is `infra-module-<code>`; the book states no pattern for its source files."
       },
-      "header": "needs a card",
+      "header": "The package manifest `src/spestate.json` is the identity envelope: `mtype` and a readable `name`, and nothing more. Its use (the code its outputs nest by, the layer and step it attaches to, its hosting pin and its variable values) lives on the row that references it. A module consumes only outputs published at the step it named, runs under its own identity with every guardrail above it still in force, and a blueprint pins none. It writes no secret into a plan.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.SUPPORT.INFRA.099",
+        "RULE.SUPPORT.INFRA.036",
+        "RULE.SUPPORT.INFRA.065",
+        "RULE.SUPPORT.INFRA.073"
+      ],
+      "checks": "`spnutils infra validate`, then `spnutils infra test <run>`",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "plugin-skill",
       "title": "Plugin skill",
-      "work": "",
+      "work": "plugin-change",
       "paths": [
         "**/plugin-*/src/skills/**/*.md"
       ],
-      "lives": "A plugin's skills and their step files.",
+      "lives": "A plugin's `src/skills/<skill>/SKILL.md` and its step files; a skill takes a scope as an argument and its steps are files.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "SKILL.md",
+        "text": "for the skill; a step file is named for the step."
       },
-      "header": "needs a card",
+      "header": "Front matter with the skill's name and a description that names every job the skill walks, so the agent finds it when one is asked for. A skill carries the actionable substance and cites the book as provenance by name; it never states a rule of its own. A path it names is a file the installed plugins carry. It is mapped to a stage and never named after one.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.DEVEX.AGENT.120",
+        "RULE.DEVEX.AGENT.150",
+        "RULE.DEVEX.AGENT.070"
+      ],
+      "checks": "the restates check reads the head; none yet for the description",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "plugin-ref",
       "title": "Plugin ref",
-      "work": "",
+      "work": "plugin-change",
       "paths": [
         "**/plugin-*/src/refs/**/*.md"
       ],
-      "lives": "A plugin's references, each a restatement of a chapter, and its lens files.",
+      "lives": "A plugin's `src/refs/`, each a restatement of a book chapter, and its lens files; a ref cites its source chapter and section.",
       "name": {
         "pattern": "",
-        "text": "needs a card"
+        "text": "kebab-case, named for the chapter it restates."
       },
-      "header": "needs a card",
+      "header": "A head comment `RESTATES:` names the chapter and section, then says the chapter is the source of truth and that a rule change is edited there first, then here, in the same change. A ref never adds a rule: a rule true of every repository belongs in the book. A path it names is a file the installed plugins carry.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.DEVEX.AGENT.120",
+        "RULE.DEVEX.AGENT.070"
+      ],
+      "checks": "`restate-drift` reports a ref whose source moved",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "plugin-hook",
       "title": "Plugin hook script and command",
-      "work": "",
+      "work": "plugin-change",
       "paths": [
         "**/plugin-*/src/scripts/**/*.ts"
       ],
-      "lives": "A plugin's hook checks, events and commands.",
+      "lives": "A plugin's `src/scripts/`: `cli.ts` the one entry, `commands/<group>/<file>.ts`, `lib/` for the plugin's own helpers, `checks/` and `events/`; the built bundles in `src/dist/` are committed, never edited by hand.",
       "name": {
         "pattern": "",
-        "text": "needs a card"
+        "text": "kebab-case file named for the command or check; a command file is the subject's name, or the action's where there is no subject."
       },
-      "header": "needs a card",
+      "header": "A `RESTATES:` comment on top names the chapter that owns the rule; then what it checks, why, and what it never does. A check is a note unless a count shows the tree clean. A hook shows the developer a refusal and gives its advice to the agent alone. A path to the docs tree goes through the one layout module, never as a literal. A change leaves no legacy name behind. The built `dist/` is rebuilt, never edited.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.DEVEX.AGENT.138",
+        "RULE.DEVEX.AGENT.146",
+        "RULE.DEVEX.AGENT.092",
+        "RULE.DEVEX.AGENT.142"
+      ],
+      "checks": "the plugin suites, one case file for each source file at the mirrored path",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "plugin-manifest",
       "title": "Plugin and marketplace manifests",
-      "work": "",
+      "work": "plugin-change",
       "paths": [
         "**/plugin.json",
         "**/marketplace.json"
       ],
-      "lives": "A plugin's manifest and the marketplace listing.",
+      "lives": "A plugin's `plugin.json` and the marketplace's listing; the five plugins carry one version.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": "plugin.json",
+        "text": "fixed names `plugin.json` and `marketplace.json`."
       },
-      "header": "needs a card",
+      "header": "JSON. The version names what is published and never what is being built: it moves only when a release begins, written by the marketplace's release command, and the five plugins release together at one number. A partner's marketplace is pinned to a release tag, never a branch. Never typed by hand.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.DEVEX.AGENT.129",
+        "RULE.DEVEX.AGENT.110",
+        "RULE.DEVEX.AGENT.131"
+      ],
+      "checks": "the plugin-landed and publish-lockstep checks",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "",
+      "places": []
     },
     {
       "id": "workstream-sample",
       "title": "Workstream sample, script and work note",
-      "work": "",
+      "work": "workstream",
       "paths": [
         "**/notes/N*/samples/**",
         "**/notes/N*/scripts/**",
         "**/notes/N*/work/**"
       ],
-      "lives": "An arc's notes: samples, mechanical scripts and what the work leaves behind.",
+      "lives": "An arc's `notes/N<nnn>/`: `samples/` holds real files of the kind the work produces, `scripts/` what a script row runs and the data it reads, and `work/` what the work leaves behind that is neither (a view's whole words, a proof's output, a baseline, a patch set aside). The notes folder holds six entries and nothing else.",
       "name": {
-        "pattern": "",
-        "text": "needs a card"
+        "pattern": ".png",
+        "text": "kebab-case, readable on its own; a sample keeps its own format (a screenshot `.png`, a page `.html`)."
       },
-      "header": "needs a card",
+      "header": "A sample is for the developer to review and the approach page links it; a work note is the work's own record and is not linked. A fact, a how-to or an ideation note is a section of `plan.md`, never a file here. Many pages gathered as screenshots keep one index at `samples/index.html`.",
       "template": "",
-      "rules": [],
-      "checks": "none yet",
+      "rules": [
+        "RULE.DEVEX.WORKSPACE.262",
+        "RULE.DEVEX.WORKSPACE.520"
+      ],
+      "checks": "`workstream state check` names an entry that stands where it should not",
       "family": "hand-written",
       "command": "",
-      "card": "needs a card",
-      "place": ""
+      "card": "full",
+      "place": "<workstreams>/open/<NNN-subject>/notes/<arc>/work/<name>.md",
+      "places": [
+        {
+          "name": "",
+          "path": "<workstreams>/open/<NNN-subject>/notes/<arc>/work/<name>.md"
+        },
+        {
+          "name": "sample",
+          "path": "<workstreams>/open/<NNN-subject>/notes/<arc>/samples/<name>"
+        },
+        {
+          "name": "script",
+          "path": "<workstreams>/open/<NNN-subject>/notes/<arc>/scripts/<name>"
+        }
+      ]
     },
     {
       "id": "workstream-state",
@@ -863,7 +1055,8 @@
       "family": "command-written",
       "command": "spn-devex workstream",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "workstream-records",
@@ -885,7 +1078,8 @@
       "family": "command-written",
       "command": "spn-devex workstream question",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "generated-validators",
@@ -906,7 +1100,8 @@
       "family": "command-written",
       "command": "spnutils apps gen-validators",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "generated-barrel",
@@ -928,7 +1123,8 @@
       "family": "command-written",
       "command": "spnutils apps gen-barrel",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "generated-openapi",
@@ -950,7 +1146,8 @@
       "family": "command-written",
       "command": "spnutils apps openapi emit",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "generated-rules",
@@ -973,7 +1170,8 @@
       "family": "command-written",
       "command": "spnutils repo agent-sync",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "dataset-listing",
@@ -994,7 +1192,8 @@
       "family": "command-written",
       "command": "spnutils data dataset check",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "telemetry",
@@ -1016,7 +1215,8 @@
       "family": "command-written",
       "command": "spn-devex debug",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "built-artifacts",
@@ -1038,7 +1238,8 @@
       "family": "built",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "built-dist",
@@ -1059,7 +1260,8 @@
       "family": "built",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "window-sessions",
@@ -1080,7 +1282,8 @@
       "family": "built",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "machine-cache",
@@ -1101,7 +1304,8 @@
       "family": "built",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "secrets",
@@ -1124,7 +1328,8 @@
       "family": "never",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
     },
     {
       "id": "personal-settings",
@@ -1145,7 +1350,28 @@
       "family": "never",
       "command": "",
       "card": "full",
-      "place": ""
+      "place": "",
+      "places": []
+    }
+  ],
+  "placeholders": [
+    {
+      "name": "<contract package>",
+      "world": "APPS",
+      "nodeKind": "CONTRACT",
+      "prefix": "module-contract-"
+    },
+    {
+      "name": "<server module>",
+      "world": "APPS",
+      "nodeKind": "MODULE_SERVER",
+      "prefix": "module-server-"
+    },
+    {
+      "name": "<web module>",
+      "world": "APPS",
+      "nodeKind": "MODULE_WEB",
+      "prefix": "module-web-"
     }
   ]
 }

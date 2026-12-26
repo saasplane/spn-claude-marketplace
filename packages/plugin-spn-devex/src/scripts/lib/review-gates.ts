@@ -5,6 +5,10 @@
 //
 //   checkProposalMarks   gate 0: a reply that proposes a shape carries the marks Today, Decided or New, and a source on each Today line.
 //                        A FORM CHECK: it cannot tell whether a source is true, which stays with the review panel.
+//   checkNewNeighbour    a part marked New names its nearest existing construct: the file and lines read, or that none was found (RULE.DEVEX.AGENT.221).
+//   checkFileChangeTable file changes are shown as a tree, never a table (RULE.DEVEX.AGENT.224).
+//   checkShownFile       a block that shows a file or record of a known kind cites a real file of that kind (RULE.DEVEX.AGENT.222).
+//   checkActClaims       a claim of "pushed", "merged" or "released" with no such act on the window's ledger (RULE.DEVEX.AGENT.218).
 //   checkChangeReviewed  gate 2: a claim of "done" or "ready", while a commit of this window has no change review started after it,
 //                        read from the window's patch ledger.
 //
@@ -37,6 +41,10 @@ export function proposes(reply: string, _options: boolean): boolean {
 }
 
 /** The parts of a proposal reply: table rows or list lines that start with a mark. */
+/** A neighbour cited: a file with a line, as `contract/states/site.ts:40`, or `file:40-60`. */
+const NEIGHBOUR = /[\w./@-]+\.[A-Za-z]{1,5}:\d+/;
+/** The words that say a search found nothing. */
+const NONE_FOUND = /\b(?:none found|found none|found nothing|no (?:existing )?(?:neighbour|neighbor|construct|precedent)|searched (?:and|for)[^|\n]{0,60}(?:none|nothing))\b/i;
 const MARKED = /^\s*(?:[|*-]\s*)+\**\s*(Today|Decided|New)\b(.*)$/gim;
 
 export function checkProposalMarks(reply: string, options: boolean): Warning[] {
@@ -55,6 +63,13 @@ export function checkProposalMarks(reply: string, options: boolean): Warning[] {
   if (bare.length)
     return [{ check: "proposal-marks", message:
       `${bare.length} Today line${bare.length > 1 ? "s" : ""} of this proposal name${bare.length > 1 ? "" : "s"} no source. Add the file and line, the record, or the rule each was read from, or mark the part New (RULE.DEVEX.AGENT.202).` }];
+  // A NEW PART NAMES ITS NEAREST EXISTING CONSTRUCT (RULE.DEVEX.AGENT.221): a shape made up while a real one already stood is the error this closes.
+  const unnamed = marked.filter((one) => one[1].toLowerCase() === "new" && !(NEIGHBOUR.test(one[2]) || NONE_FOUND.test(one[2])));
+  if (unnamed.length)
+    return [{ check: "proposal-marks", message:
+      `${unnamed.length} New line${unnamed.length > 1 ? "s" : ""} of this proposal name${unnamed.length > 1 ? "" : "s"} no nearest existing construct. ` +
+      "Before a part is New, search for what stands: cite the file and lines of the nearest real one (a record, a type, a page, a rule) and say what the part adds to it, " +
+      "or say you searched and found none (RULE.DEVEX.AGENT.221)." }];
   return [];
 }
 
@@ -175,4 +190,90 @@ export function checkChangeReviewed(reply: string, ledger: Ledger, on: boolean):
     `This window committed work and ${parts.join(", and ")}. ` +
     "Start the change reviewer in the background on the patch, run the proof the work owes, and say ready once both are on record. " +
     "If a commit or a run failed, say so. Gate 2 reads each file whole for what a machine cannot check (RULE.DEVEX.AGENT.205, .206)." }];
+}
+
+/** The acts a reply can claim, and the ledger kind that backs each. */
+const ACT_CLAIMS: ReadonlyArray<[RegExp, "push" | "merge" | "release", string]> = [
+  [/\bpushed\b/gi, "push", "pushed"], [/\bmerged\b/gi, "merge", "merged"], [/\breleased\b/gi, "release", "released"],
+];
+/** The words that make a sentence a claim of the act done by this window: a first person, or the work as the subject of a passive. */
+const DONE_BY = /(?:\b(?:I|we)(?:'ve|\s+have)?\s+(?:now\s+|just\s+|already\s+|both\s+)?$|\b(?:branch(?:es)?|commits?|changes?|PRs?|pull requests?|work|plugin|book|both|all|it|they)\s+(?:is|are|was|were|has been|have been)\s+(?:now\s+|just\s+|already\s+)?$)/i;
+/** Words in the same sentence that make the act a thing not done: a negation, a condition, a plan or somebody else's act. */
+const NOT_DONE = /\b(?:not|nothing|never|no|none|without|isn't|haven't|hasn't|aren't|wasn't|don't|doesn't|until|before|once|when|if|should|must|will|would|can|could|to be|needs?|waits?|awaiting|by (?:the )?(?:developer|you|them|someone))\b|n't\b/i;
+
+/** The acts a reply claims this window did, as `push`, `merge` or `release`, read form only: a first person or the work as the subject, and no negation or plan in the sentence. */
+export function actsClaimed(reply: string): Array<"push" | "merge" | "release"> {
+  const found = new Set<"push" | "merge" | "release">();
+  for (const sentence of reply.replace(/```[\s\S]*?```/g, " ").split(/(?<=[.!?:;])\s+|\n+/))
+    for (const [pattern, kind] of ACT_CLAIMS) {
+      for (const hit of sentence.matchAll(pattern)) {
+        const before = sentence.slice(0, hit.index);
+        if (DONE_BY.test(before) && !NOT_DONE.test(sentence)) found.add(kind);
+      }
+    }
+  return [...found];
+}
+
+/**
+ * A claim of "pushed", "merged" or "released" held to the ledger: a claim with no act of its kind on the window's ledger is sent back once
+ * (the stop hook's once-only rule makes it a nudge), naming the command to run or the words to change. A window that only read or discussed
+ * is never held to it, and the ledger is read, never the transcript. A failed command writes no act, so it backs nothing.
+ */
+export function checkActClaims(reply: string, ledger: Ledger & { acts?: ReadonlyArray<{ kind: string }> }, on: boolean): Warning[] {
+  if (!on) return [];
+  const steps = ledger.work?.steps;
+  if (steps && !steps.includes("write") && !steps.includes("prove")) return [];
+  const claimed = actsClaimed(reply).filter((kind) => !(ledger.acts ?? []).some((act) => act.kind === (kind === "push" ? "push" : kind)));
+  if (!claimed.length) return [];
+  const words = claimed.map((kind) => (kind === "push" ? "pushed" : kind === "merge" ? "merged" : "released"));
+  return [{ check: "act-claim", message:
+    `This reply says the work is ${words.join(" and ")}, and the window's ledger holds no ${claimed.join(" or ")} that succeeded. ` +
+    "Run the command and read its success line, or say what is true: committed, not pushed; a pull request open, not merged; built, not released. " +
+    "A failed or refused command is not an act (RULE.DEVEX.AGENT.218)." }];
+}
+
+/** The shapes of a known kind that a block can show: the kind it is, and the keys or words that tell it. */
+const SHAPES: ReadonlyArray<{ kind: string; label: string; test: (code: string) => boolean }> = [
+  { kind: "site-files", label: "a site settings record (SITE_SETTINGS)", test: (code) => ["identity", "look", "serving", "guard"].filter((key) => new RegExp(`"${key}"\\s*:`).test(code)).length >= 3 },
+  { kind: "repo-manifest", label: "a node manifest (spkind.json)", test: (code) => /"kind"\s*:\s*"[A-Z_]{4,}"/.test(code) && /"config"\s*:/.test(code) },
+  { kind: "repo-manifest", label: "a repository manifest (sprepo.json)", test: (code) => /"type"\s*:\s*"(?:FOUNDATION|WORKSPACE|DEVEX|APPS|INFRA|CLAUDE_MARKETPLACE|GENERAL)"/.test(code) },
+  { kind: "contract-state", label: "a contract state", test: (code) => /export\s+(?:interface|type|enum|class)\s+SP[A-Z]\w+/.test(code) },
+];
+const FENCE = /```(json|jsonc|ts|tsx|typescript)[^\n]*\n([\s\S]*?)```/g;
+/** A real file cited beside the block: a path with a folder and a file extension, outside any fence. */
+const REAL_FILE = /(?:^|[\s`(])(?:[\w.@-]+\/)+[\w.@-]+\.(?:json|ts|tsx|md)(?::\d+(?:-\d+)?)?\b/;
+
+/**
+ * A block that shows a file or record of a known kind starts from the map (RULE.DEVEX.AGENT.222): the kind is resolved with `rules show --path`
+ * or `rules place`, its card and a real file of it are read, and that file is cited beside the block. A form check on fenced json and ts: a
+ * block whose keys match a known kind's shape and a reply that cites no real file outside the fences is noted once. It cannot tell whether the
+ * cited file is the right one; the panel does.
+ */
+export function checkShownFile(reply: string): Warning[] {
+  const shown = [...reply.matchAll(FENCE)].flatMap((one) => SHAPES.filter((shape) => shape.test(one[2])).map((shape) => shape.label));
+  if (!shown.length) return [];
+  const outside = reply.replace(/```[\s\S]*?```/g, " ");
+  if (REAL_FILE.test(outside)) return [];
+  return [{ check: "shown-file", message:
+    `This reply shows ${[...new Set(shown)].join(" and ")} and cites no real file of that kind beside it. ` +
+    "Resolve the kind first (`spn-devex rules show --path <file>`, or `rules place <kind>` for a new one), read its card and one real file of it, and cite that file and its lines next to the block, so the shape is the one that exists and not one made up (RULE.DEVEX.AGENT.222)." }];
+}
+
+/** A table row that lists a file path: a folder, a file name and an extension in one cell. */
+const PATH_CELL = /(?:^|[\s|`(])(?:[\w.@-]+\/)+[\w.@-]+\.[A-Za-z]{1,5}\b/;
+/** The words (or marks) a row uses to say what happens to the file. */
+const CHANGE_WORD = /\b(?:new|added?|changed?|modified|edited|removed?|deleted?|updated?)\b|(?:\|\s*[+~\u2212-]\s*\|)/i;
+
+/**
+ * File changes are shown as a tree of real paths, never as a table (RULE.DEVEX.AGENT.224): a reply that lists three or more file paths with new, changed or
+ * removed marks in a markdown table is told to show them as a tree, each line marked `+`, `~` or `−` with one short note. A note and never a refusal; it reads
+ * the table rows outside any fence and nothing more.
+ */
+export function checkFileChangeTable(reply: string): Warning[] {
+  const rows = reply.replace(/```[\s\S]*?```/g, " ").split("\n").filter((line) => /^\s*\|/.test(line) && !/^\s*\|[\s:|-]+$/.test(line));
+  const listed = rows.filter((row) => PATH_CELL.test(row) && CHANGE_WORD.test(row));
+  if (listed.length < 3) return [];
+  return [{ check: "file-change-table", message:
+    `This reply lists ${listed.length} files with what happens to each in a table. Show file changes as a tree of real paths from the repository root down, ` +
+    "each line marked `+` new, `~` changed or `\u2212` removed with one short note of what changes, and an unchanged folder only where it places a changed file (RULE.DEVEX.AGENT.224)." }];
 }

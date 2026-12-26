@@ -89,10 +89,12 @@ ok("a built file is told as never edited or committed, and is not refused", note
 ok("a signing file is told the agent never touches it, and is not refused", noteOf(by("secrets"), "/r/allowed-signers")?.includes("never touches") && refusalOf(by("secrets"), "/r/allowed-signers") === null);
 ok("a hand-written kind is neither refused nor noted", refusalOf(by("contract-state"), "/r/p/src/contract/states/a.ts") === null && noteOf(by("contract-state"), "/r/p/src/contract/states/a.ts") === null);
 ok("a path of each family resolves to its kind", kindOf("/r/p/dist/x.mjs")?.id === "built-dist" && kindOf("/r/w/.spndevex/workstreams/open/042-x/arcs/N031/state.json")?.id === "workstream-state" && kindOf("/r/p/src/contract/validators/x/y.ts")?.id === "generated-validators");
-ok("a kind whose card is owed says so and is still found", by("server-repository").card === "needs a card" && cardOf(by("server-repository")).includes("card is still owed"));
+const owed = { ...by("server-repository"), card: "needs a card" };
+ok("a kind whose card is owed says so and is still found", cardOf(owed).includes("card is still owed") && by("server-repository").card === "full");
+ok("every kind the index holds has a full card", loadKinds().every((one) => one.card === "full"));
 ok("the place of an order brief names the row", placeOf(by("workstream-order"), "158").endsWith("/orders/158.md"));
 ok("the place of a contract state names the entity", placeOf(by("contract-state"), "order-status").endsWith("/order-status.ts"));
-ok("a kind that states no place gives none", placeOf(by("server-repository")) === null);
+ok("a kind that states no place gives none", placeOf(by("concept")) === null);
 ok("the shipped index has no two kinds that claim one path", overlaps(shippedKinds).length === 0, overlaps(shippedKinds).join("; "));
 ok("two kinds that claim one path are found", overlaps([{ ...shippedKinds[0], id: "a", paths: ["**/x/*.ts"] }, { ...shippedKinds[0], id: "b", paths: ["**/x/**/*.ts"] }]).length > 0);
 

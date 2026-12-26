@@ -179,7 +179,7 @@ spn-devex restates program check — report each generated file whose program ve
 
 spn-devex restates program write — say which step writes the generated files: the plugins build writes each plugin's `refs/commands.md` from its own command line
 
-spn-devex rules place <kind> [--for <subject>] — where a new file of a kind goes, with the subject put into its place
+spn-devex rules place <kind>[:<place>] [--for <subject>] — where a new file of a kind goes, with the subject put into its place
 
 spn-devex rules show --path <file> | --unknown [<repository>] — the file kind of a path: its place, name, header, template and rules, with each rule's sentence
 
@@ -193,7 +193,7 @@ spn-devex workstream arc delete <workstream>/<arc> --note "…" — delete an ar
 
 spn-devex workstream close <workstream> — close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/
 
-spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> — log a correction you made on something already answered, and print the map row or reference to amend
+spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>] — log a correction you made on something already answered, and print the map row or reference to amend
 
 spn-devex workstream decision write <workstream>/<arc> --said "…" --because rule|book|code|purpose --ref <file[:line]> --reverse "…" — log an engineering call the agent decided, with what settles it and the one line that reverses it
 

@@ -70,8 +70,15 @@ export type PatchLedger = {
   reviewed?: Array<{ at: number; agent: string }>;
   read?: string[];
   proofs?: ProofRun[];
+  /** The acts that changed the world beyond the working tree: a push, a pull request opened, a merge, a release. Each is recorded from a command's own success output. */
+  acts?: ActRun[];
   work?: WorkContext;
 };
+
+/** The four acts the ledger holds, and what a claim of each is held to. */
+export type ActKind = "push" | "pr-open" | "merge" | "release";
+/** One act that succeeded: when, which kind, in which project, and the reference its output named (a branch, a pull request address, a tag). */
+export type ActRun = { at: number; kind: ActKind; project: string; ref?: string };
 
 const empty = (): WindowNote => ({ workstreams: {}, wrote: {}, told: {}, repos: {}, goes: {} });
 
@@ -432,7 +439,7 @@ export function fromWorkspace(root: string, path: string): string {
 }
 
 /** The most each ledger list keeps. */
-const KEEP = { commits: 40, read: 200, proofs: 30, reviewed: 20 };
+const KEEP = { commits: 40, read: 200, proofs: 30, reviewed: 20, acts: 30 };
 
 /** Read the ledger, change it, and write the note back; a window with no note keeps nothing. */
 function amend(root: string, session: string | undefined, change: (ledger: PatchLedger) => void): void {
@@ -500,6 +507,44 @@ export function noteRead(root: string, session: string | undefined, path: string
 /** Record a proof run with its project and whether it passed. */
 export function noteProof(root: string, session: string | undefined, kind: string, project: string, ok: boolean): void {
   amend(root, session, (ledger) => { ledger.proofs = [...(ledger.proofs ?? []), { at: Date.now(), kind, project, ok }].slice(-KEEP.proofs); });
+}
+
+/** Record an act that succeeded, from a command's own success output. */
+export function noteAct(root: string, session: string | undefined, kind: ActKind, project: string, ref?: string): void {
+  amend(root, session, (ledger) => { ledger.acts = [...(ledger.acts ?? []), { at: Date.now(), kind, project, ...(ref ? { ref } : {}) }].slice(-KEEP.acts); });
+}
+
+/**
+ * The act a Bash command did, read from the command AND its own output, or null. A line of success is required, never the command alone:
+ * a push shows the `a..b branch -> branch` line (or says everything is up to date), a pull request shows its address, a merge says it merged,
+ * a release says it published or shows the release address. A dry run, a preview and a failed call (which never reach PostToolUse) are no act.
+ */
+export function actOf(command: string, output: string): { kind: ActKind; ref?: string } | null {
+  if (/--dry-run|\s--preview\b|\s-n\s/.test(command)) return null;
+  if (/(?:^|[\s;&|(])git(?:\s+-C\s+\S+)?\s+push\b/.test(command)) {
+    if (/\b(?:rejected|error:|fatal:)\b/.test(output)) return null;
+    const line = /^\s*(?:[0-9a-f]{7,40}\.\.\.?[0-9a-f]{7,40}|\+\s+[0-9a-f]{7,40}\.\.\.[0-9a-f]{7,40}|\*\s+\[new (?:branch|tag)\])\s+\S+\s+->\s+(\S+)/m.exec(output);
+    if (line) return { kind: "push", ref: line[1] };
+    if (/Everything up-to-date/.test(output)) return { kind: "push" };
+    return null;
+  }
+  if (/\bgh\s+pr\s+create\b/.test(command)) {
+    const url = /https:\/\/\S+\/pull\/\d+/.exec(output)?.[0];
+    return url ? { kind: "pr-open", ref: url } : null;
+  }
+  if (/\bgh\s+pr\s+merge\b/.test(command)) {
+    const done = /(?:Merged|Squashed and merged|Rebased and merged)\s+pull request\s+\S*#?(\d+)|Pull request\s+\S*#?(\d+)\s+(?:was\s+)?merged/i.exec(output);
+    return done ? { kind: "merge", ref: `#${done[1] ?? done[2]}` } : null;
+  }
+  if (/(?:^|[\s;&|(])git(?:\s+-C\s+\S+)?\s+merge\b/.test(command) && !/--abort|--continue/.test(command))
+    return /^(?:Merge made by|Fast-forward\b|Updating [0-9a-f]+\.\.[0-9a-f]+)/m.test(output) ? { kind: "merge" } : null;
+  if (/\bgh\s+release\s+create\b/.test(command)) {
+    const url = /https:\/\/\S+\/releases\/\S+/.exec(output)?.[0];
+    return url ? { kind: "release", ref: url } : null;
+  }
+  if (/\b(?:spnutils|spn-devex)\s+(?:apps|infra|plugin|plugins)\s+release\b|\bspnutils\s+release\b/.test(command))
+    return /\b(?:published|released)\b/i.test(output) && !/\b(?:nothing to|would publish|would release|no changes|failed)\b/i.test(output) ? { kind: "release" } : null;
+  return null;
 }
 
 /** Set the work context: what the work is for and what it rests on. A context from an order, a go or a card is not replaced by the last request. */

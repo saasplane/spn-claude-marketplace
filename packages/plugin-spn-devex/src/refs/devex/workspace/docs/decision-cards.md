@@ -35,6 +35,8 @@
 
 # Decision cards — the shape, and where it is defined
 
+**The card's layout, its short form for a card seen before, and the batch of at most three are stated in the book's replies chapter** (`spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md`, section The question).
+
 **The book owns this grammar.** It is stated in the foundation's
 `docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md`, under *The approach document — a workstream's, never a repository's* → `Open`, and
 several of its clauses are **MUST**. This file exists because the plugins ship without the

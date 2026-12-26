@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "68794e52"
+    "commit": "371fa960"
   },
   "rules": [
     {
@@ -2068,7 +2068,7 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "The first reply of every new window opens with the whole welcome, whatever the prompt, and then the status line",
+      "sentence": "The first reply of every new window opens with the whole welcome, whatever the prompt, and then the status line, except that a window whose first message is a handover is welcomed short",
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "It opens on the welcome and one status line, never a status dump",
       "decision": "DEC.DEVEX.AGENT.164",
@@ -2946,7 +2946,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "Each kind of file is stated in one table with the same eight parts, and the plugin generates its index from these tables",
+      "sentence": "Each kind of file is stated in one table of the same parts, and the plugin generates its index from these tables",
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md",
       "heading": "How an entry reads",
       "decision": null,
@@ -3050,7 +3050,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
       "heading": "A review is owed by what an act changes, never by a read",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.217",
@@ -3062,6 +3068,268 @@
       "sentence": "Each of the twelve things the agent manages has three parts, like a file kind: a card of what it must hold and who may make it, a gate before the act, and a proof after",
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
       "heading": "Everything the agent makes or changes has a card, a gate and a proof",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.218",
+      "level": "MUST",
+      "params": {
+        "check": "stop"
+      },
+      "class": "checked",
+      "sentence": "A claim of *pushed*, *merged* or *released* needs that act on the ledger",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Prove properly: a review and a proof on record before ready",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.219",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "The levels are derived from the workspace and never typed into the plugin",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md",
+      "heading": "The map: where each kind may stand",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.220",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A new file in the wrong place gets one note",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md",
+      "heading": "The map: where each kind may stand",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.221",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "A part marked New names the nearest construct that already exists",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Discuss enough: marks, a challenge round and cards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.222",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "A block that shows a file or a record of a known kind starts from the map",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Discuss enough: marks, a challenge round and cards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.223",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A correction is recorded in two parts: the change with its owner, and the reason with its scope and strength",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "A correction has an owner and a reason",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.224",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A proposal that adds, changes or removes files shows them as a tree, never a table",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Discuss enough: marks, a challenge round and cards",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.225",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "A reply takes the skeleton of the kind it is, and the plugin holds one reference for each kind",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
+      "heading": "A reply takes its kind's skeleton",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.226",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "A proposal is read as a file is",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Discuss enough: marks, a challenge round and cards",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.227",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A reply that ends waiting on a run says what runs and when you hear",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
+      "heading": "A reply takes its kind's skeleton",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.228",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "A fact read that backs a claim is recorded, and a recorded fact is reused",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Read enough: sources before a claim",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.229",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "Cards come in batches of at most three",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
+      "heading": "The question",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.230",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": null,
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
+      "heading": "The ready",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.231",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A reply's title states the outcome in your words and never the process, and it takes only the icons the agent chapter already gives, each with its one meaning",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
+      "heading": "Titles",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.232",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A reply uses only the blocks the design system's Markdown reader renders, so any reply can be shown on a web page as it is",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
+      "heading": "Titles",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.233",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "The recommended option's row carries ★ after its letter",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
+      "heading": "The question",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.234",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "Never rely on a single line break",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
+      "heading": "Titles",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.235",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A code block holds only code, a command, a file tree, a record or a line preview of a screen",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
+      "heading": "Titles",
       "decision": null,
       "restated": []
     },

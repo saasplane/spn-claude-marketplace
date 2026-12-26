@@ -51,6 +51,8 @@ import { begin, end, span, tagsOf } from "../../../../plugin-support-lib/src/lib
 import { WORKSTREAM_NAME, handoverLines } from "./stop.ts";
 import { releaseGoOf, runbookFor, runbookLine } from "../lib/runbooks.ts";
 import { ARC_AFTER, ARC_PART, opensWithWorkstream, workstreamFolder, workstreamOfNumber, workstreamsOfLine } from "../lib/handover-continue.ts";
+import { isBuilderWorkspace } from "../lib/builder.ts";
+import { askLineOf } from "../lib/reply-kinds.ts";
 import { alreadyTold, bindNamed, bindVisited, noteStay, patchOf, readWindow, setWork, windowSet } from "../lib/window.ts";
 import { clockLine, deliveredPrompt, nextState, presenceWords, readNode, stampMessage, staysInWindow, writeState } from "../lib/presence.ts";
 /** An arc as a handover text writes it: `N011`, `ideate` or `follow-ups`, not inside a longer word or a folder name. */
@@ -313,7 +315,7 @@ export function answerFor(payload: Payload, start: string): string {
     // ONE LINE, ONLY WHEN AN ORDER OR A GO SET IT AND THE WINDOW HAS NOT BEEN TOLD: no standing bytes, and the last request is kept silently.
     if (work && work.source !== "request" && !alreadyTold(root, session, "work-context", work.purpose)) workLine = `Work context: ${work.purpose}${work.anchors.length ? ` — rests on ${work.anchors.slice(0, 2).map((one) => (one.startsWith("/") ? one.slice(one.lastIndexOf("/") + 1) : `"${one}"`)).join(", ")}` : ""}.`;
   } catch { /* a window that cannot keep it hears no line */ }
-  const reminder = [back, midRunReminder(root, windowSet(root, session)), areaReminder(areas), releaseGoReminder(prompt), workLine].filter(Boolean).join("\n\n");
+  const reminder = [back, midRunReminder(root, windowSet(root, session)), areaReminder(areas), releaseGoReminder(prompt), workLine, isBuilderWorkspace(root) ? askLineOf(prompt) : ""].filter(Boolean).join("\n\n");
   const file = recordFile(root, session);
   let give = file ? nameToGive(sessionName(prompt, root), readRecord(file)) : null;
   if (file && give) {

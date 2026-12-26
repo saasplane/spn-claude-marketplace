@@ -2070,7 +2070,7 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
   const stopModule = await import("../../../../src/scripts/events/stop.ts");
   const HOOK = `${HOOKS}/src/scripts/events/stop.ts`;
   const check = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${String(detail).slice(0, 500)}`}`); };
-  // A send-back is a CHECK row with verdict DENY in hooks.jsonl (MKT.SCRIPTS.328); sendbacks.jsonl is gone.
+  // A send-back is a CHECK row with verdict DENY in hooks.jsonl (MKT.SCRIPTS.328); no log of its own holds it.
   const sendbacks = (root) => { try { return readFileSync(join(telemetryFolder(root), "hooks.jsonl"), "utf8").trim().split("\n").filter(Boolean).map((line) => JSON.parse(line)).filter((row) => row.mtype === "CHECK" && row.verdict === "DENY"); } catch { return []; } };
   const arcFile = (ws) => join(ws, "arcs", "N001", "state.json");
   const editRows = (ws, change) => { const data = JSON.parse(readFileSync(arcFile(ws), "utf8")); change(data); writeFileSync(arcFile(ws), `${JSON.stringify(data, null, 2)}\n`); };

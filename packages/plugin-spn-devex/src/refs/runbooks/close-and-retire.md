@@ -35,6 +35,12 @@
       "do": "Write the closing message in its shape",
       "command": null,
       "rule": "RULE.DEVEX.WORKSPACE.452"
+    },
+    {
+      "id": "moments",
+      "do": "Close with the approved closing moments of the construct, marking anything that needs the developer with the ask mark",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.170"
     }
   ],
   "doneWhen": {
@@ -50,7 +56,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/close-and-retire.md",
         "section": null,
-        "seen": "54e7d568"
+        "seen": "b4f6f14c"
       }
     ]
   }
@@ -73,6 +79,7 @@ The developer tells you to retire this window, or a workstream is closed, or the
 2. For a workstream, remove its worktree set with `spnutils workspace worktree remove <NNN>`, then run `spn-devex workstream close`.
 3. Write the message in the shape below. The close command names it as the next step.
 4. If rows still stand, this is a [handover](handover.md) and not a close.
+5. Close with the approved closing moments of the construct, marking anything that needs the developer with the ask mark.
 
 ## Message shape
 

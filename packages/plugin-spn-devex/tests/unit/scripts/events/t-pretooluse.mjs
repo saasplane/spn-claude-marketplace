@@ -638,7 +638,7 @@ console.log("\n=== pretooluse — the chain's cost per call");
 // ---------------------------------------------------------------- the root and the send-back line (036 N015 E23, E24)
 {
   const { telemetryFolder, writeSwitch } = await import("../../../../../plugin-support-lib/src/lib/debug-store.ts");
-  // A send-back is a CHECK row with verdict DENY in hooks.jsonl; sendbacks.jsonl is gone.
+  // A send-back is a CHECK row with verdict DENY in hooks.jsonl; no log of its own holds it.
   const sendbacks = () => { try { return readFileSync(join(telemetryFolder(WORKSPACE), "hooks.jsonl"), "utf8").trim().split("\n").filter(Boolean).map((line) => JSON.parse(line)).filter((row) => row.mtype === "CHECK" && row.verdict === "DENY"); } catch { return []; } };
   const check = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${String(detail).slice(0, 400)}`}`); };
   const HOOK = `${HOOKS}/src/scripts/events/pretooluse.ts`;

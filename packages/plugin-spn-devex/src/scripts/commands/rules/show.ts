@@ -5,14 +5,16 @@
 //
 // What applies to one file: its kind, where files of the kind live, how they are named, what their header and comments hold,
 // the template, and each rule's sentence read from the rule index. It writes nothing. A path no kind names is told so in one line
-// and exits 0, because nothing is wrong with a file the index does not cover.
+// and exits 0, because nothing is wrong with a file the index does not cover. `--unknown` sweeps a repository, or every member of the
+// workspace it is run in, for tracked files no kind names.
 
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { basename, join, resolve } from "node:path";
 import { FLAG, UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { kindOf, loadKinds } from "../../lib/file-kinds.ts";
 import { refFile } from "../../lib/work-map.ts";
+import { mapOf, rootOf } from "../../lib/workspace-places.ts";
 
 export const describe = "the file kind of a path: its place, name, header, template and rules, with each rule's sentence";
 export const usage = "--path <file> | --unknown [<repository>]";
@@ -51,18 +53,51 @@ export function run(args: string[]): number {
   return 0;
 }
 
+/** The most groups and sample files a sweep lists for one repository, so a workspace answer stays readable. */
+const GROUPS = 8;
+const SAMPLES = 6;
+
+/** The tracked files of a repository that no kind names. A repository that git cannot list has none and is said to be no repository. */
+function looseFiles(repo: string, kinds: ReturnType<typeof loadKinds>): { tracked: number; loose: string[] } | null {
+  let files: string[] = [];
+  try { files = execFileSync("git", ["-C", repo, "ls-files"], { encoding: "utf8", maxBuffer: 256 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }).split("\n").filter(Boolean); }
+  catch { return null; }
+  return { tracked: files.length, loose: files.filter((file) => !kindOf(`/${file}`, kinds)) };
+}
+
+/** A file's group in a sweep: its first three folders and its extension, so a thousand loose files read as a handful of lines. */
+const groupOf = (file: string): string => {
+  const parts = file.split("/");
+  const ext = /\.[A-Za-z0-9]+$/.exec(parts[parts.length - 1])?.[0] ?? "";
+  return `${parts.slice(0, Math.min(3, parts.length - 1)).join("/") || "."}/*${ext}`;
+};
+
 /**
  * The sweep: every tracked file of a repository that no kind names, as a finding. It lists a repository's own files (`git ls-files`), so a
- * generated or ignored one is not a finding. It writes nothing and exits 1 where it finds any, which is a finding in the builders' workspace
- * and nothing a partner hears at a write.
+ * generated or ignored one is not a finding. Given a repository it lists the groups and some files; given a workspace (a folder that holds
+ * repositories and is no repository itself) it sweeps each member the workspace map names and prints one block each. It writes nothing and
+ * exits 1 where it finds any, which is a finding in the builders' workspace and nothing a partner hears at a write.
  */
-function unknown(repo: string, kinds: ReturnType<typeof loadKinds>): number {
-  let files: string[] = [];
-  try { files = execFileSync("git", ["-C", repo, "ls-files"], { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }).split("\n").filter(Boolean); }
-  catch { console.log(`${repo} is no git repository; nothing to sweep`); return 0; }
-  const loose = files.filter((file) => !kindOf(`/${file}`, kinds));
-  console.log(`${files.length} tracked files, ${loose.length} that no kind names`);
-  for (const file of loose.slice(0, 60)) console.log(`  ${file}`);
-  if (loose.length > 60) console.log(`  … and ${loose.length - 60} more`);
-  return loose.length ? 1 : 0;
+function unknown(path: string, kinds: ReturnType<typeof loadKinds>): number {
+  const repo = resolve(path);
+  const members = existsSync(join(repo, ".git")) ? [repo] : (() => {
+    const root = rootOf(repo);
+    return root ? mapOf(root).repos.map((one) => join(root, one.repo)).filter((dir) => existsSync(join(dir, ".git"))) : [];
+  })();
+  if (!members.length) { console.log(`${path} is no git repository and holds none; nothing to sweep`); return 0; }
+  let total = 0;
+  for (const dir of members) {
+    const found = looseFiles(dir, kinds);
+    if (!found) { console.log(`${basename(dir)}: git cannot list it; skipped`); continue; }
+    total += found.loose.length;
+    console.log(`${basename(dir)}: ${found.tracked} tracked files, ${found.loose.length} that no kind names`);
+    const groups = new Map<string, string[]>();
+    for (const file of found.loose) groups.set(groupOf(file), [...(groups.get(groupOf(file)) ?? []), file]);
+    for (const [group, list] of [...groups].sort((a, b) => b[1].length - a[1].length).slice(0, GROUPS))
+      console.log(`  ${String(list.length).padStart(5)}  ${group}   e.g. ${list.slice(0, 1)[0]}`);
+    if (groups.size > GROUPS) console.log(`        … and ${groups.size - GROUPS} more groups`);
+    if (members.length === 1) for (const file of found.loose.slice(0, SAMPLES)) console.log(`  ${file}`);
+  }
+  console.log(`${total} files in ${members.length} ${members.length === 1 ? "repository" : "repositories"} that no kind names`);
+  return total ? 1 : 0;
 }

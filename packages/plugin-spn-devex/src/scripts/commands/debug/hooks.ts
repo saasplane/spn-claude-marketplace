@@ -8,8 +8,7 @@
 // DENY), its own `ms` and the bytes `out` it put into the context, and the size it carries: `out` times the replies the same window (and
 // the same agent) made from the row on, counted from `usage.jsonl` by session, agent and time (`carried`, in the Carried column and in `--json`). No row holds a hook's whole run, so an event's time is added
 // up from its checks, and its runs are those of its busiest check. A turn-end check's refusal column is headed Found and a
-// tool-call check's Denies. A send-back is a `CHECK` row whose verdict is DENY, under PreToolUse or Stop (there is no
-// `sendbacks.jsonl`); the Send-backs part judges each by the rows after it in the same window and workstream, never a transcript
+// tool-call check's Denies. A send-back is a `CHECK` row whose verdict is DENY, under PreToolUse or Stop, and no log of its own holds it; the Send-backs part judges each by the rows after it in the same window and workstream, never a transcript
 // (MKT.HOOKS.341).
 
 import { readFileSync } from "node:fs";

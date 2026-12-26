@@ -42,12 +42,23 @@ export type FileKind = {
   card: "full" | "needs a card";
   /** Where a new file of the kind goes, as a path with `<placeholders>`; empty where none is stated yet. */
   place: string;
+  /** Every place the kind states: the first is the default, and the others are named (`report`, `sample`), as `rules place <kind>:<name>` asks for them. */
+  places: Place[];
 };
+
+/** One stated place: a path with `<placeholders>`, and a name where the kind states more than one. */
+export type Place = { name: string; path: string };
+
+/**
+ * A placeholder the book's table names, with the node it comes from in the workspace: the repository's world, the node's kind in its
+ * `spkind.json`, and what its folder's name starts with. The map's levels are read from these, never typed in the plugin.
+ */
+export type Placeholder = { name: string; world: string; nodeKind: string; prefix: string };
 
 export type Family = "hand-written" | "command-written" | "built" | "never";
 const FAMILIES: readonly Family[] = ["hand-written", "command-written", "built", "never"];
 
-export type KindIndex = { schemaVersion: 1; book: { repository: string; commit: string }; kinds: FileKind[] };
+export type KindIndex = { schemaVersion: 1; book: { repository: string; commit: string }; kinds: FileKind[]; placeholders?: Placeholder[] };
 
 /** The chapter that states the kinds, from the book's root. */
 export const KINDS_CHAPTER = join("docs", "04-capabilities", "01-devex", "03-agent", "01-agent", "03-file-kinds.md");
@@ -62,6 +73,29 @@ export const CARD_RULES = 5;
 
 const spans = (cell: string): string[] => [...cell.matchAll(/`([^`]+)`/g)].map((one) => one[1]);
 const dash = (cell: string): string => (cell === "—" || cell === "none" ? "" : cell);
+
+/**
+ * The places a Place cell states: `` `path` `` for the default, and `` name: `path` `` for each further one, separated by ` · `.
+ * A kind with one place states one span, as before.
+ */
+export function placesOf(cell: string): Place[] {
+  const out: Place[] = [];
+  for (const part of cell.split(/\s+·\s+/)) {
+    const found = /^(?:([a-z][a-z0-9-]*):\s*)?`([^`]+)`/.exec(part.trim());
+    if (found) out.push({ name: found[1] ?? "", path: found[2] });
+  }
+  return out;
+}
+
+/** The placeholders a chapter's table names: each row with a world and a node kind is derived from the workspace; the others are told in words. */
+export function parsePlaceholders(chapter: string): Placeholder[] {
+  return tableRowsOf(chapter, "Placeholder").flatMap((row) => {
+    const name = spans(row.placeholder ?? "")[0];
+    const world = row.world ?? "";
+    const nodeKind = row["node kind"] ?? "";
+    return name && world && nodeKind ? [{ name, world, nodeKind, prefix: spans(row["folder starts with"] ?? "")[0] ?? "" }] : [];
+  });
+}
 
 /** The kinds a chapter states: each under a `###` heading, marked by a `` `kind: <id>` `` line, with a two-column table of parts. */
 export function parseKinds(chapter: string): FileKind[] {
@@ -82,7 +116,8 @@ export function parseKinds(chapter: string): FileKind[] {
       family: (FAMILIES as readonly string[]).includes(part.family ?? "") ? (part.family as Family) : "hand-written",
       command: spans(part.command ?? "")[0] ?? "",
       card: /needs a card/i.test(part.card ?? "") ? "needs a card" : "full",
-      place: spans(part.place ?? "")[0] ?? "",
+      place: placesOf(part.place ?? "")[0]?.path ?? "",
+      places: placesOf(part.place ?? ""),
     });
   }
   return out;
@@ -126,7 +161,7 @@ export function writeFileKindsIndex(book: string, marketplace: string, commit: s
   const map = join(marketplace, "packages", "plugin-spn-devex", "src", "refs", "devex", "agent", "work-map.md");
   const faults = kindFaults(kinds, mapRows(map).map((row) => row.work));
   const target = join(marketplace, "packages", "plugin-spn-devex", "src", "refs", "file-kinds.json");
-  const text = JSON.stringify({ schemaVersion: 1, book: { repository: "spn-foundation", commit }, kinds } satisfies KindIndex, null, 2) + "\n";
+  const text = JSON.stringify({ schemaVersion: 1, book: { repository: "spn-foundation", commit }, kinds, placeholders: parsePlaceholders(readFileSync(chapter, "utf8")) } satisfies KindIndex, null, 2) + "\n";
   if (Buffer.byteLength(text) > INDEX_BYTES) faults.push(`the index weighs ${Buffer.byteLength(text)} bytes, past ${INDEX_BYTES}: a hook reads it`);
   const written: string[] = [];
   if (!faults.length && !(existsSync(target) && readFileSync(target, "utf8") === text)) { writeFileSync(target, text); written.push("packages/plugin-spn-devex/src/refs/file-kinds.json"); }
@@ -152,6 +187,11 @@ function loaded(file: string): Loaded[] {
   const made = kinds.map((kind) => ({ kind, globs: kind.paths.map((glob) => ({ re: globToRegExp(glob), ...prefilterOf(glob) })) }));
   LOADED.set(file, made);
   return made;
+}
+
+/** The placeholders the index carries, or none where it cannot be read. */
+export function loadPlaceholders(file = refFile("file-kinds.json")): Placeholder[] {
+  try { return (JSON.parse(readFileSync(file, "utf8")) as KindIndex).placeholders ?? []; } catch { return []; }
 }
 
 /** The kinds the plugin carries, or none where the index cannot be read (a partner's older install is quiet, never an error). */
@@ -223,7 +263,39 @@ export function noteOf(kind: FileKind, path: string): string | null {
 }
 
 /** A new file's place for a kind: its template with the subject put at the last placeholder, or null where none is stated. */
-export function placeOf(kind: FileKind, subject?: string): string | null {
-  if (!kind.place) return null;
-  return subject ? kind.place.replace(/<[^>]+>(?![\s\S]*<[^>]+>)/, subject) : kind.place;
+export function placeOf(kind: FileKind, subject?: string, name = ""): string | null {
+  const template = name ? kind.places?.find((one) => one.name === name)?.path : kind.place;
+  if (!template) return null;
+  return subject ? template.replace(/<[^>]+>(?![\s\S]*<[^>]+>)/, subject) : template;
+}
+
+/**
+ * The part of a file's name that only one kind can have, or null where a kind's names are not told apart by their end. A mandatory word before
+ * a code extension (`Service.ts`, `(Controller|Listener).ts`), a suffix that opens the pattern (`.spec.ts`), or an epoch prefix (`1700000000000-`).
+ * A pattern whose word is optional (`(Page|Item)?.tsx`), or that ends in a document extension, claims nothing: it fits too many files.
+ */
+export function nameClaim(kind: FileKind): RegExp | null {
+  const pattern = kind.name.pattern;
+  if (!pattern || !kind.place) return null;
+  if (/^\\\.[a-z]{3,}\\\.tsx\?\$$/.test(pattern)) return new RegExp(pattern);
+  if (/^\^\\d\{1[0-9]\}-/.test(pattern)) return new RegExp(pattern.slice(0, pattern.indexOf("-") + 1));
+  const tail = /(?:\(([A-Za-z]+(?:\|[A-Za-z]+)*)\)|([A-Za-z]{4,}))\\\.tsx?\$$/.exec(pattern);
+  const words = tail?.[1] ?? tail?.[2];
+  return words ? new RegExp(`(?:${words})\\.tsx?$`) : null;
+}
+
+/**
+ * The kinds a new file's name says it is, when its path stands where no kind is: a service named `JOBFooService.ts` written outside
+ * `app/services/`. None where a kind already names the path, which is the name check's to judge.
+ */
+export function misplacedKinds(path: string, kinds: readonly FileKind[]): FileKind[] {
+  if (kindOf(path, kinds)) return [];
+  const base = baseOf(path);
+  return kinds.filter((kind) => nameClaim(kind)?.test(base) && nameFollows(kind, path));
+}
+
+/** The subject of a new file for a kind's place: its name without the part the kind adds (`JOBFoo` for `JOBFooService.ts`). */
+export function subjectOf(kind: FileKind, path: string): string {
+  const claim = nameClaim(kind);
+  return (claim ? baseOf(path).replace(claim, "") : baseOf(path)).replace(/\.tsx?$/, "");
 }

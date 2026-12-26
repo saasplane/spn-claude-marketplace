@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "The agent loads what the work needs",
-        "seen": "959b40ac"
+        "seen": "fa771208"
       }
     ]
   }
@@ -32,7 +32,7 @@ One row for each kind of work: which skill covers it, which references to read f
 | Figma | library → page → component set → variant → property | the design library (`04-capabilities/02-support/03-surface/05-delivery/01-library/README.md`) |
 | artifact site | docs → site → page kind → section → block | the docs site map (`04-capabilities/01-devex/05-workspace/04-docs/05-pages.md#the-docs-site--drawn-from-the-seats-by-one-map`) |
 
-**The file-kind index extends this map.** `refs/file-kinds.json` is written from the book's file-kinds chapter and each kind names the row above it belongs to (`work`); a write of a kind is told that kind's card once for a window, and `spn-devex rules show --path <file>` prints the whole entry. The map keeps the skill, the first reads and the lessons.
+**The file-kind index extends this map.** `refs/file-kinds.json` is written from the book's file-kinds chapter and each kind names the row above it belongs to (`work`); a write of a kind is told that kind's card once for a window, and `spn-devex rules show --path <file>` prints the whole entry. A kind's place is a real path in the workspace, derived from each repository's `sprepo.json` world and each node's `spkind.json` kind (`rules place <kind>`). The map keeps the skill, the first reads and the lessons.
 
 **A card, a suggestion or a proposal in chat carries one short block.** The card row says it once: each option's code, a few lines for each option, and a Today block only where real code exists and an option changes it, at most about 15 lines in all, only what differs, elided with `...`, with real names and a name not yet defined marked as proposed. Plugin mechanics show as a journey and an outcome, never as code. A diagram follows the figure row.
 
