@@ -1305,7 +1305,7 @@ The levels of the facts row are those of the showcase's rows of the Levels that 
 | `type` | `BACKDROP` · `SPLIT_START` · `MEDIA_BOTTOM` | each by its case |
 | `type` | `ITEMS_SPLIT_END` · `ITEMS_SPLIT_START` | words across, over items and media side by side |
 | `type` | `MEDIA_TOP` | a card of a grid; the default from `WIDGET` down |
-| `items.type` | `GRID` | items with no picture beside them, doors or plain points (`RULE.SUPPORT.SURFACE.716`) |
+| `items.type` | `GRID` | items with no picture beside them, doors or plain points (`RULE.SUPPORT.SURFACE.716` · MUST · skill:spn-surface/design) |
 | `items.type` | `LIST` | items in one column beside a picture, or doors that are many |
 | `items.media` | `MARK` · `ICON` | a door's mark, in its tile; a plain point's bare icon |
 | `textAlign` | `START` | every case but a centred band. It is the unit's own default |
