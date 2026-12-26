@@ -1284,6 +1284,9 @@ A feature is chosen by the level it stands at and by what proves its claim: a pi
 | a band of a page with its words centred over a grid of items or a picture | a band of a site, or a panel | `CONTAINER` (the place's) | `MEDIA_BOTTOM` | `CENTER` | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the type and the alignment | this table |
 | a band whose words and media stand side by side, the media first | a band of a site | `CONTAINER` (the place's) | `SPLIT_START` | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the type | this table |
 | a band whose words run across, over its items and its media side by side | a band of a site | `CONTAINER` (the place's) | `ITEMS_SPLIT_END` or `ITEMS_SPLIT_START` | `START` (the unit's) | `TOP` where the items are taller | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the type, and the alignment | this table |
+| a band or a card whose items each open a page, with no picture beside them: doors | a band of a site, or a panel | `CONTAINER` or `WIDGET` (the place's) | the level's | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | `items.type` `GRID`, columns by the count; every item has an `anchor`, stands boxed and raised (`items.surface`), takes `media` `MARK` and ends on an arrow, `ARROW_RIGHT` inside the site and `ARROW_UP_RIGHT` leaving it | `RULE.SUPPORT.SURFACE.716` |
+| a band or a card whose items open nothing, with no picture beside them: plain points | a band of a site, or a panel | `CONTAINER` or `WIDGET` (the place's) | the level's | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | `items.type` `GRID`, columns by the count; no `items.surface`, `media` `ICON` bare, no arrow | `RULE.SUPPORT.SURFACE.716` |
+| a band whose items stand in one column beside its one picture | a band of a site | `CONTAINER` (the place's) | `SPLIT_END` or `SPLIT_START` | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | `items.type` `LIST`, which belongs beside a picture, or to doors that are many; the items' look follows their link, as in the two rows above | `RULE.SUPPORT.SURFACE.716` |
 | a card that sells one thing, with a picture over its words | a cell of a grid | `WIDGET` (the place's) | `MEDIA_TOP` (the level's) | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the words and the media | this table |
 | a feature whose facts say what it is before its sentence, such as a plan's price | a card, a part of one, or a row | `WIDGET`, `GROUP` or `INLINE` (the place's) | the level's | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_TITLE` | the facts' place | `RULE.SUPPORT.SURFACE.242` |
 | a record's head on an app's page | — | not a feature: an item line at `PAGE` | — | — | — | — | — | — | `RULE.SUPPORT.SURFACE.209` |
@@ -1302,6 +1305,9 @@ The levels of the facts row are those of the showcase's rows of the Levels that 
 | `type` | `BACKDROP` · `SPLIT_START` · `MEDIA_BOTTOM` | each by its case |
 | `type` | `ITEMS_SPLIT_END` · `ITEMS_SPLIT_START` | words across, over items and media side by side |
 | `type` | `MEDIA_TOP` | a card of a grid; the default from `WIDGET` down |
+| `items.type` | `GRID` | items with no picture beside them, doors or plain points (`RULE.SUPPORT.SURFACE.716`) |
+| `items.type` | `LIST` | items in one column beside a picture, or doors that are many |
+| `items.media` | `MARK` · `ICON` | a door's mark, in its tile; a plain point's bare icon |
 | `textAlign` | `START` | every case but a centred band. It is the unit's own default |
 | `textAlign` | `CENTER` | a band centred over a grid or a picture |
 | `textAlign` | `END` | words beside media at the start, on a site that sets them against the end |
@@ -3209,6 +3215,7 @@ These are the rules of the units that draw the contract's data, as the book stat
 | `RULE.SUPPORT.SURFACE.687` | `titleFacts` stand on the title's line after its words, take every fact kind, and a fact is in one list, never both | MUST |
 | `RULE.SUPPORT.SURFACE.688` | a feature's `mediaStage` is a fill behind its picture with an image of the site's own over it, never drawn behind a sign | GUIDE |
 | `RULE.SUPPORT.SURFACE.689` | `lookParts` frames one part of a feature, and a frame round the whole feature is `DSFeatureCard`'s | MUST |
+| `RULE.SUPPORT.SURFACE.716` | a feature's items stand as a `GRID` where no picture is beside them, and by whether they open something: an item with an `anchor` is a door, boxed and raised, with a `MARK` and an arrow at its end, and one with none is a plain point, unboxed, with a bare `ICON` and no arrow, a door's facts coming after its description | MUST |
 | `RULE.SUPPORT.SURFACE.690` | `DSItemCard` and `DSFeatureCard` pad nothing and set `isFramed`, so the framed unit's words take the padding of the card's own size at every level; only the card units write `isFramed` | MUST |
 | `RULE.SUPPORT.SURFACE.691` | the level says who frames a record: the section or container at `PAGE` and `CONTAINER`, the card unit at `WIDGET`, the host's row below, and padding comes only from a frame or a row | MUST |
 | `RULE.SUPPORT.SURFACE.692` | a record's controls belong to the host that holds it, and the core units never draw them | MUST |
