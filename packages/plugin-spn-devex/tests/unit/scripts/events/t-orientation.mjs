@@ -977,7 +977,14 @@ console.log("\n=== orientation — the fetch, the behind-develop clause and the 
   writeFileSync(join(slow, "spn-slow", "sprepo.json"), repo("APPS", { stack: "TS" }));
   const waited = hookIn(slow, { GIT_SSH_COMMAND: "sh -c 'sleep 30' sh" });
   says("a remote that never answers is given up on within the five-second budget, and the window still opens",
-    waited.ms < 9000 && waited.ms >= 4000 && waited.message.includes("🧭 I hold every stage to its own standards"), `${waited.ms} ms`);
+    waited.ms < 9000 && waited.ms >= 4000 && waited.message.includes("🧭 We'll take things from the first idea"), `${waited.ms} ms`);
+  // THE WINDOW-START WORK ITSELF (map, facts, welcome forms, presence) stays a small share of the budget: no remote, no wait.
+  const bare = fixture("start-share", { ".spndevex/README.md": "state\n", "spn-a/sprepo.json": repo("APPS", { stack: "TS" }) });
+  orient(bare, bare);
+  const began = performance.now();
+  for (let at = 0; at < 5; at += 1) orient(bare, bare);
+  const share = (performance.now() - began) / 5;
+  says("the window-start work on its own takes a small share of the budget (under 300 ms on a fixture workspace)", share < 300, `${Math.round(share)} ms`);
   const parallel = fixture("fetch-parallel", { ".spndevex/README.md": "state\n" });
   for (const name of ["spn-a", "spn-b", "spn-c"]) {
     mkdirSync(join(parallel, name), { recursive: true });

@@ -32,6 +32,9 @@ for (const [name, reply] of [["answer", ANSWER], ["proposal", PROPOSAL], ["quest
 
 console.log("=== a missing part is noted, once, and never refused");
 ok("a proposal with no costs and no views is told which", checkReplySkeleton(PROPOSAL.replace(/\*\*Costs and timing\*\*[\s\S]*$/, ""))[0]?.message.includes("costs and timing, views"));
+const WIDE = PROPOSAL.replace("```\nrow\n```", "```\n┌──────┐   " + "x".repeat(80) + "\n│ read │──▶ write\n└──────┘\n```");
+ok("a proposal whose diagram block is wider than 80 characters is told", checkReplySkeleton(WIDE)[0]?.message.includes("wider than 80"));
+ok("a proposal whose diagram block fits is not", checkReplySkeleton(PROPOSAL.replace("```\nrow\n```", "```\n┌──────┐\n│ read │──▶ write\n└──────┘\n```")).length === 0);
 ok("a suggestion that is no card (no options table) is told", checkReplySkeleton(SUGGESTION.replace(/\| Option[\s\S]*?\n\n\*\*→/, "**→"))[0]?.message.includes("options"));
 ok("a correction with no Now is told", checkReplySkeleton(CORRECTION.replace(/Now:.*$/, ""))[0]?.message.includes("now"));
 ok("the note names the reference to take", checkReplySkeleton(CORRECTION.replace(/Now:.*$/, ""))[0]?.message.includes("replies/"));

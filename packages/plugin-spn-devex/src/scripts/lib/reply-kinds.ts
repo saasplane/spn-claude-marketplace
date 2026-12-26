@@ -50,6 +50,26 @@ export function replyKindsOf(reply: string): ReplyKind[] {
 export function replyKindOf(reply: string): ReplyKind { return replyKindsOf(reply)[0] ?? "answer"; }
 
 /**
+ * A diagram or a line preview in a proposal is a plain code fence (no language) of boxes and arrows, at most 80 characters wide, so it reads in a chat
+ * column and moves into the book as a `dg` figure unchanged. True where such a block has a line past 80 characters; a block with no box or arrow is
+ * a record or a path list and is left alone.
+ */
+export function wideDiagram(reply: string): boolean {
+  let open: { plain: boolean; lines: string[] } | null = null;
+  for (const line of reply.split("\n")) {
+    const fence = /^\s*```(\S*)\s*$/.exec(line);
+    if (fence && !open) { open = { plain: fence[1] === "", lines: [] }; continue; }
+    if (fence && open) {
+      const drawn = open.plain && open.lines.some((row) => /[┌┐└┘│─├┤┬┴┼▶▼◀▲→←↔]|\+--|-->/.test(row));
+      if (drawn && open.lines.some((row) => [...row].length > 80)) return true;
+      open = null; continue;
+    }
+    open?.lines.push(line);
+  }
+  return false;
+}
+
+/**
  * The notes for a part of a skeleton a reply of its kind leaves out, and for a mixed reply that puts its question before its state. A question is a
  * card and the card command owns its layout, so it is never noted here; an answer has no required part, and nor have the four kinds the prompt names.
  * A closing is held to its six lines.
@@ -62,6 +82,7 @@ export function checkReplySkeleton(reply: string): Warning[] {
     const missing = PARTS[kind as keyof typeof PARTS].filter(([, pattern]) => !pattern.test(reply)).map(([name]) => name);
     if (missing.length) notes.push(`a ${kind.replace("-", " ")} leaves out ${missing.join(", ")}`);
   }
+  if (kinds.includes("proposal") && wideDiagram(reply)) notes.push("a proposal's diagram or line preview is wider than 80 characters");
   if (kinds.length > 1 && kinds.includes("question") && kinds.indexOf("question") !== kinds.length - 1) notes.push("a mixed reply puts its question last, after the state");
   if (!notes.length) return [];
   return [{ check: "reply-kind", message:
