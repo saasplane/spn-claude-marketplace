@@ -39,7 +39,7 @@ console.log("=== the fixture site holds every rule");
   ok("green: the fixture site, as gen builds it, has no finding", found.length === 0, said(found));
   ok("a built site's data file is found by its site file", siteOf(join(site, "data/search.data.json")) === site);
   ok("a file that is no data file of a site is no site's", siteOf(join(site, "pages/home.page.json")) === null);
-  ok("a header's kind is its own `kind`, or its `variant`", headerKindOf('<!-- spn:doc\n{"variant": "construct"}\n-->') === "construct" && headerKindOf('<!-- spn:doc\n{"kind": "face", "variant": "x"}\n-->') === "face");
+  ok("a header's kind is read from its `type`, or its `kind` where it has no type", headerKindOf('<!-- spn:doc\n{"type": "DOMAIN_CONSTRUCT"}\n-->') === "construct" && headerKindOf('<!-- spn:doc\n{"type": "PURPOSE_WHY"}\n-->') === "purpose" && headerKindOf('<!-- spn:doc\n{"type": "REGISTER_DECISIONS"}\n-->') === "register" && headerKindOf('<!-- spn:doc\n{"kind": "face"}\n-->') === "face");
 }
 
 console.log("\n=== RULE.DEVEX.WORKSPACE.633 — a site has one search file, built in the address list's pass");
@@ -117,13 +117,13 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.637 — one search unit serves the top b
 console.log("\n=== RULE.DEVEX.WORKSPACE.622 — a DOCS site gives each file of the book one page, by the kind in its own header");
 {
   const { root, site } = copy();
-  writeFileSync(join(root, "docs/03-behaviors/02-extra.md"), '<!-- spn:doc\n{"variant": "behaviors"}\n-->\n\n# Extra\n\nA line.\n');
+  writeFileSync(join(root, "docs/03-behaviors/02-extra.md"), '<!-- spn:doc\n{"type": "DOMAIN_BEHAVIORS"}\n-->\n\n# Extra\n\nA line.\n');
   ok("[RULE.DEVEX.WORKSPACE.622] refused: a book file that has no page", refuses(siteFindings(site), "622", /02-extra\.md has no page/), said(siteFindings(site)));
   const second = copy();
   edit(join(second.site, "pages/devex/lifecycle.page.json"), (data) => { data.variant = "BEHAVIORS"; });
   ok("[RULE.DEVEX.WORKSPACE.622] refused: a page made by a kind other than the one in the file's own header", refuses(siteFindings(second.site), "622", /01-lifecycle\.md is kind `construct`.*SEAT BEHAVIORS, not SEAT CONSTRUCT/), said(siteFindings(second.site)));
   const third = copy();
-  writeFileSync(join(third.root, "docs/02-constructs/01-devex/02-odd.md"), '<!-- spn:doc\n{"variant": "capability"}\n-->\n\n# Odd\n\nA line.\n');
+  writeFileSync(join(third.root, "docs/02-constructs/01-devex/02-odd.md"), '<!-- spn:doc\n{"type": "DOMAIN_CAPABILITY"}\n-->\n\n# Odd\n\nA line.\n');
   ok("[RULE.DEVEX.WORKSPACE.622] refused: a file whose kind maps to no page", refuses(siteFindings(third.site), "622", /02-odd\.md has the kind `capability`, which maps to no page/));
   const fourth = copy();
   edit(join(fourth.site, "pages/purpose/why.page.json"), (data) => { data.restates.push({ path: "docs/01-purpose/README.md", seen: "0" }); });

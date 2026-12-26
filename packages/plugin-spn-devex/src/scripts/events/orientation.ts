@@ -517,7 +517,7 @@ export const WELCOME_LEAD =
   "Your first reply opens with the welcome below, word for word and whole, before any tool call and before " +
   "any other text, whatever the prompt — a question and a pasted handover included: the heading, the italic " +
   "line, and the 🤖, 🧭 and 👥 lines, each whole, with the `&nbsp;` spacer line after the italic line and after " +
-  "each of the three, then the status line. Trim nothing. A clock line standing under the status line is said with it. The prompt is answered after it, never instead of it.";
+  "each of the three, then the status line. Trim nothing. A clock line under it is said with it. The prompt is answered after it, never instead of it.";
 
 /**
  * The line the agent reads first on a start that continues a window (a compaction or a resume): that window's first reply
@@ -566,7 +566,7 @@ export function welcome(who: string | null, firstVisit: boolean, builder = false
  *
  * NOTHING HERE READS THE PROMPT. Whether a prompt opens a discussion about a shape is the agent's to judge.
  */
-export const SHORT_RULES_HEADING = "## The short rules — they hold in every reply; each line points at its rule in full";
+export const SHORT_RULES_HEADING = "## The short rules — they hold in every reply; each points at its rule in full";
 
 /** The index the build writes from the book, or null where it is missing or does not parse. */
 export function rulesIndex(): RulesIndex | null {
@@ -652,7 +652,7 @@ export function wayIndex(): string {
   const router = body.indexOf("## The ask router");
   if (router < 0) return "";
   return "## The SaaS Plane way, and the ask router\n\n"
-    + "The way's seventeen principles are read on asking: `refs/devex/agent/way.md`. A lens is at `refs/devex/agent/lenses/<lens>.md`.\n\n"
+    + "The principles are read on asking: `refs/devex/agent/way.md`; a lens, at `refs/devex/agent/lenses/<lens>.md`.\n\n"
     // One level down, so the router sits under the context's own headings rather than beside its title.
     + body.slice(router).replace(/^(#{1,5}) /gm, "#$1 ") + "\n\n";
 }
