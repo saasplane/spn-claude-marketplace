@@ -90,8 +90,73 @@ export type LanguageData = {
   assets: string | null; sources: Json | null;
 };
 
+/** The code of a record type in a file name: upper snake to lowercase-dash, the plural dropped (`ORG_CATEGORIES` is `org-category`). */
+export const typeFileName = (code: string): string => code.toLowerCase().replace(/_/g, "-").replace(/ies$/, "y").replace(/(ss)es$/, "$1").replace(/([^s])s$/, "$1");
+const UPPER_SNAKE = /^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$/;
+const LOWER_DASH = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const pascal = (code: string): string => code.toLowerCase().split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join("");
+
+/**
+ * What a language reads of its data when the folder holds a dataset in the fixed form: `dataset.json`, `definitions.json`,
+ * `records/<type>/<id>.json` (or `records/<type>.json` for one file of a type), `assets.json` and `assets/`. A record type's code is upper snake
+ * and its file name lowercase-dash with the plural dropped; every record carries `id` and `isActive`. The problems are what a language
+ * refuses of that form before `spnutils data dataset check` reads the rest.
+ */
+export function loadDatasetForm(folder: string): { data: LanguageData; problems: string[] } {
+  const problems: string[] = [];
+  const data: LanguageData = { folder, index: null, files: {}, types: {}, assets: null, sources: null };
+  const read = (file: string): Json => {
+    try { return JSON.parse(readFileSync(join(folder, file), "utf8")); } catch (error) { problems.push(`${file} is not JSON: ${(error as Error).message}`); return null; }
+  };
+  const dataset = read("dataset.json");
+  if (isObj(dataset)) {
+    data.index = dataset;
+    for (const field of ["code", "name", "description", "referenceDate", "privateOnly", "isActive"]) if (dataset[field] === undefined) problems.push(`dataset.json names no \`${field}\``);
+  } else if (dataset !== null) problems.push("dataset.json is not an object");
+  const definitions = existsSync(join(folder, "definitions.json")) ? read("definitions.json") : (problems.push("definitions.json is missing"), null);
+  if (definitions !== null && !Array.isArray(definitions)) problems.push("definitions.json is not a list of record types");
+  for (const one of Array.isArray(definitions) ? definitions : []) {
+    if (!isObj(one) || typeof one.code !== "string") { problems.push("definitions.json holds a record type with no `code`"); continue; }
+    if (!UPPER_SNAKE.test(one.code)) problems.push(`definitions.json: the record type code \`${one.code}\` is not upper snake`);
+    const item = isObj(one.item) ? one.item : {};
+    const roles: Record<string, string> = {};
+    if (typeof item.titleFieldCode === "string") roles.title = item.titleFieldCode;
+    if (typeof item.descriptionFieldCode === "string") roles.line = item.descriptionFieldCode;
+    if (typeof item.mediaFieldCode === "string") roles.picture = item.mediaFieldCode;
+    data.types[pascal(one.code)] = { type: pascal(one.code), file: typeFileName(one.code), medium: typeof item.mediaFieldCode === "string" ? "PICTURE" : "NONE", roles, required: [], derived: [], neededBy: [] };
+  }
+  const byFile = Object.fromEntries(Object.values(data.types).map((type) => [type.file, type.type]));
+  const records = join(folder, "records");
+  if (existsSync(records)) {
+    for (const entry of readdirSync(records, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const name = entry.isDirectory() ? entry.name : entry.name.replace(/\.json$/, "");
+      if (!LOWER_DASH.test(name)) { problems.push(`records/${entry.name}: a record type's file name is lowercase-dash with the plural dropped`); continue; }
+      const type = byFile[name];
+      if (!type) { problems.push(`records/${entry.name} holds a record type that definitions.json does not: ${name}`); continue; }
+      const files = entry.isDirectory() ? readdirSync(join(records, entry.name)).filter((one) => one.endsWith(".json")).sort().map((one) => `records/${entry.name}/${one}`) : [`records/${entry.name}`];
+      const list: Record<string, Json>[] = [];
+      for (const file of files) {
+        const value = read(file);
+        for (const record of Array.isArray(value) ? value : [value]) {
+          if (!isObj(record)) { if (value !== null) problems.push(`${file} is not a record`); continue; }
+          if (typeof record.id !== "string" || !record.id) problems.push(`${file}: a record has no \`id\``);
+          else if (entry.isDirectory() && file.endsWith(`/${record.id}.json`) === false) problems.push(`${file}: the file is named for its record, and the record's id is \`${record.id}\``);
+          if (typeof record.isActive !== "boolean") problems.push(`${file}: record ${String(record.id)} has no \`isActive\``);
+          list.push(record);
+        }
+      }
+      data.files[name] = { type, records: list };
+    }
+  }
+  const assets = join(folder, "assets");
+  if (existsSync(assets)) data.assets = assets;
+  if (existsSync(join(folder, "assets.json"))) data.sources = read("assets.json");
+  return { data, problems };
+}
+
 /** What a language folder holds of data, and the problems found reading it (a file that is not there or not JSON). */
 export function loadData(folder: string): { data: LanguageData; problems: string[] } {
+  if (existsSync(join(folder, "dataset.json"))) return loadDatasetForm(folder);
   const dir = join(folder, "data");
   const problems: string[] = [];
   const read = (file: string, where = dir): Json => {
@@ -165,7 +230,7 @@ export function iconsFrom(file: string): string[] | null {
 
 /** The keys of a data file's records: `key`, or a category's `code`. */
 const keysOf = (data: LanguageData, file: string): Set<string> =>
-  new Set((data.files[file] ? recordsOf(data.files[file]) : []).map((one) => one.key ?? one.code).filter((key): key is string => typeof key === "string"));
+  new Set((data.files[file] ? recordsOf(data.files[file]) : []).map((one) => one.id ?? one.key ?? one.code).filter((key): key is string => typeof key === "string"));
 
 /** The problems of a language's data, each one sentence naming the file: what `language check` refuses of it. */
 export function checkData(data: LanguageData, spec: Json, catalogue: Json, icons: string[] | null = null): string[] {

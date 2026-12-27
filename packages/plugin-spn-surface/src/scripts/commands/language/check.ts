@@ -60,8 +60,10 @@ export async function run(args: string[]): Promise<number> {
   // The data, the samples and the tenancy.
   const { data, problems: reading } = loadData(found.folder);
   problems.push(...reading);
-  if (!reading.length) problems.push(...checkData(data, spec, catalogue, iconsFrom(words.value("icons") ?? join(surfaceRoot(), "icons.json"))));
-  problems.push(...checkTypesAgainstStates(data, nodes));
+  // A folder in the dataset's own form (`dataset.json`) was read for that form's shape above; the records are `spnutils data dataset check`'s.
+  const datasetForm = existsSync(join(found.folder, "dataset.json"));
+  if (!datasetForm && !reading.length) problems.push(...checkData(data, spec, catalogue, iconsFrom(words.value("icons") ?? join(surfaceRoot(), "icons.json"))));
+  if (!datasetForm) problems.push(...checkTypesAgainstStates(data, nodes));
   // The datasets of the repository, in the fixed form, are `spnutils data dataset check`'s to read (RULE.SUPPORT.SURFACE.629).
   const datasets = checkDatasets(book);
   for (const note of datasets.notes) console.log(note);

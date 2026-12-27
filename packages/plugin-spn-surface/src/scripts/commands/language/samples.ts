@@ -68,7 +68,7 @@ function write(args: string[]): number {
     indexShell: INDEX_SHELL, language, catalogue, spec, out, template: readFileSync(templateFile, "utf8"), ds: words.value("ds") ?? installedVersion(), theme: { app: words.value("app") ?? null, theme: words.value("theme") ? resolve(words.value("theme") as string) : null },
     assets: words.value("assets") ? resolve(words.value("assets") as string) : null, place: words.value("place") ?? `SaaS Plane · ${book ? resolve(book).split("/").pop() : language}`,
     only: words.value("only"), log: (line) => { if (!quiet) console.log(line); },
-    data: located?.folder && existsSync(join(located.folder, "data")) ? loadData(located.folder).data : null,
+    data: located?.folder && (existsSync(join(located.folder, "data")) || existsSync(join(located.folder, "dataset.json"))) ? loadData(located.folder).data : null,
     words: readWordsFile(words.value("words")),
     languageFolder: located?.folder ?? null,
     assetFile: (name, path) => {
