@@ -333,6 +333,12 @@
 **What** — a write of a workstream's `notes/N*/preview.html` or `samples/` that holds SQL is refused, by rule name, where a table is not `{prefix}_{entity}`, snake_case and singular, or names no schema; sits outside its owner's schema; carries an enum not ending `_type`, an index not starting `idx_{table}_`, a unique constraint not `uq_{table}_` or a JSON column not ending `_json`; or is a business table whose tail is not `created_at`, `updated_at`, `created_by`, `updated_by`. This half does not cover two things. A preview names no module for the check to read, so the module prefix is judged only in a migration, by the apps half, and at `MIGRATE`'s catalog check. And the audit tail accepts any in-order subset that holds `created_at`, because the book does not fix which pairs a shape drops.
 **How** — `packages/plugin-spn-devex/src/scripts/checks/sql-sample.ts`, beside the page checks that already read these writes; the four rules are written once in `packages/plugin-support-lib/src/lib/sql-grammar.ts`.
 
+### A set of records on a page is bounded
+
+**Why** — *a section that maps a whole dataset runs as long as the dataset does*, and a reader scrolls past what they came for; the bound is cheapest to ask where the page is first written.
+**What** — a write of a site page (a record's `body.md` or a content page) or of a Markdown sample in a workstream's `samples/` folder is refused where a section holds a `::dataset` leaf, or an `:::items` block given a `source`, with no `limit=` of 24 or fewer, no `filter=` and no `view=pager` in the same section. A section is the text under one `##` heading, and the check reads the Markdown being written, since a hook never sees a built page. A section that comes to more than three screens of 900 px (a table row counts 48 px, a row 72, a fact 40, a grid item 80, a line of prose 28) is told to split, as a note and never a refusal.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/dataset-cap.ts`, registered beside the SQL check in `events/pretooluse.ts`; the `::dataset` leaf is read as `block-spellings.ts` reads it.
+
 ### A page title is a topic name
 
 **Why** — *a heading that runs on is a sentence that belongs under it*.

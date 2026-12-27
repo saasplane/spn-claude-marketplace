@@ -55,6 +55,7 @@ Everything this plugin can execute sits under `packages/plugin-spn-devex/src/scr
 | A drawing too tight | `src/scripts/checks/figure-spacing.ts` | measures each drawing a page write carries with the measure `docs figure` uses, and refuses one below the spacing contract |
 | A guide's commands | `src/scripts/checks/guide-commands.ts` | refuses an `npx` or `pnpm` command in a guide and names the `spnutils` command |
 | The SQL in a preview or a sample | `src/scripts/checks/sql-sample.ts` | reads the SQL a write puts in a workstream's `notes/N*/preview.html` or `samples/` and refuses what breaks the four rules of the SQL grammar, each named in its denial; the rules are the ones in `packages/plugin-support-lib/src/lib/sql-grammar.ts`, which the apps check reads for a module's migrations |
+| A set of records on a page | `src/scripts/checks/dataset-cap.ts` | refuses a site page or sample page section that maps a dataset with no cap of 24 rows, filter or pager, and tells a section over three screens to split |
 | A page title | `src/scripts/checks/page-title.ts` | refuses a subsection heading past five words or holding a comma, and names the lead line the sentence moves to |
 | The plugin's copy of a template | `src/scripts/checks/restates-first.ts` | refuses a direct write to the plugin's copy of the book's templates, and names the book's template and `spn-devex restates files write` |
 | A report nobody asked for | `src/scripts/checks/report-asked.ts` | refuses a report write when no prompt of this window asks for a report |
