@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/README.md",
-        "seen": "f4352d66"
+        "seen": "3c766c84"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/",
-        "seen": "c0d4e9fa"
+        "seen": "8b7f7032"
       }
     ]
   }
@@ -46,7 +46,7 @@ Tenancy, Identity, Data and Trust and Surfaces are platform core, not part of th
 
 A module outside these seven that reads Records names it, as any module names what it reads.
 
-**A module powers a platform feature and makes it filterable, and gets no copy of a platform screen** (`RULE.PLATFORM.MODULES.034` · MUST · skill:spn-apps/implement). The audit log, files, notifications and schedules stay the platform's own screens unless a partner asks for a copy. A module's data shows on the platform's screen through a filter the server already takes (record type, person, date), and no module-specific page is built for it. Two screens over one record drift apart. The audit log is the worked example: it takes record type, person and date filters on the one audit screen, and hiring has no Activity > Hiring page.
+**A module powers a platform feature and makes it filterable, and gets no copy of a platform screen**. The audit log, files, notifications and schedules stay the platform's own screens unless a partner asks for a copy. A module's data shows on the platform's screen through a filter the server already takes (record type, person, date), and no module-specific page is built for it. Two screens over one record drift apart and leave a person unsure which to use. The audit log is the worked example: it takes record type, person and date filters on the one audit screen, and hiring has no Activity > Hiring page.
 
 ## What adopting one commits the platform to
 

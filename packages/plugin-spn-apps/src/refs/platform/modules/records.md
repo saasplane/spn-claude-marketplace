@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/05-records.md",
-        "seen": "c2c4f189"
+        "seen": "cfece02b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/05-records/",
-        "seen": "0830cffa"
+        "seen": "783af89f"
       }
     ]
   }
@@ -34,7 +34,7 @@
 
 ## An organization's own record types are Records
 
-**A custom record type is a record definition in an organization's dataset, it is registered through the registry's own method, and Records serves it under its own gate and audit** (`RULE.PLATFORM.MODULES.037` · MUST · skill:spn-apps/implement). Records composes Support's dataset states behind its own service and is not a provider plugged into Support: **REC has its own service in its own contract, keyed by id** (`datasetId`, `recordDefinitionId`, a record's `id`), and its definition state is `RecRecordDefinition` (the book's page still names it `RecRecordType`, the developer's 12-22 decision renames it). Elsewhere a record is named by `{ recordType, recordId }`.
+**A custom record type is a record definition in an organization's dataset, it is registered through the registry's own method, and Records serves it under its own gate and audit** (`RULE.PLATFORM.MODULES.037` · MUST · skill:spn-apps/implement). Records composes Support's dataset states behind its own service, under its own routes, gate and audit, and is not a provider plugged into Support. Its definition state is `RecRecordType`, which carries its dataset's id and the registry code in `recordType`. Elsewhere a record is named by `{ recordType, recordId }`.
 
 - A dataset belongs to an organization (`RecDataset`) and has a key made once. A definition's code is the caller's and unique within its dataset, and its registry code is `REC_<KEY>_<CODE>`. Each integration creates its own dataset, so its synced types never meet the organization's own.
 - A definition's fields are field definitions, its records are rows of this module (`RecRecord`), and its assets are Documents files. Creating a definition registers its code with the registry.
