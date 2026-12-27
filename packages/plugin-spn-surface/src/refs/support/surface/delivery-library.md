@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/05-delivery/01-library.md",
-        "seen": "9ea691c3"
+        "seen": "486908a3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/",
-        "seen": "86a38e9a"
+        "seen": "e9422a36"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/01-figma/",
-        "seen": "412c49c2"
+        "seen": "a6c8e1d2"
       }
     ]
   }
@@ -22,11 +22,11 @@
 
 # Delivery Library — Where the Look Is Drawn
 
-Source of truth: the foundation's Delivery Library construct (`docs/02-constructs/02-support/03-surface/05-delivery/01-library.md`) and its capability chapters (`docs/04-capabilities/02-support/03-surface/05-delivery/01-library/`). Delivery Library is the fourteenth of sixteen Surface constructs, and the first of the Delivery group — where the library is drawn and what every stack shows as proof.
+Source of truth: the foundation's Delivery Library construct (`docs/02-constructs/02-support/03-surface/05-delivery/01-library.md`) and its capability chapters (`docs/04-capabilities/02-support/03-surface/05-delivery/01-library/`). Delivery Library is the first construct of the Delivery group, the last of Surface's five groups — where the library is drawn and what every stack shows as proof.
 
-Read this before you add a token or a block to the library, or before you ask whether a look may live only in one stack's code. The units the book names are the core units, and the library draws those. A stack may provide further units of its own, as `architecture-components.md` states. The book does not name them, so the library does not draw them, and the order of a change does not bind them.
+Read this before you add a token or a block to the library, or before you ask whether a look may live only in one stack's code. The units the book names are the Base units, and the library draws those. A stack may provide further units of its own, as `architecture-components.md` states. The book does not name them, so the library does not draw them, and the order of a change does not bind them.
 
-**The library draws only what the Surface constructs say is drawn: the core units with their properties and their cases, the icons, and the places of the layout** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library). Nothing of a pattern is drawn. A task pattern, an app page kind and a sample page are ways to use the units and not units, so the book states them and the library holds none. A page is shown rendered, from a tree of units.
+**The library draws only what the Surface constructs say is drawn: the Base units with their properties and their cases, the icons, and the places of the layout** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library). Nothing of a pattern is drawn. A task pattern, an app page kind and a sample page are ways to use the units and not units, so the book states them and the library holds none. A page is shown rendered, from a tree of units.
 
 ## Terms
 
@@ -897,8 +897,8 @@ This ref states what the library draws, how its files are layered, and what stay
 | `RULE.SUPPORT.SURFACE.023` | a design system is compared through one neutral snapshot, and a person or a model reads only the gaps |
 | `RULE.SUPPORT.SURFACE.024` | the tool reads the units of a library file from Figma and builds its inventory, and the connector reads the variables and the styles and makes every write |
 | `RULE.SUPPORT.SURFACE.025` | a change of the surface is stated in the construct first, drawn in the library second and built in the web or a native stack third |
-| `RULE.SUPPORT.SURFACE.082` | this order binds the core units, and not a unit that a stack provides on its own |
-| `RULE.SUPPORT.SURFACE.099` | the library draws the core units, the icons and the places of the layout only, and nothing of a pattern |
+| `RULE.SUPPORT.SURFACE.082` | this order binds the Base units, and not a unit that a stack provides on its own |
+| `RULE.SUPPORT.SURFACE.099` | the library draws the Base units, the icons and the places of the layout only, and nothing of a pattern |
 | `RULE.SUPPORT.SURFACE.026` | the library draws every case a unit's column names, a block with a behaviour and little or no look as its column says, and a showcase is proven against the library and may show more |
 | `RULE.SUPPORT.SURFACE.027` | the Figma connector is the one way the agent changes the library, and a developer publishes |
 | `RULE.SUPPORT.SURFACE.028` | a developer's hands in the library are saving a named version and publishing a file, the builder manages the library and a partner is given it published, and the agent says what it will change before a connector write |

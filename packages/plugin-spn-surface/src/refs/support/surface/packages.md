@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/03-packages/",
-        "seen": "16f6f1e9"
+        "seen": "78370cf3"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/01-standards/05-names.md",
