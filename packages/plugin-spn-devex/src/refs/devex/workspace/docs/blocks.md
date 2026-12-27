@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The masthead, and the opening",
-        "seen": "f78e60b7"
+        "seen": "ddba79ac"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -72,27 +72,24 @@ links supplies every border, background and colour. That gives a block the same 
 and in both themes, so you never add styling to a page. So this file is the whole vocabulary you
 need: what a block is *typed as* in a seat file. The HTML blocks template is the **rendered**
 reference a person opens to see what a block looks like. It is much larger than this file and tells
-you nothing you can type, so do not open it (Q135, 2026-09-22).
+you nothing you can type, so do not open it.
 
 The rules behind this file are `06-blocks.md § The blocks`. When the two
 disagree, the chapter wins and this file is wrong.
 
 ## The masthead comes first, and it is three levels
 
-**A page opens on its Title, its Summary and its Description, and nothing else sits above the
-first heading.** In a construct seat you type them in three places:
+**Every page kind opens on a Title, a Summary and a Description, in that order, and nothing else sits above the first heading.** The Title names the page, the Summary says in one sentence what the thing is or what the page decides, and the Description is the opening: one paragraph in everyday words. The page's `summary` field is the Summary, word for word. In a construct seat you type them in three places:
 
 | Level | What you type in the seat | What it holds |
 | --- | --- | --- |
 | **Title** | the `# Title` line, matching the block's `title` | the construct's own name, in full |
-| **Description** | a `description` field in the `spn:doc` block (one sentence of at most 160 characters, the line a list, a card and a search row read; a `subtitle` is refused, and the sentence the page shows under its title is the `summary` field). Never a paragraph in the body, because `docs page` reads the first lead paragraph as the standfirst | one plain sentence: the construct's one-line promise |
-| **Description** | the first paragraph after the tag line, and only one | what it is · why read this page · at most two short sentences on how the page runs |
+| **Summary** | the `summary` field of the `spn:doc` block; `docs page` draws it as the subtitle directly under the title | one plain sentence: the construct's one-line promise |
+| **Description** | the first lead paragraph after the head block, and only one; `docs page` draws it as the standfirst | what it is · why read this page · at most two short sentences on how the page runs |
 
-**All three are plain language** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check): everyday
-words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same
-sentence does not explain. The block's `summary` is the sentence the page shows under its title.
-**Show a new Title or Summary to the developer before you write it.** The only exemption is the
-foundation Concept page's Title and Summary, fixed by `DEC.DEVEX.WORKSPACE.143`. What each level holds on the
+**A Docs page's head is its own, and its body opens on `## Overview`.** The head runs: the eyebrow (the page type's word, or a category's depth), the title, the `description` (one sentence under the title, read from the head block and never from the body), the head facts (Status and Updated), the optional `summary` paragraph, the facts grid (`For` and the longer facts the page type carries), then the body. After the head block the file holds nothing until its first `##`: no `# Title` line, no lead paragraph, no `For:` or `Status:` line, and the build refuses text there. Every block sits under a `##` section or a `###` sub-section.
+
+**All levels are plain language** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check): everyday words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same sentence does not explain. **You write the Title and the Summary of every page yourself and keep them current as the page grows** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check): hold the draft against the kind's approved example, run the masthead check, and name the change in one line; nobody is asked to approve it. The only exemption from the plain rule is the foundation Concept page, whose Title and Summary are fixed by `DEC.DEVEX.WORKSPACE.143`. What each level holds on the
 other page kinds is [`doc-sets.md`](doc-sets.md) § Every page opens on a masthead of three levels.
 
 ## Most of a page is not a block

@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "4bb7da26"
+        "seen": "a3c551a3"
       }
     ]
   }
@@ -16,6 +16,8 @@
 
 **Source of truth:** the artifacts chapter (`04-capabilities/01-devex/05-workspace/04-docs/05-pages.md`), RULE.DEVEX.WORKSPACE.560. This file restates it as one runbook and adds no rule. **The book governs.** Read it when you are about to write a page, any page the developer will open: it says which template, which command, and what makes the page done.
 
+**Every page starts from the Markdown template of its kind, never from an empty file** (`RULE.DEVEX.WORKSPACE.554` · MUST · check:doc-check). A template holds only the page's shape: its sections in order, the slots an author fills and a machine-readable header; every rule for filling it is stated once in the book and restated in the refs, and none is repeated in a template. A kind with no template of its own is a custom page of content blocks alone. A data page, such as an Insights report or dashboard, has neither template nor page to write: the agent appends records. The page kinds and their templates are listed in `refs/devex/workspace/artifacts.md`.
+
 **A page that reaches the developer holds no placeholder and no empty section.** A `{{…}}` left from a template, a heading with nothing under it and a section whose only content is a placeholder are each a finding, and a reply that links such a page is refused.
 
 ## The six steps
@@ -24,7 +26,7 @@
 
    | The page is | Its template | Made by | Lives |
    | --- | --- | --- | --- |
-   | a workstream's approach page | `approach-template.html` | `workstream open` | the workstream's folder, `approach.html` |
+   | a workstream's approach page, in the old shape (a workstream of the new shape has none: its first page is the Overview, then a page for each domain it uses, then Delivery, each from the workstream rows below) | `approach-template.html` | `workstream open` | the workstream's folder, `approach.html` |
    | an arc's page | `arc-template.html` | `docs page new arc`, or the arc's own write | `notes/<arc>/preview.html` |
    | the index of artifacts, or of an arc's samples | `index-template.html` | `docs index write` | the pocket's `index.html`, or `samples/index.html` |
    | a surface page, for review | `surface-page-template.html` | `docs page new surface-page` | `notes/<arc>/samples/` or the pocket's `surface/` |
@@ -41,9 +43,10 @@
    | a blog post | `refs/devex/workspace/docs/templates/artifacts/blog/post-template.md` | `spnutils data record add <dataset> blog-post`, the blog items dataset's `BLOG_POST` record | `data/datasets/<code>/records/blog-post/<id>/body.md` |
    | a changelog entry | `refs/devex/workspace/docs/templates/artifacts/changelog/release-template.md` | `spnutils data record add <dataset> changelog-release`, the changelog items dataset's `CHANGELOG_RELEASE` record | `data/datasets/<code>/records/changelog-release/<id>/body.md` |
    | a help article | `refs/devex/workspace/docs/templates/artifacts/help/article-template.md` | `spnutils data record add <dataset> help-article`, the help items dataset's `HELP_ARTICLE` record | `data/datasets/<code>/records/help-article/<id>/body.md` |
-   | a docs page of a site | `refs/devex/workspace/docs/templates/artifacts/docs/overview-template.md` | `spnutils data site page add <site> --kind TOPIC` | `data/sites/<code>/records/site-page/<id>/body.md` |
+   | a Compass page, the organization's or a product's | `refs/devex/workspace/docs/templates/docs/compass/compass-organization-template.md` or `compass-product-template.md` | copy the template; each section stands in one place | the seat `docs/02-constructs/compass.md`, or a child of the product's page |
+   | a Docs site's home | `refs/devex/workspace/docs/templates/artifacts/home-template.md` | `spnutils data site page add <site> --kind HOME` | `data/sites/<code>/records/site-page/<id>/body.md` |
    | a report, a dashboard or a run page of the Insights site | none: it is a **data page**, drawn from the records of the insights dataset, so there is nothing to write (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build) and nothing for it to start from (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build). The agent appends the records and the optional note, and the `report` skill says which | `spnutils data record add <dataset> <definition>`, then `spnutils artifacts gen insights` | the insights dataset in `data/datasets/` |
-   | a workstream's approach page, as a source page | `refs/devex/workspace/docs/templates/artifacts/workstreams/workstream-template.md`: it writes only **Why** and **What**, a heading for each domain, and the site draws the head, **How**, **Deferred**, **Plan** and **Questions** from the records | the workstream commands, which alone write the workstreams dataset; a hand edit is refused (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build) | a `WORKSTREAMS_WORKSTREAM` record of `<org>-workstreams` |
+   | a workstream's Overview or approach page, as a source page | `refs/devex/workspace/docs/templates/artifacts/workstreams/workstream-template.md`: it writes only **Why** and **What**, a heading for each domain, and the site draws the head, **How**, **Deferred**, **Plan** and **Questions** from the records | the workstream commands, which alone write the workstreams dataset; a hand edit is refused (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build) | a `WORKSTREAMS_WORKSTREAM` record of `<org>-workstreams` |
    | a part's page, as a source page | `refs/devex/workspace/docs/templates/artifacts/workstreams/arc-ideate-template.md`, `arc-build-template.md` or `arc-follow-ups-template.md`, by the part's type: a build part writes **Today** and **Proposed**, a follow-ups part writes **Outcome** at close, and an ideate part writes nothing | the workstream commands, as above | an arc record of `<org>-workstreams` |
    | an arc's plan | `refs/devex/workspace/docs/templates/workstream/plan-template.md` | copy the template at the go, keeping only the sections the arc needs | `notes/<arc>/plan.md` |
    | a handover | `refs/devex/workspace/docs/templates/workstream/handover-template.md` | copy the template into the reply and the arc's log | the arc's log, and the reply |
@@ -55,7 +58,7 @@
 
    Open the template and read its `spn:template` header before writing: each section's note says what goes there, `depth` says how much (lines, items or a block, and whether a figure), and a run says how many sections it needs. The write-time check reads the page against the same header and says, as advice and never a refusal, which section is missing, which run is short and which section is thin; act on each. Then open one real page of the same kind, which the header names under `exemplars`, and read how deep its sections go and how its subsections nest before you write your own.
 
-3. **Fill.** The masthead's three levels first (Title, Summary, Description). Then each section: its block by rule 549 (`blocks.md`, the table of which content takes which block), its figure by rule 548, its words by the voice. Every placeholder is filled and every section holds something, or the section is removed where the kind allows it. A section is never left with its heading and a placeholder.
+3. **Fill.** The masthead's three levels first (Title, Summary, Description), which you write yourself and keep current as the page grows (`RULE.DEVEX.WORKSPACE.205`). Then each section: its block by rule 549 (`blocks.md`, the table of which content takes which block), its figure by rule 548, its words by the voice. Every placeholder is filled and every section holds something, or the section is removed where the kind allows it. A section is never left with its heading and a placeholder.
 
 4. **Check.** `spn-devex docs page check <file>`: no placeholder, no empty section, no finding. Act on every hint too; a hint is the block or figure the page should have used. Where `docs page write` named an overview it leaves owed, rewrite that overview's sections from the construct page as it now reads, then `spn-devex docs page stamp <overview>`, in the same work and unasked (`RULE.DEVEX.WORKSPACE.581` · MUST · check:doc-check).
 
