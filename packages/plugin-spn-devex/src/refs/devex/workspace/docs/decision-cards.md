@@ -6,17 +6,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The approach document — a workstream's, never a repository's",
-        "seen": "ed08cf45"
+        "seen": "7fd328f9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "A card is only for what the rules leave open",
-        "seen": "1e89055f"
+        "seen": "ab8d1a06"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "The reply while work runs shows what needs you, then what moved",
-        "seen": "39f8910c"
+        "seen": "92cd5638"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -41,7 +41,7 @@
 `docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md`, under *The approach document — a workstream's, never a repository's* → `Open`, and
 several of its clauses are **MUST**. This file exists because the plugins ship without the
 book beside them. It restates the grammar for an agent that cannot open that chapter, and it
-must be kept in step with it. **When the two disagree, the book wins.**
+must be kept in step with it. **When the two disagree, the book wins.** The book states that section for the approach page of the old workstream shape: a workstream of the new shape has no approach document, and its first page is the Overview, followed by a page for each domain it uses and by Delivery. The card's grammar is the same wherever the card is drawn.
 
 ## It governs conversation, not just documents
 
@@ -81,6 +81,10 @@ code, the book, the plugin references, the lenses and the arcs. What they settle
 decision and its reason in the arc, and name it to the developer in one line. A question the book
 already answers costs the developer's attention for nothing.
 
+**An answered card binds every later workstream** (`RULE.DEVEX.WORKSPACE.498` · MUST · short). Before settling a doubt, or amending a register row to match what the code does, search the closed workstreams' `questions.jsonl` for the question. An answer found there stands: code that drifted from it goes back to it, or comes to the developer as a card that cites it. A card answered once is never asked again and never quietly undone.
+
+**Before recommending an option, say whether the subject is core or periphery** (`RULE.DEVEX.WORKSPACE.479` · MUST · short). Core is what is used many times: the book, the constructs, the shared libraries, the plugins and their commands. Periphery is one feature, one page, one workstream's own files. For core, recommend the option that leaves it right, because a mistake in core is paid for at every use, so its cost decides nothing; an option that only moves the problem to a later arc or release is named a deferral. For periphery the cheaper option may win, and the card says why. The views the agent brings for the decision make the call, and the developer is never asked to bring a lens.
+
 **Get the construct right, not every feature** (`RULE.DEVEX.WORKSPACE.194` · MUST · short). While you shape a
 change, propose the constructs the ask needs and their patterns, correct on their own, and stop there.
 What they make possible later is one line, *later, not now*, never a construct or an option of its own.
@@ -94,7 +98,7 @@ What they make possible later is one line, *later, not now*, never a construct o
 **A proposal shown to the developer carries the choices the agent settled and ends with its open questions in full** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). Write each choice the agent settled in the body as *decided in this proposal: X, because …*, with what was weighed in one line. End the proposal with an **Open questions** section that holds each card the developer must answer, in full: its `Q<n>`, why, the views, the lettered options with what each does and costs, and the recommendation with its reason. Close with the question asked once. Approving the recommendations answers every listed card, or the developer picks a letter per card; answer each card with the developer's words. The cards are still raised first as `Q<n>` by `workstream question raise`. There is no separate open-questions list beside the proposal, and no card is reduced to a one-line mention. A card with no proposal beside it keeps its full form under **Needs you** at the top. The turn-end check passes a reply when every raised card is in full (its `Q<n>`, lettered options and a recommendation) under an **Open questions** heading near its end. The developer, 23 December 2026: *"dont show me open questions, proposal should cover open questions such if reviewed and apporved it covers"*; *"or one shuold ask open question with porposal at end"*; and *"why ur not showing open questions in details at end of proposal then only dev can answer"*.
 
 **One kind of decision is taken out of that: a decision that sets a shape, a name, a member, a check
-or the direction of a dependency** (`RULE.DEVEX.WORKSPACE.239` · MUST · check:stop). Decide it alone where a rule
+or the direction of a dependency** (`RULE.DEVEX.WORKSPACE.383` · MUST · skill:spn-devex/ideate) (decision `RULE.DEVEX.WORKSPACE.239`). Decide it alone where a rule
 settles it, or where the purpose the book states for the construct settles it and no option shifts a
 boundary, adds cost or is a matter of taste; name the rule or the purpose, log the decision, and the
 developer can overrule it. Otherwise put it to the developer before it is built, with what the views
@@ -110,7 +114,7 @@ the views that spoke, a lettered options table, and the one you recommend. When 
 sections, each with its own cards. Once the answer settles the shape, the arc row
 is written, and anything still open becomes the page's next `Q<n>` card, in the shape below.
 
-**A question reaches the developer for one of three reasons, and for no other:**
+**A question reaches the developer for one of three reasons, and for no other** (`RULE.DEVEX.WORKSPACE.384` · MUST · skill:spn-devex/ideate):
 
 | Reason | What it covers |
 | --- | --- |
@@ -190,6 +194,8 @@ look as if it has no questions.
 `div.card`, with no prefix. The checks read the shared names only, so move the page before you add a
 card to it: a check names a page that links no shared stylesheet, and says how to move it.
 
+**Each option on a card is one decision** (`RULE.DEVEX.WORKSPACE.442` · MUST · skill:spn-devex/ideate). An option never bundles an extra deliverable, such as a preview nobody asked for, because a bundled option makes the developer accept a second thing to get the first.
+
 **Options are a table.** Lettered, one row each, the trade-off in its own column. Prose
 alternatives cannot be scanned and cannot be answered by reference — and in markdown the
 `| --- |` separator row is required, or the block renders as literal text.
@@ -237,7 +243,7 @@ It carries `⏸ held on Q<n>`, because nothing in it is unsafe to touch and the 
 names the card. Rows the answer cannot change keep running.
 
 **A card is shown in full once, at the top of the reply that raises it — MUST**
-(`RULE.DEVEX.WORKSPACE.189` · MUST · check:orientation). It goes under **Needs you** at the start of that reply, in markdown, and
+(`RULE.DEVEX.AGENT.115` · MUST · check:stop) (`RULE.DEVEX.WORKSPACE.189` · MUST · check:orientation). It goes under **Needs you** at the start of that reply, in markdown, and
 never again in the body of the same reply. A reply opens with **Needs you** only when a new question
 arrives in it, or when the work is done or blocked and you now wait. Then each open card is named in
 one line — its number, its question, and where it is — and that line is complete, also when it names
@@ -254,13 +260,15 @@ there, or its first prompt or a handover named it (`RULE.DEVEX.WORKSPACE.236` ·
 none asks no card.
 
 **An answer lands in the card and the arc in the same turn, and in a preview only where the preview
-shows that card** (`RULE.DEVEX.WORKSPACE.193` · MUST · short): in the card, answered and folded; in the arc, as a
+shows that card** (`RULE.DEVEX.WORKSPACE.385` · MUST · check:stop): in the card, answered and folded; in the arc, as a
 log line and a change to every row it affects; and in a preview only where the card's `shownIn` names
 it, because then the preview shows as open a choice that is now made. At the end of the turn the Stop
 hook reads the `answered` lines this window's write added to the arc's `log.jsonl`, and where the
 answered card has a preview in its `shownIn` and the arc's notes did not move, it leaves a note naming
 the card and the preview, once; the note is not a refusal. A `PROPOSED` arc never carries a review
 point to a later row of itself, and the hook names a log line that does.
+
+**Everything else the discussion adds is tracked and executed, not asked about.** A row the agent can name, a row that re-aligns, a clause a chapter turns out to need, a check whose message is wrong: each becomes a row in the running arc or a new arc, and work continues in the same turn. Asking *shall I add this row?* hands back the one part of the work the agent could finish alone. A go is asked for only once the arc's rows are written, because the rows are the execution checklist.
 
 ## Deferred
 
@@ -273,6 +281,8 @@ repo*, *the next time anyone touches the emitter*.
 Write to a colleague. Full sentences in **What** and **Why**; tables where things are compared.
 A wall of clipped fragments is not dense, it is unreadable — it makes the reader rebuild the
 sentences the writer declined to write.
+
+A reply reads as one person talking to another: full sentences, everyday words, in the order you would say them aloud, never a row of clipped verdicts or a slogan (`RULE.DEVEX.AGENT.091` · MUST · short). The developer's words and decisions are quoted exactly, and only a spelling slip is corrected (`RULE.DEVEX.AGENT.144` · MUST · short).
 
 **Never close your own question.** Draft options and recommend; a person decides. A question the
 rules settle never becomes a card in the first place: you decide it and log why.

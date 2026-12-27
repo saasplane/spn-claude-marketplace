@@ -59,7 +59,7 @@ try {
   check("the developer's pane does not show it", !parsed.systemMessage.includes("The SaaS Plane way, and the ask router"));
   check("no lens file is loaded at the start of a window",
     !/^## Asks it owns$/m.test(context) && !/^\*\*Consumer first:\*\*/m.test(context));
-  check("the restates block is not carried into the window", !context.includes("spn:restates"));
+  check("a plugin head and its restates are not carried into the window", !context.includes("spn:plugin") && !context.includes("spn:restates"));
 } finally {
   rmSync(base, { recursive: true, force: true });
 }

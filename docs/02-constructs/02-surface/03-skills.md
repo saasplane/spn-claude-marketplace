@@ -62,7 +62,7 @@ The ask is matched to the skill, the skill orders the decisions and reads the re
     { "id": "a", "label": "the ask", "note": "design, lay out or draw a page, a screen or a flow" },
     { "id": "b", "label": "the skill", "note": "design — the order of decisions and the form of the result" },
     { "id": "c", "label": "the refs", "note": "standards, patterns and names, read where each decision needs them" },
-    { "id": "d", "label": "the steps", "note": "draw and change-library, read only with the Figma connector" }
+    { "id": "d", "label": "the steps", "note": "draw, read only with the Figma connector" }
   ],
   "links": [
     { "from": "a", "to": "b", "label": "matched to" },
@@ -79,7 +79,7 @@ You ask it to design, lay out or draw a page, a screen or a flow of pages. It pi
 
 ### Stackless steps — a step that names no stack stays in the skill's own folder
 
-The skill has the steps `draw` and `change-library`. `draw` draws the page in Figma from the published libraries, and `change-library` walks a change of a library file through the connector, with the scripts the skill ships to read a page and to lay out a set. Neither names a language, so no provider holds them. The skill reads them only where the window holds the Figma connector and the work reaches them. A window with no connector never loads them, and the design is complete without them.
+The skill has the step `draw`, which draws the page in Figma from the published libraries. It names no language, so no provider holds it. The skill reads them only where the window holds the Figma connector and the work reaches them. A window with no connector never loads them, and the design is complete without them.
 
 ### Ideate stage — the skill serves the ideate stage
 

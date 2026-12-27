@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/02-components.md",
-        "seen": "9773bd83"
+        "seen": "b1f8f22e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/02-components/",
-        "seen": "5e600db0"
+        "seen": "af3e4ddd"
       }
     ]
   }
@@ -20,7 +20,7 @@
 
 Source of truth: the foundation's Components construct (`docs/02-constructs/02-support/03-surface/02-architecture/02-components.md`) and its capability chapters (`docs/04-capabilities/02-support/03-surface/02-architecture/02-components/`). Components is the seventh of sixteen Surface constructs.
 
-Read this before you place a block on a page, before you propose a new one, or before you draw or build a component on a new stack. **The thing to unlearn: a missing control is never a reason to write one inside a page.** A control built inside a page gets none of the theme, the density, the accessibility or the translation that every listed block has. Propose it to the design system. A core unit is named and grouped here, and only then drawn and built.
+Read this before you place a block on a page, before you propose a new one, or before you draw or build a component on a new stack. **The thing to unlearn: a missing control is never a reason to write one inside a page.** A control built inside a page gets none of the theme, the density, the accessibility or the translation that every listed block has. Propose it to the design system. A Base unit is named and grouped here, and only then drawn and built.
 
 ## Terms
 
@@ -47,7 +47,7 @@ A **block** is any unit a surface is built from — a layout, a container, a wid
 
 ## The groups — 🔮
 
-Sixteen groups, each answering one need of a surface. The list holds the core units: the library draws one page per group, each provider keeps one folder per group, the showcase opens each group of units with an Overview page, and a new core unit joins this list before it is drawn or built anywhere. A stack may provide further units of its own beside them, and this list names none of those.
+Sixteen groups, each answering one need of a surface. The list holds the Base units: the library draws one page per group, each provider keeps one folder per group, the showcase opens each group of units with an Overview page, and a new Base unit joins this list before it is drawn or built anywhere. A stack may provide further units of its own beside them, and this list names none of those.
 
 | Group | Answers | Blocks |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ Sixteen groups, each answering one need of a surface. The list holds the core un
 | Composites | blocks built from components that carry one task end to end and that no other component is built from: a data table, the filters, a comparison, a quote, a feature | `DSDataTable` · `DSDataFilters` · `DSSearchBar` · `DSComparison` · `DSQuote` · `DSFeature` |
 | Feedback | what a surface says while it works, and when it fails | `DSAlert` · `DSSpinner` · `DSToast` · `DSProgress` · `DSProgressCircle` · `DSSkeleton` · `DSEmpty` |
 | Structure | the small blocks that divide, scroll or fold a part of a page | `DSArrange` · `DSBox` · `DSCollapsible` · `DSHScroll` · `DSScrollArea` · `DSSeparator` · `DSTreeView` |
-| Page | the units that work across a page's content: the head of a page that stands in no box, `DSPageHead`; the page setting `DSPageCategory`; and the page frames `DSPageFrame*`, which place a page's parts in slots (`RULE.SUPPORT.SURFACE.613` · MUST · skill:spn-surface/design); `DSPageLevel`, a setting of a box's parts, stands in Structure. | `DSPageHead` · `DSPageCategory` · `DSPageFrameListDetail` · `DSPageFrameGroups` · `DSPageFrameAside` |
+| Page | the units that work across a page's content: the head of a page that stands in no box, `DSPageHead`; the page setting `DSPageCategory`; and the page frames `DSPageFrame*`, which place a page's parts in slots (`RULE.SUPPORT.SURFACE.613` · MUST · skill:spn-surface/design); `DSPageLevel`, a setting of a box's parts, stands in Structure. | `DSPageHead` · `DSPageCategory` · `DSPageFrameGroups` · `DSPageFrameAside` |
 | Charts | the units that draw chart data from any producer: a chart, the small trend line of one column and the box over a point, each from the contract's chart shapes (`RULE.SUPPORT.SURFACE.684` · MUST · skill:spn-surface/design) | `DSChart` · `DSChartSparkline` · `DSChartTooltip` |
 | Analytics | the units that draw a source's answer: a stat, a widget, a section, one block of each kind with its drawers, the seam below which blocks ask for their answers, and a whole page, each from the contract's analytics shapes (`RULE.SUPPORT.SURFACE.678` · MUST · skill:spn-surface/design). They are the Analytics pack's, kept by their layers and shown under `Packs/Analytics`, not under Components, as [the names](05-standards-names.md) state | `DSAnalyticsStat` · `DSAnalyticsWidget` · `DSAnalyticsContainer` · `DSAnalyticsBlocks` · `DSAnalyticsBlock` · `DSAnalyticsBlockStat` · `DSAnalyticsBlockTabs` · `DSAnalyticsBlockCard` · `DSAnalyticsPage` |
 | Content | the units that draw the contract's page body from data: a block and its drawers, the registry of an app's own drawers, the rail beside the text, a page and the doors between pages (`RULE.SUPPORT.SURFACE.685` · MUST · skill:spn-surface/design). They are the Content pack's, kept by their layers and shown under `Packs/Content`, not under Components, as [the names](05-standards-names.md) state | `DSContentBlock` · `DSContentBlock<Kind>` · `DSContentBlocks` · `DSContentRail` · `DSContentPage` · `DSContentDoor` |
@@ -88,27 +88,27 @@ Five units joined the groups with their own rows in the book:
 
 **A prop that takes a vocabulary is marked in the book's rows of props.** Beside the prop, the row names the vocabulary, as `type` (`SPSurfaceTimePickerType`) of `DSTimePicker` or `format` (`SPDateFormatType`) of `DSDatePicker`. The values, and for the design system's own vocabularies the default, are in the tables of `architecture-names.md`. A shared vocabulary of the platform, one named `SP…Type`, is stated in the second of those tables. `variant`, `color` and `size` name no vocabulary in a row, because they take the three shared names and their vocabularies.
 
-## The core units, and a stack's own — 🔮
+## Stack units — Base and stack units — 🔮
 
-The surface has two levels (`RULE.SUPPORT.SURFACE.081` · MUST · skill:spn-surface/design). The word core unit does not mean the layer Core, which holds the tokens: a core unit sits in any layer from components to layouts.
+The surface has two levels (`RULE.SUPPORT.SURFACE.081` · MUST · skill:spn-surface/design). The Base units are shared, and a stack has its own. A Base unit is a unit of the Base package, which holds the component groups, the composites, the card widget, the containers, the layouts and the app: it sits in any layer from components to layouts, and the layer Core, which holds the tokens, is a section of the Base package.
 
 | Level | Holds | Who states it |
 | --- | --- | --- |
-| The core | the units the book names, with their props, their vocabularies and their rules; the task patterns; the app page kinds and their page previews | the book, once, for every stack |
-| A stack's own | further units that help build apps on that stack, most of them put together from core units | the stack, in its own docs |
+| The Base package | the units the book names, with their props, their vocabularies and their rules; the task patterns; the app page kinds and their page previews | the book, once, for every stack |
+| A stack's own | further units that help build apps on that stack, most of them put together from Base units | the stack, in its own docs |
 
-- **A stack's design system MUST build every core unit, and it MAY provide further units of its own that help build apps.** Such a unit is usually put together from core units, for a need that many pages of that stack share.
+- **A stack's design system MUST build every Base unit, and it MAY provide further units of its own that help build apps.** Such a unit is usually put together from Base units, for a need that many pages of that stack share.
 - **The foundation does not drive a stack's own unit, and the book does not name it.** So the list of groups holds none. The stack states it in its own docs, with its props and its rules.
-- **A stack's own unit MUST keep every rule a core unit keeps.** It reads the same tokens, takes the three shared names where it has them, and draws each shared state with its one picture.
-- **A unit that every stack should build joins the core units, in the book first.** A unit that stays with one stack needs no line there.
+- **A stack's own unit MUST keep every rule a Base unit keeps.** It reads the same tokens, takes the three shared names where it has them, and draws each shared state with its one picture.
+- **A unit that every stack should build joins the Base units, in the book first.** A unit that stays with one stack needs no line there.
 
-So an agent that builds a page reads its pattern and its page preview from the book. It then picks the units from the stack's design system, the core units and the stack's own, or from a partner's own code.
+So an agent that builds a page reads its pattern and its page preview from the book. It then picks the units from the stack's design system, the Base units and the stack's own, or from a partner's own code.
 
 ### A new unit weighs every axis the surface offers
 
 The surface already answers most of what a new unit must decide: how dense it is, where on a page it stands, which hue it wears, how strongly it is filled, which way it runs, which device it is drawn for, where its task stands, and how large its words are. A unit designed from the need in front of it alone misses some of these, and each miss shows only when it stands beside one that took it. Most units take only some of the axes: a select runs one way, and a tooltip has no task of its own. What the rule asks is that each axis was weighed, and the answer written down.
 
-- **A new unit MUST name each shared axis of the surface it takes, and give a reason for each it leaves out, and its preview MUST show that table before the unit is approved** (`RULE.SUPPORT.SURFACE.316` · MUST · skill:spn-surface/design). This holds for a core unit, for a stack's own unit and for a unit in a partner's own code. An axis the unit takes uses the shared name and vocabulary, never a prop of its own for the same thing. A reason names what the unit is for, such as *"a value has no place on a page of its own, so it takes the level of the row it stands in"*; *"not needed"* is no reason.
+- **A new unit MUST name each shared axis of the surface it takes, and give a reason for each it leaves out, and its preview MUST show that table before the unit is approved** (`RULE.SUPPORT.SURFACE.316` · MUST · skill:spn-surface/design). This holds for a Base unit, for a stack's own unit and for a unit in a partner's own code. An axis the unit takes uses the shared name and vocabulary, never a prop of its own for the same thing. A reason names what the unit is for, such as *"a value has no place on a page of its own, so it takes the level of the row it stands in"*; *"not needed"* is no reason.
 
   | Axis | The prop or the source | Take it where |
   | --- | --- | --- |
@@ -154,7 +154,7 @@ The table is a guide. A case says where a value fits and who writes it, and a pa
 
 The choice table says which value a page writes. The library and the showcase need a second reading of the same props: where each one stands on the unit's page, and how it is drawn. That reading is the prop's category, written in the library column of its props table (`RULE.SUPPORT.SURFACE.437` · MUST · skill:spn-surface/design), and *The page model* below states it. Every unit of the design system is written this way: the components, the widgets, the containers, the layouts and the app.
 
-Every core unit with a closed prop has its table in this ref, under its unit where the ref gives the unit a section of its own, and otherwise in *The choice tables of the other units* below; `DSCardWidget`'s is in `architecture-widgets.md`.
+Every Base unit with a closed prop has its table in this ref, under its unit where the ref gives the unit a section of its own, and otherwise in *The choice tables of the other units* below; `DSCardWidget`'s is in `architecture-widgets.md`.
 
 ### Their size from the place, a field's check from its DSForm.Field
 
@@ -198,7 +198,7 @@ Two readers draw one unit, the showcase and the library, and they must draw one 
 
 A prop that fits no category is a finding, and the book gains a category that every unit then follows; a single unit never gets a section of its own. A showcase tab that varies a prop the table does not list means the table is missing that prop, and it is added so Figma draws it too. Only the page of a structure primitive with no room of its own, `DSBox` and `DSScrollArea`, writes a class in a set, on the unit or on what it holds, to give the room its page shows, as rule 177 allows a page that shows how a primitive is styled.
 
-**The library MUST draw coverage and never combinations** (`RULE.SUPPORT.SURFACE.435` · MUST · skill:spn-surface/library). Each value of each prop is shown once. Case props that change different parts share a cell, named with each value, and props on the same part stay apart. A boolean that adds an element hides nothing, so it joins any cell that draws its part; two values of enums on the same part stay apart.
+**The library MUST draw coverage and never combinations** (`RULE.SUPPORT.SURFACE.435` · MUST · skill:spn-surface/design). Each value of each prop is shown once. Case props that change different parts share a cell, named with each value, and props on the same part stay apart. A boolean that adds an element hides nothing, so it joins any cell that draws its part; two values of enums on the same part stay apart.
 
 **A unit's usage MUST be one primary use, at the width one cell of its row takes, in light and in dark** (`RULE.SUPPORT.SURFACE.436` · MUST · skill:spn-surface/design). It is taken from the scene the showcase's main story opens with. The usage of a unit at the `PAGE` level stands in a screen frame of 1,440 with its content at its level's width.
 
@@ -219,7 +219,7 @@ A choice that one prop makes stays a subsection of Main, and a sizing never gets
 
 ### The sections of the Main page
 
-**The Main page MUST hold these sections in this order, each in one format** (`RULE.SUPPORT.SURFACE.426` · MUST · skill:spn-surface/library). The subsections stand in the order of the props table, and the values of a prop in the order of their type, the default first, except a yes-or-no prop, which shows yes first.
+**The Main page MUST hold these sections in this order, each in one format** (`RULE.SUPPORT.SURFACE.426` · MUST · skill:spn-surface/design). The subsections stand in the order of the props table, and the values of a prop in the order of their type, the default first, except a yes-or-no prop, which shows yes first.
 
 | Section | Subsections | Format |
 | --- | --- | --- |
@@ -337,11 +337,37 @@ A type page drawn under `types` has its sections and tabs from the book, and the
 - **The artifact pack's footer container, page card widget, pager widget and category pages widget read the contract's own shapes** (`RULE.SUPPORT.SURFACE.707` · MUST · skill:spn-surface/design): `DSArtifactFooterContainer`, `DSArtifactPageCardWidget`, `DSArtifactPagerWidget` and `DSArtifactCategoryPagesWidget`.
 - `DSTable` takes `rowRoom` (`SPSurfaceSizeType`): the room added above and below each body row, in 8 px steps (`XS` 4 to `XL` 20), on top of what its size gives; the sides stay with `size`, and the head keeps its height.
 
+### How a web module declares its units
+
+A web module declares its units the way it declares its pages, so a Surface site never depends on the symbol index.
+
+**A web module declares its units in `<MOD>_WEB_UNITS`, one declaration for each layer, and keeps options under review in a sandbox that never ships** (`RULE.SUPPORT.SURFACE.718` · MUST · skill:spn-surface/design). The sections below say what is declared and where it lives.
+
+- **The declaration.** `<MOD>_WEB_UNITS` holds `SPWebUnit<IHirJobItemProps>` entries. Each has `load`, which is `null` while the unit is designed and not built, `layer`, and `surface`: a `description`, the `record` it takes (its `prop` and `recordType`), its `variants` (the `prop` and the `values`, each with a `form` and a `description`), its `options` and its `cases`. The entries sit in one file for each layer at fixed paths under `entry/ui/surface/`: `pages.ts`, `containers.ts`, `widgets.ts` and `components.ts`, with options written through `optionOf`.
+- **A unit not built yet.** An ideated unit is declared in its module with `load: null`, and the module is scaffolded first. A unit of the design system is planned in the showcase declaration. An idea with no product is a tree in the workstream's preview.
+- **Variants come from the code.** The values are those of the code's enum, such as `HirJobItemVariantType`: OPEN_ROW, OPEN_INLINE, CITE_INLINE and PICK_ROW, and `HirJobFeatureVariantType`: READ_HEAD and OPEN_CELL, in `packages/module-web-hir-ts/src/interface.ts`. The enum's doc comment states the level, "at CONTAINER", "at PAGE", "at WIDGET" or "at CONTENT". There is a case for each variant, in the frame its level names, and the check flags a variant whose comment names no level. The `UNIT` record's `cases` holds only what a person adds. The check names each record unit that takes more than its record and its variant, and a unit that is not a record unit keeps declared `options`.
+- **The sandbox.** `packs/_sandbox/` stands in a web module only and never in the design system: `packages/module-web-hir-ts/src/packs/_sandbox/` holds `surface/` and the layers `ui/pages`, `ui/containers`, `ui/widgets` and `ui/components`. The barrel generator never exports through a folder or a file whose name starts with `_`, the published build leaves it out, and a Surface screen and the showcase import it by its path. A pull request into develop is refused while `_sandbox/` holds anything. Options of the design system live on the workstream's branch in Support as showcase cases, and *decided* means built into the unit, with the comparing case removed.
+
+Each thing has one home:
+
+| What | Where it lives |
+| --- | --- |
+| a site and what it shows | its settings |
+| a language | the site's `spdl.json`, with the base in the design system |
+| what a module shows | `entry/ui/surface/` |
+| how an app wires a module | the module's `setup.tsx` and the app's mounts |
+| records, routes and permissions | the contract |
+| data | the samples dataset |
+| other words | normal pages |
+| options under review | the module's `packs/_sandbox/`, on a branch |
+
 ## The contract every component supports — 🔮
 
 Every realization — the design library's drawing, and each stack's build — gives the same things, whichever block it is: its drawn choices as a property with the choice's own name (`variant`, `color`, `size`); its caller-set states as a property with the state's own name (`disabled`, `loading`); its content as a property named in the book; its behaviour in words, never a description; its permission gate, where the rule that decides stays in words and the denied state is drawn (`permissions`, `enablements`, `authzDenied` name that state); the four shared states it has as the one picture `architecture-names.md` chose; and the size, colour and frame it takes from above as a setting it reads rather than sets anew (`architecture-app.md`).
 
 ## A block drawn from data — 🔮
+
+When the data is a set of options to pick from, the block depends on how many there are: a toggle group for two to four, a select for five or more.
 
 Some blocks are drawn from data: a select from its options, a menu from its nodes, a table from its columns. The **host** takes the data; the **item** is the unit the host draws once for each entry. A field that is drawn (such as `label`, `startIcon`) sits as a property of the item under its own name; the kind of a node sits in one property, `type`; a field that is not drawn (`key`, `data`, `anchor`, `permissions`) and the data shape as a whole stay in the book, in words. **One item serves every host that takes one data shape** — the three menus (dropdown menu, context menu, menubar) take one shape and draw one item; a host whose data differs declares its own item. The same node is drawn differently by where it sits: a group is a section at the top of a menu and a flyout deeper down.
 
@@ -882,7 +908,7 @@ A composite owns its inner wiring and its size. It takes one size, from its own 
 | `DSQuote` | How does a site show a person's or a company's words and who said them, as a testimonial, a story or a review? |
 | `DSFeature` | How does a page make a claim at any level and ask the reader to act, from data alone? |
 
-**Surface's core composites are the data table, the filter bar, the facet group, the comparison, the quote and the feature** (`RULE.SUPPORT.SURFACE.230` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.181` · MUST · skill:spn-surface/design). Every stack builds each of them, and the design library draws each of them. A stack may provide further composites of its own, as the core units above state. The web stack has one, `DSListDetail`, which places a list beside the detail of its chosen row. It is not a core unit (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library), and the book states no rule for it: `architecture-containers.md` states what a person sees on such a page.
+**Surface's Base composites are the data table, the filter bar, the facet group, the comparison, the quote and the feature** (`RULE.SUPPORT.SURFACE.230` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.181` · MUST · skill:spn-surface/design). Every stack builds each of them, and the design library draws each of them. A stack may provide further composites of its own, as the Base units above state. The web stack has one, `DSListDetail`, which places a list beside the detail of its chosen row. It is not a Base unit (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design), and the book states no rule for it: `architecture-containers.md` states what a person sees on such a page.
 
 ### DSDataTable
 
@@ -1328,12 +1354,12 @@ The Page group holds the units that work across a page's content (`RULE.SUPPORT.
 
 ### The page frames
 
-A page frame places a page's parts in slots, folds them by its own width, and draws no box and no navigation. `DSPageFrameListDetail` places a list beside the detail of its chosen row, and `DSListDetail` is its deprecated alias for one major version. `DSPageFrameGroups` places the groups, the list and the detail. `DSPageFrameAside` places a main part beside an aside: small facts about the record, at the end, or the facets of the main part's records, at the start. A page gives each frame its parts and the addresses they go back by; the frame holds no data and does not know which row is chosen.
+A page frame places a page's parts in slots, folds them by its own width, and draws no box and no navigation. `DSPageFrameGroups` places the groups of a page's items, the list and the detail, and with no groups it is the two-column form, the list beside the detail of its chosen row. `DSPageFrameAside` places a main part beside an aside: small facts about the record, at the end, or the facets of the main part's records, at the start. A page gives each frame its parts and the addresses they go back by; the frame holds no data and does not know which row is chosen.
 
-- **A page frame MUST place its parts and give them nothing else** (`RULE.SUPPORT.SURFACE.623` · MUST · skill:spn-surface/design). It gives no padding and no size to what fills a slot. `fullHeight` makes each part as tall as the frame, the layout's content, with a panel in it scrolling its own content and keeping its header and footer in view. `attached` joins panels at a desktop into one surface: they touch, square the corners they touch and draw the line between them once. A slot of cards is never attached, and where one part shows alone `attached` changes nothing. A frame folds by its own width, never by the device alone: it stands its parts side by side only where they fit in the width its layout leaves it, a column and at least 480 px for the main part, and for `DSPageFrameGroups` two columns and 480 px, else the groups fold into the menu above the list. A frame never stands wider than the device allows, so a phone stays one part at a time. A frame then reads the same in a layout with a side bar as in one without, and the page never narrows a column to make room.
+- **A page frame MUST place its parts and give them nothing else** (`RULE.SUPPORT.SURFACE.623` · MUST · skill:spn-surface/design). It gives no padding and no size to what fills a slot. `fullHeight` makes each part as tall as the frame, the layout's content, with a panel in it scrolling its own content and keeping its header and footer in view. `isAttached` joins panels at a desktop into one surface: they touch, square the corners they touch and draw the line between them once. A slot of cards is never attached, and where one part shows alone `isAttached` changes nothing. A frame folds by its own width, never by the device alone: it stands its parts side by side only where they fit in the width its layout leaves it, a column and at least 480 px for the main part, and for `DSPageFrameGroups` with groups two columns and 480 px, else the groups fold into the menu above the list. A frame never stands wider than the device allows, so a phone stays one part at a time. A frame then reads the same in a layout with a side bar as in one without, and the page never narrows a column to make room.
 - **What fills a slot follows the part's job, never its size** (`RULE.SUPPORT.SURFACE.625` · MUST · skill:spn-surface/design), as `architecture-containers.md` states: navigation drawn flat, a container a person works in, widgets for small facts.
 
-| The parts are | `fullHeight` | `attached` |
+| The parts are | `fullHeight` | `isAttached` |
 | --- | --- | --- |
 | panels a person works in side by side, each scrolling its own content: a chat, a mailbox | on | on |
 | panels on a page that scrolls as a whole, such as a record and its parts | off | on where the two read as one view |
@@ -1341,15 +1367,14 @@ A page frame places a page's parts in slots, folds them by its own width, and dr
 
 | Frame | Its slots | Its other props |
 | --- | --- | --- |
-| `DSPageFrameListDetail` | `list`, `detail`, `emptyDetail` | `backAnchor` (required), `backLabel`, `listWidth`, `fullHeight`, `attached` |
-| `DSPageFrameGroups` | `groups`, `list`, `detail`, `emptyDetail` | `groupsLabel`, `groupsAnchor` (required), `groupsBackLabel`, `groupsWidth` (`COMPACT` when unset), `backAnchor` (required), `backLabel`, `listWidth`, `fullHeight`, `attached` |
-| `DSPageFrameAside` | `main`, `aside` | `asideWidth`, `asidePlacement` (`START` · `END`, `END` when unset: `END` after the main part, for a record's facts; `START` before it, at the start and first where the frame folds, for a listing's facets), `fullHeight`, `attached` |
+| `DSPageFrameGroups` | `groups`, `list`, `detail`, `emptyDetail` | `groupsLabel`, `groupsAnchor` (required with groups), `groupsBackLabel`, `groupsColumn` (`IDSPageFrameColumn`, `DS_COLUMN_WIDTH.COMPACT` when unset), `backAnchor` (required), `backLabel`, `listColumn` (`DS_COLUMN_WIDTH.WIDE` when unset), `fullHeight`, `isAttached` |
+| `DSPageFrameAside` | `main`, `aside` | `asideColumn` (`IDSPageFrameAsideColumn`: `width`, `isResizable`, `id` and `placement`, `DS_COLUMN_WIDTH.WIDE` and `END` when unset; `placement` is `START` · `END`, `END` after the main part, for a record's facts; `START` before it, at the start and first where the frame folds, for a listing's facets), `fullHeight`, `isAttached` |
 
-Every width takes `DSListDetailListWidthType`: `WIDE`, 320 px and the default but for the groups, `NARROW`, 256 px, and `COMPACT`, 224 px.
+Every column's `width` takes `DS_COLUMN_WIDTH`: `WIDE`, 320 px and the default but for the groups, `NARROW`, 256 px, and `COMPACT`, 224 px, or null for the room that is left. With `isResizable` a divider on the column's inner edge lets a person drag it or move it by the keys, and with an `id` the width a person chose is remembered for them.
 
 - **A frame never navigates itself, and it reads the chosen row from nothing.** The page reads the address and passes `detail` or not. Below a desktop it shows the detail alone where there is one, else the list alone.
 - **`DSPageFrameGroups` folds its three parts by the room it has** (`RULE.SUPPORT.SURFACE.610` · GUIDE): groups, list and detail where the three fit; the groups as a menu above the list, named by `groupsLabel`, where two fit; one part at a time on a phone, the list going back to the groups by `groupsAnchor`, its words `groupsBackLabel`, and the detail to the list by `backAnchor`, its words `backLabel`. A frame in a narrow place takes the next form down, whatever the screen. The groups are navigation, a `DSNavList` with counts.
-- **`DSPageFrameListDetail` is the two-column form, and a chat is that form with `emptyDetail`** (`RULE.SUPPORT.SURFACE.611` · GUIDE), with `fullHeight` and `attached`, so the conversations and the thread each scroll in one surface.
+- **`DSPageFrameGroups` is the frame of a two- or three-column page, and a chat is its list-and-detail form with `emptyDetail`** (`RULE.SUPPORT.SURFACE.611` · GUIDE), with no `groups`, `fullHeight` and `isAttached`, so the conversations and the thread each scroll in one surface.
 
 #### The choice table of `DSPageFrameGroups`
 
@@ -1868,7 +1893,7 @@ An icon moves only because what holds it is hovered, pressed or open; it never m
 
 ## The choice tables of the other units — 🔮
 
-Every other core unit with a closed prop has its table here, by the group the book puts it in. Each is in the book's own form: the cases with *The page writes* and *Rule* as their last two columns, the limits across a view, and the index by value. `spn-surface unit show <Unit>` prints a unit's table with its props from the snapshot this plugin carries.
+Every other Base unit with a closed prop has its table here, by the group the book puts it in. Each is in the book's own form: the cases with *The page writes* and *Rule* as their last two columns, the limits across a view, and the index by value. `spn-surface unit show <Unit>` prints a unit's table with its props from the snapshot this plugin carries.
 
 ### Actions
 
@@ -3197,7 +3222,7 @@ These are the rules of the units that draw the contract's data, as the book stat
 | `RULE.SUPPORT.SURFACE.652` | a design system takes contract data through one prepare function for each drawn shape, never a mirror type or a prop type that extends a contract type | GUIDE |
 | `RULE.SUPPORT.SURFACE.653` | a field says what a value is and a view says how it is drawn, with a default by type | MUST |
 | `RULE.SUPPORT.SURFACE.654` | an option carries `data`, filled on read and never stored, and an export writes words | MUST |
-| `RULE.SUPPORT.SURFACE.655` | `DSDataFilters` is the one unit for filters, and `DSFilterBar` and `DSFilterFacets` are removed | MUST |
+| `RULE.SUPPORT.SURFACE.655` | `DSDataFilters` is the one unit for filters | MUST |
 | `RULE.SUPPORT.SURFACE.669` | a run of blocks is a `DSArrange`, and the gap is a step of the surface's size scale | GUIDE |
 | `RULE.SUPPORT.SURFACE.670` | another owner's mark is a `DSLogoBadge`, chosen by `type` from one list | GUIDE |
 | `RULE.SUPPORT.SURFACE.671` | a film is a `DSVideo`, given by a file (`src`) or by a provider's `source`, and `alt` is required | GUIDE |
@@ -3218,7 +3243,9 @@ These are the rules of the units that draw the contract's data, as the book stat
 | `RULE.SUPPORT.SURFACE.716` | a feature's items stand as a `GRID` where no picture is beside them, and by whether they open something: an item with an `anchor` is a door, boxed and raised, with a `MARK` and an arrow at its end, and one with none is a plain point, unboxed, with a bare `ICON` and no arrow, a door's facts coming after its description | MUST |
 | `RULE.SUPPORT.SURFACE.690` | `DSItemCard` and `DSFeatureCard` pad nothing and set `isFramed`, so the framed unit's words take the padding of the card's own size at every level; only the card units write `isFramed` | MUST |
 | `RULE.SUPPORT.SURFACE.691` | the level says who frames a record: the section or container at `PAGE` and `CONTAINER`, the card unit at `WIDGET`, the host's row below, and padding comes only from a frame or a row | MUST |
-| `RULE.SUPPORT.SURFACE.692` | a record's controls belong to the host that holds it, and the core units never draw them | MUST |
+| `RULE.SUPPORT.SURFACE.717` | the head of a group, in a form, a card, a popover or a builder, is a `DSItem` at `GROUP`, its title and the line on what the group holds as its description |
+| `RULE.SUPPORT.SURFACE.718` | a web module declares its units in `<MOD>_WEB_UNITS` by layer at fixed paths, takes variants from the code's enum with the level in its comment, and keeps options under review in a `packs/_sandbox/` that is never exported, never published and never merged |
+| `RULE.SUPPORT.SURFACE.692` | a record's controls belong to the host that holds it, and the Base units never draw them | MUST |
 | `RULE.SUPPORT.SURFACE.694` | the density of the area decides Item or Feature, never the kind of app, and a record with actions or items is a Feature | GUIDE |
 | `RULE.SUPPORT.SURFACE.695` | the theme's card look says card or flat for every record at `WIDGET`, once for the app | MUST |
 | `RULE.SUPPORT.SURFACE.696` | a record type's `<State>Item` and `<State>Feature` take the record and a variant named `<JOB>_<FORM>`, a `_<USE>` suffix only for a journey, and the page writes no look | MUST |
@@ -3229,6 +3256,10 @@ These are the rules of the units that draw the contract's data, as the book stat
 A page composes these blocks, and never restyles a copy of one. A control that is missing is proposed to the design system. One that every stack should build is named and grouped here first. One that helps a single stack may be that stack's own unit. **A block takes data and props, and a class on one is a missing prop or a place's room** (`RULE.SUPPORT.SURFACE.177` · GUIDE). Where a block has a prop for what a class would say, such as the tone and the weight of a text, the colour of a card, or where a table cell holds its content, the page gives the prop. Where the class is the room the block stands in, the parent gives it: a row, a grid or a part, or a plain element with the width around the block. Where no prop exists and three or more calls need it, the block gains the prop, and that the design system builds. A list or an item is not given a `flex` and a gap to lay a row of things: a plain row holds blocks, and an item holds its content in its own slots. A class stays on a block only on a page that shows how a primitive is styled, and in the showcase's own chrome. What a page writes here is advice. The reason is that a class on a block is copied by the next page, and the theme and the density never reach it.
 
 An overlay a block opens — a popover, a tooltip, a dropdown menu — is a private part of that block, shown by a switch such as `open`, and never a block a designer places on its own.
+
+## The packages that hold units of this layer
+
+Components are held by all five packages: Base (the component groups), Data (the forms and builders of a record), Analytics (the figure, the seam and the blocks), Content (the block, its drawers, the rail and the door) and Artifacts (Shared, and the components of each site type's pack). `packages.md` lists them.
 
 ## Boundary
 
@@ -3244,14 +3275,14 @@ This ref states which components exist, in which group, and what every one must 
 | `RULE.SUPPORT.SURFACE.065` | a badge always shows its word; that its colour says a state and not a kind, but for a colour a person chose for their own label, `CUSTOM`, is advice |
 | `RULE.SUPPORT.SURFACE.066` | a value of an enum is shown by its name, and the order its icon is chosen in |
 | `RULE.SUPPORT.SURFACE.067` | an icon inside an action keeps its square, and what a filled and an empty mark say |
-| `RULE.SUPPORT.SURFACE.081` | the foundation defines the core units, and a stack may provide further units of its own |
+| `RULE.SUPPORT.SURFACE.081` | the foundation defines the Base units, and a stack may provide further units of its own |
 | `RULE.SUPPORT.SURFACE.085` | a mark supports the shapes round, rounded and square, and is round by default |
 | `RULE.SUPPORT.SURFACE.086` | the line of facts is a part of its own on the item line, after the title and the description |
 | `RULE.SUPPORT.SURFACE.059` | what stands at the end of a line is data, a badge, a count, a status or the arrow, never an action, and when a line shows its arrow |
 | `RULE.SUPPORT.SURFACE.087` | the arrow of a line that leads somewhere may stand after its actions. It is a MAY |
 | `RULE.SUPPORT.SURFACE.088` | the dialog that asks a person to confirm an act is named `DSConfirmDialog` |
-| `RULE.SUPPORT.SURFACE.089` | `DSToolbar`, `DSTagGroup`, `DSCalendar`, `DSColorPicker` and `DSProgressCircle` are core units |
-| `RULE.SUPPORT.SURFACE.090` | `DSColorView`, `DSMark` and `DSConfirmPopover` are core units |
+| `RULE.SUPPORT.SURFACE.089` | `DSToolbar`, `DSTagGroup`, `DSCalendar`, `DSColorPicker` and `DSProgressCircle` are Base units |
+| `RULE.SUPPORT.SURFACE.090` | `DSColorView`, `DSMark` and `DSConfirmPopover` are Base units |
 | `RULE.SUPPORT.SURFACE.094` | the page level of an item line alone decides the type of its text, the size of a badge among its facts, and its picture, read from a fixed table |
 | `RULE.SUPPORT.SURFACE.096` | the four forms a fact of an item line is given in, and a fact may carry its label before it |
 | `RULE.SUPPORT.SURFACE.097` | `DSList` takes `hoverable`, and `selected` is the row's and not the item line's |
@@ -3312,7 +3343,7 @@ This ref states which components exist, in which group, and what every one must 
 | `RULE.SUPPORT.SURFACE.228` | superseded: a vertical item line spaces its description and its facts by its level; the words are now set alike in either orientation (`RULE.SUPPORT.SURFACE.272` · MUST · skill:spn-surface/design) |
 | `RULE.SUPPORT.SURFACE.224` | `DSTabs` at the level `PAGE` draw `PILL` where no `type` is named, grouped on its track and not raised; `LINE` stays at `CONTAINER` and `WIDGET` and `SWITCH` at the other levels |
 | `RULE.SUPPORT.SURFACE.187` | a default mark draws its icon muted and a ringed mark its ring in the icon's colour, and a `PAGE` item's description is `CONTENT_LG`, 16px |
-| `RULE.SUPPORT.SURFACE.230` | a block built from components for one task is a component of the group Composites; the data table, the filter bar, the facet group, the comparison, the quote and the feature are core composites, and the unit for a list beside its detail is not a core unit |
+| `RULE.SUPPORT.SURFACE.230` | a block built from components for one task is a component of the group Composites; the data table, the filter bar, the facet group, the comparison, the quote and the feature are Base composites, and the unit for a list beside its detail is not a Base unit |
 | `RULE.SUPPORT.SURFACE.233` | a feature is sized by its level alone, placed by its type, and draws the default of its level for a type the level does not allow |
 | `RULE.SUPPORT.SURFACE.234` | a feature's actions are data and take their size from its level, with at most one solid primary |
 | `RULE.SUPPORT.SURFACE.235` | a feature draws its items as item lines at a level it gives them by its own, the gap between two items following its level, the feature and each item taking the heading element of their level, the statistics keeping their sizes one level below the feature's, and the feature giving the items' orientation |
@@ -3362,7 +3393,7 @@ This ref states which components exist, in which group, and what every one must 
 | `RULE.SUPPORT.SURFACE.432` | a unit's states are listed in its samples block, each with how it is made, only the unit's own, and the showcase and the library draw exactly that list |
 | `RULE.SUPPORT.SURFACE.433` | every value a unit accepts is shown once, a prop with kinds or parts included, each kind of variation in its one place, the index by value the check, and no example a unit shows today dropped when it moves to the page model |
 | `RULE.SUPPORT.SURFACE.278` | the picture of a vertical item line takes one box per level, the box of a title with a description |
-| `RULE.SUPPORT.SURFACE.181` | the comparison is a core composite that compares subjects across the same settings, draws every value through the data field view, marks a differing value and keeps the label column pinned |
+| `RULE.SUPPORT.SURFACE.181` | the comparison is a Base composite that compares subjects across the same settings, draws every value through the data field view, marks a differing value and keeps the label column pinned |
 | `RULE.SUPPORT.SURFACE.299` | a control's value is the type of the attribute it edits, so a form casts nothing |
 | `RULE.SUPPORT.SURFACE.303` | an icon takes `tone` as a text does, and `tone` wins over `color` |
 | `RULE.SUPPORT.SURFACE.304` | a bare icon of an item line with no `color` and no `tone` draws in the muted tone |
@@ -3415,7 +3446,7 @@ This ref states which components exist, in which group, and what every one must 
 | `RULE.SUPPORT.SURFACE.608` | on a phone a record with more than four facts a person still needs keeps them as label and value pairs under its lead |
 | `RULE.SUPPORT.SURFACE.609` | a person's column set is kept with the saved view |
 | `RULE.SUPPORT.SURFACE.610` | `DSPageFrameGroups` folds its three parts by the room it has: groups, list and detail where the three fit, the groups as a menu above the list where two fit, one part at a time on a phone |
-| `RULE.SUPPORT.SURFACE.611` | `DSPageFrameListDetail` is the two-column form, and a chat is that form with `emptyDetail` |
+| `RULE.SUPPORT.SURFACE.611` | `DSPageFrameGroups` is the frame of a two- or three-column page, and a chat is its list-and-detail form with `emptyDetail` |
 | `RULE.SUPPORT.SURFACE.614` | only the lead cell of a row takes two lines, and every other cell one |
 | `RULE.SUPPORT.SURFACE.615` | a listing shows a picture only where it tells one record from another, an avatar, a logo, a mark or an image, in the place its layout gives it |
 | `RULE.SUPPORT.SURFACE.616` | a media field is named by its role, a person's avatar, a square logo, a wordmark or a cover, and a page fills a slot by that role |

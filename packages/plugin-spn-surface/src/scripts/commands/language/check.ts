@@ -10,10 +10,10 @@
 // contract where no installed module holds it. It notes when the repository's Support is newer than the one this plugin bundles,
 // and the design system spnutils draws the samples with. It changes nothing. The theme check of an app stays spnutils'.
 import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { readCarriedCatalogue, root as surfaceRoot, specsRoot } from "../catalogue/show.ts";
-import { bookFrom, checkData, checkTypesAgainstStates, findLanguage, iconsFrom, loadData, parentName } from "./_folder.ts";
+import { bookFrom, checkData, checkTypesAgainstStates, findLanguage, iconsFrom, linkedFile, loadData, parentOf, checkFlows } from "./_folder.ts";
 import { checkDatasets } from "./_datasets.ts";
 import { runTables } from "./_tables.ts";
 import { installedNodes, resolveLanguage } from "./resolve.ts";
@@ -38,11 +38,13 @@ export async function run(args: string[]): Promise<number> {
   const nodes = installedNodes(book ?? process.cwd());
   const spec = JSON.parse(readFileSync(found.spec, "utf8")) as Record<string, unknown>;
   const chain = [found.name];
-  for (let parent = parentName(spec.extends), guard = 0; parent && guard < 8; guard++) {
-    const step = resolveLanguage(parent, book, nodes);
-    if (!step.found) { problems.push(`${found.name} extends ${parent}, which resolves nowhere: ${step.steps.join("; ")}`); break; }
-    chain.push(parent);
-    parent = parentName((JSON.parse(readFileSync(join(step.found, "spdl.json"), "utf8")) as Record<string, unknown>).extends);
+  for (let parent = parentOf(spec.extends), guard = 0; parent && guard < 8; guard++) {
+    // A link to a file in the workspace is that file; a bare name, and a link that points nowhere here, resolve by name.
+    const linked = parent.name === "base" ? null : linkedFile(parent.link, book);
+    const step = linked ? { found: dirname(linked), steps: [`read ${linked}`] } : resolveLanguage(parent.name, book, nodes);
+    if (!step.found) { problems.push(`${found.name} extends ${parent.link ?? parent.name}, which resolves nowhere: ${step.steps.join("; ")}`); break; }
+    chain.push(parent.name);
+    parent = parentOf((JSON.parse(readFileSync(join(step.found, "spdl.json"), "utf8")) as Record<string, unknown>).extends);
   }
   if (spec.name !== found.name) problems.push(`spdl.json names the language "${String(spec.name)}", and its folder is ${found.name}`);
   // RULE.SUPPORT.SURFACE.642: a category holds seven parts and no Theme part; a colour, a mode, a size or a radius is the app's own theme.
@@ -52,6 +54,9 @@ export async function run(args: string[]): Promise<number> {
   }
   if (found.name !== "base" && chain[chain.length - 1] !== "base") problems.push(`${found.name}'s chain ends in ${chain[chain.length - 1]}, and every product language extends base`);
 
+  // The flows: each step names a page the catalogue holds.
+  problems.push(...checkFlows(spec, catalogue));
+
   // Each file against its contract state.
   // The validators are the contract's, bundled at build; loaded here so the construct-tables check needs none of them.
   const { readContractProblems } = await import("./_contract.ts");
@@ -60,8 +65,10 @@ export async function run(args: string[]): Promise<number> {
   // The data, the samples and the tenancy.
   const { data, problems: reading } = loadData(found.folder);
   problems.push(...reading);
-  if (!reading.length) problems.push(...checkData(data, spec, catalogue, iconsFrom(words.value("icons") ?? join(surfaceRoot(), "icons.json"))));
-  problems.push(...checkTypesAgainstStates(data, nodes));
+  // A folder in the dataset's own form (`dataset.json`) was read for that form's shape above; the records are `spnutils data dataset check`'s.
+  const datasetForm = existsSync(join(found.folder, "dataset.json"));
+  if (!datasetForm && !reading.length) problems.push(...checkData(data, spec, catalogue, iconsFrom(words.value("icons") ?? join(surfaceRoot(), "icons.json"))));
+  if (!datasetForm) problems.push(...checkTypesAgainstStates(data, nodes));
   // The datasets of the repository, in the fixed form, are `spnutils data dataset check`'s to read (RULE.SUPPORT.SURFACE.629).
   const datasets = checkDatasets(book);
   for (const note of datasets.notes) console.log(note);

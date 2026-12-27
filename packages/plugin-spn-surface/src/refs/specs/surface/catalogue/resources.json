@@ -3424,7 +3424,7 @@
             "part": null,
             "role": "feature",
             "props": {
-              "value": "none: the content's own blocks (DSText, DSCodeBlockView, DSTable, DSAlert) in the column"
+              "value": "none: the content's own blocks (DSText, DSCodeView, DSTable, DSAlert) in the column"
             }
           }
         ],
@@ -5609,7 +5609,7 @@
             "props": {}
           },
           {
-            "unit": "DSSurface raised",
+            "unit": "DSBox raised",
             "part": null,
             "role": "surface",
             "props": {}
@@ -5686,7 +5686,7 @@
             "props": {}
           },
           {
-            "unit": "DSSurface raised",
+            "unit": "DSBox raised",
             "part": null,
             "role": "surface",
             "props": {}
@@ -6345,7 +6345,7 @@
         },
         "units": [
           {
-            "unit": "DSCodeBlockView",
+            "unit": "DSCodeView",
             "part": "COMPONENT",
             "role": "carrier",
             "props": {}

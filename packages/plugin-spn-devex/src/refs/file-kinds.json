@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "95827370"
+    "commit": "5426ae89"
   },
   "kinds": [
     {
@@ -440,7 +440,7 @@
         "text": ", or `<subject>-approach.html` once closed."
       },
       "header": "HTML on the shared stylesheet; a masthead of title, summary and description; the sections Why, What, Plan, How, Open, Deferred in that order.",
-      "template": "`templates/workstream/approach-template.html`",
+      "template": "none: an old-shape page is written by hand, in the shape of an earlier approach page of the same workstream",
       "rules": [],
       "checks": "doc check, no-history, page-title, questions",
       "family": "hand-written",
@@ -463,7 +463,7 @@
         "text": "; older arcs keep `preview.html`."
       },
       "header": "HTML on the shared stylesheet; the sections Overview, Today, Proposed and Where it lands; a placeholder is a fault.",
-      "template": "`templates/workstream/arc-template.html`",
+      "template": "none: an old-shape page is written by hand, in the shape of an earlier arc page of the same workstream",
       "rules": [],
       "checks": "doc check, where-tree, workstream-state",
       "family": "hand-written",
@@ -640,7 +640,7 @@
         "pattern": "sprepo.json",
         "text": "fixed names `sprepo.json`, `spkind.json` and `spsurface.json`."
       },
-      "header": "JSON. A repository declares its world as a value, one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA or CLAUDE_MARKETPLACE; a world with nothing to claim writes its config empty. A node's `spkind.json` is `{ \"kind\": …, \"config\": … }`: a module kind carries its mnemonic, an app kind its app code, and every kind that adds nothing has `config` null, never an empty object. It declares nothing derivable: not the runtime, the folder, the publish shape or the stack. Name and folder are checked against it, never used to infer it. A package reference uses one grammar.",
+      "header": "JSON. A repository declares its world as a value, one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA, CLAUDE_MARKETPLACE or GENERAL; a world with nothing to claim writes its config empty. A node's `spkind.json` is `{ \"kind\": …, \"config\": … }`: a module kind carries its mnemonic, an app kind its app code, and every kind that adds nothing has `config` null, never an empty object. It declares nothing derivable: not the runtime, the folder, the publish shape or the stack. Name and folder are checked against it, never used to infer it. A package reference uses one grammar.",
       "template": "",
       "rules": [
         "RULE.DEVEX.WORKSPACE.464",
@@ -736,7 +736,7 @@
       "paths": [
         "**/docs/05-guides/**/*.md"
       ],
-      "lives": "A repository's test-and-verify and move guides in `docs/05-guides/`; a guide task for a guides site is a `GUIDE_TASK` record of the guides dataset, its text in the record's body file. A guide page in `docs/artifacts/public/guides/` is produced from the guide and never edited.",
+      "lives": "A repository's test-and-verify and move guides in `docs/05-guides/`; a guide task for a guides site is a `GUIDE_TASK` record of the guides dataset, its text in the record's body file. A guide page of a guides site is drawn from the guide at build and never edited.",
       "name": {
         "pattern": "^[a-z0-9-]+\\.md$",
         "text": "named for the task, as the task (`test-and-verify`)."

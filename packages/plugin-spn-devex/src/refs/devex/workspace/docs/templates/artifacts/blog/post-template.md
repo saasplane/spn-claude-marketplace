@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/blog/post-template.md",
         "section": null,
-        "seen": "7f2693ee"
+        "seen": "9970981f"
       }
     ]
   },
@@ -66,7 +66,7 @@
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "POST", … } -->`. The site's page unit draws them: the category (the
+<!-- Keys of the head, `<!-- spn:doc { "type": "POST", … } -->`. The site's page unit draws them: the category (the
      folder the file sits in), the title, the subtitle, the author and the date, and the tags; the feed lists
      the description. Never write any of them as a block. -->
 

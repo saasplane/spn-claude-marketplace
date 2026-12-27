@@ -5,7 +5,7 @@
   "title": "Open a pull request and merge it",
   "stage": "deliver",
   "owner": "spn-devex",
-  "version": 1,
+  "version": 5,
   "triggers": [
     "a pushed branch needs a pull request",
     "a green pull request is ready to merge"
@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "name-both",
-      "do": "Open the pull request with the repository and the head branch named, never the working folder's guess",
+      "do": "Open the pull request for each repository of the release with the repository and the head branch named, never the working folder's guess; it is listed on the release's pullRequests",
       "command": "gh pr create -R <repo> --head <branch>",
       "rule": "RULE.DEVEX.WORKSPACE.616"
     },
@@ -22,6 +22,18 @@
       "do": "Compare the pull request's files with the tested commit before it merges",
       "command": "spnutils repo promote",
       "rule": "RULE.DEVEX.WORKSPACE.617"
+    },
+    {
+      "id": "check-dependency",
+      "do": "Check that every pull request this one depends on lands first",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.759"
+    },
+    {
+      "id": "review",
+      "do": "Run the change reviewer on the batch; ready needs the review report and a passing proof",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.206"
     },
     {
       "id": "merge",
@@ -55,7 +67,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/pr-and-merge.md",
         "section": null,
-        "seen": "038cab60"
+        "seen": "774a70e1"
       }
     ]
   }
@@ -64,9 +76,9 @@
 
 # Open a pull request and merge it
 
-`Runbook: deliver · spn-devex · v1`
+`Runbook: deliver · spn-devex · v5`
 
-A pull request carries exactly the commit that was tested, into the branch the ladder names, and is merged once.
+A pull request carries exactly the commit that was tested, into the branch the ladder names, and is merged once. These are the ship steps of a release: one pull request for each repository, compared, merged when green, then swept and marked as a milestone.
 
 ## Trigger
 
@@ -74,11 +86,15 @@ A branch is pushed and its change should reach `develop`, or a promotion should 
 
 ## Steps
 
-1. Name the repository and the head branch on `gh pr create`: `-R <repo> --head <branch>`. Without them the command takes the working folder's current branch.
+1. Name the repository and the head branch on `gh pr create`: `-R <repo> --head <branch>`, one pull request for each repository the release carries, each listed on the release's `pullRequests`. Without the names the command takes the working folder's current branch.
 2. Read the files the pull request changes and compare them with the tested commit. `spnutils repo promote <to>` opens one pull request, merges by merge commit, and says whether the files equal the tested commit; stop on a mismatch.
-3. Merge when the checks are green, then remove the worktree set once the branch is on origin.
-4. Log the [milestone](milestone.md).
-5. A pull request and a merge are outside changes: the developer's approval comes first, both go on the ledger from the command's own success line, and a claim of merged is checked against it.
+3. Check that every pull request this one depends on lands first.
+4. Run the change reviewer on the batch before the merge; ready needs the review report and a passing proof.
+5. Merge when the checks are green, then remove the worktree set once the branch is on origin.
+6. Log the [milestone](milestone.md).
+7. A pull request and a merge are outside changes: the developer's approval comes first, both go on the ledger from the command's own success line, and a claim of merged is checked against it.
+
+**A workstream of the old shape** opens its pull requests from the go's plan in place of the release's `pullRequests`.
 
 ## Done when
 

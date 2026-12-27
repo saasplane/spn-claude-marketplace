@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/03-widgets.md",
-        "seen": "b5e22ea4"
+        "seen": "38d75811"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/03-widgets/",
-        "seen": "f67ddea9"
+        "seen": "651b498c"
       }
     ]
   }
@@ -102,9 +102,13 @@ A card widget is chosen the way a card is, by what it holds: a head, and a body 
 - **A section of figures runs alone or in a page of blocks too, and it is the same section in both** (`RULE.SUPPORT.SURFACE.689` · MUST · skill:spn-surface/design). `DSAnalyticsContainer` is a panel with its head, its actions and its own filters over what it holds, and it holds its own level of the filter chain. In a page of the contract it is the CONTAINER block, drawn by `DSAnalyticsBlockContainer`. A section is a part of the page and a widget is a card: a widget holds no widget, and a section holds widgets.
 - **A card holds tabs on one line with its filters** (`RULE.SUPPORT.SURFACE.690` · MUST · skill:spn-surface/design). Where a widget's one block is a tabs block, the widget draws a row under its head: the tabs at its start, as a switch, and the widget's own filters at its end, never on two rows. On a phone the row wraps, the tabs first.
 
+## The packages that hold units of this layer
+
+Widgets are held by three packages: Base (`DSCardWidget`), Analytics (`DSAnalyticsWidget`) and Artifacts (the widgets built on `DSCardWidget`, in Shared and in the packs). `packages.md` lists them.
+
 ## Boundary
 
-This ref states what makes a unit a widget, and what `DSCardWidget` is built from. It stops at the edge of the widget. It does not state what a component is, or what any one of the components a widget is built from does — those are in `architecture-components.md`. It does not state how a page shows a list beside the detail of its chosen row. That is the app page kind `RECORD_HOME` with its `GROUPS` case, one of the Pages of DASHBOARD in the Surface Catalogue, and `architecture-containers.md` states what a person sees on such a page. No core unit is built for it; the web stack has page frames of its own, `DSPageFrameListDetail` and `DSPageFrameGroups`, which `architecture-components.md` states. A card widget is what stands in the aside of `DSPageFrameAside`, and it marks its record with `unread` and `accentColor`, as every record box does (`RULE.SUPPORT.SURFACE.620` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.621` · GUIDE). It does not state what fills a part of a container, or what a widget does in a `flush` part — that is `architecture-containers.md`. It does not state where a widget's size comes from when none is set — that is `architecture-app.md`. It does not state what a data table, a filter bar, a comparison or a feature is; each is a composite of `architecture-components.md`. It does not state how `DSCardWidget` is drawn in the library or built by a stack — those are `delivery-library.md` and `providers.md`.
+This ref states what makes a unit a widget, and what `DSCardWidget` is built from. It stops at the edge of the widget. It does not state what a component is, or what any one of the components a widget is built from does — those are in `architecture-components.md`. It does not state how a page shows a list beside the detail of its chosen row. That is the app page kind `RECORD_HOME` with its `GROUPS` case, one of the Pages of DASHBOARD in the Surface Catalogue, and `architecture-containers.md` states what a person sees on such a page. No core unit is built for it; the web stack has page frames of its own, `DSPageFrameGroups`, with and without groups, and `DSPageFrameAside`, which `architecture-components.md` states. A card widget is what stands in the aside of `DSPageFrameAside`, and it marks its record with `unread` and `accentColor`, as every record box does (`RULE.SUPPORT.SURFACE.620` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.621` · GUIDE). It does not state what fills a part of a container, or what a widget does in a `flush` part — that is `architecture-containers.md`. It does not state where a widget's size comes from when none is set — that is `architecture-app.md`. It does not state what a data table, a filter bar, a comparison or a feature is; each is a composite of `architecture-components.md`. It does not state how `DSCardWidget` is drawn in the library or built by a stack — those are `delivery-library.md` and `providers.md`.
 
 ## Binds
 

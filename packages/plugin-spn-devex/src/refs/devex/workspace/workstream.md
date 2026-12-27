@@ -11,15 +11,15 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "The reply while work runs shows what needs you, then what moved",
-        "seen": "39f8910c"
+        "seen": "92cd5638"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "fdba0914"
+        "seen": "1f926cb1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "45b945c4"
+        "seen": "9cd6c02d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -29,32 +29,32 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "A row says where, what work, and how",
-        "seen": "0a1a369e"
+        "seen": "52b1dc7a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Closing a workstream is a check; closing a window is nothing",
-        "seen": "5aae33ed"
+        "seen": "ebd14b35"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "An order is one delegated execution, and every order follows the same rules",
-        "seen": "85c801c8"
+        "seen": "88c77a16"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "An arc carries its specification, or names the note that holds it",
-        "seen": "f8f718a3"
+        "seen": "afd5e73c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Placing something new",
-        "seen": "ad9da47c"
+        "seen": "b1ea763e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "A prompt while an arc runs",
-        "seen": "25adff56"
+        "seen": "3bbdd275"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -63,7 +63,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "05645ab4"
+        "seen": "a3c551a3"
       }
     ]
   }
@@ -361,7 +361,7 @@ The map is workspace state and never a rule. It is rebuilt from these files on e
 
 ### Design beside the code
 
-**A page's or a unit's look is decided on the arc's preview before the go, and the Figma library is drawn from the book beside the code passes, never from the built code after them** (`RULE.DEVEX.WORKSPACE.512` · MUST · skill:spn-surface/library).
+**A page's or a unit's look is decided on the arc's preview before the go, and the Figma library is drawn from the book beside the code passes, never from the built code after them** (`RULE.DEVEX.WORKSPACE.512` · MUST · skill:spn-surface/design).
 
 | Design work | Where it runs |
 | --- | --- |
@@ -471,7 +471,7 @@ ancestor, the stylesheet and selector of each rule that sets a property, and the
 order that asks for a screenshot cites the developer's ask in a line containing *the developer asked to
 see*, or in a quoted ask with its time; a hook refuses an order that asks for one and cites none.
 
-**A long check runs on a static build, and hot reload serves only the change being made** (`RULE.DEVEX.WORKSPACE.753` · MUST · short). While a change is being made, its page is checked on the hot-reload
+**A long check runs on a static build, and hot reload serves only the change being made** (`RULE.DEVEX.WORKSPACE.753` · MUST · skill:spn-devex/execute). While a change is being made, its page is checked on the hot-reload
 server, one change at a time. A pass that walks many pages, widths or sites, and every order that checks pages
 in a browser, runs on a static build of the commit it proves: hot reload compiles each page as it is opened, so a
 long walk on it is slow, and what it serves is not what ships.
@@ -1213,6 +1213,8 @@ with what the run does not lock: the repository's docs, another repository, the 
 preparation of the next run. End the turn while it goes only where none of these is left, and say so in
 one line that opens `Nothing unlocked is left:` with the reason. The Stop hook sends back a reply that
 ends waiting on a run and says neither.
+
+**While a go runs, a heartbeat every 20 minutes keeps it moving** (part of `RULE.DEVEX.WORKSPACE.499`). Each beat reads the plan and the newest output of every running run, stops a run that repeats the same failure and fixes its cause, and gives one short line on what landed. A turn never ends on a hold while unlocked work is open; where none is left, the reply opens `Nothing unlocked is left:` with the reason. Unlocked work is the repository's docs, another repository, the work's notes and the preparation of the next run. One heavy run goes at a time, a step that needs the developer is named while the rest finishes, and a journey run stops at the tenth failed case.
 
 **Where a change must be seen to be judged, show one real before-and-after on the arc's preview and
 wait for a yes before any order goes out — MUST.** Take one real piece of the code the orders will

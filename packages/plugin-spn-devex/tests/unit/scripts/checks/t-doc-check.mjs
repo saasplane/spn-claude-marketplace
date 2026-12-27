@@ -1161,6 +1161,13 @@ console.log("\n=== doc-check — every page from a template, a shown command, an
   const catalog = docCheck.checkDoc({ tool_input: { file_path: seat, content: table } });
   say("[MKT.HOOKS.532] red: the hook, on a written seat file, names a table that reads as a catalog", typeof catalog?.note === "string" && catalog.note.includes("reads as a catalog"), JSON.stringify(catalog));
   say("[MKT.HOOKS.532] every hint the hook adds stays advisory: the note is no refusal", written?.deny === undefined && catalog?.deny === undefined);
+  // The spelling check runs when a seat file is written, and names the spelling to write instead (RULE.DEVEX.WORKSPACE.627).
+  for (const [retired, replacement] of [["catalog", ":::items"], ["next", "view=pager"], ["table", "pipe table"], ["stats", "view=facts"]]) {
+    const hit = docCheck.checkDoc({ tool_input: { file_path: seat, content: `# Thing\n\n\`\`\`${retired}\nA | b\n\`\`\`\n` } });
+    say(`[RULE.DEVEX.WORKSPACE.627] red: the hook, on a written seat file, names the retired \`${retired}\` fence and what to write`, typeof hit?.note === "string" && hit.note.includes(`\`${retired}\` fence is a retired spelling`) && hit.note.includes(replacement), JSON.stringify(hit));
+  }
+  const mermaidWritten = docCheck.checkDoc({ tool_input: { file_path: seat, content: "# Thing\n\n```mermaid\ngraph TD\n  A --> B\n```\n" } });
+  say("[RULE.DEVEX.WORKSPACE.628] red: the hook, on a written seat file, names a mermaid fence and `dg`", typeof mermaidWritten?.note === "string" && mermaidWritten.note.includes("mermaid") && mermaidWritten.note.includes("`dg`"), JSON.stringify(mermaidWritten));
 }
 
 {

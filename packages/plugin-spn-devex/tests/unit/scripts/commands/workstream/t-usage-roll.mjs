@@ -1,10 +1,10 @@
 // `commands/workstream/usage.ts` — this machine's usage rolled up into the devex repository's day rows: a workstream's under
-// `workstreams/<folder>/usage.json`, the lines of no workstream under `usage/<person>.json`; the person is the Git user, mapped by the people data,
+// `workstreams/<folder>/usage.json`, the lines of no workstream under `usage/<person>.json`; the person is the Git user, mapped by the workspace dataset's `PERSON` records,
 // and `usage.recordPerson: false` writes `person: null` and `usage/workspace.json`. The local log holds no person.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { cli, dataWorkspace } from "../../../../helpers/workstream-fixture.mjs";
+import { cli, dataWorkspace, writeCatalogue } from "../../../../helpers/workstream-fixture.mjs";
 import { personForEmail, currentPerson } from "../../../../../src/scripts/lib/person.ts";
 
 let total = 0, failed = 0;
@@ -20,9 +20,9 @@ const turn = (id, at, extra) => JSON.stringify({ v: 1, mtype: "TURN", id, at, ms
   part: null, skill: null, stage: "BUILD", work: null, retryOf: null, model: "claude-opus-5-5", tokens: { in: 10, out: 5, cacheRead: 100000, cacheWrite: 7 }, ...extra });
 
 const { root, ws } = await dataWorkspace("usage-roll");
-mkdirSync(join(root, "spn-ws", "data", "company"), { recursive: true });
-writeFileSync(join(root, "spn-ws", "sprepo.json"), JSON.stringify({ type: "WORKSPACE" }));
-writeFileSync(join(root, "spn-ws", "data", "company", "people.data.json"), JSON.stringify({ people: [{ login: "asha", name: "Asha", email: "Asha.R@example.com" }] }));
+// THE PEOPLE ARE `PERSON` RECORDS of the workspace's dataset, which the reader gets through Support's file provider; the record holds a login and a name, no email.
+const dataset = writeCatalogue(root, [], { org: "usageroll" });
+writeFileSync(join(dataset, "records", "person.json"), JSON.stringify([{ id: "asha", isActive: true, login: "asha", name: "Asha" }, { id: "gone", isActive: false, login: "Gone-Ben", name: "Gone" }], null, 2));
 mkdirSync(join(root, "spn-devex"), { recursive: true });
 writeFileSync(join(root, "spn-devex", "sprepo.json"), JSON.stringify({ type: "DEVEX" }));
 mkdirSync(join(root, ".spndevex", ".debug", "telemetry"), { recursive: true });
@@ -31,14 +31,16 @@ writeFileSync(join(root, ".spndevex", ".debug", "telemetry", "usage.jsonl"), [
 ].join("\n") + "\n");
 const rows = join(root, "spn-devex", "workstreams", "031-probe", "usage.json");
 
-console.log("=== the person is the Git user, mapped by the people data");
-ok("an email the people data lists reads as its people key", personForEmail(root, "asha.r@EXAMPLE.com") === "asha");
-ok("an email it does not list reads as its local part", personForEmail(root, "dev@example.com") === "dev");
+console.log("=== the person is the Git user, mapped by the workspace dataset's `PERSON` records");
+ok("a GitHub no-reply email reads as the login of the `PERSON` record it names", personForEmail(root, "4521+Asha@users.noreply.github.com") === "asha");
+ok("an email whose local part is a record's login reads as that login", personForEmail(root, "ASHA@example.com") === "asha");
+ok("an email no record names reads as its local part", personForEmail(root, "dev@example.com") === "dev");
+ok("a record out of use is no person: its login is read as the local part", personForEmail(root, "gone-ben@example.com") === "gone-ben");
 ok("no email reads as no person", personForEmail(root, null) === null);
-{ Object.assign(process.env, gitConfig("asha.r@example.com")); ok("the current person is read from `git config user.email`", currentPerson(root) === "asha"); }
+{ Object.assign(process.env, gitConfig("4521+asha@users.noreply.github.com")); ok("the current person is read from `git config user.email`", currentPerson(root) === "asha"); }
 
 console.log("\n=== the roll");
-const first = cli(root, ["workstream", "usage", "roll", "031"], gitConfig("asha.r@example.com"));
+const first = cli(root, ["workstream", "usage", "roll", "031"], gitConfig("4521+asha@users.noreply.github.com"));
 const one = read(rows);
 ok("the workstream's rows are written in the devex repo, keyed by day, person and arc, with no workstream field", first.code === 0 && one?.rows?.length === 1 && one.rows[0].person === "asha" && one.rows[0].arc === "N001" && one.rows[0].on === "2026-12-17" && !("workstream" in one.rows[0]), `${first.out} ${JSON.stringify(one)}`);
 ok("the stages hold hours of model time and the tokens are input + output + cache writes, never cache reads", one?.rows?.[0]?.stages?.BUILD === 0.5 && one.rows[0].stages.IDEATE === 0.5 && one.rows[0].tokens === 44, JSON.stringify(one));
@@ -49,14 +51,14 @@ ok("the local log gained no person", !readFileSync(join(root, ".spndevex", ".deb
 
 console.log("\n=== another person's rows are never touched");
 writeFileSync(rows, JSON.stringify({ rows: [...one.rows, { on: "2026-12-16", person: "ben", arc: "N001", stages: { IDEATE: 0, BUILD: 9, TEST: 0, DELIVER: 0, NONE: 0 }, tokens: 1, costInr: null }] }));
-cli(root, ["workstream", "usage", "roll", "031"], gitConfig("asha.r@example.com"));
+cli(root, ["workstream", "usage", "roll", "031"], gitConfig("4521+asha@users.noreply.github.com"));
 const merged = read(rows);
 ok("a rolled again keeps ben's row and holds asha's once", merged.rows.filter((r) => r.person === "ben").length === 1 && merged.rows.filter((r) => r.person === "asha").length === 1, JSON.stringify(merged));
 
 console.log("\n=== `usage.recordPerson: false` records no person");
 const state = read(join(root, ".spndevex", "state.json")) ?? {};
 writeFileSync(join(root, ".spndevex", "state.json"), JSON.stringify({ ...state, usage: { recordPerson: false } }));
-const off = cli(root, ["workstream", "usage", "roll", "031"], gitConfig("asha.r@example.com"));
+const off = cli(root, ["workstream", "usage", "roll", "031"], gitConfig("4521+asha@users.noreply.github.com"));
 const after = read(rows);
 ok("workstream rows are stamped `person: null` and the unattributed hours go in `usage/workspace.json`", off.code === 0 && after.rows.some((r) => r.person === null) && read(join(root, "spn-devex", "usage", "workspace.json"))?.rows?.length === 1, `${off.out} ${JSON.stringify(after)}`);
 ok("and the person is not read at all", currentPerson(root) === null);

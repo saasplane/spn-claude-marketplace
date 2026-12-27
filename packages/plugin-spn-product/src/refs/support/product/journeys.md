@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/05-journeys.md",
-        "seen": "16957cd3"
+        "seen": "f907771b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/05-journeys/",
-        "seen": "aa63d2c6"
+        "seen": "945cd99c"
       }
     ]
   }
@@ -36,6 +36,10 @@ Write or check a journey. A domain knows its own records; it does not know the w
 ## From a step to a behaviour
 
 **Each step of a journey reaches a behaviour row that code and tests carry by id** (`RULE.SUPPORT.PRODUCT.014` · MUST · skill:spn-product/shape). A journey is only as real as its steps' rows.
+
+## From a journey to a demo scenario
+
+**A journey names its demo scenario and its cast**: a happy path and one blocked or empty path, in the partner's own domain, written before the records. The dataset is sized by these scenarios.
 
 ## A journey sits on the behaviours face
 

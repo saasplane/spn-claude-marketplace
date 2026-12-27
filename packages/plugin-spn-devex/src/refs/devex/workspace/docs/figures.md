@@ -6,12 +6,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
         "section": "The figures — what sits inside a block, and the closed set of them",
-        "seen": "fb7f61b5"
+        "seen": "4c531844"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
         "section": "A rendered unit is written as a tree",
-        "seen": "82887bca"
+        "seen": "14736466"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
@@ -27,7 +27,9 @@
 
 **Source of truth:** the foundation's `04-capabilities/01-devex/05-workspace/04-docs/07-figures.md` — *The figures — what sits inside a block, and the closed set of them* and *A rendered unit is written as a tree*. This file restates them for an agent that ships without the book beside it; where the two disagree, the book wins. The block a figure sits in is restated in the blocks ref beside this file.
 
-**You write a spec, never a drawing.** A figure is a fence the page writer draws, so it has the look of every other figure in both themes. Every box is a thing the passage names, in its words.
+**You write a spec, never a drawing.** A figure is a fence the page writer draws from a spec, so it has the look of every other figure in both themes, and none is drawn by hand. Every box is a thing the passage names, in its words. **Every figure has a sentence before it saying what you are looking at, and a caption after it saying what to notice**; a figure with neither is decoration. Before drawing one, read the work map's row for a figure, which names the references to read and a page of the same kind that already carries one.
+
+**A graph drawn from data is not a figure.** The design system's `DSGraph` draws an entity map, a tree, a flow or a mind map from the data it is given, and places the boxes itself. A contract's shapes on a page are a `contract` fence whose Model view draws that graph from the symbol index (see the blocks ref); a graph in a product is a `DSGraph` on its own page. Neither is a spec you draw.
 
 **Code on a docs page is an excerpt read from its file, not a figure** (`RULE.DEVEX.WORKSPACE.573` · GUIDE): `file=<path> lines=a-b`, see `refs/devex/workspace/docs/blocks.md`, *Code on a page is read from a file*.
 
@@ -35,7 +37,7 @@
 
 ## A rendered unit is a tree (surface sample pages only)
 
-**A unit of the design system is shown as a fenced tree, and `docs page write` renders it into a unit in its own frame on every write** (rule RULE.DEVEX.WORKSPACE.538 · GUIDE). The fence is tagged `unit` and holds one tree in the render's form: either one unit as `"unit"` with its `"props"`, or `"sections"`, a list of units each with its props, a placement or a slot, with `"caption"` beside them; the writer adds the render's own `treeVersion` key, so none is written, and no raw element. The writer sends the tree to `spnutils apps surface render` and sets the page it prints in a frame, light and dark side by side, the unit's name as the title and the tree below it as code. A tree the render refuses, or one with a finding, stops the write with the finding's words. On github.com the fence reads as plain code.
+**A unit of the design system is shown as a fenced tree, and `docs page write` renders it into a unit in its own frame on every write** (rule RULE.DEVEX.WORKSPACE.538 · GUIDE). The fence is tagged `unit` and holds one tree in the form of the page render: a unit with its props, a placement or a slot, and no raw element. Write either one unit as `"unit"` with its `"props"`, or `"sections"`, a list of units each with its props, with `"caption"` beside them; the writer adds the render's own version key, so none is written. The writer sends the tree to `spnutils apps surface render` and sets the page it prints in a frame, light and dark side by side, the unit's name as the title and the tree below it as code. A tree the render refuses, or one with a finding, stops the write with the finding's words. On github.com the fence reads as plain code.
 
 ````markdown
 ```unit
@@ -58,6 +60,7 @@
 | a built unit made of parts a reader places (a composite, a widget, a container, a layout, a page), on a docs page | a skeleton of its parts, each in its design-system name, and a line naming its showcase page (`RULE.DEVEX.WORKSPACE.571` · GUIDE) |
 | a single built component, on a docs page | no figure: its words, its props and a line naming its showcase page |
 | a unit, variant or page shape not built yet | a skeleton, marked planned |
+| a contract's shapes and what holds what, from the code | a `contract` fence, which draws the entity graph from the symbol index |
 | one whole page of a product, for review | the surface preview |
 | several such pages | a samples index: the index template, each entry a surface preview |
 | a running page as it is | `spn-surface page copy`, in a surface preview |
@@ -94,6 +97,8 @@ Where the passage is unsure, these lines decide:
 - **A link runs from the thing that does to the thing it is done to, and its label is the passage's verb.** A passage that says the workloads *pull* draws `Workloads → Staging`, never a chain that reads as a push.
 - **Draw every relation the passage states between the boxes it names, and no relation it only implies.** At most six boxes; where the passage names more, the figure shows the part the caption points at.
 - **A caption states only what the passage states.** A cardinality or an exception the passage does not say is not written in the caption.
+
+**A figure is its `dg` block, and the drawing is an asset a site places** (`RULE.DEVEX.WORKSPACE.625` · MUST · skill:spn-devex/build). A seat file carries its figure as a fenced specification, and `docs figure draw --book` is the one drawer: it draws every `dg` block of the book into `docs/assets/figures/<spec-hash>.svg`, named by the hash of its spec and stamped with it (`data-spec-hash`). A site places that asset inline and never draws one; a missing asset or one stamped with another hash is refused with the command that draws it, and a drawing no block uses any more is removed by the next draw.
 
 **A skeleton is marked `"planned": true` at the top of its spec when its unit is not built yet.** A skeleton of a built unit is drawn without the mark, each part in its design-system name.
 
@@ -386,6 +391,8 @@ A skeleton takes neither `tone` nor `em`; a `map` takes both.
 **A skeleton may hold a view of one screen for each screen class.** The classes are the surface's own, `DESKTOP`, `TABLET` and `MOBILE`, so a skeleton makes no second set of names. What changes between two classes is the arrangement: parts stack, a table becomes a list, and a list at the side becomes a step of its own. So each view is a whole frame of its own, and none is derived from another. The views are drawn in one figure in one order, desktop, then tablet, then phone, each under the name of its class, whatever order the spec lists them in. The desktop stands on a line of its own at the full width, and the tablet and the phone stand side by side under it. A view's width stands for its class and is never a size on a screen; a view whose frame needs more room than its class has is a finding. One sentence before the figure and one caption after it serve all the views.
 
 **A mock draws each page once** (`RULE.DEVEX.WORKSPACE.230` · MUST · skill:spn-surface/design). The page is drawn with its data, and the errors a person meets on it are drawn where they appear, such as a form's alert and a field's message. The other task states, working, empty and denied, are the tree's task lines, in words, because drawing every state cost many tokens and the words of a state already carry it. A view takes `state`, a value of `DSTaskStateType`, for the page that needs a state drawn to be understood, and that is the exception. A view with no `state` shows the page with its data and its errors in place; a view with a `state` shows the same page in that state, as a whole frame, with only what the state changes drawn differently. A phone gets a view of its own only where its arrangement differs, such as a table that becomes a list. The views of one screen class stand together, the view with no `state` first and the others in the order of `DSTaskStateType`, each under the name of its class and the word of its state. A `state` that is not a value of `DSTaskStateType` is a finding.
+
+**A mock of a layout is a `skeleton` figure drawn by its helper, with a flow file ordering the pages and each page drawn once** (`RULE.DEVEX.WORKSPACE.454` · MUST · skill:spn-surface/design): a page drawn twice gives two answers to one question about the layout.
 
 **A flow's pages are listed in a flow file, in the order a person meets them, each with where its moves lead** (`RULE.DEVEX.WORKSPACE.230` · MUST · skill:spn-surface/design). A skeleton draws one page and no path, so a flow drawn as loose skeletons leaves its reader to guess which page follows which. The file is `<flow>.flow.json`, beside the specs of its pages: `flow` is its name, the name of the flow pattern where it follows one, and `pages` lists the pages in order, each with its `page`, a word the file is unique by, its `spec`, the skeleton that draws it, and its `moves`. A move names what a person does and where it leads: `on` is the words of the action or the event, `to` is a page of the file, or `end` where the flow is done, and `state` is the task state of the view it lands on, where it lands on one. The flow file draws nothing; it is read against the specs, and a `to` that names no page of the file, a page that no move reaches but the first, a `spec` that is not there and a `state` that the page's spec does not draw are each a finding.
 

@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-        "seen": "f09def4b"
+        "seen": "9828183d"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "fdba0914"
+        "seen": "1f926cb1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "ccbbc660"
+        "seen": "6467debf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -23,17 +23,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "An arc's status is one of six, stored or worked out",
-        "seen": "6433fcd7"
+        "seen": "e41b5898"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "A landed arc is never reopened",
-        "seen": "93b7aacd"
+        "seen": "0f746f1b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "Two dot-homes",
-        "seen": "98c39382"
+        "seen": "96091410"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
@@ -58,12 +58,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
         "section": "Restatement discipline",
-        "seen": "20f00be8"
+        "seen": "1c22602a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "DevEx Workspace — One Window, Laws by Declaration",
-        "seen": "95ade0d0"
+        "seen": "f584b7fc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -209,11 +209,13 @@ A run writes what it can see, and it stops there. **It never deletes a key becau
 
 The workspace folder carries two dot-homes: `.claude/` (settings — the marketplace, the plugin union, the permission floor) and `.spndevex/` — the agent's working state. **State and settings, never rules**: a rule filed there has two homes, and the copy nobody updates is the one an agent reads.
 
+**A workstream has two shapes, and this ref states the old one.** In the shape the book now describes, a workstream is one reason and every change it needs: its folder holds the pages and parts being argued, the decisions, changes, orders and releases as records, and the notes of each order. A workstream opened before it keeps its approach page, its arcs as data and each arc's notes with its preview, and runs on arcs and rows with every rule it had until `workstream migrate` moves it. The arcs, rows, approach pages and cards below are that old shape, and the rules about windows, orders, commits, tests, documents and stopping hold for both.
+
 **While a workstream is open, the folder also carries its worktree set, which is no home and no member (`RULE.DEVEX.WORKSPACE.315` · MUST · skill:spn-devex/build).** A workstream works in a folder of its own, so two workstreams never share a checkout and a main checkout never holds work. The set is the folder `.worktrees/<NNN>-<subject>/` in the workspace root — MUST. `spnutils workspace worktree add <NNN>` fetches every member and makes it, and a `--repo` option adds one repository more. A fix that production or one environment needs is cut from that branch: `--from <branch>` cuts the workstream's branch from `main`, `uat` or `qa` in place of `develop`, and writes `branch.<name>.spnBase` for it.
 
 | In the set | What it is |
 | --- | --- |
-| a worktree, for each repository the workstream's rows name | on `feat/<NNN>-<subject>`, cut from a fresh `origin/develop` |
+| a worktree, for each repository the workstream's orders name (in the old shape, its rows) | on `feat/<NNN>-<subject>`, cut from a fresh `origin/develop` |
 | a link, for each other member | to the member's main checkout, so a sibling path such as `../spn-infra` still resolves |
 | `.spndevex` | a link to the workspace's one store, so every window reads the same workstreams |
 | `.claude/settings.json` | written by the writer `workspace init` uses |
@@ -229,7 +231,7 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 - **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver). In a consumer, `spnutils workspace local on <repo>` links each package of a sibling checkout, or of one of its worktrees, that the consumer depends on to that package's built `dist/`, marked unreleased; while it is on, commit, push, release and CI are refused. A test run made while linked is stamped as not whole, so the push gate refuses it too, and the Support packages that both sides pin are one copy while linked, so both sides must pin one version of them.
 - **The set is removed before its workstream closes, and a set left behind is named at session start** (`RULE.DEVEX.WORKSPACE.325` · MUST · check:split-plan). The close gate refuses while the set is on disk, and the session's status line names each set whose workstream is in `closed/`, or whose name no workstream folder carries, with the command that removes it.
 
-**The folder is a git repository with no remote, and that is what makes a mistake survivable.** `workspace init` starts its history; the record keeps its own versions locally and is never pushed anywhere. So a script that rewrote an arc wrongly can be read back with `git -C .spndevex diff`, and a line somebody deleted is still there in the last commit. **Nothing else tracks this folder** — it sits above every checkout, so without that repository there is no yesterday to ask about. Its `.gitignore` carries two lines, `.debug/` and `.state.*`, so neither the machinery's notes nor the state file's lock and temporary file reach the history, and a re-run of `workspace init` adds a line it finds missing. `state.json` is in the history on purpose: a record of when telemetry was on is worth having beside the cost figures it explains. No command commits, so a change to it is in whatever commit is made there next.
+**The folder is a git repository with no remote, and that is what makes a mistake survivable.** `workspace init` starts its history; the record keeps its own versions locally and is never pushed anywhere. So a script that rewrote a page, part, decision, order or arc wrongly can be read back with `git -C .spndevex diff`, and a line somebody deleted is still there in the last commit. **Nothing else tracks this folder** — it sits above every checkout, so without that repository there is no yesterday to ask about. Its `.gitignore` carries two lines, `.debug/` and `.state.*`, so neither the machinery's notes nor the state file's lock and temporary file reach the history, and a re-run of `workspace init` adds a line it finds missing. `state.json` is in the history on purpose: a record of when telemetry was on is worth having beside the cost figures it explains. No command commits, so a change to it is in whatever commit is made there next.
 
 **The container is a workstream, and it is named for its subject.** One folder holds everything a subject needs: the argument you read, the arcs the agent executes, and the brief behind every delegated run. Its name is a number and the subject; its parent folder is its state.
 
@@ -425,9 +427,9 @@ When a window opens, surface what is stale — a subject untouched across sittin
 
 **The book is not loaded in a session, and that is why step 4 exists.** You read the installed plugins, so a rule living only in a chapter reaches nobody at all. Carry it into the core plugin where it is stack-agnostic, and into the stack's plugin where it is not — as a skill, a reference card, or a lens bullet.
 
-**A restatement citing a chapter carries a stamp, and that stamp moves when the chapter moves.** Restatement discipline makes a rule change N declared edits: the owning document, plus every registered restatement, in one change. **The owning document changes first, and every restatement follows it** (`RULE.DEVEX.WORKSPACE.229` · MUST · check:doc-check): every reference a plugin ships restates the book, whatever it holds, so a builder edits the book, then runs `restates docs write` for a prose reference or `restates files write` for a folder restated as files. A restatement edited ahead of its source is undone by the next write from that source. Run `spn-devex restates check` to see which stamps your edit moved: it reads the path it is given, else `spn-foundation` in the workspace it runs in, and names that book on its first line. **It reports and writes nothing for a `docs` or `files` citation**, so you correct each of those `seen` values yourself once you have re-read the source and corrected any disagreement; `restates decisions write <ref>` restamps a `decisions` citation the same way, after the same re-read.
+**A restatement citing a chapter carries a stamp, and that stamp moves when the chapter moves.** Restatement discipline makes a rule change N declared edits: the owning document, plus every registered restatement, in one change. **The owning document changes first, and every restatement follows it** (`RULE.DEVEX.WORKSPACE.229` · MUST · check:doc-check): every reference a plugin ships restates the book, whatever it holds, so a builder edits the book, then runs `restates docs write` for a prose reference or `restates files write` for a folder restated as files. A restatement edited ahead of its source is undone by the next write from that source. Run `spn-devex restates check` to see which stamps your edit moved: it reads one book, the path it is given or else `spn-foundation` in the workspace it runs in (the nearest folder up that holds `.spndevex`), names that book on its first line and refuses by name when there is none, so a worktree set is judged against its own book and never a neighbour's. An instruction in a restatement names the file it means by its path. **It reports and writes nothing for a `docs` or `files` citation**, so you correct each of those `seen` values yourself once you have re-read the source and corrected any disagreement; `restates decisions write <ref>` restamps a `decisions` citation the same way, after the same re-read.
 
-**A citation names a file, a section of a file, or a whole folder** (`RULE.DEVEX.AGENT.072` · MUST · skill:spn-devex/build). The first two answer *did this rule move*. A folder answers the one they cannot — *did the set change* — because a stamp per file reports every edit and says nothing about a file nobody cited. Use it wherever what is restated is **all of them**: the clearest case is what the plugins carry for a partner, who never gets the book, where *the book grew a shape a partner does not have* is the failure the copy exists to prevent.
+**A plugin stamp's citation (`restates`, on a `spn:plugin` head) names a file, a section of a file, or a whole folder** (`RULE.DEVEX.AGENT.072` · MUST · skill:spn-devex/build). The first two answer *did this rule move*. A folder answers the one they cannot — *did the set change* — because a stamp per file reports every edit and says nothing about a file nobody cited. Use it wherever what is restated is **all of them**: the clearest case is what the plugins carry for a partner, who never gets the book, where *the book grew a shape a partner does not have* is the failure the copy exists to prevent.
 
 **Book text never cites a workstream, an arc or a card of a workspace, because work history is not a standard** (`RULE.DEVEX.WORKSPACE.484` · MUST · check:doc-check). `doc-check` flags it in the book's own pages, matching only the ids of the workspace's own workstreams.
 

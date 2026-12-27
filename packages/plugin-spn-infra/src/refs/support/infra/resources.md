@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/04-resources.md",
-        "seen": "58ebf2b8"
+        "seen": "d72c9479"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/04-resources/",
-        "seen": "300319d2"
+        "seen": "3d55df4a"
       }
     ]
   }
@@ -238,6 +238,21 @@ Try it: `spnutils infra config render dmo in-dev api` — it composes one applic
 
 Inside a static bucket a folder says what an object is, and every key leads with its root (`public` or `private`): `{root}/webapps/{app}/releases/{hash}/**` (retention: the last 10), `{root}/artifacts/sites/{repo}/{code}/{version}/**`, `{root}/artifacts/datasets/{repo}/{code}/{version}/**` and `{root}/artifacts/releases/{env}/{repo}/{code}` for the pointers. An artifact is a path inside a static bucket, never a bucket of its own. A web app's pointer stays in the platform's route store (`{spc}-routes`, `releases/{env}/{app}`); only the origin changes, to the environment's `-s3-static` with the origin path `/public/webapps`, and under `CLUSTER` the storage route with the path `/<the static bucket>/public/webapps`.
 
-Storage follows ownership and cost, never exposure: the organization's buckets are not counted under a platform's cost, a platform's own sites stay in its pair, and no network fronts another estate's bucket. The infra stands both pairs by default, and the public bucket is read only through its CDN's origin identity, never anonymously. Every bucket call names the owning account: the blueprints set the expected bucket owner on each bucket resource and the storage provider passes `ExpectedBucketOwner` on every read and write (`RULE.SUPPORT.INFRA.169` · MUST · skill:spn-infra/implement). Locally the pair is the machine's own MinIO, one for the organization (`spn-minio`) and one for each platform (`spn-dmo-minio`), answering at `static.lc-{company domain}` and `{spc}-static.lc-{domain}` with `.internal.` twins. Each bucket's endpoint is a configuration fact of the platform's own prefix: `{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS` and `_STATIC_ENDPOINTS`, `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS` and `_STATIC_ENDPOINTS`, and the app bucket's `{SPC}_RESOURCE_STORAGE_APP_…` with `_PUBLIC_ENDPOINTS`; a web app adds `VITE_` before each. The `_DOCS_` keys and `providers.storages.docs` are gone. Nothing migrates: stored data is reset, and the new buckets start empty.
+Storage follows ownership and cost, never exposure: the organization's buckets are not counted under a platform's cost, a platform's own sites stay in its pair, and no network fronts another estate's bucket. The infra stands both pairs by default, and the public bucket is read only through its CDN's origin identity, never anonymously. Every bucket call names the owning account: the blueprints set the expected bucket owner on each bucket resource and the storage provider passes `ExpectedBucketOwner` on every read and write (`RULE.SUPPORT.INFRA.169` · MUST · skill:spn-infra/implement). Locally the pair is the machine's own MinIO, one for the organization (`spn-minio`) and one for each platform (`spn-dmo-minio`), answering at `static.lc-{company domain}` and `{spc}-static.lc-{domain}` with `.internal.` twins. A workspace's files are answered by the host in the next section, which is for iterating and is not a store. Each bucket's endpoint is a configuration fact of the platform's own prefix: `{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS` and `_STATIC_ENDPOINTS`, `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS` and `_STATIC_ENDPOINTS`, and the app bucket's `{SPC}_RESOURCE_STORAGE_APP_…` with `_PUBLIC_ENDPOINTS`; a web app adds `VITE_` before each. The `_DOCS_` keys and `providers.storages.docs` are gone. Nothing migrates: stored data is reset, and the new buckets start empty.
 
 **The cloud's test verdicts and run reports live in the private static buckets under `private/devex/proving/`, and only the runner's identity writes there** (`RULE.SUPPORT.INFRA.173` · MUST · skill:spn-infra/implement). A verdict, or a report with no deployed environment, is the organization's, in `{org}-s3-static-private` at `private/devex/proving/<repo>/verdicts/<tier>/<key>.json` and `private/devex/proving/<repo>/runs/<run>/`; a report against a deployed environment is that platform environment's, in its own private static bucket, and goes with the environment. Retention is a lifecycle rule on the prefix: verdicts have no expiry, report files a year, attachments 30 days and 90 for a failing case. A developer reads them through the private site hosting and its sign-in, and `repo prove show --cloud` reads the verdicts under a read-only role on the prefix. The bucket, the prefix, the lifecycle rules, the runner's key and the read-only role are planned, and `devex` is a new area name below `private/`, to be confirmed with the estate's naming.
+
+## Locally, a workspace answers over HTTP from one host
+
+While a site or a dataset is being written, the machine needs the files over HTTP, and building or copying them is not publishing them. The workspace has one ingress host for that, separate from the buckets.
+
+| Question | Answer |
+| --- | --- |
+| The host | `workspace-static.lc-{company domain}`, one for the workspace, on the machine alone |
+| What it maps | the workspace root: the URL path is the file's path in the workspace |
+| What it answers | the paths the workspace's rules allow, `*/data/*` and `*/artifacts/*` to start, where a `*` is one path segment, the repository |
+| What it never answers | the fixed deny list, checked first, which no rule lifts: `.env*`, `.git/`, `.spndevex/`, `.claude/`, `node_modules/` and key and certificate files |
+| Who reads it | a reader's artifact key, `{APP}_REMOTE_ARTIFACT_{REPO}_{CODE}_ENDPOINTS`, which takes the host plus the repository's folder as its local base URL, derived at configure |
+| What fills it | `workspace artifacts watch`, which rebuilds the sites into `artifacts/` and writes nothing to a bucket |
+
+**Locally, one machine-only host, `workspace-static.lc-{company domain}`, maps the workspace root and answers only the paths the workspace's rules allow, after a fixed deny list that no rule lifts, and iterating writes nothing to a bucket** (`RULE.SUPPORT.INFRA.174` · MUST · skill:spn-infra/run). Anything no rule names is not answered. The word `workspace-static` is a reserved host word, like `static` and `{world}-static`, so the estate's subdomain check refuses a site row that takes it. A site is served from its built `artifacts/` folder, and a dataset from its own checked folder with no build, so a site carries no dataset file and reads each dataset live by its key. A reader's key takes the host plus the repository's folder as its local base URL, so a bundle's links stay relative and work under it as under a bucket's. In the cloud `artifacts publish` checks and copies the dataset's folder as it is, and a public one is served behind the CDN. Publishing into the local organization or platform buckets, with their versions and pointers, and pointing a key at them stay an independent choice, made by `artifacts publish` and `infra artifacts deploy` as in the cloud.

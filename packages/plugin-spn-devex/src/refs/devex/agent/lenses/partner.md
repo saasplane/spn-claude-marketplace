@@ -15,19 +15,19 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/01-intent.md",
-        "seen": "9749df02"
+        "seen": "171d2535"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/08-agent-surface/README.md",
-        "seen": "95011dbc"
+        "seen": "421d4f05"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/01-contract/01-states.md",
-        "seen": "0da17b30"
+        "seen": "bb6cae75"
       },
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-        "seen": "7da1e142"
+        "seen": "76fe3dfa"
       }
     ]
   }
@@ -46,7 +46,7 @@ The question it holds: *could someone build against this without reading the cod
 ## Asks it owns
 
 - *Will this break someone who built on it?* — additive or breaking; the version and the migration path.
-- *Which kind does each method reach by, and what proves it?* — the data reach kind and relations each method declares, the refusal test that proves it, and the named case of any switch to a system principal (the hiring service's own writes are `HIRING_WRITE`, which replaces `OBSERVER_WRITE` in the closed list). A new kind is a major release with a migration; the partner reads it as a breaking change.
+- *Which kind does each method reach by, and what proves it?* — the data reach kind and relations each method declares, the refusal test that proves it, and the named case of any switch to a system principal (a module declares its own cases with its prefix, as the hiring service's own writes are `HIR.WRITE`; Platform's list holds Platform's cases only). A new kind is a major release with a migration; the partner reads it as a breaking change.
 
 ## Mastery
 

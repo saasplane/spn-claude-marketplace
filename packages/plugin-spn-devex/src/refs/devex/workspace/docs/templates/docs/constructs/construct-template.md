@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/constructs/construct-template.md",
         "section": null,
-        "seen": "207c589d"
+        "seen": "c7b6e38c"
       }
     ]
   },
@@ -120,7 +120,7 @@
 ## Overview
 <!-- WHY THIS CONSTRUCT EXISTS. What went wrong without it, what it changes, and what a reader should expect to
      believe by the end of the page. This is where the orientation that used to sit above the first heading now
-     lives, including what a reader has to unlearn. No first-time section is written on any page.
+     lives, including what a reader needs to know first. No first-time section is written on any page.
      It argues. It does not describe the shape — that is the Model, and repeating it here is how two descriptions of
      one thing start to disagree. -->
 {{The problem, in the reader's own terms, before any SaaS Plane word is used to solve it.}}

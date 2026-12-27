@@ -55,6 +55,13 @@ if (runAlone("subagentstop.ts")) {
     begin(facts, root);
     recordUsage(root, facts, event.agent_transcript_path);
     recordPanel(root, event, facts);
+    // A PANEL'S VERDICT IS ON THE LOOP STREAM (discuss): the lens and the verdict word, never what the panel said.
+    try {
+      if (isPanel(event) && event.session_id) {
+        const verdict = verdictOf(lastFirstLine(event.agent_transcript_path));
+        if (verdict) loopEvent(root, event.session_id, "", { step: "discuss", event: "panel-verdict", kind: lensOf(firstPrompt(event.agent_transcript_path)) ?? "", outcome: String(verdict), ms: elapsedOf(event.agent_transcript_path) });
+      }
+    } catch { /* a verdict that cannot be recorded is still a verdict */ }
     // A change review that reported is written on the window's ledger, so the stop check and the loop view read it (RULE.DEVEX.AGENT.205).
     try {
       if ((event.agent_type ?? "").endsWith("spn-change-reviewer") && event.session_id) {

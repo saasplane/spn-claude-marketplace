@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/02-data/README.md",
-        "seen": "ee372a2b"
+        "seen": "28e13803"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/02-data/README.md",
@@ -37,6 +37,8 @@ The model is a set of contract states. The stores are separate: a folder in a re
 | [`shapes.md`](shapes.md) | chart data, graphs and trees a backend produces | you produce figures, a diagram or a tree |
 
 Each is written in the words of the one before it; Shapes stands apart.
+
+What runs today: a dataset's folder form, the file and fetch providers, and the `data dataset` and `data site` commands. The search-index and API providers are planned.
 
 ## Use what exists first
 

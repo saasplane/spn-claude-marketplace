@@ -40,7 +40,7 @@ const versionAtLeast = (version: unknown): boolean => {
 };
 
 /** The installed `@saasplane/support-server-ts` of 27.1.0 or after: the workspace's own, then the one the `spnutils` on the path carries. Null where none. */
-function providerPackage(workspaceRepo: string, root: string): string | null {
+export function providerPackage(workspaceRepo: string, root: string): string | null {
   const places = [join(workspaceRepo, PROVIDER_PACKAGE), join(root, PROVIDER_PACKAGE)];
   for (const dir of (process.env.PATH ?? "").split(delimiter)) {
     if (!dir || !existsSync(join(dir, "spnutils"))) continue;
@@ -85,7 +85,7 @@ const memo = new Map<string, Catalogue | null>();
 export const datasetsRootOf = (repo: string): string => existsSync(join(repo, "data", "datasets")) ? join(repo, "data", "datasets") : join(repo, "data");
 
 /** The workspace's dataset folder: `data/datasets/<org>-workspace` of the workspace repository. Null where there is none. */
-const workspaceDataset = (repo: string): string | null => {
+export const workspaceDataset = (repo: string): string | null => {
   const root = datasetsRootOf(repo);
   const names = (() => { try { return readdirSync(root); } catch { return []; } })();
   return names.sort().find((name) => name.endsWith("-workspace") && existsSync(join(root, name, "dataset.json"))) ?? null;

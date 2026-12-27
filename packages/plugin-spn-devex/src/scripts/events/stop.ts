@@ -79,7 +79,7 @@
 
 import { cardsShown, checkCardBatch, checkCardRepeat, checkShortCard, checkLinksBlock, checkReplyTitle, checkRenderable, checkSpacing, checkCardStar, checkJoinedLines, checkProseInFence, checkReplySkeleton, checkWaitingEnd, replyKindOf, replyKindsOf } from "../lib/reply-kinds.ts";
 import { checkProposalCode } from "../lib/proposal-checks.ts";
-import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkProposalMarks, claimsDone, gatesOn } from "../lib/review-gates.ts";
+import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkLiveNow, checkProposalMarks, checkTemplateReviewed, claimsDone, gatesOn, proposalMarkStats } from "../lib/review-gates.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
 import { readFileSync, readdirSync, rmSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -94,6 +94,10 @@ import { checkWorkstream, heldByStop } from "../checks/workstream-state.ts";
 import { ARC_FILE, PREVIEW_FILE, approachOf, arcDataDir, arcStatus, stepsMayStart, arcIdsOf, leafRows, logLinesOf, notesDirOf, previewOf, previewWouldChange, readArc, readJsonl, readQuestions, readyRows, stateFileOf,
          suggestionsFileOf, workstreamsOf } from "../lib/workstream.ts";
 import { findWorkingDetail } from "../lib/working-detail.ts";
+import { checkCloseFormat } from "../checks/close-format.ts";
+import { checkDecidedAnchor } from "../checks/decided-anchor.ts";
+import { checkChangedCommand } from "../checks/changed-command.ts";
+import { checkApprovalPatches } from "../checks/split-plan.ts";
 import { readAreas, type AreaViews } from "../lib/areas.ts";
 import { ARC_ID, cardName, type ArcData, type LogLine, type Question } from "../lib/workstream-schema.ts";
 import { applyLine, standings } from "../lib/migration.ts";
@@ -110,7 +114,7 @@ import { cacheState, goStandings, welcome } from "./orientation.ts";
 import { begin, span, end, settle, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { recordUsage, windowSize } from "../lib/usage.ts";
 import { outsideStageNote } from "../lib/person.ts";
-import { alreadyTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
+import { alreadyTold, deskReviewOf, runningNow, takeTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
 import { type PresenceState, readPresence } from "../lib/presence.ts";
 import { runbookFor, runbookLine, unmetMoments } from "../lib/runbooks.ts";
 
@@ -2317,6 +2321,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
   // wrote one, and while they read the same no second block is asked for.
   const rowsNow = stepsMark(root, mine);
   const given = baseline?.handover !== undefined && baseline.handover === rowsNow;
+  const deskOpen = deskReviewOf(root, session) !== null;
   const found = [
     ...span({ group: "stop", action: "reply-shape" }, () => checkReplyShape(reply, ownCards,
       lastCards ? ownCards.filter((card) => !lastCards.includes(card)) : [], where, running,
@@ -2332,18 +2337,27 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "close-message" }, () => withRunbook(checkCloseMessage(reply, event.transcript_path ? toolResultsOf(event.transcript_path) : []), "close-and-retire")),
     // A RUNBOOK WHOSE MOMENT PASSED AND WHOSE DONE-WHEN IS UNMET STOPS THE REPLY AND NAMES IT. A main window only: a helper's hand-back waits on nothing.
     ...span({ group: "stop", action: "runbook-unmet" }, () => event.agent_id ? [] : unmetMoments(root, session)),
+    // A REPLY THAT RETIRES THE WINDOW TAKES A CLOSING MOMENT'S SHAPE (RULE.DEVEX.AGENT.170); a main window only.
+    ...span({ group: "stop", action: "close-format" }, () => event.agent_id ? [] : checkCloseFormat(reply)),
     ...span({ group: "stop", action: "card-case" }, () => checkCardCase(reply)),
     // A MAIN WINDOW ONLY: a helper's hand-back ends its run, and waits on nothing.
     ...span({ group: "stop", action: "in-flight" }, () => {
       if (event.agent_id || !event.transcript_path) return [];
       try { return checkInFlight(reply, backgroundRunsOpen(readFileSync(event.transcript_path, "utf8"))); } catch { return []; }
     }),
-    ...span({ group: "stop", action: "proposal-record" }, () => checkProposalRecorded(reply, root, mine)),
+    // WHILE A DESK REVIEW IS OPEN a reply is a batch message: it keeps `reply-shape` and skips `proposal-record`, `how-it-runs` and `area-views` (RULE.DEVEX.AGENT.238).
+    ...span({ group: "stop", action: "proposal-record" }, () => (deskOpen ? [] : checkProposalRecorded(reply, root, mine))),
+    // A DECISION IS LOOKED UP AND NEVER INVENTED (RULE.DEVEX.AGENT.100): words that say the developer decided cite what holds it; a main window only.
+    ...span({ group: "stop", action: "decided-anchor" }, () => (event.agent_id ? [] : checkDecidedAnchor(reply))),
     // GATE 0, A FORM CHECK, AND GATE 2, A CLAIM OF DONE OR READY AFTER A COMMIT NO CHANGE REVIEW FOLLOWED (RULE.DEVEX.AGENT.202, .205, .206).
     // A main window only: the transcript is read only when the reply claims the work done, so an ordinary turn pays one pattern.
     ...span({ group: "stop", action: "proposal-marks" }, () => {
       if (event.agent_id) return [];
       const found = checkProposalMarks(reply, setsOutOptions(reply) || asksEitherOr(reply));
+      // A REPLY'S MARKS AND SOURCES ARE COUNTED ON THE LOOP STREAM: `marked` (discuss) and `cited` (read), counts only.
+      const counted = proposalMarkStats(reply);
+      if (counted.marked) loopEvent(root, session, workName(patchOf(root, session).work?.anchors[0]), { step: "discuss", event: "marked", kind: String(counted.marked) });
+      if (counted.cited) loopEvent(root, session, workName(patchOf(root, session).work?.anchors[0]), { step: "read", event: "cited", kind: String(counted.cited) });
       if (found.length) loopEvent(root, session, workName(patchOf(root, session).work?.anchors[0]), { step: "discuss", event: /Decided line/.test(found[0].message) ? "decided-without-anchor" : /no source/.test(found[0].message) ? "uncited-claim" : /nearest existing/.test(found[0].message) ? "new-without-neighbour" : "unmarked-part" });
       return found;
     }),
@@ -2353,16 +2367,31 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
         const ledger = patchOf(root, session);
         const refused = checkChangeReviewed(reply, ledger, true);
         loopEvent(root, session, workName(ledger.work?.anchors[0]), { step: "prove", event: refused.length ? "ready-refused" : "ready-claimed" });
+        // A REFUSAL THE NEXT CLAIM NO LONGER EARNS WAS FIXED: recorded once, on the write step that mended it.
+        if (refused.length) alreadyTold(root, session, "refused|ready", "1");
+        else if (takeTold(root, session, "refused|ready")) loopEvent(root, session, workName(ledger.work?.anchors[0]), { step: "write", event: "fixed", kind: "ready-refused" });
         return refused;
       } catch { return []; }
     }),
+    // A SHOWCASE OR SITE PAGE IS NOT READY BEFORE IT WAS LOOKED AT AGAINST ITS TEMPLATE (RULE.DEVEX.AGENT.239), AND A CHANGED COMMAND WAS RUN ONCE (.240): a main window only, the ledger only.
+    ...span({ group: "stop", action: "template-review" }, () => {
+      if (event.agent_id || !gatesOn(root)) return [];
+      try { return checkTemplateReviewed(reply, patchOf(root, session), true); } catch { return []; }
+    }),
+    ...span({ group: "stop", action: "changed-command" }, () => {
+      if (event.agent_id || !gatesOn(root)) return [];
+      try { return checkChangedCommand(reply, patchOf(root, session), true); } catch { return []; }
+    }),
+    // AFTER AN APPROVAL THE DETAILED PATCHES ARE WRITTEN BEFORE THE WORK STARTS, as rows or sheet entries; a main window only.
+    ...span({ group: "stop", action: "approval-patches" }, () => (event.agent_id ? [] : checkApprovalPatches(reply, root, mine))),
     // A CLAIM OF PUSHED, MERGED OR RELEASED NEEDS THE ACT ON THE LEDGER (RULE.DEVEX.AGENT.218); a main window only, and the ledger only, never the transcript.
     ...span({ group: "stop", action: "act-claim" }, () => {
       if (event.agent_id || !gatesOn(root)) return [];
       try {
         const ledger = patchOf(root, session);
         const refused = checkActClaims(reply, ledger, true);
-        if (refused.length) loopEvent(root, session, workName(ledger.work?.anchors[0]), { step: "prove", event: "act-refused" });
+        if (refused.length) { loopEvent(root, session, workName(ledger.work?.anchors[0]), { step: "prove", event: "act-refused" }); alreadyTold(root, session, "refused|act", "1"); }
+        else if (takeTold(root, session, "refused|act")) loopEvent(root, session, workName(ledger.work?.anchors[0]), { step: "write", event: "fixed", kind: "act-refused" });
         return refused;
       } catch { return []; }
     }),
@@ -2411,9 +2440,14 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     // A PROPOSAL IS READ AS A FILE IS (RULE.DEVEX.AGENT.226): names, labels, paths and diffs, as a note; a main window only, and only for a proposal.
     ...span({ group: "stop", action: "proposal-code" }, () => (event.agent_id || replyKindOf(reply) !== "proposal" ? [] : checkProposalCode(reply, { root })))
 ,
-    ...span({ group: "stop", action: "area-views" }, () => checkAreaViews(reply, readAreas(root, session))),
+    ...span({ group: "stop", action: "area-views" }, () => (deskOpen ? [] : checkAreaViews(reply, readAreas(root, session)))),
     ...span({ group: "stop", action: "handover" }, () => withRunbook(checkHandover(reply, root, mine, given, turn.earlier), "handover")),
-    ...span({ group: "stop", action: "how-it-runs" }, () => checkHowItRuns(withoutFences(reply), root)),
+    // A HANDOVER LISTS WHAT RUNS: its `live now:` line against the serves the ledger holds started and not stopped (RULE.DEVEX.AGENT.218).
+    ...span({ group: "stop", action: "handover-live" }, () => {
+      if (event.agent_id) return [];
+      try { return checkLiveNow(reply, runningNow(patchOf(root, session).acts)); } catch { return []; }
+    }),
+    ...span({ group: "stop", action: "how-it-runs" }, () => (deskOpen ? [] : checkHowItRuns(withoutFences(reply), root))),
     ...span({ group: "stop", action: "partner-words" }, () => checkPartnerWords(withoutFences(reply), root, turn.prompt)),
     ...span({ group: "stop", action: "page-path" }, () => checkPagePath(withoutFences(reply))),
     ...span({ group: "stop", action: "unfilled-page" }, () => checkUnfilledPage(withoutFences(reply))),

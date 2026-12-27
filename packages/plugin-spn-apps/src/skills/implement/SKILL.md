@@ -9,23 +9,27 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/README.md",
+        "seen": "31da7966"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "a86aba57"
+        "seen": "182455b8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/",
-        "seen": "67aae231"
+        "seen": "788c8365"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/03-widgets/",
-        "seen": "f67ddea9"
+        "seen": "651b498c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/",
-        "seen": "bb8afef1"
+        "seen": "45b00353"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/01-intent.md",
@@ -111,6 +115,10 @@ The `ui` step follows this section for every page a change adds or rearranges. *
 - **Name each gap in the report**: the unit, what it does not do, and the line of the tree that waits for it. The gap is then proposed to the design system, where one change serves every page.
 - **Never write a second table, a second filter bar, a second sheet or a second header inside a module to close a gap.** A copy built inside a page gets none of the theme, the density, the accessibility or the translation the unit has. It also hides the gap from the stack that has to close it.
 - **Where the page cannot be built at all without the missing part, stop at that line and say so.** The page waits for the unit.
+
+## Every file you touch is brought fully up to date
+
+**A file you touch is brought up to date for the change's purpose, never fixed in one line while the rest of it goes stale** (`RULE.SUPPORT.APPS.131` · MUST · skill:spn-apps/implement). You know the purpose of the change, so write for it: the comments of every code file you edit, the docs of the capability in full detail, the names and failure messages of its tests, and the showcase and sample pages as far as the facts allow. On a file that already departs from its standard, the first touch brings the lines you edit to standard and counts what remains; a defect you introduce and correct inside one change is not a finding. The same habit for a document is `RULE.DEVEX.WORKSPACE.142` (spn-devex), and `RULE.DEVEX.AGENT.208` holds the agent to both.
 
 ## 4. Close
 
@@ -326,12 +334,10 @@ Three more that decide whether a symbol appears at all:
 - **After contract states change, `gen-validators` runs, and after a library file is added or removed, `gen-barrel` runs, in the same step for every package touched** (`RULE.SUPPORT.APPS.235` · MUST · skill:spn-apps/implement)
 - **Files under `src/_shadcn/` are never edited by hand** (`RULE.SUPPORT.APPS.240` · MUST · skill:spn-apps/implement)
 - **A web prop is typed by a contract state, command or result as it is, or as a union narrowed with `in`, and never by `Partial`, `Pick`, `Omit` or an intersection of it** (`RULE.SUPPORT.APPS.243` · MUST · skill:spn-apps/implement)
-- **`spnutils apps format` is never run as a reflex: named files are formatted with `prettier`, and any formatting a change needs is its own commit** (`RULE.SUPPORT.APPS.245` · MUST · skill:spn-apps/implement)
 - **While the stage is ALPHA, the migration that owns a table is edited in every repository, instead of adding a migration or an `ALTER`, and the stack is reset clean before testing; the move to beta collapses a repository's migrations into one baseline before the first append-only migration. A module's migrations write only its own tables, and what a module has for another module travels as a contribution that the owner applies** (`RULE.SUPPORT.APPS.246` · MUST · skill:spn-apps/implement)
 - **A module's data is still reached through that module's contract** (`RULE.SUPPORT.APPS.247` · MUST · skill:spn-apps/implement)
 - **The integration tier reaches only what the local stack provides** (`RULE.SUPPORT.APPS.248` · MUST · skill:spn-apps/implement)
 - **A reference column says what it points at, and a table whose rows belong to another row names its owner first** (`RULE.SUPPORT.APPS.251` · MUST · skill:spn-apps/implement)
-- **A key that only the first run reads is named `{SPC}_PLATFORM_SEED_*`** (`RULE.SUPPORT.APPS.252` · MUST · skill:spn-apps/implement)
 - **Every schema object carries its module's prefix, and no name is over 63 bytes** (`RULE.SUPPORT.APPS.254` · MUST · skill:spn-apps/implement)
 - **The store of kept work is the one exception to "every table belongs to one module".** (`RULE.SUPPORT.APPS.260` · MUST · skill:spn-apps/implement)
 - **A public page of a web app carries a complete head: the shell holds the default set, and each page sets its own through the stack's one head hook when it loads** (`RULE.SUPPORT.APPS.269` · MUST · skill:spn-apps/implement)
@@ -356,7 +362,6 @@ Three more that decide whether a symbol appears at all:
 - **An app's page and menu labels are translate calls, a generic word is a `COMMON.<VALUE>` label, and a module's `suggested.label` and `description` are never drawn** (`RULE.SUPPORT.APPS.300` · MUST · skill:spn-apps/implement)
 - **A method that has a public route says so in its own comment, with one tag: `@route METHOD /path/{field}`** (`RULE.SUPPORT.APPS.302` · MUST · skill:spn-apps/implement)
 - **The contract holds no function** (`RULE.SUPPORT.APPS.305` · MUST · skill:spn-apps/implement)
-- **A module's contract is always a package of its own, whoever owns the module** (`RULE.SUPPORT.APPS.307` · MUST · skill:spn-apps/implement)
 - **A contract imports only contracts, and the graph between them has no cycle** (`RULE.SUPPORT.APPS.308` · MUST · skill:spn-apps/implement)
 - **A method that has a command-line form says so in its own comment, with one tag: `@cli <words…> {field}…`** (`RULE.SUPPORT.APPS.309` · MUST · skill:spn-apps/implement)
 - **A contract's command manifest is generated, committed and shipped beside it** (`RULE.SUPPORT.APPS.310` · MUST · skill:spn-apps/implement)
@@ -384,6 +389,7 @@ Three more that decide whether a symbol appears at all:
 - **A long text is a RICH_TEXT field that a record on disk holds by reference, and the seam gives it inline.** (`RULE.SUPPORT.APPS.351` · MUST · skill:spn-apps/implement)
 - **A definition's layout is ARRAY, PER_RECORD or LOG, and text files sit in the record's folder whatever it is.** (`RULE.SUPPORT.APPS.352` · MUST · skill:spn-apps/implement)
 - **A known dataset has one folder of record States, one file for each record type, and the known datasets are ten: organization, workspace, insights, workstreams, site, help, guide, changelog, blog and custom.** (`RULE.SUPPORT.APPS.353` · MUST · skill:spn-apps/implement)
+- **A PER_RECORD or LOG record type holds a sorted `files.jsonl`, an ARRAY type holds none, the check rebuilds it and refuses a missing, wrong or unsorted list, and `.gitattributes` merges it by union.** (`RULE.SUPPORT.APPS.354` · MUST · skill:spn-apps/implement)
 - **Every field type has one typed form for a reader and one raw form on disk, joined by one mapping that lives once, and no reader parses a raw value or builds a typed one by hand.** (`RULE.SUPPORT.DATA.001` · MUST · skill:spn-apps/implement)
 - **A money value carries its currency and two amounts in different currencies are never added.** (`RULE.SUPPORT.DATA.002` · MUST · skill:spn-apps/implement)
 - **A value groups fields one level deep or repeats one field, and anything deeper or with a life of its own is its own record type linked by id.** (`RULE.SUPPORT.DATA.003` · MUST · skill:spn-apps/implement)

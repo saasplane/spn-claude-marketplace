@@ -61,9 +61,9 @@ function sample(part: string, kind: CatKind): Tree[] {
     switch (code) {
       case "ICON_MARK": case "ICON_UI": return [grid([["KEY", "A mark: a thing of its own"], ["USERS", "A bare icon: a line a person reads"], ["SHIELD", "An icon inside a control"]].map(([icon, text], at) => item(text, null, "CONTENT", undefined, { media: at === 0 ? { mtype: "MARK", icon } : { mtype: "ICON", node: icon } })), 3, 1, 1)];
       case "ICON_AVATAR": return [row([item("Dana Lee", "Owner", "CONTENT", undefined, { media: { mtype: "AVATAR", title: "Dana Lee" } }), item("Mei Tan", "Editor", "CONTENT", undefined, { media: { mtype: "AVATAR", title: "Mei Tan" } })], "XL")];
-      case "VIEW_CODE": return [U("DSCodeBlockView", { filename: "role-grant.json", language: "JSON", showLineNumbers: true, bordered: true, code: "{\n  \"member\": \"dana.lee@example.com\",\n  \"role\": \"Editor\"\n}" })];
-      case "VIEW_PRODUCT": case "FILE_ATTACHED": return [feat({ type: "MEDIA_BOTTOM", pageLevel: "CONTAINER", title: "The member list", description: "A product view stands framed and raised.", frames: ["MEDIA"], surface: { raised: true, elevation: "MD" }, media: art(slot("The member list in the admin console", "16:8")) })];
-      case "ART_PHOTO": return [feat({ type: "MEDIA_BOTTOM", pageLevel: "CONTAINER", title: "A team at work", description: "A photograph stands flush and rounded.", media: art(slot("The Pune team at a shared desk", "16:8")) })];
+      case "VIEW_CODE": return [U("DSCodeView", { filename: "role-grant.json", language: "JSON", showLineNumbers: true, isBordered: true, code: "{\n  \"member\": \"dana.lee@example.com\",\n  \"role\": \"Editor\"\n}" })];
+      case "VIEW_PRODUCT": case "FILE_ATTACHED": return [feat({ mediaPlacement: "BOTTOM", pageLevel: "CONTAINER", title: "The member list", description: "A product view stands framed and raised.", lookParts: ["MEDIA"], look: { isRaised: true, elevation: "MD" }, media: art(slot("The member list in the admin console", "16:8")) })];
+      case "ART_PHOTO": return [feat({ mediaPlacement: "BOTTOM", pageLevel: "CONTAINER", title: "A team at work", description: "A photograph stands flush and rounded.", media: art(slot("The Pune team at a shared desk", "16:8")) })];
       case "ART_DRAWING": case "ART_ILLUSTRATION": return [slot(`${kind.title}: a drawing of how a role reaches every app`, "16:6")];
       case "PLACE_MAP": case "VIEW_EMBED": return [slot(`${kind.title}: three offices pinned on one map`, "16:6")];
       default: return [];
@@ -72,7 +72,7 @@ function sample(part: string, kind: CatKind): Tree[] {
   if (part === "MOTION") {
     switch (code) {
       case "LOADING": return [grid([col([muted("Start", "TITLE_SM"), U("DSSkeleton", { type: "LIST", count: 3 }), U("DSSpinner", { label: "Loading members" })], "SM"), col([muted("End", "TITLE_SM"), U("DSList", { divided: true }, ["Dana Lee", "Ravi Shah", "Mei Tan"].map((n) => U("DSList.Item", { content: n })))], "SM")], 2, 1, 1)];
-      case "HOVER": return [feat({ pageLevel: "WIDGET", title: "A door", description: "Lit as one target under the pointer; the arrow moves only while hovered.", surface: { color: "DEFAULT", raised: true } })];
+      case "HOVER": return [feat({ pageLevel: "WIDGET", title: "A door", description: "Lit as one target under the pointer; the arrow moves only while hovered.", look: { color: "DEFAULT", isRaised: true } })];
       default: return [];
     }
   }

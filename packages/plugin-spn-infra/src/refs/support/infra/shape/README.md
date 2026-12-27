@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/01-shape.md",
-        "seen": "90bc79dd"
+        "seen": "10421df5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "ccbbc660"
+        "seen": "6467debf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/03-blueprints/01-layers.md",
-        "seen": "1250398e"
+        "seen": "da22b4cb"
       }
     ]
   }
@@ -41,7 +41,7 @@ A declaration asks four different questions, and each has its own group of facts
 
 **A field that looks like free text usually is not.** A value outside its list is refused before anything runs.
 
-**A fixed list is checked before anything is created**, so a misspelling costs a second rather than half an estate. It is also a promise: SaaS Plane publishes code for each value, so writing one is asking for something that already exists. **Adding a value is a register decision, never a setting somebody switches on.**
+**A fixed list is checked before anything is created**, so a misspelling costs a second rather than half an estate. It is also a promise: SaaS Plane publishes code for each value, so writing one is asking for something that already exists. **Adding a value is a register decision, never a setting somebody switches on.** Sizes are the exception, because the size catalog is open: the estate manifest ships the defaults as data, and an organization may change one or add its own.
 
 **Never count the values in a list.** A list is read by the rule that defines it, not by how many values it holds today (`RULE.DEVEX.WORKSPACE.162` · MUST · check:doc-check), and each list is stated once with every other mention pointing at that statement (`RULE.DEVEX.WORKSPACE.165` · GUIDE). A sentence that says *the four postures* stops being true the day a fifth is ruled in.
 
@@ -57,7 +57,7 @@ Two lists sit at the top of every declaration, because a declaration has to say 
 
 An environment declares very little: its `setup`, `region` and `networkIndex`, then its `workload`, `size`, `hosting` and `deploy` trigger. `env` and the cloud's own region are computed at resolve and never declared.
 
-**A size is machines alone, and the posture is safety** (`RULE.SUPPORT.INFRA.148` · MUST · skill:spn-infra/implement). There are seven sizes, `XS` to `3XL`, one ladder that reads the same under `PROD` and `NP`; the posture adds the zones, replicas, backups and deletion protection. The environment's size is the default for everything it holds, and its nodes are raised to hold the biggest pod chosen. The organization owns what each size's machines are, in `providers.cloud.sizes` keyed by size code, and a platform only chooses among them.
+**A size is machines alone, and the posture is safety** (`RULE.SUPPORT.INFRA.148` · MUST · skill:spn-infra/implement). A size is an open catalog code, not a closed list; the default catalog has seven, `XS` to `3XL`, one ladder that reads the same under `PROD` and `NP`; the posture adds the zones, replicas, backups and deletion protection. The environment's size is the default for everything it holds, and its nodes are raised to hold the biggest pod chosen. The organization owns what each size's machines are, in `providers.cloud.sizes` keyed by size code, and a platform only chooses among them.
 
 **The row holds nothing for the web firewall** (`RULE.SUPPORT.INFRA.117` · MUST · skill:spn-infra/implement). The blueprint builds one on every cluster's public load balancer, as it builds the two gateways and the two load balancers. So an environment has nothing to choose, and no environment stands without one.
 

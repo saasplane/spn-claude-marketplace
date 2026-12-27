@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/01-shape.md",
-        "seen": "1338bf32"
+        "seen": "82239870"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/01-shape/",
-        "seen": "199a1385"
+        "seen": "b342fde8"
       }
     ]
   }
@@ -73,7 +73,7 @@ A **block** is analytics data that one design-system unit draws, and its kind sa
 
 ## Where it stops
 
-The Analytics module (ANL) is planned and not built yet: everything here is a contract shape, and a module's counts of now already work without one. The Analytics module (ANL) is planned beside Search, and neither is built.
+The Analytics module (ANL) is planned and not built yet: everything here is a contract shape, and a module's counts of now already work without one. The Analytics module (ANL) comes after billing.
 
 **An analytics figure on an artifact site is answered from a recorded file** (`RULE.SUPPORT.ANALYTICS.040` · MUST · skill:spn-apps/implement). The site viewer wraps each page in the analytics blocks with a loader that reads the answer from the site's folder, `data/analytics/<source>/<code>.answer.json`, an answer as the service returns it, and a block whose file is missing is refused.
 

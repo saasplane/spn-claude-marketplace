@@ -5,11 +5,16 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/02-purpose.md",
-        "seen": "99e2f8a4"
+        "seen": "190133fe"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/02-purpose/",
-        "seen": "d952c756"
+        "seen": "828f5777"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
+        "section": "The Purpose pages",
+        "seen": "08b2e9fb"
       }
     ]
   }
@@ -41,9 +46,26 @@ Write or check a purpose page: the one every other page of a product leans on, w
 
 A purpose also says what sets the product apart from what a person could use instead, and who pays for it, which may differ from who uses it. Map the partner's industry onto these words from named, dated sources and propose them. What is sold, in which plans and at what price is not written here: it is the product's offer, which the Product domain's Offer chapter holds.
 
-## The org page
+## The levels, and the template each takes
 
-The org's purpose is the six pages of `docs/01-purpose/` in the workspace repository (`ships.md`): the problem, the vision, the way, the approach, the people and the goals. They say who the org is and who it serves; who decides each area is the workspace's organization model.
+**Purpose is written at three levels, and a level exists only when it says something its parent does not** (`RULE.DEVEX.WORKSPACE.736` · MUST · skill:spn-product/shape). The level of a repository is read from its manifest (the workspace repository's `sprepo.json`) and from the product records (the lead repository and the parts of each product); there is no seat type for a level, and it is never declared twice. The level picks the template, which lives in `refs/devex/workspace/docs/templates/docs/purpose/` (spn-devex):
+
+| Level | Lives in | Pages, each from its own template | Starts from |
+| --- | --- | --- | --- |
+| Organization | the workspace repository, a private docs site, once there are two or more products | README · Why · Vision · Who · What · How · Goals | the workspace starter README |
+| Product | each product's lead repository; with one product this is the only set | README · Why · Vision · Who · What · How · Goals | `starter-template.md` |
+| Repository | every other repository | README · Why · What · How (Who, Vision and Goals link up) | a starter README that links up |
+
+Each template gives every section a coverage list for each level, marked core or optional, with its block named; check the coverage, never the headings. How a purpose gets written, by case:
+
+- **A new platform:** the bootstrap skill's organization workstream writes the workspace starter README and Why › Industry; the `brief` skill writes the industry from named, dated sources.
+- **The first product:** `spnutils repo create` and the `shape` skill write the lead repository's starter README. With one product this is the one set, and the workspace README links to it.
+- **A part repository:** `spnutils repo create` writes a repository starter README that links up.
+- **A second product:** `shape` lifts what both share (Why's industry and belief, the Vision and the Who) into the workspace as the Organization set.
+- **A section outgrows a screen:** it moves to its own file and the README keeps a link; the split command that does it is not built yet.
+- **Any change to a purpose page:** the docs build writes `CONCEPT.md` again; it is never written by hand (`RULE.DEVEX.WORKSPACE.742` · MUST · skill:spn-devex/build).
+
+Rules that hold at every level: each thing is said once, at the highest level that owns it (`RULE.DEVEX.WORKSPACE.740` · MUST · skill:spn-product/shape); the core sections (Overview, Why, Who, What, Start here) are always written and the rest when they are real (`RULE.DEVEX.WORKSPACE.741` · GUIDE); a public page never links to a private one (`RULE.DEVEX.WORKSPACE.743` · MUST · skill:spn-product/shape); the persona kinds are `CUSTOMER` and `BUILDER` (`RULE.DEVEX.WORKSPACE.746` · GUIDE).
 
 ## Where it stops
 

@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/01-shape/03-architecture.md",
-        "seen": "d9666243"
+        "seen": "1afa5d4e"
       },
       {
         "path": "spn-foundation/docs/registers/conformance.md",
-        "seen": "e57611ea"
+        "seen": "876a222f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/01-contract/01-states.md",
-        "seen": "0da17b30"
+        "seen": "bb6cae75"
       }
     ]
   }

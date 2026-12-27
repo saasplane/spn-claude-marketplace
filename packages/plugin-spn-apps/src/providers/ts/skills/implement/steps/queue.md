@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/02-queue.md",
-        "seen": "43cfedae"
+        "seen": "66ce1771"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/06-service.md",
-        "seen": "6c590122"
+        "seen": "1a691d5c"
       }
     ],
     "decisions": [],
@@ -35,7 +35,8 @@ Read this when a module consumes an event. Publishing is in [service](service.md
 ## The listener class
 
 - One class per topic, at `entry/queue/listeners/<MOD><Concern>EventListener.ts`. It extends a framework base and implements one method: parse nothing, delegate everything.
-- **Pick the base by whether the message carries an actor.** `SPAuthenticatedQueueListener` rehydrates the emitter's auth passport and runs your handler as that principal, so the row's org and `created_by` are the real initiator's. `SPQueueListener` runs under an explicit system actor and is for messages that never had a user behind them.
+- **Every event carries the actor that caused it, and the listener restores it.** `SPQueueListener` sets the execution context from the event's actor inside a QUEUE-entry context: a principal or identity is rebuilt from the passport through the auth provider (a passport the identity module does not vouch for throws), so the row's org and `created_by` are the real initiator's; a public or system actor runs as a system context. `SPAuthenticatedQueueListener` is the guard for work that must run as a person: it refuses an event whose actor is public or system.
+- An event's simulation arrives as the message's `x-spn-simulate-at` header, restored under this consumer's own trust; a value it cannot use is treated as absent. Retries and deadlines run on the real clock.
 - The handler is a one-liner onto the module singleton: `await <mod>Module.services.impl.<x>Service.handle<Event>(message);`
 
 ## Registration, and the one field that is a contract
@@ -48,13 +49,15 @@ getQueueListeners(app: SPServiceApp, module: SPModule<MOD>): SPQueueListener[] {
     new <MOD>RequestEventListener({
       queueProvider: serviceApp.providers.queues.default,
       topic: QUEUE_<X>_REQUESTS,
-      subscriberId: '<mod>-<x>-requests',
+      subscriberId: '<reader>-<x>-requests',
     }),
   ];
 }
 ```
 
-**`subscriberId` is part of the consumption contract.** It is the consumer group. Rename it and the broker treats you as a new consumer with no offset, so the entire retained backlog replays. Choose it once, at the shape `<mod>-<topic-noun>`, and never rename it to tidy anything up.
+**`subscriberId` is part of the consumption contract.** It is the consumer group. Rename it and the broker treats you as a new consumer with no offset, so the entire retained backlog replays. Choose it once, at the shape `{reader}-{topic}` (a module's own `tasks` topic, which already leads with the module's code, stands for itself), and never rename it to tidy anything up.
+
+A listener subscribes only to a topic its module's `*-queue-topics` migration made, as a table is made first: the queue provider is built with automatic topic creation off, so nothing makes a missing topic, and publishing or subscribing to one is an error naming the connection and the topic.
 
 ## Why the handler is deliberately ungated
 
@@ -76,4 +79,4 @@ A broker redelivers. Assume every message arrives more than once.
 
 ## Errors
 
-Every declared topic has a paired error topic. A handler that throws lands the message there rather than blocking the partition. Do not swallow an exception to keep the consumer moving: a message you cannot process is evidence, and the error topic is where it belongs.
+Every declared topic has a paired `{topic}-error` topic, made with it. A handler that throws lands the message there rather than blocking the partition. Do not swallow an exception to keep the consumer moving: a message you cannot process is evidence, and the error topic is where it belongs.

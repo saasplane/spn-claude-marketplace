@@ -4,35 +4,40 @@
   "restates": {
     "docs": [
       {
+        "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",
+        "section": "Partner estate — Launchpad hosts no partner infrastructure",
+        "seen": "613bcc27"
+      },
+      {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "The consumer first, and the share of the way each lens carries",
         "seen": "8bfe1687"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/README.md",
-        "seen": "f02f7943"
+        "seen": "5ab28fb1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "0df1f09f"
+        "seen": "b0cafd18"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "a33129ff"
+        "seen": "ad1ec722"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
-        "seen": "effe1877"
+        "seen": "15ca1545"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
         "section": "A task has three possible fates, and promotion is only one of them",
-        "seen": "2c989bf3"
+        "seen": "67cc8024"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
         "section": "Repo tasks",
-        "seen": "4f718a18"
+        "seen": "d7b1d762"
       }
     ]
   }
@@ -75,6 +80,7 @@
 - **Notices first:** a resource that exists only in a command.
 - **Pushes back on:** a typed name; a key added to the estate contract without the builders' approval.
 - **Says yes when:** it comes up locally from the same manifests, and promotion is the branch map's.
+- **Never offers a hosted estate:** Launchpad never vends or manages a partner's AWS account. The partner's estate (ground, platforms, environments) lives only in the partner's own AWS account, through a role they grant, with approval for each apply; before AWS is connected the work runs with no cloud. Say so when a partner asks where the estate will run.
 
 ## Blind spots
 

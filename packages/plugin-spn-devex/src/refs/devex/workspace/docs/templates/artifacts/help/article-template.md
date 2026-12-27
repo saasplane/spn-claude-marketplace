@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/help/article-template.md",
         "section": null,
-        "seen": "57012a8f"
+        "seen": "3e7bd193"
       }
     ]
   },
@@ -66,7 +66,7 @@
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "TOPIC", … } -->`. The site's page unit draws them: the trail of
+<!-- Keys of the head, `<!-- spn:doc { "type": "TOPIC", … } -->`. The site's page unit draws them: the trail of
      categories, the title and the tags. Never write any of them as a block. The category is the folder the
      file sits in, and the slug is the file's name. -->
 

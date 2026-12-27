@@ -12,7 +12,7 @@ tools: Read, Bash, Grep, Glob
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
         "section": "Write properly: the standard at the write, and one reader for each patch",
-        "seen": "69971538"
+        "seen": "5ac17725"
       }
     ],
     "decisions": [],

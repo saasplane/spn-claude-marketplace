@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/08-web.md",
-        "seen": "e020e88e"
+        "seen": "dace7da8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/README.md",
-        "seen": "d43c1211"
+        "seen": "24b0a9db"
       }
     ],
     "decisions": [],
@@ -34,7 +34,7 @@ Frontend modules are plain packages composed by each app's router — no runtime
 
 ## The UI module package (`MODULE_WEB`)
 
-- Layout: `src/entry/ui/{components/<group>, hooks/<group>, pages/<group>, utils/url}` + generated root barrel — the browser is a transport, so the UI is the web module's **entry** (`RULE.SUPPORT.APPS.031` · MUST · skill:spn-apps/implement); `assets/` sits beside `entry/`, never inside. **Use named exports only** — no defaults anywhere; the app's `React.lazy` imports do the `{ default: m.Page }` mapping, the one sanctioned place it exists.
+- Layout: `src/entry/ui/{pages, containers, components, hooks, utils}` (components, hooks and pages grouped by folder; `containers/` the framed parts a page is assembled from, `widgets/` only where the module ships embeddable units) + generated root barrel; a module carries the folders it has — the browser is a transport, so the UI is the web module's **entry** (`RULE.SUPPORT.APPS.031` · MUST · skill:spn-apps/implement); `assets/` sits beside `entry/`, never inside. **Use named exports only** — no defaults anywhere; the app's `React.lazy` imports do the `{ default: m.Page }` mapping, the one sanctioned place it exists.
 - A ui package owns feature UI for its module and **never** owns the router, the address of a page, nav placement, or session handling — apps own composition. A module names its pages once, as data: one constant, `<MOD>_WEB_PAGES` (`SPWebPages`, `{ code, pages: { [pageKey]: SPWebPage } }`), its keys the enum `<Mod>PageType` (`IAMPageType.PRINCIPAL_LIST`), each key in capitals and matching its value (`RULE.SUPPORT.APPS.203` · MUST · skill:spn-apps/implement). An `SPWebPage` is `{ load, needs: { authz, enablements }, params, surface }`: `load` is `null` for a page designed and not built, and `surface` (description, page kind, records, suggested) is required, because a page is designed before it is built. The module ships no address, no menu entry and no route key; `prepareModuleRoutes`, the route keys, the URL builders and the `ISPRoute` list are removed. 🚧 Planned until the Support major version: the Platform's modules still declare routes today, so read the installed package first; `refs/support/apps/providers/ts/08-web.md` has the names.
 - **Name every unit for what it is** (`RULE.SUPPORT.APPS.202` · MUST · skill:spn-apps/implement): a page ends in `Page`, a container in `Container`, a widget in `Widget`, a dialog in `Dialog`, a form in `Form`. A unit that follows a common pattern carries that pattern's word, such as `Autocomplete` or `Picker`. A hook starts with `use`. Only a plain component needs no suffix. `refs/support/apps/providers/ts/02-naming.md` has the table.
 - **Assemble a page from containers** (`RULE.SUPPORT.APPS.182` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.183` · MUST · skill:spn-apps/implement). The page reads the address and places containers under `entry/ui/containers/`. A container takes its data or an id as props and holds no path. A SaaS Plane container takes data only (`RULE.SUPPORT.APPS.185` · MUST · skill:spn-apps/implement). `refs/support/apps/support.md` has the table of what each knows and takes.
@@ -61,6 +61,15 @@ The app owns every address. A module names its pages and stands nowhere; the app
 - **Web types come from the generated API client and never from the contract package**, because the two make conflicting TypeScript enums.
 
 App-local modules (a feature owned by one app) live under `apps/<app>/src/modules/<code>/ui/` with the same components/hooks/pages layout and their own chunk claim; their pages are listed in the app's rows like any module's.
+
+## The app frame, routes and overlays
+
+- **Every web app declares `dev`, `build` and `start`**, on the port the estate's vhost proxies to (`RULE.SUPPORT.APPS.111` · MUST · skill:spn-apps/implement). The test bundle is a flavour of the build, `pnpm build test`, not a second script, and `preview` is retired. Name the estate's local domain suffixes in both `server.allowedHosts` and `preview.allowedHosts`, from `<PREFIX>_UI_PORT` and `<PREFIX>_UI_ALLOWED_HOSTS`, or the app answers `403` under its own name.
+- A web app's `public/` is served at `/assets/*` from its own hostname: asset URLs are root-relative and there is no asset-origin key. A component writes a root-relative path, never an origin.
+- The page-address helpers take the current address from the app and import no router: `isRouteUrlUnder(url, currentUrl)` compares whole path parts, and `getRouteUrlInView(urls, currentUrl)` gives the longest entry the address is at or under.
+- An overlay with an address is `useDSOverlayRoute(match, renderer, onClose)`, which shows the overlay while `match` is not `null`; `DSOverlayContext.showComponent(component)` shows one without an address. An edit container's callback after a save is the prop `onSaved`, which the Platform's entry containers take as required, so the page that places one decides the next move.
+- A partner mounts the platform's `SPPlatformProvider` (from `@saasplane/support-web-ui-ts`) outside `DSApp`, after calling `initClient(config)` once at start, and containers read `usePlatformSession()`. These names are still proposed, so read the installed package first.
+- A client service is not a server service in a browser: no transaction, no gate, no cache decorator, no audit. A web module's full form is planned and unrealized.
 
 ## The two contexts — read them, never re-derive them
 

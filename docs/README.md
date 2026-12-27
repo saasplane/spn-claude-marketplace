@@ -15,12 +15,12 @@
 
 | Seat | Answers |
 | --- | --- |
-| [01-purpose/](01-purpose/README.md) | **Why** — the six purpose pages, and one This repository page on its scope, what it holds and refuses, how it is built and proved, and the product it belongs to |
+| [01-purpose/](01-purpose/README.md) | **Why** — the four purpose pages: this repository's README, Why, What and How |
 | [02-constructs/](02-constructs/README.md) | **What** — the model — the things this repository is about, and the word for each |
 | [03-behaviors/](03-behaviors/README.md) | **What** — what a person can do, in the consumer's own words |
 | [04-capabilities/](04-capabilities/README.md) | **What** — what must exist for those behaviours to be possible |
 
-The tree has four seats. **How** is the repository's [guide site](../data/sites/guides/records/site-page.json), whose source is `data/sites/guides/`: [install the plugins](../data/datasets/foundation-guides/records/guide-task/01-install-the-plugins/body.md) and [run the suites](../data/datasets/foundation-guides/records/guide-task/02-run-the-hooks-tests/body.md).
+The tree has four seats. **How** is the repository's [guide site](../data/sites/guides/records/site-page/home.json), whose source is `data/sites/guides/`: [install the plugins](../data/datasets/foundation-guides/records/guide-task/01-install-the-plugins/body.md) and [run the suites](../data/datasets/foundation-guides/records/guide-task/02-run-the-hooks-tests/body.md).
 
 Two folders sit beside the seats. They are **pockets**: you look something up in a pocket rather than read it from start to end, which is why the pockets carry no number. `registers/` holds this repository's own rules and decisions, and [`artifacts/`](artifacts/README.md) holds its overview and construct pages and the reports somebody asked for.
 

@@ -5,19 +5,19 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/",
-        "seen": "86a38e9a"
+        "seen": "f85ffbfc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/05-names/",
-        "seen": "70ffb5c7"
+        "seen": "a9b13072"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/",
-        "seen": "bb8afef1"
+        "seen": "45b00353"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/05-layouts/",
-        "seen": "6e292bbc"
+        "seen": "a96876fb"
       }
     ]
   }
@@ -34,7 +34,7 @@ Its provenance is the foundation book's design library, names, and layout and co
 
 - **Say what you are about to change**: the file, and the items. Stay inside them, and show the result when you have written.
 - **A page is composed from the published library, in a file that is not a library file.** Never write a page into a library file. A case the showcase shows is placed as instances of its unit and never drawn as a new look.
-- **The library holds the core units, which are the ones the book names, and no other unit** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design). It draws no component for a unit that a stack provides on its own, and nothing of a pattern: no task pattern, no app page kind, no skeleton and no sample page (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library). So an app page kind is drawn as its units, and never as one instance.
+- **The library holds the core units, which are the ones the book names, and no other unit** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design). It draws no component for a unit that a stack provides on its own, and nothing of a pattern: no task pattern, no app page kind, no skeleton and no sample page (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design). So an app page kind is drawn as its units, and never as one instance.
 - **A suffix names where a unit is placed: `App`, `Layout`, `Page`, `Container` or `Widget`** (`RULE.SUPPORT.SURFACE.229` · MUST · skill:spn-surface/design). A component takes no such word, a composite is a component, and no block carries a letter for its layer before its name. The core composites are `DSDataTable`, `DSFilterBar`, `DSComparison` and `DSFeature`, and the core widget is `DSCardWidget`. A `RECORD_HOME` page with its `GROUPS` case has no core unit that places its two parts, so draw the two containers themselves; `DSListDetail` is the web stack's own unit and has no drawing.
 - **Never ask the developer to draw, rebind, remove or confirm anything in Figma.** A developer's hands are two: saving a named version before the connector's first change in a library file, and publishing a file. Nothing else is asked. When the library lacks something, the connector changes the library, as `refs/support/surface/delivery-library.md` states under "A developer's hands are two, and you change the library through the connector". Before a connector write, read its heading "The connector's facts". Name the developer's next step.
 
@@ -46,7 +46,7 @@ Its provenance is the foundation book's design library, names, and layout and co
 
 ## What the page is drawn from
 
-The design library holds one file for each layer of the design system that is drawn. The sixth layer, App, has no file of its own, and Core holds the choices of the theme. A page draws from what those files have published, and from nothing else. Each file follows the showcase's page model, so a unit is found by its name: a group of the sidebar is a page, a unit is a section on it, a version of the unit is a component of its set, and a case is an instance of a version named `cell · <key>`. A library cell is drawn by the plugin from its record, which a reader took from the running showcase (`RULE.SUPPORT.SURFACE.411` · MUST · skill:spn-surface/library) (`RULE.SUPPORT.SURFACE.422` · MUST · skill:spn-surface/library).
+The design library holds one file for each layer of the design system that is drawn. The sixth layer, App, has no file of its own, and Core holds the choices of the theme. A page draws from what those files have published, and from nothing else. Each file follows the showcase's page model, so a unit is found by its name: a group of the sidebar is a page, a unit is a section on it, a version of the unit is a component of its set, and a case is an instance of a version named `cell · <key>`. A library cell is drawn by the plugin from its record, which a reader took from the running showcase (`RULE.SUPPORT.SURFACE.411` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.422` · MUST · skill:spn-surface/design).
 
 | Layer | The file holds | SaaS Plane names its file | Its file key |
 | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ The design library holds one file for each layer of the design system that is dr
 - **A sheet that is not modal is drawn beside the page, with no `DSBackdrop`.** That is `modal` set to no on `DSSheet`.
 - **A popup or an overlay that a block opens is a private part of that block, shown by the switch `open`.** It is never a block a designer places on a page of its own.
 - **A value that only changes which published block sits in a slot is no variant.** The slot already makes that choice, so a variant for it would repeat the choice and need a new version for each block that may sit there.
-- **A set crosses its size, its states and the shared `variant`, and may cross a prop that takes a vocabulary of forms of the block itself (`type` of `DSTimePicker`, `attached` of `DSToggleGroup`, `sort` of a table's header cell) and a property that the book names for its unit with a reason.** Every other property of the web unit is placed in the unit's column, *The library draws*, in the components chapter, read from the stack's source and never from the property's name: a prop drawn once is a case on the unit's sheet, and a prop that shows or hides a part, or is content there or not, is a boolean property of the set, a hue, light or dark and the page level are modes, and text and swaps are properties. A unit written in the page-model form needs no such sorting by hand: the category in its library column says which section a prop stands in (`RULE.SUPPORT.SURFACE.437` · MUST · skill:spn-surface/design), and the drawing follows from the category and the prop's type. No unit keeps a crossed property today, until the book names one; a look that no property can produce is a version drawn once. A unit drawn from data has each version take the traits of its data that no earlier version has shown, several at once where they combine, until each trait appears once; a trait its column writes as `type only, not drawn` is listed and never drawn, and the level table's cells carry the default data and no trait. `skills/library/steps/change-library.md` carries the walk.
+- **A set crosses its size, its states and the shared `variant`, and may cross a prop that takes a vocabulary of forms of the block itself (`type` of `DSTimePicker`, `attached` of `DSToggleGroup`, `sort` of a table's header cell) and a property that the book names for its unit with a reason.** Every other property of the web unit is placed in the unit's column, *The library draws*, in the components chapter, read from the stack's source and never from the property's name: a prop drawn once is a case on the unit's sheet, and a prop that shows or hides a part, or is content there or not, is a boolean property of the set, a hue, light or dark and the page level are modes, and text and swaps are properties. A unit written in the page-model form needs no such sorting by hand: the category in its library column says which section a prop stands in (`RULE.SUPPORT.SURFACE.437` · MUST · skill:spn-surface/design), and the drawing follows from the category and the prop's type. No unit keeps a crossed property today, until the book names one; a look that no property can produce is a version drawn once. A unit drawn from data has each version take the traits of its data that no earlier version has shown, several at once where they combine, until each trait appears once; a trait its column writes as `type only, not drawn` is listed and never drawn, and the level table's cells carry the default data and no trait.
 
 ## When the library does not hold a block
 

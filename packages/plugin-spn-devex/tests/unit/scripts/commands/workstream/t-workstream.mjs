@@ -264,6 +264,18 @@ console.log("\n=== question — raise, show, answer, withdraw");
   cli(root, ["workstream", "suggestion", "add", "031", "x"]);
   put(root, "card2.json", JSON.stringify({ ...CARD, title: "a second question", what: "Today's check is f9." }));
   ok("[MKT.SCRIPTS.383] a What with a fact id is taken", cli(root, ["workstream", "question", "raise", "031/N001", "--file", "card2.json"]).code === 0);
+  // A CARD RAISED IS ON THE LOOP STREAM (RULE.DEVEX.AGENT.214): its name and the arc, the window that raised it, never its words.
+  put(root, ".spndevex/.debug/switches.json", '{"telemetry": true}\n');
+  put(root, "card3.json", JSON.stringify({ ...CARD, title: "a third question", what: "Today's check is f9." }));
+  const loud = cli(root, ["workstream", "question", "raise", "031/N001", "--file", "card3.json"], { SPN_TELEMETRY: "", CLAUDE_CODE_SESSION_ID: "w-raiser" });
+  const loopFile = join(root, ".spndevex", ".debug", "telemetry", "loop.jsonl");
+  const loop = existsSync(loopFile) ? readFileSync(loopFile, "utf8").trim().split("\n").filter(Boolean).map((one) => JSON.parse(one)) : [];
+  const raisedName = /^(Q\d+) /.exec(loud.out)?.[1];
+  ok("[MKT.HOOKS.612] [RULE.DEVEX.AGENT.214] a card raised writes one card-raised line: the card's name, the arc, and the window that raised it",
+    loud.code === 0 && loop.filter((one) => one.event === "card-raised").length === 1 && loop[0].kind === raisedName && loop[0].step === "discuss" && loop[0].work.endsWith("/N001") && loop[0].window === "w-raiser", JSON.stringify(loop));
+  ok("[MKT.HOOKS.612] and the line holds none of the card's words", !JSON.stringify(loop).includes("third question"), JSON.stringify(loop));
+  rmSync(join(root, ".spndevex", ".debug", "switches.json"), { force: true });
+  cli(root, ["workstream", "question", "withdraw", `031/${raisedName.toLowerCase()}`, "--words", "a probe"]);
   const withdrawn = cli(root, ["workstream", "question", "withdraw", "031/q9", "--words", "not needed"]);
   ok("a card is withdrawn in your words, off its one page", withdrawn.code === 0 && withdrawn.out.startsWith("Q9 · withdrawn · off 1 page · owed: its Log line"), withdrawn.out);
   const answered = cli(root, ["workstream", "question", "answer", "031/q8", "--key", "A", "--words", "Q8 - A"]);

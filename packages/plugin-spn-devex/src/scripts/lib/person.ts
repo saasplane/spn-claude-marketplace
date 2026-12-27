@@ -1,15 +1,16 @@
 // Who the day rows of a workstream's usage are written for (`workstream usage roll`): the signed-in Git user. The local usage log holds no person.
 //
-// The person is the key of the workspace's people data (`data/company/people.data.json`, in the repository whose `sprepo.json` says
-// `WORKSPACE`) whose record lists the Git email in `email` or `emails`; with no such record it is the local part of the email.
-// A workspace that sets `usage.recordPerson` to false in `.spndevex/state.json` writes `person: null`. Every path here
-// swallows its own errors: a tool never fails because a person could not be read.
+// The person is a `PERSON` record of the workspace's dataset, `data/datasets/<org>-workspace` of the repository whose `sprepo.json` says `WORKSPACE`, read through
+// Support's file provider (`SPDatasetProviderFile`) the way `kpis.ts` reads the catalogue, never by a path into its files. The record holds a `login` and a `name` and no
+// email, so the Git email is matched by what it names: its local part, or the login after the `+` of a GitHub no-reply address. The record's `login` is the person;
+// with no such record, or no provider installed, it is that local part. How any other email maps to a person is not decided, so none is guessed. A workspace that sets
+// `usage.recordPerson` to false in `.spndevex/state.json` writes `person: null`. Every path here swallows its own errors: a tool never fails because a person could not be read.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { workstreamsDir } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
-import { workspaceRepoOf } from "./kpis.ts";
+import { datasetsRootOf, providerPackage, workspaceDataset, workspaceRepoOf } from "./kpis.ts";
 import { sessionDir } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
 
 
@@ -20,20 +21,57 @@ export function recordsPerson(root: string): boolean {
   return json(join(root, ".spndevex", "state.json"))?.usage?.recordPerson !== false;
 }
 
-/** The workspace repository's people data, or an empty list. */
-function peopleOf(root: string): any[] {
+/** What runs in a child process: the installed provider reads the `PERSON` records and prints their logins. Synchronous callers wait on it. */
+const READER = `
+const { createRequire } = require("node:module");
+const [pkg, data, dataset] = process.argv.slice(1);
+const { SPDatasetProviderFile } = createRequire(pkg + "/package.json")("./index.cjs");
+const provider = new SPDatasetProviderFile({ root: data });
+(async () => {
+  const found = await provider.searchDatasetRecords({ dataset, recordType: "PERSON", fieldCodes: [], facetCodes: [], parts: ["RECORDS"], page: { page: 1, records: null },
+    filter: { activeState: "ACTIVE", fields: [], ids: [] }, sorts: [] });
+  process.stdout.write(JSON.stringify(found.records.map((one) => one.fields.login?.value).filter((login) => typeof login === "string" && login)));
+})().catch((fault) => { process.stderr.write(String(fault && fault.message || fault)); process.exit(1); });
+`;
+
+const memo = new Map<string, string[]>();
+
+/** The logins of the workspace dataset's `PERSON` records, or an empty list where there is no dataset, no provider or no record. */
+function peopleOf(root: string): string[] {
   const repo = workspaceRepoOf(root);
-  const people = repo ? json(join(repo, "data", "company", "people.data.json"))?.people : null;
-  return Array.isArray(people) ? people : [];
+  const dataset = repo ? workspaceDataset(repo) : null;
+  if (!repo || !dataset) return [];
+  const key = `${repo}\n${dataset}`;
+  const held = memo.get(key);
+  if (held) return held;
+  const pkg = providerPackage(repo, root);
+  let logins: string[] = [];
+  if (pkg) {
+    try {
+      const text = execFileSync(process.execPath, ["-e", READER, pkg, datasetsRootOf(repo), dataset], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60000 });
+      logins = (JSON.parse(text) as unknown[]).filter((one): one is string => typeof one === "string");
+    } catch { logins = []; }
+  }
+  memo.set(key, logins);
+  return logins;
 }
 
-/** The person a Git email stands for: the people key that lists it, else the email's local part. Null for no email. */
+/** The names a Git email gives: its local part, and for a GitHub no-reply address (`12345+login@users.noreply.github.com`) the login after the `+`. */
+function namesIn(mail: string): string[] {
+  const local = mail.split("@")[0] ?? "";
+  const login = mail.endsWith("@users.noreply.github.com") && local.includes("+") ? local.split("+").pop() ?? "" : "";
+  return [login, local].filter(Boolean);
+}
+
+/** The person a Git email stands for: the `login` of the `PERSON` record the email names, else the email's local part. Null for no email. */
 export function personForEmail(root: string, email: string | null): string | null {
   const mail = email?.trim().toLowerCase();
   if (!mail) return null;
-  for (const one of peopleOf(root)) {
-    const listed = [one?.email, ...(Array.isArray(one?.emails) ? one.emails : [])].filter((x) => typeof x === "string").map((x: string) => x.toLowerCase());
-    if (listed.includes(mail) && typeof one.login === "string" && one.login) return one.login;
+  const names = namesIn(mail);
+  const logins = peopleOf(root);
+  for (const name of names) {
+    const found = logins.find((login) => login.toLowerCase() === name);
+    if (found) return found;
   }
   return mail.split("@")[0] || null;
 }

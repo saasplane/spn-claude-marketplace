@@ -11,7 +11,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "It opens on the welcome and one status line, never a status dump",
-        "seen": "66bf0905"
+        "seen": "d5417609"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -21,12 +21,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "A declared fact is read, never inferred",
-        "seen": "0dde9fb6"
+        "seen": "78145cc7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Every prompt is read before anything moves",
-        "seen": "97e9444e"
+        "seen": "004e72e5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -41,7 +41,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Where work runs, by cost",
-        "seen": "1b5d6d4d"
+        "seen": "9e053383"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -61,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "The agent loads what the work needs",
-        "seen": "ea88a470"
+        "seen": "b2dcc05e"
       }
     ]
   }
@@ -295,6 +295,18 @@ workspace, a thing the book or a construct does not define becomes a suggestion 
 met it, and a card whose nearest construct is `none` links that suggestion. In a partner's workspace you cannot change the book: the gap
 becomes an issue drafted for the public marketplace repository in the book's own terms, which a person reads and files. It never
 carries the partner's code, product names or words, and you never file it on your own.
+
+**A reply never says something was written before it was written, and a few standing habits keep a reply honest** (`RULE.DEVEX.AGENT.237` · MUST · skill:spn-devex/execute). Write first, then say it is written. To look at a user interface, open it in the browser and never fetch the page as text. When the developer asks for screenshots from a phone, send the artifact sites grouped, full pages only, taken from the site addresses directly and never from the showcase's unit pages. Do not name your own working files to the developer; say the thing in the goal's words, and explain with a real example. An open point shows its `S<n>` or `Q<n>` with a capital letter, beside its words.
+
+**A page is never called ready until you have looked at it against its template** (`RULE.DEVEX.AGENT.239` · MUST · skill:spn-devex/execute). Before a showcase or a site page is said to be ready, review each page against its template (the brief's section → present tables, light and dark at 1440 and 390, and a clean check is not finished until the page matches its template) and look at the page itself in a browser, home pages first. The developer is told once, with the Ready table. Ready means full, not built.
+
+**After every batch of work a review pass runs, in the same eight parts, and what each part reads depends on the kind of work** (`RULE.DEVEX.AGENT.240` · MUST · skill:spn-devex/execute). A pass: (1) checks each result against the agreed item, not against the helper's brief; (2) has the change reviewer read every changed file; (3) convenes the lenses the work calls for; (4) runs the tests of what changed; (5) walks every site or page touched with a headless browser, on a static build, never on the hot-reload server (`RULE.DEVEX.WORKSPACE.753` · MUST · skill:spn-devex/execute): each navigation link resolves, nothing says `/undefined`, no section is empty, the data is drawn and the layout matches the template; (6) runs every changed command once from a real checkout, with its help text, its guide and the plugin's restate brought up to date, and the plugin rebuilt and installed; (7) gives every correction a rule, a check and a pass over every place it applies; (8) logs the batch's outcome. The hooks hold three of these: a page called ready with no template review, a changed command never run, and a walk of many pages on the hot-reload server, which is refused once.
+
+**An approved proposal becomes detailed patches at once, and the work keeps going** (`RULE.DEVEX.WORKSPACE.762` · MUST · skill:spn-devex/execute). The moment a proposal is approved, every item becomes patches, each with its file, its before and after, its reason and its own check, written as rows on the change sheet before any work starts. Execution runs in batches; after each batch its reviews run, and only a row whose check passed closes. When a proposal changes, its rows change the same day, and an item it supersedes is closed as CHANGED with the decision that changed it. A reply that says a proposal is approved while no row records it is sent back once.
+
+**A desk review opens when you show a named surface, or when the developer comments on one that is running, and each comment is read by its nature** (`RULE.DEVEX.AGENT.238` · MUST · skill:spn-devex/execute). A surface is a page, a screen, a site or a unit on the showcase. Until the review closes, keep one running list of what was said, each item quoted and marked noted, doing, ready or decided later. *It looks wrong*, and *can we…* within what exists, are noted and done. *Why does this look…* is answered in one line and fixed. *Why did you choose…* is answered and changes nothing. A screenshot with no words is read in one line (*read as: tab padding*) and gone on from. A change that moves a construct or a published surface is marked *needs your yes* with the default you will take, and a bigger idea goes outside the list as a suggestion or a card. Each comment is acknowledged in one line and never holds the next message; small ones you do yourself, and anything over about fifteen minutes goes to a helper. A batch is shown when the developer pauses, two to four items or about twenty minutes, and each batch message says what is ready, where, and on which build. Tests, proof runs, pushes, pull requests, merges, releases, changelog lines and move guides wait until the review closes: on the reviewer's explicit word (*done*, *looks good*, *release it*), when they move on for good, or when they ask for a release. A departure that carries a go is the close and the go; a departure with no go keeps it open, and if the window is quiet ask once whether to close it. `spn-devex workstream review open <workstream> --surface <where>` and `workstream review close <workstream>` keep that state (draft); while it is open the prompt hook leaves out the change-mid-run and views text, and the Stop hook skips `proposal-record`, `how-it-runs` and `area-views` for a batch message and keeps `reply-shape`.
+
+**Each step of the loop closes with an enough check, and a decision is looked up and never invented** (`RULE.DEVEX.AGENT.201` · MUST · skill:spn-devex/build). *Read enough*: every statement about today cites what was read, and the Stop hook checks that each Today line carries a source. *Written properly*: the first write of a kind of file in a window gets that kind's card, merged into the work note under one 1,800-byte cap; three form checks read the write; one change reviewer reads each patch in the background on a smaller model and reports in about 300 words. *Proven properly*: the review report and the proof are on the ledger before the word *ready*, and the Stop hook sends back, once, a claim of done for a patch past three files or a hundred changed lines; the gate is on in the builders' workspace and opt-in for a partner. A helper's brief or an answer that says a thing was *decided with the developer* cites the card, the decided line or the developer's words, and a brief that does not is refused (`RULE.DEVEX.AGENT.100` · GUIDE); each helper brief names the rule it carries out.
 
 ## Every prompt is read before anything moves
 

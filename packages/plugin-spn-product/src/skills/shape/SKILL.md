@@ -9,11 +9,11 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/",
-        "seen": "be22aa4e"
+        "seen": "059155cb"
       }
     ]
   }
@@ -30,7 +30,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 
 **You do not draft every page and present them.** Each page is a gate: you write one, the person reviews it, and only then do you go on. Read the industry brief first (`brief`); if none exists, run `brief` before the first page.
 
-1. **Purpose** — the words, the vision, the goals named, the outcomes (`purpose.md`; `brief` owns the research, you write what the partner agrees).
+1. **Purpose** — the words, the vision, the goals named, the outcomes (`purpose.md`; `brief` owns the research, you write what the partner agrees). Pick the template by the repository's level, read from its manifest and the product records, never asked: the lead repository of the first product starts from the starter README in `refs/devex/workspace/docs/templates/docs/purpose/starter-template.md` and grows the seven pages (README · Why · Vision · Who · What · How · Goals) from that folder's templates as each section becomes real; a part repository's README is Why, What and How and links up for the rest. When a second product arrives, lift what both share (Why's industry and belief, the Vision, the Who) into the workspace as the Organization set (`purpose.md` has the table).
 2. **People** — the industry, each audience and its jobs, the deciders seated per function in the organization model (`people.md`).
 3. **Domains** — the domain map: each domain, the records it owns and the doors between (`RULE.SUPPORT.PRODUCT.010` · MUST · skill:spn-product/shape). Start it from an idea, a reference read whole or a migration (`RULE.SUPPORT.PRODUCT.011` · MUST · skill:spn-product/shape); each record has one owning domain (`RULE.SUPPORT.PRODUCT.012` · MUST · skill:spn-product/shape).
 4. **Journeys** — one journey for one audience naming its surfaces (`RULE.SUPPORT.PRODUCT.013` · MUST · skill:spn-product/shape); each step reaches a behaviour row (`RULE.SUPPORT.PRODUCT.014` · MUST · skill:spn-product/shape).
@@ -39,12 +39,14 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 7. **Goals** — each a goal, what the product aims for in a period, judged by KPIs named by Analytics' word, each with a direction, and a wrong-if, with a target only where a number is held (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief); written as records in the workspace's goals dataset, which the Goals page shows (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape). The full scorecard exists from day one as a blueprint (`RULE.SUPPORT.PRODUCT.045` · MUST · skill:spn-product/shape): every KPI carries a definition, a direction, an owner, the stage it becomes active (alpha, beta or open) and its source (`RULE.SUPPORT.PRODUCT.046` · MUST · skill:spn-product/shape), and one that is not active yet shows when and from where it starts, never an empty cell (`RULE.SUPPORT.PRODUCT.047` · MUST · skill:spn-product/shape).
 8. **Offer** — who pays, which plans exist, what each includes and what each costs, written once as the product's commercial spine and read everywhere else (`RULE.SUPPORT.PRODUCT.049` · MUST · skill:spn-product/shape). SaaS Plane decides and records the business and never operates it (`RULE.SUPPORT.PRODUCT.048` · MUST · skill:spn-product/shape): no page claims a plan is billed, because Subscriptions is planned, not built. Propose plans and prices with the reason and the brief's dated sources; the developer or partner decides.
 9. **Readings** — what comes back from the running product and its business: each reading names its source and the date it was read, and a figure with no source is never stated (`RULE.SUPPORT.PRODUCT.050` · MUST · skill:spn-product/review). A missed measure raises a question whose answer joins the decided ground, and each turn of work starts from what is decided (`RULE.SUPPORT.PRODUCT.051` · MUST · skill:spn-product/shape).
-10. **Documents** — a business document is rendered from the offer and the readings, carries its date and names the source of each figure, and is drawn again when a source changes, never edited apart (`RULE.SUPPORT.PRODUCT.052` · MUST · skill:spn-product/shape). It never states revenue, traction, a customer name, an undated market size, a forecast, runway, a valuation, a competitor's figures or a legal or securities claim the pages and readings do not hold; where they lack the fact, leave it out and ask (`RULE.SUPPORT.PRODUCT.053` · MUST · skill:spn-product/review). The book names a `document` skill for the rendering; this plugin ships none, so until one exists write the document by hand from the same sources and keep to these two rules.
+10. **Documents** — a business document is rendered from the offer and the readings, carries its date and names the source of each figure, and is drawn again when a source changes, never edited apart (`RULE.SUPPORT.PRODUCT.052` · MUST · skill:spn-product/shape). It never states revenue, traction, a customer name, an undated market size, a forecast, runway, a valuation, a competitor's figures or a legal or securities claim the pages and readings do not hold; where they lack the fact, leave it out and ask (`RULE.SUPPORT.PRODUCT.053` · MUST · skill:spn-product/review). The `document` skill renders it, from the same sources and under these two rules.
 11. **Website and legal pages** — walk the founder's site pages and write the legal facts file the scaffold reads (the next section). It comes last, because the pages follow from the brief and the people, domains and journeys already agreed.
 
 ## A partner's own lists, and the data a screen shows
 
 **A list the partner keeps for itself, such as suppliers, assets or members, is a CUSTOM record type** and not a module of its own. In the domains step, place each record by the one rule (`refs/support/data/records.md`, spn-apps): SYSTEM where the product's own code or promise depends on its fields, CUSTOM where only the partner knows the shape. Say which in the page, and that the partner's organization makes the type from its own dataset.
+
+**Write each journey's demo scenario and its cast at shape, before any record.** A scenario is a happy path and one blocked or empty path, from the partner's own domain; the dataset is sized by the scenarios it plays and never by a row count (`RULE.SUPPORT.APPS.356` · MUST · skill:spn-devex/build). The cast and the scenarios are what the dataset steps below, and the Surface site's samples, are written from.
 
 **Sample data for the partner is written in the partner's own domain, as a dataset with a timeline.** Set its `referenceDate`; write each story date as a `ref` stamp (`ref-24d`, `ref+2d@10:00`) and keep real days fixed; write history with a script; give every record its `id` and `isActive`; and finish with `spnutils data dataset check`. The dataset's form and commands are the Data refs' (`refs/support/data/datasets.md`, spn-apps).
 
@@ -104,7 +106,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 - **Work is tracked through a provider. GitHub issues and projects come first, and any other tracker is added behind the same seat.** (`RULE.SUPPORT.PRODUCT.026` · MUST · skill:spn-product/shape)
 - **A page names no tracker's own words above the provider line.** (`RULE.SUPPORT.PRODUCT.027` · MUST · skill:spn-product/shape)
 - **Each kind of product page has one seat in the product's lead repository, and the workspace holds one Products domain with a construct page for each product.** (`RULE.SUPPORT.PRODUCT.029` · MUST · skill:spn-product/shape)
-- **The workspace repository keeps one list of people, in `01-purpose/03-people.md`, and a code repository names only people from that list.** (`RULE.SUPPORT.PRODUCT.030` · MUST · skill:spn-product/shape)
+- **The workspace repository keeps one list of people, in `01-purpose/03-who.md`, and a code repository names only people from that list.** (`RULE.SUPPORT.PRODUCT.030` · MUST · skill:spn-product/shape)
 - **A journey is written on the face of `03-behaviors/` in the workspace repository, and each of its steps links the promise it reaches.** (`RULE.SUPPORT.PRODUCT.031` · MUST · skill:spn-product/shape)
 - **A requirement is a story of who can do what and sees what, and it is written as planned behaviour rows in `03-behaviors/<domain>/`, with Sees as its acceptance.** (`RULE.SUPPORT.PRODUCT.032` · MUST · skill:spn-product/shape)
 - **A product's goals are records in the workspace's goals dataset, and its Goals page shows them in a part the docs build generates from those records, never retyped** (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape)

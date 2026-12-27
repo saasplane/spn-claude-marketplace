@@ -1,6 +1,8 @@
 // `checks/commit-by-path.ts` — a Bash call that stages or commits more than the window's own files is
-// refused, and the refusal names the command to use. Every refusal case below is a command the developer
-// corrected, and every one passes on today's plugin, because no check reads these commands.
+// refused, and the refusal names the command to use. It refuses `git add -A` and `git add .`, a commit with no path, a stash,
+// `--pathspec-from-file`, a path of a file never committed, a path-limited commit during a merge, and a push or remote add inside
+// `.spndevex`; it passes a commit that names its files, and a pathless commit of staged deletions the command names. Every refusal
+// case is a command the developer corrected.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -99,6 +101,31 @@ console.log("\n=== a pathless commit of staged deletions the command names (MKT.
     writeFileSync(join(repo, "keep.ts"), "// changed\n"); git("add", "keep.ts");
     const modified = checkCommitByPath(bash(`${C} -m "x" Old.ts Older.ts keep.ts`, repo));
     ok("a staged change that holds a modification is refused", kind(modified) === "deny", JSON.stringify(modified));
+  } finally { rmSync(repo, { recursive: true, force: true }); }
+}
+
+console.log("\n=== files never committed, paths read from a file, and a path-limited commit during a merge (RULE.DEVEX.WORKSPACE.757, .314, .756)");
+{
+  const C = "git " + "commit";
+  const never = ".github/workflows/ci.yml";
+  for (const path of [".github/workflows/ci.yml", ".github/CODEOWNERS", "apps/x/deploy.yml", "apps/service-platform-ts/.debug/log.txt", "packages/a/.debug/x.json"]) {
+    const added = checkCommitByPath(bash(`git add ${path}`));
+    ok(`[MKT.HOOKS.609] [RULE.DEVEX.WORKSPACE.757] known-bad: adding ${path} is refused`, kind(added) === "deny" && added.deny.includes("never committed"), JSON.stringify(added));
+  }
+  ok("[MKT.HOOKS.609] [RULE.DEVEX.WORKSPACE.757] known-bad: a commit that names a workflow after -- is refused", kind(checkCommitByPath(bash(`${C} -m "x" -- a.ts ${never}`))) === "deny");
+  ok("[MKT.HOOKS.609] [RULE.DEVEX.WORKSPACE.757] a file that only looks like one passes", kind(checkCommitByPath(bash("git add packages/a/src/deploy-plan.ts docs/debug.md"))) === "silent");
+  ok("[MKT.HOOKS.610] [RULE.DEVEX.WORKSPACE.314] known-bad: --pathspec-from-file is refused", kind(checkCommitByPath(bash(`${C} -m "x" --pathspec-from-file=list.txt`))) === "deny" && kind(checkCommitByPath(bash("git add --pathspec-from-file list.txt"))) === "deny");
+  // A commit that names a path after -- passes the no-path refusal, so only the pathspec refusal can stop this one.
+  const fromFile = checkCommitByPath(bash(`${C} -F msg.txt --pathspec-from-file=list.txt -- a.ts`));
+  ok("[MKT.HOOKS.610] [RULE.DEVEX.WORKSPACE.314] known-bad: a commit with -F, a path after -- and --pathspec-from-file reaches the pathspec refusal", kind(fromFile) === "deny" && fromFile.deny.includes("--pathspec-from-file") && !fromFile.deny.includes("no path"), JSON.stringify(fromFile));
+  const repo = mkdtempSync(join(tmpdir(), "spn-cbp-merge-"));
+  try {
+    execFileSync("git", ["init", "-q"], { cwd: repo, stdio: "ignore" });
+    ok("[MKT.HOOKS.611] [RULE.DEVEX.WORKSPACE.756] a path-limited commit with no merge under way passes", kind(checkCommitByPath(bash(`${C} -m "x" -- a.ts`, repo))) === "silent");
+    writeFileSync(join(repo, ".git", "MERGE_HEAD"), "0000000000000000000000000000000000000000\n");
+    const during = checkCommitByPath(bash(`${C} -m "x" -- a.ts`, repo));
+    ok("[MKT.HOOKS.611] [RULE.DEVEX.WORKSPACE.756] known-bad: a path-limited commit during a merge is refused, naming -i", kind(during) === "deny" && during.deny.includes("-i"), JSON.stringify(during));
+    ok("[MKT.HOOKS.611] [RULE.DEVEX.WORKSPACE.756] the same commit with -i during a merge passes", kind(checkCommitByPath(bash(`${C} -i -m "x" -- a.ts`, repo))) === "silent");
   } finally { rmSync(repo, { recursive: true, force: true }); }
 }
 

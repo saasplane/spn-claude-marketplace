@@ -3,7 +3,10 @@
 //
 // The loop event stream: `.spndevex/.debug/telemetry/loop.jsonl`, one line for each event of the four steps, read, discuss, write and prove.
 //
-//   { ts, window, work, step, event, kind?, path?, outcome?, ms? }
+//   { ts, window, work, step, event, kind?, path?, outcome?, ms?, tokens? }
+//
+// THE EVENTS BY STEP. read: kind-card, cited, reread, shown-file-uncited. discuss: marked, card-raised, panel-verdict, reply, file-change-table, decided-without-anchor, uncited-claim.
+// write: note, commit, review, fixed. prove: proof, ready-claimed, ready-refused, act-refused, push, pr-open, merge, release, serve-start, serve-stop, install.
 //
 // ONE FILE FOR EACH WRITER. `hooks.jsonl` is high volume and `loop.jsonl` is rare, so a merged file would rotate the rare lines away
 // first. They share one envelope (`ts`, `window`, `work`, `step`) and `debug loop show` joins them by work or step.
@@ -27,6 +30,8 @@ export type LoopEvent = {
   path?: string;
   outcome?: string;
   ms?: number;
+  /** The tokens the step cost, where the writer knows them (a counted number, never content). */
+  tokens?: number;
 };
 
 /** An order file's path, read from the folder names the docs tree declares: the workstreams container, a lifecycle state, a workstream, an arc, and the order. */

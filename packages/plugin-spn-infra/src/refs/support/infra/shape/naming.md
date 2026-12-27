@@ -5,12 +5,12 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/01-shape/02-coordinates.md",
-        "seen": "e154fad5"
+        "seen": "c1c51465"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/06-modules/02-config.md",
         "section": "The published vocabulary",
-        "seen": "89632ac6"
+        "seen": "7b6d6ac0"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/06-modules.md",
@@ -67,7 +67,7 @@ custom domain      customer-owned               outside the zone, its own certif
 - **Locally** (`RULE.SUPPORT.INFRA.079` · MUST · skill:spn-infra/implement): `{world}-{service}.{lc-domain}` for every service, engines included — `dmo-storage-app` · `dmo-sas-storage-app` · `idp-auth` · `dmo-database.lc-spndemo.app:9000` · `dmo-sas-cache.lc-spndemo.app:9011`. The machine's resolver answers the host with `127.0.0.1`, so nothing is proxied and no engine protocol is intercepted. The port still tells transports apart, and the hostname carries the world. Each port comes from the five hundred the platform declares (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement); see `../providers/local/04-addressing.md`. Server certificates are minted per `{world}-{family}`, so an engine presents a certificate for the name you dial.
 - **A module is addressed like an application**: its row's code is the purpose word, and it answers at `{env}-{code}.internal.{spd}` in an environment, `{code}.internal.{spd}` for a platform and `{code}.internal.{company domain}` for the organization; a further surface is `{code}-{surface}` in the same places. Locally its compose project is `{org}-{spc}-mod-{code}` and its main address `{code}.{local domain}`.
 - **Module namespaces are validated** (`RULE.SUPPORT.INFRA.056` · MUST · skill:spn-infra/implement): no kindCode may equal a declared module code or begin with one plus a hyphen.
-- **Two labels belong to the grammar and never to a deployment** (`RULE.SUPPORT.INFRA.119` · MUST · skill:spn-infra/implement): `gateway`, which is each gateway's own host, and any label that ends `-remote`, which is an application's remote port. `spnutils infra validate` refuses a deployment whose `subdomains` hold either, and names the row; the blueprint refuses a deployment label `gateway` as well, because it would take the record every route's host points at.
+- **Three labels belong to the grammar and never to a deployment** (`RULE.SUPPORT.INFRA.119` · MUST · skill:spn-infra/implement): `gateway`, which is each gateway's own host, any label that ends `-remote`, which is an application's remote port, and `workspace-static`, the local workspace host, reserved as `static` and `{world}-static` are. `spnutils infra validate` refuses a deployment whose `subdomains` hold any of them, and names the row; the blueprint refuses a deployment label `gateway` as well, because it would take the record every route's host points at.
 - **Engine records**: the environment apply writes them into the private zone, pointing at whatever the hosting rendered. Use these names in published endpoint facts, **never provider hostnames** — an engine swap flips a record, and every consumer follows.
 - **PROD keeps `{env}` like every environment.** A bare name never exists as grammar, so published facts, config documents and minted URLs are env-pinned always.
 - One single-level wildcard per zone covers every present and future name — adding an environment, app, space, or module service never issues a certificate. Adding a service domain issues exactly that domain's own pair.

@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/05-config/01-env.md",
-        "seen": "272cb455"
+        "seen": "1adb16db"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/10-configuration.md",
-        "seen": "7ad7c6b6"
+        "seen": "63688fbb"
       }
     ],
     "decisions": [],
@@ -37,14 +37,16 @@ An env file is read top to bottom by somebody looking for one key, so the groups
 
 | | Group | What belongs in it |
 | --- | --- | --- |
-| 1 | `{CODE}_PLATFORM_` | what this node **belongs to**. A platform app has one; a standalone app does not, and that absence is correct rather than a gap |
-| 2 | `{CODE}_RESOURCE_` | what it **consumes** — database, cache, queue, storage. One banner per resource |
-| 3 | the entries | what it **publishes** — `{CODE}_API_`, and a queue or CLI entry where the node has one |
-| 4 | `{CODE}_HEALTH_` · `{CODE}_LOG_` · `{CODE}_AUTH_` | what every process **carries** whatever it serves — the providers and the app's own configuration |
-| 5 | `{CODE}_{MOD}_` | one block per module the app composes |
+| 1 | `{SPC}_ORGANIZATION_` · `{SPC}_PLATFORM_` · `{APP}_DEPLOYMENT_` | what this node **belongs to** and what this running deployment **is** — the estate renders them. A platform app has the platform's; a standalone app does not, and that absence is correct rather than a gap |
+| 2 | `{INFRA}_RESOURCE_{FAM}_{WORLD}_` | what it **consumes** — database, cache, queue, storage, seal. One banner per resource block |
+| 3 | `{APP}_API_` and the other entries | what it **publishes** — the API entry, and a queue or CLI entry where the node has one |
+| 4 | `{APP}_LOG_` · `{APP}_TELEMETRY_` · `{APP}_AUTH_` · `{APP}_REMOTE_` | what every process **carries** whatever it serves — the app shell's own families |
+| 5 | `{APP}_{MODULE}_` | one block per module the app composes, the platform's and its own; only a module's `SEED` keys sit under the platform's code |
 
-Group 4 is not part of group 3, and the distinction is load-bearing: a processor with no API entry still answers a probe, still logs and still authenticates — the entry table starts `HEALTH` in `QUEUE` mode — so filing any of the three under `API` would tie them to a surface they do not depend on.
+The health listener's port is a deployment fact, `{APP}_DEPLOYMENT_HEALTH_PORT`, so it sits with group 1 and not under `API`: a processor with no API entry still answers a probe, still logs and still authenticates.
 
 **Every sub-level carries its own banner**, in the shape the resource blocks already use — `# Resource: cache — …`, `# Entry: API — …`, `# Module: USER`. A key added with no banner above it is a key the next reader has to guess the owner of.
 
-**A port and an endpoint are different facts**, and both are owed: `{CODE}_API_PORT` says how the app **binds**, `{CODE}_API_ENDPOINTS` says where a consumer **reaches** it. A bind host cannot stand in for an endpoint — `0.0.0.0` is nowhere anything can call — and an endpoint is **published, never composed**: a reader building `{env}-{label}.{base}` is a second place knowing the host grammar. The exception is a surface that is never published at all, such as health, which is always reached on the loopback at `{CODE}_HEALTH_PORT`.
+**A port and an endpoint are different facts**, and both are owed: `{APP}_DEPLOYMENT_API_PORT` says how the app **binds** (with `{APP}_DEPLOYMENT_API_HOST`; the remote listener has its own `{APP}_DEPLOYMENT_API_REMOTE_PORT`), and where a consumer **reaches** a service is published by the estate as `{SPC}_REMOTE_SERVICE_*`, which a consumer joins to its module's `{APP}_{MODULE}_REMOTE_ENDPOINTS`. A bind host cannot stand in for an endpoint — `0.0.0.0` is nowhere anything can call — and an endpoint is **published, never composed**: a reader building `{env}-{label}.{base}` is a second place knowing the host grammar. Boot refuses the retired forms (`_API_PORT`, `_API_HOST`, `_HEALTH_PORT`, `_DEPLOYMENT_KIND_CODE`) by naming the new key. Two launcher facts, `APP_ENV` and `APP_MODE`, are set by the operator or the command line and never inside an env file.
+
+**A module declares the env keys its service reads** as `<MOD>_ENV_KEY_SET` (groups of `PLAIN` or `CASES` keys, each key `CONFIG` or `SEED`, a secret with no default), handed over by `getEnvKeySet()` and published in the symbol index under the role `ENV`; `infra config render` writes each group as a section of the env file, and boot names every missing required key at once. A module reads no key it does not declare, and the estate's keys are in no module's list.

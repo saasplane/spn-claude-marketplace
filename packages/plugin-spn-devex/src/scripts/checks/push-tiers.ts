@@ -6,7 +6,12 @@
 // `spnutils repo prove`'S ANSWER, never this check's own: it runs `repo prove --plan` against the base, and the push
 // passes only when the plan has no file to run. A repository whose world has no `repo prove` yet (an estate node, or an
 // installed spnutils without the command) keeps the older question: a whole, green run stamped by spnutils on the tree at
-// HEAD, and the refusal says so. What a push carries is the nodes of `origin/<base>..HEAD`, where `<base>` is `develop`
+// HEAD, and the refusal says so.
+//
+// ONE QUESTION FOR A REPOSITORY WITH `repo prove`: is a node and tier proven, which is true when every owed file has a verdict for its exact
+// key. A run narrowed by files or names is therefore no ground for a refusal and no proof either (RULE.SUPPORT.APPS.228); the plan's answer
+// decides, and a verdict reused for the very key of the pushed tree counts as a whole green run (`reused` in the plan's row). Only the
+// stamp question of the older world still reads a stamp's `narrowed` flag, because a stamp is all it has. What a push carries is the nodes of `origin/<base>..HEAD`, where `<base>` is `develop`
 // unless the branch's git config records another (`branch.<name>.spnBase`). It reads files and runs git and `spnutils` only.
 
 import { execFileSync, spawnSync } from "node:child_process";
@@ -485,7 +490,8 @@ export function checkPushTiers(payload: Payload): Verdict {
       `Denied: this push carries changes to packages whose owed test files have no verdict at HEAD, and \`spnutils repo prove --plan\` would run them ` +
       `(RULE.DEVEX.WORKSPACE.281, RULE.DEVEX.UTILS.542).\n${toRun.join("\n")}\n` +
       `Run \`${proveCommand}\` from \`${repo}\`, which runs only those files and keeps a verdict for each that passes, then push again. ` +
-      `A verdict counts for its key alone: a file another window left in the package, or a test that read a changed file, changes the key.`);
+      `A verdict counts for its key alone: a file another window left in the package, or a test that read a changed file, changes the key. ` +
+      `A run narrowed by files or names is not asked about and proves no node: every owed file needs its own verdict.`);
   }
   const fellBack = fallback
     ? "This repository's world has no `repo prove` yet for its estate nodes, or the installed spnutils lacks the command, so those nodes keep the older check: a whole, green run stamped on the tree at HEAD."

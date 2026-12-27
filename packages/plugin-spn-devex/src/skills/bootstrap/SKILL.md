@@ -9,11 +9,11 @@ description: Open the door of an empty workspace and start a partner's new platf
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
-        "seen": "4d19f9db"
+        "seen": "891983b5"
       }
     ]
   }
@@ -49,13 +49,14 @@ The ground is what must exist before you can create a repository or stand an est
 - **An item turns Done only when its check passes.** `gh auth status`, `spnutils workspace status`, a registry read as the person, `spnutils workspace env show` for the keys. Their word that it is done is not the check.
 - **A cloud read waits for their yes at that step.** The cloud account, Organizations, the quota case and the identity seat are read only, each on the developer's approval at that step, and no AWS read happens before it. Ask each time.
 - **The first build waits only on the items marked `GO`.** The organization and a product's shape need Node and `spnutils` only, and Docker, keys and the local stack are checked at the first build. A founder with no domain or cloud account yet finishes both, and the `CLOUD` items carry to the cloud walk.
+- **The cloud is the partner's own account, never one Launchpad hosts.** Launchpad never vends or manages a partner's AWS account, so the ground's cloud items name the partner's own account and the role they grant, and each apply waits for their approval; there is no vended or managed-account mode. Before AWS is connected the work runs with no cloud: the bootstrap pages and the runner's local estate.
 - **The decisions stay in the workstreams.** The domain's name, the cloud and the region are the founder's answers, never the ground's; the ground only says whether what was decided exists yet.
 
 ## A new platform — a short bootstrap, and the partner plans the rest
 
 **A new platform starts in two to three short workstreams, the organization first, and the partner plans the rest** (`RULE.DEVEX.AGENT.193` · MUST · skill:spn-devex/bootstrap). `workspace init` makes the three repositories every organization has, and bootstrap also writes the organization's Compass, the page that links every address the organization has; each product's Compass appears with the product.
 
-1. **The organization, always made.** A conversation with no Docker: the purpose, the map of products with each one's planned repository, the industry brief, the brand basics, the team, the goals blueprint, and who pays with the model options.
+1. **The organization, always made.** A conversation with no Docker: the purpose (written into the workspace's starter README, `refs/devex/workspace/docs/templates/docs/purpose/starter-template.md`, with Why › Industry the industry brief that the product plugin's `brief` skill writes from named, dated sources), the map of products with each one's planned repository, the industry brief, the brand basics, the team, the goals blueprint, and who pays with the model options.
 2. **One product's shape, optional.** The product repository from its skeleton, in three chunks: A the high level, B the domains and the contract, C real units. Each chunk is a commit, and only the sites it feeds are drawn again.
 3. **That product's first build.** The service, its migrations and the local estate, where Docker and the keys are checked, and a journey test.
 
@@ -497,6 +498,6 @@ Wear `refs/devex/agent/lenses/infra.md` throughout — a resource that is not de
 - **An arc is created when its work starts, or with every one of its sections naming what it waits on; a workstream written from a layout opens all its arcs at once, and none of them is empty, because each section says what it still needs and what it waits for** (`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap)
 - **The layout data is the workstream's structure, kept in the plugin as data and read-only: its rounds, each round's sections and subsections, the views that start a round and the views that join it, the arcs, and the tree of where each arc lands; a change to it is a change to the book and the plugins, never to one workstream** (`RULE.DEVEX.WORKSPACE.540` · MUST · skill:spn-devex/bootstrap)
 - **An answer is recorded once, as a decision in the founder's words with its day, and every section that uses it cites that decision; a changed answer reopens every section that cites it, marking each `PROPOSED` again** (`RULE.DEVEX.WORKSPACE.541` · MUST · skill:spn-devex/bootstrap)
-- **A repository's world is one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA or CLAUDE_MARKETPLACE, and a workspace repository's config holds its organization alone** (`RULE.DEVEX.WORKSPACE.584` · MUST · skill:spn-devex/bootstrap)
+- **A repository's world is one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA, CLAUDE_MARKETPLACE or GENERAL, and a workspace repository's config holds its organization alone** (`RULE.DEVEX.WORKSPACE.584` · MUST · skill:spn-devex/bootstrap)
 - **`workspace init <code> --name "<Name>"` is the one day-0 command, with or without `--github <org>`, and the repositories it makes start thin** (`RULE.DEVEX.WORKSPACE.585` · MUST · skill:spn-devex/bootstrap)
 - **A scaffold writes only what init knows, and a provider is asked for when the work first needs its category** (`RULE.DEVEX.WORKSPACE.586` · MUST · skill:spn-devex/bootstrap)

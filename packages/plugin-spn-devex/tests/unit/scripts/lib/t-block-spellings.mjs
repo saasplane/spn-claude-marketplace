@@ -19,9 +19,9 @@ const say = (text, strict = true) => spellingFindings(`## A part\n\n${text}\n`, 
 console.log("=== RULE.DEVEX.WORKSPACE.626 — one dialect: every spelling the chapter lists reads clean");
 {
   const listed = [
-    ":::records{view=rows name=Plan facts=end}\n- **Solo** — one teacher\n  - Seats: 12\n:::",
-    ":::records{view=grid}\n- [**Workshops**](workshops.md) — what a learner can book\n:::",
-    ":::records{view=pager}\n- [Previous: Enrolments](enrolments.md)\n:::",
+    ":::items{view=rows name=Plan facts=end}\n- **Solo** — one teacher\n  - Seats: 12\n:::",
+    ":::items{view=grid}\n- [**Workshops**](workshops.md) — what a learner can book\n:::",
+    ":::items{view=pager}\n- [Previous: Enrolments](enrolments.md)\n:::",
     ":::panel[Teachers]{frame=card href=\"teachers.md\"}\nWho runs each session.\n:::",
     ":::card[Q143 · Which seats stay open?]{accent=warning}\nOpen.\n:::",
     "::::tabs{look=pill}\n:::tab[Rooms]\n- **Wheel room** — twelve wheels\n:::\n:::tab[Teaching]\n- **Mornings** — wheel work\n:::\n::::",
@@ -34,16 +34,17 @@ console.log("=== RULE.DEVEX.WORKSPACE.626 — one dialect: every spelling the ch
     "```ts file=packages/x/src/theme.ts lines=3-12 mark=5-6\n```\n\n```sh run=claude\n$ atelier workshops list\n```\n\n```tree\nacademy/  one folder\n```",
     "```dg\n{ \"kind\": \"map\", \"boxes\": [{ \"id\": \"a\", \"label\": \"A\" }], \"links\": [] }\n```",
     "```cards\nReading path | what the path covers | path.md\n```",
+    "::dataset{source=\"dataset:spn-workspace/saasplane-workspace/PERSON\" view=table columns=\"name, login\" sort=\"-name\" limit=10}",
   ];
   listed.forEach((spelling) => ok(`[RULE.DEVEX.WORKSPACE.626] silent: ${spelling.split("\n")[0].slice(0, 56)}`, say(spelling).length === 0, say(spelling).join(" | ")));
-  const inside = "````markdown\n```mermaid\ngraph TD\n```\n:::records{view=wide}\n````";
+  const inside = "````markdown\n```mermaid\ngraph TD\n```\n:::items{view=wide}\n````";
   ok("[RULE.DEVEX.WORKSPACE.626] a spelling inside a longer fence is the fence's text, read as none", say(inside).length === 0, say(inside).join(" | "));
 }
 
 console.log("\n=== RULE.DEVEX.WORKSPACE.627 — a spelling the chapter does not list is a finding that names what to write instead");
 {
   const catalog = say("```catalog layout=GRID\nHub | the page\n```");
-  ok("[RULE.DEVEX.WORKSPACE.627] red: a `catalog` fence names `:::records`", catalog.length === 1 && /retired/.test(catalog[0]) && /:::records/.test(catalog[0]), catalog.join(" | "));
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a `catalog` fence names `:::items`", catalog.length === 1 && /retired/.test(catalog[0]) && /:::items/.test(catalog[0]), catalog.join(" | "));
   const tabs = say("~~~tabs look=LINE\n--- A\ntext\n~~~");
   ok("[RULE.DEVEX.WORKSPACE.627] red: a tilde `tabs` fence names `::::tabs`", tabs.length === 1 && /::::tabs/.test(tabs[0]), tabs.join(" | "));
   ok("[RULE.DEVEX.WORKSPACE.627] red: a tilde `group` and a tilde `fold` each name their replacement", /:::panel/.test(say("~~~group Name | d\n~~~").join()) && /<details>/.test(say("~~~fold Why\n| a |\n~~~").join()));
@@ -52,13 +53,18 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.627 — a spelling the chapter does not 
   const upper = say(":::CALLOUT {\"callout\":\"INFO\"}\ntext\n:::");
   ok("[RULE.DEVEX.WORKSPACE.627] red: an uppercase `:::KIND {json}` container is a retired spelling", upper.length === 1 && /retired/.test(upper[0]), upper.join(" | "));
   const unknown = say(":::sidebar\ntext\n:::");
-  ok("[RULE.DEVEX.WORKSPACE.627] red: a container the chapter does not list is named with the list", unknown.length === 1 && /no container the chapter lists/.test(unknown[0]) && /records/.test(unknown[0]), unknown.join(" | "));
-  ok("[RULE.DEVEX.WORKSPACE.627] red: a view and a frame outside the lists are named", /no view of records/.test(say(":::records{view=wide}\n- x\n:::").join()) && /no frame of a panel/.test(say(":::panel[A]{frame=round}\nx\n:::").join()));
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a container the chapter does not list is named with the list", unknown.length === 1 && /no container the chapter lists/.test(unknown[0]) && /items/.test(unknown[0]), unknown.join(" | "));
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a view and a frame outside the lists are named", /no view of items/.test(say(":::items{view=wide}\n- x\n:::").join()) && /no frame of a panel/.test(say(":::panel[A]{frame=round}\nx\n:::").join()));
   const callout = say("> [!INFO]\n> text");
   ok("[RULE.DEVEX.WORKSPACE.627] red: a callout name outside the five is named with the one for its tone", callout.length === 1 && /`\[!NOTE\]`/.test(callout[0]), callout.join(" | "));
   const titled = say("> [!INFO] A title\n> text");
   ok("[RULE.DEVEX.WORKSPACE.627] red: a titled callout with a name outside the five is still named", titled.length === 1 && /`\[!NOTE\]`/.test(titled[0]), titled.join(" | "));
-  ok("[RULE.DEVEX.WORKSPACE.627] red: a container never closed is a RULE finding", /^RULE .*never closed/.test(say(":::records{view=rows}\n- x").join()), say(":::records{view=rows}\n- x").join());
+  ok("[RULE.DEVEX.WORKSPACE.627] red: a container never closed is a RULE finding", /^RULE .*never closed/.test(say(":::items{view=rows}\n- x").join()), say(":::items{view=rows}\n- x").join());
+  const records = say(":::records{view=grid}\n- **A** — a\n:::");
+  ok("[RULE.DEVEX.WORKSPACE.627] red: the retired `:::records` container names `:::items` and the `::dataset` leaf", records.length === 1 && /retired spelling/.test(records[0]) && /:::items/.test(records[0]) && /::dataset/.test(records[0]), records.join(" | "));
+  ok("[RULE.DEVEX.WORKSPACE.733] green: a `::dataset` leaf with a source and a view of table, rows, grid or facts reads clean", ["table", "rows", "grid", "facts"].every((view) => say(`::dataset{source="dataset:r/d/T" view=${view}}`).length === 0));
+  ok("[RULE.DEVEX.WORKSPACE.733] red: a `::dataset` leaf with a view outside the four, no source, an unknown key, or a body is a finding", /no view of a dataset leaf/.test(say('::dataset{source="dataset:r/d/T" view=pager}').join())
+    && /names its/.test(say("::dataset{view=table}").join()) && /no key of a/.test(say('::dataset{source="dataset:r/d/T" colour=red}').join()) && /has no body/.test(say(':::dataset{source="dataset:r/d/T"}\n- x\n:::').join()));
   ok("[RULE.DEVEX.WORKSPACE.627] green: the findings reach a seat file through blockFit, and `docs blocks units` hints", blockFit("## A part\n\n```catalog\nHub | the page\n```\n", false, "seat").some(([, message]) => /retired spelling/.test(message)));
 }
 
@@ -89,6 +95,21 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.638 — a code fence holds its code, and
   ok("[RULE.DEVEX.WORKSPACE.638] red: a fence that mixes views is a RULE finding", mixed.length === 1 && /never mixes views/.test(mixed[0]), mixed.join(" | "));
   const empty = say("```ts view=model file=a/b.ts\n```");
   ok("[RULE.DEVEX.WORKSPACE.638] red: a view over an empty body is a RULE finding", empty.length === 1 && /body is empty/.test(empty[0]), empty.join(" | "));
+  const fenceOf = (info, text, tag = "ts") => say(`\`\`\`${tag} ${info}\n${text}\n\`\`\``);
+  ok("[RULE.DEVEX.WORKSPACE.638] green: a root the body declares, and `opens=code`, `group=` with `tab=` are silent", fenceOf("view=model root=AtelierOrder opens=code group=g tab=Model file=a/b.ts", body).length === 0);
+  const undeclared = fenceOf("view=model root=Missing file=a/b.ts", body);
+  ok("[RULE.DEVEX.WORKSPACE.638] red: an undeclared root stops, naming the name", undeclared.length === 1 && /root=Missing/.test(undeclared[0]) && /^RULE /.test(undeclared[0]), undeclared.join(" | "));
+  const noModel = fenceOf("view=model file=a/b.ts", "const answer = 42;");
+  ok("[RULE.DEVEX.WORKSPACE.638] red: a model that declares no state, command, event, enum or table stops", noModel.length === 1 && /declares no state/.test(noModel[0]), noModel.join(" | "));
+  ok("[RULE.DEVEX.WORKSPACE.638] green: a sql model with a table is silent", fenceOf("view=model file=a/b.sql", "CREATE TABLE orders (id TEXT PRIMARY KEY);", "sql").length === 0);
+  ok("[RULE.DEVEX.WORKSPACE.638] red: `opens=` other than code, and a `tab=` with no `group=`, stop", /opens=map/.test(fenceOf("view=model opens=map file=a/b.ts", body).join()) && /no `group=`/.test(fenceOf("view=model tab=Model file=a/b.ts", body).join()));
+  const dropped = ["contract", "provider", "tables", "env"].map((word) => fenceOf(`view=${word}`, body).join());
+  ok("[RULE.DEVEX.WORKSPACE.638] red: the dropped view words are refused, each naming the view to write", /view=model/.test(dropped[0]) && /view=seam/.test(dropped[1]) && /view=model/.test(dropped[2]) && /view=keys/.test(dropped[3]), dropped.join(" | "));
+  ok("[RULE.DEVEX.WORKSPACE.638] red: `schema=`, `symbol=` and `package=` are refused as dropped words", ["schema", "symbol", "package"].every((key) => /no word of a code fence/.test(fenceOf(`view=model ${key}=x file=a/b.ts`, body).join())));
+  ok("[RULE.DEVEX.WORKSPACE.638] red: a seam over a service, a service over a provider, and a model rooted in a service each name the right view",
+    /view=service/.test(fenceOf("view=seam", "export interface IOrderService { a(): void }").join()) && /view=seam/.test(fenceOf("view=service", "export interface IFileProvider { a(): void }").join())
+    && /view=service/.test(fenceOf("view=model root=IOrderService", "export interface IOrderService { a(): void }").join()));
+  ok("[RULE.DEVEX.WORKSPACE.638] green: a seam over a provider and a service over a service are silent", fenceOf("view=seam", "export interface IFileProvider { a(): void }").length === 0 && fenceOf("view=service", "export interface IOrderService { a(): void }").length === 0);
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — block spellings` : `\n  all ${total} passed — block spellings`);

@@ -3530,7 +3530,8 @@ export function isAuditedPage(path: string): boolean {
 /**
  * A CONTRACT FENCE NAMES ITS VIEW. A `ts` fence that exports an interface or an enum, a service interface, or an `_ENV_KEYS` list
  * shows a contract, and the design system draws it as a model, a service or a key table where the info string names the view:
- * `view=model` (with `root=<Name>`), `view=service`, `view=seam`, `view=keys`. A plain fence shows the source as text.
+ * `view=model` (with `root=<Name>`), `view=service`, `view=seam`, `view=keys`. A plain fence shows the source as text. An `env` fence of
+ * keys and a `sql` fence of tables name theirs too.
  */
 export function checkContractViews(file: string, src: string): Finding[] {
   const f: Finding[] = [];
@@ -3540,6 +3541,15 @@ export function checkContractViews(file: string, src: string): Finding[] {
     if (!shown) continue;
     const line = src.slice(0, fence.index).split("\n").length;
     f.push({ check: "contract-view", grade: "RULE", file, message: `line ${line}: a \`ts\` fence shows \`${shown[0].trim()}\` with no \`view=\` — a contract is drawn as \`view=model root=<Name>\`, \`view=service\`, \`view=seam\` or \`view=keys\`` });
+  }
+  // A module's keys are an `env` fence of `KEY=value` lines, and a model's tables a `sql` fence of `CREATE TABLE`: each names its view too.
+  for (const fence of src.matchAll(/^```(env|sql)([^\n]*)\n([\s\S]*?)^```/gm)) {
+    if (/\bview=/.test(fence[2])) continue;
+    const keys = fence[1] === "env" && /^[A-Z][A-Z0-9_]*=/m.test(fence[3]);
+    const tables = fence[1] === "sql" && /\bCREATE\s+TABLE\b/i.test(fence[3]);
+    if (!keys && !tables) continue;
+    const line = src.slice(0, fence.index).split("\n").length;
+    f.push({ check: "contract-view", grade: "RULE", file, message: `line ${line}: ${keys ? "an `env` fence of keys is drawn as `view=keys`" : "a `sql` fence of `CREATE TABLE` is drawn as `view=model`"}, and this one names no \`view=\`` });
   }
   return f;
 }

@@ -96,7 +96,7 @@ console.log("=== restates files — the specs of the site patterns, a second fla
 {
   // The two folders sit side by side in the book, named by the catalogue's kinds, and the surface plugin keeps its own two names.
   ok("[MKT.SCRIPTS.176] the book's two folders of specs are app-page-kinds/ and site-container-kinds/, side by side in the catalogue's common part",
-    BOOK_PATTERNS.endsWith("/03-standards-surface-catalogue/01-common/app-page-kinds") && BOOK_SITE_PATTERNS.endsWith("/03-standards-surface-catalogue/01-common/site-container-kinds")
+    BOOK_PATTERNS.endsWith("/03-surface/01-standards/03-surface-catalogue/01-common/app-page-kinds") && BOOK_SITE_PATTERNS.endsWith("/03-surface/01-standards/03-surface-catalogue/01-common/site-container-kinds")
       && dirname(BOOK_PATTERNS) === dirname(BOOK_SITE_PATTERNS), `${BOOK_PATTERNS}\n        ${BOOK_SITE_PATTERNS}`);
   ok("[MKT.SCRIPTS.176] and the surface plugin's two copies are app-patterns/ and site-patterns/, beside the surface refs",
     PLUGIN_PATTERNS === "refs/support/surface/app-patterns" && PLUGIN_SITE_PATTERNS === "refs/support/surface/site-patterns", `${PLUGIN_PATTERNS} · ${PLUGIN_SITE_PATTERNS}`);

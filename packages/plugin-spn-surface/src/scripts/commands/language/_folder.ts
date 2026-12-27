@@ -31,11 +31,80 @@ export const PAGE_NEEDS: Record<string, string[]> = {
 type Json = unknown;
 const isObj = (value: Json): value is Record<string, Json> => typeof value === "object" && value !== null && !Array.isArray(value);
 
-/** The parent a spec's `extends` names: `base`; `base@1`, `surface` and `surface@1` for one release more. Null for a language with no parent. */
-export function parentName(extendsRef: unknown): string | null {
+/** A parent named by a link: the language's name, and the link when it points at a file (`dataset:`/`site:` path or URL) and not at a bare name. */
+export type ParentLink = { name: string; link: string | null };
+
+/**
+ * The parent a spec's `extends` names. Either a bare name: `base`; `base@1` and `surface` for one release more. Or a link, like a JSON Schema
+ * `$ref`: the internal form `dataset:<repo>/<path>/<name>/spdl.json` (or `site:`), or a full URL ending in `<name>/spdl.json`. A link carries no
+ * version. Null for a language with no parent, and for text that is neither.
+ */
+export function parentOf(extendsRef: unknown): ParentLink | null {
   if (typeof extendsRef !== "string") return null;
+  const linked = /^((?:site|dataset):[^\s]+|https?:\/\/[^\s]+)\/([a-z][a-z0-9-]*)\/spdl\.json$/.exec(extendsRef);
+  if (linked) return { name: RENAMED[linked[2]] ?? linked[2], link: extendsRef };
   const found = /^([a-z][a-z0-9-]*)(?:@\d+)?$/.exec(extendsRef);
-  return found ? (RENAMED[found[1]] ?? found[1]) : null;
+  return found ? { name: RENAMED[found[1]] ?? found[1], link: null } : null;
+}
+
+/** The name of the parent a spec's `extends` names, by a bare name or by a link. */
+export function parentName(extendsRef: unknown): string | null {
+  return parentOf(extendsRef)?.name ?? null;
+}
+
+/**
+ * The file an internal link points at, read from the workspace the repository sits in: `dataset:spn-foundation/surface/.../spdl.json` is that
+ * path under the workspace root, the folder beside the repository. A URL is never fetched here, and a link whose file is not there is null,
+ * so the name resolves the way a bare name does.
+ */
+export function linkedFile(link: string | null, book: string | null): string | null {
+  const internal = link ? /^(?:site|dataset):(.+)$/.exec(link) : null;
+  if (!internal || !book) return null;
+  const path = internal[1].replace(/^\/+/, "");
+  for (const root of [dirname(resolve(book)), resolve(book)]) {
+    const file = join(root, path);
+    if (existsSync(file)) return file;
+  }
+  return null;
+}
+
+/**
+ * The problems of a language's `flows`: a category's own flows (`categories.<CATEGORY>.flows`) and the journeys across categories (`flows`).
+ * Each flow has a code, a title, a description and at least one step; each step names a `page` the catalogue holds, as a bare page kind in a
+ * category's flow and as `CATEGORY.PAGE` in a journey, and says one line. A flow is never prose with directives.
+ */
+export function checkFlows(spec: Json, catalogue: Json): string[] {
+  const problems: string[] = [];
+  if (!isObj(spec)) return problems;
+  const pagesOf = (category: string): Set<string> => {
+    const pages = isObj(catalogue) && isObj(catalogue.categories) && isObj(catalogue.categories[category]) ? (catalogue.categories[category] as Record<string, Json>).PAGES : [];
+    return new Set((Array.isArray(pages) ? pages : []).map((one) => (isObj(one) ? one.code : undefined)).filter((code): code is string => typeof code === "string"));
+  };
+  const flow = (where: string, one: Json, category: string | null): void => {
+    if (!isObj(one)) { problems.push(`${where} is not a flow`); return; }
+    const code = typeof one.code === "string" ? one.code : "";
+    const name = `${where}${code ? ` ${code}` : ""}`;
+    for (const field of ["code", "title", "description"]) if (typeof one[field] !== "string" || !one[field]) problems.push(`${name} has no \`${field}\``);
+    if (!Array.isArray(one.steps) || !one.steps.length) { problems.push(`${name} has no steps`); return; }
+    one.steps.forEach((step, at) => {
+      if (!isObj(step) || typeof step.page !== "string" || !step.page) { problems.push(`${name} step ${at + 1} names no \`page\``); return; }
+      if (typeof step.line !== "string" || !step.line) problems.push(`${name} step ${at + 1} says no \`line\``);
+      const [from, page] = category ? [category, step.page] : step.page.includes(".") ? step.page.split(".") as [string, string] : ["", step.page];
+      if (!from) problems.push(`${name} step ${at + 1}: a journey names its page as CATEGORY.PAGE, and \`${step.page}\` names no category`);
+      else if (!pagesOf(from).has(page)) problems.push(`${name} step ${at + 1} names the page \`${step.page}\`, which the catalogue holds no ${category ? `page of ${category}` : "page"} of`);
+    });
+  };
+  const categories = isObj(spec.categories) ? spec.categories : {};
+  for (const [category, parts] of Object.entries(categories)) {
+    if (!isObj(parts) || parts.flows === undefined) continue;
+    if (!Array.isArray(parts.flows)) { problems.push(`categories.${category}.flows is not a list`); continue; }
+    parts.flows.forEach((one, at) => flow(`categories.${category}.flows[${at}]`, one, category));
+  }
+  if (spec.flows !== undefined) {
+    if (!Array.isArray(spec.flows)) problems.push("flows is not a list");
+    else spec.flows.forEach((one, at) => flow(`flows[${at}]`, one, null));
+  }
+  return problems;
 }
 
 /** Where a language is kept: `docs/specs/surface/languages/<name>/`, and the older place a release still reads. */
@@ -90,8 +159,73 @@ export type LanguageData = {
   assets: string | null; sources: Json | null;
 };
 
+/** The code of a record type in a file name: upper snake to lowercase-dash, the plural dropped (`ORG_CATEGORIES` is `org-category`). */
+export const typeFileName = (code: string): string => code.toLowerCase().replace(/_/g, "-").replace(/ies$/, "y").replace(/(ss)es$/, "$1").replace(/([^s])s$/, "$1");
+const UPPER_SNAKE = /^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$/;
+const LOWER_DASH = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const pascal = (code: string): string => code.toLowerCase().split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join("");
+
+/**
+ * What a language reads of its data when the folder holds a dataset in the fixed form: `dataset.json`, `definitions.json`,
+ * `records/<type>/<id>.json` (or `records/<type>.json` for one file of a type), `assets.json` and `assets/`. A record type's code is upper snake
+ * and its file name lowercase-dash with the plural dropped; every record carries `id` and `isActive`. The problems are what a language
+ * refuses of that form before `spnutils data dataset check` reads the rest.
+ */
+export function loadDatasetForm(folder: string): { data: LanguageData; problems: string[] } {
+  const problems: string[] = [];
+  const data: LanguageData = { folder, index: null, files: {}, types: {}, assets: null, sources: null };
+  const read = (file: string): Json => {
+    try { return JSON.parse(readFileSync(join(folder, file), "utf8")); } catch (error) { problems.push(`${file} is not JSON: ${(error as Error).message}`); return null; }
+  };
+  const dataset = read("dataset.json");
+  if (isObj(dataset)) {
+    data.index = dataset;
+    for (const field of ["code", "name", "description", "referenceDate", "privateOnly", "isActive"]) if (dataset[field] === undefined) problems.push(`dataset.json names no \`${field}\``);
+  } else if (dataset !== null) problems.push("dataset.json is not an object");
+  const definitions = existsSync(join(folder, "definitions.json")) ? read("definitions.json") : (problems.push("definitions.json is missing"), null);
+  if (definitions !== null && !Array.isArray(definitions)) problems.push("definitions.json is not a list of record types");
+  for (const one of Array.isArray(definitions) ? definitions : []) {
+    if (!isObj(one) || typeof one.code !== "string") { problems.push("definitions.json holds a record type with no `code`"); continue; }
+    if (!UPPER_SNAKE.test(one.code)) problems.push(`definitions.json: the record type code \`${one.code}\` is not upper snake`);
+    const item = isObj(one.item) ? one.item : {};
+    const roles: Record<string, string> = {};
+    if (typeof item.titleFieldCode === "string") roles.title = item.titleFieldCode;
+    if (typeof item.descriptionFieldCode === "string") roles.line = item.descriptionFieldCode;
+    if (typeof item.mediaFieldCode === "string") roles.picture = item.mediaFieldCode;
+    data.types[pascal(one.code)] = { type: pascal(one.code), file: typeFileName(one.code), medium: typeof item.mediaFieldCode === "string" ? "PICTURE" : "NONE", roles, required: [], derived: [], neededBy: [] };
+  }
+  const byFile = Object.fromEntries(Object.values(data.types).map((type) => [type.file, type.type]));
+  const records = join(folder, "records");
+  if (existsSync(records)) {
+    for (const entry of readdirSync(records, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const name = entry.isDirectory() ? entry.name : entry.name.replace(/\.json$/, "");
+      if (!LOWER_DASH.test(name)) { problems.push(`records/${entry.name}: a record type's file name is lowercase-dash with the plural dropped`); continue; }
+      const type = byFile[name];
+      if (!type) { problems.push(`records/${entry.name} holds a record type that definitions.json does not: ${name}`); continue; }
+      const files = entry.isDirectory() ? readdirSync(join(records, entry.name)).filter((one) => one.endsWith(".json")).sort().map((one) => `records/${entry.name}/${one}`) : [`records/${entry.name}`];
+      const list: Record<string, Json>[] = [];
+      for (const file of files) {
+        const value = read(file);
+        for (const record of Array.isArray(value) ? value : [value]) {
+          if (!isObj(record)) { if (value !== null) problems.push(`${file} is not a record`); continue; }
+          if (typeof record.id !== "string" || !record.id) problems.push(`${file}: a record has no \`id\``);
+          else if (entry.isDirectory() && file.endsWith(`/${record.id}.json`) === false) problems.push(`${file}: the file is named for its record, and the record's id is \`${record.id}\``);
+          if (typeof record.isActive !== "boolean") problems.push(`${file}: record ${String(record.id)} has no \`isActive\``);
+          list.push(record);
+        }
+      }
+      data.files[name] = { type, records: list };
+    }
+  }
+  const assets = join(folder, "assets");
+  if (existsSync(assets)) data.assets = assets;
+  if (existsSync(join(folder, "assets.json"))) data.sources = read("assets.json");
+  return { data, problems };
+}
+
 /** What a language folder holds of data, and the problems found reading it (a file that is not there or not JSON). */
 export function loadData(folder: string): { data: LanguageData; problems: string[] } {
+  if (existsSync(join(folder, "dataset.json"))) return loadDatasetForm(folder);
   const dir = join(folder, "data");
   const problems: string[] = [];
   const read = (file: string, where = dir): Json => {
@@ -165,7 +299,7 @@ export function iconsFrom(file: string): string[] | null {
 
 /** The keys of a data file's records: `key`, or a category's `code`. */
 const keysOf = (data: LanguageData, file: string): Set<string> =>
-  new Set((data.files[file] ? recordsOf(data.files[file]) : []).map((one) => one.key ?? one.code).filter((key): key is string => typeof key === "string"));
+  new Set((data.files[file] ? recordsOf(data.files[file]) : []).map((one) => one.id ?? one.key ?? one.code).filter((key): key is string => typeof key === "string"));
 
 /** The problems of a language's data, each one sentence naming the file: what `language check` refuses of it. */
 export function checkData(data: LanguageData, spec: Json, catalogue: Json, icons: string[] | null = null): string[] {

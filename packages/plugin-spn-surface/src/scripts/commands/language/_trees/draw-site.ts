@@ -23,7 +23,7 @@ export function layoutFor(category: string, kind: string, layouts: string[]): st
   return layouts.find((l) => l !== "CANVAS") ?? layouts[0];
 }
 
-const generic = (kind: CatKind): Tree => sec([feat({ title: kind.title, description: sentence(kind.description), type: "MEDIA_BOTTOM", media: art(slot(`${kind.title}, as the catalogue describes it`, "16:5")) })]);
+const generic = (kind: CatKind): Tree => sec([feat({ title: kind.title, description: sentence(kind.description), mediaPlacement: "BOTTOM", media: art(slot(`${kind.title}, as the catalogue describes it`, "16:5")) })]);
 
 // A language may hold no words a section reads, such as a site with no quotes or no people yet (MKT.SCRIPTS.743). The
 // section then stands as planned and says so, it is named on the error stream, and every other page is still written.

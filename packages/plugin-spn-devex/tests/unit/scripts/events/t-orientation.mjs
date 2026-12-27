@@ -1145,7 +1145,13 @@ console.log("\n=== orientation — the short welcome, and the whole one for ever
   const goes = second.context.split("\n").filter((line) => line.startsWith("Go "));
   says("[MKT.HOOKS.326] it carries one Go line, the rest counted", goes.length === 1 && second.context.includes("And 2 more running"), goes.join(" | "));
   says("[MKT.HOOKS.326] the whole start still names three", first.context.split("\n").filter((line) => line.startsWith("Go ")).length === 3);
-  says("[MKT.HOOKS.326] the short start is shorter than the whole one", second.context.length < first.context.length, `${second.context.length} vs ${first.context.length}`);
+  // The short start is shorter than the whole one in what it writes itself: its lead, its status line and its lines, up to the note. The parts
+  // below the note (the commands, the router, the short rules) are the same in both and are fitted to the ceiling, so the whole start, which
+  // has the welcome above them, is the one that leaves a part out to stay inline; measured whole, the short start can be the longer, and
+  // that is the ceiling doing its work, not the short start growing.
+  const own = (r) => r.context.indexOf("\n---\nThe ground is read on asking");
+  says("[MKT.HOOKS.326] the short start is shorter than the whole one in what it writes itself, up to the note", own(second) > 0 && own(second) < own(first), `${own(second)} vs ${own(first)}`);
+  says("[MKT.HOOKS.326] and both stay inside the ceiling, the short one with no welcome body", second.context.length <= SESSION_START_CEILING && first.context.length <= SESSION_START_CEILING && !second.context.includes("Welcome back"), `${second.context.length} vs ${first.context.length}`);
   const noted = (session) => { try { return JSON.parse(readFileSync(join(root, ".spndevex", ".debug", "sessions", session, "window.json"), "utf8")).welcome; } catch { return null; } };
   says("[MKT.HOOKS.342] a start writes welcome whole into the window's note", noted("w1") === "whole" && noted("w2") === "whole" && noted("w3") === "whole", String(noted("w1")));
   says("[MKT.HOOKS.342] a compact and a resume write short", noted("w5") === "short" && noted("w6") === "short", `${noted("w5")} ${noted("w6")}`);

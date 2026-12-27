@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/README.md",
-        "seen": "b7ddfc58"
+        "seen": "3fed763a"
       }
     ]
   }
@@ -20,7 +20,7 @@ Read this before you write a goal, name a measure or ask what may be counted. An
 
 **Read the Support area in lifecycle order, as a reading order and not a wall between domains.** Ideate reads Product. Design, within Ideate and Build, reads Surface. Build and Test read Apps. Deliver, Operate and Bootstrap read Infra. Measure reads Analytics. The stages are DevEx's Lifecycle, and Support supplies what each stage builds with.
 
-**This domain states the seam, and the Analytics module (ANL) is planned and not built yet.** The contract's types are decided and a module's live figures need nothing more. History, saved dashboards, exports and the warehouse wait for the Analytics module (ANL), which comes next as one of the platform's next two modules beside Search and is not built; this domain is the part every module uses today.
+**This domain states the seam, and the Analytics module (ANL) is planned and not built yet.** The contract's types are decided and a module's live figures need nothing more. History, saved dashboards, exports and the warehouse wait for the Analytics module (ANL), which comes in its own workstream after billing and is not built; this domain is the part every module uses today.
 
 | Ref | Holds |
 | --- | --- |

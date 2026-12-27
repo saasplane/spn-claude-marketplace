@@ -106,6 +106,25 @@ console.log("\n=== a stamp under packages/plugin-<name>/ is inside a plugin, not
   one("and PLACEMENT reports zero misplaced stamps for this fixture", out.out.includes("0 misplaced"));
 }
 
+console.log("\n=== a plugin head with an empty restates is refused");
+{
+  // A head that names no book chapter restates nothing and stamps nothing, so the check refuses it as a finding.
+  const ws3 = join(BASE, "ws3");
+  const book3 = join(ws3, "spn-foundation");
+  const market3 = join(ws3, "spn-claude-marketplace");
+  mkdirSync(join(book3, "docs", POCKET.registers), { recursive: true });
+  mkdirSync(join(book3, "docs", SEAT.constructs), { recursive: true });
+  mkdirSync(join(market3, "packages", "plugin-spn-devex", "refs"), { recursive: true });
+  writeFileSync(join(book3, "CONCEPT.md"), "# concept\n");
+  writeFileSync(join(book3, "docs", POCKET.registers, "decisions.md"), "| # | Decision | Why | Date |\n| --- | --- | --- | --- |\n");
+  writeFileSync(join(book3, "docs", SEAT.constructs, "01-thing.md"), "# A thing\n\nIt is stated here, once.\n");
+  writeFileSync(join(market3, "packages", "plugin-spn-devex", "refs", "hollow.md"),
+    `<!-- spn:plugin\n{"type":"REFERENCE","restates":{"docs":[],"decisions":[],"files":null}}\n-->\n\n# Hollow\n`);
+  const out = run([book3], market3);
+  one("an empty restates is a finding naming the file, and the run exits 1",
+    out.out.includes("hollow.md") && out.out.includes("the stamp is empty") && out.code === 1);
+}
+
 console.log("\n=== the book is the workspace's own spn-foundation, and the first line says which");
 {
   const body = "# A thing\n\nIt is stated here, once.";

@@ -70,13 +70,17 @@ export type PatchLedger = {
   reviewed?: Array<{ at: number; agent: string }>;
   read?: string[];
   proofs?: ProofRun[];
-  /** The acts that changed the world beyond the working tree: a push, a pull request opened, a merge, a release. Each is recorded from a command's own success output. */
+  /** The acts that changed the world beyond the working tree: a push, a pull request opened, a merge, a release, a serve started or stopped, an install. Each is recorded from a command's own success output. */
   acts?: ActRun[];
+  /** The template reviews of a page this window made: the surface review skill, or a docs check or a look at a page (RULE.DEVEX.AGENT.239). */
+  templateReviews?: Array<{ at: number; page: string }>;
+  /** The commands this window ran that succeeded, as the words after the program: `workstream review open`. Kept to the last 40. */
+  commandRuns?: Array<{ at: number; words: string }>;
   work?: WorkContext;
 };
 
-/** The four acts the ledger holds, and what a claim of each is held to. */
-export type ActKind = "push" | "pr-open" | "merge" | "release";
+/** The seven acts the ledger holds — a push, a pull request opened, a merge, a release, a serve started, a serve stopped and an install — and what a claim of each is held to. */
+export type ActKind = "push" | "pr-open" | "merge" | "release" | "serve-start" | "serve-stop" | "install";
 /** One act that succeeded: when, which kind, in which project, and the reference its output named (a branch, a pull request address, a tag). */
 export type ActRun = { at: number; kind: ActKind; project: string; ref?: string };
 
@@ -425,6 +429,58 @@ export function alreadyTold(root: string, session: string | undefined, slot: str
 }
 
 /**
+ * Whether a heartbeat is due for this window (RULE.DEVEX.WORKSPACE.499): true once `everyMs` has passed since the last beat, and the
+ * beat is then taken. The first call only starts the clock, so a go that has just begun is not beaten at once.
+ */
+export function heartbeatDue(root: string, session: string | undefined, now: number, everyMs: number): boolean {
+  if (!windowFile(root, session)) return false;
+  const note = readWindow(root, session);
+  const last = Number(note.told["heartbeat-at"]);
+  if (!Number.isFinite(last) || last <= 0) { note.told["heartbeat-at"] = String(now); save(root, session, note); return false; }
+  if (now - last < everyMs) return false;
+  note.told["heartbeat-at"] = String(now);
+  save(root, session, note);
+  return true;
+}
+
+/** A desk review this window has open: the workstream it belongs to and the surface under review (RULE.DEVEX.AGENT.238). */
+export type DeskReview = { workstream: string; surface: string };
+
+/** Open a desk review in this window; one is open at a time, and a second `open` takes the new surface. */
+export function openDeskReview(root: string, session: string | undefined, workstream: string, surface: string): void {
+  if (!windowFile(root, session)) return;
+  const note = readWindow(root, session);
+  note.told["desk-review"] = JSON.stringify({ workstream, surface });
+  save(root, session, note);
+}
+
+/** The desk review this window has open, or null. */
+export function deskReviewOf(root: string, session: string | undefined): DeskReview | null {
+  if (!windowFile(root, session)) return null;
+  try {
+    const held = JSON.parse(readWindow(root, session).told["desk-review"] ?? "null") as Partial<DeskReview> | null;
+    return held && typeof held.workstream === "string" && typeof held.surface === "string" ? { workstream: held.workstream, surface: held.surface } : null;
+  } catch { return null; }
+}
+
+/** Close the window's desk review; the review it held, or null where none was open. */
+export function closeDeskReview(root: string, session: string | undefined): DeskReview | null {
+  const held = deskReviewOf(root, session);
+  if (held) takeTold(root, session, "desk-review");
+  return held;
+}
+
+/** Whether the window was told this slot, and forget it: the later pass that finds the finding gone reads this to record that it was fixed. */
+export function takeTold(root: string, session: string | undefined, slot: string): boolean {
+  if (!windowFile(root, session)) return false;
+  const note = readWindow(root, session);
+  if (!(slot in note.told)) return false;
+  delete note.told[slot];
+  save(root, session, note);
+  return true;
+}
+
+/**
  * A line about a workstream opens with its folder name and the tie, so a reader with two windows open
  * knows which workstream it is and whether this window owns it or only visits it.
  */
@@ -439,7 +495,7 @@ export function fromWorkspace(root: string, path: string): string {
 }
 
 /** The most each ledger list keeps. */
-const KEEP = { commits: 40, read: 200, proofs: 30, reviewed: 20, acts: 30 };
+const KEEP = { commits: 40, read: 200, proofs: 30, reviewed: 20, acts: 30, templateReviews: 20, commandRuns: 40 };
 
 /** Read the ledger, change it, and write the note back; a window with no note keeps nothing. */
 function amend(root: string, session: string | undefined, change: (ledger: PatchLedger) => void): void {
@@ -509,6 +565,22 @@ export function noteProof(root: string, session: string | undefined, kind: strin
   amend(root, session, (ledger) => { ledger.proofs = [...(ledger.proofs ?? []), { at: Date.now(), kind, project, ok }].slice(-KEEP.proofs); });
 }
 
+/** Record a template review of a page: what the window looked at against its template before it can call the page ready. */
+export function noteTemplateReview(root: string, session: string | undefined, page: string): void {
+  amend(root, session, (ledger) => { ledger.templateReviews = [...(ledger.templateReviews ?? []), { at: Date.now(), page }].slice(-KEEP.templateReviews); });
+}
+
+/** Record a command that ran and succeeded, as the words after its program, so a changed command can be checked against a run of itself. */
+export function noteCommandRun(root: string, session: string | undefined, words: string): void {
+  amend(root, session, (ledger) => { ledger.commandRuns = [...(ledger.commandRuns ?? []), { at: Date.now(), words }].slice(-KEEP.commandRuns); });
+}
+
+/** The words of the command a Bash call ran after its program (`spn-devex`, `spnutils` or another plugin's CLI): at most four, or null for any other command. */
+export function commandWordsOf(command: string): string | null {
+  const found = /(?:^|[\s;&|(])(?:spn-devex|spnutils|spn-surface|spn-apps|spn-infra|spn-product)\s+((?:[a-z][\w-]*)(?:\s+[a-z][\w-]*){0,3})/.exec(command);
+  return found ? found[1] : null;
+}
+
 /** Record an act that succeeded, from a command's own success output. */
 export function noteAct(root: string, session: string | undefined, kind: ActKind, project: string, ref?: string): void {
   amend(root, session, (ledger) => { ledger.acts = [...(ledger.acts ?? []), { at: Date.now(), kind, project, ...(ref ? { ref } : {}) }].slice(-KEEP.acts); });
@@ -544,7 +616,25 @@ export function actOf(command: string, output: string): { kind: ActKind; ref?: s
   }
   if (/\b(?:spnutils|spn-devex)\s+(?:apps|infra|plugin|plugins)\s+release\b|\bspnutils\s+release\b/.test(command))
     return /\b(?:published|released)\b/i.test(output) && !/\b(?:nothing to|would publish|would release|no changes|failed)\b/i.test(output) ? { kind: "release" } : null;
+  // A SERVE STARTED OR STOPPED, AND AN INSTALL (RULE.DEVEX.AGENT.218): a handover lists what runs from these. A call that printed an error is no act.
+  const broken = /\b(?:error|failed|fatal|EADDRINUSE)\b/i.test(output);
+  const app = /\bspnutils\s+apps\s+(?:dev|start|serve|stop|down)\s+(?:--?\S+\s+)*([\w@/.-]+)/.exec(command)?.[1];
+  if (/\bspnutils\s+apps\s+(?:dev|start|serve)\b/.test(command)) return broken ? null : { kind: "serve-start", ...(app ? { ref: app } : {}) };
+  if (/\bspnutils\s+apps\s+(?:stop|down)\b/.test(command)) return broken ? null : { kind: "serve-stop", ...(app ? { ref: app } : {}) };
+  if (/\bclaude\s+plugins?\s+(?:install|update)\b|\bspnutils\s+(?:workspace|repo)\s+agent-sync\b/.test(command))
+    return broken || !output.trim() ? null : { kind: "install" };
   return null;
+}
+
+/** What the ledger says still runs: each serve started and not stopped since, by the app it names (or the project, where it names none). */
+export function runningNow(acts: ReadonlyArray<{ kind: string; project: string; ref?: string }> | undefined): string[] {
+  const live = new Map<string, string>();
+  for (const act of acts ?? []) {
+    const key = act.ref ?? act.project;
+    if (act.kind === "serve-start") live.set(key, act.ref ?? act.project);
+    else if (act.kind === "serve-stop") { if (act.ref) live.delete(key); else live.clear(); }
+  }
+  return [...live.values()];
 }
 
 /** Set the work context: what the work is for and what it rests on. A context from an order, a go or a card is not replaced by the last request. */

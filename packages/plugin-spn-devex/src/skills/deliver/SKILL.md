@@ -9,11 +9,11 @@ description: How a change reaches a running setup - the delivery path and the br
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "492f430e"
+        "seen": "4311c6bd"
       }
     ]
   }
@@ -42,9 +42,11 @@ Run the gates cheapest-first so a failure stops the run early. **Never report a 
 
 ## What the version means
 
-- **The agent names the version from the change and writes it in the arc's log before the go.** A removed or renamed export, a new required config key or a new abstract member is major. An addition is minor. A fix is patch. The log line carries the version and the reason.
+- **The agent names the version from the change and writes it, with the reason, in the arc's log before the go.** The preview shows the same line, and the developer reads it there and may overrule it. The log line carries the version and the reason. A constraint tightened, a removed or renamed export or asset entry, a required member or config key added, or a discriminator's meaning changed is major. An optional member, a vocabulary extended or a new export is minor. A fix behind an unchanged surface is patch.
 - **Additive changes are additive.** New optional fields, new enum values, new methods — these do not break a consumer and are versioned accordingly.
 - **A breaking change is a planned, versioned event with a migration path.** It is never a silent edit, and it is the headline of the release rather than a line in it.
+- **A surface reduction is breaking even when nothing in the estate imports it.** Publishing puts the surface outside the estate's knowledge, so "no internal consumer" is not evidence of no consumer. What is not published (behind the underscore marker, or outside a declared asset entry) carries no version obligation and may change in a patch.
+- **A repository releases as one version, and every project in it carries it,** so two artifacts on the same number were built and tested together. A consuming repository pins a published version rather than tracking a range, and the version lives only in the release tag, never in source.
 - **Set the version from the release process, never by hand.** A hand-edited version is a claim nobody checked.
 - **What ships is what was built.** Publishing from a working tree that differs from what was verified defeats every gate above it.
 
@@ -113,3 +115,6 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver)
 - **A candidate stamps its verdict key into each package it publishes, and a release publishes the candidate whose key matches** (`RULE.DEVEX.WORKSPACE.682` · MUST · skill:spn-devex/deliver)
 - **The foundation's changelog is the standard's changes** (`RULE.DEVEX.WORKSPACE.731` · MUST · skill:spn-devex/deliver)
+- **Every commit and pull request carries the session's signature, and a commit is made by path** (`RULE.DEVEX.WORKSPACE.756` · MUST · skill:spn-devex/deliver)
+- **Some files are never committed, and a few habits keep a commit whole** (`RULE.DEVEX.WORKSPACE.757` · MUST · skill:spn-devex/deliver)
+- **A pull request lands only after every pull request it depends on has landed** (`RULE.DEVEX.WORKSPACE.759` · MUST · skill:spn-devex/deliver)
