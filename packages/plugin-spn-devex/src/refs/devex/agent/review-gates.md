@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-        "seen": "7a463fcf"
+        "seen": "d1df022c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md",
-        "seen": "c5df2b38"
+        "seen": "604b7c5a"
       }
     ]
   }
@@ -37,11 +37,27 @@ Decide which steps an ask reaches before you act, and record them as the work co
 | **Write** | each file has its kind's place, name and shape, and the patch was read whole | the kind's card and notes at the write, one reader for each patch | `PreToolUse` on a write, `PostToolUse` on a commit |
 | **Prove** | reviewed and run before ready | a review and a passing proof on the ledger | `PostToolUse` on a proof run, `Stop` on a claim |
 
-In **ideation** read and discuss dominate (facts pinned, a marked preview, a fresh panel view for each sign). In **discussion** a reply that sets out a shape carries marks and sources. In **a go** write and prove dominate, and a helper's report lists what it read, the files it touched and its proof.
+In **ideation** (a workstream's Product page) read and discuss dominate (facts pinned, a marked preview, a fresh panel view for each sign). In **discussion** a reply that sets out a shape carries marks and sources. In **a go** write and prove dominate, and a helper's report lists what it read, the files it touched and its proof.
 
 ## Twelve things, each with a card, a gate and a proof
 
-Files (the map below), workstream records (by command only), briefs and helpers, git (commit by path, branches, push tiers), pull requests and merges, releases, running things, the estate (the declaration only; *applied* is the developer's approval and the pipeline's, never your claim), the machine (plugin installs, env values, caches, worktrees), words (replies, proposals, handovers, commit and PR text), memory, and telemetry (hooks only). Most gates exist already (the check names are in the book's table); the ledger holds commits, pushes, pull requests opened, merges, releases, proof runs, reviews and reads today, each put there from the command's own success line (a refused, failed or dry-run command is never an act). The events for a server start and stop and an install are later work.
+Files (the map below), workstream records (by command only), briefs and helpers, git (commit by path, branches, push tiers), pull requests and merges, releases, running things, the estate (the declaration only; *applied* is the developer's approval and the pipeline's, never your claim), the machine (plugin installs, env values, caches, worktrees), words (replies, proposals, handovers, commit and PR text), memory, and telemetry (hooks only). Most gates exist already (the check names are in the book's table); the ledger holds commits, pushes, pull requests opened, merges, releases, proof runs, reviews and reads today, each put there from the command's own success line (a refused, failed or dry-run command is never an act). The events for a server start and stop and an install are later work. The things are built in an order, each measured before the next: first files, words and briefs, then the ledger of commits, pushes, pull requests and releases, then running things and the machine. A thing's measure is its slip rate, the share of acts on it that needed a correction after the gate and the proof had passed, and the next thing waits for that number (planned).
+
+## The gates attach to a workstream's records
+
+Each gate stays and each attaches to the moment a record moves. The three levels of review above become three places in a workstream: a read writes nothing and opens no change; a change inside the workspace is an order's REVIEW step, placed before its LAND step, and the change reviewer's findings are that step's proof; a change beyond the workspace needs the release's approval, and an Infra order's apply waits for it. A discussion opens no change; a write opens a change and its orders; proving is the orders' TEST and PROVE steps. An order never lands with a REVIEW step undone.
+
+A part of a workstream moves from READY to DECIDED only with its lenses' findings recorded:
+
+| The part is | The lenses that read it |
+| --- | --- |
+| Product | product, voice |
+| Surface | ux, ui, voice, and marketing on a marketing page |
+| Apps | architect, server, web |
+| Infra | infra, trust |
+| Analytics | data, product |
+
+An order that writes page code carries a REVIEW step for the same lenses. An estate order proves itself with a PROVE step: the plan is read back against the estate review before any apply, and the apply follows only the release's approval. Every command writes one line to the ledger of acts, with who ran it and when; the ledger is the workstream's event log.
 
 ## The map: where a file may stand
 
@@ -69,11 +85,25 @@ A proposal that adds, changes or removes files shows them as a **tree**, never a
 
 The first write of a kind in a window gets the kind's card (place, name, header and comments, template, up to five rule ids) and the work's purpose; a later write says nothing unless a note fires. The index is `refs/file-kinds.json`, written from the book's file-kinds chapter, and each kind names the work-map row it belongs to. `spn-devex rules show --path <file>` prints the whole entry. A path no kind names gets nothing. The three notes: a file name that departs from its pattern, an exported declaration with no doc comment (contract states and web module pages), and a comment that names a symbol your edit removed. A fourth, for a NEW file whose name only one kind can have (`JOBFooService.ts`) and whose path no kind names: the right place, from `rules place`. A built or never-touched path gets one line, and the loop stream counts it. None refuses; the one refusal of the families is a hand edit of a command-written file.
 
-After a commit, start `spn-devex:spn-change-reviewer` in the background with the patch's files and the work context, and go on. It reports to the arc's `work/` folder and hands back at most 300 words. It runs on `sonnet` for every patch; after twenty reviews compare cost (`debug cost show`) with escapes (`debug loop show`), and move docs-only patches to a smaller model only if their escape rate holds. One runs at a time; a commit made meanwhile joins the next patch.
+After a commit, start `spn-devex:spn-change-reviewer` in the background with the patch's files and the work context, and go on. It reports to the order's work folder, which the order's REVIEW step reads, and hands back at most 300 words. It runs on `sonnet` for every patch; after twenty reviews compare cost (`debug cost show`) with escapes (`debug loop show`), and move docs-only patches to a smaller model only if their escape rate holds. One runs at a time; a commit made meanwhile joins the next patch.
 
 ## Prove: a review and a proof before ready
 
-At `Stop`, on a claim of *done* or *ready*, a patch past the floor (more than three files or more than a hundred changed lines, or a contract, doc, ref or agent path; the lines are read once after each successful commit) with no review started after its last commit, or code, a book page or data with no passing proof in its project, is sent back once. A smaller patch is checked only at *ready*. A claim that the work is *pushed*, *merged* or *released* is sent back once when the ledger holds no such act; a sentence that denies, plans or reports somebody else's act is no claim. It is on in the builders' workspace; `SPN_REVIEW_GATES=on` turns it on elsewhere and `off` turns it off. An arc is ready when its changed files are read whole once more, its pages walked on a static build, and the proof has passed.
+At `Stop`, on a claim of *done* or *ready*, a patch past the floor (more than three files or more than a hundred changed lines, or a contract, doc, ref or agent path; the lines are read once after each successful commit) with no review started after its last commit, or code, a book page or data with no passing proof in its project, is sent back once. A smaller patch is checked only at *ready*. A claim that the work is *pushed*, *merged* or *released* is sent back once when the ledger holds no such act; a sentence that denies, plans or reports somebody else's act is no claim. It is on in the builders' workspace; `SPN_REVIEW_GATES=on` turns it on elsewhere and `off` turns it off. A change is ready when its changed files are read whole once more, its pages walked on a static build, and the proof has passed. A showcase or site page is never called ready until you have looked at it in a browser against its template, home pages first; ready means full, not built.
+
+## A review pass follows every batch of work
+
+After a batch a pass runs in eight parts: check each result against the agreed item, not the helper's brief; have the change reviewer read every changed file; convene the lenses the work calls for; run the tests of what changed; walk every site or page touched with a headless browser (each navigation link resolves, nothing says `/undefined`, no section is empty, the data is drawn, the layout matches the template, and a page is never called up only because its address answered); run every changed command once; give every correction a rule, a check and a pass over every place it applies; log the batch's outcome. What the pass adds depends on the kind of work:
+
+| Kind of work | What the pass adds |
+| --- | --- |
+| Doc | every touched file brought up to date for its purpose; the voice lens and the prose reviewer; every link resolved; the site regenerated and walked |
+| Code | the contract first; generated files regenerated; comments, docs and tests brought up to date; the unit tests of the touched projects; the showcase case of any changed unit; the change reviewer |
+| Command | one run from a real checkout; the help text, the guide and the plugin's restate brought up to date; the plugin rebuilt and installed |
+| Data | the dataset check; every site and screen that reads it drawn and looked at |
+| Infra | `spnutils infra validate` and `infra test`; the plan read back before any apply |
+
+Only a row whose check passed closes.
 
 ## What each check may cost
 

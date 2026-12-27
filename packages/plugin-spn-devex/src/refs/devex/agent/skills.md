@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "4ce22f47"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
