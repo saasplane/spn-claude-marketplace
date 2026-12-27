@@ -10,10 +10,12 @@
 //   a code fence's `view=` that is not model, service, seam or keys, two views in one fence, or a view over an empty body
 //                                                       a finding (RULE, RULE.DEVEX.WORKSPACE.638)
 //   a container never closed, or closed twice           a finding (RULE)
-//   a retired spelling: `catalog`, `next`, a tilde `tabs`, `group` or `fold`, an uppercase `:::KIND {json}`
+//   a retired spelling: `catalog`, `next`, `:::records` (now `:::items`), a tilde `tabs`, `group` or `fold`, an uppercase `:::KIND {json}`
 //                                                       a SOFT finding that names its replacement
 //   a container, a leaf directive or a view the chapter does not list
 //                                                       a SOFT finding
+//   a `::dataset` leaf with no source, an unknown key or a view outside table, rows, grid and facts, or a `:::dataset` container
+//                                                       a SOFT finding (RULE.DEVEX.WORKSPACE.733)
 //   a callout whose name is not one of the five         a SOFT finding that names the one name for its tone
 //                                                       (`> [!NOTE] Title words` keeps its title; a `Table: caption` line under a pipe table is its caption)
 //
@@ -25,11 +27,14 @@ import type { Finding } from "./block-fit.ts";
 export const FIGURE_KINDS = ["map", "chain", "flowchart", "sequence", "skeleton", "entities", "system"] as const;
 
 /** The containers a page writes, a colon line of three or more. */
-export const CONTAINERS = ["records", "panel", "card", "tabs", "tab", "columns", "col", "group", "actions", "gallery", "feature"] as const;
+export const CONTAINERS = ["items", "panel", "card", "tabs", "tab", "columns", "col", "group", "actions", "gallery", "feature"] as const;
 /** The leaf directives, a line of two colons. */
-export const LEAVES = ["video", "audio", "file", "preview", "markdown"] as const;
-/** `records` takes one of these views, a `panel` one of these frames. */
+export const LEAVES = ["video", "audio", "file", "preview", "markdown", "dataset"] as const;
+/** `items` takes one of these views, a `panel` one of these frames. */
 export const VIEWS = ["rows", "grid", "table", "facts", "pager"] as const;
+/** A `::dataset` leaf draws a record type's records in one of these views, and takes these keys (RULE.DEVEX.WORKSPACE.733). */
+export const DATASET_VIEWS = ["table", "rows", "grid", "facts"] as const;
+export const DATASET_KEYS = ["source", "view", "columns", "sort", "limit", "filter"] as const;
 export const FRAMES = ["plain", "card", "widget"] as const;
 /** The views a code fence takes (RULE.DEVEX.WORKSPACE.638). */
 export const FENCE_VIEWS = ["model", "service", "seam", "keys"] as const;
@@ -41,16 +46,31 @@ const CALLOUT_REPLACED: Record<string, string> = { INFO: "NOTE", MUST: "IMPORTAN
 
 /** What a retired fence is written as now. */
 const RETIRED_FENCES: Record<string, string> = {
-  catalog: "`:::records{view=grid}` (or `view=rows`, `view=table`) over bullets, a fact a sub-bullet",
-  next: "`:::records{view=pager}` over `- [Previous: Title](a.md)` and `- [Next: Title](b.md)`",
-  table: "a pipe table, or `:::records{view=facts}` for labelled facts",
-  stats: "`:::records{view=facts}` over `- Key: value` bullets",
+  catalog: "`:::items{view=grid}` (or `view=rows`, `view=table`) over bullets, a fact a sub-bullet",
+  next: "`:::items{view=pager}` over `- [Previous: Title](a.md)` and `- [Next: Title](b.md)`",
+  table: "a pipe table, or `:::items{view=facts}` for labelled facts",
+  stats: "`:::items{view=facts}` over `- Key: value` bullets",
 };
 const RETIRED_TILDE: Record<string, string> = {
   tabs: "`::::tabs{look=pill}` over `:::tab[Label]`",
-  group: "`:::panel[Name]{description=\"…\"}` over one `records` or `tabs`",
+  group: "`:::panel[Name]{description=\"…\"}` over one `items` or `tabs`",
   fold: "`<details><summary>…</summary>` over the Markdown",
 };
+
+/** The findings of one `::dataset` leaf: its keys, its view, a source it must name, and no body on the line after it that reads as one. */
+function datasetFindings(line: number, rest: string, next: string | undefined): Finding[] {
+  const out: Finding[] = [];
+  const options = /\{(.*)\}\s*$/.exec(rest)?.[1] ?? "";
+  const keys = [...options.matchAll(/(?:^|\s)([A-Za-z]+)=/g)].map((found) => found[1]);
+  if (!keys.includes("source")) out.push(["SOFT", `line ${line}: a \`::dataset\` leaf names its \`source="dataset:<repo>/<dataset>/<TYPE>"\` (RULE.DEVEX.WORKSPACE.733)`]);
+  for (const key of keys) if (!(DATASET_KEYS as readonly string[]).includes(key))
+    out.push(["SOFT", `line ${line}: \`${key}=\` is no key of a \`::dataset\` leaf — the keys are ${DATASET_KEYS.join(", ")} (RULE.DEVEX.WORKSPACE.733)`]);
+  const view = /\bview=([\w-]+)/.exec(options)?.[1];
+  if (view && !(DATASET_VIEWS as readonly string[]).includes(view))
+    out.push(["SOFT", `line ${line}: \`view=${view}\` is no view of a dataset leaf — the views are ${DATASET_VIEWS.join(", ")} (RULE.DEVEX.WORKSPACE.733)`]);
+  if (next !== undefined && /^\s*:{2}\s*$/.test(next)) out.push(["SOFT", `line ${line}: a \`::dataset\` leaf has no body, and a closing line after it closes nothing (RULE.DEVEX.WORKSPACE.733)`]);
+  return out;
+}
 
 const FENCE_OPEN = /^(\s*)(`{3,}|~{3,})\s*(.*)$/;
 const COLONS = /^(:{2,})\s*(.*)$/;
@@ -126,6 +146,7 @@ export function spellingFindings(text: string, strict = true): Finding[] {
     const name = /^([A-Za-z][\w-]*)/.exec(rest)?.[1] ?? "";
     if (count === 2) {
       if (!(LEAVES as readonly string[]).includes(name)) out.push(["SOFT", `line ${at + 1}: \`::${name}\` is no leaf directive — the leaves are ${LEAVES.join(", ")} (RULE.DEVEX.WORKSPACE.627)`]);
+      else if (name === "dataset") out.push(...datasetFindings(at + 1, rest, lines[at + 1]));
       continue;
     }
     if (/^[A-Z][A-Z_]*$/.test(name)) {
@@ -133,9 +154,20 @@ export function spellingFindings(text: string, strict = true): Finding[] {
       stack.push(count);
       continue;
     }
+    // "Record" means only a data record (a record of a dataset); a block of named things is `items`.
+    if (name === "records") {
+      out.push(["SOFT", `line ${at + 1}: \`:::records\` is a retired spelling (RULE.DEVEX.WORKSPACE.627): write \`:::items\`, unchanged inside, and a set of records of a dataset as a \`::dataset\` leaf (RULE.DEVEX.WORKSPACE.733)`]);
+      stack.push(count);
+      continue;
+    }
+    if (name === "dataset") {
+      out.push(["SOFT", `line ${at + 1}: a dataset block has no body: write the leaf \`::dataset{source="dataset:<repo>/<dataset>/<TYPE>" view=table}\` on one line (RULE.DEVEX.WORKSPACE.733)`]);
+      stack.push(count);
+      continue;
+    }
     if (!(CONTAINERS as readonly string[]).includes(name)) out.push(["SOFT", `line ${at + 1}: \`:::${name}\` is no container the chapter lists — the containers are ${CONTAINERS.join(", ")} (RULE.DEVEX.WORKSPACE.627)`]);
     const view = /\bview=([\w-]+)/.exec(rest)?.[1];
-    if (name === "records" && view && !(VIEWS as readonly string[]).includes(view)) out.push(["SOFT", `line ${at + 1}: \`view=${view}\` is no view of records — the views are ${VIEWS.join(", ")}`]);
+    if (name === "items" && view && !(VIEWS as readonly string[]).includes(view)) out.push(["SOFT", `line ${at + 1}: \`view=${view}\` is no view of items — the views are ${VIEWS.join(", ")}`]);
     const frame = /\bframe=([\w-]+)/.exec(rest)?.[1];
     if (name === "panel" && frame && !(FRAMES as readonly string[]).includes(frame)) out.push(["SOFT", `line ${at + 1}: \`frame=${frame}\` is no frame of a panel — the frames are ${FRAMES.join(", ")}`]);
     stack.push(count);
