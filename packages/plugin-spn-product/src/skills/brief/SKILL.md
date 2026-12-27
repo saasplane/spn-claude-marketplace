@@ -9,15 +9,15 @@ description: Ideate stage - research a partner's industry lens by lens from name
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/02-purpose/",
-        "seen": "d952c756"
+        "seen": "828f5777"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/10-providers/",
-        "seen": "227ce143"
+        "seen": "0543b644"
       }
     ]
   }
@@ -36,7 +36,7 @@ description: Ideate stage - research a partner's industry lens by lens from name
 2. **Go lens by lens.** Each lens learns its share of the industry for its own discipline. `refs/devex/agent/lenses.md` (spn-devex) says which lens learns what, and its file says what that lens knows. Wear one lens at a time; a view that must be able to block is a fresh `spn-panel`.
 3. **Research from named sources.** Look the industry up on the internet and read a source whole before relying on it. A research source is a name, what it said and the date it was read.
 4. **Map it onto the constructs.** The domain model becomes domains and modules, a rule becomes a control, a workflow becomes a journey, a measure becomes a goal's measure, an industry word becomes a term. Say where each lands.
-5. **Write it once, in the partner's purpose part:** the industry, its people and buyers, its workflows and words, its data and exchange standards, its rules and its usual systems. **Each fact names its source and the date it was read** (`RULE.SUPPORT.PRODUCT.028` · MUST · skill:spn-product/brief).
+5. **Write it once, in the partner's purpose part, at the level that owns it:** on a new platform the brief is Why › Industry of the workspace's starter README (the template in `refs/devex/workspace/docs/templates/docs/purpose/`, picked by level as `purpose.md` says); a product's own Why holds only its segment and a line linking up. The brief holds the industry, its people and buyers, its workflows and words, its data and exchange standards, its rules and its usual systems. **Each fact names its source and the date it was read** (`RULE.SUPPORT.PRODUCT.028` · MUST · skill:spn-product/brief).
 6. **Refresh, never rewrite.** When a part is stale, refresh the part your lens owns, keep the older source beside the newer one where they differ, and say what moved.
 
 **A partner's own lists map to CUSTOM record types.** When the brief names the lists the partner keeps for itself (suppliers, assets, members), record each as a candidate CUSTOM record type, beside the standard workflows that become journeys; `shape` places it by the SYSTEM or CUSTOM rule (`refs/support/data/records.md`, spn-apps) and never makes a module of it.

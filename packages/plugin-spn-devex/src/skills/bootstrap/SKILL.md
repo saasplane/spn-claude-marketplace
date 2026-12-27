@@ -9,11 +9,11 @@ description: Open the door of an empty workspace and start a partner's new platf
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
-        "seen": "4d19f9db"
+        "seen": "891983b5"
       }
     ]
   }
@@ -55,7 +55,7 @@ The ground is what must exist before you can create a repository or stand an est
 
 **A new platform starts in two to three short workstreams, the organization first, and the partner plans the rest** (`RULE.DEVEX.AGENT.193` · MUST · skill:spn-devex/bootstrap). `workspace init` makes the three repositories every organization has, and bootstrap also writes the organization's Compass, the page that links every address the organization has; each product's Compass appears with the product.
 
-1. **The organization, always made.** A conversation with no Docker: the purpose, the map of products with each one's planned repository, the industry brief, the brand basics, the team, the goals blueprint, and who pays with the model options.
+1. **The organization, always made.** A conversation with no Docker: the purpose (written into the workspace's starter README, `refs/devex/workspace/docs/templates/docs/purpose/starter-template.md`, with Why › Industry the industry brief that the product plugin's `brief` skill writes from named, dated sources), the map of products with each one's planned repository, the industry brief, the brand basics, the team, the goals blueprint, and who pays with the model options.
 2. **One product's shape, optional.** The product repository from its skeleton, in three chunks: A the high level, B the domains and the contract, C real units. Each chunk is a commit, and only the sites it feeds are drawn again.
 3. **That product's first build.** The service, its migrations and the local estate, where Docker and the keys are checked, and a journey test.
 

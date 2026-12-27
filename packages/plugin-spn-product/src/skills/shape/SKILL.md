@@ -9,11 +9,11 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/",
-        "seen": "be22aa4e"
+        "seen": "059155cb"
       }
     ]
   }
@@ -30,7 +30,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 
 **You do not draft every page and present them.** Each page is a gate: you write one, the person reviews it, and only then do you go on. Read the industry brief first (`brief`); if none exists, run `brief` before the first page.
 
-1. **Purpose** — the words, the vision, the goals named, the outcomes (`purpose.md`; `brief` owns the research, you write what the partner agrees).
+1. **Purpose** — the words, the vision, the goals named, the outcomes (`purpose.md`; `brief` owns the research, you write what the partner agrees). Pick the template by the repository's level, read from its manifest and the product records, never asked: the lead repository of the first product starts from the starter README in `refs/devex/workspace/docs/templates/docs/purpose/starter-template.md` and grows the seven pages (README · Why · Vision · Who · What · How · Goals) from that folder's templates as each section becomes real; a part repository's README is Why, What and How and links up for the rest. When a second product arrives, lift what both share (Why's industry and belief, the Vision, the Who) into the workspace as the Organization set (`purpose.md` has the table).
 2. **People** — the industry, each audience and its jobs, the deciders seated per function in the organization model (`people.md`).
 3. **Domains** — the domain map: each domain, the records it owns and the doors between (`RULE.SUPPORT.PRODUCT.010` · MUST · skill:spn-product/shape). Start it from an idea, a reference read whole or a migration (`RULE.SUPPORT.PRODUCT.011` · MUST · skill:spn-product/shape); each record has one owning domain (`RULE.SUPPORT.PRODUCT.012` · MUST · skill:spn-product/shape).
 4. **Journeys** — one journey for one audience naming its surfaces (`RULE.SUPPORT.PRODUCT.013` · MUST · skill:spn-product/shape); each step reaches a behaviour row (`RULE.SUPPORT.PRODUCT.014` · MUST · skill:spn-product/shape).
