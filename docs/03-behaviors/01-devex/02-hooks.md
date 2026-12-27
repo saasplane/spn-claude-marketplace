@@ -294,6 +294,8 @@ Every row below is declared and none is claimed: a run writes the last two cells
 | MKT.HOOKS.609 | Engineering Leader | be refused a file that is never committed | `git add` or a commit path naming `.github/workflows/*`, `.github/CODEOWNERS`, `deploy.yml`, `apps/service-platform-ts/.debug/` or a `.debug/` folder is refused; a file that only looks like one passes | NEGATIVE | UNIT | PLANNED | — |
 | MKT.HOOKS.610 | Engineering Leader | be refused paths read from a file | `--pathspec-from-file` on `git add` or `git commit` is refused, naming the plain form | NEGATIVE | UNIT | PLANNED | — |
 | MKT.HOOKS.611 | Engineering Leader | be told how to commit while a merge is under way | A commit limited to paths while `MERGE_HEAD` exists is refused, naming `-i`; with `-i`, or with no merge, it passes | NEGATIVE | UNIT | PLANNED | — |
+| MKT.HOOKS.612 | Engineering Leader | see every event of the loop, and which refusals were fixed | The loop log also records `cited` (read), `marked`, `card-raised` and `panel-verdict` (discuss) and `fixed` (write), counts and names only; `debug loop show` lists how often each event kind was recorded, with the escape rate for each step | POSITIVE | UNIT | PLANNED | — |
+| MKT.HOOKS.613 | Engineering Leader | have a handover list what runs, and a claim checked against the ledger | The window's ledger records a serve started and stopped and an install from the command's own output, beside the push, pull request, merge and release; a handover whose `live now:` says nothing is live while a serve is up is sent back, naming it | NEGATIVE | UNIT | PLANNED | — |
 
 ## Retired ids
 

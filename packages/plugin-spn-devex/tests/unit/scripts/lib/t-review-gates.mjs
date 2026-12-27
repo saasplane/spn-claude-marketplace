@@ -3,7 +3,7 @@
 import { join } from "node:path";
 import { LIB } from "../../../helpers/harness.mjs";
 
-const { checkActClaims, actsClaimed, checkShownFile, checkFileChangeTable, checkProposalMarks, checkChangeReviewed, pastFloor, claimsDone, proposes, gatesOn, proofsMissing, patchCommits } = await import(join(LIB, "review-gates.ts"));
+const { checkActClaims, actsClaimed, proposalMarkStats, checkLiveNow, checkShownFile, checkFileChangeTable, checkProposalMarks, checkChangeReviewed, pastFloor, claimsDone, proposes, gatesOn, proofsMissing, patchCommits } = await import(join(LIB, "review-gates.ts"));
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {
@@ -141,6 +141,23 @@ ok("somebody else's act and a past reading are not claims", actsClaimed("PR 438 
 ok("a read-only ask is never held to the ledger", checkActClaims("I pushed it.", { commits: [], acts: [], work: { steps: ["read"], stepAt: { read: 1 } } }, true).length === 0);
 ok("the check is silent where the gates are off", checkActClaims("I pushed it.", none, false).length === 0);
 ok("a code block's words are not a claim", actsClaimed("```\nI pushed it\n```").length === 0);
+
+console.log("=== the ledger's serves and installs, and what a handover lists");
+ok("[MKT.HOOKS.613] [RULE.DEVEX.AGENT.218] a serve started is an act, named by its app", W.actOf("spnutils apps dev platform", "listening on http://127.0.0.1:9448\n")?.kind === "serve-start" && W.actOf("spnutils apps dev platform", "listening\n").ref === "platform");
+ok("[MKT.HOOKS.613] a serve that printed an error is no act, and a stop is one", W.actOf("spnutils apps dev platform", "Error: EADDRINUSE\n") === null && W.actOf("spnutils apps stop platform", "stopped\n")?.kind === "serve-stop");
+ok("[MKT.HOOKS.613] an install is an act on its output", W.actOf("claude plugin install spn-devex", "installed\n")?.kind === "install" && W.actOf("claude plugin install spn-devex", "") === null);
+ok("[MKT.HOOKS.613] what runs is each serve started and not stopped since", JSON.stringify(W.runningNow([{ kind: "serve-start", project: "p", ref: "platform" }, { kind: "serve-start", project: "p", ref: "docs" }, { kind: "serve-stop", project: "p", ref: "docs" }])) === JSON.stringify(["platform"]));
+const RUNNING = ["platform"];
+ok("[MKT.HOOKS.613] [RULE.DEVEX.AGENT.218] known-bad: a handover that says nothing is live while a serve runs is sent back, naming it", checkLiveNow("live now: none\n", RUNNING)[0]?.message.includes("platform"));
+ok("[MKT.HOOKS.613] a handover that names what runs, one with nothing running and a reply with no such line pass", checkLiveNow("live now: platform on :9448\n", RUNNING).length === 0 && checkLiveNow("live now: none\n", []).length === 0 && checkLiveNow("Done.", RUNNING).length === 0);
+{
+  const stats = proposalMarkStats("I propose this.\n| Today | The hook reads pages | checks/page-template.ts:5 |\n| Today | nothing cited | nowhere |\n| New | A card | none found |");
+  ok("[MKT.HOOKS.612] a reply's marks and cited Today lines are counted for the loop stream", stats.marked === 3 && stats.cited === 1, JSON.stringify(stats));
+}
+{
+  W.alreadyTold(BASE, "s26", "refused|ready", "1");
+  ok("[MKT.HOOKS.612] a refusal said and then no longer earned is taken once, which is what `fixed` records", W.takeTold(BASE, "s26", "refused|ready") === true && W.takeTold(BASE, "s26", "refused|ready") === false);
+}
 
 console.log("=== the loop stream");
 const L = await import(join(LIB, "loop-log.ts"));

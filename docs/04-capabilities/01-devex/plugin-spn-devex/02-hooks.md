@@ -333,6 +333,12 @@
 **What** — a reply that asks for the window to be retired and opens with no closing moment's icon is sent back once with the shapes to use.
 **How** — `packages/plugin-spn-devex/src/scripts/checks/close-format.ts`, read by the turn's end.
 
+### The loop log records every step, and the ledger records every act
+
+**Why** — *the work's escapes are counted by the step that should have caught them, and a claim of pushed, merged or released is read against what ran* (RULE.DEVEX.AGENT.214, RULE.DEVEX.AGENT.218).
+**What** — `loop.jsonl` lines carry `{ts, window, work, step, event, kind?, path?, outcome?, ms?, tokens?}` and now include `cited`, `marked`, `card-raised`, `panel-verdict` and `fixed` beside the events built before. The window's ledger adds a serve started, a serve stopped and an install to the push, pull request, merge and release it held; a handover's `live now:` line is read against the serves still up. `debug loop show [--work] [--since]` lists the event counts and the escape rate for each step. Paths, kinds and counts only; the log is renamed at 20 MB and one previous file is kept.
+**How** — `packages/plugin-spn-devex/src/scripts/lib/loop-log.ts`, `lib/window.ts` (`actOf`, `runningNow`), `lib/review-gates.ts` (`checkLiveNow`), `commands/debug/loop.ts`.
+
 ### A command group's usage is learned from the CLI's own error
 
 **Why** — *the error a command prints names the shape it wanted, so a check that sends the agent to read the usage first spends a call to say what the error says* (RULE.DEVEX.AGENT.163 · GUIDE).

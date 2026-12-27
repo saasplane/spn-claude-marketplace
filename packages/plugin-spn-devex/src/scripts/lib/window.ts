@@ -76,7 +76,7 @@ export type PatchLedger = {
 };
 
 /** The four acts the ledger holds, and what a claim of each is held to. */
-export type ActKind = "push" | "pr-open" | "merge" | "release";
+export type ActKind = "push" | "pr-open" | "merge" | "release" | "serve-start" | "serve-stop" | "install";
 /** One act that succeeded: when, which kind, in which project, and the reference its output named (a branch, a pull request address, a tag). */
 export type ActRun = { at: number; kind: ActKind; project: string; ref?: string };
 
@@ -439,6 +439,16 @@ export function heartbeatDue(root: string, session: string | undefined, now: num
   return true;
 }
 
+/** Whether the window was told this slot, and forget it: the later pass that finds the finding gone reads this to record that it was fixed. */
+export function takeTold(root: string, session: string | undefined, slot: string): boolean {
+  if (!windowFile(root, session)) return false;
+  const note = readWindow(root, session);
+  if (!(slot in note.told)) return false;
+  delete note.told[slot];
+  save(root, session, note);
+  return true;
+}
+
 /**
  * A line about a workstream opens with its folder name and the tie, so a reader with two windows open
  * knows which workstream it is and whether this window owns it or only visits it.
@@ -559,7 +569,25 @@ export function actOf(command: string, output: string): { kind: ActKind; ref?: s
   }
   if (/\b(?:spnutils|spn-devex)\s+(?:apps|infra|plugin|plugins)\s+release\b|\bspnutils\s+release\b/.test(command))
     return /\b(?:published|released)\b/i.test(output) && !/\b(?:nothing to|would publish|would release|no changes|failed)\b/i.test(output) ? { kind: "release" } : null;
+  // A SERVE STARTED OR STOPPED, AND AN INSTALL (RULE.DEVEX.AGENT.218): a handover lists what runs from these. A call that printed an error is no act.
+  const broken = /\b(?:error|failed|fatal|EADDRINUSE)\b/i.test(output);
+  const app = /\bspnutils\s+apps\s+(?:dev|start|serve|stop|down)\s+(?:--?\S+\s+)*([\w@/.-]+)/.exec(command)?.[1];
+  if (/\bspnutils\s+apps\s+(?:dev|start|serve)\b/.test(command)) return broken ? null : { kind: "serve-start", ...(app ? { ref: app } : {}) };
+  if (/\bspnutils\s+apps\s+(?:stop|down)\b/.test(command)) return broken ? null : { kind: "serve-stop", ...(app ? { ref: app } : {}) };
+  if (/\bclaude\s+plugins?\s+(?:install|update)\b|\bspnutils\s+(?:workspace|repo)\s+agent-sync\b/.test(command))
+    return broken || !output.trim() ? null : { kind: "install" };
   return null;
+}
+
+/** What the ledger says still runs: each serve started and not stopped since, by the app it names (or the project, where it names none). */
+export function runningNow(acts: ReadonlyArray<{ kind: string; project: string; ref?: string }> | undefined): string[] {
+  const live = new Map<string, string>();
+  for (const act of acts ?? []) {
+    const key = act.ref ?? act.project;
+    if (act.kind === "serve-start") live.set(key, act.ref ?? act.project);
+    else if (act.kind === "serve-stop") { if (act.ref) live.delete(key); else live.clear(); }
+  }
+  return [...live.values()];
 }
 
 /** Set the work context: what the work is for and what it rests on. A context from an order, a go or a card is not replaced by the last request. */

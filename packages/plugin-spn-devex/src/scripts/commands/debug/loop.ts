@@ -4,9 +4,10 @@
 //     spn-devex debug loop show [--work <workstream/arc>] [--since <YYYY-MM-DD>] [--json]
 //
 // Per step of the loop: how often its checks fired, how many were acted on, and how many mistakes escaped to a developer correction.
-// A refusal counts as acted on when a review or a proof follows it in the same window. A note counts as fixed only where a later `fixed`
-// event is recorded for it; none is written yet, so a note is counted as fired and never as fixed. The headline is the escape rate for
-// each step. It reads `loop.jsonl` only and writes nothing.
+// A refusal counts as acted on when a review or a proof follows it in the same window. A refusal the next claim no longer earns writes a
+// `fixed` event, which `debug loop show` counts beside the acts. The events the log carries are `cited` (read), `marked`, `card-raised` and
+// `panel-verdict` (discuss), `fixed` (write) and the acts of the prove step (push, pr-open, merge, release, serve-start, serve-stop, install).
+// The headline is the escape rate for each step. It reads `loop.jsonl` only and writes nothing.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -54,6 +55,18 @@ export function summarize(rows: readonly Row[]): Record<string, { fired: number;
   return out;
 }
 
+/** How many times each event kind was recorded, with the busiest first: the whole stream at a glance, `fixed` and the acts among them. */
+export function eventCounts(rows: readonly Row[]): Array<{ event: string; step: string; count: number }> {
+  const by = new Map<string, { step: string; count: number }>();
+  for (const row of rows) {
+    if (!row.event || row.step === "escape") continue;
+    const held = by.get(row.event) ?? { step: row.step ?? "", count: 0 };
+    held.count += 1;
+    by.set(row.event, held);
+  }
+  return [...by].map(([event, held]) => ({ event, ...held })).sort((a, b) => b.count - a.count || a.event.localeCompare(b.event));
+}
+
 /** One check's line in the per-check table: how often it fired, its median and slowest-1-in-100 milliseconds, and how often it was acted on or slipped. */
 export type CheckLine = { event: string; fired: number; median: number | null; p99: number | null; acted: number; slipped: number };
 
@@ -85,13 +98,14 @@ function show(args: string[]): number {
   const file = root ? join(telemetryFolder(root), LOOP_LOG) : "";
   const rows = file ? readLoop(file, words.value("work"), words.value("since")) : [];
   const sums = summarize(rows);
-  if (words.given("json")) { console.log(JSON.stringify({ rows: rows.length, steps: sums, checks: perCheck(rows), reread: rows.filter((row) => row.event === "reread").length }, null, 2)); return 0; }
+  if (words.given("json")) { console.log(JSON.stringify({ rows: rows.length, steps: sums, checks: perCheck(rows), events: eventCounts(rows), reread: rows.filter((row) => row.event === "reread").length }, null, 2)); return 0; }
   if (!rows.length) { console.log("no loop events recorded: telemetry is off, or no check has fired yet"); return 0; }
   console.log(`${rows.length} loop events${words.value("work") ? ` for ${words.value("work")}` : ""}`);
   console.log("step      fired  acted  escaped  escape rate");
   for (const step of STEPS) { const s = sums[step]; console.log(`${step.padEnd(9)} ${String(s.fired).padStart(5)}  ${String(s.acted).padStart(5)}  ${String(s.escaped).padStart(7)}  ${(s.rate * 100).toFixed(0)}%`); }
   console.log("check                     fired  median ms  slowest 1 in 100 ms  acted  slipped");
   for (const one of perCheck(rows).slice(0, 25)) console.log(`${one.event.padEnd(24)} ${String(one.fired).padStart(6)}  ${String(one.median ?? "-").padStart(9)}  ${String(one.p99 ?? "-").padStart(19)}  ${String(one.acted).padStart(5)}  ${String(one.slipped).padStart(7)}`);
+  console.log(`events    ${eventCounts(rows).map((one) => `${one.event} ${one.count}`).join(" · ")}`);
   const rereads = rows.filter((row) => row.event === "reread").length;
   console.log(`reread    ${rereads} read${rereads === 1 ? "" : "s"} of a file whose recorded fact still held: the fact was to be reused`);
   return 0;

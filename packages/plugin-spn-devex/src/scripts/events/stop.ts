@@ -79,7 +79,7 @@
 
 import { cardsShown, checkCardBatch, checkCardRepeat, checkShortCard, checkLinksBlock, checkReplyTitle, checkRenderable, checkSpacing, checkCardStar, checkJoinedLines, checkProseInFence, checkReplySkeleton, checkWaitingEnd, replyKindOf, replyKindsOf } from "../lib/reply-kinds.ts";
 import { checkProposalCode } from "../lib/proposal-checks.ts";
-import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkProposalMarks, claimsDone, gatesOn } from "../lib/review-gates.ts";
+import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkLiveNow, checkProposalMarks, claimsDone, gatesOn, proposalMarkStats } from "../lib/review-gates.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
 import { readFileSync, readdirSync, rmSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -111,7 +111,7 @@ import { cacheState, goStandings, welcome } from "./orientation.ts";
 import { begin, span, end, settle, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { recordUsage, windowSize } from "../lib/usage.ts";
 import { outsideStageNote } from "../lib/person.ts";
-import { alreadyTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
+import { alreadyTold, runningNow, takeTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
 import { type PresenceState, readPresence } from "../lib/presence.ts";
 import { runbookFor, runbookLine, unmetMoments } from "../lib/runbooks.ts";
 
@@ -2347,6 +2347,10 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "proposal-marks" }, () => {
       if (event.agent_id) return [];
       const found = checkProposalMarks(reply, setsOutOptions(reply) || asksEitherOr(reply));
+      // A REPLY'S MARKS AND SOURCES ARE COUNTED ON THE LOOP STREAM: `marked` (discuss) and `cited` (read), counts only.
+      const counted = proposalMarkStats(reply);
+      if (counted.marked) loopEvent(root, session, workName(patchOf(root, session).work?.anchors[0]), { step: "discuss", event: "marked", kind: String(counted.marked) });
+      if (counted.cited) loopEvent(root, session, workName(patchOf(root, session).work?.anchors[0]), { step: "read", event: "cited", kind: String(counted.cited) });
       if (found.length) loopEvent(root, session, workName(patchOf(root, session).work?.anchors[0]), { step: "discuss", event: /Decided line/.test(found[0].message) ? "decided-without-anchor" : /no source/.test(found[0].message) ? "uncited-claim" : /nearest existing/.test(found[0].message) ? "new-without-neighbour" : "unmarked-part" });
       return found;
     }),
@@ -2356,6 +2360,9 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
         const ledger = patchOf(root, session);
         const refused = checkChangeReviewed(reply, ledger, true);
         loopEvent(root, session, workName(ledger.work?.anchors[0]), { step: "prove", event: refused.length ? "ready-refused" : "ready-claimed" });
+        // A REFUSAL THE NEXT CLAIM NO LONGER EARNS WAS FIXED: recorded once, on the write step that mended it.
+        if (refused.length) alreadyTold(root, session, "refused|ready", "1");
+        else if (takeTold(root, session, "refused|ready")) loopEvent(root, session, workName(ledger.work?.anchors[0]), { step: "write", event: "fixed", kind: "ready-refused" });
         return refused;
       } catch { return []; }
     }),
@@ -2365,7 +2372,8 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
       try {
         const ledger = patchOf(root, session);
         const refused = checkActClaims(reply, ledger, true);
-        if (refused.length) loopEvent(root, session, workName(ledger.work?.anchors[0]), { step: "prove", event: "act-refused" });
+        if (refused.length) { loopEvent(root, session, workName(ledger.work?.anchors[0]), { step: "prove", event: "act-refused" }); alreadyTold(root, session, "refused|act", "1"); }
+        else if (takeTold(root, session, "refused|act")) loopEvent(root, session, workName(ledger.work?.anchors[0]), { step: "write", event: "fixed", kind: "act-refused" });
         return refused;
       } catch { return []; }
     }),
@@ -2416,6 +2424,11 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
 ,
     ...span({ group: "stop", action: "area-views" }, () => checkAreaViews(reply, readAreas(root, session))),
     ...span({ group: "stop", action: "handover" }, () => withRunbook(checkHandover(reply, root, mine, given, turn.earlier), "handover")),
+    // A HANDOVER LISTS WHAT RUNS: its `live now:` line against the serves the ledger holds started and not stopped (RULE.DEVEX.AGENT.218).
+    ...span({ group: "stop", action: "handover-live" }, () => {
+      if (event.agent_id) return [];
+      try { return checkLiveNow(reply, runningNow(patchOf(root, session).acts)); } catch { return []; }
+    }),
     ...span({ group: "stop", action: "how-it-runs" }, () => checkHowItRuns(withoutFences(reply), root)),
     ...span({ group: "stop", action: "partner-words" }, () => checkPartnerWords(withoutFences(reply), root, turn.prompt)),
     ...span({ group: "stop", action: "page-path" }, () => checkPagePath(withoutFences(reply))),
