@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
         "section": "How one is made",
-        "seen": "38d29b36"
+        "seen": "3884f8e2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
@@ -21,7 +21,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
         "section": "One source for the platform's look",
-        "seen": "7617209f"
+        "seen": "c3a8c653"
       }
     ]
   }
@@ -155,14 +155,11 @@ Read two subsections of the construct for each section: Media size by placement 
 
 **Media size follows the placement, and each size is read from the design system's container that holds it, never guessed.** A drawing is made for its frame and never scaled from another placement.
 
-| Placement | The frame |
+| Placement | Its size |
 | --- | --- |
-| A hero | the media column beside the words |
-| Beside the words | the feature's split |
-| Under the words | the section's content width, lined up with the grid or items above it; never a side-sized drawing centred in an empty band |
-| A band of media only | the content width |
-| A container's ground | the container, edge to edge, drawn quiet |
-| An item's picture | the item's media box |
+| Beside the words | the media column |
+| Under the words | the section's content width, lined up with what is above it; never a side-sized drawing centred in an empty band |
+| A hero | the hero's media column |
 
 `spn-surface check page` refuses a drawing under the words narrower than its section's content; pass the content width with `--content <px>`, or write `contentWidth` in the spec.
 
@@ -178,4 +175,4 @@ A hero scene is the section's background, through its `mediaNode`, edge to edge,
 
 A scene is a hero's BACKDROP, one picture is SPLIT_END, and a wide picture or two panes are MEDIA_BOTTOM. 
 
-A module holds `assets/` and `entry/` only, with folders under `assets/` grouped by kind and then by page.
+A web module keeps an `assets/` folder beside `entry/`. It holds folders only, grouped by kind, such as `drawings/<page>/`; captures of the live product sit in `public/assets/images/captures/<page>/`, and only where a section is about the live product.
