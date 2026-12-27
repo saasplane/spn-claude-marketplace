@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "ee8d10ea"
+    "commit": "95827370"
   },
   "rules": [
     {
@@ -51449,6 +51449,43 @@
       "heading": "Rows",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.714",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/language"
+      },
+      "class": "stated in a skill",
+      "sentence": "A language holds its flows as data, in two places, and a site draws a flow from the language and never from steps written by hand",
+      "chapter": "04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
+      "heading": "The parts",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.716",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A feature's items stand by whether they open something",
+      "chapter": "04-capabilities/02-support/03-surface/03-packages/01-base/01-common/07-components-composites.md",
+      "heading": "The items, the actions and the facts",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "The choice table of DSFeature"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",

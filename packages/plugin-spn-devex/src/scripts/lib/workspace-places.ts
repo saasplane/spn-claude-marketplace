@@ -16,6 +16,7 @@
 
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { DEVEX, WORKSTREAMS } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import type { WorkspaceMap } from "./go-plan.ts";
 import { workspaceMapOf } from "./go-plan.ts";
 import { workspaceRoot } from "./payload.ts";
@@ -81,7 +82,7 @@ export function resolvePlace(template: string, root: string, placeholders: reado
     const last = index === subjectAt;
     const holder = /^<[^>]+>$/.exec(part) ? placeholders.find((one) => one.name === part) : undefined;
     if (index === 0) {
-      if (part === "<workstreams>") { at = join(root, ".spndevex", "workstreams"); continue; }
+      if (part === "<workstreams>") { at = join(root, DEVEX, WORKSTREAMS); continue; }
       if (holder) {
         const node = nodeFor(map, holder, home);
         if (!node) return null;

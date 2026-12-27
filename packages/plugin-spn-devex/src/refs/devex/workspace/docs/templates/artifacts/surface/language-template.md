@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/language-template.md",
         "section": null,
-        "seen": "35992ac9"
+        "seen": "654e947b"
       }
     ]
   },
@@ -105,4 +105,4 @@
 
 ### Who it is for, what they come for, the words they use
 
-<!-- Only for the `type` CATEGORY. Headings "Who it is for" (a paragraph, {{PERSON}} in the catalogue's words), "What they come for" (a list, each item linking the screen that answers it) and "The words they use" (a table, `Word | Used for`, from the language's Words), then the category's choices from the language file, then one case for each page kind of the category: a `::surface-tree` on the dataset, or a `::surface-screen` of the site's app in that category. A Marketing category shows designs only. -->
+<!-- Only for the `type` CATEGORY. Headings "Who it is for" (a paragraph, {{PERSON}} in the catalogue's words), "What they come for" (a list, each item linking the screen that answers it) and "The words they use" (a table, `Word | Used for`, from the language's Words), then the category's choices from the language file, then one case for each page kind of the category: a `::surface-tree` on the dataset, or a `::surface-screen` of the site's app in that category. A Marketing category shows designs only. The category's flows from the language's `categories.<CATEGORY>.flows` end the page, drawn by the build, and are never written here. -->

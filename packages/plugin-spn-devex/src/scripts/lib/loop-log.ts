@@ -16,6 +16,7 @@
 
 import { appendFileSync, renameSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { WORKSTREAMS, WORKSTREAM_STATES } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { telemetryDir } from "../../../../plugin-support-lib/src/lib/timing.ts";
 
 export type Step = "read" | "discuss" | "write" | "prove" | "escape";
@@ -28,13 +29,16 @@ export type LoopEvent = {
   ms?: number;
 };
 
+/** An order file's path, read from the folder names the docs tree declares: the workstreams container, a lifecycle state, a workstream, an arc, and the order. */
+const ORDER_PATH = new RegExp(`/${WORKSTREAMS}/(?:${WORKSTREAM_STATES.join("|")})/([^/]+)/notes/([^/]+)/orders/([^/]+?)(?:\\.md)?$`);
+
 export const LOOP_LOG = "loop.jsonl";
 /** The size past which the log is renamed, as the other logs are. */
 export const ROTATE_AT = 20 * 1024 * 1024;
 
 /** The work's name for a line: `<workstream>/<arc>#<order>` read from an order file's path, else the empty string. */
 export function workName(anchor: string | undefined): string {
-  const found = /\/workstreams\/(?:open|backlog|closed)\/([^/]+)\/notes\/([^/]+)\/orders\/([^/]+?)(?:\.md)?$/.exec(anchor ?? "");
+  const found = ORDER_PATH.exec(anchor ?? "");
   return found ? `${found[1]}/${found[2]}#${found[3]}` : "";
 }
 
