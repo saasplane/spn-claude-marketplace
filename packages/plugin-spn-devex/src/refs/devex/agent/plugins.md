@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/04-plugins.md",
-        "seen": "ed55f0cd"
+        "seen": "2158a94d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md",
-        "seen": "a43e4735"
+        "seen": "2ba15356"
       }
     ]
   }
@@ -18,7 +18,7 @@
 
 # Agent Plugins — What You Are Holding
 
-What a plugin is, the four kinds of file inside one, the `spn:restates` stamp, and the difference between a BUILDER checkout and a PARTNER install. Read this first if you are working out what the folder in front of you actually is. Source of truth: the foundation's `02-constructs/01-devex/03-agent/04-plugins.md` and `04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md`. Where this restatement and those disagree, the sources win and this file is regenerated.
+What a plugin is, the four kinds of file inside one, the `spn:plugin` head and its `restates` stamp, and the difference between a BUILDER checkout and a PARTNER install. Read this first if you are working out what the folder in front of you actually is. Source of truth: the foundation's `02-constructs/01-devex/03-agent/04-plugins.md` and `04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md`. Where this restatement and those disagree, the sources win and this file is regenerated.
 
 ## What a plugin is
 
@@ -75,15 +75,19 @@ An edit to the folder changes nothing about the cache until an install copies on
 
 **Read the exit.** For `check` and `write`, exit 1 means a rule finding. Exit 2 means the command was typed wrongly, and the refusal prints the usage to type. `spn-<plugin> help` lists every command with its actions.
 
-## The `spn:restates` stamp
+## The `spn:plugin` head and its stamp
+
+**Three tag families are the only top-level `spn:` tags a Markdown file carries.** `spn:doc` heads a repository's own docs file, `spn:plugin` heads a plugin's file, and `spn:region` marks a span inside a file. A partner repository uses only `spn:doc` and `spn:region`. A page's type is the `type` of its `spn:doc` head, and a file that belongs to a record of a site or a dataset has no tag at all. A plugin file's `spn:plugin` head carries its `type` (`REFERENCE`, `STEP`, `RUNBOOK` or `TEMPLATE`) and the **required** `restates` stamp; a head whose `restates` is empty is refused, because a file that restates nothing names no chapter to drift from. A file copied whole from the book carries a `files` stamp, written by `restates files write`. The older stand-alone restates comment, along with the `spn:page`, `spn:runbook`, `spn:seats` and `spn:part` tags, is carried by no file and is refused.
 
 **A stamp lives here and nowhere else, and it cites another repository — never this one** (`RULE.DEVEX.AGENT.073` · MUST · skill:spn-devex/build). Both halves follow from what a restatement is for: it exists because a rule lives in the book and is repeated here, where the book cannot be read, and the `seen` hash is what makes that gap reportable. **A file citing its own repository has no gap to report** — both halves move in the same commit — so the stamp has no work to do and the hash stops matching the file with nobody to notice. Do not stamp a generated ref against the generator that writes it: say which command produces the file, in prose, and let a reader re-run it. `restates check` reports a stamp found outside a marketplace plugin and a citation of the plugin's own repository, with no exception for a generated file stamping its own generator.
 
-**The stamp is a comment block at the top of a ref, and it is the one place a restatement declares what it stands on.** In a skill's `SKILL.md` it comes right after the frontmatter, because a skill whose first line is not its frontmatter is never offered to the session (`RULE.DEVEX.AGENT.108` · MUST · skill:spn-devex/build). You write one without reading any tool's source:
+**The stamp is the `restates` key of the comment block at the top of a ref, and it is the one place a restatement declares what it stands on.** In a skill's `SKILL.md` the block comes right after the frontmatter, because a skill whose first line is not its frontmatter is never offered to the session (`RULE.DEVEX.AGENT.108` · MUST · skill:spn-devex/build). You write one without reading any tool's source:
 
 ```jsonc
-<!-- spn:restates
+<!-- spn:plugin
 {
+  "type": "REFERENCE",
+  "restates": {
   // Documents the ref REWRITES in its own words. You read the chapter and restate it.
   "docs": [
     { "path": "spn-foundation/CONCEPT.md", "section": "Kind Tests", "seen": "3f9c1e7a" },
@@ -103,6 +107,7 @@ An edit to the folder changes nothing about the cache until an install copies on
   "decisions": [
     { "repo": "spn-foundation", "row": "RULE.SUPPORT.APPS.086", "seen": "79c8a6ab" }
   ]
+  }
 }
 -->
 ```
