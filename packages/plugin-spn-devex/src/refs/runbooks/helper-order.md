@@ -67,7 +67,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/helper-order.md",
         "section": null,
-        "seen": "938e42cf"
+        "seen": "9a3924a1"
       }
     ]
   }
@@ -87,6 +87,7 @@ An order is running and a piece of it goes to a helper, or a page is to be writt
 ## Steps
 
 1. Run `spn-devex workstream order brief <order>` to write the brief from the order, naming its steps and its patch entries.
+Entries are of four kinds, PLANNED, WRITTEN, TRANSFORM and GENERATE; a mechanical change across repositories is one TRANSFORM entry carrying its own script and dry-run report, and the helper writes code on the repository's `feat/<nnn>-<subject>` branch, never a copied diff. The order is claimed with `spn-devex workstream order claim`, and a landed order keeps its entries and commit range as history.
 2. Start from the [order template](../../05-workspace/04-docs/templates/workstream/order-template.md). Name the steps and the entries, and name the template for every page the helper will write.
 3. State what the helper never does, and the model it runs on.
 4. When the report returns, fold it into the order with `spn-devex workstream order report write` before starting new work.
