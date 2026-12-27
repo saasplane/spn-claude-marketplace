@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/13-tests.md",
-        "seen": "c29456f0"
+        "seen": "a37db7c1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "seen": "4cec02cc"
+        "seen": "1bf64127"
       }
     ],
     "decisions": [],
@@ -59,9 +59,9 @@
 - **Every run is recorded in one shape that every stack's toolchain writes, and the contract ships a JSON Schema for it** (`RULE.SUPPORT.APPS.342` · MUST · skill:spn-apps/implement)
 - **A run report is written once for each run as `summary.json`, `report.json` and its attachments, and the workspace's run list holds one pointer line for each run** (`RULE.SUPPORT.APPS.343` · MUST · skill:spn-apps/implement)
 
-**Which tier a project owes is derived from its kind** — the `test` skill carries the ladder and the derivation; this step is how TypeScript runs each one. The service harness (test app, principal factory, substitutable providers, capturing log provider) ships in `@saasplane/support-service-ts` under `testing/` — never assemble a boot in a suite.
+**Which tier a project owes is derived from its kind** — the `test` skill carries the ladder and the derivation; this step is how TypeScript runs each one. The service harness (test app, principal factory, substitutable providers, capturing log provider) ships in `@saasplane/support-server-service-ts` under `src/testing/` (`prepareTestServiceApp`, `prepareTestExecutionContext` and `runWithTestAuthContext`, `prepareNoopProvider` and `SPTestAuthProvider`, `SPTestLogProvider`) — never assemble a boot in a suite. Every kind that composes the runtime may use it, a `MODULE_SERVER` for its own services included; a `SUPPORT_SERVER` that creates apps proves boot by creating one through `SPServiceAppBootManager`, not through the seat.
 
-Keep `tests/{unit, integration, helpers, setup}` at every project's root (and `tests/contract/` in a `CLIENT_API`), **never co-located with source**; the repo root `tests/` holds only cross-app E2E suites (Playwright).
+Keep `tests/` at every project's root, **never co-located with source**, with the tier folders the kind carries: `unit/` and `integration/` mirror `src/` path for path (`*.spec.ts`, `*.int.spec.ts`), `component/` holds `*.ct.spec.tsx` in the web runtimes, `contract/` holds a `CLIENT_API`'s `*.contract.spec.ts` by the service's module, and `journeys/` holds a person's cases; `fixtures/`, `helpers/` (assertion-free, stateless) and `setup/` are flat support folders. The suffix is the tier selector: a misnamed file silently joins the wrong tier. A module inside an application has no `tests/` of its own: its cases sit in the application's tree at `tests/<tier>/<folder>/`, named for the module's folder under `src/modules/`. The repo root `tests/` holds only cross-app journeys. `APP_SERVER` owns no journey tier: its person-facing proof is the contract tier through its client.
 
 ## Before you write or fix a case
 
@@ -84,6 +84,7 @@ Three habits, in the order you need them. Each replaces reading you would otherw
 5. **Capture and restore a cell for the partner's own offer.** A gate that is never seen to refuse proves nothing, so a partner who registers an offer gets the capture-and-restore of that cell, as in State hygiene above. Enablement of a platform's modules stays with the platform, because it reads the platform's hosts and its stored secret.
 6. **Name the version of these steps in the setup you write,** so the partner can see when it is stale and ask their agent to write it again.
 
+- **A package publishes a `./test` door** from `src/test/index.ts` (the door exists only where that file does, the running app never loads it, and `@playwright/test` is an optional peer at `>=1.61`).
 - **Import from the doors, and write nothing a door holds.** The design system's door drives a form and opens a page; the identity module's door signs a person in and answers a second factor on the way in; the toolchain's doors hold the seat a test reads and the refusal kinds. Enrolling a second factor, resetting a password and the page probe are not on a door, because a partner does not test those screens.
 - **The API steps are on the client you build with.** `@saasplane/client-platform-api-ts/test` holds `iam` (sign in as the Test operator and answer the emailed code read from capture), `org` (`ensureOrganization` and `ensureMember`, each made only if missing, and `takeTokenFromLink`), `prepareHostUrl` (`{env}-{label}.{domain}`, from the settings you read), the run report and `onlyIfMissing`; `@saasplane/client-hiring-api-ts/test` holds `hir`. Call another service with a person's passport from `@saasplane/support-server-service-ts` (`callRemote`, `prepareRemotePassport`, `prepareRemoteCredential`), which takes the address, the caller's name and the credential type as arguments. Write your own Demo setup as a file in the root `tests/` folder that calls these and makes your own organizations and people; the platform's file makes ours, and you do not copy it.
 - **A helper takes values.** Pass a host, a credential or a secret in. A choice about how the partner is built is yours to write in the setup, never the door's.
@@ -103,7 +104,7 @@ npx tsc --noEmit --pretty false -p tsconfig.test.json          # unit
 npx tsc --noEmit --pretty false -p tsconfig.integration.json   # component / e2e, where present
 ```
 
-Every project is `tsconfig.json` plus **one sibling per tier it has** — never nested, never extending each other:
+A `*.int.spec.ts` suite shares `tsconfig.test.json` with the unit specs. Only Jest typechecks as it runs; Vitest and Playwright transpile with esbuild and check nothing, so for those tiers the sibling is the whole safety net. Every project is `tsconfig.json` plus **one sibling per tier it has** — never nested, never extending each other:
 
 | File | Tier | Overlay it composes |
 | --- | --- | --- |
@@ -130,7 +131,9 @@ Two traps here, and both cost real time. Neither shows up as a normal test failu
 - The name is deliberate: `Fixture` is taken (a fixture is test *data*), and `Story` reads as a Storybook story, and the showcase is a separate app.
 - Measured: two specs written inline gave 4 failed / 213 passed; the same components behind wrappers gave 217 passed, on the same clean cache.
 
-**The CT build cache is keyed by file name and survives a rename.** `playwright/.cache` holds `metainfo.json` and generated assets under the paths they had when built, and nothing invalidates them when you rename, move or delete a file the tier compiles. The build then fails resolving a module no source references — seen as `Could not resolve .../PrincipalFactorVerificationBadge` when every source file and the spec already said `IdentityFactorVerificationBadge`. **Clear `playwright/.cache` in the same change as the rename**; moving it aside with zero source edits turned a total build failure into a full run. One Vite build serves every spec, so a stale name takes down the whole tier, not one suite.
+**The CT build cache is keyed by file name and survives a rename.** `playwright/.cache` holds `metainfo.json` and generated assets under the paths they had when built, and nothing invalidates them when you rename, move or delete a file the tier compiles. The build then fails resolving a module no source references — seen as `Could not resolve .../PrincipalFactorVerificationBadge` when every source file and the spec already said `IdentityFactorVerificationBadge`. **Clear `playwright/.cache` in the same change as the rename**; moving it aside with zero source edits turned a total build failure into a full run. One Vite build serves every spec, so a stale name takes down the whole tier, not one suite. The component script is meant to clear the cache before every run, but `spn-test component` does not yet, so a node on the lifecycle command clears it by hand.
+
+**A component module's import must carry the component and nothing else.** A plain value imported in the same statement, or from the same module, is rewritten with it and the run dies with `Identifier 'X' has already been declared` before a case starts: put the ids, constants and fixtures a spec needs in their own file.
 
 ## The contract tier (backend)
 
@@ -149,6 +152,7 @@ Never leave mutated: the platform org and its policies, the org-category auth an
 
 ## Frontend journeys
 
+- A journey config is built by `journeyConfig` from `@saasplane/toolchain-ts/playwright`: no `webServer` (the stack is owned outside the run), retries 0 locally, 2 workers, and a phase is an argument (`--phase sweep|serialized|window`, each a separate run of the same file). Never click a locator you have not checked (`click()` auto-waits the whole timeout), enter a listing by what its row offers, sign in inside the context that will use it (a saved `storageState` holds a spent refresh cookie), and read one red under load as a timing claim until it repeats, since the development build fires every effect twice.
 - The journey tier runs `pnpm build test` → `pnpm start` → `spnutils apps test journey <run> <node>`, **after** the BE suite, on a quiesced stack (no concurrent resets/builds — they cause 504s and login-handoff timeouts). Consistent failure = regression; cold-stack handoff flakiness is environmental (confirm via snapshots).
 
 ## Fixture rules
@@ -167,7 +171,7 @@ Never leave mutated: the platform org and its policies, the org-category auth an
 
 ## The selective loop — run the cases of what you touched
 
-**While work is under way, the agent runs the files of what it touched, and no whole tier** (`RULE.DEVEX.WORKSPACE.712` · MUST · skill:spn-devex/execute). The `test` skill, § The selective loop, states the rule: what counts as touched, the two run names, the stamp, and acceptance as named behaviour ids. This step is how TypeScript writes the selection. The first choice is the command's own narrowing, `spnutils repo prove --node <project> --tier <tier>`, which runs only the files whose key has no verdict; the runner's own words below are for a selection the command cannot name, and a case filter proves no file.
+**While work is under way, the agent runs the files of what it touched, and no whole tier** (`RULE.DEVEX.WORKSPACE.712` · MUST · skill:spn-devex/execute). The `test` skill, § The selective loop, states the rule: what counts as touched, the two run names, the stamp, and acceptance as named behaviour ids. This step is how TypeScript writes the selection. The first choice is the command's own narrowing, `spnutils repo prove --node <project> --tier <tier>`, which runs only the files whose key has no verdict (`--id <behaviour>` and `--suite` pick whole files too); the runner's own words below are for a selection the command cannot name, and a case filter proves no file.
 
 **The selection follows `--`, and its words are the runner's own.** `spnutils apps test` hands everything after `--` to the runner unchanged, so a selection is written for the runner of that tier.
 
