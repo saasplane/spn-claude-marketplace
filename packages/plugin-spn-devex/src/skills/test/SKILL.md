@@ -9,11 +9,11 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-        "seen": "467e16ab"
+        "seen": "9bb19001"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
@@ -28,7 +28,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "A case title carries the id and the sentence",
-        "seen": "3a1a508f"
+        "seen": "dfedbd0f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
@@ -53,17 +53,17 @@ description: What proves a behaviour, at which tier, and what a passing suite do
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
         "section": "Guides — the site beside the tree",
-        "seen": "4b047ac0"
+        "seen": "0c63f52c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "An order is one delegated execution, and every order follows the same rules",
-        "seen": "85c801c8"
+        "seen": "88c77a16"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "When a whole tier runs",
-        "seen": "6ad4a20a"
+        "seen": "d73b8e45"
       }
     ]
   }
@@ -182,6 +182,7 @@ A **double** stands in for a collaborator and belongs to the unit tier only; a *
 ## Data and isolation
 
 - **A test that depends on state another test left is not a test.** Seed what you need, or derive it.
+- **The sample data is one source in two layers.** A small fixed **base layer** serves the tests, and every row in it exists to make a named case fail once. Named **scenario layers** serve the demo, and no test reads them; the Surface site reads both, so the site, the tests and the demo use one dataset (`RULE.SUPPORT.APPS.356` · MUST · skill:spn-apps/implement). A test reads the dataset only through the seam, never by importing a record file, and treats its `referenceDate` as now, so relative dates are the same on every run. Never add a minimum row count, filler rows, a test that reads demo rows, or records that change between runs; the dataset's `gen` reports a state with no record, a dangling reference, a record nothing reads and a scenario layer with no named story, and never gates (`RULE.SUPPORT.APPS.357` · GUIDE). `refs/support/data/datasets.md` (spn-apps) holds the whole coverage list.
 - **A shared local stack is shared.** A destructive reset wipes data belonging to work that is not yours; it runs on an explicit instruction and against a named target.
 - **Seed and template changes only land on a clean re-migrate.** A warm database keeps the old row, so a seed edit tested against a warm stack proves nothing about a fresh one.
 - **Run journey tests on a quiesced system.** Building, provisioning, or resetting concurrently produces timeouts that read as failures and are not.
