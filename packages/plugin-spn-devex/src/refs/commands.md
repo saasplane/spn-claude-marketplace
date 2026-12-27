@@ -7,7 +7,7 @@
     "files": null,
     "program": {
       "name": "spn-devex",
-      "version": "0.185.0-rc.1"
+      "version": "0.185.0"
     }
   }
 }
