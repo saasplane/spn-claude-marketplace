@@ -84,13 +84,18 @@ function newestCandidateTag(root, base) {
  * manifests, and files whose only changed lines are the version they stamp. Returns the paths that differ in anything else.
  */
 function departuresFromCandidate(root, candidateTag, version, manifests) {
-  const stamps = [version, ...[candidateTag.slice(1)]];
+  const candidateVersion = candidateTag.slice(1);
   const names = git(root, ["diff", "--name-only", candidateTag, "HEAD"]).split("\n").filter(Boolean);
   return names.filter((name) => {
     if (manifests.has(name)) return false;
     const lines = git(root, ["diff", "-U0", candidateTag, "HEAD", "--", name]).split("\n")
       .filter((line) => /^[+-]/.test(line) && !/^(\+\+\+|---)/.test(line));
-    return !lines.every((line) => stamps.some((stamp) => line.includes(stamp)));
+    const removed = lines.filter((line) => line.startsWith("-")).map((line) => line.slice(1));
+    const added = lines.filter((line) => line.startsWith("+")).map((line) => line.slice(1));
+    // A CHANGED LINE IS THE CANDIDATE'S LINE WITH THE VERSION REPLACED, never a line that merely holds the version: each added line
+    // equals the removed line at its place once the candidate's version is the release's.
+    const stampOnly = removed.length === added.length && removed.every((line, at) => line.split(candidateVersion).join(version) === added[at]);
+    return !stampOnly;
   });
 }
 

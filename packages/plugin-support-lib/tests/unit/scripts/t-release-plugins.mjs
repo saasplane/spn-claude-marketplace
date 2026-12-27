@@ -222,6 +222,11 @@ console.log("\n=== a candidate X.Y.Z-rc.N is prepared, tagged on the next channe
     // The release: only the manifests move, so the candidate's contents are the release's.
     f.git(f.work, "push", "-q", "origin", "main");
     f.git(f.work, "fetch", "-q", "origin");
+    writeFileSync(join(f.work, "stamp.txt"), "version 0.76.0-rc.2\nsee 0.76.0-rc.2 notes\n", "utf8");
+    f.git(f.work, "add", "stamp.txt");
+    f.git(f.work, "commit", "-q", "-m", "a file that stamps the candidate's version");
+    f.git(f.work, "push", "-q", "origin", "main");
+    f.git(f.work, "fetch", "-q", "origin");
     ok("rc.2 is tagged", f.release("tag", "--push").status === 0);
     const release = f.release("prepare", "0.76.0");
     ok("[MKT.SCRIPTS.674] the release prepares after its candidate and says its proof stands", release.status === 0 && /follows v0\.76\.0-rc\.2/.test(said(release)), said(release));
@@ -229,6 +234,19 @@ console.log("\n=== a candidate X.Y.Z-rc.N is prepared, tagged on the next channe
     f.git(f.work, "fetch", "-q", "origin");
     const dry = f.release("tag");
     ok("the release names the candidate it carries", dry.status === 0 && /contents of v0\.76\.0-rc\.2/.test(said(dry)), said(dry));
+    // A line that changes only by the version it stamps is the candidate's contents; a changed line that merely holds the version is not.
+    writeFileSync(join(f.work, "stamp.txt"), "version 0.76.0\nsee 0.76.0-rc.2 notes\n", "utf8");
+    f.git(f.work, "commit", "-q", "-am", "the release stamps its own version");
+    f.git(f.work, "push", "-q", "origin", "main");
+    f.git(f.work, "fetch", "-q", "origin");
+    const stamped = f.release("tag");
+    ok("[MKT.SCRIPTS.674] a line that differs from the candidate's only by the version it stamps is the candidate's contents", stamped.status === 0 && !/stamp\.txt/.test(said(stamped)), said(stamped));
+    writeFileSync(join(f.work, "stamp.txt"), "version 0.76.0\nsee 0.76.0 notes, and a promise the candidate never made\n", "utf8");
+    f.git(f.work, "commit", "-q", "-am", "a changed line that holds the version");
+    f.git(f.work, "push", "-q", "origin", "main");
+    f.git(f.work, "fetch", "-q", "origin");
+    const rewritten = f.release("tag");
+    ok("[MKT.SCRIPTS.674] known-bad: a changed line that merely holds the version is a departure, naming the file", rewritten.status !== 0 && /stamp\.txt/.test(said(rewritten)), said(rewritten));
     writeFileSync(join(f.work, "changed.md"), "a fix made after the candidate\n", "utf8");
     f.git(f.work, "add", "changed.md");
     f.git(f.work, "commit", "-q", "-m", "a change after the candidate");
