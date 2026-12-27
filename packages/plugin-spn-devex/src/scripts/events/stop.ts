@@ -95,6 +95,7 @@ import { ARC_FILE, PREVIEW_FILE, approachOf, arcDataDir, arcStatus, stepsMayStar
          suggestionsFileOf, workstreamsOf } from "../lib/workstream.ts";
 import { findWorkingDetail } from "../lib/working-detail.ts";
 import { checkCloseFormat } from "../checks/close-format.ts";
+import { checkDecidedAnchor } from "../checks/decided-anchor.ts";
 import { checkChangedCommand } from "../checks/changed-command.ts";
 import { checkApprovalPatches } from "../checks/split-plan.ts";
 import { readAreas, type AreaViews } from "../lib/areas.ts";
@@ -113,7 +114,7 @@ import { cacheState, goStandings, welcome } from "./orientation.ts";
 import { begin, span, end, settle, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { recordUsage, windowSize } from "../lib/usage.ts";
 import { outsideStageNote } from "../lib/person.ts";
-import { alreadyTold, runningNow, takeTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
+import { alreadyTold, deskReviewOf, runningNow, takeTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
 import { type PresenceState, readPresence } from "../lib/presence.ts";
 import { runbookFor, runbookLine, unmetMoments } from "../lib/runbooks.ts";
 
@@ -2320,6 +2321,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
   // wrote one, and while they read the same no second block is asked for.
   const rowsNow = stepsMark(root, mine);
   const given = baseline?.handover !== undefined && baseline.handover === rowsNow;
+  const deskOpen = deskReviewOf(root, session) !== null;
   const found = [
     ...span({ group: "stop", action: "reply-shape" }, () => checkReplyShape(reply, ownCards,
       lastCards ? ownCards.filter((card) => !lastCards.includes(card)) : [], where, running,
@@ -2343,7 +2345,10 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
       if (event.agent_id || !event.transcript_path) return [];
       try { return checkInFlight(reply, backgroundRunsOpen(readFileSync(event.transcript_path, "utf8"))); } catch { return []; }
     }),
-    ...span({ group: "stop", action: "proposal-record" }, () => checkProposalRecorded(reply, root, mine)),
+    // WHILE A DESK REVIEW IS OPEN a reply is a batch message: it keeps `reply-shape` and skips `proposal-record`, `how-it-runs` and `area-views` (RULE.DEVEX.AGENT.238).
+    ...span({ group: "stop", action: "proposal-record" }, () => (deskOpen ? [] : checkProposalRecorded(reply, root, mine))),
+    // A DECISION IS LOOKED UP AND NEVER INVENTED (RULE.DEVEX.AGENT.100): words that say the developer decided cite what holds it; a main window only.
+    ...span({ group: "stop", action: "decided-anchor" }, () => (event.agent_id ? [] : checkDecidedAnchor(reply))),
     // GATE 0, A FORM CHECK, AND GATE 2, A CLAIM OF DONE OR READY AFTER A COMMIT NO CHANGE REVIEW FOLLOWED (RULE.DEVEX.AGENT.202, .205, .206).
     // A main window only: the transcript is read only when the reply claims the work done, so an ordinary turn pays one pattern.
     ...span({ group: "stop", action: "proposal-marks" }, () => {
@@ -2435,14 +2440,14 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     // A PROPOSAL IS READ AS A FILE IS (RULE.DEVEX.AGENT.226): names, labels, paths and diffs, as a note; a main window only, and only for a proposal.
     ...span({ group: "stop", action: "proposal-code" }, () => (event.agent_id || replyKindOf(reply) !== "proposal" ? [] : checkProposalCode(reply, { root })))
 ,
-    ...span({ group: "stop", action: "area-views" }, () => checkAreaViews(reply, readAreas(root, session))),
+    ...span({ group: "stop", action: "area-views" }, () => (deskOpen ? [] : checkAreaViews(reply, readAreas(root, session)))),
     ...span({ group: "stop", action: "handover" }, () => withRunbook(checkHandover(reply, root, mine, given, turn.earlier), "handover")),
     // A HANDOVER LISTS WHAT RUNS: its `live now:` line against the serves the ledger holds started and not stopped (RULE.DEVEX.AGENT.218).
     ...span({ group: "stop", action: "handover-live" }, () => {
       if (event.agent_id) return [];
       try { return checkLiveNow(reply, runningNow(patchOf(root, session).acts)); } catch { return []; }
     }),
-    ...span({ group: "stop", action: "how-it-runs" }, () => checkHowItRuns(withoutFences(reply), root)),
+    ...span({ group: "stop", action: "how-it-runs" }, () => (deskOpen ? [] : checkHowItRuns(withoutFences(reply), root))),
     ...span({ group: "stop", action: "partner-words" }, () => checkPartnerWords(withoutFences(reply), root, turn.prompt)),
     ...span({ group: "stop", action: "page-path" }, () => checkPagePath(withoutFences(reply))),
     ...span({ group: "stop", action: "unfilled-page" }, () => checkUnfilledPage(withoutFences(reply))),

@@ -142,6 +142,17 @@ ok("a read-only ask is never held to the ledger", checkActClaims("I pushed it.",
 ok("the check is silent where the gates are off", checkActClaims("I pushed it.", none, false).length === 0);
 ok("a code block's words are not a claim", actsClaimed("```\nI pushed it\n```").length === 0);
 
+console.log("=== the enough checks: proven properly (Q282 A)");
+{
+  const four = { commits: [c(10, "a.ts", "b.ts", "c.ts", "d.ts")] };
+  const long = { commits: [{ at: 10, paths: ["a.ts"], lines: 140 }] };
+  const small = { commits: [c(10, "a.ts")] };
+  ok("[MKT.HOOKS.623] [RULE.DEVEX.AGENT.206] a claim of done for a patch past three files is sent back once, naming the change reviewer and the proof", checkChangeReviewed("All done.", four, true).length === 1 && checkChangeReviewed("All done.", four, true)[0].message.includes("change reviewer"));
+  ok("[MKT.HOOKS.623] a claim of done for a patch past a hundred changed lines is sent back too", checkChangeReviewed("All done.", long, true).length === 1);
+  ok("[MKT.HOOKS.623] a small patch is held only at the claim of ready, and a reviewed patch passes", checkChangeReviewed("All done.", small, true).length === 0 && checkChangeReviewed("All done.", { ...four, reviewAt: 20 }, true).filter((one) => one.message.includes("started no change review")).length === 0);
+  ok("[MKT.HOOKS.623] the gate is on in the builders' workspace and opt-in for a partner, and off when turned off", gatesOn("/nowhere", { SPN_REVIEW_GATES: "on" }) === true && gatesOn("/nowhere", { SPN_REVIEW_GATES: "off" }) === false && gatesOn("/nowhere", {}) === false);
+}
+
 console.log("=== the ledger's serves and installs, and what a handover lists");
 ok("[MKT.HOOKS.613] [RULE.DEVEX.AGENT.218] a serve started is an act, named by its app", W.actOf("spnutils apps dev platform", "listening on http://127.0.0.1:9448\n")?.kind === "serve-start" && W.actOf("spnutils apps dev platform", "listening\n").ref === "platform");
 ok("[MKT.HOOKS.613] a serve that printed an error is no act, and a stop is one", W.actOf("spnutils apps dev platform", "Error: EADDRINUSE\n") === null && W.actOf("spnutils apps stop platform", "stopped\n")?.kind === "serve-stop");

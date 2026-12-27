@@ -57,6 +57,7 @@ import { mapRows, resolvedRow, rowsFor, type MapRow, type Trigger } from "../lib
 /** An arc's address as a pattern part, read from `ARC_ID`: `N<nnn>`, `ideate` or `follow-ups`. */
 const ARC_PART = ARC_ID.source.slice(1, -1);
 import { checkChildSize } from "../checks/child-size.ts";
+import { briefRefusal } from "../checks/decided-anchor.ts";
 import { checkReadSize } from "../checks/read-size.ts";
 import { checkArcStatus } from "../checks/arc-status.ts";
 import { checkProofRun } from "../checks/proof-run.ts";
@@ -609,6 +610,11 @@ export function dispatch(payload: Payload): Verdict {
       }
     } catch { /* a ledger that cannot be written is a window that is nudged less */ }
     let refused: Verdict = null;
+    // A HELPER'S BRIEF THAT SAYS "DECIDED WITH THE DEVELOPER" CITES WHAT HOLDS IT (RULE.DEVEX.AGENT.100): a decision is looked up and never invented.
+    try {
+      const why = briefRefusal(String((payload.tool_input as { prompt?: unknown } | undefined)?.prompt ?? ""));
+      if (why) return refusedBy("decided-anchor", { deny: `Denied: ${why}` }, true);
+    } catch { /* a brief that cannot be read is let through */ }
     try { refused = span({ group: "agent-model", action: "agent-model" }, () => checkAgentModel(payload)); } catch { refused = null; }
     if (refused) return refusedBy("agent-model", refused);
     try { refused = span({ group: "launch", action: "launch" }, () => checkLaunch(payload)); } catch { refused = null; }
@@ -623,6 +629,11 @@ export function dispatch(payload: Payload): Verdict {
     let refused: Verdict = null;
     try { refused = span({ group: "order-picture", action: "order-picture" }, () => checkOrderPicture(payload)); } catch { refused = null; }
     if (refused) return refusedBy("order-picture", refused);
+    try {
+      const written = (supplied as { content?: unknown; new_string?: unknown }).content ?? (supplied as { new_string?: unknown }).new_string;
+      const why = isOrderBrief(String((supplied as { file_path?: unknown }).file_path ?? "")) && typeof written === "string" ? briefRefusal(written) : null;
+      if (why) return refusedBy("decided-anchor", { deny: `Denied: ${why}` }, true);
+    } catch { /* a brief that cannot be read is let through */ }
   }
 
   // A PUBLISH WRITES NO FILE HERE, so no other check has anything to read in it. It gets the one

@@ -357,6 +357,12 @@
 **What** — a reply that says a proposal is approved while none of the window's workstreams holds a row or a change-sheet entry is sent back once, naming `workstream row add` and `workstream sheet add`, the same-day change of rows when a proposal changes, and the CHANGED close of a superseded item. The close gate already refuses while a row is open.
 **How** — `packages/plugin-spn-devex/src/scripts/checks/split-plan.ts` (`checkApprovalPatches`), read by the turn's end.
 
+### A desk review reads each message as an item, and a decision is looked up
+
+**Why** — *a reviewer who comments on a shown surface wants each message fixed in a batch, not a run's reminders and a proposal's record on every reply* (RULE.DEVEX.AGENT.238 · MUST), and *a decision is looked up and never invented* (RULE.DEVEX.AGENT.100 · MUST).
+**What** — `spn-devex workstream review open <workstream> --surface <where>` and `review close <workstream>` (draft) keep one fact in the window's note, the workstream and the surface under review. While it is open the prompt hook gives the desk-review reminder in place of the change-mid-run and views text, and the Stop hook skips `proposal-record`, `how-it-runs` and `area-views` and keeps `reply-shape`. A helper's brief, the write of an order's brief and a reply that say a thing was decided with the developer and cite no card, decided line, rule, dated line or quoted words are refused, once, quoting the sentence. The enough checks of the loop (read, written, proven) are the ones built before: cited Today lines, one kind card for each first write under a 1,800-byte cap, and the change reviewer and the proof before *ready* for a patch past three files or a hundred lines.
+**How** — `packages/plugin-spn-devex/src/scripts/commands/workstream/review.ts`, `lib/window.ts` (`openDeskReview`, `deskReviewOf`, `closeDeskReview`), `events/prompt.ts` (`deskReviewReminder`), `events/stop.ts`, `checks/decided-anchor.ts`.
+
 ### A command group's usage is learned from the CLI's own error
 
 **Why** — *the error a command prints names the shape it wanted, so a check that sends the agent to read the usage first spends a call to say what the error says* (RULE.DEVEX.AGENT.163 · GUIDE).

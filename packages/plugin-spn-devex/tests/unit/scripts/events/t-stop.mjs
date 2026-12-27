@@ -2423,5 +2423,23 @@ console.log("\n=== stop — an approval is followed by detailed patches before t
   check("[MKT.HOOKS.619] a window working on no workstream is not held", splitPlan.checkApprovalPatches("The proposal is approved.", bare.root, new Set()).length === 0);
 }
 
+console.log("\n=== stop — a batch message of a desk review skips proposal-record, how-it-runs and area-views, and keeps reply-shape (RULE.DEVEX.AGENT.238)");
+{
+  const check = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${String(detail).slice(0, 400)}`}`); };
+  const { root } = await dataWorkspace("desk-stop");
+  const HOOK = `${HOOKS}/src/scripts/events/stop.ts`;
+  const table = "Two ways.\n\n| Option | What it does |\n| --- | --- |\n| **A** | keep the padding |\n| **B** | halve the padding |\n\nMy recommendation is A.";
+  const withDetail = "The padding is fixed. Row 3 of N006 is done.";
+  const say = (session, reply) => run("node", [HOOK], { cwd: root, session_id: session, last_assistant_message: reply }, root);
+  bindOpen(root, "desk-a");
+  check("[MKT.HOOKS.622] with no desk review open, lettered options with no record are sent back", /\[proposal-record\]/.test(say("desk-a", table)), say("desk-a", table).slice(0, 300));
+  bindOpen(root, "desk-b");
+  const windowLib = await import("../../../../src/scripts/lib/window.ts");
+  windowLib.openDeskReview(root, "desk-b", "031-probe", "the card on the showcase");
+  const batch = say("desk-b", table);
+  check("[MKT.HOOKS.622] [RULE.DEVEX.AGENT.238] while one is open the same reply is not sent back for a record", !/\[proposal-record\]/.test(batch), batch.slice(0, 300));
+  check("[MKT.HOOKS.622] and reply-shape still reads the reply: working detail is sent back", /\[reply-shape\]/.test(say("desk-b", withDetail)), say("desk-b", withDetail).slice(0, 300));
+}
+
 console.log(failed ?`\n  ${failed} FAILED` : `\n  all ${n} passed`);
 process.exit(failed ? 1 : 0);

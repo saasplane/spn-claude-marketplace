@@ -443,6 +443,33 @@ export function heartbeatDue(root: string, session: string | undefined, now: num
   return true;
 }
 
+/** A desk review this window has open: the workstream it belongs to and the surface under review (RULE.DEVEX.AGENT.238). */
+export type DeskReview = { workstream: string; surface: string };
+
+/** Open a desk review in this window; one is open at a time, and a second `open` takes the new surface. */
+export function openDeskReview(root: string, session: string | undefined, workstream: string, surface: string): void {
+  if (!windowFile(root, session)) return;
+  const note = readWindow(root, session);
+  note.told["desk-review"] = JSON.stringify({ workstream, surface });
+  save(root, session, note);
+}
+
+/** The desk review this window has open, or null. */
+export function deskReviewOf(root: string, session: string | undefined): DeskReview | null {
+  if (!windowFile(root, session)) return null;
+  try {
+    const held = JSON.parse(readWindow(root, session).told["desk-review"] ?? "null") as Partial<DeskReview> | null;
+    return held && typeof held.workstream === "string" && typeof held.surface === "string" ? { workstream: held.workstream, surface: held.surface } : null;
+  } catch { return null; }
+}
+
+/** Close the window's desk review; the review it held, or null where none was open. */
+export function closeDeskReview(root: string, session: string | undefined): DeskReview | null {
+  const held = deskReviewOf(root, session);
+  if (held) takeTold(root, session, "desk-review");
+  return held;
+}
+
 /** Whether the window was told this slot, and forget it: the later pass that finds the finding gone reads this to record that it was fixed. */
 export function takeTold(root: string, session: string | undefined, slot: string): boolean {
   if (!windowFile(root, session)) return false;

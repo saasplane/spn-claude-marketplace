@@ -12,8 +12,8 @@ import { join, resolve } from "node:path";
 import { PLUGIN } from "../../../helpers/harness.mjs";
 import { workspace } from "../../../helpers/fixture.mjs";
 import { ARCS, DEVEX, WORKSTREAMS } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
-import { alsoOpenOf, areaReminder, areasOf, bindingsOf, citedOf, heartbeatReminder, nameToGive, readRecord, recordFile, sessionName } from "../../../../src/scripts/events/prompt.ts";
-import { bindNamed, windowSet } from "../../../../src/scripts/lib/window.ts";
+import { alsoOpenOf, areaReminder, areasOf, bindingsOf, citedOf, deskReviewReminder, heartbeatReminder, nameToGive, readRecord, recordFile, sessionName } from "../../../../src/scripts/events/prompt.ts";
+import { bindNamed, closeDeskReview, deskReviewOf, openDeskReview, windowSet } from "../../../../src/scripts/lib/window.ts";
 
 const SCRIPT = resolve(PLUGIN, "src", "scripts", "events", "prompt.ts");
 const EVENT = "UserPromptSubmit";
@@ -428,6 +428,26 @@ console.log("\n=== prompt — while a go runs, a heartbeat comes once in every 2
   const none = windowSet(idle, "beat-2");
   heartbeatReminder(idle, "beat-2", none, T0);
   same("[MKT.HOOKS.600] [RULE.DEVEX.WORKSPACE.499] no heartbeat while no part of a go runs", heartbeatReminder(idle, "beat-2", none, T0 + 30 * MIN), "");
+}
+
+console.log("\n=== prompt — while a desk review is open every message is a review item (RULE.DEVEX.AGENT.238)");
+{
+  const part = (state) => ({ id: "code-spn-x-1", repo: "spn-x", work: "CODE", entries: ["N001/E1"], tests: [], minutes: null, measuredFrom: null, waitsOn: [], model: "opus", signature: "abc12345", state });
+  const root = workspace("prompt-desk", {
+    [`${DEVEX}/${WORKSTREAMS}/open/050-probe/${ARCS}/N001/state.json`]: "{}\n",
+    [`${DEVEX}/${WORKSTREAMS}/open/050-probe/${ARCS}/N001/go.json`]: `${JSON.stringify({ schemaVersion: 1, lead: "N001", scope: ["N001"], writtenAt: "2026-10-31T00:00:00Z", parts: [part("running")] }, null, 2)}\n`,
+  });
+  bindNamed(root, "desk-1", "050-probe", "prompt");
+  const PROMPT = "the card padding looks off on the page";
+  const before = hook(event(root, "desk-1", PROMPT), root);
+  same("[MKT.HOOKS.621] with no desk review open, a running go brings its mid-run reminder", /A go is running/.test(before.out), true);
+  openDeskReview(root, "desk-1", "050-probe", "http://127.0.0.1:9448/?path=/story/card");
+  same("[MKT.HOOKS.621] the window reads the review it opened", deskReviewOf(root, "desk-1")?.surface, "http://127.0.0.1:9448/?path=/story/card");
+  const during = hook(event(root, "desk-1", PROMPT), root);
+  same("[MKT.HOOKS.621] [RULE.DEVEX.AGENT.238] while it is open the message is a review item and the change-mid-run text is dropped", /desk review of http:\/\/127\.0\.0\.1:9448/.test(during.out) && !/A go is running/.test(during.out), true);
+  same("[MKT.HOOKS.621] the reminder says what waits until the review closes", /Tests, proof runs, pushes, pull requests, merges, releases and move guides wait/.test(deskReviewReminder({ workstream: "050-probe", surface: "x" })), true);
+  same("[MKT.HOOKS.621] closing it returns what it held, and the next message is read as before", closeDeskReview(root, "desk-1")?.workstream === "050-probe" && /A go is running/.test(hook(event(root, "desk-1", PROMPT), root).out), true);
+  same("[MKT.HOOKS.621] closing a review that is not open says so with no change", closeDeskReview(root, "desk-1"), null);
 }
 
 console.log(failed ? `  ${failed} FAILED` : `  all ${n} passed`);
