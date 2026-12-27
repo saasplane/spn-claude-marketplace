@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/",
-        "seen": "f70c5762"
+        "seen": "45b00353"
       }
     ]
   }
@@ -111,7 +111,7 @@ The look of a panel is the props `lookParts`, `look` and `unframed`, set out in 
 | ↳ `Content.flush` | `boolean` | `false` | what the part holds fills it from edge to edge, with no inset | LOOK · Flush content |
 | ↳ `Footer.flush` | `boolean` | `false` | what the part holds fills it from edge to edge, with no inset | LOOK · Flush footer |
 | ↳ `Footer.sticky` | `boolean` | `false` | the footer stays at the bottom of the screen while its panel is on screen. Scroll behaviour, so it is not drawn. | BEHAVIOUR |
-| `lookParts` | `SPSurfaceBoxPartType[]`: `HEADER` · `CONTENT` · `FOOTER` | the theme's `container.panel.frames` | which parts the frame holds. Two listed parts next to each other share one frame; a part not listed sits flat on the page; an empty list is no frame | LOOK · Frames |
+| `lookParts` | `SPSurfaceBoxPartType[]`: `HEADER` · `CONTENT` · `FOOTER` | the theme's `container.panel.lookParts` | which parts the frame holds. Two listed parts next to each other share one frame; a part not listed sits flat on the page; an empty list is no frame | LOOK · Frames |
 | `unframed` | `SPSurfaceBoxPartType[]` | none | the parts that take no frame, whatever `lookParts` and the theme give; a part listed here sits flat on the page | LOOK · Unframed parts |
 | `look` | `IDSBoxLook`: `color` · `strength` · `gradient` · `isRaised` · `elevation` · `isBordered` · `isRounded` | the theme's `container.panel` | the paint of the frame, in one prop; a key left out takes the theme's | LOOK · Surface |
 | ↳ `look.color` | `SPSurfaceColorType`: `BASE`, `DEFAULT`, `PRIMARY` | `BASE` | the colour of the fill of the frame; `BASE` leaves the fill to `raised`; × `look.strength` | COLOR |
@@ -289,18 +289,19 @@ The card, `DSCard`, stays a separate block beside the panel, taking `look` and `
 | --- | --- | --- |
 | It frames | a part of a page, with the title and the actions of that part | one thing |
 | How many stand together | one for a part of the page | often many alike, side by side in a grid |
-| Its parts | named places that the look reaches. `lookParts`, from the theme where the page names none, decide which parts the frame holds, and a part takes `flush` | the card's `lookParts` decide which parts its frame holds, all three where it names none, in every theme. A part pads itself, and a part takes `flush`, which drops that padding |
+| Its parts | named places that the look reaches. `lookParts`, from the theme where the page names none, decide which parts the frame holds, and a part takes `flush` | the card's `lookParts` decide which parts its frame holds, all three where it names none, in every theme. A part pads itself, and each part takes `flush` |
 | Pressed as a whole | never | it may be, with `anchor`, and a pressed card is pressed whole, its flat header with it |
 | Its level | `CONTAINER`, and `PAGE` with `fullPage` | `WIDGET` |
-| A block inside it | reacts to a `flush` part | reacts to a `flush` part of the card, in the same way. A `flush` part of a panel around the card does not reach it, because a card starts a frame of its own |
-| Its size | sets the density of every block inside it | a card's size sets its own spacing and reaches no block it holds |
+| A block inside it | reacts to a `flush` part, as a frame drawn once states | reacts to a `flush` part of the card, in the same way. A `flush` part of a panel around the card does not reach it, because a card starts a frame of its own |
+| Its size | sets its own room and reaches no block inside it, which takes its `density` | the same |
 
+- **A card takes `className` and `opacity` as the panel does, and no `style`** (`RULE.SUPPORT.SURFACE.192` · MUST · skill:spn-surface/design). A partner paints one card with a class that sets the paint tokens, and the card widget passes both on to the card it draws.
 - **A card MAY hold the parts `DSCard.Header`, `DSCard.Content` and `DSCard.Footer`, and it MUST still frame one thing** (`RULE.SUPPORT.SURFACE.091` · MUST · skill:spn-surface/design). The parts give the one thing a title, a body and what closes it, such as its action. `divided` draws a line between each two parts. A part of a page that has a title, actions and data of its own stays a panel.
 - **A part of a card MUST pad itself, from the size of the card, and `flush` on a part MUST drop that padding.** A page then writes no padding of its own around what a card holds. A part whose content reaches the edge of the card, such as a list or a picture, takes `flush`. A part takes no other prop.
-- **A card's size MUST set its own spacing and reach no block it holds** (`RULE.SUPPORT.SURFACE.114` · MUST · skill:spn-surface/design). The size pads the card's parts and sets the gaps between them; a block inside, a button, a badge, a row's words and its chevron, takes the size of the place above the card, so a large card is roomier and what it holds is drawn as it is anywhere else. A row of a list and a title in a `flush` part still take the inset of the card's size at their sides, because that inset is spacing, so each starts where the card's own parts start their content. A card that states no size pads by the size it stands in.
+- **A box's size MUST set its own spacing and reach no block it holds** (`RULE.SUPPORT.SURFACE.114` · MUST · skill:spn-surface/design). A card, a card widget, a panel, a section, a dialog, a sheet and a drawer each take `size` for their own room: it pads the box's parts and sets the gaps between them. A block inside, a button, a badge, a row's words and its chevron, takes the box's `density`, else the density of the place above the box, so a large box is roomier and what it holds is drawn as it is anywhere else. An overlay floats outside the place that opened it, so what it holds takes the app's size where its `density` is left out. A row of a list and a title in a `flush` part still take the inset of the card's size at their sides, because that inset is spacing, so each starts where the card's own parts start their content. A card that states no size pads by the size it stands in.
 - **A `flush` part of a card MUST say so to what it holds, as a `flush` part of a panel does.** The header, the content and the footer of a card all do this.
 - **The card MUST take `look` and `lookParts` for its look, and the paint of its frame MUST come from the theme's `component.card`** (`RULE.SUPPORT.SURFACE.261` · MUST · skill:spn-surface/design). `look` is an `IDSBoxLook`, and its keys mean on a card what they mean on a panel.
-- **A card MAY take `lookParts`, `SPSurfaceBoxPartType[]`, and its default MUST be `HEADER`, `CONTENT` and `FOOTER`** (`RULE.SUPPORT.SURFACE.262` · MUST · skill:spn-surface/design). Two listed parts next to each other share one frame, and a part not listed sits flat, half the card's gap from the frame beside it. A header takes the same room at a size whether it stands in the frame or flat, so two cards of one size side by side line their headers up. So an overview tile may stand its title flat above a framed body by listing `CONTENT` alone. `DSCardWidget` takes `lookParts` and hands them to its card.
+- **A card MAY take `lookParts`, `SPSurfaceBoxPartType[]`, and its default MUST be `HEADER`, `CONTENT` and `FOOTER`** (`RULE.SUPPORT.SURFACE.262` · MUST · skill:spn-surface/design). Two listed parts next to each other share one frame, and a part not listed sits flat, half the card's gap from the frame beside it. A header takes the same room at a size whether it stands in the frame or flat, and whatever its title holds, so two cards of one size side by side line their headers up. So an overview tile may stand its title flat above a framed body by listing `CONTENT` alone. `DSCardWidget` takes `lookParts` and hands them to its card.
 - **A card and a panel MUST be told apart by level and purpose, and no unit MUST merge them** (`RULE.SUPPORT.SURFACE.263` · MUST · skill:spn-surface/design). There is no `DSCardContainer`, no `DSFeatureContainer` and no `DSFeatureSectionContainer`.
 - **A card MAY sit inside the content of a panel.** An overview page MAY also use cards and no panel at all.
 
@@ -310,15 +311,15 @@ The components choose, and only the panel reads the theme for its frames. An app
 
 | Unit | `lookParts` where left out | Its paint comes from |
 | --- | --- | --- |
-| `DSPanelContainer` | `theme.container.panel.frames` | `theme.container.panel` |
+| `DSPanelContainer` | `theme.container.panel.lookParts` | `theme.container.panel` |
 | `DSCard` | `HEADER`, `CONTENT`, `FOOTER` | `theme.component.card` |
-| `DSCardWidget` | handed to its `DSCard` | `theme.widget.card` for what it adds, its card's look for the paint |
+| `DSCardWidget` | handed to its `DSCard` | `theme.widget.card` for the paint of its card and the parts it covers |
 | `DSFeature` | none | its own `look` over the fixed feature default, never the theme |
 
 - **Only `DSPanelContainer` MUST take its `lookParts` from the theme** (`RULE.SUPPORT.SURFACE.262` · MUST · skill:spn-surface/design). A card and a feature take theirs from the table above, and the theme holds `lookParts` for neither.
 - **A feature MUST frame nothing unless the page asks, and it MUST take no `unframed`.** `lookParts` is `DSFeaturePartType[]`, empty where it is left out. There is no theme default to take a part out of.
 - **The paint of every frame MUST be an `IDSBoxLook` that went through `prepareFrameSurface`** (`RULE.SUPPORT.SURFACE.261` · MUST · skill:spn-surface/design). The resolver keeps the theme's value for a key the unit leaves undefined, which a spread of the theme and the prop would not.
-- **One frame drawer MUST draw every frame.** It is internal, it draws an `IDSBoxLook` as the fill, the border, the corners, the shadow and the surface the blocks inside read, and the panel, the card and the feature call it with the parts they frame.
+- **One frame drawer MUST draw every frame.** It is internal, it draws an `IDSBoxLook` as the fill, the border, the corners, the shadow and the surface the blocks inside read, and the panel, the card and the feature call it with the parts they frame. The three no longer draw and read the theme each on their own.
 
 ## A frame is drawn once — 🔮
 
@@ -326,16 +327,16 @@ A frame is drawn once on any part of a page. The page follows that rule, and no 
 
 | A block in a `flush` part | What it does |
 | --- | --- |
-| `DSTable` · `DSCodeBlockView` · `DSAccordion` · `DSAccordionGroup` · `DSEmpty` | draws no border and no rounding of its own. Its own `bordered` still wins |
-| `DSAccordion` · `DSDataTable` | keeps its own text off the edge of the frame |
-| `DSList` · `DSDataTable` | draws no border on any page, so it has none to leave out, and takes no `bordered` |
+| `DSTable` · `DSCodeView` · `DSAccordion` · `DSAccordionGroup` · `DSEmpty` | draws no border and no rounding of its own. Its own `isBordered` still wins |
+| `DSAccordion` · `DSDataTable` | keeps its own text off the edge of the frame: the header row and the panel of an accordion take the side inset of the size step, and so do the bars of a data table and its grid of records. The rows of its table reach the edge |
+| `DSList` · `DSDataTable` | draws no border on any page, so it has none to leave out, and takes no `isBordered` |
 | `DSItem` at the level `PAGE`, `CONTAINER`, `WIDGET` or `GROUP` | it takes the inset of its place at its two sides, so the title starts where the rows under it start their text. In a part that is not `flush` it takes none |
 | `DSTabs` | the label of its first tab starts at the inset of its place, and its line still reaches the edge. Its panel takes that inset at its sides, and what the panel holds stands in a padded place |
-| Any other block | nothing. It reaches the edge |
+| Any other block: an image, a form, a text, a page's own component | nothing. It reaches the edge |
 | A block inside the one that reacted | nothing. The setting stops at the block that used it |
 | A card or an overlay, and each block inside it | nothing. A block that draws a frame of its own starts a new one. A `flush` part of the card itself says so again to what that part holds |
 
-A block with `bordered` in a `flush` part keeps its border, because its own prop wins — the page then shows two lines, and the `UX` lens reports it as a finding. A popover draws its own surface; a block that opens a popover draws no surface of its own around it.
+A block with `isBordered` in a `flush` part keeps its border, because its own prop wins — the page then shows two lines, and the `UX` lens reports it as a finding. A popover draws its own surface; a block that opens a popover draws no surface of its own around it.
 
 ## A panel in use — 🔮
 
@@ -356,7 +357,7 @@ An entry is a form a person fills in to add or change something. A small or a me
 - **A dialog on a phone MUST become a sheet from the bottom** (`RULE.SUPPORT.SURFACE.076` · MUST · skill:spn-surface/design). A phone has no room around a dialog. `DSDialog` already opens this way on a phone: it stands at the bottom of the screen and takes its full width. So a page writes nothing for it.
 - **A medium entry MUST take the full screen on a phone.** No part of the page would stay in view beside it.
 - **An entry is one panel, placed inside the dialog or the sheet** (`RULE.SUPPORT.SURFACE.077` · GUIDE). Its title and the action that closes it stand in its header. Its fields are its content. Its actions stand in its footer.
-- **That the actions stand in the footer is proposed, and not yet confirmed.** The reason is that the panel already has a footer for the actions that end its work. A person then finds them in the same place in a dialog, in a sheet and on the full screen.
+- The actions stand in the footer because the panel already has a footer for the actions that end its work. A person then finds them in the same place in a dialog, in a sheet and on the full screen.
 
 **What the unit does.** `DSSheet` does this by itself. It reads the device, and on a phone it takes the full screen, whatever side and extent the page gave it, with no scrim around it. So a page writes nothing for it. At a tablet and a desktop the sheet stands at its side, and takes at most 95% of the width of the screen.
 
@@ -369,12 +370,12 @@ An entry is a form a person fills in to add or change something. A small or a me
 
 ### `RECORD_HOME` with its `GROUPS` case
 
-Some pages hold things in groups: the fields of each record type, or the actions of each group of notifications. Such a page has two parts, the groups and the items of the chosen group, and each part is a panel.
+Some pages hold things in groups: the fields of each record type, or the actions of each group of notifications. Such a page has two parts, the groups and the items of the chosen group. The items are a panel. The groups are a panel where a person reads them as a set, and navigation, drawn flat, where a person only moves between them, as in a mailbox's folders beside a list and a detail (`RULE.SUPPORT.SURFACE.625`).
 
 | Screen class | What the page shows |
 | --- | --- |
 | A desktop | both parts. The groups stand at the left and stay in view, and the items of the chosen group stand at the right |
-| A tablet and a phone | one part at a time. A person chooses a group, the items of that group are shown where the groups were, and the way back above their title returns to the groups |
+| A tablet and a phone | one part at a time. A person chooses a group, the items of that group are shown where the groups were, and a back action returns to the groups |
 
 - **Both parts are in view at a desktop only** (`RULE.SUPPORT.SURFACE.079` · MUST · skill:spn-surface/design). There a person goes from one group to the next without losing the list.
 - **On a tablet and on a phone the items take the place of the groups.** The two parts do not fit side by side there.
@@ -388,7 +389,7 @@ Where the groups are few and fixed, the page needs no swap. Each group is a pane
 
 **What the units do.** The app page kinds draw the way back in the header of the panel that holds the items: a page gives the header the address to go back to and its words, and the header draws the row above its title line. While the items stand alone, that row is the way back to the groups.
 
-**The foundation names no core unit that places the two parts** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library). The rules above say what a person sees, and they hold whatever places the parts. The web stack has page frames of its own that place them, `DSPageFrameListDetail` and `DSPageFrameGroups`: every part at a desktop, and one at a time on a phone. Their widths are the named choice for the width of the groups. `architecture-components.md` states them and `providers.md` names their folder.
+**The foundation names no core unit that places the two parts** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library). The rules above say what a person sees, and they hold whatever places the parts. The web stack has a page frame of its own that places them, `DSPageFrameGroups`: every part at a desktop, and one at a time on a phone. Their widths are the named choice for the width of the groups. `architecture-components.md` states them and `providers.md` names their folder.
 
 ### Two containers side by side
 
@@ -397,10 +398,10 @@ Where the groups are few and fixed, the page needs no swap. Each group is a pane
   | The part's job | What it is | Today's example |
   | --- | --- | --- |
   | a person moves between sets, and works in none of them | navigation, drawn flat | a mailbox's folders, a `DSNavList` in the groups of `DSPageFrameGroups` |
-  | a person works in it, reads it, or chooses one thing from it | a container | the list and the detail of `DSPageFrameListDetail`, each a `DSPanelContainer` |
+  | a person works in it, reads it, or chooses one thing from it | a container | the list and the detail of `DSPageFrameGroups`, each a `DSPanelContainer` |
   | it holds small facts about the one record the page is about | widgets | the aside of `DSPageFrameAside`, `DSCardWidget`s one under another |
 
-- **A part in a page frame's slot fills it.** In a frame with `fullHeight` a panel scrolls its own content and keeps its header and footer in view, and in a frame with `attached` it squares the corners it touches and the line between two panels is drawn once (`RULE.SUPPORT.SURFACE.623` · MUST · skill:spn-surface/design). A card widget stands apart, so a slot of cards is never attached.
+- **A part in a page frame's slot fills it.** In a frame with `fullHeight` a panel scrolls its own content and keeps its header and footer in view, and in a frame with `isAttached` it squares the corners it touches and the line between two panels is drawn once (`RULE.SUPPORT.SURFACE.623` · MUST · skill:spn-surface/design). A card widget stands apart, so a slot of cards is never attached.
 
 ## The packages that hold units of this layer
 
