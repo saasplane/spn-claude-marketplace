@@ -7,6 +7,7 @@
 //
 //   called by: events/pretooluse.ts, on a Write
 
+import { PLUGIN_TEMPLATES } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { ARC_ID } from "../lib/workstream-schema.ts";
 import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
 
@@ -27,7 +28,7 @@ export function checkHelperTemplate(payload: Payload): Verdict {
   if (NAMES_TEMPLATE.test(input.content)) return null;
   return { deny:
     "Denied: this order's brief names no template (RULE.DEVEX.WORKSPACE.554). Start it from the order template, " +
-    "`refs/devex/workspace/docs/templates/workstream/order-template.md`, and name the page template for every page the helper writes." };
+    `\`${PLUGIN_TEMPLATES}/workstream/order-template.md\`, and name the page template for every page the helper writes.` };
 }
 
 if (runAlone("helper-template.ts")) {

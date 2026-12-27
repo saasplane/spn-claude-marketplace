@@ -43,6 +43,9 @@ const logOf = (root) => {
 const commands = (root) => logOf(root).filter((line) => line.mtype === "COMMAND" && line.event === "COMMAND");
 const checks = (root) => logOf(root).filter((line) => line.mtype === "CHECK");
 
+// A commit the signature check lets through ends with the session's trailer (RULE.DEVEX.WORKSPACE.756); one without it is refused before it runs, so it writes no row.
+const TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>";
+const PR_LINE = "🤖 Generated with [Claude Code](https://claude.com/claude-code)";
 const ON = { ".spndevex/.debug/switches.json": "{\"telemetry\": true}\n", "spn-infra-ts/README.md": "x\n" };
 const call = (root, id, command, extra = {}) => ({
   session_id: "sess-2p", tool_name: "Bash", tool_use_id: id, cwd: join(root, "spn-infra-ts"),
@@ -148,7 +151,7 @@ console.log("\n=== a secret, a background call, and a compound command");
   same("a background call writes its line at PostToolUse with exit null", commands(root).at(-1)?.exit, null);
 
   const before = commands(root).length;
-  const compound = call(root, "toolu_many", "git add x && git commit -m 'a b' -- x && spnutils apps check x");
+  const compound = call(root, "toolu_many", `git add x && git commit -m 'a b\n\n${TRAILER}' -- x && spnutils apps check x`);
   hook("pretooluse", { ...compound, hook_event_name: "PreToolUse" });
   hook("closed", { ...compound, hook_event_name: "PostToolUse", tool_response: {} });
   const written = commands(root).slice(before);
@@ -359,9 +362,9 @@ console.log("\n=== a command's stage comes from the command (RULE.DEVEX.FUNCTION
   };
   const cases = [
     ["jest", "npx jest a.test.ts", "TEST"], ["tofu test", "tofu test", "TEST"],
-    ["push", "git push origin feat/x", "DELIVER"], ["pr create", "gh pr create --fill", "DELIVER"], ["pr merge", "gh pr merge 3 --merge", "DELIVER"],
+    ["push", "git push origin feat/x", "DELIVER"], ["pr create", `gh pr create -R o/r --head feat/x --body "b\n\n${PR_LINE}"`, "DELIVER"], ["pr merge", "gh pr merge 3 --merge", "DELIVER"],
     ["promote", "spnutils repo promote uat", "DELIVER"], ["release", "spnutils apps release --apply", "DELIVER"], ["publish", "spnutils artifacts publish docs", "DELIVER"],
-    ["commit", "git commit -m x -- a.ts", "BUILD"], ["nx build", "nx run spn-x:build", "BUILD"], ["apps build", "spnutils apps build", "BUILD"], ["artifacts gen", "spnutils artifacts gen", "BUILD"],
+    ["commit", `git commit -m 'x\n\n${TRAILER}' -- a.ts`, "BUILD"], ["nx build", "nx run spn-x:build", "BUILD"], ["apps build", "spnutils apps build", "BUILD"], ["artifacts gen", "spnutils artifacts gen", "BUILD"],
   ];
   cases.forEach(([, command], i) => run(`toolu_s${i}`, command));
   const rows = commands(root);
