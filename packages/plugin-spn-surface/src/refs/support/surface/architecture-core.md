@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/01-core.md",
-        "seen": "83a50634"
+        "seen": "12beac21"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/01-core/",
-        "seen": "917a8bf2"
+        "seen": "fa2beabe"
       }
     ]
   }
@@ -18,7 +18,7 @@
 
 # Core — The Tokens Every Block Reads
 
-Source of truth: the foundation's Core construct (`docs/02-constructs/02-support/03-surface/02-architecture/01-core.md`) and its capability chapters (`docs/04-capabilities/02-support/03-surface/02-architecture/01-core/`), which are **done**: every role, every step of the scale and every type step carries a value there. Core is the sixth of sixteen Surface constructs, and the first of the Architecture group, and names the tokens every block is drawn with.
+Source of truth: the foundation's Core construct (`docs/02-constructs/02-support/03-surface/02-architecture/01-core.md`) and its capability chapters (`docs/04-capabilities/02-support/03-surface/02-architecture/01-core/`), which carry a value for every role, every step of the scale and every type step. The token spec chapter among them is planned: no stack's check reads a name against the spec file yet. Core is the sixth of sixteen Surface constructs, and the first of the Architecture group, and names the tokens every block is drawn with.
 
 Read this before you ask what a block may read, or before you add a role, a step of the scale, a scale size or an icon.
 
@@ -125,6 +125,8 @@ Six collections hold the theme's choices as modes, each a table in the book unde
 
 The scale has five steps, `XS` to `XL`. Each step carries six measures: height, padding (the inset of a card or a part of a panel), the gap between blocks (8, 12, 16, 20 and 24px), the gap between the parts of a control (the icon and the label of a button: 8px at every step; the items of a group take the gap between blocks), radius, and icon size. The icon size of a step is the icon of the scale size of the same name. **An icon placed beside a title or beside running text takes the scale size of that text's own step name, and the two sit on one centre line** (`RULE.SUPPORT.SURFACE.008` · MUST · skill:spn-surface/design): at `XXS`·`XS`·`SM`·`MD`·`LG`·`XL` the text reads 10·12·13·14·16·18px and its icon 10·12·14·16·18·20px. From `XXL` to `XXL5` a title and its icon are equal, at 24·32·40·48·56px. An icon beside a heading is paired by size, as `architecture-components.md` states. The layout's own measures are named in the scale too — the width of the rail open, shut and on a narrow screen, the height of a bar, the width of the dock's column, the width of the shell and the inset of the content — and no layout holds one as a number. The library names each as the layout's own variable, `layout/rail` for `--layout-rail`. The rail, the bar and the dock's column take their measure from the size step of the layout's entries: at `XS`·`SM`·`MD`·`LG`·`XL` the rail is 224·240·256·288·320px, the bar 48·56·56·64·72px and the dock's column 224·240·256·288·320px. The shut rail is 48px and the rail on a narrow screen 288px; the body's box stands 768px at `NARROW`, 1024px at `MEDIUM`, 1280px at `WIDE` and 1400px at `XWIDE`, and the room at its edge is 16px where no layout names a size.
 
+**A row pads by its own size and room, and its floor is its own** (`RULE.SUPPORT.SURFACE.713` · MUST · skill:spn-surface/design). A table row, a table's head row, an accordion's head and a list's line row are one kind of row. Each stands at least the row floor of its step, 32, 36, 40, 44 or 48px from `XS` to `XL`, pads with its step's padding at the sides and the step's padding-y above and below, and grows past the floor when it holds something taller, such as a control, wrapped words or a picture. No row reads its height from a control. **Room** is a unit's `rowRoom`: it adds to the padding above and below each row, head row included, and to the floor twice. **Compact** is tighter: a compact table takes the padding and the floor of the step below its own while its words keep their step; `XS` has no step below, so it keeps its padding and its floor drops to 28px. A menu item is not a row: it stands a control high.
+
 **One size sets the density of every content block, and each block stands a fixed number of steps from it by its role** (`RULE.SUPPORT.SURFACE.697` · MUST · skill:spn-surface/design). A site's theme names one size, `app.size`, and a docs site sets `MD`. A reading block stands one step above it, a dense block at it, and a small block one step below. No block writes a size of its own.
 
 The scale's radius is, in the library, the variable of the same step of Theme-Radius, so a block's corner follows the theme's radius; the values stated are the default theme's.
@@ -221,7 +223,7 @@ The core also carries two closed sets and two shapes beside the vocabularies abo
 | `SPSurfaceBoxPartType` | `HEADER` · `CONTENT` · `FOOTER` | the parts of any box: a panel, a card, a dialog, a sheet, a drawer, a popover or the page's head |
 
 - **How the cells of a grid stand is `IDSGrid`, beside `DSGridBorderType`** (`RULE.SUPPORT.SURFACE.260` · MUST · skill:spn-surface/design): the columns, required, and the lines of `DSGridBorderType`, `NONE` where left out. A unit that draws a grid of cells takes it whole.
-- **The paint of a frame is `IDSBoxLook`, typed once in the core** (`RULE.SUPPORT.SURFACE.261` · MUST · skill:spn-surface/design): its `color`, `strength`, `isRaised`, `elevation`, `isBordered` and `isRounded`, each optional, a key left out taking the theme's. `elevation` is a `SPSurfaceSizeType` from `XS` to `XL`, how far a raised frame stands off the page, read only where `isRaised` is true, and `SM` is the default lift. Each step is a two-layer shadow, a tight contact shadow and a soft ambient one that grows with the step, so `XS` is a hint and `XL` is a dialog's; a bordered frame keeps its border, raised or not; in dark the same two layers are drawn in black at a higher strength, from 30% to 50%; elevation is the shadow alone and never changes the fill of a frame or its parts; and a popover, a menu and a dropdown take `MD`. A unit that draws a frame takes it as its `look`.
+- **The paint of a frame is `IDSBoxLook`, typed once in the core** (`RULE.SUPPORT.SURFACE.261` · MUST · skill:spn-surface/design): its `color`, `strength`, `isRaised`, `elevation`, `isBordered`, `isRounded` and `opacity`, each optional, a key left out taking the theme's. `elevation` is a `SPSurfaceSizeType` from `XS` to `XL`, how far a raised frame stands off the page, read only where `isRaised` is true, and `SM` is the default lift. Each step is a two-layer shadow, a tight contact shadow and a soft ambient one that grows with the step, so `XS` is a hint and `XL` is a dialog's; a bordered frame keeps its border, raised or not; in dark the same two layers are drawn in black at a higher strength, from 30% to 50%; elevation is the shadow alone and never changes the fill of a frame or its parts; and a popover, a menu and a dropdown take `MD`. A unit that draws a frame takes it as its `look`.
 - **The parts of any box are `SPSurfaceBoxPartType`, one closed set of the core** (`RULE.SUPPORT.SURFACE.266` · MUST · skill:spn-surface/design).
 - **How a unit moves into place the first time it scrolls into view is `SPSurfaceMotionType`, a set of the core** (`RULE.SUPPORT.SURFACE.282` · MUST · skill:spn-surface/design): `NONE`, `FADE`, `RISE`, `SLIDE` and `ZOOM`, beside `SPSurfaceMotionSpeedType` and `SPSurfaceMediaIconMotionType`.
 
@@ -248,7 +250,7 @@ This ref names every role, every step of the scale, every scale size, and the fa
 | `RULE.SUPPORT.SURFACE.261` | the paint of a frame is `IDSBoxLook`, typed once in the core |
 | `RULE.SUPPORT.SURFACE.282` | `IDSBoxLook` carries `elevation`, and `SPSurfaceMotionType` is the core's set of reveal motions |
 | `RULE.SUPPORT.SURFACE.266` | the parts of any box are `SPSurfaceBoxPartType`, one closed set of the core |
-| `RULE.SUPPORT.SURFACE.289` | `IDSBoxLook` carries `elevation`, `MD` where left out, read only where `isRaised` is true |
+| `RULE.SUPPORT.SURFACE.289` | `IDSBoxLook` carries `elevation`, `SM` where left out, read only where `isRaised` is true |
 | `RULE.SUPPORT.SURFACE.253` | the side of a feature's small picture is one box for each level whatever lines the feature has, so a level holds no box token |
 | `RULE.SUPPORT.SURFACE.103` | a type step sets the size and the weight of a text, and its element is a separate property |
 | `RULE.SUPPORT.SURFACE.142` | the Heading scale starts at `HEADING_XXS`, and the size and line height of its three smallest steps |
@@ -257,14 +259,16 @@ This ref names every role, every step of the scale, every scale size, and the fa
 | `RULE.SUPPORT.SURFACE.145` | a ghost or an outline control of the default hue draws the soft fill under the pointer with words and the strong fill when it is icon only |
 | `RULE.SUPPORT.SURFACE.199` | the surface is one value, a colour and a strength, set by what draws a fill; the tokens are `--surface-*` and the main action reads the fill |
 | `RULE.SUPPORT.SURFACE.163` | the values of the roles and lines, the divider and the overlay, and the fills of cards, panels and overlays |
-| `RULE.SUPPORT.SURFACE.297` | the values of the default theme, the ramps and the roles in light and dark, which the library's Color and Mode collections are filled from |
+| `RULE.SUPPORT.SURFACE.297` | the book states the colour values of the default theme, and a value that moves in the design system moves in the book in the same change |
+| `RULE.SUPPORT.SURFACE.188` | in dark the light tint of a hue is its step 500 at 18 percent, 24 under the pointer, with the hue's step 400 for the text on it, step 300 for primary |
+| `RULE.SUPPORT.SURFACE.713` | a row pads by its own size and room, stands at the floor of its step, and a compact table steps down one size |
 | `RULE.SUPPORT.SURFACE.301` | a step of the open entry stands the same contrast off its bar's fill in dark as in light |
 | `RULE.SUPPORT.SURFACE.164` | the display steps of the Heading and Title scales take smaller values on a phone |
 | `RULE.SUPPORT.SURFACE.210` | a `PRIMARY` badge on a grey fill, `DEFAULT` at `SUBTLE` or `QUIET`, keeps the brand's own tint and words, the page's |
 | `RULE.SUPPORT.SURFACE.166` | the description of an item is quiet but for `INLINE`, the subtle tone, muted on a hovered or chosen row, and the outline badge's line |
 | `RULE.SUPPORT.SURFACE.203` | the theme's temperature of the greys, the brand as a fill parted from the brand as text in dark, and the dark body text one step down |
 | `RULE.SUPPORT.APPS.152` | the spacing and size scale is a token group beside the roles, and a block reads a role token and the scale, never a ramp step or a number of its own |
-| `RULE.SUPPORT.SURFACE.423` | the library's text styles bind to the theme's typefaces and never name a stand-in font |
+| `RULE.SUPPORT.SURFACE.423` | the library's text styles bind their family and weight to the `Theme-Font` variables and never name a stand-in font, a site page's frame takes the mode `SITE`, and a drawn text binds to the style of its family, size and weight |
 | `RULE.SUPPORT.SURFACE.535` | the media tokens are what any kind of picture needs, and a kind's own roles map onto them |
 | `RULE.SUPPORT.SURFACE.658` to `RULE.SUPPORT.SURFACE.663` | the token spec file, one name for each token, the check of the names, the web-only `ALIAS` tier, one name pattern for each family, and the surface-colour roles |
 | `RULE.SUPPORT.SURFACE.697` | one size sets the density of every content block, and each block stands a fixed number of steps from it |
