@@ -1,7 +1,7 @@
 // The shared reader under `scripts/lib/plugin-versions.mjs` — what the release command and the
 // plugins' own tests both use to say the four plugins carry one version (RULE.DEVEX.AGENT.110).
 import { fileURLToPath } from "node:url";
-import { compareVersions, agreedVersion, newestReleaseNumber, readVersions, releaseTags, versionIn, withVersion }
+import { candidateOf, compareVersions, agreedVersion, newestCandidateNumber, newestReleaseNumber, readVersions, releaseTags, versionIn, withVersion }
   from "../../../../../scripts/lib/plugin-versions.mjs";
 
 let total = 0, failed = 0;
@@ -50,6 +50,22 @@ console.log("\n=== the newest release is read by number, from v-tags only");
   ok("0.10.0 is above 0.9.0", newestReleaseNumber(lines) === "0.10.0", newestReleaseNumber(lines));
   ok("no tags read as none", newestReleaseNumber("") === null);
   ok("numeric order", compareVersions("0.10.0", "0.9.9") > 0 && compareVersions("1.0.0", "1.0.0") === 0);
+}
+
+console.log("\n=== a candidate X.Y.Z-rc.N: read, ordered below its release, and never the newest release");
+{
+  ok("a candidate is read as its base and its round", JSON.stringify(candidateOf("0.76.0-rc.3")) === JSON.stringify({ base: "0.76.0", n: 3 }));
+  ok("a release, rc.0 and a beta are not candidates", candidateOf("0.76.0") === null && candidateOf("0.76.0-rc.0") === null && candidateOf("0.76.0-beta.1") === null);
+  ok("a candidate is below its release and above the round before it", compareVersions("0.76.0-rc.2", "0.76.0") < 0 && compareVersions("0.76.0-rc.2", "0.76.0-rc.1") > 0
+    && compareVersions("0.76.0-rc.9", "0.76.0-rc.10") < 0);
+  ok("a candidate of the next version is above the last release", compareVersions("0.77.0-rc.1", "0.76.0") > 0);
+  const lines = ["aaa\trefs/tags/v0.75.0", "bbb\trefs/tags/v0.76.0-rc.1", "ccc\trefs/tags/v0.76.0-rc.2", "ddd\trefs/tags/v0.76.0-rc.2^{}",
+    "eee\trefs/tags/spn-devex--v0.76.0-rc.2", "fff\trefs/tags/v0.77.0-rc.4"].join("\n");
+  ok("candidates never count as the newest release", newestReleaseNumber(lines) === "0.75.0", newestReleaseNumber(lines));
+  ok("the newest candidate of a version is read by its round", newestCandidateNumber(lines, "0.76.0") === 2 && newestCandidateNumber(lines, "0.78.0") === 0);
+  const tags = releaseTags([{ name: "spn-devex" }], "0.76.0-rc.1");
+  ok("a candidate's tags carry the rc number and name the next channel", tags[0].name === "v0.76.0-rc.1" && tags[1].name === "spn-devex--v0.76.0-rc.1"
+    && /candidate, channel next/.test(tags[0].message) && /candidate, channel next/.test(tags[1].message), tags[0].message);
 }
 
 console.log("\n=== the five tags and their messages");

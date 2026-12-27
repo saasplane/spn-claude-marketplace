@@ -115,7 +115,7 @@ console.log("\n=== prepare refuses a dirty tree, a malformed version, and one no
     ok("a dirty tree is refused", dirty.status !== 0 && /not clean/.test(said(dirty)), said(dirty));
     ok("and nothing was written", f.versionOf("spn-devex") === "0.75.0");
     rmSync(join(f.work, "stray.txt"));
-    for (const bad of ["0.76", "v0.76.0", "0.76.0-rc.1", "00.76.0"]) {
+    for (const bad of ["0.76", "v0.76.0", "0.76.0-rc.0", "0.76.0-rc", "0.76.0-beta.1", "00.76.0"]) {
       const result = f.release("prepare", bad);
       ok(`"${bad}" is refused as malformed`, result.status !== 0 && /not a version/.test(said(result)), said(result));
     }
@@ -187,6 +187,55 @@ console.log("\n=== tag prints five tags without --push, and cuts nothing");
     ok("prints a tag for each plugin", PLUGINS.every((name) => out.includes(`${name}--v0.76.0`) && out.includes(`${name} 0.76.0`)), out);
     ok("no tag is cut locally", f.git(f.work, "tag", "--list") === tagsBefore);
     ok("no tag reaches origin", f.git(f.remote, "tag", "--list") === "v0.4.0");
+  } finally { f.cleanup(); }
+}
+
+console.log("\n=== a candidate X.Y.Z-rc.N is prepared, tagged on the next channel, and its release is its contents");
+{
+  const f = fixture();
+  try {
+    const prepared = f.release("prepare", "0.76.0-rc.1");
+    ok("[MKT.SCRIPTS.672] a candidate version is prepared", prepared.status === 0, said(prepared));
+    ok("all four carry 0.76.0-rc.1", PLUGINS.every((name) => f.versionOf(name) === "0.76.0-rc.1"), PLUGINS.map(f.versionOf).join(" "));
+    ok("committed as chore(release): plugins 0.76.0-rc.1", f.git(f.work, "log", "-1", "--format=%s") === "chore(release): plugins 0.76.0-rc.1");
+    f.git(f.work, "push", "-q", "origin", "main");
+    f.git(f.work, "fetch", "-q", "origin");
+    const dry = f.release("tag", "--dry-run");
+    ok("[MKT.SCRIPTS.673] --dry-run names the candidate and the next channel and cuts nothing", dry.status === 0 && /candidate 0\.76\.0-rc\.1/.test(said(dry)) && /channel next/.test(said(dry))
+      && said(dry).includes("v0.76.0-rc.1") && PLUGINS.every((name) => said(dry).includes(`${name}--v0.76.0-rc.1`)) && f.git(f.remote, "tag", "--list") === "v0.4.0", said(dry));
+    const both = f.release("tag", "--dry-run", "--push");
+    ok("[MKT.SCRIPTS.673] --dry-run does not go with --push", both.status !== 0 && /does not go with --push/.test(said(both)), said(both));
+    const pushed = f.release("tag", "--push");
+    ok("[MKT.SCRIPTS.672] the candidate's five tags reach origin", pushed.status === 0 && f.git(f.remote, "tag", "--list").split("\n").length === 6 && /next channel/.test(said(pushed)), said(pushed));
+    ok("the candidate tag says it is a candidate", /candidate, channel next/.test(f.git(f.remote, "tag", "-l", "--format=%(contents:subject)", "v0.76.0-rc.1")));
+    const again = f.release("prepare", "0.76.0-rc.1");
+    ok("[MKT.SCRIPTS.672] the same candidate number is refused, each round is the next", again.status !== 0 && /not above the newest (release|candidate)/.test(said(again)), said(again));
+  } finally { f.cleanup(); }
+}
+{
+  const f = fixture();
+  try {
+    f.landAt("0.76.0-rc.1");
+    ok("the first candidate is tagged", f.release("tag", "--push").status === 0);
+    const second = f.release("prepare", "0.76.0-rc.2");
+    ok("the next round prepares: rc.2 is above rc.1", second.status === 0, said(second));
+    // The release: only the manifests move, so the candidate's contents are the release's.
+    f.git(f.work, "push", "-q", "origin", "main");
+    f.git(f.work, "fetch", "-q", "origin");
+    ok("rc.2 is tagged", f.release("tag", "--push").status === 0);
+    const release = f.release("prepare", "0.76.0");
+    ok("[MKT.SCRIPTS.674] the release prepares after its candidate and says its proof stands", release.status === 0 && /follows v0\.76\.0-rc\.2/.test(said(release)), said(release));
+    f.git(f.work, "push", "-q", "origin", "main");
+    f.git(f.work, "fetch", "-q", "origin");
+    const dry = f.release("tag");
+    ok("the release names the candidate it carries", dry.status === 0 && /contents of v0\.76\.0-rc\.2/.test(said(dry)), said(dry));
+    writeFileSync(join(f.work, "changed.md"), "a fix made after the candidate\n", "utf8");
+    f.git(f.work, "add", "changed.md");
+    f.git(f.work, "commit", "-q", "-m", "a change after the candidate");
+    f.git(f.work, "push", "-q", "origin", "main");
+    f.git(f.work, "fetch", "-q", "origin");
+    const departed = f.release("tag");
+    ok("[MKT.SCRIPTS.674] a release that differs from its candidate is refused, naming the file", departed.status !== 0 && /changed\.md/.test(said(departed)) && /new candidate/.test(said(departed)), said(departed));
   } finally { f.cleanup(); }
 }
 

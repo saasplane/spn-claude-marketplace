@@ -8,8 +8,16 @@
 // marketplace's release tag is that version.
 //
 //     npm run release:plugins -- prepare <version> [--skip-cases "<reason>"] [--all-suites]    write the version, build, test, run the proposal cases, commit
-//     npm run release:plugins -- tag                  print the five tags the release would cut
+//     npm run release:plugins -- tag                  print the five tags the release would cut, and the channel (the dry run: nothing is tagged)
+//     npm run release:plugins -- tag --dry-run        the same, named; it refuses to go with --push
 //     npm run release:plugins -- tag --push           cut them, push them, read them back
+//
+// A VERSION IS A RELEASE `X.Y.Z` OR A CANDIDATE `X.Y.Z-rc.N`. A candidate is published while a release is reviewed, on the `next` channel,
+// tagged `vX.Y.Z-rc.N`; earlier candidates stay, and each review fix is the next one. The release `vX.Y.Z` is the approved candidate's
+// exact contents and is never rebuilt: its tag is refused where a file other than a manifest differs from the newest candidate in
+// anything but the version it stamps, and its prepare runs no test again, because the candidate's proof stands. A fix after a release is
+// `X.Y.(Z+1)`, through its own candidates. A candidate tags `origin/develop` or `origin/main`; a release tags `origin/main` only.
+// `repo agent-sync` installs releases by default, and a workspace may opt into `next`.
 //
 // PREPARE refuses a dirty tree, a version that is not `X.Y.Z`, one not above the newest `vX.Y.Z`
 // tag on `origin`, read by number as Support reads it, and a book whose parentheses do not read, checked before anything is written. It writes the version into every manifest
@@ -42,13 +50,13 @@ import { pathToFileURL } from "node:url";
 import { touchesProposalSurface } from "./lib/proposal-cases.mjs";
 import { greenFile, suitesLine } from "./lib/package-scope.mjs";
 import {
-  VERSION_PATTERN, agreedVersion, compareVersions, listedPlugins, newestReleaseNumber, readVersions,
-  releaseTags, withVersion,
+  CANDIDATE_CHANNEL, agreedVersion, candidateOf, compareVersions, isVersion, listedPlugins, newestCandidateNumber,
+  newestReleaseNumber, readVersions, releaseTags, withVersion,
 } from "./lib/plugin-versions.mjs";
 
 const USAGE = [
-  "usage: npm run release:plugins -- prepare <version> [--skip-cases \"<reason>\"] [--all-suites]",
-  "       npm run release:plugins -- tag [--push]",
+  "usage: npm run release:plugins -- prepare <version> [--skip-cases \"<reason>\"] [--all-suites]   (<version> is X.Y.Z, or X.Y.Z-rc.N for a candidate)",
+  "       npm run release:plugins -- tag [--push | --dry-run]",
 ].join("\n");
 
 class Refusal extends Error {}
@@ -63,6 +71,27 @@ function repositoryRoot() {
   } catch {
     throw new Refusal("not inside a git repository — run it at the marketplace root");
   }
+}
+
+/** The tag of the newest candidate of `base` on origin, or null where none was cut. */
+function newestCandidateTag(root, base) {
+  const n = newestCandidateNumber(remoteTags(root), base);
+  return n > 0 ? `v${base}-rc.${n}` : null;
+}
+
+/**
+ * The release is the approved candidate's exact contents (never rebuilt): the files that differ from the candidate's tag are the
+ * manifests, and files whose only changed lines are the version they stamp. Returns the paths that differ in anything else.
+ */
+function departuresFromCandidate(root, candidateTag, version, manifests) {
+  const stamps = [version, ...[candidateTag.slice(1)]];
+  const names = git(root, ["diff", "--name-only", candidateTag, "HEAD"]).split("\n").filter(Boolean);
+  return names.filter((name) => {
+    if (manifests.has(name)) return false;
+    const lines = git(root, ["diff", "-U0", candidateTag, "HEAD", "--", name]).split("\n")
+      .filter((line) => /^[+-]/.test(line) && !/^(\+\+\+|---)/.test(line));
+    return !lines.every((line) => stamps.some((stamp) => line.includes(stamp)));
+  });
 }
 
 function refuseDirty(root) {
@@ -122,12 +151,20 @@ function changedSince(root, newest) {
 
 async function prepare(root, version, skipReason = null, allSuites = false) {
   if (!version) throw new Refusal(`prepare needs a version\n${USAGE}`);
-  if (!VERSION_PATTERN.test(version)) throw new Refusal(`"${version}" is not a version — write it as X.Y.Z, numbers only`);
+  if (!isVersion(version)) throw new Refusal(`"${version}" is not a version — write it as X.Y.Z, or X.Y.Z-rc.N for a candidate, numbers only`);
   refuseDirty(root);
   const newest = newestReleaseNumber(remoteTags(root));
+  const candidate = candidateOf(version);
   if (newest !== null && compareVersions(version, newest) <= 0) {
     throw new Refusal(`${version} is not above the newest release, v${newest} — choose a number above it`);
   }
+  if (candidate !== null) {
+    const last = newestCandidateNumber(remoteTags(root), candidate.base);
+    if (candidate.n <= last) throw new Refusal(`${version} is not above the newest candidate, v${candidate.base}-rc.${last} — each review round is the next number`);
+  }
+  // A release whose candidate was cut is that candidate's contents: the candidate's proof stands, so the suites and the cases do not run again.
+  const approved = candidate === null ? newestCandidateTag(root, version) : null;
+  if (approved !== null) console.log(`${version} follows ${approved}: its proof stands, so no suite and no proposal case runs again`);
 
   // A book with a parenthesis that does not read is never released: the rules index would leave that rule out. It is read first,
   // so a refusal comes before the version is written or anything is built.
@@ -151,7 +188,7 @@ async function prepare(root, version, skipReason = null, allSuites = false) {
     restore();
     throw new Refusal("the build or the tests failed — the manifests are restored and nothing is committed");
   }
-  try {
+  if (approved === null) try {
     rmSync(greenFile(root, "summary"), { force: true });
     run(root, "npm", ["test", ...(allSuites ? ["--", "--all"] : [])]);
   } catch {
@@ -161,7 +198,8 @@ async function prepare(root, version, skipReason = null, allSuites = false) {
 
   // THE PROPOSAL CASES (RULE.DEVEX.AGENT.169): run when the diff touches what they guard, and a failed case holds the release.
   const touched = changedSince(root, newest);
-  if (skipReason !== null) console.log(`proposal cases skipped — ${skipReason}`);
+  if (approved !== null) { /* the candidate's cases stand */ }
+  else if (skipReason !== null) console.log(`proposal cases skipped — ${skipReason}`);
   else if (touched === null || touchesProposalSurface(touched)) {
     console.log("proposal cases: the release changes the ideate skill, the panel or the card grammar — running them");
     const { runAndReport } = await import("./proposal-cases.mjs");
@@ -193,13 +231,26 @@ async function prepare(root, version, skipReason = null, allSuites = false) {
 function tag(root, push) {
   git(root, ["fetch", "-q", "origin"]);
   const head = git(root, ["rev-parse", "HEAD"]);
-  let main = null;
-  try { main = git(root, ["rev-parse", "--verify", "-q", "refs/remotes/origin/main"]); } catch { main = null; }
-  if (head !== main) throw new Refusal(`HEAD is not origin/main — the release tags only the commit main holds (HEAD ${head.slice(0, 8)}, origin/main ${main ? main.slice(0, 8) : "missing"})`);
+  const remoteHead = (branch) => { try { return git(root, ["rev-parse", "--verify", "-q", `refs/remotes/origin/${branch}`]); } catch { return null; } };
+  const main = remoteHead("main");
   refuseDirty(root);
   const plugins = readVersions(root);
   const version = agreedVersion(plugins);
+  const candidate = candidateOf(version);
+  if (candidate === null && head !== main) throw new Refusal(`HEAD is not origin/main — the release tags only the commit main holds (HEAD ${head.slice(0, 8)}, origin/main ${main ? main.slice(0, 8) : "missing"})`);
+  if (candidate !== null && head !== main && head !== remoteHead("develop")) {
+    throw new Refusal(`HEAD is not origin/develop or origin/main — a candidate tags the commit under review (HEAD ${head.slice(0, 8)})`);
+  }
   const tags = releaseTags(plugins, version);
+  // The release is the approved candidate's exact contents, never rebuilt.
+  let approved = null;
+  if (candidate === null) {
+    approved = newestCandidateTag(root, version);
+    if (approved !== null) {
+      const departures = departuresFromCandidate(root, approved, version, new Set(plugins.map((plugin) => plugin.manifest)));
+      if (departures.length > 0) throw new Refusal(`${version} is not ${approved}'s contents — these files differ from the approved candidate beyond its version:\n${departures.join("\n")}\ncut a new candidate for the fix`);
+    }
+  }
 
   const onRemote = new Set(remoteTags(root).split("\n").map((line) => line.split(/\s+/)[1]).filter(Boolean));
   const existing = tags.filter((t) => {
@@ -210,8 +261,10 @@ function tag(root, push) {
   if (existing.length > 0) throw new Refusal(`already tagged: ${existing.map((t) => t.name).join(", ")} — a release is cut once`);
 
   if (!push) {
-    console.log(`the release of ${version} would cut, on ${head.slice(0, 8)}:`);
-    for (const t of tags) console.log(`  ${t.name.padEnd(24)} ${t.message}`);
+    console.log(candidate !== null
+      ? `the candidate ${version} would cut, on ${head.slice(0, 8)}, for the channel ${CANDIDATE_CHANNEL}:`
+      : `the release of ${version} would cut, on ${head.slice(0, 8)}${approved !== null ? `, the contents of ${approved}` : " (no candidate was cut for it)"}:`);
+    for (const t of tags) console.log(`  ${t.name.padEnd(30)} ${t.message}`);
     console.log("nothing is tagged — run `-- tag --push` to cut and push them");
     return;
   }
@@ -225,7 +278,9 @@ function tag(root, push) {
   const missing = tags.filter((t) => landed.get(`refs/tags/${t.name}^{}`) !== head);
   if (missing.length > 0) throw new Refusal(`did not land on origin at ${head.slice(0, 8)}: ${missing.map((t) => t.name).join(", ")}`);
   for (const t of tags) console.log(`  pushed ${t.name}`);
-  console.log(`released ${version}: ${tags.length} tags on origin, at ${head.slice(0, 8)}`);
+  console.log(candidate !== null
+    ? `candidate ${version} published on the ${CANDIDATE_CHANNEL} channel: ${tags.length} tags on origin, at ${head.slice(0, 8)}`
+    : `released ${version}: ${tags.length} tags on origin, at ${head.slice(0, 8)}`);
 }
 
 const [action, ...rest] = process.argv.slice(2);
@@ -244,8 +299,9 @@ try {
     await prepare(root, rest[0], skipReason, allSuites);
   }
   else if (action === "tag") {
-    const unknown = rest.filter((arg) => arg !== "--push");
+    const unknown = rest.filter((arg) => arg !== "--push" && arg !== "--dry-run");
     if (unknown.length > 0) throw new Refusal(`unknown option(s): ${unknown.join(" ")}\n${USAGE}`);
+    if (rest.includes("--push") && rest.includes("--dry-run")) throw new Refusal(`--dry-run tags nothing, so it does not go with --push\n${USAGE}`);
     tag(root, rest.includes("--push"));
   } else throw new Refusal(action ? `unknown action "${action}"\n${USAGE}` : USAGE);
 } catch (error) {
