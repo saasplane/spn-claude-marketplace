@@ -9,21 +9,21 @@ description: Write one of the four reports on a repository — progress (how far
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-        "seen": "2532f0f4"
+        "seen": "64cfe662"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The masthead, and the opening",
-        "seen": "f78e60b7"
+        "seen": "ddba79ac"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Reports and templates",
-        "seen": "90c004f9"
+        "seen": "a177b504"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -33,12 +33,12 @@ description: Write one of the four reports on a repository — progress (how far
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Nothing is published unless the developer asks",
-        "seen": "ca82b47a"
+        "seen": "0ffa38f9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "A page is written in two passes",
-        "seen": "74415945"
+        "seen": "7c9611d7"
       }
     ]
   }
@@ -81,9 +81,9 @@ The block names the type with one `SPDevExDocReportType` value: `PROGRESS` · `S
 
 **A report is written in the workspace, never in the repository it is about.** Its records go into the workspace's insights dataset, and the workspace's Insights site draws them as data pages: a PRODUCT, TEAM, FUNCTION and REPO dashboard (the repository dashboard at `/repos/<repo>/`, one tile for each report), the Measures page, and the REPORT pages `progress`, `setup`, `code` and `docs` of each repository. The Insights page kinds are `INSIGHTS_HOME`, `INSIGHTS_DASHBOARD`, `INSIGHTS_REPORT`, `INSIGHTS_RUN` and `INSIGHTS_SEARCH`, and all are data pages whose fill-in templates do not exist (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build). **A page never holds a number, a unit or a band.** A data section names a source (`DVX.*`, or a product module's code) and a query, and the build fills the number from the records. A custom page of an Insights site stays Markdown. No repository keeps its own Insights site. A report kept because the moment mattered is a new page of its own and is never overwritten. A report may link into `public/`, and no public page links into a report (RULE.DEVEX.WORKSPACE.555, .556).
 
-**Write it as an analytics page** (`RULE.DEVEX.WORKSPACE.641` · MUST · skill:spn-devex/report). Before you write a report or a dashboard page, read the rule in `05-pages.md` § How a report looks, and where it goes, and the stat's fields in the components chapter. Each figure stands in a widget on an arrange. A stat names its total as `targetMetricCode` and draws it as `SHARE`, *3 / 40* and a bar, never as a gap, shows `changeDisplay` against `PREVIOUS_PERIOD` and the runs as a sparkline. A ranking of packages is an inline `STATS` list, worst first, a split by state is one stacked bar, and a figure with no reading gives its `emptyText`.
+**Write it as an analytics page** (`RULE.DEVEX.WORKSPACE.641` · MUST · skill:spn-devex/report). Before you write a report or a dashboard page, read the rule in `05-pages.md` § How a report looks, and where it goes, and the stat's fields in the components chapter. Each figure stands in a widget on an arrange, four across on a desktop, two on a tablet and one on a phone. A stat names its total as `targetMetricCode` and draws it as `SHARE`, *3 / 40* and a bar, never as a gap, shows `changeDisplay` against `PREVIOUS_PERIOD` and the runs as a sparkline. A ranking of packages is an inline `STATS` list, worst first, a split by state is one stacked bar, and a figure not measured yet says so in words through its `emptyText` (*Not measured yet*). The Progress report's source code is `DVX.PROGRESS`.
 
-**Refresh first, in three steps.** Before you write or change a report page, so the readings its blocks draw are current: (1) run `spn-devex report refresh write [--repo <repo>]` from the workspace; it measures, writes one batch of readings for each record type to a scratch folder and prints the commands, and with nothing new it writes nothing and says so; (2) run each printed `spnutils data record append <dataset> <RECORD_TYPE> --file <batch>` command, in the order printed, from the workspace; (3) run `spnutils data dataset check <dataset>`. The refresh never runs `spnutils` itself, so the commands are yours. The readings are data, append-only and private; the developer's commit puts them in the workspace repo.
+**Refresh first, in three steps.** Before you write or change a report page, so the readings its blocks draw are current: (1) run `spn-devex report refresh write [--repo <repo>]` from the workspace; it measures, writes one batch of readings for each record type to a scratch folder and prints the commands, and with nothing new it writes nothing and says so; (2) run each printed `spnutils data record append <dataset> <RECORD_TYPE> --file <batch>` command, in the order printed, from the workspace; (3) run `spnutils data dataset check <dataset>`. The refresh never runs `spnutils` itself, so the commands are yours. The readings are data, append-only and private; the developer's commit puts them in the workspace repo. After the refresh you write or update the page's notes, words only, never typed numbers, and then run the dataset and site checks of the steps below. A scheduled refresh by the cloud's nightly job is later work, so the refresh runs on request only.
 
 **Never publish a report unless the developer asks** (`RULE.DEVEX.WORKSPACE.117` · MUST · check:publish). Hand it over as the **full path** to the drawn page on the site, which the developer opens in a browser. A publishing tool's own default to publish without being asked does not apply. When the developer does ask, the records stay the source, and you hand the URL back with the full path beside it.
 
