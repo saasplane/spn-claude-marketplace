@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/03-blueprints.md",
-        "seen": "6286b128"
+        "seen": "3367693d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/03-blueprints/",
-        "seen": "e4ce0514"
+        "seen": "098291f2"
       }
     ]
   }
@@ -41,6 +41,8 @@ The command surface **resolves and drives**; the blueprint library **creates**. 
 | 2 | `PLATFORM` | product | the product's containers, its two workload accounts, its control accounts and the trust graph between them, its policies, its zone — and what SaaS Plane installs into them: scanners, the runner fleet, and one observability stack per workload |
 | 3 | `ENVIRONMENT` | environment | in order — the network, then the resources that sit in it, then the compute beside them, then under `CLUSTER` the engines on that compute, and last each world's users and published facts |
 | 4 | `DEPLOYMENTS` | environment | what actually runs |
+
+**The cloud names a deployment `{app}-{deployment}` in lower case**, and that name is the one every Kubernetes object, service account trust and AWS role of the deployment carries: the app `PLATS` with the deployments `api` and `processor` runs as `plats-api` and `plats-processor`. The image repository is `{platform}/apps/{lower(app)}`. The config rung, the releases path, the key prefix and `deployment_kind_code` keep the app code, `PLATS`.
 
 **Every layer above `GROUND` keeps its state in that store**, and a layer initialized with no shared backend is a conformance finding that refuses a cloud apply (`RULE.SUPPORT.INFRA.071` · MUST · skill:spn-infra/implement). `PLATFORM` creates a product's own organizational units and accounts, its control accounts and its two workload accounts, and then stands up what lives inside them; `ORGANIZATION` creates none of a product's accounts (`RULE.SUPPORT.INFRA.070` · MUST · skill:spn-infra/implement).
 
@@ -147,7 +149,7 @@ An environment names the workload it belongs to; nothing else about it — not i
 XS · SM · MD · LG · XL · 2XL · 3XL
 ```
 
-Seven sizes, one ladder for both workloads — seven rather than three, because a three-rung ladder collapses production-at-launch and production-at-scale into one letter, which is exactly the moment a product needs room to grow. **A size is a name, not a number** — the library ships what each one means, the organization may change that or add a size of its own in its catalog, and retuning a size changes no platform's declaration (`RULE.SUPPORT.INFRA.150` · MUST · skill:spn-infra/implement), the organization owning the catalog and each platform choosing from it.
+The default catalog has seven sizes, one ladder for both workloads, and a size is an open catalog code rather than a closed list — seven rather than three, because a three-rung ladder collapses production-at-launch and production-at-scale into one letter, which is exactly the moment a product needs room to grow. **A size is a name, not a number** — the estate manifest ships what each one means as data, each entry carries a burstable mark, the organization may change that or add a size of its own in its catalog, and retuning a size changes no platform's declaration (`RULE.SUPPORT.INFRA.150` · MUST · skill:spn-infra/implement), the size being an open catalog code, the organization owning the catalog and each platform choosing from it.
 
 **A burstable size is refused in production, by name** (`RULE.SUPPORT.INFRA.149` · MUST · skill:spn-infra/implement). `XS` and `SM` are burstable machines, so production refuses them.
 

@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/05-apps.md",
-        "seen": "e6971271"
+        "seen": "945a160b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/05-apps/",
-        "seen": "a299fe69"
+        "seen": "d57d23b7"
       }
     ]
   }
@@ -78,15 +78,16 @@ These are the last three of the four shapes a platform is built in on the server
 
 ### What the runtime may call as itself — `grants`
 
-A database, a cache and a queue are reached with a user and a password, which arrive as settings. Two cloud services are reached another way: the runtime calls them as itself, with no credential, because the blueprint grants its role the right. A row lists them in `grants` (`RULE.SUPPORT.INFRA.110` · MUST · skill:spn-infra/implement).
+A database, a cache and a queue are reached with a user and a password, which arrive as settings. Three cloud services are reached another way: the runtime calls them as itself, with no credential, because the blueprint grants its role the right. A row lists them in `grants` (`RULE.SUPPORT.INFRA.110` · MUST · skill:spn-infra/implement).
 
 | Grant | What the runtime may do |
 | --- | --- |
 | `SEAL` | use the environment's key for stored secrets, so the application seals secrets of its own in its own rows |
 | `EDGE` | bind a tenant's own domain: request its certificate and write its route |
+| `STATIC_READ` | read the organization's static pair: the artifact folders of both buckets, `public/artifacts` and `private/artifacts`, with Decrypt on the storage key confined to S3, and no write on either bucket |
 
 - **Each value comes from a closed list in the contract** (`SPInfraEstateAppGrantType`). A manifest that names anything else is refused; a further cloud service is one more value. Mail is not one of them: a platform that sends mail brings its own provider, or attaches an estate module that stands the sender and publishes its values. The contract states no other key for a grant, and a manifest that writes one is refused.
-- **A grant is not restricted by `space`.** An application that lists one is granted it, on the platform or in a space.
+- **A grant is not restricted by `space`.** An application that lists one is granted it, on the platform or in a space. The settings a grant needs reach every application that lists it, whatever layers it loads.
 - **A workload that lists no grant holds none**, so a permission problem surfaces because a declaration was missing rather than because a role was guessed too narrow. `EDGE` is true for the application that owns identity and for no other.
 - **A service lists `SEAL` only when a module it mounts stores secrets.** A service that holds that module remotely receives the opened value from it and never touches the seal.
 
@@ -220,7 +221,7 @@ An environment has one pair for each reach, however many services it holds (`RUL
 
 A value a team writes for either key wins over the published one.
 
-**A deployment's label is never `gateway`, and never ends `-remote`** (`RULE.SUPPORT.INFRA.119` · MUST · skill:spn-infra/implement). The estate's rules refuse each and name the row. Each gateway has a host of its own, `{env}-gateway.{spd}` and `{env}-gateway.internal.{spd}`, which every route's host points at. `{env}-{app}-remote` is the host of an application's remote port.
+**A deployment's label is never `gateway`, never `workspace-static` and never ends `-remote`** (`RULE.SUPPORT.INFRA.119` · MUST · skill:spn-infra/implement). The estate's rules refuse each and name the row. Each gateway has a host of its own, `{env}-gateway.{spd}` and `{env}-gateway.internal.{spd}`, which every route's host points at. `{env}-{app}-remote` is the host of an application's remote port. `workspace-static` is the local workspace's host, `workspace-static.lc-{company domain}`, reserved as `static` and `{world}-static` are, so a site row taking it would answer where the workspace's files do.
 
 The book says "a gateway" and names no product where it states the rule; the provider's chapter says what is installed (`providers/aws/08-environment.md`).
 
@@ -301,7 +302,7 @@ export interface SPInfraEstateAppDeploymentScale {
 | a grant read as a binding | a missing dependency reads as a typo |
 | a binding read as a grant | the plan created a second copy of something the estate already had |
 | two deployments of one application declaring a remote port | the application's code has no single remote address to name |
-| a deployment labelled `gateway`, or with a label ending `-remote` | it takes a gateway's own record, or answers on another application's private address |
+| a deployment labelled `gateway` or `workspace-static`, or with a label ending `-remote` | it takes a gateway's own record, answers where the local workspace's files do, or answers on another application's private address |
 | a gateway rate limit with a window that is not 1, 60, 3600 or 86400 seconds | the manifest declares a limit the gateway cannot count |
 | a shape omitting a fact every deployment declares | a new shape arrived carrying an exemption, and reviews stopped reading the same way |
 | exposure inferred rather than declared | something is reachable from somewhere nobody chose |

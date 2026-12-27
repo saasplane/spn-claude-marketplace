@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/gcp/04-addressing.md",
-        "seen": "0dbeb9c7"
+        "seen": "653ff1f2"
       }
     ]
   }

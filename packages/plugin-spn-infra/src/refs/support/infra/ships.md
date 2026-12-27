@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/09-ships.md",
-        "seen": "17aebab9"
+        "seen": "641555ea"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/09-ships/",
-        "seen": "c87924fd"
+        "seen": "423d15dc"
       }
     ]
   }

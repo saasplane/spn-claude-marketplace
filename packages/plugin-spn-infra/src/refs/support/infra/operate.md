@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/08-operate.md",
-        "seen": "c9f836ba"
+        "seen": "83c32195"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/08-operate/",
-        "seen": "a196154d"
+        "seen": "3acf0a37"
       }
     ]
   }
@@ -64,7 +64,7 @@ Every field a deployment needs already lives somewhere a person reviewed. If you
 - **HTTPS ends at the load balancer**, with the zone's wildcard certificate, which covers the internal hosts too.
 - **One cluster serves one environment**, with namespaces `prd`, `plt` and `vnd`.
 - **Hosting does not change the pair.** Under `CLUSTER` the storage engine's own address is one more route.
-- **Each gateway has a host of its own**, `{env}-gateway.{spd}` and `{env}-gateway.internal.{spd}`. A route's host is given a record that points at it, so no route names a load balancer, and the label `gateway` is never a deployment's (`RULE.SUPPORT.INFRA.119` · MUST · skill:spn-infra/implement).
+- **Each gateway has a host of its own**, `{env}-gateway.{spd}` and `{env}-gateway.internal.{spd}`. A route's host is given a record that points at it, so no route names a load balancer, and the labels `gateway` and `workspace-static` (the local workspace's host) are never a deployment's (`RULE.SUPPORT.INFRA.119` · MUST · skill:spn-infra/implement).
 - **The estate publishes how many proxies stand in front of each listener.** `{SPC}_API_TRUSTED_PROXIES` is `2` for a deployment that has a route and `0` for an `INTERNAL` one. `{SPC}_API_REMOTE_TRUSTED_PROXIES` is `3` for every remote port: the calling service, the internal load balancer and the private gateway.
 - **The book names no gateway product where it states the rule.** The provider's chapter says what is installed (`providers/aws/08-environment.md`).
 
@@ -167,7 +167,7 @@ Files that are publicly readable version by riding the release, so a rollback re
 
 **A bundle's exposure is a fact of the estate row, never of the bundle: each deployment says `expose`, `PUBLIC` or `PRIVATE`, and a bundle that says `privateOnly` is refused a `PUBLIC` deployment** (`RULE.SUPPORT.INFRA.172` · MUST · skill:spn-infra/implement). A bundle is built once and may be public in one estate and private in another, so `expose` leaves `site.json` and `dataset.json`. A site or a dataset says `privateOnly` where its data must never be public, and deploy refuses the listing before anything is copied.
 
-**A dataset is read by its path, through its reader's link key, and has no host of its own.** A reader of a dataset, such as the workstreams site that builds its navigation from the workspace's private dataset, owes the key `{APP}_REMOTE_ARTIFACT_{REPO}_{CODE}_ENDPOINTS`, and its value is the dataset's pointer `{root}/artifacts/releases/{env}/{repo}/{code}` on the estate's static host, the internal host for a `PRIVATE` row and the public host for a `PUBLIC` one, with no subdomain and no port. The reader reads the pointer for the version and the files at `{root}/artifacts/datasets/{repo}/{code}/{version}/`.
+**A dataset is read by its path, through its reader's link key, and has no host of its own.** A reader of a dataset, such as the workstreams site that builds its navigation from the workspace's private dataset, owes the key `{APP}_REMOTE_ARTIFACT_{REPO}_{CODE}_ENDPOINTS`, and its value is the dataset's pointer `{root}/artifacts/releases/{env}/{repo}/{code}` on the estate's static host, the internal host for a `PRIVATE` row and the public host for a `PUBLIC` one, with no subdomain and no port. The reader reads the pointer for the version and the dataset's checked folder at `{root}/artifacts/datasets/{repo}/{code}/{version}/`; a value that names a version folder pins that version.
 
 The cache contract derives from the tree and is rendered twice, never configured:
 
