@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-        "seen": "467e16ab"
+        "seen": "9bb19001"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/04-test.md",
-        "seen": "62239cb2"
+        "seen": "7dedff88"
       }
     ]
   }
@@ -46,6 +46,8 @@
 
 **A node may double a seam it owns, and nothing else.** That single rule decides where a case lives: a case reaching for a double of somebody else's seam belongs in the other node.
 
+**A runner is not a tier.** A case that mounts one piece with nothing real around it is a unit case whichever runner shows it; what earns the browser tier is what a rendering harness cannot compute at all, such as real styles, a mode flip, layout at a real width, a hover or a portal. The rungs are a fixed list stated once in the book (unit, integration, contract, component, journey, package), and no tier substitutes for another.
+
 **A dash in the tier map is a ruling, not a gap.** A kind that owns no journey tier is prohibited from having one, not merely unusual.
 
 ## Two distinctions people collapse
@@ -54,7 +56,13 @@
 
 **A case that needs sample records does not make a fixture of them: it reads a dataset through the seam, and treats the dataset's `referenceDate` as now.** 
 
+**Never infer one gate from another.** A passing build says nothing about structural conformance, and a passing lint says nothing about tests. A gate runs at one placement: format, lint and generated-file protection at commit; freshness, structure and types at commit where fast, otherwise on the pull request; unit and component suites at the merge; integration and contract on the affected projects; journeys after deployment to a quiesced stack; release gates inside the release. A commit-time gate never reaches the network, and journey credentials come from the environment, never hardcoded or defaulted.
+
 **Harness, fixture and helper are kept apart.** A harness runs cases, a fixture is data, a helper is shared code. Merging them makes a failure in one read as a failure in another.
+
+**Every case is classified by what it flips**: it reads only, owns throwaway data, rewrites a seeded row and restores it, destroys a session another case may hold, or flips global state. A case declaring that it rewrites a seeded row is a breach you can count. A case never names its own phase: for a tier that runs several cases at once, the phase follows from the scope (cases that cannot run beside a reader run serialized and last; a case that waits out a product clock is declared as its own window phase). A case that depends on state another case left is not a case, a seed or template change only lands on a clean re-migrate, and journeys run against a quiesced stack.
+
+**Cases live in `tests/`, one folder per tier the node's kind owes, with fixtures and helpers beside them.** The tier is read from the folder and the engine from the file; a case in the wrong folder is a finding. A fixture holds an input, never a run's output, and a helper never asserts. A repository-root `tests/` holds only cases that reach across more than one package.
 
 ## Re-running only what a change can reach
 
@@ -65,6 +73,12 @@
 **A skipped case proves nothing.** Read the count, not the colour — and remember that a run whose service was unreachable skips silently.
 
 **A full-repository run fixes what keeps a row unproved before it writes the report**: a row whose tier is not its case's tier, a runner that wrote no run file, a case its tier binds that carries no id, and a red case. What the run cannot fix is named in the report with the reason.
+
+**What ran on unchanged code is not run again, and only what the agent started is stopped** (`RULE.DEVEX.WORKSPACE.760` and `RULE.DEVEX.WORKSPACE.761` · MUST · skill:spn-devex/execute). The workstream chapter states both for an order.
+
+**Never report a gate you did not run, and read the gate's own exit as well as its finding count.** Zero findings with a failing status means the gate refused to run; a gate piped into another command reports the wrapper's status. A cached result is a claim about inputs, not a run, so verify the artifact (timestamp, hash, marker). A cache keyed by file name outlives a rename, so a build that fails resolving something no source declares is a stale build. A tier nothing invokes proves nothing, a flake is a finding until proven environmental, and what you did not cover is said aloud. A skipped case is an open mark on the row it proves.
+
+**Code coverage is printed after a run and never enforced**, so no project carries a coverage floor; coverage is read per surface as actions owed against actions covered, never as a percentage.
 
 **Run the tier that owns the rule you changed.** A change to a refusal needs the tier where refusals actually run; the cheaper tiers pass straight over it.
 

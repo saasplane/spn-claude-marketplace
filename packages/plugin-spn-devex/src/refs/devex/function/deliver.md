@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "492f430e"
+        "seen": "4311c6bd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "a33129ff"
+        "seen": "cee787a1"
       }
     ]
   }
@@ -36,19 +36,46 @@ The agent names the bump from the change, using the table of the book's *What a 
 
 **Cheapest first is the whole ordering rule.** A gate that takes a second and can fail runs before one that takes ten minutes, because the only thing a late failure buys is a longer wait for the same answer.
 
+A release runs five gates in order: derived artifacts are fresh (a diff after regenerating is the finding: a generated file was hand-edited or a generator not re-run); structural conformance passes; build, lint and format are green at the scope released; tests pass at the tier that proves the change, with the count reported rather than the colour; and the seat the change touched says what is now true. Never report a gate you did not run, and never infer one from another.
+
 **A release runs from a clean tree.** The release train stages everything it finds, so a release run while another session holds uncommitted work publishes that work.
 
 **A failed release check is read by the agent, and the pipeline stays agent-free.** The agent reads a pull request's failed checks and proposes the fix; the release itself runs the same gates with no agent in it.
 
 ## What travels, and what never does
 
+A published package carries the artifacts that describe it, generated at build so they sit inside the same archive as the code they describe; one shipped separately would be a claim about a version rather than a fact of one.
+
 | Travels | Never travels |
 | --- | --- |
-| the built artifact, whole | a secret, at any path |
-| the manifest that names it | a credential a pipeline could fetch instead |
-| the pinned references it resolves | a path into a sibling checkout |
+| the built artifact, whole | secrets, credentials and internal host names, local development values included |
+| the manifest that names it | scratch artifacts: logs, dumps, screenshots, probe scripts, temporary files |
+| the pinned references it resolves | status-tracking documents; progress belongs in the record and the history |
+| the descriptive artifacts generated at build | anything a consumer cannot act on: a reference to a repository they do not have, or a path that resolves only in a full workspace |
 
 **A path reference resolves only where the sibling checkout exists** — every machine in the standard workspace layout, and deliberately not CI. The day a pipeline needs it is the day it must be published.
+
+## The standards travel too
+
+A standard that never reaches the seat where somebody sits is advice, not a rule, so the plugins have a delivery model of their own, and it is the simplest one available.
+
+**One public marketplace, and publishing is pushing it.** The plugins are authored and delivered in one repository, with no build step between source and surface. The foundation states and the marketplace delivers: a plugin file restates a chapter and adds no rule, and where the two disagree the chapter wins and the restatement is regenerated.
+
+**The tier line decides what is open and what stays granted.** The marketplace (source, skills, restatements) is open, because the standards are the credibility surface. What runs (the packages, the platform modules, the blueprint library) is granted, routed by the registry pairs. The registers and the concept are never published.
+
+**Wiring lands at two levels and never on the person** (`RULE.DEVEX.FUNCTION.073` · MUST · skill:spn-devex/deliver). The workspace carries the marketplace registration, the union of plugins and the permission tiers, written by the command that mints the folder and re-converged by its sync. A repository carries the set its own declaration implies, written by its own sync. Nothing lands in a person's own agent settings, and onboarding is a clone, not a profile edit. A repository's set is derived and never named; a checkout declaring no world gets the stack-agnostic plugin and no stack's.
+
+**The place decides the source.** Inside the workspace where the agent itself is built, the marketplace resolves to that checkout by path (builder mode); anywhere else it resolves to the published source (partner mode), which is what a person gets by declaring nothing. Nothing defaults the path, because a guessed path looks answered and is wrong.
+
+**An edit becomes behaviour at the install, not before.** A session reads an installed copy, so editing a file and changing behaviour are two events, and declaring a plugin is not loading it. A hook script is live on its next run; a skill, an agent brief, a reference file or a hook declaration is live after the install, in a fresh window; anything a session start reads is live after the wiring commands, which run before that window. A sync compares each installed copy with its source and reinstalls only what differs, and reports what it did. A partner performs none of the authoring steps: their update is installing a newer published version.
+
+## The estate appears from its declaration
+
+The estate is stated once and realized per target, so adding a resource is a declaration change both targets pick up, with no second place to edit. Its layers are strata that each depend only on those beneath: ground and organization (once per organization), platform (once per platform, with the engines, the network and each module's rendering), environment and deployments (per environment). A person names three nouns: `organization` (ground and organization), `platform` and `environment` (environment and deployments). Each noun shows what would happen, stands it up, takes it down and reports what stands, and a run always names whether it shows or performs.
+
+**Registering an application is a command off the platform, not a layer.** It attaches an application to a platform that is already up and gives it its schemas, a role for each, a certificate and a proxy entry; it runs no containers. **The environment layer has no local form**: targeting it locally is refused by name. What local cannot have (an organization's accounts, a platform's guardrails, the shared instruments) is absent rather than stubbed, so you know which guarantees you are getting.
+
+**Everything is read from the declaration.** Ports, hosts, schema names, modules and resource kinds come from what the repository pins, so a command that assumes a port is a defect even on the day it works. Certificates and host entries are provisioned, never hand-edited. A value a person must supply lives in the saasplane env and is tested for being set, never printed. **A vendor is a module, never a command**: one you run is an estate module named for its purpose and attached at a layer, its footprint leaving when its row does; one you reach over the network is application configuration behind a support seam, and the estate never sees it. A module with no local rendering warns and is skipped by name. The observability backing is provisioned here so operate reads signals, not silence.
 
 ## The branches every repository carries
 
@@ -112,7 +139,7 @@ Every repository carries three files that make its delivery path evidence: what 
 
 **A job's id is the name of the check the rulesets require**, so one list per world answers both the workflow and the ruleset.
 
-| Check | What it runs | `APPS` | `INFRA` | `FOUNDATION` | `CLAUDE_MARKETPLACE` |
+| Check | What it runs | `APPS` | `INFRA` | `FOUNDATION` | `GENERAL` |
 | --- | --- | --- | --- | --- | --- |
 | `test` | the stack's tiers that need no running stack: unit and component in TS; `spnutils infra test` in an estate | runs | runs | — | runs where the root declares a `test` script |
 | `lint` | each project's check target, which typechecks and lints, in TS; `tofu fmt -check` in an estate | runs | runs where the repository holds modules | — | — |
@@ -126,6 +153,7 @@ Every repository carries three files that make its delivery path evidence: what 
 - **A tier that needs a running stack stays out of `test`.** The contract, integration and journey tiers call running servers, so they run in the `stack-scan` job that stands the local stack, before the scan of the running apps.
 - **Every action is pinned by its commit and every image by its digest, with its release written beside it — MUST.** A tag can be moved to other code after it was reviewed, and a commit cannot. `spnutils` is installed at a named release. The workflows a repository already runs — a release, a site deploy, an estate's plan and apply — follow the same rule.
 - **`SECURITY.md` names a security address only where an organization reaches the repository.** The workspace sweep passes the estate's organization to the members nothing else connects to it.
+- **The checks are switched off until the cloud runs them** (`RULE.DEVEX.FUNCTION.070` · MUST · skill:spn-devex/deliver). One switch in `spnutils` holds it for every world. While it is off, `checks.yml` keeps every job and its id and each job is skipped (`if: false`), which meets its required check, so no runner starts and no merge waits. Nothing else moves: the rulesets, `repo create`, `repo promote`, `CODEOWNERS`, `SECURITY.md` and the agent's push check still hold. What is lost meanwhile is the scans on a clean runner and `promotion-source`, so `repo promote` and the agent keep to the promotion path themselves. Turning it on restores every job as written.
 - **A plan that enforces no rulesets is named, never hidden.** The files still land and every check still runs and reports, but nothing blocks a merge, so `repo create` names both rulesets as not enforced and the plan as the reason.
 
 ### A hotfix takes its own short path
