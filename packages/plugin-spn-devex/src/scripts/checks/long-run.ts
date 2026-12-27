@@ -10,8 +10,12 @@
 // needs to be watched live, so the fix is the same for all seven: run it in a background shell and
 // carry on — the result arrives, through `PostToolUse`, when it ends.
 //
-// IT NEVER BLOCKS. Running one of these in the foreground is slower, not wrong, so this is a `note`
+// A LONG COMMAND IN THE FOREGROUND NEVER BLOCKS. Running one of these in the foreground is slower, not wrong, so it gets a `note`
 // and never a `deny` — the one thing a note can do is remind, and the call still goes through.
+//
+// ONE THING IT DOES DENY, ONCE: a walk of many pages against the hot-reload server on `:9448` (RULE.DEVEX.WORKSPACE.753) — three
+// addresses or more, a loop over pages, or the words of a sweep. The server stays the developer's review server, and a walk is
+// built once and read from static files. The denial is told once for each window; the second try goes through.
 //
 // A LEADING `cd <dir> &&` MOVES WHERE A COMMAND RUNS, NEVER WHAT IT IS, so it is stripped before the
 // first words are read against the list below — the same read `release-go.ts`'s `commandCwd` gives

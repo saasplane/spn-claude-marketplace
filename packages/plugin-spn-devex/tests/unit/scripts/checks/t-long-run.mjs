@@ -1,9 +1,10 @@
 import { CHECKS } from "../../../helpers/harness.mjs";
 // `checks/long-run.ts` — a `pnpm test`, `pnpm run build`, `pnpm run build:plugins`,
 // `spnutils workspace agent-sync`, `spnutils apps check`, `spnutils apps test` or `spnutils apps
-// release` typed in the foreground gets a note: run it in the background and carry on. It never
-// refuses — only a `note`, never a `deny` — and a leading `cd <dir> &&` is stripped before the
-// command is read against the list.
+// release` typed in the foreground gets a note: run it in the background and carry on. A long command never
+// refuses — only a `note` — and a leading `cd <dir> &&` is stripped before the command is read against the list.
+// A walk, an audit or a comparison of many pages against the hot-reload server on :9448 is the one thing it
+// denies (RULE.DEVEX.WORKSPACE.753), once for each window.
 import { join } from "node:path";
 import { workspace } from "../../../helpers/fixture.mjs";
 
