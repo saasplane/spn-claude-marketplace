@@ -72,6 +72,10 @@ export type PatchLedger = {
   proofs?: ProofRun[];
   /** The acts that changed the world beyond the working tree: a push, a pull request opened, a merge, a release. Each is recorded from a command's own success output. */
   acts?: ActRun[];
+  /** The template reviews of a page this window made: the surface review skill, or a docs check or a look at a page (RULE.DEVEX.AGENT.239). */
+  templateReviews?: Array<{ at: number; page: string }>;
+  /** The commands this window ran that succeeded, as the words after the program: `workstream review open`. Kept to the last 40. */
+  commandRuns?: Array<{ at: number; words: string }>;
   work?: WorkContext;
 };
 
@@ -464,7 +468,7 @@ export function fromWorkspace(root: string, path: string): string {
 }
 
 /** The most each ledger list keeps. */
-const KEEP = { commits: 40, read: 200, proofs: 30, reviewed: 20, acts: 30 };
+const KEEP = { commits: 40, read: 200, proofs: 30, reviewed: 20, acts: 30, templateReviews: 20, commandRuns: 40 };
 
 /** Read the ledger, change it, and write the note back; a window with no note keeps nothing. */
 function amend(root: string, session: string | undefined, change: (ledger: PatchLedger) => void): void {
@@ -532,6 +536,22 @@ export function noteRead(root: string, session: string | undefined, path: string
 /** Record a proof run with its project and whether it passed. */
 export function noteProof(root: string, session: string | undefined, kind: string, project: string, ok: boolean): void {
   amend(root, session, (ledger) => { ledger.proofs = [...(ledger.proofs ?? []), { at: Date.now(), kind, project, ok }].slice(-KEEP.proofs); });
+}
+
+/** Record a template review of a page: what the window looked at against its template before it can call the page ready. */
+export function noteTemplateReview(root: string, session: string | undefined, page: string): void {
+  amend(root, session, (ledger) => { ledger.templateReviews = [...(ledger.templateReviews ?? []), { at: Date.now(), page }].slice(-KEEP.templateReviews); });
+}
+
+/** Record a command that ran and succeeded, as the words after its program, so a changed command can be checked against a run of itself. */
+export function noteCommandRun(root: string, session: string | undefined, words: string): void {
+  amend(root, session, (ledger) => { ledger.commandRuns = [...(ledger.commandRuns ?? []), { at: Date.now(), words }].slice(-KEEP.commandRuns); });
+}
+
+/** The words of the command a Bash call ran after its program (`spn-devex`, `spnutils` or another plugin's CLI): at most four, or null for any other command. */
+export function commandWordsOf(command: string): string | null {
+  const found = /(?:^|[\s;&|(])(?:spn-devex|spnutils|spn-surface|spn-apps|spn-infra|spn-product)\s+((?:[a-z][\w-]*)(?:\s+[a-z][\w-]*){0,3})/.exec(command);
+  return found ? found[1] : null;
 }
 
 /** Record an act that succeeded, from a command's own success output. */

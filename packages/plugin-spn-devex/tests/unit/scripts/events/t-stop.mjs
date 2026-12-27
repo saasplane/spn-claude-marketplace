@@ -2409,5 +2409,19 @@ console.log("\n=== stop — a reply shows an open point's S<n> or Q<n> with its 
   check("[MKT.HOOKS.113] [RULE.DEVEX.AGENT.237] a reply that names a rule id is still sent back", shaped("S298 follows RULE.DEVEX.WORKSPACE.486 to the letter.").length === 1);
 }
 
+console.log("\n=== stop — an approval is followed by detailed patches before the work starts (RULE.DEVEX.WORKSPACE.762)");
+{
+  const splitPlan = await import("../../../../src/scripts/checks/split-plan.ts");
+  const check = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${String(detail).slice(0, 400)}`}`); };
+  const bare = await dataWorkspace("approval-bare", { rows: [] });
+  const held = await dataWorkspace("approval-rows");
+  const mine = new Set(["031-probe"]);
+  const refused = splitPlan.checkApprovalPatches("The proposal is approved, so I am starting the work now.", bare.root, mine);
+  check("[MKT.HOOKS.619] [RULE.DEVEX.WORKSPACE.762] known-bad: a reply that says the proposal is approved while no row or patch entry is recorded is sent back, naming rows and the sheet", refused.length === 1 && refused[0].message.includes("workstream row add") && refused[0].message.includes("CHANGED"), JSON.stringify(refused));
+  check("[MKT.HOOKS.619] [RULE.DEVEX.WORKSPACE.762] the same reply passes where the workstream holds the patches as rows", splitPlan.checkApprovalPatches("The proposal is approved, so I am starting the work now.", held.root, mine).length === 0);
+  check("[MKT.HOOKS.619] a wait, a condition and a reply about no approval are not held", ["It needs approval first.", "Once the plan is approved I will write the rows.", "Here is the status."].every((text) => splitPlan.checkApprovalPatches(text, bare.root, mine).length === 0));
+  check("[MKT.HOOKS.619] a window working on no workstream is not held", splitPlan.checkApprovalPatches("The proposal is approved.", bare.root, new Set()).length === 0);
+}
+
 console.log(failed ?`\n  ${failed} FAILED` : `\n  all ${n} passed`);
 process.exit(failed ? 1 : 0);

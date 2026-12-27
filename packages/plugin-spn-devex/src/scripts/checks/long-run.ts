@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md § Where work runs, by cost
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md § Where work runs, by cost, and
+//           docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A long check runs on a static build (RULE.DEVEX.WORKSPACE.753)
 // A row of the agent chapter's table 'Where work runs, by cost', and advice rather than a rule with an id: a long command
 // typed in the foreground costs the window more than the same command started in the background and read when it ends.
 //
@@ -16,7 +17,8 @@
 // first words are read against the list below — the same read `release-go.ts`'s `commandCwd` gives
 // the directory half of the same prefix.
 
-import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
+import { emit, eventWorkspace, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
+import { alreadyTold } from "../lib/window.ts";
 
 /**
  * Commands long enough that a foreground wait costs the window more than starting them in the
@@ -47,15 +49,38 @@ export function longCommand(command: string): string | null {
   return LONG_COMMANDS.find((one) => rest === one || rest.startsWith(`${one} `)) ?? null;
 }
 
-/** Whether this check could possibly have an opinion: a `Bash` call naming one of `LONG_COMMANDS`. */
+/** The hot-reload server of the builders' workspace, which stays the developer's review server, and the ports a dev server answers on. */
+const HOT_RELOAD = /(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\]):9448\b/;
+/** What makes a command a walk: several addresses, a loop over pages, or the words for a sweep. */
+const WALKS = /\b(?:walk|audit|sweep|compare|comparison|every page|all pages|each page|screenshots?)\b|\bfor\s+\w+\s+in\b|\bxargs\b/i;
+
+/**
+ * Whether a command walks, audits or compares many pages against the hot-reload server (RULE.DEVEX.WORKSPACE.753): it names `:9448` with
+ * three addresses or more, a loop over pages, or the words of a sweep. One page opened on it, for the change being made, is the use it is for.
+ */
+export function walksHotReload(command: string): boolean {
+  if (!HOT_RELOAD.test(command)) return false;
+  const addresses = new Set(command.match(/https?:\/\/[^\s"'`)]+/g) ?? []);
+  return addresses.size >= 3 || WALKS.test(command);
+}
+
+/** Whether this check could possibly have an opinion: a `Bash` call naming one of `LONG_COMMANDS`, or a walk of the hot-reload server. */
 export function applies(_path: string, command: string): boolean {
-  return longCommand(command) !== null;
+  return longCommand(command) !== null || HOT_RELOAD.test(command);
 }
 
 export function checkLongRun(payload: Payload): Verdict {
   if (payload.tool_name !== "Bash") return null;
   const command = payload.tool_input?.command;
   if (!command) return null;
+  // A WALK ON THE HOT-RELOAD SERVER IS REFUSED ONCE, in whatever way it is run (RULE.DEVEX.WORKSPACE.753).
+  if (walksHotReload(command)) {
+    const root = eventWorkspace(payload.cwd ?? process.cwd());
+    if (!root || !payload.session_id || !alreadyTold(root, payload.session_id, "long-run|hot-reload-walk", "1"))
+      return { deny:
+        "Denied: this walks, audits or compares many pages against the hot-reload server (RULE.DEVEX.WORKSPACE.753). Build once from develop, compare page text from the static files, " +
+        "and take screenshots only where the question is visual. The hot-reload server stays the developer's review server, and serves one change at a time." };
+  }
   if (payload.tool_input?.run_in_background) return null;
   const matched = longCommand(command);
   if (!matched) return null;

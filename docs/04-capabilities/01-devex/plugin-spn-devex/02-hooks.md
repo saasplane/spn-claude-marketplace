@@ -339,6 +339,24 @@
 **What** — `loop.jsonl` lines carry `{ts, window, work, step, event, kind?, path?, outcome?, ms?, tokens?}` and now include `cited`, `marked`, `card-raised`, `panel-verdict` and `fixed` beside the events built before. The window's ledger adds a serve started, a serve stopped and an install to the push, pull request, merge and release it held; a handover's `live now:` line is read against the serves still up. `debug loop show [--work] [--since]` lists the event counts and the escape rate for each step. Paths, kinds and counts only; the log is renamed at 20 MB and one previous file is kept.
 **How** — `packages/plugin-spn-devex/src/scripts/lib/loop-log.ts`, `lib/window.ts` (`actOf`, `runningNow`), `lib/review-gates.ts` (`checkLiveNow`), `commands/debug/loop.ts`.
 
+### A page is ready only after a template review, a changed command only after a run
+
+**Why** — *a page called ready that does not match its template, and a command called done that was never run, are the two defects the review pass exists to catch* (RULE.DEVEX.AGENT.239 and RULE.DEVEX.AGENT.240 · MUST).
+**What** — a reply that says a showcase or a site page is ready is sent back once while the window's ledger holds no template review, naming the checks and the Ready table; a claim of done after a commit that changed a command file (`commands/<group>/<name>.ts`) is sent back once while the ledger holds no run of `<group> <name>` after it. The ledger takes a template review from the surface review skill, `docs page check`, `docs look` and `docs audit check`, and a command run from each Bash call that succeeded.
+**How** — `packages/plugin-spn-devex/src/scripts/lib/review-gates.ts` (`checkTemplateReviewed`), `src/scripts/checks/changed-command.ts`, and the ledger in `src/scripts/lib/window.ts`, written by `src/scripts/events/closed.ts` and `src/scripts/events/pretooluse.ts`.
+
+### A long walk keeps off the hot-reload server
+
+**Why** — *a hot-reload server compiles each page as it is opened, so a long walk on it is slow, and what it serves is not what ships* (RULE.DEVEX.WORKSPACE.753 · MUST).
+**What** — a Bash call that walks, audits or compares many pages against `:9448`, which stays the developer's review server, is refused once with the words of the build-once form: build once from develop, compare page text from the static files, and take screenshots only where the question is visual. One page opened there for the change being made passes.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/long-run.ts` (`walksHotReload`).
+
+### An approval becomes patches before the work starts
+
+**Why** — *after each proposal approval the agent should prepare its patches in detail and keep executing* (RULE.DEVEX.WORKSPACE.762 · MUST).
+**What** — a reply that says a proposal is approved while none of the window's workstreams holds a row or a change-sheet entry is sent back once, naming `workstream row add` and `workstream sheet add`, the same-day change of rows when a proposal changes, and the CHANGED close of a superseded item. The close gate already refuses while a row is open.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/split-plan.ts` (`checkApprovalPatches`), read by the turn's end.
+
 ### A command group's usage is learned from the CLI's own error
 
 **Why** — *the error a command prints names the shape it wanted, so a check that sends the agent to read the usage first spends a call to say what the error says* (RULE.DEVEX.AGENT.163 · GUIDE).

@@ -79,7 +79,7 @@
 
 import { cardsShown, checkCardBatch, checkCardRepeat, checkShortCard, checkLinksBlock, checkReplyTitle, checkRenderable, checkSpacing, checkCardStar, checkJoinedLines, checkProseInFence, checkReplySkeleton, checkWaitingEnd, replyKindOf, replyKindsOf } from "../lib/reply-kinds.ts";
 import { checkProposalCode } from "../lib/proposal-checks.ts";
-import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkLiveNow, checkProposalMarks, claimsDone, gatesOn, proposalMarkStats } from "../lib/review-gates.ts";
+import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkLiveNow, checkProposalMarks, checkTemplateReviewed, claimsDone, gatesOn, proposalMarkStats } from "../lib/review-gates.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
 import { readFileSync, readdirSync, rmSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -95,6 +95,8 @@ import { ARC_FILE, PREVIEW_FILE, approachOf, arcDataDir, arcStatus, stepsMayStar
          suggestionsFileOf, workstreamsOf } from "../lib/workstream.ts";
 import { findWorkingDetail } from "../lib/working-detail.ts";
 import { checkCloseFormat } from "../checks/close-format.ts";
+import { checkChangedCommand } from "../checks/changed-command.ts";
+import { checkApprovalPatches } from "../checks/split-plan.ts";
 import { readAreas, type AreaViews } from "../lib/areas.ts";
 import { ARC_ID, cardName, type ArcData, type LogLine, type Question } from "../lib/workstream-schema.ts";
 import { applyLine, standings } from "../lib/migration.ts";
@@ -2366,6 +2368,17 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
         return refused;
       } catch { return []; }
     }),
+    // A SHOWCASE OR SITE PAGE IS NOT READY BEFORE IT WAS LOOKED AT AGAINST ITS TEMPLATE (RULE.DEVEX.AGENT.239), AND A CHANGED COMMAND WAS RUN ONCE (.240): a main window only, the ledger only.
+    ...span({ group: "stop", action: "template-review" }, () => {
+      if (event.agent_id || !gatesOn(root)) return [];
+      try { return checkTemplateReviewed(reply, patchOf(root, session), true); } catch { return []; }
+    }),
+    ...span({ group: "stop", action: "changed-command" }, () => {
+      if (event.agent_id || !gatesOn(root)) return [];
+      try { return checkChangedCommand(reply, patchOf(root, session), true); } catch { return []; }
+    }),
+    // AFTER AN APPROVAL THE DETAILED PATCHES ARE WRITTEN BEFORE THE WORK STARTS, as rows or sheet entries; a main window only.
+    ...span({ group: "stop", action: "approval-patches" }, () => (event.agent_id ? [] : checkApprovalPatches(reply, root, mine))),
     // A CLAIM OF PUSHED, MERGED OR RELEASED NEEDS THE ACT ON THE LEDGER (RULE.DEVEX.AGENT.218); a main window only, and the ledger only, never the transcript.
     ...span({ group: "stop", action: "act-claim" }, () => {
       if (event.agent_id || !gatesOn(root)) return [];

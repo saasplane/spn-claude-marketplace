@@ -32,7 +32,7 @@ import { emit, eventWorkspace, readPayload, type Payload, type Verdict } from ".
 import { arcIdsOf, logEvent, readArc, readSheet, writeWhole } from "../lib/workstream.ts";
 import { changedEntries, goFileOf, readGo, type ScopeSheet } from "../lib/go-plan.ts";
 import { runbookNote } from "../lib/runbooks.ts";
-import { alreadyTold, commandWrites, fromWorkspace, addSteps, noteRead, noteReview, patchOf, recordGoes, recordWrites, setWork, workOfOrder } from "../lib/window.ts";
+import { alreadyTold, commandWrites, fromWorkspace, addSteps, noteRead, noteReview, noteTemplateReview, patchOf, recordGoes, recordWrites, setWork, workOfOrder } from "../lib/window.ts";
 import { checkSaasplaneEnv } from "../checks/saasplane-env.ts";
 import { checkDoc, bashWrites } from "../checks/doc-check.ts";
 import { gateDocumentsFirst, gateClose, moves } from "../checks/split-plan.ts";
@@ -591,6 +591,11 @@ export function dispatch(payload: Payload): Verdict {
   // window's later rows, and its arguments are written nowhere.
   if (payload.tool_name === "Skill") {
     carry();
+    // THE SURFACE REVIEW SKILL IS A REVIEW OF A PAGE AGAINST ITS TEMPLATE, and goes on the ledger so the window may call a page ready (RULE.DEVEX.AGENT.239).
+    try {
+      const root = eventWorkspace(payload.cwd ?? process.cwd());
+      if (root && payload.session_id && (payload.tool_input as { skill?: unknown } | undefined)?.skill === "spn-surface:review") noteTemplateReview(root, payload.session_id, "spn-surface:review");
+    } catch { /* a ledger that cannot be written is a window that is nudged less */ }
     try { const note = workNote(payload); return note ? { note } : null; } catch { return null; }
   }
   // A LAUNCH OF A HELPER AGENT has no path or command, so nothing below has anything to read in it.

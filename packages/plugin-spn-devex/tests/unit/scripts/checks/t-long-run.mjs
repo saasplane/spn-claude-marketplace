@@ -5,8 +5,9 @@ import { CHECKS } from "../../../helpers/harness.mjs";
 // refuses — only a `note`, never a `deny` — and a leading `cd <dir> &&` is stripped before the
 // command is read against the list.
 import { join } from "node:path";
+import { workspace } from "../../../helpers/fixture.mjs";
 
-const { LONG_COMMANDS, afterCd, applies, checkLongRun, longCommand } = await import(join(CHECKS, "long-run.ts"));
+const { LONG_COMMANDS, afterCd, applies, checkLongRun, longCommand, walksHotReload } = await import(join(CHECKS, "long-run.ts"));
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {
@@ -54,6 +55,21 @@ console.log("\n=== a leading `cd <dir> &&` is stripped before the command is rea
     afterCd("pnpm test") === "pnpm test");
   ok("[MKT.HOOKS.54] a `cd` joined by `;` rather than `&&` is not stripped",
     longCommand("cd spn-x; pnpm test") === null);
+}
+
+console.log("\n=== a long walk on the hot-reload server is refused once (RULE.DEVEX.WORKSPACE.753)");
+{
+  const walk = "for p in a b c; do spn-devex docs look http://127.0.0.1:9448/$p; done";
+  ok("[MKT.HOOKS.618] [RULE.DEVEX.WORKSPACE.753] a loop over pages on :9448 is a walk", walksHotReload(walk));
+  ok("[MKT.HOOKS.618] three addresses on :9448 are a walk, and a screenshot sweep is too", walksHotReload("spn-devex docs look http://localhost:9448/a http://localhost:9448/b http://localhost:9448/c") && walksHotReload("node audit.mjs --screenshots http://127.0.0.1:9448/"));
+  ok("[MKT.HOOKS.618] one page on :9448, for the change being made, is not a walk", !walksHotReload("spn-devex docs look http://127.0.0.1:9448/?path=/story/a") && !walksHotReload("curl http://localhost:9448/"));
+  ok("[MKT.HOOKS.618] a walk on the static build (:9449) is not refused", !walksHotReload("for p in a b c; do spn-devex docs look http://127.0.0.1:9449/$p; done"));
+  const tmp = workspace("long-run-753", {});
+  const call = { tool_name: "Bash", cwd: tmp, session_id: "w753", tool_input: { command: walk } };
+  const first = checkLongRun(call);
+  ok("[MKT.HOOKS.618] [RULE.DEVEX.WORKSPACE.753] known-bad: the first walk is refused with the build-once words", verdictOf(first) === "deny" && first.deny.includes("Build once from develop") && first.deny.includes("static files"), JSON.stringify(first));
+  ok("[MKT.HOOKS.618] and it is refused once: the same walk goes through the second time", verdictOf(checkLongRun(call)) !== "deny");
+  ok("[MKT.HOOKS.618] `applies` is true for a command that names :9448", applies("", "curl http://127.0.0.1:9448/") === true);
 }
 
 console.log("\n=== the dispatcher's fast path");
