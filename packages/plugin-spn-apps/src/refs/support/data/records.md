@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/02-data/03-records.md",
-        "seen": "b076d24e"
+        "seen": "19e8f56e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/02-data/03-records/",
-        "seen": "4cdd77f2"
+        "seen": "b678bf87"
       }
     ]
   }
@@ -20,7 +20,7 @@
 
 **Source of truth:** the foundation's **Data Records** construct and the **Records** capability chapter. Read this as the restatement; the book governs.
 
-A record is one thing of one kind: a candidate, a supplier, an invoice. Every screen that lists or opens one wants the same few things, so Data gives every record type the same reads. A record is whatever a module or an organization says is one thing, stored in a table, a file or a bundle, and read the same way from each — it is not a table row.
+A record is one thing of one kind: a candidate, a supplier, an invoice. Every screen that lists or opens one wants the same few things, so Data gives every record type the same reads. A record is whatever a module or an organization says is one thing, stored in a table, a file or a bundle, and read the same way from each.
 
 ## One record, read four ways
 

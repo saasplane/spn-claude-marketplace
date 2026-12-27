@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/02-data/01-values.md",
-        "seen": "6fd8a71e"
+        "seen": "1f9cce6b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/02-data/01-values/",
-        "seen": "968ecd53"
+        "seen": "f7c09f7a"
       }
     ]
   }
@@ -28,7 +28,7 @@ A value is what one field of one record holds. A screen wants a price with its c
 
 The mapping lives in `support-ts`'s data-value utilities. A tenant keeps each value typed, with the server's copies, because only its service writes the database. A dataset keeps values raw and copies none, because people and the agent edit it, and a renamed label should change one definition and no record.
 
-Do not treat a value as a string with a type name beside it. A typed value is its own shape for each field type.
+A typed value is its own shape for each field type.
 
 ## The raw form of each field type
 
