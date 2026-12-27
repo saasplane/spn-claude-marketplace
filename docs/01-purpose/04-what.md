@@ -32,7 +32,7 @@ The repository divides by plugin, and each plugin has its constructs in the [con
 | --- | --- | --- |
 | `spn-devex` | The stage skills, the review panel and its lenses, the document checks and the orientation a window opens with | Every repository |
 | `spn-product` | The skills that research an industry, shape a product's pages, render its business documents and review the pages before Build | Every repository, beside `spn-devex` |
-| `spn-surface` | The design skill, the surface standards and the guard over the Figma connector's scripts | An `APPS` repository |
+| `spn-surface` | The design, language and review skills, the surface standards and the guard over the Figma connector's scripts | An `APPS` repository |
 | `spn-apps` | The apps skills and the write-time guards over naming and what proves a change | An `APPS` repository claiming `TS` |
 | `spn-infra` | The estate skills, the manifest and naming cards, and the guard over secrets and account identifiers | An `INFRA` repository |
 

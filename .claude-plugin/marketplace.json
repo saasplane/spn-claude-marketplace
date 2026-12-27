@@ -3,7 +3,7 @@
   "owner": {
     "name": "SaaS Plane"
   },
-  "description": "The SaaS Plane agent plugin marketplace \u2014 four plugins, one per domain and the set is closed. spn-devex installs in every repository; spn-surface carries what a person sees and touches, for the repositories that build a page; spn-apps acts on the nodes an apps repository declares; spn-infra acts on the estate. A stack or a cloud is a folder inside the plugin that owns its domain, never a plugin of its own.",
+  "description": "The SaaS Plane agent plugin marketplace \u2014 five plugins, one per domain and the set is closed. spn-devex installs in every repository; spn-product carries what a product is, written before any code; spn-surface carries what a person sees and touches, for the repositories that build a page; spn-apps acts on the nodes an apps repository declares; spn-infra acts on the estate. A stack or a cloud is a folder inside the plugin that owns its domain, never a plugin of its own.",
   "plugins": [
     {
       "name": "spn-devex",

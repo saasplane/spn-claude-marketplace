@@ -15,7 +15,7 @@ DRAFT. For authors and agents only; a site never draws this note. -->
 
 The public marketplace that delivers the instruments of the SaaS Plane agent. **The foundation states; this repository delivers.** Every rule here restates a chapter of the foundation book and adds none of its own — so what is genuinely this repository's is not the rules but the machinery: the code that reads them, the events it runs on, and the shape each instrument takes.
 
-Read the four [Purpose](docs/01-purpose/README.md) pages for the whole story, and [This repository](docs/01-purpose/README.md) for its scope.
+Read the four [Purpose](docs/01-purpose/README.md) pages for the whole story, and [What](docs/01-purpose/04-what.md) for its scope.
 
 ## Why
 
@@ -27,7 +27,7 @@ Read [Why](docs/01-purpose/01-why.md) for the problem, what having no channel wo
 
 Five plugins that carry the standards into a session as hooks, skills, references, lenses and agent briefs.
 
-- Five kinds of instrument: plugins, hooks, skills, references and agents.
+- Five kinds of instrument: hooks, skills, references, lenses and agent briefs.
 - It owns the instruments, how one is shaped, what it may refuse, and how the set reaches a workspace.
 - It refuses to author a rule: a rule true of every repository belongs in the foundation book.
 - It declares a world with no stack, so a tool run here must tolerate the absence of nodes.

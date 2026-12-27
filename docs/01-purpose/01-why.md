@@ -17,7 +17,7 @@ Why does SaaS Plane publish plugins? Its rules are written in the foundation boo
 
 ## Industry
 
-Teams that write standards meet the same gap everywhere; the organization's own reading of it is [Why SaaS Plane](https://foundation.saasplane.ai/purpose/why).
+The industry is software delivery with an AI agent in the editor: a team builds a product with an agent that follows what its runtime loaded when the window opened, and its engineering standards sit in documents and reviews outside that window. Teams that write standards meet the same gap everywhere. The organization's own reading of the industry is [Why SaaS Plane](https://foundation.saasplane.ai/purpose/why).
 
 ## Problem
 
