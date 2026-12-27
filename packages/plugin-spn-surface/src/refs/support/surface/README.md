@@ -35,8 +35,7 @@ The one way into this plugin's Surface refs. Find your job below, and read its r
 | Draw a mock without Figma | the `design` skill's mock step | 2 |
 | Build a screen | the page's design tree | 3 |
 | Review or verify a page | the page beside its tree | 4 |
-| Change the design library | the `design` skill's library step | 5 |
-| Your own units, library or theme | the section of the rule you extend | 6 |
+| Your own units, library or theme | the section of the rule you extend | 5 |
 
 ## 1. Design a page or a flow
 
@@ -75,19 +74,8 @@ Run the `design` skill to its tree, then its mock step, `skills/design/steps/moc
 
 Read the page beside its tree, in the same order: route 1's pattern, its spec at each screen class, its panels and its task states; then route 3's choice tables for each closed prop the page writes. A unit that does not do a thing yet is a gap of the unit, which route 3's `providers.md` lists, and never a finding on the page. Nothing here is a ref of its own: a review reads what the design and the build read.
 
-## 5. Change the design library
 
-Run the `library` skill, whose change step is `skills/library/steps/change-library.md`, through the Figma connector.
-
-| What it settles | Ref |
-| --- | --- |
-| the library's files, a unit's set, its Usage and Cases bands, and how the connector changes a library file | `delivery-library.md` |
-| what a stack's showcase must show, so the library and the code stay in step | `delivery-showcase.md` |
-| the seed, the ramps, the roles and the scale every look is drawn from | `architecture-core.md` |
-
-A unit's usage and its cases come from its choice table in route 3.
-
-## 6. Your own units, library or theme
+## 5. Your own units, library or theme
 
 A partner extends Surface by adding, and never by editing what it installed. Each extension has one section, in a ref another route carries.
 

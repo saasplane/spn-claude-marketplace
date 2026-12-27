@@ -24,7 +24,7 @@
     {
       "name": "spn-surface",
       "source": "./packages/plugin-spn-surface/src",
-      "description": "SaaS Plane surface domain \u2014 what a person sees and touches, stack-agnostic. One skill, design: it states a page, a flow or a mock as a tree of named blocks, and draws it in Figma where the window holds the connector. The surface standards (content, interaction, patterns, names), the architecture of the design system, its library and its delivery, and the app, site and flow patterns a page starts from, with the specs each pattern is drawn from. A hook that reads a script before the Figma connector runs it, refusing what the connector does not support and noting what the text cannot settle.",
+      "description": "SaaS Plane surface domain \u2014 what a person sees and touches, stack-agnostic. Its skills are design, language and review; design states a page, a flow or a mock as a tree of named blocks, and draws it in Figma where the window holds the connector. The surface standards (content, interaction, patterns, names), the architecture of the design system, its library and its delivery, and the app, site and flow patterns a page starts from, with the specs each pattern is drawn from. A hook that reads a script before the Figma connector runs it, refusing what the connector does not support and noting what the text cannot settle.",
       "author": {
         "name": "SaaS Plane"
       }

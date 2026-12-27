@@ -13,7 +13,7 @@ Then enable what your repository needs (or let `spnutils repo agent-sync` derive
 | Plugin | Serves | Enable in |
 | --- | --- | --- |
 | `spn-devex` | the stage skills including `plan`, the day-zero walk, the SPN engineer persona, the review panel and its lenses, contract and comment rules, the cross-repo protocol, the session orientation and its two split-plan gates | every repo |
-| `spn-surface` | the design skill, the Surface refs (standards, patterns, names, the design system's architecture, library and delivery) with the specs a page starts from, and the guard over the Figma connector's scripts | `APPS` repos |
+| `spn-surface` | the design, language and review skills, the Surface refs (standards, patterns, names, the design system's architecture, library and delivery) with the specs a page starts from, and the guard over the Figma connector's scripts | `APPS` repos |
 | `spn-apps` | the apps skills — new · implement · review · run · verify · release — their step files, and the write-time guards over enablement grammar, host assertions and what proves a change | `APPS` repos claiming `TS` |
 | `spn-infra` | the estate skills, manifest and naming references, the estate laws, the secrets/ARN deny hook | `INFRA` repos |
 

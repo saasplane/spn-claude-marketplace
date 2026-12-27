@@ -1,6 +1,6 @@
 ---
 name: language
-description: Read, start, write or change a SaaS Plane design language, the one folder of `spdl.json`, `types.json`, `samples.json`, `data/` and `assets/` that says how a repository's pages are built, look and move. Use when the user asks to make a design language for a platform, an app or a partner, to take a reference site into one, to fold a round of decisions into one, to resolve which language a node is designed in, to check or compare one, or to fill a language construct's figures. Also use it before any page is drawn, to find the language the page starts from. Not for drawing a page (the `design` skill), not for the Figma library (the `library` skill) and not for reviewing pages that exist (the `review` skill).
+description: Read, start, write or change a SaaS Plane design language, the one folder of `spdl.json` and `assets/` that says how a repository's pages are built, look and move. Use when the user asks to make a design language for a platform, an app or a partner, to take a reference site into one, to fold a round of decisions into one, to resolve which language a node is designed in, to check or compare one, or to fill a language construct's figures. Also use it before any page is drawn, to find the language the page starts from. Not for drawing a page (the `design` skill), not for changing the design system's Figma library, which this plugin does not do, and not for reviewing pages that exist (the `review` skill).
 ---
 <!-- spn:plugin
 {
@@ -9,15 +9,15 @@ description: Read, start, write or change a SaaS Plane design language, the one 
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-        "seen": "9fcbeb4a"
+        "seen": "315249c6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "4a808267"
+        "seen": "529eeb47"
       }
     ]
   }
@@ -45,6 +45,13 @@ Read the typed spec, never a guess of its shape (the contract's `SPSurfaceLangua
 - `spn-surface language diff <old.json> <new.json>` refuses a change that removes or renames a kind, case, role or field.
 - `spn-surface language write <app>` fills a language construct's figures from its own `language` block.
 - `spn-surface catalogue show <CATEGORY> [<PART>] [<KIND>]` reads the catalogue's kinds a language picks from.
+
+## What the skill writes
+
+- **Never invent a unit or a prop.** A sample draws only units the design system builds with the props `spn-surface unit show` prints; the checker prints no `unknown`.
+- **A sample is drawn full.** A section or a widget the language holds no words for stands as planned and says why, and every other page is still written (a language with no quotes draws its testimonials as planned).
+- **A language's own page is written by this skill, never by hand.** Each choice of the language and of the languages it extends is written as Markdown blocks in the body of its LANGUAGE page, the page's `body.md` in the Surface site's dataset, every choice marked Own, Inherited (from which language) or None; the page is rewritten by the skill whenever the language changes.
+- **A language's records are a dataset's**, in the dataset folder form: `dataset.json`, `definitions.json`, `records/<type>/<id>.json`, `assets.json` and `assets/`. `language check` reads that form.
 
 ## The order
 
