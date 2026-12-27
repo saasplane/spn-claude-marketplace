@@ -9,11 +9,11 @@ description: Author an estate node - locate it, write the choices a person actua
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "a86aba57"
+        "seen": "182455b8"
       }
     ]
   }
@@ -41,6 +41,7 @@ Find the node root by `spinfrapkg.json` and read the type from `src/spestate.jso
 - **Every local port sits inside the hundred the platform declares in `providers.local.ports: { first, last }`, in the part of it that holds its kind of listener** (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement) — engines `+00`–`14`, modules `+15`–`29`, services `+30`–`39`, health listeners `+40`–`49`, web apps `+50`–`69`, spaces `+70`–`99`. Module and space ports derive, so type one only as an override. `infra validate` refuses a port outside the range or in the wrong part of it.
 - A module row's `source` is a locator: a path while iterating (`version: null`), a scoped package + semver once published. Keep `hosting` `null` unless there is a real pin to make.
 - **The `apps[]` rows are the cloud grant list** — deploy requires claim (`spkind.config.code`) ∧ grant (`kindCode`). Granting an app is a declaration change here, never anything in the app's own repo.
+- **A renamed or removed name or field is removed in the same change** (`RULE.DEVEX.FUNCTION.129` · MUST · skill:spn-devex/build): no `@deprecated` alias and no alias kept for a major version, and stored data is reset, not migrated.
 - `setup` is free text and **nothing derives from it** — never encode posture in a name; posture is `workload`.
 
 The declaration change rides a pull request — **PRs plan, merges apply** (see `refs/support/infra/laws.md`, plan-is-the-review). Before asking anyone to look at it, run the `verify` skill, then present it with the `review` skill's one-line-per-choice form.

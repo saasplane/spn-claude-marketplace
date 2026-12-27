@@ -9,11 +9,11 @@ description: Run the estate's gates - spnutils infra validate for the build, spn
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-        "seen": "467e16ab"
+        "seen": "9bb19001"
       }
     ]
   }
@@ -37,6 +37,8 @@ A node's behaviour rows open `PLANNED`. Proving one is not a separate errand fro
 3. **`spnutils infra test <run>`** runs the node's build, then its cases, then its `*.tftest.hcl` files under `tofu test`, and writes `tests/.output/<tier>/runs/<run>.json` per tier — one file per run under the name you give, never a document a person edits by hand. The name is required; a reused name replaces that one file, and each tier keeps its 20 newest.
 4. **The agent stamps the rows the run proved**, with the same writer and the same rules as an application's: `spn-devex behaviours stamp write <run> .` reads only that run, writes `Updated at` as `<time> · <run>`, speaks only for the tiers it ran, and never overwrites a row marked `MANUAL`.
 5. **`spnutils infra release`** runs its tests as a run named `release-<version>`, such as `release-0.4.1`, and refuses a node whose kind owes a tier with no case, or any case that fails. There is no flag that skips the harness.
+
+A case that needs sample records reads a dataset's samples through the seam and keeps no fixture of its own, and state on the machine is changed only by commands, never by editing files.
 
 ## validate — the build, before any tier
 
