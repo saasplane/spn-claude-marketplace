@@ -118,6 +118,12 @@ console.log("\n=== a review panel's stop writes one PANEL row (RULE.DEVEX.WORKSP
   check("[MKT.HOOKS.439] the workstream, arc and part are the ones the prompt names, and work is read from the part", a.rows[0]?.workstream === 31 && a.rows[0]?.arc === 1
     && a.rows[0]?.part === "release-spn-foundation-1" && a.rows[0]?.work === "RELEASE", JSON.stringify(a.rows[0]));
   check("[MKT.HOOKS.439] the hook says nothing to the child", a.out === "");
+  // A PANEL'S VERDICT IS ON THE LOOP STREAM (discuss): the lens and the verdict word, never what the panel said.
+  const loopOf = (root) => { const log = join(root, ".spndevex", ".debug", "telemetry", "loop.jsonl"); return existsSync(log) ? readFileSync(log, "utf8").trim().split("\n").filter(Boolean).map((line) => JSON.parse(line)) : []; };
+  const verdicts = loopOf(a.root).filter((line) => line.event === "panel-verdict");
+  check("[MKT.HOOKS.612] [RULE.DEVEX.AGENT.214] a panel's stop writes one panel-verdict line: the lens, the verdict word, and the window",
+    verdicts.length === 1 && verdicts[0].step === "discuss" && verdicts[0].kind === "ARCHITECT" && verdicts[0].outcome === "PASS_WITH_ADVICE" && verdicts[0].window === "sp", JSON.stringify(verdicts));
+  check("[MKT.HOOKS.612] and the line holds none of what the panel said", !JSON.stringify(verdicts).includes("Rename the helper"), JSON.stringify(verdicts));
 
   const b = setup("panel-payload", { via: "payload", type: "other:spn-panel", prompt: "Read 031/N001 as the INFRA lens.", reply: "**BLOCKED** — the file moves." });
   check("[MKT.HOOKS.439] the payload's agent_type is read first, and a type that ends in spn-panel is the panel; a bare 031/N001 names the workstream folder",

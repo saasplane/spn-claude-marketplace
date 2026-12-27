@@ -6,7 +6,7 @@ import { BASE, bindOpen, wroteArcs, workspace } from "../../../helpers/fixture.m
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { CARD as DATA_CARD, PREVIEW, cli, dataWorkspace, put } from "../../../helpers/workstream-fixture.mjs";
-import { bindNamed, noteWelcome, recordWrites, windowSet } from "../../../../src/scripts/lib/window.ts";
+import { bindNamed, commandWordsOf, noteAct, noteCommandRun, noteCommit, noteWelcome, recordWrites, windowSet } from "../../../../src/scripts/lib/window.ts";
 import { basename, resolve, join } from "node:path";
 import { WORKSTREAMS } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { linesFor } from "../../../../../plugin-support-lib/src/lib/page-styles.ts";
@@ -2439,6 +2439,39 @@ console.log("\n=== stop — a batch message of a desk review skips proposal-reco
   const batch = say("desk-b", table);
   check("[MKT.HOOKS.622] [RULE.DEVEX.AGENT.238] while one is open the same reply is not sent back for a record", !/\[proposal-record\]/.test(batch), batch.slice(0, 300));
   check("[MKT.HOOKS.622] and reply-shape still reads the reply: working detail is sent back", /\[reply-shape\]/.test(say("desk-b", withDetail)), say("desk-b", withDetail).slice(0, 300));
+}
+
+console.log("\n=== stop — close-format, decided-anchor, template-review, changed-command and handover-live reach the turn through the Stop hook (RULE.DEVEX.AGENT.170, .100, .239, .240, .218)");
+{
+  const none = { parity: false, why: "a check the Python never held" };
+  const was = process.env.SPN_REVIEW_GATES;
+  // The review gates read the window's ledger, which a partner's workspace turns on by choice; the builders' own workspace has them on.
+  process.env.SPN_REVIEW_GATES = "on";
+  try {
+    one("[MKT.HOOKS.630] [RULE.DEVEX.AGENT.170] close-format reaches the turn: a reply that retires the window with no closing title",
+      build("stop-close-format"), "warns", { says: "[close-format]", reply: "Everything is in place. You can retire this window now.", ...none });
+    one("[MKT.HOOKS.630] a reply that retires the window under a closing moment's title is not sent back for its shape",
+      build("stop-close-format-ok"), "silent", { reply: "## 🛬 This window's handover is done\n\nYou can retire this window now. Thank you 👍", ...none });
+
+    one("[MKT.HOOKS.631] [RULE.DEVEX.AGENT.100] decided-anchor reaches the turn: a reply that says the developer decided something and cites nothing",
+      build("stop-decided-anchor"), "warns", { says: "[decided-without-anchor]", reply: "The developer decided the layout last week, so I built it.", ...none });
+    one("[MKT.HOOKS.631] the same reply with the card it rests on is not sent back",
+      build("stop-decided-anchor-ok"), "silent", { reply: "The developer decided the layout on Q12, so I built it.", ...none });
+
+    one("[MKT.HOOKS.632] [RULE.DEVEX.AGENT.239] template-review reaches the turn: a page called ready when none was reviewed against its template",
+      build("stop-template-review"), "warns", { says: "[template-review]", reply: "The showcase page is ready for your review.", session: "t-tr-1", ...none });
+
+    const CHANGE = "git " + "commit -m x -- packages/plugin-spn-devex/src/scripts/commands/workstream/review.ts";
+    one("[MKT.HOOKS.633] [RULE.DEVEX.AGENT.240] changed-command reaches the turn: work called done after a command file changed and the command never ran",
+      build("stop-changed-command"), "warns", { says: "[changed-command]", reply: "That is all done.", session: "t-cc-1", edit: (root) => noteCommit(root, "t-cc-1", CHANGE), ...none });
+    one("[MKT.HOOKS.633] the same work is not sent back once the window ran the command after the change",
+      build("stop-changed-command-ran"), "silent", { reply: "That is all done.", session: "t-cc-2",
+        edit: (root) => { noteCommit(root, "t-cc-2", CHANGE); noteCommandRun(root, "t-cc-2", commandWordsOf("spn-devex workstream review show 042") ?? ""); }, ...none });
+
+    const HANDOVER_NONE = "## ✈️ Handing over N011 (Agent improvements)\n\n```text\nlive now: none\nopen: none\n```\n\nThe next window picks up at the page. Thank you 👍 Please retire this window.";
+    one("[MKT.HOOKS.634] [RULE.DEVEX.AGENT.218] handover-live reaches the turn: a handover that says nothing is live while the ledger holds a serve started",
+      build("stop-handover-live"), "warns", { says: "started and not stopped", reply: HANDOVER_NONE, session: "t-hl-1", edit: (root) => noteAct(root, "t-hl-1", "serve-start", "web-surface-ts", "http://localhost:9448"), ...none });
+  } finally { if (was === undefined) delete process.env.SPN_REVIEW_GATES; else process.env.SPN_REVIEW_GATES = was; }
 }
 
 console.log(failed ?`\n  ${failed} FAILED` : `\n  all ${n} passed`);

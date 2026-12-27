@@ -636,6 +636,42 @@ console.log("\n=== pretooluse — a Skill call carries its skill's value and nev
   bare("[MKT.SCRIPTS.325] a skill the copy does not hold is null", r3.length > 0 && r3.every((r) => r.skill === null), JSON.stringify(r3));
 }
 
+console.log("\n=== pretooluse — the refusals of signature, shell-refusals, helper-template, dataset-cap and decided-anchor reach the turn (RULE.DEVEX.WORKSPACE.756, .758, .554, .733, RULE.DEVEX.AGENT.100)");
+{
+  const C = "git " + "commit";
+  const none = { parity: false, why: "a check the Python never held" };
+  // A commit that names its path passes the commit-by-path refusal, so only the signature check can stop this one.
+  one("[MKT.HOOKS.601] [RULE.DEVEX.WORKSPACE.756] signature's refusal survives the chain: a commit message with no trailer",
+    { tool_name: "Bash", tool_input: { command: `${C} -m "feat: a" -- a.ts` } }, "deny", { says: "Co-Authored-By", ...none });
+  one("[MKT.HOOKS.601] [RULE.DEVEX.WORKSPACE.756] a commit message that ends with the trailer is let through, with only the commit work note",
+    { tool_name: "Bash", tool_input: { command: `${C} -m "feat: a\n\n${TRAILER}" -- a.ts` } }, "note", { says: "commit-pr", ...none });
+  one("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] signature's refusal survives the chain: a pull request with no repository",
+    { tool_name: "Bash", tool_input: { command: `gh pr create --head feat/y --title t --body "x\n\n${PR_LINE}"` } }, "deny", { says: "-R", ...none });
+
+  one("[MKT.HOOKS.620] [RULE.DEVEX.WORKSPACE.758] shell-refusals' refusal survives the chain: an in-place sed",
+    { tool_name: "Bash", tool_input: { command: "sed " + "-i s/a/b/ src/a.ts" } }, "deny", { says: "editor tools", ...none });
+  one("[MKT.HOOKS.620] [RULE.DEVEX.WORKSPACE.318] shell-refusals' refusal survives the chain: a script that holds a push, written with Write",
+    { tool_name: "Write", tool_input: { file_path: join(PROBE_REPO, "scripts", "ship.sh"), content: "#!/bin/sh\ngit " + "push origin x\n" } }, "deny", { says: "inside a script", ...none });
+
+  const ORDERS = join(workstreamsDir(WORKSPACE, "open"), "041-probe", "notes", "N001", "orders");
+  one("[MKT.HOOKS.621] [RULE.DEVEX.WORKSPACE.554] helper-template's refusal survives the chain: an order's brief that names no template",
+    { tool_name: "Write", tool_input: { file_path: join(ORDERS, "part.md"), content: "# Brief\n\nWrite the page.\n" } }, "deny", { says: "names no template", ...none });
+  one("[MKT.HOOKS.621] [RULE.DEVEX.WORKSPACE.554] a brief that names its template passes the chain",
+    { tool_name: "Write", tool_input: { file_path: join(ORDERS, "part.md"), content: "# Brief\n\ntemplate: order-template.md\n" } }, "silent", none);
+
+  const SITE_PAGE = join(WORKSPACE, "data", "sites", "x", "records", "site-page", "p", "body.md");
+  one("[MKT.HOOKS.622] [RULE.DEVEX.WORKSPACE.733] dataset-cap's refusal survives the chain: a site page that maps a dataset with no cap",
+    { tool_name: "Write", tool_input: { file_path: SITE_PAGE, content: "## Orders\n\n::dataset{source=orders}\n" } }, "deny", { says: "no cap", ...none });
+  one("[MKT.HOOKS.622] [RULE.DEVEX.WORKSPACE.733] the same section with a limit is let through, with only the file-kind note",
+    { tool_name: "Write", tool_input: { file_path: SITE_PAGE, content: "## Orders\n\n::dataset{source=orders limit=12}\n" } }, "note", { says: "File kind: site-page", ...none });
+
+  const DECIDED = "The structure was decided with the developer and is final.";
+  one("[MKT.HOOKS.623] [RULE.DEVEX.AGENT.100] decided-anchor's refusal survives the chain: a helper launch whose prompt cites no decision",
+    { tool_name: "Agent", tool_input: { subagent_type: "general-purpose", prompt: DECIDED } }, "deny", { says: "decided with the developer", ...none });
+  one("[MKT.HOOKS.623] [RULE.DEVEX.AGENT.100] decided-anchor's refusal survives the chain: an order's brief written with the same claim",
+    { tool_name: "Write", tool_input: { file_path: join(ORDERS, "part.md"), content: `# Brief\n\ntemplate: order-template.md\n\n${DECIDED}\n` } }, "deny", { says: "decided with the developer", ...none });
+}
+
 console.log("\n=== pretooluse — the chain's cost per call");
 // ---------------------------------------------------------------- the root and the send-back line (036 N015 E23, E24)
 {
