@@ -51467,7 +51467,13 @@
       "chapter": "04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
       "heading": "The parts",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/language/steps/design-language.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.716",
