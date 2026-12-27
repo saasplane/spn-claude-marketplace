@@ -72,6 +72,43 @@ function datasetFindings(line: number, rest: string, next: string | undefined): 
   return out;
 }
 
+/** A view word the grammar dropped, and the view that says it now. */
+const DROPPED_VIEWS: Record<string, string> = { contract: "model", tables: "model", env: "keys", provider: "seam" };
+/** A key the grammar dropped: a fence names its view and its source file. */
+const DROPPED_KEYS = ["schema", "symbol", "package"] as const;
+
+/** Whether a code body declares a name: an interface, a type, an enum, a class or a constant, or a table. */
+const declares = (body: string, name: string): boolean =>
+  new RegExp(`\\b(?:interface|type|enum|class|const|function)\\s+${name}\\b|\\bCREATE\\s+TABLE\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?["\`]?${name}\\b`, "i").test(body);
+
+/**
+ * The findings a code fence's words earn beyond the view itself (RULE.DEVEX.WORKSPACE.638): a `root=` the body does not declare, a model
+ * that declares nothing, an `opens=` that is not `code`, a `tab=` with no `group=`, a key the grammar dropped, and a view put on the
+ * wrong kind of declaration. `symbol=` and `package=` are retired by the book: a fence names its view and its source file.
+ */
+function fenceWordFindings(where: string, info: string, tag: string, views: string[], body: string, closed: boolean): Finding[] {
+  const out: Finding[] = [];
+  const word = (name: string): string | undefined => new RegExp(`(?:^|\\s)${name}=("[^"]*"|\\S*)`).exec(info)?.[1]?.replace(/^"|"$/g, "");
+  for (const key of DROPPED_KEYS) if (word(key) !== undefined)
+    out.push(["RULE", `${where}: \`${key}=\` is no word of a code fence any more — a fence names its view and its source file with \`file=\` (RULE.DEVEX.WORKSPACE.638)`]);
+  const opens = word("opens");
+  if (opens !== undefined && opens !== "code") out.push(["RULE", `${where}: \`opens=${opens}\` — the only value is \`opens=code\`, the face the fence shows first (RULE.DEVEX.WORKSPACE.638)`]);
+  if (word("tab") !== undefined && word("group") === undefined) out.push(["RULE", `${where}: \`tab=\` names a tab of a group, and this fence has no \`group=\` (RULE.DEVEX.WORKSPACE.638)`]);
+  if (views.length !== 1 || !closed || /^\s*$/.test(body)) return out;
+  const view = views[0];
+  const root = word("root");
+  if (root !== undefined && !declares(body, root)) out.push(["RULE", `${where}: \`root=${root}\` names a declaration the body does not hold — write the declaration from \`file=\`, or the name it has (RULE.DEVEX.WORKSPACE.638)`]);
+  if (view === "model" && (tag === "ts" || tag === "sql") && !/\b(?:interface|type|enum|class)\s+\w+|\bCREATE\s+TABLE\b/i.test(body))
+    out.push(["RULE", `${where}: a \`view=model\` fence declares no state, command, event, enum or table in its body (RULE.DEVEX.WORKSPACE.638)`]);
+  const interfaces = [...body.matchAll(/\binterface\s+(\w+)/g)].map((found) => found[1]);
+  if (view === "seam" && (interfaces.some((name) => name.endsWith("Service")) || /@gate\b/.test(body)))
+    out.push(["RULE", `${where}: a contract service is \`view=service\`; a seam is a Support provider, \`I<X>Provider\` (RULE.DEVEX.WORKSPACE.638)`]);
+  if (view === "service" && interfaces.some((name) => name.endsWith("Provider")))
+    out.push(["RULE", `${where}: a Support provider is \`view=seam\`; a contract service is \`I<Mod><Entity>Service\` (RULE.DEVEX.WORKSPACE.638)`]);
+  if (view === "model" && root !== undefined && root.endsWith("Service")) out.push(["RULE", `${where}: \`root=${root}\` is a service — write \`view=service\` (RULE.DEVEX.WORKSPACE.638)`]);
+  return out;
+}
+
 const FENCE_OPEN = /^(\s*)(`{3,}|~{3,})\s*(.*)$/;
 const COLONS = /^(:{2,})\s*(.*)$/;
 
@@ -107,9 +144,10 @@ export function spellingFindings(text: string, strict = true): Finding[] {
         const views = [...info.matchAll(/(?:^|\s)view=([\w-]*)/g)].map((found) => found[1]);
         if (views.length > 1) out.push(["RULE", `${where}: a code fence takes one view, and this names ${views.length} (${views.join(", ")}) — a fence never mixes views (RULE.DEVEX.WORKSPACE.638)`]);
         else if (views.length === 1 && !(FENCE_VIEWS as readonly string[]).includes(views[0]))
-          out.push(["RULE", `${where}: \`view=${views[0]}\` is no view of a code fence — the views are ${FENCE_VIEWS.join(", ")} (RULE.DEVEX.WORKSPACE.638)`]);
+          out.push(["RULE", `${where}: \`view=${views[0]}\` is no view of a code fence — the views are ${FENCE_VIEWS.join(", ")}${DROPPED_VIEWS[views[0]] ? `; write \`view=${DROPPED_VIEWS[views[0]]}\`` : ""} (RULE.DEVEX.WORKSPACE.638)`]);
         if (views.length === 1 && closed && /^\s*$/.test(body.join("")))
           out.push(["RULE", `${where}: a code fence with a view holds its code in its body, and this body is empty — write the code from \`file=\` into it (RULE.DEVEX.WORKSPACE.638)`]);
+        out.push(...fenceWordFindings(where, info, tag, views, body.join("\n"), closed));
         if (tag === "dg") {
           let kind: unknown;
           try { kind = (JSON.parse(body.join("\n")) as { kind?: unknown }).kind; }

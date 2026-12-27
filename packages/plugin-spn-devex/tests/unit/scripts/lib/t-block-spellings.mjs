@@ -95,6 +95,21 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.638 — a code fence holds its code, and
   ok("[RULE.DEVEX.WORKSPACE.638] red: a fence that mixes views is a RULE finding", mixed.length === 1 && /never mixes views/.test(mixed[0]), mixed.join(" | "));
   const empty = say("```ts view=model file=a/b.ts\n```");
   ok("[RULE.DEVEX.WORKSPACE.638] red: a view over an empty body is a RULE finding", empty.length === 1 && /body is empty/.test(empty[0]), empty.join(" | "));
+  const fenceOf = (info, text, tag = "ts") => say(`\`\`\`${tag} ${info}\n${text}\n\`\`\``);
+  ok("[RULE.DEVEX.WORKSPACE.638] green: a root the body declares, and `opens=code`, `group=` with `tab=` are silent", fenceOf("view=model root=AtelierOrder opens=code group=g tab=Model file=a/b.ts", body).length === 0);
+  const undeclared = fenceOf("view=model root=Missing file=a/b.ts", body);
+  ok("[RULE.DEVEX.WORKSPACE.638] red: an undeclared root stops, naming the name", undeclared.length === 1 && /root=Missing/.test(undeclared[0]) && /^RULE /.test(undeclared[0]), undeclared.join(" | "));
+  const noModel = fenceOf("view=model file=a/b.ts", "const answer = 42;");
+  ok("[RULE.DEVEX.WORKSPACE.638] red: a model that declares no state, command, event, enum or table stops", noModel.length === 1 && /declares no state/.test(noModel[0]), noModel.join(" | "));
+  ok("[RULE.DEVEX.WORKSPACE.638] green: a sql model with a table is silent", fenceOf("view=model file=a/b.sql", "CREATE TABLE orders (id TEXT PRIMARY KEY);", "sql").length === 0);
+  ok("[RULE.DEVEX.WORKSPACE.638] red: `opens=` other than code, and a `tab=` with no `group=`, stop", /opens=map/.test(fenceOf("view=model opens=map file=a/b.ts", body).join()) && /no `group=`/.test(fenceOf("view=model tab=Model file=a/b.ts", body).join()));
+  const dropped = ["contract", "provider", "tables", "env"].map((word) => fenceOf(`view=${word}`, body).join());
+  ok("[RULE.DEVEX.WORKSPACE.638] red: the dropped view words are refused, each naming the view to write", /view=model/.test(dropped[0]) && /view=seam/.test(dropped[1]) && /view=model/.test(dropped[2]) && /view=keys/.test(dropped[3]), dropped.join(" | "));
+  ok("[RULE.DEVEX.WORKSPACE.638] red: `schema=`, `symbol=` and `package=` are refused as dropped words", ["schema", "symbol", "package"].every((key) => /no word of a code fence/.test(fenceOf(`view=model ${key}=x file=a/b.ts`, body).join())));
+  ok("[RULE.DEVEX.WORKSPACE.638] red: a seam over a service, a service over a provider, and a model rooted in a service each name the right view",
+    /view=service/.test(fenceOf("view=seam", "export interface IOrderService { a(): void }").join()) && /view=seam/.test(fenceOf("view=service", "export interface IFileProvider { a(): void }").join())
+    && /view=service/.test(fenceOf("view=model root=IOrderService", "export interface IOrderService { a(): void }").join()));
+  ok("[RULE.DEVEX.WORKSPACE.638] green: a seam over a provider and a service over a service are silent", fenceOf("view=seam", "export interface IFileProvider { a(): void }").length === 0 && fenceOf("view=service", "export interface IOrderService { a(): void }").length === 0);
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — block spellings` : `\n  all ${total} passed — block spellings`);
