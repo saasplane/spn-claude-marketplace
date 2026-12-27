@@ -3344,7 +3344,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "A declared fact is read, never inferred",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.237",
@@ -3357,7 +3363,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "A declared fact is read, never inferred",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.238",
@@ -3370,7 +3382,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "A desk review",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.239",
@@ -3383,7 +3401,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
       "heading": "Prove properly: a review and a proof on record before ready",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.240",
@@ -3396,7 +3420,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
       "heading": "Prove properly: a review and a proof on record before ready",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.241",
@@ -3409,7 +3439,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
       "heading": "The gates attach to a workstream's records",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.242",
@@ -3422,7 +3458,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
       "heading": "The gates attach to a workstream's records",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.243",
@@ -3435,7 +3477,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "In a workstream of the new shape, every direction is recorded as a decision",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.007",
@@ -5059,7 +5107,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/03-build.md",
       "heading": "A renamed or removed thing is removed",
       "decision": "DEC.DEVEX.FUNCTION.129",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.001",
@@ -15702,11 +15756,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "Anything the developer has not reviewed: preview, confirm, record, then code"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/ideate/SKILL.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -16441,7 +16490,7 @@
       "restated": [
         {
           "plugin": "spn-devex",
-          "path": "skills/build/SKILL.md",
+          "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -19669,6 +19718,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "A workstream works on one branch per repository"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -19683,7 +19737,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Documents first, and the order they are written in",
       "decision": "DEC.DEVEX.WORKSPACE.755",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.756",
@@ -19696,7 +19756,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Commits, pull requests and helpers follow one set of rules",
       "decision": "DEC.DEVEX.WORKSPACE.756",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.757",
@@ -19709,7 +19775,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Commits, pull requests and helpers follow one set of rules",
       "decision": "DEC.DEVEX.WORKSPACE.757",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.758",
@@ -19722,7 +19794,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Commits, pull requests and helpers follow one set of rules",
       "decision": "DEC.DEVEX.WORKSPACE.758",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.759",
@@ -19735,7 +19813,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Commits, pull requests and helpers follow one set of rules",
       "decision": "DEC.DEVEX.WORKSPACE.759",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.760",
@@ -19748,7 +19832,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "An order is one delegated execution, and every order follows the same rules",
       "decision": "DEC.DEVEX.WORKSPACE.760",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.761",
@@ -19761,7 +19851,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "An order is one delegated execution, and every order follows the same rules",
       "decision": "DEC.DEVEX.WORKSPACE.761",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.762",
@@ -19774,7 +19870,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "An instruction is recorded before it is executed",
       "decision": "DEC.DEVEX.WORKSPACE.762",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.763",
@@ -19787,7 +19889,13 @@
       "chapter": "02-constructs/01-devex/05-workspace/04-docs.md",
       "heading": "One writer for each folder",
       "decision": "DEC.DEVEX.WORKSPACE.763",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.764",
@@ -19800,7 +19908,13 @@
       "chapter": "02-constructs/01-devex/05-workspace/04-docs.md",
       "heading": "One writer for each folder",
       "decision": "DEC.DEVEX.WORKSPACE.764",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.765",
@@ -19813,7 +19927,13 @@
       "chapter": "02-constructs/01-devex/05-workspace/04-docs.md",
       "heading": "One writer for each folder",
       "decision": "DEC.DEVEX.WORKSPACE.765",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.766",
@@ -19826,7 +19946,13 @@
       "chapter": "02-constructs/01-devex/05-workspace/04-docs.md",
       "heading": "One writer for each folder",
       "decision": "DEC.DEVEX.WORKSPACE.766",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.767",
@@ -19850,7 +19976,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "A site's content inside an app",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.769",
@@ -19863,7 +19995,13 @@
       "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
       "heading": "The Work on a dashboard and a goal",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.770",
@@ -19876,7 +20014,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface site — one site for each design language",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.771",
@@ -19889,7 +20033,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface site — one site for each design language",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.772",
@@ -19902,7 +20052,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface site — one site for each design language",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
@@ -29851,7 +30007,13 @@
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
       "heading": "A folder of records is read by its list of files",
       "decision": "DEC.SUPPORT.APPS.354",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.355",
@@ -29864,7 +30026,13 @@
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
       "heading": "A dataset speaks in an end user's words",
       "decision": "DEC.SUPPORT.APPS.355",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.356",
@@ -29877,7 +30045,13 @@
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
       "heading": "A dataset is sized by the scenarios it plays",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.357",
@@ -51794,7 +51968,13 @@
       "chapter": "04-capabilities/02-support/03-surface/03-packages/01-base/01-common/09-components-display.md",
       "heading": "DSItem",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.718",
@@ -51807,7 +51987,13 @@
       "chapter": "02-constructs/02-support/03-surface/02-architecture/02-components.md",
       "heading": "How a web module declares its units",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/steps/mock.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     }
   ]
 }

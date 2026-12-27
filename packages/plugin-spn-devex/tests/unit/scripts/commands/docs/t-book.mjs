@@ -67,5 +67,27 @@ console.log("=== docs book check");
     code === 0 && !existsSync(join(root, "tests")));
 }
 
+{
+  const root = book({
+    "docs/01-a.md": `${CLEAN}\nSee [b](02-b.md), [its heading](02-b.md#the-part), [here](#a-chapter), [out](https://example.com/x#y), [blank]({{link}}) and \`[code](nowhere.md)\`.\n\n\`\`\`md\n[fenced](nowhere.md)\n\`\`\`\n`,
+    "docs/02-b.md": `${CLEAN}\n## The part\n\n## The part\n`,
+  });
+  const { out, code } = check(root);
+  ok("[MKT.SCRIPTS.752] a relative link to a file and a heading that exist, a link out and a link in code are not faults",
+    code === 0 && out.includes("clean — 3 chapters read"), out);
+}
+
+{
+  const root = book({
+    "docs/01-a.md": `${CLEAN}\nSee [gone](missing.md), [no heading](02-b.md#nothing), [no heading here](#nothing-here) and [second](02-b.md#the-part-1).\n`,
+    "docs/02-b.md": `${CLEAN}\n## The part\n\n## The part\n`,
+  });
+  const { out, code } = check(root, "--run", "book-3");
+  ok("[MKT.SCRIPTS.753] a link to no file, and a link to a heading the target does not hold, are each a fault with the line, and the command exits 1",
+    code === 1 && out.includes("docs/01-a.md:5: the link `missing.md` points at no file") && out.includes("`02-b.md#nothing` names a heading")
+      && out.includes("`#nothing-here` names a heading that this chapter") && !out.includes("`02-b.md#the-part-1`") && out.includes("3 fault(s)"), out);
+  ok("[MKT.SCRIPTS.753] and no run is recorded for a book with a broken link", !existsSync(runFile(root, "book-3")), out);
+}
+
 console.log(failed ? `\n  ${failed} of ${total} FAILED — docs book` : `\n  all ${total} passed — docs book`);
 process.exit(failed ? 1 : 0);
