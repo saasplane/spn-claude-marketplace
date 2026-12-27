@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/04-apps/03-module.md",
-        "seen": "bb04cab7"
+        "seen": "79f97057"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/",
-        "seen": "43f2a9b4"
+        "seen": "be8dc63d"
       }
     ]
   }
@@ -292,6 +292,8 @@ A web module carries the same three layers, but expect most modules to never ear
 **A web prop is typed by a contract state, command or result as it is, or as a union narrowed with `in`, and never by `Partial`, `Pick`, `Omit` or an intersection of it** (`RULE.SUPPORT.APPS.243` · MUST · skill:spn-apps/implement). The prop then keeps the shape the contract promises.
 
 **A module's shared list and record page take the app's own additions: columns on a list, sections on a record page** (`RULE.SUPPORT.APPS.265` · MUST · skill:spn-apps/implement). The module draws an addition after its own fields and never drops one of its own, and it never learns which module an addition comes from: the app passes it in as props. A stored extra field stays a custom field of the platform's extensible-records module.
+
+A web module also declares the units it offers a Surface site, by layer, in `<MOD>_WEB_UNITS`; the Surface chapter on how a web module declares its units says how (`RULE.SUPPORT.SURFACE.718`).
 
 ### A page, its key and its address
 

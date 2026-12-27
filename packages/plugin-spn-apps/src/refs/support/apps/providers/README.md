@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/04-apps/10-providers.md",
-        "seen": "f5cbd0a8"
+        "seen": "24f06877"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/",
-        "seen": "3e474bbf"
+        "seen": "39a23a75"
       }
     ]
   }
@@ -28,7 +28,7 @@
 
 ## A stack is claimed, never detected
 
-**The thing to unlearn is that a repository's language is something a tool works out by looking at the files.** Here it is a **claim** the repository states about itself, and the organization's own declaration is what **grants** it.
+**A repository's language is not something a tool works out by looking at the files.** It is a **claim** the repository states about itself, and the organization's own declaration is what **grants** it.
 
 | | Where it lives | What it says |
 | --- | --- | --- |
@@ -49,7 +49,9 @@
 
 **A stack names the units of a web module in its own form.** In TypeScript every unit of a web module ends in the word for where it is placed or what it is, and only a plain component needs none (`RULE.SUPPORT.APPS.202` · MUST · skill:spn-apps/implement), amended by (`RULE.SUPPORT.SURFACE.229` · MUST · skill:spn-surface/design). A module's route keys as one enum and its routes as one constant are proposed (`RULE.SUPPORT.APPS.203` · MUST · skill:spn-apps/implement). A unit with many props groups them in named interfaces built from the owner's props with `Omit` or `Pick` (`RULE.SUPPORT.APPS.213` · MUST · skill:spn-apps/implement), and a props shape shared by many units that is a unit of its own is held as one attribute and named with no `Props` (`RULE.SUPPORT.APPS.215` · MUST · skill:spn-apps/implement). Its units of a web module also follow the naming of states, enums and design-system blocks (`RULE.SUPPORT.APPS.205` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.206` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.207` · MUST · skill:spn-apps/implement). [`ts/02-naming.md`](ts/02-naming.md) states both, and [`ts/08-web.md`](ts/08-web.md) names a route, an overlay with an address and the provider a partner mounts.
 
-**A stack declares which runtimes it realizes**, and answers *out of coverage* for a kind it does not have — rather than quietly skipping it. A platform composes one server-covering stack with one web-covering stack, and the contract chain artifacts are the only coupling between them. **No stack may answer *what kinds exist* differently from any other.**
+**A stack also decides two more things in its own form.** In TypeScript a field's name says whether it holds a person's data, by a closed set of forms one matcher tests (`RULE.SUPPORT.APPS.225` · MUST), and code never branches on an environment's name: a difference by environment is a config value named for its meaning (`RULE.SUPPORT.APPS.226` · MUST).
+
+**A stack declares which runtimes it realizes**, and answers *out of coverage* for a kind it does not have — rather than quietly skipping it. A platform composes one server-covering stack with one web-covering stack, and the contract chain artifacts are the only coupling between them. The stacks today are `TS` (the server runtime, the browser runtime and code that runs in both) and `PY` (the server runtime only, planned and not started); a Python partner runs two repositories, web on TypeScript and server on Python. **No stack may answer *what kinds exist* differently from any other.**
 
 ## What to ask of a new stack
 

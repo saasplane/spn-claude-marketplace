@@ -5,16 +5,16 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/04-apps/05-app.md",
-        "seen": "fab451d4"
+        "seen": "0f0140fe"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/05-app/",
-        "seen": "b339b414"
+        "seen": "1abdb27a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/03-entry/01-pages.md",
         "section": "The address of a screen",
-        "seen": "38333dc5"
+        "seen": "104c7818"
       }
     ]
   }
@@ -244,7 +244,7 @@ Never build a second variant of the application for a second deployment shape. A
 SPAppsKindAppModeType  ALL · API · QUEUE · MIGRATE · CLI
 ```
 
-Declare the full entry set in code regardless of how the application is deployed — a serving mode never changes what was composed; the mode filters only which entries phase 3 starts. Choose which entries a deployment activates with configuration, never with a code change. The same build ships as, for example, the `api` and `processor` deployments of the `{app}-{stype}` pattern, each scaled and sized for its own workload:
+Declare the full entry set in code regardless of how the application is deployed — a serving mode never changes what was composed; the mode filters only which entries phase 3 starts. Choose which entries a deployment activates with configuration, never with a code change. The same build ships as, for example, the `api` and `processor` deployments of the `{app}-{deployment}` pattern, each scaled and sized for its own workload:
 
 ```text
 one build {app} → {app}-api   HTTP entry, scaled for request load
