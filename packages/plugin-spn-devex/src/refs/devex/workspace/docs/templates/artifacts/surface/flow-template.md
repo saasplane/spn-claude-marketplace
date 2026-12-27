@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/flow-template.md",
         "section": null,
-        "seen": "3ba87b17"
+        "seen": "49f6e314"
       }
     ]
   },
@@ -63,8 +63,8 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SURFACE FLOW PAGE: the screens a person walks in order, one step each. A written page of a SURFACE site. Read
-     this outline, collect, then add the page record with slug language/flows/<flow> or apps/<app package>/flows/<task>, a TOPIC page, and write its body;
+<!-- A SURFACE FLOW PAGE: the screens a person walks in order, one step each. A written page of a SURFACE site, for an app's flow. A flow of the design language is data in its `spdl.json` and is drawn by the build, never written here. Read
+     this outline, collect, then add the page record with slug apps/<app package>/flows/<task>, a TOPIC page, and write its body;
      `artifacts check` refuses a broken block.
      Placeholders: {{FLOW}} the flow's name · {{STEP}} a step's name · {{PAGE_KEY}} the page key a step draws. -->
 # Surface flow page
