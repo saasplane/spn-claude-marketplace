@@ -22,6 +22,8 @@
 // (`areasOf`), said to the agent with the prompt and kept for the window, so the reply check can send back a shape proposed
 // without them.
 //
+// WHILE A GO RUNS, one prompt in every 20 minutes also carries the heartbeat (`heartbeatReminder`, RULE.DEVEX.WORKSPACE.499).
+//
 // WHILE A GO RUNS, every prompt also carries the mid-run reminder to the agent (`midRunReminder`): a go of the
 // window's workstreams with a part running or ready.
 //
@@ -53,7 +55,7 @@ import { releaseGoOf, runbookFor, runbookLine } from "../lib/runbooks.ts";
 import { ARC_AFTER, ARC_PART, opensWithWorkstream, workstreamFolder, workstreamOfNumber, workstreamsOfLine } from "../lib/handover-continue.ts";
 import { isBuilderWorkspace } from "../lib/builder.ts";
 import { askLineOf } from "../lib/reply-kinds.ts";
-import { alreadyTold, bindNamed, bindVisited, noteStay, patchOf, readWindow, setWork, windowSet } from "../lib/window.ts";
+import { alreadyTold, bindNamed, bindVisited, heartbeatDue, noteStay, patchOf, readWindow, setWork, windowSet } from "../lib/window.ts";
 import { clockLine, deliveredPrompt, nextState, presenceWords, readNode, stampMessage, staysInWindow, writeState } from "../lib/presence.ts";
 /** An arc as a handover text writes it: `N011`, `ideate` or `follow-ups`, not inside a longer word or a folder name. */
 const ARC_NAME = new RegExp(`(?<![\\w-])(?:${ARC_PART})(?![\\w-])`);
@@ -315,7 +317,7 @@ export function answerFor(payload: Payload, start: string): string {
     // ONE LINE, ONLY WHEN AN ORDER OR A GO SET IT AND THE WINDOW HAS NOT BEEN TOLD: no standing bytes, and the last request is kept silently.
     if (work && work.source !== "request" && !alreadyTold(root, session, "work-context", work.purpose)) workLine = `Work context: ${work.purpose}${work.anchors.length ? ` — rests on ${work.anchors.slice(0, 2).map((one) => (one.startsWith("/") ? one.slice(one.lastIndexOf("/") + 1) : `"${one}"`)).join(", ")}` : ""}.`;
   } catch { /* a window that cannot keep it hears no line */ }
-  const reminder = [back, midRunReminder(root, windowSet(root, session)), areaReminder(areas), releaseGoReminder(prompt), workLine, isBuilderWorkspace(root) ? askLineOf(prompt) : ""].filter(Boolean).join("\n\n");
+  const reminder = [back, midRunReminder(root, windowSet(root, session)), heartbeatReminder(root, session, windowSet(root, session)), areaReminder(areas), releaseGoReminder(prompt), workLine, isBuilderWorkspace(root) ? askLineOf(prompt) : ""].filter(Boolean).join("\n\n");
   const file = recordFile(root, session);
   let give = file ? nameToGive(sessionName(prompt, root), readRecord(file)) : null;
   if (file && give) {
@@ -370,6 +372,21 @@ export function midRunReminder(root: string, mine: Set<string>): string {
     "Read this message for what it changes before you go on. An idea or a later want is a suggestion, and nothing that runs changes. " +
     "A change to what is being built follows the steps of a change mid-run: what is running finishes, the parts it touches are held, " +
     "the entries and the preview take the change, the plan is derived again with `workstream go write`, and the full run comes after.";
+}
+
+/** How often a running go is beaten: every 20 minutes (RULE.DEVEX.WORKSPACE.499). */
+export const HEARTBEAT_MS = 20 * 60 * 1000;
+
+/**
+ * The heartbeat: while a go of this window's workstreams has a part running or ready, once in every 20 minutes the prompt says what a beat does.
+ * The first prompt of a go only starts the clock. Empty while no go runs, and between beats.
+ */
+export function heartbeatReminder(root: string, session: string | undefined, mine: Set<string>, now: number = Date.now()): string {
+  if (!midRunReminder(root, mine)) return "";
+  if (!heartbeatDue(root, session, now, HEARTBEAT_MS)) return "";
+  return "Heartbeat, 20 minutes into the go (RULE.DEVEX.WORKSPACE.499): read the plan and the newest output of each running run; stop a run that repeats one-cause failures and fix the cause; " +
+    "never end a turn on a helper's run while an independent step is open (unlocked work is the repository's docs, another repository, the notes and the next run's preparation); " +
+    "if nothing is unlocked, open the reply with `Nothing unlocked is left:` and the reason; one heavy run at a time; name a step that needs the developer while the rest finishes; stop a journey run at the tenth failed case. Then give one short line on what landed.";
 }
 
 if (runAlone("prompt.ts")) {

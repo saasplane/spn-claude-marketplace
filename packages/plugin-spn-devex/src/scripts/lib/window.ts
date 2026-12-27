@@ -425,6 +425,21 @@ export function alreadyTold(root: string, session: string | undefined, slot: str
 }
 
 /**
+ * Whether a heartbeat is due for this window (RULE.DEVEX.WORKSPACE.499): true once `everyMs` has passed since the last beat, and the
+ * beat is then taken. The first call only starts the clock, so a go that has just begun is not beaten at once.
+ */
+export function heartbeatDue(root: string, session: string | undefined, now: number, everyMs: number): boolean {
+  if (!windowFile(root, session)) return false;
+  const note = readWindow(root, session);
+  const last = Number(note.told["heartbeat-at"]);
+  if (!Number.isFinite(last) || last <= 0) { note.told["heartbeat-at"] = String(now); save(root, session, note); return false; }
+  if (now - last < everyMs) return false;
+  note.told["heartbeat-at"] = String(now);
+  save(root, session, note);
+  return true;
+}
+
+/**
  * A line about a workstream opens with its folder name and the tie, so a reader with two windows open
  * knows which workstream it is and whether this window owns it or only visits it.
  */
