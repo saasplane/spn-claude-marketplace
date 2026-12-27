@@ -61,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/commit-and-push.md",
         "section": null,
-        "seen": "6bf4abc6"
+        "seen": "e9cdc6a5"
       }
     ]
   }
@@ -84,7 +84,7 @@ A change is done and you are about to commit it, or a branch is about to go to o
 2. Format only the files the gate names. Markdown in the book belongs to the docs tooling, so run no Prettier on a `.md` file.
 3. Run the change reviewer on the batch before the commit; ready needs the review report and a passing proof.
 4. Commit by explicit path with `git commit -F <message file> -- <paths>`; a message has no backticks and ends with the session's `Co-Authored-By` trailer and the `Change:` and `Order:` trailers that lead a commit back to its ask. Workflows, code owners, `deploy.yml` and the service's debug folder are never committed.
-5. Push from the typed command, once per repository per pass; the push lands the order's LAND step.
+5. Push from the typed command, once per repository per pass, to `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change; all lowercase). At the order's REVIEW step the push also records branch, base and head on the order's entries, which turn WRITTEN; the push lands the order's LAND step.
 6. The commit goes on the ledger with its sha and its changed lines; a push is an outside change, recorded when it succeeds, and a claim of pushed is checked against it.
 
 **A workstream of the old shape** commits with the trailer `Workstream: <n>-<subject>/N<k>` in place of the `Change:` and `Order:` trailers.

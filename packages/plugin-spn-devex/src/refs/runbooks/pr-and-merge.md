@@ -67,7 +67,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/pr-and-merge.md",
         "section": null,
-        "seen": "774a70e1"
+        "seen": "c378b7c6"
       }
     ]
   }
@@ -86,7 +86,7 @@ A branch is pushed and its change should reach `develop`, or a promotion should 
 
 ## Steps
 
-1. Name the repository and the head branch on `gh pr create`: `-R <repo> --head <branch>`, one pull request for each repository the release carries, each listed on the release's `pullRequests`. Without the names the command takes the working folder's current branch.
+1. Name the repository and the head branch on `gh pr create`: `-R <repo> --head <branch>` (the workstream's `feat/<nnn>-<subject>`, or `fix/<nnn>-<subject>` for a fix change), one pull request for each repository the release carries, each listed on the release's `pullRequests`. Without the names the command takes the working folder's current branch.
 2. Read the files the pull request changes and compare them with the tested commit. `spnutils repo promote <to>` opens one pull request, merges by merge commit, and says whether the files equal the tested commit; stop on a mismatch.
 3. Check that every pull request this one depends on lands first.
 4. Run the change reviewer on the batch before the merge; ready needs the review report and a passing proof.
