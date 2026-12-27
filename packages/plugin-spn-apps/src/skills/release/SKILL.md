@@ -9,11 +9,11 @@ description: Publish this repository's releasable projects, in lockstep, through
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "492f430e"
+        "seen": "4311c6bd"
       }
     ]
   }
@@ -43,7 +43,11 @@ rather than pretending the option exists.
 
 1. **Reads the version.** Named on the command line, or read from the newest release tag and
    incremented — see *Naming the version* below.
-2. **Runs the gates** on every releasable project — build, check, test, whatever its kind owes.
+2. **Runs the gates** on every releasable project, cheapest first so a failure stops the run
+   early: derived artifacts are fresh (a diff after regenerating is the finding), structural
+   conformance passes, build, lint and format are green, tests pass at the tier that proves the
+   change (the count is reported, not the colour), and the seat the change touched says what is
+   now true. Never report a gate you did not run, and never infer one from another.
    A gate failure stops here: nothing is stamped, nothing is committed, nothing is tagged,
    nothing is published.
 3. **Stamps the version into the built artifact**, after the gates pass and before anything
@@ -60,6 +64,11 @@ the org's registry, and source manifests unchanged — still at the placeholder,
 were before the release ran (`DEC.SUPPORT.APPS.045`).
 
 ## What must be true before you run it — a clean tree, first
+
+A release is cut only from `main`, from a clean tree at `origin/main`, the commit it tags. The
+release tag is the only record of the version, so cutting a release edits no file. The release
+itself runs the same gates with no agent in it; the agent reads a failed check and proposes the
+fix, and runs the release command only when asked.
 
 **`apps release` stages the whole tree before it commits — `git add -A`, not a scoped add.**
 Anything uncommitted anywhere in the repository, not only in what you meant to release, gets

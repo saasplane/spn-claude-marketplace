@@ -9,11 +9,11 @@ description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "492f430e"
+        "seen": "4311c6bd"
       }
     ]
   }
@@ -26,7 +26,7 @@ description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create
 
 Every node declares exactly **one kind**, in `spkind.json` at its root — `{ "kind": "<kind>", "config": null }`. The `config` field carries the mnemonic for module kinds and the app code for app kinds. Everything derivable from the kind (runtime, toolchain profile, structure profile) is never declared again. Scaffolds write the kind automatically; a project without it is unfinished.
 
-**Never invent layout.** `spnutils apps scaffold` writes the structure the kind requires, and `spnutils apps validate` reports where a project disagrees with its own kind. Run the scaffold, then the validator, rather than hand-building a folder tree. The stack is never typed: it comes from the repo's claim in `sprepo.json`. Where a workspace already holds a project of the same kind, match it; where it does not, the kind registry's structure profile is the authority. Keep tests under `tests/`, always — never in `src/`.
+**Read the repository's `CONCEPT.md` first** (a concept belongs to the repository root), because the scaffold writes into the shape it decided and a kind it does not name is a question to settle before anything is created (`RULE.DEVEX.FUNCTION.023`). **Never invent layout.** `spnutils apps scaffold` writes the structure the kind requires, and `spnutils apps validate` reports where a project disagrees with its own kind. Run the scaffold, then the validator, rather than hand-building a folder tree. The stack is never typed: it comes from the repo's claim in `sprepo.json`. Where a workspace already holds a project of the same kind, match it; where it does not, the kind registry's structure profile is the authority. Keep tests under `tests/`, always — never in `src/`.
 
 ## Target: repo
 
@@ -67,8 +67,8 @@ Then:
 | `support-universal` | `SUPPORT_UNIVERSAL` | universal | Capability-group package under `packages/`, runtime-agnostic (`src/<group>/…`, root barrel) | `spnutils apps gen-barrel <pkg>` |
 | `support-server` | `SUPPORT_SERVER` | server | Same shape, server-only | `spnutils apps gen-barrel <pkg>` |
 | `support-web` | `SUPPORT_WEB` | web | Same shape, browser-only; `ui/` sits at the **source root**, because there it is the published surface rather than a module's adapter to it | `spnutils apps gen-barrel <pkg>` |
-| `module-server` | `MODULE_SERVER` | server | `packages/module-server-<mod>-ts` — the contract/app/entry triad (the contract moves to the module's `module-contract-<mod>-ts` package where it has one) + `migrations/` + module wiring (`interface.ts`, `<mod>Module.ts`, `<MOD>ModuleManager.ts`) + a `README.md`; its mirrors, `data-model.md` and `schema.sql` land in the repository's own tree under its domain (see **Target: app-module § Docs**) | `spnutils apps gen-validators <pkg>` (after states) · `gen-barrel <pkg>` |
-| `module-web` | `MODULE_WEB` | web | `packages/module-web-<mod>-ts` — `src/entry/ui/{components,hooks,pages,utils}` (the browser is a transport, so the UI is the module's **entry**; `contract/` and `app/` arrive beside it only once the module owns client-side rules), named exports only | `spnutils apps gen-barrel <pkg>` |
+| `module-server` | `MODULE_SERVER` | server | `packages/module-server-<mod>-ts` — the contract/app/entry triad (the contract moves to the module's `module-contract-<mod>-ts` package where it has one) + `migrations/` + module wiring (`interface.ts`, `<mod>Module.ts`, `<MOD>RuntimeModuleManager.ts`, and a `remote/` folder holding `<MOD>RemoteModuleManager.ts`) + a `README.md`; its mirrors, `data-model.md` and `schema.sql` land in the repository's own tree under its domain (see **Target: app-module § Docs**) | `spnutils apps gen-validators <pkg>` (after states) · `gen-barrel <pkg>` |
+| `module-web` | `MODULE_WEB` | web | `packages/module-web-<mod>-ts` — `src/entry/ui/{pages,containers,components,hooks,utils}`, with `widgets/` where the module ships embeddable units, and a sibling `assets/` (the browser is a transport, so the UI is the module's **entry**; `contract/` and `app/` arrive beside it only once the module owns client-side rules), named exports only | `spnutils apps gen-barrel <pkg>` |
 | `client-api` | `CLIENT_API` | universal | `packages/client-<usecase>-api-ts` — the **shell** is scaffolded like any kind (manifest, tsconfigs, lint, tests, generator config, hand-written barrel). Only `src/generated/` is emitted, from the document `spnutils apps openapi emit` writes for the service; hand edits there are lost by design | `pnpm --filter <app> gen:client` |
 | `app-server` | `APP_SERVER` | server | `apps/service-<usecase>-ts` — bootstrap `index.ts`, `<CODE>AppManager.ts`, `interface.ts`, `modules/`, `envs/` (`local.env`, `cloud.env` — no secrets), the platform declaration's `apps[]` row | `spnutils infra app up <app>` · `pnpm migrate:up` |
 | `app-web` | `APP_WEB` | web | `apps/web-<usecase>-ts` — root holds only `index.tsx` · `interface.ts` · `<code>App.ts` · `<CODE>AppManager.ts`, with its stylesheets in `src/assets/styles/` (the entry is `assets/styles/index.css`); the shell (`AppRouter`, `nav`, app context) lives in `src/modules/boot/entry/ui/`, and vite carries per-module `manualChunks` | `spnutils infra app up <app>` |
@@ -94,7 +94,7 @@ A kind whose `config` is `null` — `TOOLCHAIN`, `SUPPORT_*`, `CLIENT_API` — *
 
 **Name grammar** (`RULE.SUPPORT.APPS.037` · MUST · skill:spn-apps/implement): every project name leads with its family token — `toolchain-{stack}` · `support{-usecase}-{stack}` · `support-server{-usecase}-{stack}` · `support-web{-usecase}-{stack}` · `module-server-{mod}-{stack}` · `module-web-{mod}-{stack}` · `service-{usecase}-{stack}` · `web-{usecase}-{stack}` · `utility{-usecase}-{stack}` · `client-{usecase}-api-{stack}`. The `APP` family is named by delivery form, `UNIVERSAL` is the unmarked runtime, and `{stack}` is appended by tooling and never typed. A downstream platform uses its own npm scope with the same folder grammar. **`domain-` and `ui-` are retired.**
 
-**Versioning** (DEC.SUPPORT.APPS.034): a scaffolded manifest carries the placeholder `0.0.0` and internal deps use `workspace:*`. The real version is stamped into the artifact at publish and the git tag is the source of truth — never edit a version into source.
+**Versioning** (DEC.SUPPORT.APPS.034): a scaffolded manifest carries the placeholder `0.0.0` and internal deps use `workspace:*`. The real version is stamped into the artifact at publish and the git tag is the source of truth — never edit a version into source. The release tag is the only record of the version, and a working tree reads as a development version.
 
 ### What a scaffold writes into docs — one tree per repository, never one per node
 
@@ -139,7 +139,7 @@ writing a word into either.
 
 A module owned by one app, such as `WSP` — a scaffold target rather than a workspace project, but **still a node**. It carries its own `spkind.json`, so it is documented, validated and scaffolded exactly like the packaged form (`RULE.SUPPORT.APPS.029` · MUST · skill:spn-apps/implement). Living inside an app is a packaging decision, not a different kind of thing. The platform's product module, named by the platform's code, is one of these, and it is the only module that declares pools, categories and apps.
 
-- **Backend**: `apps/<service-app>/src/modules/<code>/` mirroring the module skeleton — `spkind.json`, `interface.ts`, `<code>Module.ts`, `<CODE>ModuleManager.ts`, `contract/` (states, services, validators, constants), `app/` (entities, repositories, services, support, utils), `entry/api/controllers/`, `migrations/`. Add **one line** to the app manager's module list to register it.
+- **Backend**: `apps/<service-app>/src/modules/<code>/` mirroring the module skeleton — `spkind.json`, `interface.ts`, `<code>Module.ts`, `<CODE>RuntimeModuleManager.ts`, `contract/` (states, services, validators, constants), `app/` (entities, repositories, services, support, utils), `entry/api/controllers/` (and `entry/queue/listeners/` where it consumes a queue), `migrations/`. Add **one line** to the app manager's module list to register it.
 - **Frontend** (if it has a surface): `apps/<web-app>/src/modules/<code>/entry/ui/` with `components/hooks/pages`, its own vite `manualChunks` claim, literal route strings in `nav.ts` (no URL-helper package).
 - **Docs**: the module carries **`README.md` and no docs tree** (`RULE.DEVEX.WORKSPACE.088` · GUIDE). About twenty-five lines — what it is, what it is for, and links into the seats it realizes — using **none of the house words** (`RULE.DEVEX.WORKSPACE.125` · GUIDE). What it contributes sits in **the repository's one tree**, under the domain it belongs to: the domain's constructs in `02-constructs/<domain>/`, the rows for what a person can do in `03-behaviors/<domain>/`, and one mirror per source folder that earns one in `04-capabilities/<domain>/<layer>/`, with `data-model.md` and `schema.sql` where the module owns storage. A behaviour row belongs to the domain that would have to change, never to the package that happens to serve it.
 - Commands: `spnutils apps gen-validators <app-pkg>` after writing `contract/states/**` (gen-validators applies to apps too); do **not** run `gen-barrel` on apps (their `index.ts` is a bootstrap, not a barrel).
