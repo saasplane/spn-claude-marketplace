@@ -10,11 +10,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/aws/05-tagging.md",
-        "seen": "1b6dd56d"
+        "seen": "61e9bfcb"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/02-organizations.md",
-        "seen": "ad427016"
+        "seen": "ad08417f"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",

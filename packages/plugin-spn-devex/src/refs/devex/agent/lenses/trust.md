@@ -10,27 +10,27 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/02-trust.md",
-        "seen": "9b7cb547"
+        "seen": "50c99c1a"
       },
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-        "seen": "7da1e142"
+        "seen": "76fe3dfa"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/03-control-map.md",
-        "seen": "595892f8"
+        "seen": "0a56828d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/08-agent-surface/README.md",
-        "seen": "95011dbc"
+        "seen": "421d4f05"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-        "seen": "be4cbc22"
+        "seen": "0c367548"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/01-contract/01-states.md",
-        "seen": "0da17b30"
+        "seen": "bb6cae75"
       }
     ]
   }
@@ -48,7 +48,7 @@
 
 - *Is this secure enough for an enterprise?* — each requirement met or missing, by number, and the evidence an auditor gets.
 - *Does this standard read supported yet?* — the control map's rows for that standard, each met with its evidence, or reading *planned*.
-- *Which kind does each method declare, and which relations?* — the data reach kind on `@SPDataReach` (`ORG`, `PARENT_ORG`, `CHILD_ORG`, `RELATION`, `SHARED`, `PUBLIC`) and the relations a `RELATION` method names, the refusal test that proves each (a caller without the proof gets not found), and the named case of any switch to another organization's system principal, which must sit on the closed list (`RULE.PLATFORM.CORE.076` · MUST · skill:spn-apps/implement).
+- *Which kind does each method declare, and which relations?* — the data reach kind on `@SPDataReach` (`ORG`, `PARENT_ORG`, `CHILD_ORG`, `RELATION`, `SHARED`, `PUBLIC`) and the relations a `RELATION` method names, the refusal test that proves each (a caller without the proof gets not found), and the named case of any switch to another organization's system principal, which must be one of Platform's cases or one the switching module declares for itself with its own prefix, never another module's (`RULE.PLATFORM.CORE.076` · MUST · skill:spn-apps/implement).
 
 ## Mastery
 
@@ -124,6 +124,7 @@ A fix that will miss its deadline names why and the new date, and a finding kept
 
 - **The trust chapter, the build invariants, people and access, and the contract's disciplines** — held by the authorization and audit hooks, and by `apps check`.
   - **Every mutation is authorized at the service layer** — the gate rides the contract method with its permission codes. A mutation whose only gate is a hidden button is ungated.
+  - **Every new module capability or page answers a three-question gate check at design, before it is built** (`RULE.PLATFORM.CORE.081` · MUST · skill:spn-apps/implement). Does it vary per person? A permission. Does it vary per organization category? An enablement, offered down the category tree and narrowed, never widened. Does it vary by amount? A limit on an enablement. A capability that varies by none says so in one line, so the next reader knows the question was asked.
   - **Every mutation lands in the audit trail**, attributed to a principal, in an organization context: which principal, which action, which organization, under which policy — for people, the system and agents alike.
   - **Context comes from the auth context, never the command body.** A request cannot assert its own scope.
   - **Secrets are structural**: no raw secret at rest, stored secrets write-only, never returnable by any API.

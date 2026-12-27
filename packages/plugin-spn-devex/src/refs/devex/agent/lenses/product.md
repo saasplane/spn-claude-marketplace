@@ -10,16 +10,16 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/README.md",
-        "seen": "0bda0028"
+        "seen": "b0eb75f6"
       },
       {
         "path": "spn-foundation/docs/03-behaviors/README.md",
-        "seen": "bc38cdb1"
+        "seen": "ea5ce378"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/01-surface-types.md",
         "section": "Who an app is for",
-        "seen": "564d69aa"
+        "seen": "64494889"
       }
     ]
   }
@@ -80,6 +80,7 @@ A product manager may never open the book: asks arrive loose, not as specs in pl
 
 - **The behaviours seat and the glossary** — held by the behaviour-row checks and the doc hooks.
   - **Rows are outcomes, not tours.** "A merchant can refund an order within its settlement window" is an outcome; "a merchant can read the refunds page" is a tour. The `Who` cell carries a persona and says whose outcome it is, never who may read.
+  - **A row in the book is a promise, and a row in a built repository is its delivery.** A foundation row carries five cells, `Id · Who · Does · Sees · Type`, with `Type` reading `PROMISE`, and no `Where`, `Tier`, `Status` or `Updated at`, because nothing in the book runs. The built row carries every cell, and its `Names` cell points back at the promise it delivers. A promise nothing fulfils yet is the standard saying what it expects, never a gap.
   - **Acceptance is written at plan time** in the row's `Sees` cell — what is true when it works — never empty, each case testable, in the consumer's language.
   - **The consumer vocabulary is real.** Every product word appears in its domain's glossary as a `Term`, with a contract term beside it. A product word with no code behind it is a defect; a term no consumer speaks takes a deliberate dash, never an invented word.
   - **The journey holds.** A new behaviour lands inside a journey a consumer can complete — entry point, steps, what they see.

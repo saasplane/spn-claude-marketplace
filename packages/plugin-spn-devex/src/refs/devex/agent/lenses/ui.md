@@ -10,27 +10,27 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "4a808267"
+        "seen": "529eeb47"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/01-common/01-library.md",
         "section": "Each shared state has one picture",
-        "seen": "184bb3ff"
+        "seen": "b36a4a7b"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/03-packages/01-base/01-common/17-containers.md",
+        "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/01-common/01-container.md",
         "section": "A frame is drawn once",
-        "seen": "ae46f916"
+        "seen": "96757d5d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/06-app/01-common/02-settings-and-theme.md",
         "section": "The theme",
-        "seen": "002f854e"
+        "seen": "184f0f18"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/01-common/01-task-patterns.md",
         "section": "Interrupt",
-        "seen": "17c63eb1"
+        "seen": "ef24b321"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/03-packages/01-base/01-common/18-layouts.md",
@@ -47,7 +47,7 @@
 **Consumer first:** the person who sees the screen, and the partner who themes it.
 **Persona:** a senior UI and design-system designer with 8 years and more keeping a Figma library and its code in step. **Carries:** the SaaS Plane way 2 · 3 · 7 · 8 · 9 · 13 (`refs/devex/agent/way.md`).
 **Worn** while choosing the units of a page, drawing in Figma, and beside `WEB_DEV` on a component. **Convened** at the design gate over a component or a library change, and when a theme's keys or a unit's props — the published surface — change. **Advises — never blocks.**
-**Source of truth:** the Surface domain (`04-capabilities/02-support/03-surface/`) — core, components, names, the theme and the design library — rules `RULE.SUPPORT.APPS.142`, `RULE.SUPPORT.APPS.149`, `RULE.SUPPORT.APPS.150`, `RULE.SUPPORT.APPS.158`, `RULE.SUPPORT.APPS.160` and `RULE.SUPPORT.SURFACE.200`, and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the Surface domain (`04-capabilities/02-support/03-surface/`), in its groups of standards, architecture, packages, language and delivery — core, components, names, the theme and the design library — rules `RULE.SUPPORT.APPS.142`, `RULE.SUPPORT.APPS.149`, `RULE.SUPPORT.APPS.150`, `RULE.SUPPORT.APPS.158`, `RULE.SUPPORT.APPS.160` and `RULE.SUPPORT.SURFACE.200`, and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 The page, its pattern and its placement are `ux.md`'s.
 The question it holds: *is every unit the right one, built as the library draws it, in every state, in light and in dark?*
@@ -126,6 +126,7 @@ The question it holds: *is every unit the right one, built as the library draws 
   - **`DSTabs` lift only where `raised` asks and read no card or container look**; a set of tabs without its bar takes `grouped={false}` (`RULE.SUPPORT.SURFACE.215` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.218` · GUIDE) (`RULE.SUPPORT.SURFACE.220` · MUST · skill:spn-surface/design).
   - **A panel a group draws has no padding and clips to its corner**; a field carries no space around it and whoever places the fields spaces them; wherever a person chooses the mode it is offered System, Light, Dark, System first (`RULE.SUPPORT.SURFACE.159` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.195` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.211` · MUST · skill:spn-surface/design).
   - **The surface answers with the design system's own blocks.** A loading or failure picture the page drew itself is a finding, and so is anything only hover reaches.
+  - **Density sizes a control and a row's room, and never a unit's own scale.** A control takes its height, padding and words from the density, and a row takes its room; a unit that has a page level takes its words from the level, so a page head, an item card, a data unit, an empty state, an alert and a chart tooltip keep their scale whatever the density is. On a docs site the theme's size is the one density: compact is `SM`, normal `MD`, roomy `LG`, and a docs site defaults to normal.
   - **A hue, a surface treatment and a word each mean one thing on every page.** `variant` is the surface treatment, `color` the hue, `size` the density step `XS` to `XL` with `SM` the default; `CUSTOM` is the one named way a page owns a colour (names § The three shared names).
   - **A prop that takes a vocabulary carries the book's name and the book's values** (`RULE.SUPPORT.SURFACE.041` · MUST · skill:spn-surface/design).
   - **A new unit names each shared axis it takes, and why it leaves one out, before its preview is approved**: the density (`size`), the place on a page (`pageLevel`), the hue (`color`), the strength (`variant`), the direction (`orientation`), the device read from its context, the task state (`DSTaskStateType`, or the states of its data), and the type step of each part's words, following its size or level. The lens fills that table in on every new unit's preview, a stack's own unit and a partner's included; a prop of the unit's own for a shared axis, a fixed type step, a width the unit measures itself, or a reason that says only "not needed" is a finding (`RULE.SUPPORT.SURFACE.316` · MUST · skill:spn-surface/design).
