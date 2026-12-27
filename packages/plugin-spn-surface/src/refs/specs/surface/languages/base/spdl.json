@@ -574,7 +574,24 @@
           "add": [],
           "notUsed": []
         }
-      }
+      },
+      "flows": [
+        {
+          "code": "START_TEACHING",
+          "title": "Start teaching",
+          "description": "A visitor reads the home, then the pricing, and decides whether to teach on Atelier.",
+          "steps": [
+            {
+              "page": "MAIN_HOME",
+              "line": "The visitor lands on the home and reads the promise, the proof and the one call."
+            },
+            {
+              "page": "MAIN_PRICING",
+              "line": "The visitor opens the pricing page to learn what it costs and how payouts work."
+            }
+          ]
+        }
+      ]
     },
     "MARKETPLACE": {
       "LAYOUTS": {
@@ -1012,7 +1029,24 @@
           "add": [],
           "notUsed": []
         }
-      }
+      },
+      "flows": [
+        {
+          "code": "BUY_A_COURSE",
+          "title": "Buy a course",
+          "description": "A seeker browses a category of courses and opens one to decide.",
+          "steps": [
+            {
+              "page": "MARKET_CATEGORY",
+              "line": "The seeker narrows the catalogue to design and compares the courses in it."
+            },
+            {
+              "page": "MARKET_ITEM",
+              "line": "The seeker opens one course to read what they will learn, its reviews and its price."
+            }
+          ]
+        }
+      ]
     },
     "RESOURCES": {
       "LAYOUTS": {
@@ -1393,7 +1427,20 @@
           "add": [],
           "notUsed": []
         }
-      }
+      },
+      "flows": [
+        {
+          "code": "FIND_AN_ANSWER",
+          "title": "Find an answer",
+          "description": "A learner arrives with a question and reads the topic that answers it.",
+          "steps": [
+            {
+              "page": "HELP_TOPIC",
+              "line": "The learner opens the help article that answers the question."
+            }
+          ]
+        }
+      ]
     },
     "DASHBOARD": {
       "LAYOUTS": {
@@ -1529,7 +1576,24 @@
           "add": [],
           "notUsed": []
         }
-      }
+      },
+      "flows": [
+        {
+          "code": "PUBLISH_A_COURSE",
+          "title": "Publish a course",
+          "description": "A team member lists the studio’s courses and opens one to review it before it goes live.",
+          "steps": [
+            {
+              "page": "RECORD_HOME",
+              "line": "The teacher opens the studio’s courses and sees each one with its state."
+            },
+            {
+              "page": "RECORD_VIEW",
+              "line": "The teacher opens one course to check its tabs, its comments and its files."
+            }
+          ]
+        }
+      ]
     },
     "PORTAL": {
       "LAYOUTS": {
@@ -1665,9 +1729,27 @@
           "add": [],
           "notUsed": []
         }
-      }
+      },
+      "flows": [
+        {
+          "code": "CONTINUE_LEARNING",
+          "title": "Continue learning",
+          "description": "An individual opens her account, sees where she was and carries on.",
+          "steps": [
+            {
+              "page": "HOME_APP",
+              "line": "Ananya lands on her home and sees what she was in the middle of."
+            },
+            {
+              "page": "RECORD_HOME",
+              "line": "Ananya opens the list of courses she is enrolled in."
+            }
+          ]
+        }
+      ]
     }
   },
+  "flows": [],
   "gaps": {
     "designSystemGaps": {
       "source": "NONE",

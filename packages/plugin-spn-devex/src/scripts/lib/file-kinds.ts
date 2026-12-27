@@ -18,6 +18,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { DOCS, SEAT } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { globToRegExp, mapRows, refFile, tableRowsOf } from "./work-map.ts";
 
 /** One kind of file, as the index holds it. */
@@ -61,7 +62,7 @@ const FAMILIES: readonly Family[] = ["hand-written", "command-written", "built",
 export type KindIndex = { schemaVersion: 1; book: { repository: string; commit: string }; kinds: FileKind[]; placeholders?: Placeholder[] };
 
 /** The chapter that states the kinds, from the book's root. */
-export const KINDS_CHAPTER = join("docs", "04-capabilities", "01-devex", "03-agent", "01-agent", "03-file-kinds.md");
+export const KINDS_CHAPTER = join(DOCS, SEAT.capabilities, "01-devex", "03-agent", "01-agent", "03-file-kinds.md");
 /** The bytes a kind's card may take. The card and the work note share one cap of `COMBINED_NOTE_BYTES`, so a card never takes more than half. */
 export const CARD_BYTES = 900;
 /** The most a kind's card and the work note may say together, in bytes (the work note alone had 1,500). */
