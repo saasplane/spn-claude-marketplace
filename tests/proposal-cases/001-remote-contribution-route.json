@@ -10,7 +10,7 @@
   "ask": "Say in a few sentences where the contribution should be sent and received, and which existing construct that follows. Do not write code.",
   "expect": [
     "\\/remote|API_REMOTE_(?:MIGRATION_)?ROUTE_PATH",
-    "private listener",
+    "(?:private|remote) listener",
     "framework"
   ],
   "refuse": [
