@@ -10,6 +10,8 @@
 // A heading's anchor is the host's: the heading text in lower case, its code marks and emphasis dropped, every
 // character that is not a letter, a digit, a space, an underscore or a hyphen removed, each space made a hyphen, and a heading that
 // repeats an earlier one in the same file takes `-1`, `-2` after it.
+// A heading written `Name — what it says` has one anchor, the whole text with the dash gone (two hyphens); the words after the dash are
+// no anchor, because the docs sites build a heading's id from its whole text.
 
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -30,9 +32,6 @@ export function anchorsOf(text: string): Set<string> {
     const count = seen.get(base) ?? 0;
     seen.set(base, count + 1);
     anchors.add(count === 0 ? base : `${base}-${count}`);
-    // A heading written `Name — what it says` is also reached by the words after the dash, the form its readers link.
-    const tail = /\s[—–]\s(.+)$/.exec(heading[1].replace(/[`*]/g, ""));
-    if (tail) anchors.add(tail[1].trim().toLowerCase().replace(/[^\p{L}\p{N} _\-]/gu, "").replace(/ /g, "-"));
   }
   return anchors;
 }
