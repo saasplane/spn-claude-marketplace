@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-        "seen": "7da1e142"
+        "seen": "76fe3dfa"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/",
-        "seen": "a2bb94d9"
+        "seen": "e93fbf25"
       }
     ]
   }
@@ -58,7 +58,7 @@ A new kind is a major release with a migration. Ten rules hold every kind, so a 
 5. A relation or child is checked when its organization is written onto a record, and ended by the act that ends it, in the same transaction.
 6. An act runs as the caller. A `PUBLIC` update has no caller, so it runs as the owner organization's system principal, only in a case on the closed list below, under a `PUBLIC` frame that declares a proof.
 7. A `PUBLIC` method is safe to expose: one that declares no proof only reads, and its route declares a rate limit or the call is refused.
-8. Nothing is copied to give access; a file follows the reach of the record that names it.
+8. Nothing is copied to give access; a file follows the reach of the record that names it, and a host proves reach before it calls another module host-authorized.
 9. A cache serves `ORG` only.
 10. Each crossing method ships a refusal test: a caller without the proof gets not found.
 
@@ -66,7 +66,7 @@ Each method reaches by its own kind, and the scope never travels into a method t
 
 **The platform's reads across owners are recorded.** Under `PARENT_ORG`, one row per call, a list's as well as a record's, lands in the platform's trail before the result leaves the service. It names the operator, the method, the kind, the command as sent, each record returned and its owning organization. A record that fails fails the call, no copy goes into the owner's trail, and no other read is recorded, since a relation's or a child's reads are covered by the write that opened them.
 
-**Work switches to another organization's system principal only for a case on a closed list of eleven**, and each switch names its case where it switches and where it asks for the system user: `INVITATION_ACCEPTED`, `PUBLIC_UPDATE`, `ORG_PROVISIONING`, `NOTIFICATION_DELIVERY`, `FILE_PROCESSING`, `PRIVACY_REQUEST`, `SIGN_IN_CODE_SENT`, `AUDIT_WRITE`, `HIRING_WRITE`, `OWNERSHIP_TRANSFER` and `MEMBER_AUTO_ONBOARDING`. A case not on the list is not a reason to cross.
+**Work switches to another organization's system principal only for a case on a closed list**, and each switch names its case where it switches and where it asks for the system user. The platform's own cases are ten: `INVITATION_ACCEPTED`, `PUBLIC_UPDATE`, `ORG_PROVISIONING`, `NOTIFICATION_DELIVERY`, `FILE_PROCESSING`, `PRIVACY_REQUEST`, `SIGN_IN_CODE_SENT`, `AUDIT_WRITE`, `OWNERSHIP_TRANSFER` and `MEMBER_AUTO_ONBOARDING`. A module declares its own cases in its contributions, each with a module-prefixed code and a one-line reason, such as `HIR.WRITE`; IAM checks every switch against the platform's cases plus the ones the switching module declared, and refuses a case that is undeclared or another module's. The audit row names the case and its owner. A case not on the list is not a reason to cross.
 
 ## Classification
 

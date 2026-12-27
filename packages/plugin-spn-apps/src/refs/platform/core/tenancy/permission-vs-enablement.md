@@ -5,12 +5,12 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-        "seen": "be4cbc22"
+        "seen": "0c367548"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
         "section": "Enablement: what an organization's category is offered",
-        "seen": "f625f76d"
+        "seen": "bebf5cc1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/06-service.md",
@@ -61,7 +61,7 @@ Inside one `appPermissions` entry you may also narrow by `appScope` — which ap
 
 ## If it is an enablement
 
-**Enablement is a construct, and it is modelled where every construct is.** It lives at `02-constructs/<iam>/enablement.md`, beside permission, and it depends on authorization and on organization type. It is realized the way a permission is: a module hands IAM its enablement definitions in its migration contributions (`src/migrations/contributions.ts`), as it hands its permissions. The session carries `enablements` as it carries `permissions`, and a module's services and screens read `session.enablements` to decide what to offer. The chapter states the rule; the construct states the model, and this file restates neither more than once.
+**Enablement is a construct, and it is modelled where every construct is.** The tenancy construct states it beside permission, and it depends on authorization and on organization type. It is realized the way a permission is: a module hands IAM its enablement definitions in its migration contributions (`src/migrations/contributions.ts`), as it hands its permissions. The session carries `enablements` as it carries `permissions`, and a module's services and screens read `session.enablements` to decide what to offer. The chapter states the rule; the construct states the model, and this file restates neither more than once.
 
 **A module states its ceilings and defaults by org type and never reads a category's code** (`RULE.PLATFORM.CORE.065` · MUST · skill:spn-apps/implement).
 
