@@ -19,7 +19,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "ad79f34f"
+        "seen": "9cd6c02d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -361,7 +361,7 @@ The map is workspace state and never a rule. It is rebuilt from these files on e
 
 ### Design beside the code
 
-**A page's or a unit's look is decided on the arc's preview before the go, and the Figma library is drawn from the book beside the code passes, never from the built code after them** (`RULE.DEVEX.WORKSPACE.512` · MUST · skill:spn-surface/library).
+**A page's or a unit's look is decided on the arc's preview before the go, and the Figma library is drawn from the book beside the code passes, never from the built code after them** (`RULE.DEVEX.WORKSPACE.512` · MUST · skill:spn-surface/design).
 
 | Design work | Where it runs |
 | --- | --- |
@@ -471,7 +471,7 @@ ancestor, the stylesheet and selector of each rule that sets a property, and the
 order that asks for a screenshot cites the developer's ask in a line containing *the developer asked to
 see*, or in a quoted ask with its time; a hook refuses an order that asks for one and cites none.
 
-**A long check runs on a static build, and hot reload serves only the change being made** (`RULE.DEVEX.WORKSPACE.753` · MUST · short). While a change is being made, its page is checked on the hot-reload
+**A long check runs on a static build, and hot reload serves only the change being made** (`RULE.DEVEX.WORKSPACE.753` · MUST · skill:spn-devex/execute). While a change is being made, its page is checked on the hot-reload
 server, one change at a time. A pass that walks many pages, widths or sites, and every order that checks pages
 in a browser, runs on a static build of the commit it proves: hot reload compiles each page as it is opened, so a
 long walk on it is slow, and what it serves is not what ships.

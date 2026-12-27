@@ -10,12 +10,12 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "529eeb47"
+        "seen": "e529d15b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/01-common/01-library.md",
         "section": "Each shared state has one picture",
-        "seen": "b36a4a7b"
+        "seen": "1219f231"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/01-common/01-container.md",
@@ -139,8 +139,8 @@ The question it holds: *is every unit the right one, built as the library draws 
   - **The page works by keyboard, shows its focus and keeps its contrast**, in light and in dark; a control the page built owes all of it on its own (accessibility § The baseline).
   - **One page holds at each density, theme, device type, language and direction.** A second version of a page, or a block restyled for dark, is a finding.
 - **The design library** — held by the connector's read-back and `spnutils apps surface library`.
-  - **Each shared state has one picture.** Error, focus, disabled and selected look the same on every block, and every block that takes the key draws the focus picture (`RULE.SUPPORT.APPS.142` · MUST · skill:spn-surface/library).
-  - **The library draws nothing of a pattern**: core units with their properties and cases, the icons and the places of the layout — no task pattern, app page kind, skeleton or sample page (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library).
+  - **Each shared state has one picture.** Error, focus, disabled and selected look the same on every block, and every block that takes the key draws the focus picture (`RULE.SUPPORT.APPS.142` · MUST · skill:spn-surface/design).
+  - **The library draws nothing of a pattern**: core units with their properties and cases, the icons and the places of the layout — no task pattern, app page kind, skeleton or sample page (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design).
 
 ## Gates
 

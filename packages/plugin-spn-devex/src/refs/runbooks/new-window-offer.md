@@ -5,7 +5,7 @@
   "title": "Offer a new window as the conversation grows",
   "stage": "window",
   "owner": "spn-devex",
-  "version": 2,
+  "version": 3,
   "triggers": [
     "the window's context has grown long",
     "the window reaches a clean point of its own orders"
@@ -55,7 +55,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/new-window-offer.md",
         "section": null,
-        "seen": "01a666fa"
+        "seen": "77fc1853"
       }
     ]
   }
@@ -64,13 +64,13 @@
 
 # Offer a new window as the conversation grows
 
-`Runbook: window · spn-devex · v2`
+`Runbook: window · spn-devex · v3`
 
 A long window reads its own early turns less well, so the agent offers a fresh one before that costs the work.
 
 ## Trigger
 
-You are in a window that has run long, or a night release keeps orders and helpers running so that no clean point comes. Past 200k of context the offer is due at the next clean point; at 400k it is said at the next reply anyway. Check `spn-devex presence` first, since a developer who is away mutes the offer's line, and the offer still stands for when they return.
+You are in a window that has run long, or a night release keeps orders and helpers running so that no clean point comes. Past 200k of context the offer is due at the next clean point; at 400k it is said at the next reply anyway. The offer's lines come at 200k, 300k and 400k, the cost at 500k and the compaction at 850k (RULE.DEVEX.AGENT.103), and before any of them is said every open point is written first. Check `spn-devex presence` first, since a developer who is away mutes the offer's line, and the offer still stands for when they return.
 
 ## Steps
 

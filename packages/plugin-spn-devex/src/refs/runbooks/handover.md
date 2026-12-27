@@ -5,13 +5,19 @@
   "title": "Write a handover",
   "stage": "window",
   "owner": "spn-devex",
-  "version": 3,
+  "version": 4,
   "triggers": [
     "the developer says yes to a new window",
     "the window must stop and its orders stand",
     "a plugin reload ends the window"
   ],
   "steps": [
+    {
+      "id": "token-offer",
+      "do": "When the window is long, write every open point first, then offer the handover in plain words: replies are slow and dear past 500k and the context is compacted at 850k, so a new window with a handover helps",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.103"
+    },
     {
       "id": "stop-work",
       "do": "Stop starting work: a handover ends the window's work",
@@ -80,7 +86,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/handover.md",
         "section": null,
-        "seen": "89fba62f"
+        "seen": "f1187450"
       }
     ]
   }
@@ -89,7 +95,7 @@
 
 # Write a handover
 
-`Runbook: window · spn-devex · v3`
+`Runbook: window · spn-devex · v4`
 
 The handover is the one block the next window reads first. Written once, it carries what the data cannot say and nothing else.
 
@@ -99,15 +105,16 @@ The developer has said yes to a new window, the window is stopping with orders s
 
 ## Steps
 
-1. Stop starting work. Nothing new is begun once the handover is on its way.
-2. Run the change reviewer on the batch before the block is written; ready needs the review report and a passing proof.
-3. Run `spn-devex workstream handover <workstream> [--continue "…"] [--do-not-touch "…"]` once. It writes the block from the records: the running orders with their runners, the decisions since the last window, the continue and do-not-touch lines, and the pins.
-4. Check `live now:` against the helpers that are running in this window. The command reads the orders' runners, so a helper launched on its own is not in it.
-5. Add only what the data cannot say, under the nine labels in their order, each value in the column `do not touch:` sets.
-6. Do not pass on work while the plugin cache is stale: release or bump the plugins, install them, run `workspace agent-sync`, and verify every location from `installed_plugins.json`.
-7. Give the block once, in a fence, under `## ✈️ Handing over <title>` and its two sections, *What we delivered* and *What we learned*, then one paragraph: where the next window picks up, `Thank you 👍`, and asking you to retire this window. The [handover template](../../04-docs/templates/workstream/handover-template.md) holds the nine labels.
-8. Write the approved handover moment: the closing shape, the fenced block and the retire paragraph, with a line marked with the ask mark for anything that needs the developer, and list the facts the next window should reuse under read first.
-9. The next window opens with the short welcome for a handover: the return heading, the clock line, and three lines.
+1. When the window is long, the handover is offered first. Write every open point, then say in plain words that replies are slow and dear past 500k of context and that the window is compacted at 850k, so a new window with a handover helps; the [new-window offer](new-window-offer.md) states the sizes. On yes, go on.
+2. Stop starting work. Nothing new is begun once the handover is on its way.
+3. Run the change reviewer on the batch before the block is written; ready needs the review report and a passing proof.
+4. Run `spn-devex workstream handover <workstream> [--continue "…"] [--do-not-touch "…"]` once. It writes the block from the records: the running orders with their runners, the decisions since the last window, the continue and do-not-touch lines, and the pins.
+5. Check `live now:` against the helpers that are running in this window. The command reads the orders' runners, so a helper launched on its own is not in it.
+6. Add only what the data cannot say, under the nine labels in their order, each value in the column `do not touch:` sets.
+7. Do not pass on work while the plugin cache is stale: release or bump the plugins, install them, run `workspace agent-sync`, and verify every location from `installed_plugins.json`.
+8. Give the block once, in a fence, under `## ✈️ Handing over <title>` and its two sections, *What we delivered* and *What we learned*, then one paragraph: where the next window picks up, `Thank you 👍`, and asking you to retire this window. The [handover template](../../04-docs/templates/workstream/handover-template.md) holds the nine labels.
+9. Write the approved handover moment: the closing shape, the fenced block and the retire paragraph, with a line marked with the ask mark for anything that needs the developer, and list the facts the next window should reuse under read first.
+10. The next window opens with the short welcome for a handover: the return heading, the clock line, and three lines.
 
 **A workstream of the old shape** writes the same block from its rows, cards and go parts, under `## ✈️ Handing over <arc> (<title>)`.
 

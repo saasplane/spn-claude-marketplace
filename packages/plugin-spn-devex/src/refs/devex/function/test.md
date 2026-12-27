@@ -74,7 +74,7 @@
 
 **A full-repository run fixes what keeps a row unproved before it writes the report**: a row whose tier is not its case's tier, a runner that wrote no run file, a case its tier binds that carries no id, and a red case. What the run cannot fix is named in the report with the reason.
 
-**What ran on unchanged code is not run again, and only what the agent started is stopped** (`RULE.DEVEX.WORKSPACE.760` and `RULE.DEVEX.WORKSPACE.761` · MUST · skill:spn-devex/execute). The workstream chapter states both for an order.
+**What ran on unchanged code is not run again, and only what the agent started is stopped** (`RULE.DEVEX.WORKSPACE.760` · MUST · skill:spn-devex/execute) and (`RULE.DEVEX.WORKSPACE.761` · MUST · skill:spn-devex/execute). The workstream chapter states both for an order.
 
 **Never report a gate you did not run, and read the gate's own exit as well as its finding count.** Zero findings with a failing status means the gate refused to run; a gate piped into another command reports the wrapper's status. A cached result is a claim about inputs, not a run, so verify the artifact (timestamp, hash, marker). A cache keyed by file name outlives a rename, so a build that fails resolving something no source declares is a stale build. A tier nothing invokes proves nothing, a flake is a finding until proven environmental, and what you did not cover is said aloud. A skipped case is an open mark on the row it proves.
 

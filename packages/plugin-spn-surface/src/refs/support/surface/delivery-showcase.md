@@ -113,7 +113,7 @@ Each unit below is listed with its category (a component only; any other unit's 
 | Components/Charts | its Overview, then Display · Full width: `DSChart` sizes, states, content · `DSChartSparkline` sizes, colours, content · `DSChartTooltip` content |
 | Components/Analytics | its Overview, then `DSAnalyticsStat` Display · Full width · sizes, states, content. `DSAnalyticsWidget` Widget · Medium · content |
 | Components/Content | its Overview, which says the group holds the stack's own content units |
-| Components/Data display | Display · Wide: `DSAccordion` sizes, states, content · `DSAccordionGroup` sizes, content, data · `DSAddressView` sizes, states, content, data · `DSCard` sizes, content, opener · `DSCarousel` content · `DSDataFieldView` sizes, states, content, data · `DSDataUnit` sizes, states, content · `DSItem` sizes, content, opener · `DSItemCard` sizes, states, content, opener · `DSJSONView` data · `DSList` sizes, states, content, opener · `DSTable` sizes, content. Display · Content: `DSCodeBlockView` sizes, content. Display · Inline: `DSAvatar` sizes, content · `DSAvatarGroup` sizes, content · `DSBadge` sizes, colours, variants, states, content, opener · `DSColorView` states, content · `DSItemFacts` levels, data · `DSRatingView` sizes, content |
+| Components/Data display | Display · Wide: `DSAccordion` sizes, states, content · `DSAccordionGroup` sizes, content, data · `DSAddressView` sizes, states, content, data · `DSCard` sizes, content, opener · `DSCarousel` content · `DSDataFieldView` sizes, states, content, data · `DSDataUnit` sizes, states, content · `DSItem` sizes, content, opener · `DSItemCard` sizes, states, content, opener · `DSJSONView` data · `DSList` sizes, states, content, opener · `DSTable` sizes, content. Display · Content: `DSCodeView` sizes, content. Display · Inline: `DSAvatar` sizes, content · `DSAvatarGroup` sizes, content · `DSBadge` sizes, colours, variants, states, content, opener · `DSColorView` states, content · `DSItemFacts` levels, data · `DSRatingView` sizes, content |
 | Components/Navigation | Control · Wide: `DSBreadcrumb` states, content, data · `DSMenubar` sizes, states, content, data · `DSNavList` sizes, states, content, data · `DSNavMenu` sizes, states, content, data · `DSNavBarSide` sizes, states, content, data · `DSNavBarTop` sizes, states, content, data · `DSPagination` sizes, states, content, value · `DSTabs` sizes, states, content, data · `DSAnchor` states, content. `DSLink` Control · Inline · sizes, colours, states, content |
 | Components/Structure | Utility · Wide: `DSCollapsible` sizes, states, content · `DSHScroll` content · `DSScrollArea` content · `DSSeparator` colours, content |
 | Components/Feedback | Display · Wide: `DSAlert` sizes, colours, content · `DSProgress` sizes, colours, states, content · `DSProgressCircle` sizes, colours, states · `DSSkeleton` content · `DSEmpty` sizes, content. `DSSpinner` Display · Inline · sizes, colours, content. `DSToast` Overlay · Wide · colours, content |
@@ -366,7 +366,7 @@ App is three units, and none has a page beyond its Overview, its main page and i
 | a section | `DSPanelContainer` |
 | the row of tabs of a card | `DSTabs` |
 | the props table, and the table of a config object's fields | `DSTable` |
-| the code of an example | `DSCodeBlockView` |
+| the code of an example | `DSCodeView` |
 | an action, such as *Open full screen*, *Open the Playground* or the copy control | `DSButton` |
 
 - Every colour and every space on a page is a token of the core. A page of a showcase sets no value by hand.

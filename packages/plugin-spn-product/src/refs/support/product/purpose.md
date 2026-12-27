@@ -65,7 +65,7 @@ Each template gives every section a coverage list for each level, marked core or
 - **A section outgrows a screen:** it moves to its own file and the README keeps a link; the split command that does it is not built yet.
 - **Any change to a purpose page:** the docs build writes `CONCEPT.md` again; it is never written by hand (`RULE.DEVEX.WORKSPACE.742` · MUST · skill:spn-devex/build).
 
-Rules that hold at every level: each thing is said once, at the highest level that owns it (`RULE.DEVEX.WORKSPACE.740`); the core sections (Overview, Why, Who, What, Start here) are always written and the rest when they are real (`RULE.DEVEX.WORKSPACE.741`); a public page never links to a private one (`RULE.DEVEX.WORKSPACE.743`); the persona kinds are `CUSTOMER` and `BUILDER` (`RULE.DEVEX.WORKSPACE.746`).
+Rules that hold at every level: each thing is said once, at the highest level that owns it (`RULE.DEVEX.WORKSPACE.740` · MUST · skill:spn-product/shape); the core sections (Overview, Why, Who, What, Start here) are always written and the rest when they are real (`RULE.DEVEX.WORKSPACE.741` · GUIDE); a public page never links to a private one (`RULE.DEVEX.WORKSPACE.743` · MUST · skill:spn-product/shape); the persona kinds are `CUSTOMER` and `BUILDER` (`RULE.DEVEX.WORKSPACE.746` · GUIDE).
 
 ## Where it stops
 

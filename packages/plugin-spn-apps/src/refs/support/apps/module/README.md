@@ -293,7 +293,7 @@ A web module carries the same three layers, but expect most modules to never ear
 
 **A module's shared list and record page take the app's own additions: columns on a list, sections on a record page** (`RULE.SUPPORT.APPS.265` · MUST · skill:spn-apps/implement). The module draws an addition after its own fields and never drops one of its own, and it never learns which module an addition comes from: the app passes it in as props. A stored extra field stays a custom field of the platform's extensible-records module.
 
-A web module also declares the units it offers a Surface site, by layer, in `<MOD>_WEB_UNITS`; the Surface chapter on how a web module declares its units says how (`RULE.SUPPORT.SURFACE.718`).
+A web module also declares the units it offers a Surface site, by layer, in `<MOD>_WEB_UNITS`; the Surface chapter on how a web module declares its units says how (`RULE.SUPPORT.SURFACE.718` · MUST · skill:spn-surface/design).
 
 ### A page, its key and its address
 

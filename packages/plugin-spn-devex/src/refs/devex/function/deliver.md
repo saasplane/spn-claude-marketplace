@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "cee787a1"
+        "seen": "ad1ec722"
       }
     ]
   }
@@ -204,6 +204,17 @@ A check is answered at the first step that can answer it, and every later step r
 A repository releases as one version, and every project it holds carries that version — repositories release independently of one another. Any two artifacts carrying the same version were built and tested together.
 
 **The release tag is the only record of the version.** Cutting a release edits no file. In the tree, manifests carry a placeholder version and internal dependencies use the workspace protocol; the release stamps the real number into the published artifact at publish time. A working tree reads as a development version, and a source manifest still holding a real version stops the run before anything is built. A release is cut only from `main`, from a clean tree at `origin/main`, the commit it tags.
+
+## What a release candidate is
+
+A release candidate is a build of the version that is not yet released, published so that it can be proved before the release is cut. It is never released to production and never reaches a public host. The release `X.Y.Z` is the approved candidate's exact contents, copied and never rebuilt, and a fix found after a release is the next patch, `X.Y.(Z+1)`, which goes through candidates the same way.
+
+- **A candidate carries a prerelease suffix, `-rc.N` or `-dev.N`.** A candidate made when a branch is promoted to `qa` or `uat` is `X.Y.Z-rc.N`, and each fix after a review is the next number, with the earlier candidates left in place. A candidate built from `develop` while the work is iterated is `X.Y.Z-dev.N`.
+- **A package candidate is published with `spnutils apps release --candidate` under the registry tag `next`.** Every releasable package of the repository is published at the candidate version, and `apps release` later publishes the approved candidate as `X.Y.Z` under `latest`. `spnutils infra release <package> --candidate` does the same for an estate package, on the organization's registry pair, and the estate's checks refuse a candidate on a production workload. A repository may pin another repository's candidate while it works, and its own release refuses while any of its pins is still a candidate.
+- **A plugin candidate is tagged `vX.Y.Z-rc.N` and published on the `next` channel**, and the release is `vX.Y.Z`. A workspace installs releases by default and opts into `next` to try a candidate.
+- **A site or a dataset candidate lives on private hosts only**, from the promotion to `qa` or `uat`. A public link names a release and never a candidate.
+
+**The two suffixes are not yet settled as one rule.** The agreed form is `-rc.N` from the `qa` and `uat` rounds and `-dev.N` from `develop`. In practice the one candidate of a release has so far been published from `develop` as `-dev.N` and released from it, with no `qa` or `uat` round, so a release candidate in the strict sense has not been cut yet. Until a decision names one form, both suffixes are valid and both mean a candidate; neither is released to production.
 
 ## Runbooks
 

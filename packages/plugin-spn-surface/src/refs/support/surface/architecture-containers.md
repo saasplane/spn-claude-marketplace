@@ -370,7 +370,7 @@ An entry is a form a person fills in to add or change something. A small or a me
 
 ### `RECORD_HOME` with its `GROUPS` case
 
-Some pages hold things in groups: the fields of each record type, or the actions of each group of notifications. Such a page has two parts, the groups and the items of the chosen group. The items are a panel. The groups are a panel where a person reads them as a set, and navigation, drawn flat, where a person only moves between them, as in a mailbox's folders beside a list and a detail (`RULE.SUPPORT.SURFACE.625`).
+Some pages hold things in groups: the fields of each record type, or the actions of each group of notifications. Such a page has two parts, the groups and the items of the chosen group. The items are a panel. The groups are a panel where a person reads them as a set, and navigation, drawn flat, where a person only moves between them, as in a mailbox's folders beside a list and a detail (`RULE.SUPPORT.SURFACE.625` · MUST · skill:spn-surface/design).
 
 | Screen class | What the page shows |
 | --- | --- |
@@ -389,7 +389,7 @@ Where the groups are few and fixed, the page needs no swap. Each group is a pane
 
 **What the units do.** The app page kinds draw the way back in the header of the panel that holds the items: a page gives the header the address to go back to and its words, and the header draws the row above its title line. While the items stand alone, that row is the way back to the groups.
 
-**The foundation names no core unit that places the two parts** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/library). The rules above say what a person sees, and they hold whatever places the parts. The web stack has a page frame of its own that places them, `DSPageFrameGroups`: every part at a desktop, and one at a time on a phone. Their widths are the named choice for the width of the groups. `architecture-components.md` states them and `providers.md` names their folder.
+**The foundation names no core unit that places the two parts** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design). The rules above say what a person sees, and they hold whatever places the parts. The web stack has a page frame of its own that places them, `DSPageFrameGroups`: every part at a desktop, and one at a time on a phone. Their widths are the named choice for the width of the groups. `architecture-components.md` states them and `providers.md` names their folder.
 
 ### Two containers side by side
 

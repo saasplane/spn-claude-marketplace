@@ -39,7 +39,7 @@ Write or check a journey. A domain knows its own records; it does not know the w
 
 ## From a journey to a demo scenario
 
-**A journey names its demo scenario and its cast** (`RULE.SUPPORT.PRODUCT.058` · MUST · skill:spn-product/shape): a happy path and one blocked or empty path, in the partner's own domain, written before the records. The dataset is sized by these scenarios.
+**A journey names its demo scenario and its cast**: a happy path and one blocked or empty path, in the partner's own domain, written before the records. The dataset is sized by these scenarios.
 
 ## A journey sits on the behaviours face
 
