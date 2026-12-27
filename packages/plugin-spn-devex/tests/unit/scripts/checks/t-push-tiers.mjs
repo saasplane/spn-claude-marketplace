@@ -608,6 +608,22 @@ console.log("\n=== the push gate asks `spnutils repo prove --plan` where the rep
   ok("[MKT.HOOKS.94] a plan that fails for another reason allows the push and says it could not ask",
     verdictOf(unsure) === "note" && unsure.note.includes("could not ask `spnutils repo prove --plan`"), JSON.stringify(unsure));
 
+  // THE ONE QUESTION (F7.11): every owed file has a verdict for its exact key. A narrowed run is no ground to refuse, and no proof.
+  const narrowedHeld = proveRepo("prove-narrowed-held");
+  leaveRun(narrowedHeld, "pkg", "unit", { content: indexHash(narrowedHeld, "pkg"), narrowed: true });
+  plan(narrowedHeld, table(row("pkg", "unit", "reused (unchanged inputs)", 0, 6), row("pkg", "component", "not affected", 0, 0)));
+  const narrowedPass = checkPushTiers(push(narrowedHeld));
+  ok("[MKT.HOOKS.614] [RULE.SUPPORT.APPS.228] a push whose node holds only a narrowed run is not refused for narrowness when every owed file has a verdict", narrowedPass === null, JSON.stringify(narrowedPass));
+  const unproven = proveRepo("prove-unproven-file");
+  leaveRun(unproven, "pkg", "unit", { content: indexHash(unproven, "pkg") });
+  plan(unproven, table(row("pkg", "unit", "run", 1, 5), row("pkg", "component", "not affected", 0, 0)));
+  const unprovenRefused = checkPushTiers(push(unproven));
+  ok("[MKT.HOOKS.614] [RULE.SUPPORT.APPS.228] a push with an owed file that has no verdict is refused, naming its package and tier, even beside a whole stamped run",
+    verdictOf(unprovenRefused) === "deny" && denial(unprovenRefused).includes("`pkg`, unit: 1 file would run") && denial(unprovenRefused).includes("narrowed by files or names"), denial(unprovenRefused));
+  const reusedKey = proveRepo("prove-reused-key");
+  plan(reusedKey, table(row("pkg", "unit", "reused (unchanged inputs)", 0, 9), row("pkg", "component", "reused (unchanged inputs)", 0, 3)));
+  ok("[MKT.HOOKS.614] [F11.3] verdicts reused for the keys of the pushed tree count as a whole green run: the push passes with no run file", checkPushTiers(push(reusedKey)) === null);
+
   const infra = repository("prove-infra", {
     "sprepo.json": JSON.stringify({ type: "INFRA", name: "I", config: { mtype: "INFRA", stack: "TS" } }),
     "node/spinfrapkg.json": JSON.stringify({ name: "node" }),
