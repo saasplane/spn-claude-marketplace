@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/01-kinds.md",
-        "seen": "d58410d5"
+        "seen": "7672ab1a"
       }
     ]
   }
@@ -114,7 +114,7 @@ So a release touches no manifest in git, and what the repository holds is the co
 | --- | --- | --- | --- |
 | `TOOLCHAIN` | one construct: the paved road | what a developer never has to decide | one mirror per published configuration group |
 | `SUPPORT_*` · a `CONTRACT` with code `null` | one construct per seam — its guarantee and its refusals | rows for a developer, an operator and a partner | one mirror per source folder that earns one |
-| a `CONTRACT` with a code · `MODULE_SERVER` · `MODULE_WEB` | the domain's constructs, never one per contract state | area files for that domain | mirrors under the domain's server or web half, plus `data-model.md` and `schema.sql` where it owns storage |
+| a `CONTRACT` with a code · `MODULE_SERVER` · `MODULE_WEB` | the domain's constructs, never one per contract state | area files for that domain | mirrors under the domain's server or web half, plus `schema.sql` where it owns storage |
 | `CLIENT_API` | nothing | nothing | nothing — a generated surface is documented by the service that generates it |
 | `APP_SERVER` · `APP_WEB` | nothing of its own | the rows for arriving, leaving and getting lost | one mirror naming what it mounts |
 | `APP_UTILITY` | one construct per command group | rows for whoever types the command | mirrors of `app/` and `entry/`; its commands' shapes are its own `CONTRACT` package's, `support-contract-utility-ts` for `spnutils` |

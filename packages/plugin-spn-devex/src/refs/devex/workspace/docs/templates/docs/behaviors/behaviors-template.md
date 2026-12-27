@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/behaviors/behaviors-template.md",
         "section": null,
-        "seen": "adcf4d5d"
+        "seen": "293b9c21"
       }
     ]
   },
@@ -76,7 +76,7 @@
      status. Every behaviour table takes the same eight columns; in a foundation `Tier`, `Status` and `Updated at` read `—`, and a built
      repository's run writes them.
      Placeholders: {{Topic}} the construct's name · {{ID_PREFIX}} the domain that would have to change if the behaviour
-     changed · {{TOPIC}} the topic in capitals · {{LENS}} the lenses · {{Persona}} a ROLE, PERSON or SYSTEM row of `01-purpose/03-people.md`. -->
+     changed · {{TOPIC}} the topic in capitals · {{LENS}} the lenses · {{Persona}} a ROLE, PERSON or SYSTEM row of `01-purpose/03-who.md`. -->
 
 ## Overview
 
@@ -84,7 +84,7 @@
 
 ## Promises
 
-<!-- One table, one row for each promise. Every `Who` resolves to a ROLE, PERSON or SYSTEM row of `01-purpose/03-people.md`, never an AUDIENCE row. Every noun
+<!-- One table, one row for each promise. Every `Who` resolves to a ROLE, PERSON or SYSTEM row of `01-purpose/03-who.md`, never a CUSTOMER or BUILDER row. Every noun
      resolves to the glossary. A file with no rows is honest wherever the product is not built. -->
 | Id | Who | Does | Sees | Type | Tier | Status | Updated at |
 | --- | --- | --- | --- | --- | --- | --- | --- |

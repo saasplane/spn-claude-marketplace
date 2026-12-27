@@ -15,49 +15,30 @@ DRAFT. For authors and agents only; a site never draws this note. -->
 
 The public marketplace that delivers the instruments of the SaaS Plane agent. **The foundation states; this repository delivers.** Every rule here restates a chapter of the foundation book and adds none of its own — so what is genuinely this repository's is not the rules but the machinery: the code that reads them, the events it runs on, and the shape each instrument takes.
 
-Read the six [Purpose](docs/01-purpose/01-why.md) pages for the whole story, and [This repository](docs/01-purpose/README.md) for its scope.
+Read the four [Purpose](docs/01-purpose/README.md) pages for the whole story, and [What](docs/01-purpose/04-what.md) for its scope.
 
-## Problem
+## Why
 
 A rule that lives only in a book chapter reaches nobody, because an agent session never opens the book.
 
-Read [Scope](docs/01-purpose/README.md#scope) for the gap and why this repository authors no rule of its own.
+Read [Why](docs/01-purpose/01-why.md) for the problem, what having no channel would cost and why the plugins are public.
 
-## Vision
+## What
 
-The standard arrives in the session itself, as hooks, skills and references a runtime loads.
+Five plugins that carry the standards into a session as hooks, skills, references, lenses and agent briefs.
 
-Read [Holds](docs/01-purpose/README.md#holds) for what a marketplace changes.
-
-## The Way
-
-This repository works the SaaS Plane Way as the foundation states it, and does not narrow it.
-
-Read [The Way](https://foundation.saasplane.ai/purpose/how).
-
-## Approach
-
-It restates the book as installable instruments, and it holds a boundary.
-
-- Five kinds of instrument: plugins, hooks, skills, references and agents.
+- Five kinds of instrument: hooks, skills, references, lenses and agent briefs.
 - It owns the instruments, how one is shaped, what it may refuse, and how the set reaches a workspace.
 - It refuses to author a rule: a rule true of every repository belongs in the foundation book.
-- It is public because a runtime loads an instrument on your machine, with no grant.
 - It declares a world with no stack, so a tool run here must tolerate the absence of nodes.
 
-Read [Holds](docs/01-purpose/README.md#holds) for the five plugins, the five kinds and what it refuses to be.
+Read [What](docs/01-purpose/04-what.md) for the five plugins, the five kinds and what it refuses to be.
 
-## People
+## How
 
-Two kinds of reader consume it, and only one is a person: the developer and the `spnutils` CLI that installs the set.
+It works the SaaS Plane Way as the foundation states it, and does not narrow it: [The Way](https://foundation.saasplane.ai/purpose/how). A plugin restates the book and never invents a rule, and each restatement is stamped with what it read.
 
-Read [People](docs/01-purpose/03-people.md) for the builder, the partner and who it is not for.
-
-## Goals
-
-A restated rule never drifts from its chapter, and a checker compares every file that carries one against the book.
-
-Read [Refuses](docs/01-purpose/README.md#refuses) for why authoring no rule keeps it true.
+Read [How](docs/01-purpose/05-how.md) for the mindset, the shape of the repository and how a change reaches a session.
 
 ## Domains
 

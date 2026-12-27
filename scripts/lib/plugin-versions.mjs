@@ -13,6 +13,26 @@ import { join } from "node:path";
 /** `X.Y.Z`, numbers only, no leading zero — the shape of a plugin version and of a release tag's number. */
 export const VERSION_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
+/**
+ * `X.Y.Z-rc.N`, the shape of a candidate's version and of its tag's number: the plugins' review rounds, published on the `next`
+ * channel while a release is reviewed. The release `vX.Y.Z` is the approved candidate's exact contents, never rebuilt.
+ */
+export const CANDIDATE_PATTERN = /^((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))-rc\.([1-9]\d*)$/;
+
+/** The channel a candidate is published on; a release goes to the default channel. */
+export const CANDIDATE_CHANNEL = "next";
+
+/** `{ base, n }` for a candidate version, or null for anything else (a release included). */
+export function candidateOf(version) {
+  const found = CANDIDATE_PATTERN.exec(version);
+  return found ? { base: found[1], n: Number(found[2]) } : null;
+}
+
+/** True where `version` is a release `X.Y.Z` or a candidate `X.Y.Z-rc.N`. */
+export function isVersion(version) {
+  return VERSION_PATTERN.test(version) || CANDIDATE_PATTERN.test(version);
+}
+
 /** The field a manifest's version sits in, matched in place so the rest of the file keeps its bytes. */
 const VERSION_FIELD = /("version"\s*:\s*")([^"]*)(")/g;
 
@@ -70,11 +90,16 @@ export function readVersions(root) {
   }));
 }
 
-/** Numeric comparison of two `X.Y.Z` strings — `0.10.0` is above `0.9.0`. */
+/**
+ * Numeric comparison of two versions — `0.10.0` is above `0.9.0`. A candidate sits below the release it leads to
+ * (`0.77.0-rc.2` is below `0.77.0`) and above the candidates before it.
+ */
 export function compareVersions(a, b) {
-  const [pa, pb] = [a, b].map((v) => v.split(".").map(Number));
+  const [ca, cb] = [candidateOf(a), candidateOf(b)];
+  const [pa, pb] = [ca?.base ?? a, cb?.base ?? b].map((v) => v.split(".").map(Number));
   for (let i = 0; i < 3; i += 1) if (pa[i] !== pb[i]) return pa[i] - pb[i];
-  return 0;
+  if (ca && cb) return ca.n - cb.n;
+  return ca ? -1 : cb ? 1 : 0;
 }
 
 /**
@@ -90,11 +115,29 @@ export function newestReleaseNumber(lsRemoteOutput) {
   return numbers.sort(compareVersions).at(-1) ?? null;
 }
 
-/** The five tags a release cuts, each with its annotation's message. */
+/**
+ * The highest candidate number already tagged `v<base>-rc.N` among `git ls-remote --tags` output lines, or 0 where none is.
+ * Only the marketplace's own tag counts; a plugin's tag and a peeled `^{}` line are ignored.
+ */
+export function newestCandidateNumber(lsRemoteOutput, base) {
+  const numbers = lsRemoteOutput
+    .split("\n")
+    .map((line) => /\srefs\/tags\/v(\S+)$/.exec(line.trim())?.[1])
+    .map((version) => (version ? candidateOf(version) : null))
+    .filter((found) => found && found.base === base)
+    .map((found) => found.n);
+  return numbers.length ? Math.max(...numbers) : 0;
+}
+
+/**
+ * The five tags a release cuts, each with its annotation's message. A candidate's tags are `vX.Y.Z-rc.N` and
+ * `<plugin>--vX.Y.Z-rc.N`, and say in their message that they are a candidate on the `next` channel.
+ */
 export function releaseTags(plugins, version) {
   const each = plugins.map((plugin) => `${plugin.name} ${version}`).join(", ");
+  const note = candidateOf(version) ? ` (candidate, channel ${CANDIDATE_CHANNEL})` : "";
   return [
-    { name: `v${version}`, message: `SaaS Plane marketplace ${version}: ${each}` },
-    ...plugins.map((plugin) => ({ name: `${plugin.name}--v${version}`, message: `${plugin.name} ${version}` })),
+    { name: `v${version}`, message: `SaaS Plane marketplace ${version}${note}: ${each}` },
+    ...plugins.map((plugin) => ({ name: `${plugin.name}--v${version}`, message: `${plugin.name} ${version}${note}` })),
   ];
 }

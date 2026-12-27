@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/02-data/04-datasets.md",
-        "seen": "5d4df9e9"
+        "seen": "61114e7a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/02-data/04-datasets/",
-        "seen": "3c6021c9"
+        "seen": "543b5bc4"
       }
     ]
   }
@@ -103,6 +103,21 @@ A dataset carries the date its timeline is written against, `referenceDate` (nul
 ## Tests read through a provider
 
 A test reads sample records only through a provider, never by importing a record file, and **treats the dataset's `referenceDate` as now**, so relative dates and screenshots are the same on every run. A dataset a test reads always sets `referenceDate`.
+
+## Scenarios: a dataset is sized by the stories it plays
+
+**A dataset is sized by the scenarios its journeys play, in a fixed base layer for tests and named scenario layers for the demo, covering every state, variant, empty state and role, with no minimum row count, no filler rows and no test on demo rows** (`RULE.SUPPORT.APPS.356` · MUST · skill:spn-devex/build). The product lead writes each journey's demo scenario and cast at shape, from the partner's own domain and before any record: a happy path and one blocked or empty path.
+
+One source holds two layers. A small fixed **base layer** serves the tests, and every row in it exists to make a named case fail once. Named **scenario layers** serve the demo, and no test reads them. The Surface site reads both, so the site, the tests and the demo use one dataset. A dataset covers what the behaviours name:
+
+- every lifecycle state the behaviours name, and every record variant;
+- lists long enough to page and to filter;
+- one persona with nothing, so the empty states are real;
+- edge cases: long names, many tags, other languages, dates and currencies;
+- dates spread over weeks, and totals that add up;
+- one login for each role, including the least privileged.
+
+**`gen` reports a state with no record, a dangling reference, a record nothing reads and a scenario layer with no named story, and never gates on them** (`RULE.SUPPORT.APPS.357` · GUIDE). A dataset refuses a minimum row count, filler rows, tests that read demo rows, and records that change between runs.
 
 ## Sites are datasets; a long text is a file
 

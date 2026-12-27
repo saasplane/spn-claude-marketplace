@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/sample-template.md",
         "section": null,
-        "seen": "eb1aad5d"
+        "seen": "07fbe6a6"
       }
     ]
   },
@@ -64,7 +64,7 @@
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "SAMPLE", "siteType": "SURFACE", "pageType": "TOPIC", "fields": { "pageKind": …, "tree": … } } -->`. The site's page unit draws them: the trail, the design language above the
+<!-- Keys of the head, `<!-- spn:doc { "type": "SAMPLE", "siteType": "SURFACE", "pageType": "TOPIC", "fields": { "pageKind": …, "tree": … } } -->`. The site's page unit draws them: the trail, the design language above the
      title, and the title. Never write them as blocks. -->
 
 | Field | Holds |

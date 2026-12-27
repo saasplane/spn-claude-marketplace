@@ -5,15 +5,20 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
-        "seen": "4d19f9db"
+        "seen": "891983b5"
+      },
+      {
+        "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",
+        "section": "Partner estate — Launchpad hosts no partner infrastructure",
+        "seen": "613bcc27"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
-        "seen": "28e03507"
+        "seen": "67b0bb97"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "ccbbc660"
+        "seen": "6467debf"
       }
     ]
   }
@@ -32,6 +37,7 @@ Follow this walk from an empty folder to one sample platform answering on the la
 
 - **The door has three paths, and only two create anything** (`RULE.DEVEX.FUNCTION.105` · MUST · skill:spn-devex/bootstrap). *Start a new platform* writes the organization workstream; *join an existing platform* takes the joining path; *just look around* creates nothing.
 - **The ground is checked, never decided** (`RULE.DEVEX.FUNCTION.106` · MUST · skill:spn-devex/bootstrap). The accounts and sign-ins no tool can create — the toolchain, the GitHub organization and sign-in, the registry sign-in, the domain and its zone, the mail records, the cloud account with Organizations, the quota case and the identity seat, and the provider keys — are the ground, each with its already-done check and what it blocks (the first build, or the cloud walk), checked when the work first needs each one. The organization and a product's shape need Node and `spnutils` only; Docker, keys and the local stack are checked at the first build. An item is Done only when its check passes, and a cloud read runs only on the developer's approval at that step. The steps M1 to M5 of the manual minimum are its cloud items.
+- **The cloud is the partner's own, and Launchpad hosts none of it.** Launchpad never vends or manages a partner's AWS account; the estate lives only in the partner's own AWS account, through a role they grant, with approval for each apply. There is no vended or managed-account mode. Before AWS is connected, work runs with no cloud: the bootstrap pages and the runner's local estate.
 - **A new platform starts short, and the partner plans the rest** (`RULE.DEVEX.FUNCTION.108` · MUST · skill:spn-devex/bootstrap) and (`RULE.DEVEX.AGENT.193` · MUST · skill:spn-devex/bootstrap). After a few chat questions (the path, the workspace's name, who it is for, the product in one sentence) the first workstream, the organization, is written from bootstrap's layout data; the next one or two, one product's shape and its first build, are written from the same data when the partner takes them. The agent suggests each next workstream and never lays the whole foundation out ahead of the answers.
   - **The organization is always made.** It holds the purpose, the map of products with each one's planned repository, the industry brief, the brand basics, the team, the goals blueprint, and who pays with the model options. It is a conversation and needs no Docker. It leaves the workspace repository's docs, the infra repository declaring the organization layer without standing it up, and the Workspace docs site opening on its Concept page.
   - **The second is optional and holds one product's shape**, in three chunks: A the high level, B the domains and the contract, C real units. The third is that product's first build, where Docker and the keys are checked, the dataset is swapped for the service behind the same client, and release 0.1 feeds the Changelog, the Guides and the Reports.

@@ -2,16 +2,17 @@
 {
   "type": "REFERENCE",
   "restates": {
+    "docs": [],
+    "decisions": [],
     "files": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/app-page-kinds",
-        "seen": "a82f1706"
+        "seen": "7013a16a"
       }
     ]
   }
 }
 -->
-
 # The specs of the app patterns, as a partner has them
 
 **The book owns every file here and this folder is a copy.** They are byte-identical to

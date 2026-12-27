@@ -10,17 +10,17 @@
       },
       {
         "path": "spn-foundation/docs/03-behaviors/README.md",
-        "seen": "bc38cdb1"
+        "seen": "ea5ce378"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/01-common/02-flow-patterns.md",
         "section": "First run",
-        "seen": "2e12bede"
+        "seen": "6b87f6dd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
         "section": "HOME_APP",
-        "seen": "29096dcc"
+        "seen": "c820461d"
       }
     ]
   }

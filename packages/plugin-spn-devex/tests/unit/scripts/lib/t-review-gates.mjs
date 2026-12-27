@@ -3,7 +3,7 @@
 import { join } from "node:path";
 import { LIB } from "../../../helpers/harness.mjs";
 
-const { checkActClaims, actsClaimed, checkShownFile, checkFileChangeTable, checkProposalMarks, checkChangeReviewed, pastFloor, claimsDone, proposes, gatesOn, proofsMissing, patchCommits } = await import(join(LIB, "review-gates.ts"));
+const { checkActClaims, actsClaimed, proposalMarkStats, checkLiveNow, checkTemplateReviewed, checkShownFile, checkFileChangeTable, checkProposalMarks, checkChangeReviewed, pastFloor, claimsDone, proposes, gatesOn, proofsMissing, patchCommits } = await import(join(LIB, "review-gates.ts"));
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {
@@ -141,6 +141,54 @@ ok("somebody else's act and a past reading are not claims", actsClaimed("PR 438 
 ok("a read-only ask is never held to the ledger", checkActClaims("I pushed it.", { commits: [], acts: [], work: { steps: ["read"], stepAt: { read: 1 } } }, true).length === 0);
 ok("the check is silent where the gates are off", checkActClaims("I pushed it.", none, false).length === 0);
 ok("a code block's words are not a claim", actsClaimed("```\nI pushed it\n```").length === 0);
+
+console.log("=== the enough checks: proven properly (Q282 A)");
+{
+  const four = { commits: [c(10, "a.ts", "b.ts", "c.ts", "d.ts")] };
+  const long = { commits: [{ at: 10, paths: ["a.ts"], lines: 140 }] };
+  const small = { commits: [c(10, "a.ts")] };
+  ok("[MKT.HOOKS.623] [RULE.DEVEX.AGENT.206] a claim of done for a patch past three files is sent back once, naming the change reviewer and the proof", checkChangeReviewed("All done.", four, true).length === 1 && checkChangeReviewed("All done.", four, true)[0].message.includes("change reviewer"));
+  ok("[MKT.HOOKS.623] a claim of done for a patch past a hundred changed lines is sent back too", checkChangeReviewed("All done.", long, true).length === 1);
+  ok("[MKT.HOOKS.623] a small patch is held only at the claim of ready, and a reviewed patch passes", checkChangeReviewed("All done.", small, true).length === 0 && checkChangeReviewed("All done.", { ...four, reviewAt: 20 }, true).filter((one) => one.message.includes("started no change review")).length === 0);
+  ok("[MKT.HOOKS.623] the gate is on in the builders' workspace and opt-in for a partner, and off when turned off", gatesOn("/nowhere", { SPN_REVIEW_GATES: "on" }) === true && gatesOn("/nowhere", { SPN_REVIEW_GATES: "off" }) === false && gatesOn("/nowhere", {}) === false);
+}
+
+console.log("=== the ledger's serves and installs, and what a handover lists");
+ok("[MKT.HOOKS.613] [RULE.DEVEX.AGENT.218] a serve started is an act, named by its app", W.actOf("spnutils apps dev platform", "listening on http://127.0.0.1:9448\n")?.kind === "serve-start" && W.actOf("spnutils apps dev platform", "listening\n").ref === "platform");
+ok("[MKT.HOOKS.613] a serve that printed an error is no act, and a stop is one", W.actOf("spnutils apps dev platform", "Error: EADDRINUSE\n") === null && W.actOf("spnutils apps stop platform", "stopped\n")?.kind === "serve-stop");
+ok("[MKT.HOOKS.613] an install is an act on its output", W.actOf("claude plugin install spn-devex", "installed\n")?.kind === "install" && W.actOf("claude plugin install spn-devex", "") === null);
+ok("[MKT.HOOKS.613] what runs is each serve started and not stopped since", JSON.stringify(W.runningNow([{ kind: "serve-start", project: "p", ref: "platform" }, { kind: "serve-start", project: "p", ref: "docs" }, { kind: "serve-stop", project: "p", ref: "docs" }])) === JSON.stringify(["platform"]));
+const RUNNING = ["platform"];
+ok("[MKT.HOOKS.613] [RULE.DEVEX.AGENT.218] known-bad: a handover that says nothing is live while a serve runs is sent back, naming it", checkLiveNow("live now: none\n", RUNNING)[0]?.message.includes("platform"));
+ok("[MKT.HOOKS.613] a handover that names what runs, one with nothing running and a reply with no such line pass", checkLiveNow("live now: platform on :9448\n", RUNNING).length === 0 && checkLiveNow("live now: none\n", []).length === 0 && checkLiveNow("Done.", RUNNING).length === 0);
+{
+  const stats = proposalMarkStats("I propose this.\n| Today | The hook reads pages | checks/page-template.ts:5 |\n| Today | nothing cited | nowhere |\n| New | A card | none found |");
+  ok("[MKT.HOOKS.612] a reply's marks and cited Today lines are counted for the loop stream", stats.marked === 3 && stats.cited === 1, JSON.stringify(stats));
+}
+{
+  W.alreadyTold(BASE, "s26", "refused|ready", "1");
+  ok("[MKT.HOOKS.612] a refusal said and then no longer earned is taken once, which is what `fixed` records", W.takeTold(BASE, "s26", "refused|ready") === true && W.takeTold(BASE, "s26", "refused|ready") === false);
+}
+
+console.log("=== a page is not called ready before it was looked at against its template");
+{
+  const looked = { commits: [], templateReviews: [{ at: 5, page: "docs page check" }] };
+  const bare = { commits: [], templateReviews: [] };
+  const refused = checkTemplateReviewed("The showcase is ready for your review.", bare, true);
+  ok("[MKT.HOOKS.615] [RULE.DEVEX.AGENT.239] known-bad: a reply that calls a showcase ready with no template review on the ledger is sent back, with the Ready table named", refused.length === 1 && refused[0].message.includes("Ready table") && refused[0].message.includes("1440 and 390"), JSON.stringify(refused));
+  ok("[MKT.HOOKS.615] [RULE.DEVEX.AGENT.239] the same reply passes once a template review is on the ledger", checkTemplateReviewed("The showcase is ready for your review.", looked, true).length === 0);
+  ok("[MKT.HOOKS.615] a site page called ready is held to it as well", checkTemplateReviewed("The pricing page is ready.", bare, true).length === 1);
+  ok("[MKT.HOOKS.615] a plan, a wait and a reply about no page are not held", ["The page will be ready after the review.", "The showcase is not ready.", "Tests are green; the arc is ready to run."].every((text) => checkTemplateReviewed(text, bare, true).length === 0));
+  ok("[MKT.HOOKS.615] a read-only window is not held, and nor is a window whose gates are off", checkTemplateReviewed("The page is ready.", { ...bare, work: { steps: ["read"] } }, true).length === 0 && checkTemplateReviewed("The page is ready.", bare, false).length === 0);
+}
+console.log("=== the commands a window ran, and the pages it looked at");
+{
+  ok("[MKT.HOOKS.616] the words of a command are read after its program", W.commandWordsOf("cd x && spn-devex workstream review open 042 --surface :9449") === "workstream review open" && W.commandWordsOf("ls") === null);
+  W.noteCommandRun(BASE, "s29", "workstream review open");
+  W.noteTemplateReview(BASE, "s29", "spn-surface:review");
+  const held = W.patchOf(BASE, "s29");
+  ok("[MKT.HOOKS.616] a run and a template review are kept on the ledger", held.commandRuns?.[0]?.words === "workstream review open" && held.templateReviews?.[0]?.page === "spn-surface:review", JSON.stringify(held));
+}
 
 console.log("=== the loop stream");
 const L = await import(join(LIB, "loop-log.ts"));

@@ -10,29 +10,29 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/README.md",
-        "seen": "9d8e7863"
+        "seen": "bd2dee64"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-        "seen": "0f92b6f1"
+        "seen": "5ededf6b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/03-surfaces/03-service-namespaces.md",
-        "seen": "ef45bfcd"
+        "seen": "a2e13a1d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "0df1f09f"
+        "seen": "b0cafd18"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
         "section": "A task has three possible fates, and promotion is only one of them",
-        "seen": "2c989bf3"
+        "seen": "67cc8024"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
         "section": "Repo tasks",
-        "seen": "4f718a18"
+        "seen": "d7b1d762"
       }
     ]
   }
@@ -93,7 +93,7 @@
   - **Should this be built at all?** Every need enters the ladder and descends only with justification: use what exists, extend by configuration, generalize into a platform capability, build domain-specific, and customer-specific only as a governed, recorded exception. If a second product would need it, it is platform.
   - **Is this the smallest design that meets the requirement?** Simplicity is a budget: every abstraction and layer spends complexity the team repays forever. Pick the smaller when two designs both work.
   - **Is the paved road still the easiest way?** If a workaround is easier than the golden path, the road is the defect — fix the path, not the developer. An undocumented deviation is a defect regardless of the excuse.
-  - **Does the process hold?** Four permanent branches, the path to `main` chosen at each promotion and held by a required `promotion-source` job, everything by pull request, mechanical steps as commands, never instructions. The checks jobs are required on `develop` and on `main` and are never bypassed, except for a promotion whose head already passed them on `develop`. A check that cannot fail is not written: a repository is held only to the checks that can find something in it.
+  - **Does the process hold?** Four permanent branches, the path to `main` chosen at each promotion and held by a required `promotion-source` job, everything by pull request, mechanical steps as commands, never instructions. The checks jobs are required on `develop` and on `main` and are never bypassed, except for a promotion whose head already passed them on `develop`. A check that cannot fail is not written: a repository is held only to the checks that can find something in it. A gate's answer is made once and read wherever it is asked: a test file's verdict is stored under its key, and the push, the pull request, the dry run and the release each read it before they run anything. A name or a field renamed or removed is removed in the same change, with no `@deprecated` alias kept.
   - **Where does a repo-scoped script belong, and is anyone asking?** Ask who invokes it before you ask what it must know. A person or a pipeline reaches for a `tasks/` script or a CLI command, and the agent's own loop reaches for a hook, so a check the agent runs belongs in the plugin under `hooks/` or `hooks/tools/`. The bar there is foundational: a check every SaaS Plane repository owes, proposed and built only once approved (`RULE.DEVEX.FUNCTION.060` · MUST · skill:spn-devex/build). A `tasks/` script **stays** where the work is this repository's, is **promoted** to a CLI command where it reads what SPN manifests declare, or **retires** where it was a workaround for something the platform did not answer and now does. **Retirement is the outcome people miss, and the most common one** — promote a workaround and you make it permanent (`RULE.SUPPORT.APPS.121` · MUST · skill:spn-apps/implement).
   - **Is the foundation making the team faster**, not merely more correct? A velocity claim is checked against the engineering outcomes the purpose part names.
 - **The readability bar** — held by the doc hooks at write time.

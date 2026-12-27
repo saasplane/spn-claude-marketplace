@@ -9,11 +9,11 @@ description: Decide what a node IS, and design a requirement inside that shape -
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-        "seen": "9fcbeb4a"
+        "seen": "315249c6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
@@ -23,7 +23,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The masthead, and the opening",
-        "seen": "f78e60b7"
+        "seen": "ddba79ac"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
@@ -33,7 +33,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "A page is written in two passes",
-        "seen": "74415945"
+        "seen": "7c9611d7"
       }
     ]
   }
@@ -162,6 +162,7 @@ Every unanswered question is a card with **real options and a recommendation**. 
   | concept overview | the area's benefit line | the area's what line | what this area covers · why read on · what the pages below cover |
 
   Plain means everyday words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same sentence does not explain. The argument starts in the first section: for an approach page that is `Why`, then `What`, `How`, `Open` and `Deferred`, with no `Terms` section. **Write the Title and the Summary yourself, from the kind's row and its approved example, and keep them current as the page grows** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check); do not ask the developer to approve one. The foundation Concept page's Title and Summary are the one exemption, fixed by `DEC.DEVEX.WORKSPACE.143`.
+- **A page of every kind is written in two passes, the text first and the blocks second.** The first pass writes the page kind's sections, and under each subsection a topic name, its claim and its content in plain sentences, with no block chosen. The second pass takes each subsection in turn, reads what its content is, and picks the block that shows it best. A page shown to the developer holds no placeholder and no empty section. A page of the Docs site is the exception to the masthead above: its head is its own (eyebrow, title, one-sentence description, head facts, summary, facts grid), read from the page's head block, and its body opens on `## Overview` with nothing between the head and that heading.
 - A question deliberately not answered is **deferred with a trigger** — what would bring it back.
 
 ## The views that take part
@@ -329,7 +330,7 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **A proposal with one sign of complexity or more goes to one fresh panel before you see it** (`RULE.DEVEX.FUNCTION.115` · MUST · skill:spn-devex/ideate)
 - **Before any card is raised, at any number of signs, the agent asks whether what you have already said in the exchange answers it** (`RULE.DEVEX.FUNCTION.116` · MUST · skill:spn-devex/ideate)
 - **A docs finding in a file the turn wrote is sent back and fixed before the reply** (`RULE.DEVEX.FUNCTION.117` · MUST · skill:spn-devex/ideate)
-- **Before a build arc opens on a new shape, the agent draws the model whole, its constructs, its boundaries, its domains, what each owns and how they compose, and walks every reader through it on paper.** (`RULE.DEVEX.FUNCTION.128` · MUST · skill:spn-devex/ideate)
+- **Before a change opens on a new shape, the agent draws the model whole, its constructs, its boundaries, its domains, what each owns and how they compose, and walks every reader through it on paper.** (`RULE.DEVEX.FUNCTION.128` · MUST · skill:spn-devex/ideate)
 - **A stage is a step of the lifecycle, and a function is a discipline of the team; the two are never one list** (`RULE.DEVEX.TEAM.001` · MUST · skill:spn-devex/ideate)
 - **SaaS Plane serves the functions that build the product, and no others** (`RULE.DEVEX.TEAM.003` · MUST · skill:spn-devex/ideate)
 - **A lens names the measures its function is judged by, so a review says which one a change moves, and which way** (`RULE.DEVEX.TEAM.004` · MUST · skill:spn-devex/ideate)
@@ -371,14 +372,11 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **Each arc state says what a new piece of work does, so no fix lands outside an arc** (`RULE.DEVEX.WORKSPACE.516` · MUST · skill:spn-devex/ideate)
 - **While the shape is discussed, a find stays on the ideate arc, and no build arc opens until the ideate arc proposes it** (`RULE.DEVEX.WORKSPACE.519` · MUST · skill:spn-devex/ideate)
 - **A page of every kind is written in two passes, the text first and the blocks second** (`RULE.DEVEX.WORKSPACE.533` · MUST · skill:spn-devex/ideate)
-- **The page holds a bar, the frame and the page's markup, and nothing else** (`RULE.DEVEX.WORKSPACE.535` · MUST · skill:spn-devex/ideate)
-- **The page names the design system and the app's stylesheet in two metas, and the shared script builds the frame's document** (`RULE.DEVEX.WORKSPACE.536` · MUST · skill:spn-devex/ideate)
-- **The frame's document, the metas, the template names and the notes list change only with a new stylesheet version** (`RULE.DEVEX.WORKSPACE.537` · MUST · skill:spn-devex/ideate)
-- **A decision you give lives on the arc it moves, written in the reply that agrees it** (`RULE.DEVEX.WORKSPACE.544` · MUST · skill:spn-devex/ideate)
+- **Every direction becomes a decision, and a landed change is never reopened** (`RULE.DEVEX.WORKSPACE.544` · MUST · skill:spn-devex/ideate)
 - **A sample follows what it depends on: an edit checks it against the current standard for its kind first, and a standard that lands under it puts a row on the arc to re-cut it** (`RULE.DEVEX.WORKSPACE.546` · MUST · skill:spn-devex/ideate)
-- **A page whose sidebar lists other pages is the index page, built from `templates/docs/pages/index-template.html`, and it never has a sidebar of its own** (`RULE.DEVEX.WORKSPACE.550` · MUST · skill:spn-devex/ideate)
 - **A design-language construct page holds its spec in a fold** (`RULE.DEVEX.WORKSPACE.551` · MUST · skill:spn-devex/ideate)
 - **A docs page has four regions, and each one behaves the same on every page** (`RULE.DEVEX.WORKSPACE.553` · MUST · skill:spn-devex/ideate)
+- **A workstream is one reason, and every change it needs** (`RULE.DEVEX.WORKSPACE.589` · MUST · skill:spn-devex/ideate)
 - **Registering is optional, and the chain is complete without it.** (`RULE.LAUNCHPAD.CONTROL_PLANE.001` · MUST · skill:spn-devex/ideate)
 - **Launchpad is built at the partner stage, on the same backbone and with the same stack every adopter gets. It consumes the published packages rather than reading around them.** (`RULE.LAUNCHPAD.CONTROL_PLANE.002` · MUST · skill:spn-devex/ideate)
 - **Launchpad is a stage, not a sixth domain.** (`RULE.LAUNCHPAD.CONTROL_PLANE.003` · MUST · skill:spn-devex/ideate)

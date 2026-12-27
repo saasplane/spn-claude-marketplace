@@ -32,7 +32,7 @@ import { emit, eventWorkspace, readPayload, type Payload, type Verdict } from ".
 import { arcIdsOf, logEvent, readArc, readSheet, writeWhole } from "../lib/workstream.ts";
 import { changedEntries, goFileOf, readGo, type ScopeSheet } from "../lib/go-plan.ts";
 import { runbookNote } from "../lib/runbooks.ts";
-import { alreadyTold, commandWrites, fromWorkspace, addSteps, noteRead, noteReview, patchOf, recordGoes, recordWrites, setWork, workOfOrder } from "../lib/window.ts";
+import { alreadyTold, commandWrites, fromWorkspace, addSteps, noteRead, noteReview, noteTemplateReview, patchOf, recordGoes, recordWrites, setWork, workOfOrder } from "../lib/window.ts";
 import { checkSaasplaneEnv } from "../checks/saasplane-env.ts";
 import { checkDoc, bashWrites } from "../checks/doc-check.ts";
 import { gateDocumentsFirst, gateClose, moves } from "../checks/split-plan.ts";
@@ -57,6 +57,7 @@ import { mapRows, resolvedRow, rowsFor, type MapRow, type Trigger } from "../lib
 /** An arc's address as a pattern part, read from `ARC_ID`: `N<nnn>`, `ideate` or `follow-ups`. */
 const ARC_PART = ARC_ID.source.slice(1, -1);
 import { checkChildSize } from "../checks/child-size.ts";
+import { briefRefusal } from "../checks/decided-anchor.ts";
 import { checkReadSize } from "../checks/read-size.ts";
 import { checkArcStatus } from "../checks/arc-status.ts";
 import { checkProofRun } from "../checks/proof-run.ts";
@@ -73,10 +74,14 @@ import { loopEvent, workName } from "../lib/loop-log.ts";
 import { currentFactFor } from "../lib/facts-current.ts";
 import { applies as shellPageApplies, checkShellPage } from "../checks/shell-page.ts";
 import { applies as sqlSampleApplies, checkSqlSample } from "../checks/sql-sample.ts";
+import { applies as datasetCapApplies, checkDatasetCap } from "../checks/dataset-cap.ts";
 import { checkRestatesFirst } from "../checks/restates-first.ts";
 import { checkReportAsked } from "../checks/report-asked.ts";
 import { applies as keptPathsApplies, checkKeptPaths } from "../checks/kept-paths.ts";
 import { applies as commitByPathApplies, checkCommitByPath } from "../checks/commit-by-path.ts";
+import { applies as signatureApplies, checkSignature } from "../checks/signature.ts";
+import { applies as shellRefusalsApplies, checkShellRefusals } from "../checks/shell-refusals.ts";
+import { applies as helperTemplateApplies, checkHelperTemplate } from "../checks/helper-template.ts";
 import { applies as commitStagedApplies, checkCommitStaged } from "../checks/commit-staged.ts";
 import { checkAgentModel, launchDefaultModel, launchOrderModel } from "../checks/agent-model.ts";
 import { applies as workstreamOpenApplies, checkWorkstreamOpen } from "../checks/workstream-open.ts";
@@ -144,6 +149,12 @@ const CHECKS: Check[] = [
     applies: (_path, command) => seatPrintApplies(command) },
   { name: { group: "commit-by-path", action: "commit-by-path" }, run: checkCommitByPath, needs: ["command"],
     applies: (path, command) => commitByPathApplies(path, command) },
+  { name: { group: "signature", action: "signature" }, run: checkSignature, needs: ["command"],
+    applies: (path, command) => signatureApplies(path, command) },
+  { name: { group: "shell-refusals", action: "shell-refusals" }, run: checkShellRefusals, needs: ["command", "file_path"],
+    applies: (path, command) => shellRefusalsApplies(path, command) },
+  { name: { group: "helper-template", action: "helper-template" }, run: checkHelperTemplate, needs: ["file_path"],
+    applies: (path) => helperTemplateApplies(path) },
   { name: { group: "commit-staged", action: "commit-staged" }, run: checkCommitStaged, needs: ["command"],
     applies: (path, command) => commitStagedApplies(path, command) },
   { name: { group: "publish-lockstep", action: "publish-lockstep" }, run: checkPublishLockstep, needs: ["command"],
@@ -181,6 +192,7 @@ const CHECKS: Check[] = [
   { name: { group: "file-kind", action: "file-kind" }, run: checkFileKind, needs: ["file_path"], applies: (path) => fileKindApplies(path) },
   { name: { group: "page-title", action: "page-title" }, run: checkPageTitle, needs: ["file_path"], applies: (path) => pageTitleApplies(path) },
   { name: { group: "sql-sample", action: "sql-sample" }, run: checkSqlSample, needs: ["file_path"], applies: (path) => sqlSampleApplies(path) },
+  { name: { group: "dataset-cap", action: "dataset-cap" }, run: checkDatasetCap, needs: ["file_path"], applies: (path) => datasetCapApplies(path) },
   { name: { group: "report-asked", action: "report-asked" }, run: checkReportAsked, needs: ["file_path"], applies: () => true },
   { name: { group: "figure-spacing", action: "figure-spacing" }, run: checkFigureSpacing, needs: ["file_path"],
     applies: (path) => PROSE_SUFFIXES.some((s) => path.endsWith(s)) },
@@ -580,6 +592,11 @@ export function dispatch(payload: Payload): Verdict {
   // window's later rows, and its arguments are written nowhere.
   if (payload.tool_name === "Skill") {
     carry();
+    // THE SURFACE REVIEW SKILL IS A REVIEW OF A PAGE AGAINST ITS TEMPLATE, and goes on the ledger so the window may call a page ready (RULE.DEVEX.AGENT.239).
+    try {
+      const root = eventWorkspace(payload.cwd ?? process.cwd());
+      if (root && payload.session_id && (payload.tool_input as { skill?: unknown } | undefined)?.skill === "spn-surface:review") noteTemplateReview(root, payload.session_id, "spn-surface:review");
+    } catch { /* a ledger that cannot be written is a window that is nudged less */ }
     try { const note = workNote(payload); return note ? { note } : null; } catch { return null; }
   }
   // A LAUNCH OF A HELPER AGENT has no path or command, so nothing below has anything to read in it.
@@ -593,6 +610,11 @@ export function dispatch(payload: Payload): Verdict {
       }
     } catch { /* a ledger that cannot be written is a window that is nudged less */ }
     let refused: Verdict = null;
+    // A HELPER'S BRIEF THAT SAYS "DECIDED WITH THE DEVELOPER" CITES WHAT HOLDS IT (RULE.DEVEX.AGENT.100): a decision is looked up and never invented.
+    try {
+      const why = briefRefusal(String((payload.tool_input as { prompt?: unknown } | undefined)?.prompt ?? ""));
+      if (why) return refusedBy("decided-anchor", { deny: `Denied: ${why}` }, true);
+    } catch { /* a brief that cannot be read is let through */ }
     try { refused = span({ group: "agent-model", action: "agent-model" }, () => checkAgentModel(payload)); } catch { refused = null; }
     if (refused) return refusedBy("agent-model", refused);
     try { refused = span({ group: "launch", action: "launch" }, () => checkLaunch(payload)); } catch { refused = null; }
@@ -607,6 +629,11 @@ export function dispatch(payload: Payload): Verdict {
     let refused: Verdict = null;
     try { refused = span({ group: "order-picture", action: "order-picture" }, () => checkOrderPicture(payload)); } catch { refused = null; }
     if (refused) return refusedBy("order-picture", refused);
+    try {
+      const written = (supplied as { content?: unknown; new_string?: unknown }).content ?? (supplied as { new_string?: unknown }).new_string;
+      const why = isOrderBrief(String((supplied as { file_path?: unknown }).file_path ?? "")) && typeof written === "string" ? briefRefusal(written) : null;
+      if (why) return refusedBy("decided-anchor", { deny: `Denied: ${why}` }, true);
+    } catch { /* a brief that cannot be read is let through */ }
   }
 
   // A PUBLISH WRITES NO FILE HERE, so no other check has anything to read in it. It gets the one

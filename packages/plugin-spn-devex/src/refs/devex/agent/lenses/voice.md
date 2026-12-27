@@ -11,24 +11,24 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/01-core/01-common/01-standards.md",
         "section": "The words of a page, by what it is for",
-        "seen": "55fed4ca"
+        "seen": "68d29af1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-        "seen": "0f92b6f1"
+        "seen": "5ededf6b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "f06f1c51"
+        "seen": "901974e4"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-        "seen": "8218ca6c"
+        "seen": "1410bbbc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The masthead, and the opening",
-        "seen": "f78e60b7"
+        "seen": "ddba79ac"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -43,7 +43,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
         "section": "Structure rules",
-        "seen": "561d19d0"
+        "seen": "b2ef8dcf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
@@ -53,12 +53,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
         "section": "The behaviour row",
-        "seen": "a98fd7e0"
+        "seen": "519db269"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
         "section": "Naming rules",
-        "seen": "c71759d8"
+        "seen": "c8b9941e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
@@ -157,12 +157,12 @@
   - **A reader never meets a rule id in running text.** A rule's tag stays in the source, where a check, a test and a restatement find it, and a sentence a person reads says the rule in words. A drawn page holds no rule id at all.
   - **A house word is explained where a page first uses it, and the list of house words is data.** *Seam*, *port*, *estate*, *lens*, *construct*, *register*, *enablement*, *seat*, *arc*, *tier*, *node* and *kind* each get a clause at first use. A new house word enters the list in the change that first uses it.
   - **A term names its area, and a generic word is not a name** (`RULE.DEVEX.WORKSPACE.146` · MUST · short). A second word only where the first collides head-on.
-  - **A construct is prose, read to Parts**: Overview, Terms, Model, Parts, Boundary, Binds; the masthead alone above the first heading; a construct types no proof.
-  - **The masthead is three levels, all plain language** (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check): Title, one-sentence Summary, one-paragraph Description; a number, slogan, figure of speech or unexplained book word is a finding. The foundation Concept page's Title and Summary are fixed (DEC.DEVEX.WORKSPACE.143), and a new Title or Summary the developer has not approved is a finding.
+  - **A construct is prose, read to Parts**: Overview, Terms, Model, Parts, Boundary, Binds; nothing but the head above the first heading; a construct types no proof.
+  - **The masthead is three levels, all plain language** (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check): Title, one-sentence Summary, one-paragraph Description; a number, slogan, figure of speech or unexplained book word is a finding. On a Docs page the head is its own: eyebrow, title, one-sentence `description`, head facts (Status, Updated), the optional one-paragraph `summary`, then the facts grid, each read from the head block and never from the body; the body opens on `## Overview`, with no `# Title` line, no lead paragraph and no `For:` or `Status:` line before the first `##`. A first-time line is not a section on any page. The foundation Concept page's Title and Summary are fixed (DEC.DEVEX.WORKSPACE.143), and a new Title or Summary the developer has not approved is a finding.
   - **A report uses plain words — MUST**: *docs folder*, *design topic*, *project type*, *worked out from*, *implement*, *folder*, *test*; the book's term only in `code`; the unit defined before it is counted.
   - **A behaviour row is a record with a shape, and two of its cells are not yours to write** (`RULE.DEVEX.WORKSPACE.128` · GUIDE). The agent writes `Status` and `Updated at` from a named run; `Sees` is never empty; a status is a reading, never a claim.
   - **A foundation row is a promise of five cells, and a built repository's row carries all ten** (`RULE.DEVEX.WORKSPACE.131` · GUIDE) (`RULE.DEVEX.WORKSPACE.132` · MUST · check:corpus); a foundation row claiming a status is refused.
-  - **A persona is who the rows speak for, and the audience is a different set.** Every persona names the construct that defines it, and a behaviour row's subject is a persona, never an actor (`RULE.DEVEX.WORKSPACE.090` · GUIDE).
+  - **A persona is who the rows speak for, and the side is a different set.** The side, `CUSTOMER` or `BUILDER`, says who benefits from the repository; every persona (`ROLE`, `PERSON` or `SYSTEM`) names the construct that defines it and the side it acts for, and a behaviour row's `Who` is a persona, never a side (`RULE.DEVEX.WORKSPACE.090` · GUIDE). The one people table is drawn on the Who page, `01-purpose/03-who.md`.
   - **A register row is a record and stays one** (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check): one clause a sentence, the ruling and nothing else, no *you*.
   - **An edit leaves what it touched at standard** (`RULE.DEVEX.WORKSPACE.142` · MUST · check:doc-check), and the reach stops at the file the change opened.
   - **A number in prose only when the set is closed and the sentence names what it holds** (`RULE.DEVEX.WORKSPACE.144` · MUST · check:doc-check). Ask what happens when somebody adds one.

@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/06-jobs.md",
-        "seen": "70997332"
+        "seen": "c60d16b4"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/06-jobs/",
-        "seen": "845b475d"
+        "seen": "e2b9edb0"
       }
     ]
   }
@@ -28,7 +28,7 @@
 
 ## Giving up has two names, on purpose
 
-**`FAILED` and `TIMEOUT` are both giving up, and they are separate deliberately.** One means the work decided it could not finish; the other means nobody decided anything and the clock ran out. They point at different problems and they are fixed differently.
+**`FAILED` and `TIMEOUT` are both giving up, and they are separate deliberately.** One points at a destination that answered badly; the other at a destination that did not answer. A single value would make those two problems look like one.
 
 ## What a run record is for
 

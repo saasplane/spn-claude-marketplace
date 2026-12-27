@@ -1,7 +1,7 @@
 // The container recipes of the site categories (MARKETING, MARKETPLACE, RESOURCES): one recipe for each kind, each case a form of it, drawn with
 // the words of the category's brief. A recipe returns the section's node, or null where the language has no recipe for that kind or case, and
 // the caller then draws the kind from its catalogue description.
-import { DOORS_SURFACE, GRID, U, act, art, bare, dsAtLeast, dsHas, quote, badge, btn, cells, col, doors, eyebrow, feat, fitem, grid, item, lines, link, muted, row, sec, slot, table, txt, vl } from "./kit.ts";
+import { DOORS_SURFACE, GRID, U, act, art, bare, dsAtLeast, dsHas, quote, badge, btn, cells, col, doors, eyebrow, feat, filters, fitem, grid, item, lines, link, muted, optionFilter, row, sec, slot, table, textFilter, txt, vl } from "./kit.ts";
 import { bannerOf, coverOf, currencyOf, drawing, faceMedia, faceOf, personNamed, firstItem, logoOf, orgIn, orgNamed, personByKey, recordByKey, sellerOrg, subjects, teacherOf, wideOf } from "./media.ts";
 import type { Brief, Line } from "./words.ts";
 import type { Tree } from "./types.ts";
@@ -11,7 +11,7 @@ const iconLine = (l: Line): Tree => ({ key: l[0], title: l[1], description: l[2]
 const stepLine = (l: Line): Tree => ({ key: l[0], title: l[1], description: l[2] });
 const factsOf = (b: Brief): Tree[] => b.facts.map((f) => eyebrow(f));
 const cta = (b: Brief): Tree[] => [act("main", b.heroCta[0], "#doors", true), act("second", b.heroCta[1], "#docs")];
-const SURFACE_RAISED = { raised: true, elevation: "LG" };
+const SURFACE_RAISED = { isRaised: true, elevation: "LG" };
 const field = (label: string, ctl: Tree): Tree => {
   const value = (ctl.props?.valueLink as Tree | undefined)?.value ?? "";
   return U("DSForm.Field", { label, validators: [], attributeLink: vl(value) }, [ctl]);
@@ -39,25 +39,25 @@ function hero(b: Brief, c: string): Tree {
   const words = own ? { ...base, actions: [act("main", own[2], "#doors", true), act("second", own[3], "#docs")] } : { ...base, actions: cta(b), facts: factsOf(b) };
   switch (c) {
     case "ON_SCENE": return b.pictures?.scene && drawing(b.pictures.scene, b.picture.hero, "16:7") ? sec([feat({ ...words, textAlign: "START" }, "PAGE")], "XL", "BASE", { mediaNode: drawing(b.pictures.scene, b.picture.hero, "16:7"), mediaScrim: "START" }) : sec([feat({ ...words, textAlign: "START" }, "PAGE")], "XL", "BASE", { mediaNode: bare("scene", "16:7"), pattern: "DOTS", fadedEdges: true });
-    case "UNDER": return sec([feat({ ...words, type: "MEDIA_BOTTOM", textAlign: "START", frames: ["MEDIA"], surface: SURFACE_RAISED, media: art(slot("The whole product, wide", "16:7")) }, "PAGE")], "LG");
-    case "BACKDROP": return sec([feat({ ...words, type: "BACKDROP", media: art(bare("backdrop-photo", "16:7")) }, "PAGE")], "LG");
+    case "UNDER": return sec([feat({ ...words, mediaPlacement: "BOTTOM", textAlign: "START", lookParts: ["MEDIA"], look: SURFACE_RAISED, media: art(slot("The whole product, wide", "16:7")) }, "PAGE")], "LG");
+    case "BACKDROP": return sec([feat({ ...words, mediaPlacement: "BACKDROP", media: art(bare("backdrop-photo", "16:7")) }, "PAGE")], "LG");
     case "WORDS_ALONE": return sec([feat({ ...base, actions: cta(b), textAlign: "CENTER" }, "PAGE")], "LG");
     case "ARTICLE_HEAD": return sec([feat({ eyebrow: eyebrow("Guide"), title: b.article.title, description: b.article.lede, facts: [{ mtype: "TEXT", text: b.article.by, startIcon: "USER" }, { mtype: "TEXT", text: b.article.date, startIcon: "CALENDAR" }] }, "PAGE")], "LG");
-    case "FORM_BESIDE": return sec([feat({ type: "SPLIT_END", eyebrow: badge("Live webinar", "PRIMARY", "SOLID"), title: "Ship a new app in a week", description: "Watch a team go from an empty folder to a signed-in, role-aware app, live on 12 December at 16:00 IST. Bring a question.", facts: [{ mtype: "TEXT", text: "12 December 2026", startIcon: "CALENDAR" }, { mtype: "TEXT", text: "60 minutes with Q&A", startIcon: "CLOCK" }], afterNode: form([field("Name", input("Dana Lee")), field("Work email", input("dana@northwind.example"))], "Register", "We send the link and the recording the same day.") }, "PAGE")], "LG");
+    case "FORM_BESIDE": return sec([feat({ mediaPlacement: "END", eyebrow: badge("Live webinar", "PRIMARY", "SOLID"), title: "Ship a new app in a week", description: "Watch a team go from an empty folder to a signed-in, role-aware app, live on 12 December at 16:00 IST. Bring a question.", facts: [{ mtype: "TEXT", text: "12 December 2026", startIcon: "CALENDAR" }, { mtype: "TEXT", text: "60 minutes with Q&A", startIcon: "CLOCK" }], afterNode: form([field("Name", input("Dana Lee")), field("Work email", input("dana@northwind.example"))], "Register", "We send the link and the recording the same day.") }, "PAGE")], "LG");
     case "ITEM_HEAD": {
       const r = b.records[0];
       const item = firstItem();
       const cover = coverOf(typeof item?.key === "string" ? item.key : r[3]);
-      return sec([feat({ type: "SPLIT_START", eyebrow: badge("Bestseller", "PRIMARY", "SOLID"), title: r[0], description: `${r[1]} Sold by a verified seller, who answers questions within two working days.`, facts: [{ mtype: "TEXT", text: "4.8 (2,310 ratings)", startIcon: "CHECK" }, { mtype: "TEXT", text: "Last updated 3 November 2026", startIcon: "CALENDAR" }], media: art(cover?.node ?? slot(`${r[0]}, gallery`, "16:9")), actions: [act("buy", `Buy for ${r[2]}`, "#buy", true), act("save", "Save for later", "#save")] }, "PAGE")], "LG");
+      return sec([feat({ mediaPlacement: "START", eyebrow: badge("Bestseller", "PRIMARY", "SOLID"), title: r[0], description: `${r[1]} Sold by a verified seller, who answers questions within two working days.`, facts: [{ mtype: "TEXT", text: "4.8 (2,310 ratings)", startIcon: "CHECK" }, { mtype: "TEXT", text: "Last updated 3 November 2026", startIcon: "CALENDAR" }], media: art(cover?.node ?? slot(`${r[0]}, gallery`, "16:9")), actions: [act("buy", `Buy for ${r[2]}`, "#buy", true), act("save", "Save for later", "#save")] }, "PAGE")], "LG");
     }
     case "BRAND_HEAD": {
       const org = sellerOrg();
       const seller = typeof org?.name === "string" ? org.name : "Kite Studio";
       const about = typeof org?.about === "string" ? org.about : "A two-person studio in Pune that builds audit and reporting add-ons, verified since March 2025.";
-      return sec([feat({ type: "SPLIT_START", eyebrow: eyebrow("Seller", "OUTLINE", "DEFAULT"), title: seller, description: about, facts: [{ mtype: "TEXT", text: "4.9 across 312 reviews", startIcon: "CHECK" }, { mtype: "TEXT", text: "14 listings", startIcon: "LIST" }], media: art(bannerOf(org) ?? slot(`${seller}, logo`, "1:1")), actions: [act("follow", "Follow", "#follow", true), act("ask", "Ask a question", "#ask")] }, "PAGE")], "LG");
+      return sec([feat({ mediaPlacement: "START", eyebrow: eyebrow("Seller", "OUTLINE", "DEFAULT"), title: seller, description: about, facts: [{ mtype: "TEXT", text: "4.9 across 312 reviews", startIcon: "CHECK" }, { mtype: "TEXT", text: "14 listings", startIcon: "LIST" }], media: art(bannerOf(org) ?? slot(`${seller}, logo`, "1:1")), actions: [act("follow", "Follow", "#follow", true), act("ask", "Ask a question", "#ask")] }, "PAGE")], "LG");
     }
     case "SLIDES": return sec([feat({ ...words, textAlign: "START" }, "PAGE")], "LG", "BASE", { mediaNode: bare("slides-first", "16:7"), mediaScrim: "START" });
-    default: return sec([feat({ ...words, type: "SPLIT_END", eyebrow: own ? undefined : eyebrow(b.heads?.heroTag ?? b.nav[1][0], "SOLID", "PRIMARY"), frames: ["MEDIA"], surface: SURFACE_RAISED, media: art((pageNow === "MARKET_CATEGORY" ? subjects().find((one) => one.name === own?.[0])?.picture : null) ?? pic(b.pictures?.hero, b.picture.hero, "4:3")) }, "PAGE")], "LG");
+    default: return sec([feat({ ...words, mediaPlacement: "END", eyebrow: own ? undefined : eyebrow(b.heads?.heroTag ?? b.nav[1][0], "SOLID", "PRIMARY"), lookParts: ["MEDIA"], look: SURFACE_RAISED, media: art((pageNow === "MARKET_CATEGORY" ? subjects().find((one) => one.name === own?.[0])?.picture : null) ?? pic(b.pictures?.hero, b.picture.hero, "4:3")) }, "PAGE")], "LG");
   }
 }
 
@@ -70,7 +70,7 @@ function points(b: Brief, c: string): Tree {
   const nodes = b.points.map(iconLine);
   switch (c) {
     case "HEAD_ACROSS": return sec([feat({ ...words, textAlign: "START" }), grid(nodes.map((n) => feat({ title: n.title, description: n.description, media: n.media }, "WIDGET")), 3, 3, 1)], "MD");
-    case "BESIDE_A_PICTURE": return sec([feat({ ...words, type: "ITEMS_SPLIT_END", verticalAlign: "TOP", items: lines(nodes), media: art(slot("The three points at work", "4:3")) })], "MD");
+    case "BESIDE_A_PICTURE": return sec([feat({ ...words, mediaPlacement: "END", isMediaBesideItems: true, mediaAlign: "START", items: lines(nodes), media: art(slot("The three points at work", "4:3")) })], "MD");
     default: return sec([feat({ ...words, textAlign: "START", items: cells(nodes, 3) })], "MD");
   }
 }
@@ -80,44 +80,44 @@ function steps(b: Brief, c: string): Tree {
   const words = { title: st, description: sd };
   if (c === "A_ROW") return sec([feat({ ...words, textAlign: "START" }), U("DSStepper", { items: b.steps.map((s, i) => ({ key: s[0], label: s[1], taskState: i < 2 ? "DONE" : i === 2 ? "WORKING" : undefined })), activeKey: b.steps[2][0], type: "NUMBER" })], "MD");
   if (c === "HEAD_ACROSS") return sec([feat({ ...words, textAlign: "START" }), grid(b.steps.map((s, i) => feat({ title: `${i + 1}. ${s[1]}`, description: s[2] }, "WIDGET")), 4, 2, 1)], "MD");
-  return sec([feat({ ...words, type: "SPLIT_END", verticalAlign: "TOP", items: lines(b.steps.map(stepLine), true), media: art(slot("Member, role, permissions, app screens", "4:3")) })], "MD");
+  return sec([feat({ ...words, mediaPlacement: "END", mediaAlign: "START", items: lines(b.steps.map(stepLine), true), media: art(slot("Member, role, permissions, app screens", "4:3")) })], "MD");
 }
 
 function showIt(b: Brief, c: string): Tree {
   const [st, sd] = b.heads?.show ?? ["One role, held in every app", "Add a member to the one list for the whole organization, give the member a role, and every app reads it."];
   const words = { eyebrow: eyebrow(b.nav[0][0]), title: st, description: sd, actions: [act("go", `Open ${b.org}`, "#open")] };
   switch (c) {
-    case "UNDER": return sec([feat({ ...words, type: "MEDIA_BOTTOM", frames: ["MEDIA"], surface: { raised: true, elevation: "MD" }, media: art(pic(b.pictures?.show, `${b.picture.show}, full width`, "16:8")) })], "MD");
-    case "SEVERAL_PICTURES": return sec([feat({ ...words, type: "MEDIA_BOTTOM", frames: ["MEDIA"], surface: { raised: true, elevation: "MD" }, afterNode: U("DSToggleGroup", { options: [{ value: "list", label: "The list" }, { value: "page", label: "The page" }, { value: "log", label: "History" }], valueLink: vl("list") }), media: art(slot(`First picture: ${b.picture.show}`, "16:8")) })], "MD");
-    default: return sec([feat({ ...words, type: "SPLIT_END", items: lines(b.points.slice(0, 2).map(iconLine)), frames: ["MEDIA"], surface: { raised: true, elevation: "MD" }, media: art(pic(b.pictures?.show, b.picture.show, "4:3")) })], "MD");
+    case "UNDER": return sec([feat({ ...words, mediaPlacement: "BOTTOM", lookParts: ["MEDIA"], look: { isRaised: true, elevation: "MD" }, media: art(pic(b.pictures?.show, `${b.picture.show}, full width`, "16:8")) })], "MD");
+    case "SEVERAL_PICTURES": return sec([feat({ ...words, mediaPlacement: "BOTTOM", lookParts: ["MEDIA"], look: { isRaised: true, elevation: "MD" }, afterNode: U("DSToggleGroup", { options: [ { key: "list", label: "The list" },  { key: "page", label: "The page" },  { key: "log", label: "History" }], valueLink: vl("list") }), media: art(slot(`First picture: ${b.picture.show}`, "16:8")) })], "MD");
+    default: return sec([feat({ ...words, mediaPlacement: "END", items: lines(b.points.slice(0, 2).map(iconLine)), lookParts: ["MEDIA"], look: { isRaised: true, elevation: "MD" }, media: art(pic(b.pictures?.show, b.picture.show, "4:3")) })], "MD");
   }
 }
 
 function realSample(b: Brief, c: string): Tree {
-  const code = U("DSCodeBlockView", { filename: b.code.file, language: b.code.language, showLineNumbers: true, bordered: true, code: b.code.text });
+  const code = U("DSCodeView", { filename: b.code.file, language: b.code.language, showLineNumbers: true, isBordered: true, code: b.code.text });
   const [st, sd] = b.heads?.sample ?? ["What a role grant holds", "A grant names the member, the role and the organization, and nothing else. The values here are samples."];
   const words = { eyebrow: eyebrow("A real sample"), title: st, description: sd };
-  if (c === "UNDER") return sec([feat({ ...words, type: "MEDIA_BOTTOM", media: art(code) })], "MD", "DEFAULT", { inset: true });
-  if (c === "RUNNING_EXAMPLE") return sec([feat({ ...words, title: "Run it and see the result", type: "SPLIT_END", verticalAlign: "TOP", media: art(col([code, U("DSAlert", { color: "SUCCESS", text: "The role is in force", description: "Every app reads it on the next page." })], "SM")) })], "MD", "DEFAULT", { inset: true });
-  return sec([feat({ ...words, type: "SPLIT_END", verticalAlign: "TOP", media: art(code) })], "MD", "DEFAULT", { inset: true });
+  if (c === "UNDER") return sec([feat({ ...words, mediaPlacement: "BOTTOM", media: art(code) })], "MD", "DEFAULT", { inset: true });
+  if (c === "RUNNING_EXAMPLE") return sec([feat({ ...words, title: "Run it and see the result", mediaPlacement: "END", mediaAlign: "START", media: art(col([code, U("DSAlert", { color: "SUCCESS", text: "The role is in force", description: "Every app reads it on the next page." })], "SM")) })], "MD", "DEFAULT", { inset: true });
+  return sec([feat({ ...words, mediaPlacement: "END", mediaAlign: "START", media: art(code) })], "MD", "DEFAULT", { inset: true });
 }
 
 function choose(b: Brief, c: string): Tree {
-  const tog = U("DSToggleGroup", { options: b.choose.map(([label], i) => ({ value: `c${i}`, label })), valueLink: vl("c0") });
-  return sec([feat({ title: "Which one is you?", description: "Pick the part you play, and see what it does for you from your first day.", afterNode: tog, type: c === "UNDER" ? "MEDIA_BOTTOM" : "SPLIT_END", media: art(slot(`${b.choose[0][1]} (a press swaps the picture)`, c === "UNDER" ? "16:8" : "4:3")) })], "MD");
+  const tog = U("DSToggleGroup", { options: b.choose.map(([label], i) => ( { key: `c${i}`, label })), valueLink: vl("c0") });
+  return sec([feat({ title: "Which one is you?", description: "Pick the part you play, and see what it does for you from your first day.", afterNode: tog, mediaPlacement: c === "UNDER" ? "BOTTOM" : "END", media: art(slot(`${b.choose[0][1]} (a press swaps the picture)`, c === "UNDER" ? "16:8" : "4:3")) })], "MD");
 }
 
 /** A door that shows a picture, its icon, a title, a line and a link: the card of a section that opens other pages. */
 const doorCard = (b: Brief, l: Line): Tree | null => {
   const picture = drawing(b.pictures?.doors?.[l[0]], l[1], "8:5");
   if (!picture) return null;
-  return U("DSCardWidget", { parts: [{ mtype: "MEDIA", key: "pic", node: picture }, { mtype: "FREE", key: "body", node: col([U("DSItem", { pageLevel: "WIDGET", title: l[1], description: l[2], media: l[3] ? { mtype: "MARK", icon: l[3] } : undefined }), link(`See ${l[1].toLowerCase()}`, `#${l[0]}`)], "SM") }] });
+  return U("DSCardWidget", { media: picture, groups: [{ mtype: "FREE", key: "body", node: col([U("DSItem", { pageLevel: "WIDGET", title: l[1], description: l[2], media: l[3] ? { mtype: "MARK", icon: l[3] } : undefined }), link(`See ${l[1].toLowerCase()}`, `#${l[0]}`)], "SM") }] });
 };
 /** The subjects of a marketplace as tiles: each draws its picture, its name and its line, and opens its page. */
 const subjectTiles = (): Tree | null => {
   const list = subjects().filter((one) => one.picture);
   if (!list.length) return null;
-  return sec([feat({ title: "Browse by subject", description: "Each subject opens its own page of courses and workshops, from the people who teach it." }), grid(list.map((one) => U("DSCardWidget", { parts: [{ mtype: "MEDIA", key: "pic", node: one.picture }, { mtype: "FREE", key: "body", node: col([U("DSItem", { pageLevel: "WIDGET", title: one.name, description: one.line, media: one.icon ? { mtype: "MARK", icon: one.icon } : undefined }), link(`See ${one.name.toLowerCase()}`, `#${one.key}`)], "SM") }] })), 3, 2, 1)], "MD", "BASE", { id: "doors" });
+  return sec([feat({ title: "Browse by subject", description: "Each subject opens its own page of courses and workshops, from the people who teach it." }), grid(list.map((one) => U("DSCardWidget", { media: one.picture, groups: [{ mtype: "FREE", key: "body", node: col([U("DSItem", { pageLevel: "WIDGET", title: one.name, description: one.line, media: one.icon ? { mtype: "MARK", icon: one.icon } : undefined }), link(`See ${one.name.toLowerCase()}`, `#${one.key}`)], "SM") }] })), 3, 2, 1)], "MD", "BASE", { id: "doors" });
 };
 
 function doorsKind(b: Brief, c: string): Tree {
@@ -128,8 +128,8 @@ function doorsKind(b: Brief, c: string): Tree {
   if (cards.length && cards.every((one) => one !== null) && (c === "" || c === "GRID" || c === "DOORS")) return sec([feat(head), grid(cards as Tree[], Math.min(cards.length, 3), 2, 1)], "MD", "BASE", { id: "doors" });
   switch (c) {
     case "DOOR_ROWS": return sec([feat({ ...head, items: lines(nodes) })], "MD", "BASE", { id: "doors" });
-    case "CHILD_SECTION_WITH_PARTS": return sec([feat({ type: "ITEMS_SPLIT_END", verticalAlign: "TOP", title: b.groups[0][1], description: `Each part of ${b.groups[0][1].toLowerCase()} opens on its own page.`, items: lines(b.groups[0][2].map((p, i) => fitem(`c${i}`, p, "A short line about what the page holds.", "ARROW_RIGHT", `#${p.toLowerCase()}`))), media: art(slot(`${b.groups[0][1]}, in one picture`, "4:3")), actions: [act("go", `See ${b.groups[0][1].toLowerCase()}`, "#go", true)] })], "MD");
-    case "CHILD_SECTION_WITH_POINTS": return sec([feat({ type: "SPLIT_END", verticalAlign: "TOP", title: b.groups[1][1], description: `What ${b.groups[1][1].toLowerCase()} gives you, in three points.`, items: lines(b.points.map((p) => fitem(p[0], p[1], p[2]))), media: art(slot(`${b.groups[1][1]}, in one picture`, "4:3")), actions: [act("go", `See ${b.groups[1][1].toLowerCase()}`, "#go", true)] })], "MD", "DEFAULT", { inset: true });
+    case "CHILD_SECTION_WITH_PARTS": return sec([feat({ mediaPlacement: "END", isMediaBesideItems: true, mediaAlign: "START", title: b.groups[0][1], description: `Each part of ${b.groups[0][1].toLowerCase()} opens on its own page.`, items: lines(b.groups[0][2].map((p, i) => fitem(`c${i}`, p, "A short line about what the page holds.", "ARROW_RIGHT", `#${p.toLowerCase()}`))), media: art(slot(`${b.groups[0][1]}, in one picture`, "4:3")), actions: [act("go", `See ${b.groups[0][1].toLowerCase()}`, "#go", true)] })], "MD");
+    case "CHILD_SECTION_WITH_POINTS": return sec([feat({ mediaPlacement: "END", mediaAlign: "START", title: b.groups[1][1], description: `What ${b.groups[1][1].toLowerCase()} gives you, in three points.`, items: lines(b.points.map((p) => fitem(p[0], p[1], p[2]))), media: art(slot(`${b.groups[1][1]}, in one picture`, "4:3")), actions: [act("go", `See ${b.groups[1][1].toLowerCase()}`, "#go", true)] })], "MD", "DEFAULT", { inset: true });
     case "NEXT_TOPIC": return sec([feat({ textAlign: "CENTER", title: `You have seen how ${b.points[1][1].toLowerCase()}`, description: "Next, see how a member signs in once for every app, then reads the same role in each one.", actions: [{ ...act("next", "Next: One sign-in", "#next", true), endIcon: "ARROW_RIGHT" }, act("demo", "See the demo", "#demo")] })], "SM");
     case "WAY_BACK": return sec([feat({ textAlign: "CENTER", title: "We could not find that page", description: "The address may have changed. Go back to the start, or tell us what you were looking for.", actions: [act("home", "Back to home", "#home", true), act("touch", "Get in touch", "#contact")] }, "PAGE")], "LG");
     case "PREVIOUS_AND_NEXT": return sec([{ place: "row", gap: "MD", justify: "between", children: [btn("Previous: Invite a member", undefined, "OUTLINE", "ARROW_LEFT"), btn("Next: Assign a role", "PRIMARY", "SOLID")] }], "SM");
@@ -140,13 +140,13 @@ function doorsKind(b: Brief, c: string): Tree {
 
 function featureGridKind(b: Brief, c: string): Tree {
   if (c === "INTEGRATIONS") return featureGrid({ title: "Works with what you use", description: "Each mark opens the page that shows how it works with the product, step by step." }, b.marks.slice(0, 4).map((m) => U("DSItemCard", { card: {}, item: { title: m, description: "Open the guide", media: { mtype: "MARK", text: m.slice(0, 2).toUpperCase() }, pageLevel: "WIDGET" } })), 4, 2, 1);
-  if (c === "CONTENTS") return featureGrid({ title: "What is in the course", description: "Twenty-nine short lessons in six modules, six hours and twenty minutes in all, each ending with a check." }, [feat({ title: "The modules", description: "Take them in order; each ends with a short check.", afterNode: U("DSAccordionGroup", { bordered: true, options: ["Why roles belong to the member", "Designing a role", "Granting and revoking", "Reading roles in an app"].map((t, i) => ({ key: `m${i}`, header: `${t} · ${4 + i} lessons`, content: "Short lessons, each with a check at the end.", expanded: i === 0 })) }) }, "GROUP")], 1, 1, 1);
+  if (c === "CONTENTS") return featureGrid({ title: "What is in the course", description: "Twenty-nine short lessons in six modules, six hours and twenty minutes in all, each ending with a check." }, [feat({ title: "The modules", description: "Take them in order; each ends with a short check.", afterNode: U("DSAccordionGroup", { isBordered: true, options: ["Why roles belong to the member", "Designing a role", "Granting and revoking", "Reading roles in an app"].map((t, i) => ({ key: `m${i}`, header: `${t} · ${4 + i} lessons`, content: "Short lessons, each with a check at the end.", isExpanded: i === 0 })) }) }, "GROUP")], 1, 1, 1);
   if (b.features?.length) {
     const [ft, fd] = b.featuresHead ?? ["What is in the set", "The parts every account starts with."];
     const cardOf = (l: Line): Tree => {
       const picture = drawing(b.pictures?.features?.[l[0]], l[1], "8:5");
       const body = col([U("DSItem", { pageLevel: "WIDGET", title: l[1], description: l[2], media: l[3] ? { mtype: "MARK", icon: l[3] } : undefined }), link("Learn more", `#${l[0]}`)], "SM");
-      return U("DSCardWidget", { parts: [...(picture ? [{ mtype: "MEDIA", key: "pic", node: picture }] : []), { mtype: "FREE", key: "body", node: body }] });
+      return U("DSCardWidget", { ...(picture ? { media: picture } : {}), groups: [{ mtype: "FREE", key: "body", node: body }] });
     };
     return sec([feat({ title: ft, description: fd }), grid(b.features.map(cardOf), 3, 2, 1)], "MD");
   }
@@ -163,23 +163,23 @@ function numbers(b: Brief, c: string): Tree {
   return sec([feat({ textAlign: "CENTER", title: c === "TRUST" ? "Trusted by buyers and sellers alike" : nt, description: nd, items: { type: "STATS", nodes: b.numbers.map(([n, d], i) => ({ key: `n${i}`, title: n, description: d })) } }), { place: "row", justify: "center", children: [muted(ns, "CONTENT_XS")] }], "MD");
 }
 
-const questions = (b: Brief, c: string): Tree => sec([feat({ textAlign: "CENTER", title: c === "ASKED" ? "Asked by buyers before they pay" : "What people ask before they start", afterNode: U("DSAccordionGroup", { bordered: true, options: b.qa.map(([q, a], i) => ({ key: `q${i}`, header: q, content: a, expanded: i === 0 })) }) })], "MD", "BASE", { width: "NARROW" });
+const questions = (b: Brief, c: string): Tree => sec([feat({ textAlign: "CENTER", title: c === "ASKED" ? "Asked by buyers before they pay" : "What people ask before they start", afterNode: U("DSAccordionGroup", { isBordered: true, options: b.qa.map(([q, a], i) => ({ key: `q${i}`, header: q, content: a, isExpanded: i === 0 })) }) })], "MD", "BASE", { width: "NARROW" });
 
 function closing(b: Brief, c: string): Tree {
   const base = { title: b.closing.title, description: b.closing.description };
   const a = [act("start", b.closing.cta, "#start", true), act("docs", b.closing.second, "#more")];
   const look = ["SM", "PRIMARY", { strength: "SUBTLE", inset: true }] as const;
   const section = (kids: Tree[]) => sec(kids, look[0], look[1], look[2]);
-  if (c === "BESIDE") return section([feat({ ...base, type: "SPLIT_END", actions: a, media: art(pic(b.pictures?.closing, "The product on its first day", "4:3")) })]);
+  if (c === "BESIDE") return section([feat({ ...base, mediaPlacement: "END", actions: a, media: art(pic(b.pictures?.closing, "The product on its first day", "4:3")) })]);
   if (c === "WITH_FORM") return section([feat({ textAlign: "CENTER", title: "Get the first look", description: "Leave your email and we write the day the next release opens, with what it does and how to try it.", afterNode: U("DSInput", { name: "email", type: "EMAIL", placeholder: "you@company.com", valueLink: vl("") }), actions: [act("join", "Keep me posted", "#join", true)] })]);
-  if (c === "WITH_HIGHLIGHT") return section([feat({ ...base, textAlign: "CENTER", actions: a }), feat({ frames: ["TEXT"], surface: { color: "PRIMARY", strength: "SUBTLE", raised: true, elevation: "MD" }, textAlign: "CENTER", title: "See every page of the foundation", description: "One page shows each part, drawn from the real units, so you can check every claim yourself.", actions: [act("show", "View the Showcase", "#showcase", true)] }, "WIDGET")]);
+  if (c === "WITH_HIGHLIGHT") return section([feat({ ...base, textAlign: "CENTER", actions: a }), feat({ lookParts: ["TEXT"], look: { color: "PRIMARY", strength: "SUBTLE", isRaised: true, elevation: "MD" }, textAlign: "CENTER", title: "See every page of the foundation", description: "One page shows each part, drawn from the real units, so you can check every claim yourself.", actions: [act("show", "View the Showcase", "#showcase", true)] }, "WIDGET")]);
   if (c === "STILL_NEED_HELP") return sec([feat({ textAlign: "CENTER", title: "Still need help?", description: b.closing.description, actions: a })], "SM", "DEFAULT", { inset: true });
   return section([feat({ ...base, textAlign: "CENTER", actions: a })]);
 }
 
 function highlight(b: Brief, c: string): Tree {
-  if (c === "A_CALL_TO_ONE_PAGE") return sec([feat({ frames: ["TEXT"], surface: { color: "PRIMARY", strength: "SUBTLE", raised: true, elevation: "MD" }, textAlign: "CENTER", title: "See every page of the foundation", description: "One page shows each part, drawn from the real units, so you can check every claim yourself.", actions: [act("show", "View the Showcase", "#showcase", true)] })], "MD");
-  return sec([feat({ frames: ["TEXT", "MEDIA"], surface: { raised: true, elevation: "MD", lit: true }, type: "SPLIT_END", eyebrow: eyebrow("Proof"), title: "One change, nine apps, one minute", description: "This is the result from one organization on the Team plan, read from its own audit view the same day.", media: art(pic(b.pictures?.proof, b.picture.proof, "4:3")) })], "MD");
+  if (c === "A_CALL_TO_ONE_PAGE") return sec([feat({ lookParts: ["TEXT"], look: { color: "PRIMARY", strength: "SUBTLE", isRaised: true, elevation: "MD" }, textAlign: "CENTER", title: "See every page of the foundation", description: "One page shows each part, drawn from the real units, so you can check every claim yourself.", actions: [act("show", "View the Showcase", "#showcase", true)] })], "MD");
+  return sec([feat({ lookParts: ["TEXT", "MEDIA"], look: { isRaised: true, elevation: "MD", lit: true }, mediaPlacement: "END", eyebrow: eyebrow("Proof"), title: "One change, nine apps, one minute", description: "This is the result from one organization on the Team plan, read from its own audit view the same day.", media: art(pic(b.pictures?.proof, b.picture.proof, "4:3")) })], "MD");
 }
 
 function reading(b: Brief, c: string): Tree {
@@ -193,7 +193,7 @@ function reading(b: Brief, c: string): Tree {
     U("DSAlert", { color: "INFO", text: "A role carries a set of permissions, never one permission alone." }),
     txt("What a grant looks like", "TITLE_LG", { element: "h2" }),
     txt("A grant names the member, the role and the organization, and nothing else. This one gives Dana Lee the Editor role in Lumen Labs."),
-    U("DSCodeBlockView", { filename: b.code.file, language: b.code.language, bordered: true, code: b.code.text }),
+    U("DSCodeView", { filename: b.code.file, language: b.code.language, isBordered: true, code: b.code.text }),
     txt("What to check afterwards", "TITLE_LG", { element: "h2" }),
     txt("Sign in as the member and open each app. The screens the role allows show, and the ones it does not allow are gone, not greyed out. The change also appears in the audit history, with your name and the time."),
   );
@@ -209,13 +209,13 @@ const recordCard = (r: [string, string, string] | [string, string, string, strin
   const author = typeof rec?.person === "string" ? personByKey(rec.person) : null;
   const facts = [...cover.facts, typeof rec?.date === "string" ? rec.date : r[2]].filter((one) => typeof one === "string" && one.length > 0) as string[];
   const media = author ? faceMedia(String(author.name), 28) : null;
-  return U("DSCardWidget", { parts: [{ mtype: "MEDIA", key: "cover", node: cover.node }, { mtype: "FREE", key: "body", node: col([U("DSItem", { pageLevel: "WIDGET", title: r[0], description: r[1], facts }), ...(media ? [U("DSItem", { pageLevel: "CONTENT", title: String(author?.name), media })] : [])], "SM") }] });
+  return U("DSCardWidget", { media: cover.node, groups: [{ mtype: "FREE", key: "body", node: col([U("DSItem", { pageLevel: "WIDGET", title: r[0], description: r[1], facts }), ...(media ? [U("DSItem", { pageLevel: "CONTENT", title: String(author?.name), media })] : [])], "SM") }] });
 };
-const plainRecordCard = (r: [string, string, string] | [string, string, string, string?], form = "VERTICAL"): Tree => U("DSItemCard", { card: {}, item: { title: r[0], description: r[1], media: { mtype: "MARK", icon: "FILE" }, facts: [r[2]], pageLevel: "WIDGET", orientation: form } });
+const plainRecordCard = (r: [string, string, string] | [string, string, string, string?], form = "VERTICAL"): Tree => U("DSItemCard", { card: {}, item: { title: r[0], description: r[1], media: { mtype: "MARK", icon: "FILE" }, facts: [r[2]], pageLevel: "WIDGET", mediaPlacement: form === "HORIZONTAL" ? "START" : "TOP" } });
 const paging = (total = 48, per = 6): Tree => U("DSPagination", { totalRecords: total, valueLink: vl({ page: 1, recordsPerPage: per }) });
 // The search of one section's records, a shelf's or a seller's: an open bar of one field at the content's width; only the
 // head of a page of results is folded.
-const resultsBar = (b: Brief, label = "Search"): Tree => searchBar(b, "FREE_TEXT") ?? U("DSFilterBar", { fields: [{ mtype: "TEXT", key: "q", label, placeholder: label, primary: true, valueLink: vl("") }] });
+const resultsBar = (b: Brief, label = "Search"): Tree => searchBar(b, "FREE_TEXT") ?? filters([textFilter("q", label)]);
 
 function records(b: Brief, c: string): Tree {
   const [rt, rd] = b.heads?.records ?? ["Everything written, newest first", "Notes from the team on roles, sign-in, sites and billing, each written by the person who built the part."];
@@ -230,13 +230,13 @@ function records(b: Brief, c: string): Tree {
       return sec([feat({ title, actions: [act(`all${turn}`, "See all", "#all")] }), gridOf(b.records.slice(turn * 3, turn * 3 + 3))], "MD");
     }
     case "FILTERED": {
-      const f = [{ mtype: "TEXT", key: "q", label: "Search", placeholder: "Search 48 listings", primary: true, valueLink: vl("") }, ...[["topic", "Topic", ["Roles", "Sign-in", "Sites", "Billing"]], ["level", "Level", ["Beginner", "Intermediate", "Advanced"]], ["price", "Price", ["Free", "Paid"]]].map(([k, l, o]) => ({ mtype: "SELECT", key: k, label: l, options: (o as string[]).map((x) => ({ key: x.toLowerCase(), label: x })), valueLink: vl(null) }))];
-      return sec([feat({ title: "Find the one for you", description: "Narrow the list by topic, level or price, and sort it the way you like." }), U("DSFilterBar", { fields: f }), gridOf(b.records), paging(48, 9)], "MD");
+      const f = [textFilter("q", "Search", "Search 48 listings"), ...([["topic", "Topic", ["Roles", "Sign-in", "Sites", "Billing"]], ["level", "Level", ["Beginner", "Intermediate", "Advanced"]], ["price", "Price", ["Free", "Paid"]]] as Array<[string, string, string[]]>).map(([k, l, o]) => optionFilter(k, l, o))];
+      return sec([feat({ title: "Find the one for you", description: "Narrow the list by topic, level or price, and sort it the way you like." }), filters(f), gridOf(b.records), paging(48, 9)], "MD");
     }
     case "A_TO_Z": return sec([head, resultsBar(b), U("DSList", { divided: true }, [...b.records].sort((x, y) => x[0].localeCompare(y[0])).map((r) => U("DSList.Item", { content: item(r[0], r[1], "CONTENT") }))), paging()], "MD");
     case "DATED_FEED": return sec([head, U("DSList", { divided: true }, b.records.map((r) => U("DSList.Item", { content: item(r[0], r[1], "CONTENT", muted(r[2])) }))), paging()], "MD");
     case "PAGED_LIST": return sec([head, resultsBar(b), U("DSList", { divided: true }, b.records.map((r) => U("DSList.Item", { content: item(r[0], r[1], "CONTENT", btn(null, undefined, "GHOST", "ARROW_RIGHT", `Open ${r[0]}`)) }))), paging()], "MD");
-    case "LIST_AND_PANE": return sec([head, grid([U("DSList", { divided: true }, b.records.slice(0, 4).map((r) => U("DSList.Item", { content: item(r[0], r[1], "CONTENT") }))), feat({ title: b.records[0][0], description: b.records[0][1], eyebrow: eyebrow(b.records[0][2]), type: "MEDIA_TOP", media: art(slot(`${b.records[0][0]}, preview`, "16:9")), actions: [act("open", "Open it", "#open", true)] }, "WIDGET")], 2, 1, 1)], "MD");
+    case "LIST_AND_PANE": return sec([head, grid([U("DSList", { divided: true }, b.records.slice(0, 4).map((r) => U("DSList.Item", { content: item(r[0], r[1], "CONTENT") }))), feat({ title: b.records[0][0], description: b.records[0][1], eyebrow: eyebrow(b.records[0][2]), mediaPlacement: "TOP", media: art(slot(`${b.records[0][0]}, preview`, "16:9")), actions: [act("open", "Open it", "#open", true)] }, "WIDGET")], 2, 1, 1)], "MD");
     default: return sec([head, resultsBar(b), gridOf(b.records), paging()], "MD");
   }
 }
@@ -249,9 +249,9 @@ function plans(b: Brief): Tree {
   const card = (p: Brief["plans"][number]): Tree => {
     const rec = !!p.recommended;
     return U("DSCardWidget", {
-      surface: rec ? { raised: true, elevation: "LG", lit: true } : { raised: false, elevation: "MD" },
+      look: rec ? { isRaised: true, elevation: "LG" } : { isRaised: false, elevation: "MD" },
       header: { title: p.name, description: p.line },
-      parts: [
+      groups: [
         ...(rec ? [{ mtype: "FREE", key: "badge", node: badge("Most popular", "PRIMARY", "SOLID") }] : []),
         { mtype: "FREE", key: "price", node: p.price === 0 ? row([txt("Free", "HEADING_XL"), muted("for ever")], "SM") : col([row([U("DSText", { typography: "HEADING_XL" }, [{ unit: "DSFormatCurrency", props: { value: annual(p.price), currencyCode: currencyOf() } }]), muted("/ month")], "SM"), row([muted("Billed yearly, or"), money(p.price), muted("a month if you pay monthly")], "XS")], "XS") },
         { mtype: "ITEMS", key: "feats", items: p.feats.map((f, i) => ({ key: `f${i}`, title: f, media: { mtype: "ICON", node: "CHECK", color: "PRIMARY" } })) },
@@ -318,13 +318,13 @@ function testimonials(b: Brief, c: string): Tree {
     const org = orgIn(q[2]);
     const logo = logoOf(org, 32);
     if (!card || !logo) return quote(q[0], q[1], q[2], card);
-    return U("DSCardWidget", { parts: [{ mtype: "FREE", key: "org", node: row([logo, muted(String(org?.name))], "SM") }, { mtype: "FREE", key: "quote", node: quote(q[0], q[1], q[2], false) }] });
+    return U("DSCardWidget", { groups: [{ mtype: "FREE", key: "org", node: row([logo, muted(String(org?.name))], "SM") }, { mtype: "FREE", key: "quote", node: quote(q[0], q[1], q[2], false) }] });
   };
   if (c === "CUSTOMER_MARKS" || c === "MARKS" || c === "") return sec([feat({ textAlign: "START", title: "Trusted by teams like yours", description: b.logosLine }), U("DSHScroll", {}, [{ place: "row", gap: "XL", children: b.marks.slice(0, 8).map((m) => lockup(m)) }])], "MD");
   if (c === "QUOTE") return sec([feat({ title: "In their words" }), quoteOf(b.quotes[0], false)], "MD");
-  if (c === "REVIEWS") return sec([feat({ title: "What buyers say about it", description: "4.8 out of 5, from 2,310 ratings, and many say it saved them a quarter of work.", items: { type: "STATS", nodes: [{ key: "a", title: "4.8", description: "average rating" }, { key: "b", title: "2,310", description: "ratings" }] } }), grid(["Ananya P.", "Marcus T.", "Lena K.", "Tomas R."].map((n, i) => U("DSItemCard", { card: {}, item: { title: n, description: b.quotes[i % 3][0], media: { mtype: "AVATAR", title: n }, facts: [`${5 - (i === 2 ? 1 : 0)} out of 5`], pageLevel: "WIDGET", orientation: "VERTICAL" } })), 2, 2, 1)], "MD");
+  if (c === "REVIEWS") return sec([feat({ title: "What buyers say about it", description: "4.8 out of 5, from 2,310 ratings, and many say it saved them a quarter of work.", items: { type: "STATS", nodes: [{ key: "a", title: "4.8", description: "average rating" }, { key: "b", title: "2,310", description: "ratings" }] } }), grid(["Ananya P.", "Marcus T.", "Lena K.", "Tomas R."].map((n, i) => U("DSItemCard", { card: {}, item: { title: n, description: b.quotes[i % 3][0], media: { mtype: "AVATAR", title: n }, facts: [`${5 - (i === 2 ? 1 : 0)} out of 5`], pageLevel: "WIDGET", mediaPlacement: "TOP" } })), 2, 2, 1)], "MD");
   if (c === "STORIES") return sec([feat({ title: "How teams use it", description: "Three teams tell how they moved onto one foundation, which steps they took first, and the numbers they kept afterwards.", items: doors(b.marks.slice(0, 3).map((m, i) => fitem(`st${i}`, `${m}, in ${["a quarter", "a day", "a week"][i]}`, "How the team moved over, step by step.", "FILE", "#story")), 3) })], "MD");
-  if (c === "PRESS" && b.press?.length) return sec([feat({ title: "What the press wrote about us", description: "Publications have written about us, in their own words, and each piece opens in full on its own site." }), grid(b.press.map(([key, name, headline, date]) => U("DSCardWidget", { parts: [{ mtype: "FREE", key: "logo", node: drawing(`pictures/partners/${key}-wide.svg`, `${name}, wide logo`, "5:1", { width: 150, height: 30 }) ?? txt(name, "TITLE_MD") }, { mtype: "FREE", key: "body", node: col([txt(headline, "TITLE_MD"), muted(date), link("Read the piece", `#${key}`)], "SM") }] })), 3, 1, 1)], "MD");
+  if (c === "PRESS" && b.press?.length) return sec([feat({ title: "What the press wrote about us", description: "Publications have written about us, in their own words, and each piece opens in full on its own site." }), grid(b.press.map(([key, name, headline, date]) => U("DSCardWidget", { groups: [{ mtype: "FREE", key: "logo", node: drawing(`pictures/partners/${key}-wide.svg`, `${name}, wide logo`, "5:1", { width: 150, height: 30 }) ?? txt(name, "TITLE_MD") }, { mtype: "FREE", key: "body", node: col([txt(headline, "TITLE_MD"), muted(date), link("Read the piece", `#${key}`)], "SM") }] })), 3, 1, 1)], "MD");
   if (c === "PRESS") return sec([feat({ title: "What the press wrote about us", description: "Publications and award lists have written about us, in their own words, and each piece opens in full on its own site.", items: cells(["Daily Build", "Stack Review", "Ship Weekly"].map((t, i) => fitem(`pr${i}`, t, ["A foundation that ends the rebuild.", "Sign-in, set once.", "The base every app was missing."][i], undefined, undefined, { media: { mtype: "MARK", text: t.slice(0, 2).toUpperCase() } })), 3) })], "MD");
   const [qt, qd] = b.heads?.quotes ?? ["Teams say it best", "Hear from the people who moved onto one foundation, in their own words, and what changed for them in a single quarter."];
   return sec([feat({ title: qt, description: qd }), grid(b.quotes.map((q) => quoteOf(q)), 3, 1, 1)], "MD");
@@ -332,10 +332,10 @@ function testimonials(b: Brief, c: string): Tree {
 
 function people(b: Brief, c: string): Tree {
   const head = { title: "The people behind it", description: "Thirty-eight people across three time zones, building one foundation for every app a team opens." };
-  if (c === "AVATARS") return featureGrid(head, b.people.map(([n, r]) => U("DSItemCard", { card: {}, item: { title: n, description: r, media: { mtype: "AVATAR", title: n }, pageLevel: "WIDGET", orientation: "VERTICAL" } })), 4, 2, 1);
+  if (c === "AVATARS") return featureGrid(head, b.people.map(([n, r]) => U("DSItemCard", { card: {}, item: { title: n, description: r, media: { mtype: "AVATAR", title: n }, pageLevel: "WIDGET", mediaPlacement: "TOP" } })), 4, 2, 1);
   return featureGrid(head, b.people.map(([n, r]) => personCard(n, r)), 4, 3, 2);
 }
-export const personCard = (n: string, r: string): Tree => U("DSCardWidget", { parts: [{ mtype: "MEDIA", key: "portrait", node: faceOf(personNamed(n), 240) ? { ...(faceOf(personNamed(n), 240) as Tree), width: undefined, height: undefined, ratio: "1:1" } : slot(`${n}, portrait, head and shoulders`, "4:5") }, { mtype: "FREE", key: "who", node: U("DSItem", { pageLevel: "WIDGET", title: n, description: r }) }] });
+export const personCard = (n: string, r: string): Tree => U("DSCardWidget", { media: faceOf(personNamed(n), 240) ? { ...(faceOf(personNamed(n), 240) as Tree), width: undefined, height: undefined, ratio: "1:1" } : slot(`${n}, portrait, head and shoulders`, "4:5"), groups: [{ mtype: "FREE", key: "who", node: U("DSItem", { pageLevel: "WIDGET", title: n, description: r }) }] });
 
 function enquiry(b: Brief, c: string): Tree {
   if (c === "REQUEST") {
@@ -345,13 +345,13 @@ function enquiry(b: Brief, c: string): Tree {
   }
   const f = form([field("Name", input("Dana Lee")), field("Work email", input("dana@northwind.example")), field("Topic", U("DSSelect", { options: ["Sales", "Support", "Press", "Partnerships"].map((k) => ({ key: k.toLowerCase(), label: k })), valueLink: vl("sales") })), field("Message", U("DSTextarea", { valueLink: vl("We run nine apps and want one sign-in for all of them."), rows: 5 }))], "Send message", "We reply within one working day.");
   const way = (k: string, t: string, d: string, icon: string, href: string): Tree => ({ key: k, title: t, description: d, media: { mtype: "MARK", icon }, anchor: { href } });
-  const ways = U("DSCardWidget", { header: { title: "Ways to reach us", description: "Write to the team that answers it, or call us." }, parts: [{ mtype: "ITEMS", key: "ways", items: [way("sales", b.emails[0], "Plans, pricing and demos", "MAIL_OPEN", `mailto:${b.emails[0]}`), way("support", b.emails[1], "Help with something you run", "MAIL_OPEN", `mailto:${b.emails[1]}`), way("phone", "+91 20 5550 0142", "Our team picks up the phone", "PHONE", "tel:+912055500142")] }], footer: txt("Monday to Friday, 9:00 to 18:00 IST", "CONTENT_SM", { tone: "MUTED" }) });
+  const ways = U("DSCardWidget", { header: { title: "Ways to reach us", description: "Write to the team that answers it, or call us." }, groups: [{ mtype: "ITEMS", key: "ways", items: [way("sales", b.emails[0], "Plans, pricing and demos", "MAIL_OPEN", `mailto:${b.emails[0]}`), way("support", b.emails[1], "Help with something you run", "MAIL_OPEN", `mailto:${b.emails[1]}`), way("phone", "+91 20 5550 0142", "Our team picks up the phone", "PHONE", "tel:+912055500142")] }], footer: txt("Monday to Friday, 9:00 to 18:00 IST", "CONTENT_SM", { tone: "MUTED" }) });
   return sec([feat({ title: "Send us a message", description: "Choose a topic, and your message goes straight to the people who answer it, not to a shared inbox." }), sideBySide(f, ways)], "MD");
 }
 
 function locations(b: Brief, c: string): Tree {
   const office = ([n, a, phone, hours]: [string, string, string?, string?]): Tree => { const view = drawing(b.pictures?.places?.[n], `${n} office`, "1:1", { width: 72, height: 72 }); return { key: `o-${n.toLowerCase()}`, title: n, description: a, media: view ? { mtype: "CUSTOM", node: view } : { mtype: "ICON", node: "GLOBE" }, facts: [hours ?? "Monday to Friday, 9:00 to 18:00", ...(phone ? [phone] : [])], afterNode: link("Directions", `#directions-${n.toLowerCase()}`) }; };
-  const list = (offs: Array<[string, string, string?, string?]>): Tree => feat({ items: { type: "LIST", divided: true, nodes: offs.map(office) } }, "GROUP");
+  const list = (offs: Array<[string, string, string?, string?]>): Tree => feat({ items: { type: "LIST", borderType: "GRID", nodes: offs.map(office) } }, "GROUP");
   const head = feat({ title: "Come and see us in person", description: "Each office keeps a desk free for visitors, so write to us first and we will have it ready for you." });
   if (c === "MAP") return sec([head, sideBySide(list(b.places), slot(`Map with three pins: ${b.places.map((p) => p[0]).join(", ")}`, "4:5"))], "MD");
   return sec([head, list(b.places.slice(0, 2))], "MD");
@@ -373,15 +373,15 @@ function find(b: Brief, c: string): Tree {
   const head = feat({ title: c === "STRUCTURED" ? "Find the right listing for you" : "What are you looking for?", description: "Type a word, or choose a category, a price and the number of seats, and the list narrows as you go." }, "CONTAINER");
   const popular = col([txt("Popular searches", "TITLE_SM"), grid((b.heads?.popular ?? b.doors.map((d) => d[1])).map((t) => U("DSButton", { label: t, variant: "OUTLINE", size: "SM", startIcon: "SEARCH", anchor: { href: `#${t.toLowerCase().replace(/ /g, "-")}` } })), 5, 3, 2, "SM")], "SM");
   const bar = searchBar(b, c);
-  const kinds = dsAtLeast("11.28.0") && b.org === "Lumen Market" ? [U("DSTabs", { options: [["addons", "Add-ons", "PLUG"], ["courses", "Courses", "FILE"], ["workshops", "Workshops", "CALENDAR"]].map(([key, label, icon]) => ({ key, label, media: { mtype: "ICON", node: icon } })), activeKey: "addons", type: "LINE" })] : [];
+  const kinds = dsAtLeast("11.28.0") && b.org === "Lumen Market" ? [U("DSTabs", { options: [["addons", "Add-ons", "PLUG"], ["courses", "Courses", "FILE"], ["workshops", "Workshops", "CALENDAR"]].map(([key, label, icon]) => ({ key, label, media: { icon } })), activeKey: "addons", type: "LINE" })] : [];
   if (bar) return sec([head, bar, popular], "MD");
-  const auto = U("DSAutocomplete", { placeholder: `Search ${b.org}`, options: b.records.map((r) => ({ key: r[0].toLowerCase(), label: r[0] })), valueLink: vl(null) });
+  const auto = U("DSAutocomplete", { placeholder: `Search ${b.org}`, valueLink: vl(null) });
   const seats = dsHas("DSInputNumberGroup") ? [U("DSInputNumberGroup", { options: [{ key: "members", label: "Members", description: "Who will use it" }, { key: "admins", label: "Admins", description: "Who will manage it" }], limits: { members: { min: 1, max: 500 }, admins: { min: 1, max: 20 } }, valueLink: vl({ members: 10, admins: 2 }) })] : [];
   if (c === "STRUCTURED") return sec([head, ...kinds, grid([auto, U("DSSelect", { options: ["Add-ons", "Courses", "Workshops"].map((k) => ({ key: k, label: k })), valueLink: vl("Add-ons") }), U("DSSelect", { options: ["Any price", "Free", "Under $50"].map((k) => ({ key: k, label: k })), valueLink: vl("Any price") }), ...seats, btn("Search", "PRIMARY", "SOLID", "SEARCH")], seats.length ? 5 : 4, 2, 1)], "MD");
   return sec([head, ...kinds, auto, popular], "MD");
 }
 
-const deals = (b: Brief): Tree => sec([feat({ frames: ["TEXT", "MEDIA"], surface: { raised: true, elevation: "MD", lit: true }, type: "SPLIT_END", eyebrow: badge("Ends Sunday", "PRIMARY", "SOLID"), title: "Two courses for the price of one", description: "Buy Roles in a day and get Audit history your auditors will read free, until Sunday 29 November 2026.", media: art(slot("The two courses side by side", "4:3")), actions: [act("buy", "Buy both for $49", "#buy", true)] })], "MD");
+const deals = (b: Brief): Tree => sec([feat({ lookParts: ["TEXT", "MEDIA"], look: { isRaised: true, elevation: "MD", lit: true }, mediaPlacement: "END", eyebrow: badge("Ends Sunday", "PRIMARY", "SOLID"), title: "Two courses for the price of one", description: "Buy Roles in a day and get Audit history your auditors will read free, until Sunday 29 November 2026.", media: art(slot("The two courses side by side", "4:3")), actions: [act("buy", "Buy both for $49", "#buy", true)] })], "MD");
 
 function specifications(b: Brief): Tree {
   const group = (t: string, rows: string[][]): Tree => feat({ title: t, afterNode: table(["", ""], rows, false) }, "GROUP");
@@ -393,18 +393,18 @@ function options(b: Brief): Tree {
 }
 
 function syllabus(b: Brief): Tree {
-  return sec([feat({ title: "What is in the course", description: "Twenty-nine short lessons in six modules, each ending with a check, so you know what you have learned.", afterNode: U("DSAccordionGroup", { bordered: true, options: ["Why roles belong to the member", "Designing a role", "Granting and revoking", "Reading roles in an app", "Audit and review"].map((t, i) => ({ key: `m${i}`, header: `${t} · ${4 + i} lessons`, content: "Short lessons, each with a check at the end.", expanded: i === 0 })) }) })], "MD");
+  return sec([feat({ title: "What is in the course", description: "Twenty-nine short lessons in six modules, each ending with a check, so you know what you have learned.", afterNode: U("DSAccordionGroup", { isBordered: true, options: ["Why roles belong to the member", "Designing a role", "Granting and revoking", "Reading roles in an app", "Audit and review"].map((t, i) => ({ key: `m${i}`, header: `${t} · ${4 + i} lessons`, content: "Short lessons, each with a check at the end.", isExpanded: i === 0 })) }) })], "MD");
 }
 
 const sellerName = (): string => (typeof sellerOrg()?.name === "string" ? String(sellerOrg()?.name) : "Kite Studio");
 const sellerLine = (): string => (typeof sellerOrg()?.city === "string" ? `${String(sellerOrg()?.city)} · seller since ${String(sellerOrg()?.since ?? "").slice(0, 4)}` : "Pune, India · seller since March 2025");
 
 function owner(b: Brief): Tree {
-  return sec([feat({ title: "Who sells this listing", description: "Every seller is verified before a listing goes live, and each seller's page shows their reviews and their other listings." }), U("DSCardWidget", { parts: [{ mtype: "FREE", key: "o", node: U("DSItem", { pageLevel: "WIDGET", title: sellerName(), description: sellerLine(), media: logoOf(sellerOrg(), 48) ? { mtype: "CUSTOM", node: logoOf(sellerOrg(), 48) } : { mtype: "AVATAR", title: sellerName() }, facts: ["4.9 across 312 reviews", "14 listings"], afterNode: btn("See the seller", undefined, "OUTLINE") }) }] })], "MD");
+  return sec([feat({ title: "Who sells this listing", description: "Every seller is verified before a listing goes live, and each seller's page shows their reviews and their other listings." }), U("DSCardWidget", { groups: [{ mtype: "FREE", key: "o", node: U("DSItem", { pageLevel: "WIDGET", title: sellerName(), description: sellerLine(), media: logoOf(sellerOrg(), 48) ? { mtype: "CUSTOM", node: logoOf(sellerOrg(), 48) } : { mtype: "AVATAR", title: sellerName() }, facts: ["4.9 across 312 reviews", "14 listings"], afterNode: btn("See the seller", undefined, "OUTLINE") }) }] })], "MD");
 }
 
 function policies(b: Brief): Tree {
-  return sec([feat({ title: "Refunds, delivery and licences", description: "Short answers about money back, how a purchase reaches you and who holds the licence, before you pay.", afterNode: U("DSAccordionGroup", { bordered: true, options: [["Can I get a refund?", "Yes, within 14 days, if the add-on does not do what its page says."], ["How is it delivered?", "Instantly, to your organization's Lumen account."], ["Who holds the licence?", "Your organization, for as long as it holds the add-on."]].map(([h, c], i) => ({ key: `p${i}`, header: h, content: c, expanded: i === 0 })) }) })], "MD");
+  return sec([feat({ title: "Refunds, delivery and licences", description: "Short answers about money back, how a purchase reaches you and who holds the licence, before you pay.", afterNode: U("DSAccordionGroup", { isBordered: true, options: [["Can I get a refund?", "Yes, within 14 days, if the add-on does not do what its page says."], ["How is it delivered?", "Instantly, to your organization's Lumen account."], ["Who holds the licence?", "Your organization, for as long as it holds the add-on."]].map(([h, c], i) => ({ key: `p${i}`, header: h, content: c, isExpanded: i === 0 })) }) })], "MD");
 }
 
 function order(b: Brief, c: string): Tree {
@@ -458,7 +458,7 @@ const description = (b: Brief): Tree => sec([feat({ title: "About this listing i
 
 const notes = (b: Brief): Tree => sec([feat({ title: "Good to know before you pay", description: "Short notes to read before you pay: which plans it works with, how updates are priced and whether you need a call." }), U("DSList", { divided: true }, ["Works with the Team and Company plans.", "Updates are free for a year.", "No setup call is needed."].map((t) => U("DSList.Item", { content: txt(t) })))], "MD");
 
-const aboutOf = (name: string, line: string): Tree => sec([feat({ type: "SPLIT_END", verticalAlign: "TOP", title: `About ${name}`, description: line, media: art(bannerOf(orgNamed(name), "4:3") ?? slot(`${name}, in one picture`, "4:3")) })], "MD");
+const aboutOf = (name: string, line: string): Tree => sec([feat({ mediaPlacement: "END", mediaAlign: "START", title: `About ${name}`, description: line, media: art(bannerOf(orgNamed(name), "4:3") ?? slot(`${name}, in one picture`, "4:3")) })], "MD");
 
 export const questionCard = (q: string, a: string, n: number): Tree => U("DSItem", { pageLevel: "WIDGET", title: q, description: a, facts: [`${n} found this helpful`], afterNode: btn("Helpful", undefined, "OUTLINE") });
 export const commentCard = (name: string, text: string): Tree => U("DSItem", { pageLevel: "WIDGET", title: name, description: text, media: { mtype: "AVATAR", title: name }, facts: ["2 days ago"], afterNode: btn("Reply", undefined, "GHOST") });

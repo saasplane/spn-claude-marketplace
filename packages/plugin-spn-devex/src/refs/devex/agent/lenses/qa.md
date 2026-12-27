@@ -10,7 +10,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "seen": "7d07319c"
+        "seen": "1bf64127"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
@@ -25,7 +25,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "What a run owes",
-        "seen": "2f301486"
+        "seen": "a8f2bd95"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
@@ -93,8 +93,9 @@
   - **Tier follows scope, and setup follows the tier rather than the node.** Unit stands on nothing, component and integration on the node's own setup, a journey on one stack stood up once for the run.
   - **The integration tier reaches only what the local stack provides** (`RULE.SUPPORT.APPS.248` · MUST · skill:spn-apps/implement). A hosted registry, repository or marketplace is out of its reach, because the tier gates a push and a release where the network may not be. A case that needs the published world is a journey of its node, run after the publish.
   - **A node carries the configuration its own run needs, and own collection is not own setup** (`RULE.SUPPORT.APPS.120` · MUST · skill:spn-apps/implement). The collection is narrow; the setup is shared.
-  - **A run owes two outputs, for two readers** (`RULE.SUPPORT.APPS.119` · MUST · skill:spn-apps/implement): the run file `tests/.output/<tier>/runs/<run>.json`, naming the run, the ids, the tier, the environment and the instant, which the stamp reads to write `Status` and `Updated at` as `<time> · <run>`; and the framework's own HTML page, which a person opens and a pipeline uploads. Neither is a fallback for the other.
-  - **The obligation sits on the toolchain, never on the test framework.** A run that cannot say what it proved is not a finished realization of the test command.
+  - **A run owes two outputs, for two readers** (`RULE.SUPPORT.APPS.119` · MUST · skill:spn-apps/implement): the run file `tests/.output/<tier>/runs/<run>.json`, naming the run, the ids, the tier, the environment, the instant and how long the run took, which the stamp reads to write `Status` and `Updated at` as `<time> · <run>`; and the framework's own HTML page, which a person opens and a pipeline uploads. Neither is a fallback for the other.
+  - **The obligation sits on the toolchain, never on the test framework.** A run that cannot say what it proved is not a finished realization of the test command. A stack is free to differ on its machinery, and not on the contract above it: a stack that cannot say what it proved is not conformant, and neither is one whose reuse is not keyed.
+  - **One proving system binds every repository and every stack** (`RULE.SUPPORT.APPS.326` · MUST · skill:spn-apps/implement). A verdict decides and a report only records (`RULE.SUPPORT.APPS.334` · MUST · skill:spn-apps/implement). A verdict is one record for each test file, stored under a key made of the files the test really loaded, their dependencies, the toolchain's versions and the environment it read, and it never expires (`RULE.SUPPORT.APPS.327` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.335` · MUST · skill:spn-apps/implement). A reader recomputes the key and reuses a verdict only on an exact key and a signer the repository lists (`RULE.SUPPORT.APPS.337` · MUST · skill:spn-apps/implement). Whose verdict counts depends on the signer and the decision: the cloud runner's counts everywhere, a teammate's counts at the push gate and never at a release (`RULE.SUPPORT.APPS.338` · MUST · skill:spn-apps/implement). Only a file that passed on a clean tree counts as proven.
   - **The tier decides which cases carry the behaviour id** (`RULE.DEVEX.FUNCTION.064` · MUST · skill:spn-apps/implement). A row's `Tier` equals the tier of the case that proves it — MUST.
   - **A case title carries the behaviour id AND the sentence** — MUST, at every tier that binds one.
   - **A node may double a seam it owns, and nothing else.** That decides where a case lives.
@@ -116,7 +117,7 @@
   - **Keep each claim at one tier.** A gate is not a test, and no gate is inferred from another.
   - **Suites group by actor where the consumer is people, and by capability where it is a system.** **Leave the system as the tests found it.**
   - **A result is read from the gate's own exit AND its finding count** (`RULE.SUPPORT.APPS.096` · MUST · skill:spn-apps/implement). **A run that must prove a change verifies the artifact, never the runner** (`RULE.SUPPORT.APPS.097` · MUST · skill:spn-apps/implement).
-  - **A tier nothing invokes proves nothing**, and a tier declared with no cases is a gap or a deletion — say which. **The ladder is a floor**, and **`Owes` is a floor, never a ceiling** (`RULE.SUPPORT.APPS.114` · MUST · skill:spn-apps/implement). A gate reports an owed tier with no case as a warning and never an error, since it says proof is not written yet rather than that something broke.
+  - **A tier nothing invokes proves nothing**, and a tier declared with no cases is a gap or a deletion — say which. **The ladder is a floor**, and **`Owes` is a floor, never a ceiling** (`RULE.SUPPORT.APPS.114` · MUST · skill:spn-apps/implement). The kind table is the one list of what a kind owes, and a page, a script or a skill that copies it is a second list that will drift. A gate reports an owed tier with no case as a warning and never an error, since it says proof is not written yet rather than that something broke.
   - **A partner tests what they build, on the same tiers, and never the modules they take** (`RULE.SUPPORT.APPS.262` · MUST · skill:spn-apps/implement). The one thing a partner proves about a module they take is the wiring: one journey for each module, showing their category's enablement, their roles and their grants reach their screen, and one contract case in its place for a module with no screens. SaaS Plane ships no cases for a partner to run.
   - **Test support ships as code only when it is the same for every partner and their own journey needs it** (`RULE.SUPPORT.APPS.263` · MUST · skill:spn-apps/implement). It takes values, is released with the package it drives as a `./test` door, and a helper that tests a module's own screens stays with the platform. Setup that follows the partner's choices is written by their agent from the plugin's steps. The refusal kinds are one set, `SPTestNegativeType`, in the toolchain.
   - **A runner is not the runtime you ship.** Prove it by running what you publish, installed as a consumer installs it.

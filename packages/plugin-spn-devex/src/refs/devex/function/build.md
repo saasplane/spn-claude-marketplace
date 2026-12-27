@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "a86aba57"
+        "seen": "182455b8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "0df1f09f"
+        "seen": "b0cafd18"
       }
     ]
   }
@@ -35,8 +35,13 @@
 | `contract` | declare states, commands and events | reach a database, a queue or another module |
 | `app` | hold the logic — authorization, transactions, the repository | be reached from outside its module |
 | `entry` | adapt one way in — `api` · `queue` · `cli` on the server, `ui` on the web | hold logic of its own |
+| web surface | the pages, components and hooks a person meets | reach past the contract it consumes |
+
+**An entry that cannot be rewritten for a different transport without touching a service is a defect**, however thin it looks. **Cross-node calls go through the other node's contract, never its implementation or its storage**; a stored shape is published outward only as the keys another node may join on. The layers are a fixed list (`RULE.DEVEX.FUNCTION.053` · MUST · skill:spn-devex/build) that also holds `ROOT`, the node's own frame before any layer. **A symbol's layer is decided by its shape, never by its folder**, and a contract schema is strict and a state never uses `?`: tolerating an absent key is the entry's job.
 
 **Documents come first, because documents lead code (`RULE.DEVEX.WORKSPACE.081` · MUST · skill:spn-devex/build).** The seat says what will be true before any source is written, so the code is written against a page.
+
+**The loop is seven steps**: documents, contract, regenerate, implementation, entry, tests, run. The run checks against acceptance, a fresh regeneration finds no diff, and a finding goes back to the step that owns it. **A book file that a check reads as data lands in the same commit as the code that reads it** (`RULE.DEVEX.FUNCTION.081` · MUST · skill:spn-devex/build), or every gate between the two commits fails or reads nothing.
 
 **Steps two to four — contract, regenerate, implementation — are ordered by dependency and cannot be reordered.** Not a preference — the later steps read what the earlier ones generated.
 
@@ -46,14 +51,14 @@
 
 A repository carries exactly one manifest at its root, `sprepo.json`, and nothing else identifies it. Everything beneath the root is a node — a package, an application, an estate declaration — and every node declares what it is in its own manifest. **Roots are never nodes.** You never find a second `sprepo.json` further down.
 
-The manifest names the repository's **world**, and a world is defined by what it grants, never by what it lacks.
+The manifest names the repository's **world**, and a world is defined by what it grants, never by what it lacks: that is what lets a command refuse by name (`GENERAL` is refused the `apps` commands on purpose) and not by accident. The world also fixes what the root carries: `apps/`, `packages/`, `tasks/`, `tests/` and `docs/` for `APPS`; `packages/` of self-declaring estate nodes, `tasks/` and `docs/` for `INFRA`, with no workspace manifest or lockfile; `docs/` and `providers/` for `FOUNDATION`; `docs/` and whatever its own work takes for `GENERAL`. The set of worlds grows by a decision that names a new grant.
 
 | World | What it is | What its nodes declare |
 | --- | --- | --- |
 | `FOUNDATION` | states the standards — the book, and the providers that realize it | nothing; the root itself is the corpus |
 | `APPS` | realizes the standards as one repository holding a stack's projects | `spkind.json`, one of the declared kinds |
 | `INFRA` | provisions for the stacks — an estate, or the shared material behind one | `spestate.json`, one of the estate types |
-| `CLAUDE_MARKETPLACE` | no nodes and one docs tree; it answers to no stack | nothing beneath it declares a kind |
+| `GENERAL` | no nodes, one docs tree, and its datasets and sites; it answers to no stack | nothing beneath it declares a kind |
 
 **A repository with no manifest is a finding, never a state you infer around.** Treat a missing `sprepo.json` as a gap to close, not as a blank you fill in with a guess about what the repository probably is. Absence is the right signal in exactly one place: a repository you were not given is genuinely not there. It is the wrong signal for a repository sitting in your workspace with an opinion about itself.
 
@@ -96,7 +101,7 @@ Some work belongs to one repository and nowhere else: the scripted release its p
 | The task opens with what it is — purpose, invocation, arguments, gates, and what it changes — so a reader or an agent chooses it without reading the body | MUST |
 | Gates run before anything changes: build, test and validation first | MUST |
 | A destructive step asks for confirmation, with an explicit approval flag as the only way past it, and the run reports what it did | MUST |
-| A task can be run again where it can be — safe to repeat, or it refuses and says why | MUST |
+| A task can be run again where it can be — safe to repeat, or it refuses and says why | SHOULD |
 | The repository's own agent instructions name each task and when it applies; an unlisted task is invisible, and an agent that rebuilds a task's steps instead of invoking it has bypassed every gate inside it | MUST |
 | A task is created by a person's decision, never an agent's initiative. Propose what you would do, what you would gate on and what you would change, and create it only once that is approved | MUST |
 
@@ -138,11 +143,19 @@ Reads `sprepo.json` and converges the agent wiring that world implies: marketpla
 
 ## The rules that carry the weight
 
-**Authorization is classified before it is written**, not decided while writing the handler. A permission worked out inside a service is a permission nobody can audit from the contract.
+**A change is finished when three things hold together:** its derived artifacts are fresh (regenerate and find no diff), its behaviour is proven at a tier that means something, and the seat it touched says what is now true in the same change.
 
-**Everything derived is regenerated, never edited.** Change the source and re-run its generator. A hand edit to a generated file works, ships, and disappears at the next generation — taking whatever it was fixing with it.
+**A gate runs at exactly one placement**, by how long it takes against how much it costs to find the problem later: formatting, lint and generated-file protection on save and pre-commit; freshness, conformance and types pre-commit where fast, otherwise the pull request; the unit, component and integration suites of touched nodes before the push, read from verdicts for the keys of the content pushed; contract tiers on the pull request; journeys after the branch is deployed to its rung; release gates inside the release. A pre-commit gate never reaches the network, and no gate is inferred from another.
 
-**A published comment is an interface.** It travels with the symbol to somebody who will never read the implementation, so it is written for them.
+**A renamed or removed name or field is removed in the same change, with no deprecated alias** (`RULE.DEVEX.FUNCTION.129` · MUST · skill:spn-devex/build). Every use goes in the same change; stored data is reset, never migrated.
+
+**Held lines.** Contracts are additive: a published member is never removed, retyped or repurposed, and a breaking change is a planned, versioned event with a migration path. Errors are contracts too, with namespaced codes mapped once to a response class and retryability classified, and a failure never discloses what the caller could not otherwise see. Reuse the shared primitives before minting a bespoke command. Read the interface before you use it, and never invent one. Match the code beside you. Name things so they need no comment.
+
+**Authorization is classified before it is written**, not decided while writing the handler. A permission says which person may act; an enablement says what the caller's organization is offered at all, and it never gates a read. Misclassified, a product decision is baked into code as a permission code, where changing it is a migration and not a row. A permission worked out inside a service is a permission nobody can audit from the contract.
+
+**Everything derived is regenerated, never edited.** Change the source and re-run its generator, as part of the edit and not at the end, because a stale validator takes a service down at boot instead of at review. A hand edit to a generated file works, ships, and disappears at the next generation — taking whatever it was fixing with it.
+
+**A published comment is an interface.** It is harvested into the symbol index, the interface document, the generated client and the tool definitions an agent calls, so it opens with one sentence, is written once on the contract, names nothing the package does not depend on, and states constraints as tags, never in prose. A symbol with no intent has nothing to select it by.
 
 ## What breaks if you skip this
 
@@ -152,7 +165,7 @@ Reads `sprepo.json` and converges the agent wiring that world implies: marketpla
 | merge while a required check is red | the checks ruleset refuses it for every caller — fix the finding, never ask for a bypass |
 | pin an action by its tag | the code a reviewer approved can be swapped under the same name — pin it by its commit |
 | rebuild an artifact per environment | the new artifact invalidates every test the old one passed, and "what is running in production" stops tracing to one build |
-| write a config claim in a `FOUNDATION`, `INFRA` or `CLAUDE_MARKETPLACE` repository | there is nothing for the claim to be about — write `null` instead |
+| write a config claim in a `FOUNDATION`, `INFRA` or `GENERAL` repository | there is nothing for the claim to be about — write `null` instead |
 | reconstruct a repo task's steps instead of invoking it | you bypass every gate inside it |
 | promote a task that reads a product's own paths or vocabulary | the CLI now knows one product's addresses, which is exactly the boundary the shared tool exists to hold |
 | create a repo task on your own initiative | it has no owner's decision behind it — propose it first |

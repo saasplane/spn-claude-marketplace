@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-        "seen": "adb9df7f"
+        "seen": "e9f33a40"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "ccbbc660"
+        "seen": "6467debf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -19,7 +19,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "The machine's own layout",
-        "seen": "d24e37e9"
+        "seen": "34a9621a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
@@ -79,12 +79,14 @@ work around by hand.
 **`spnutils` is a declared contract.** The foundation states the signatures; the Support repository
 realizes them. A realization may extend the contract and may never narrow it.
 
-## Four groups, one per subject, each with its own door
+## Six groups, one per subject, each with its own door
 
 | Group | Changes | Door — which repos it runs in |
 | --- | --- | --- |
 | `workspace` | the folder your day runs in | anywhere — needs no repository at all |
 | `repo` | the repository and its remote (branches, protections, agent wiring) — never code, tests or docs | any repository |
+| `data` | the datasets and sites a repository holds | any repository |
+| `artifacts` | building and publishing those sites and datasets | any repository |
 | `apps` | the apps domain's nodes — scaffolds, generated sources, a tier's run, release | repositories declaring the apps world |
 | `infra` | the estate — layers, apps, config, estate packages | authoring in estate repositories; realization wherever a declaration resolves |
 
@@ -194,11 +196,11 @@ is broken rather than fussy.
 
 ## `data` and `artifacts` — datasets, sites and their build
 
-**Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). The `repo` group means repository-level change and never the content of code, tests or documents. `data dataset list|show|add|update|activate|deactivate|check`, `data definition add|update|activate|deactivate`, `data field add|update|activate|deactivate`, `data record search|get|add|append|update|activate|deactivate` (`append <dataset> <record-type> --file <json|jsonl>` adds records to a LOG record type and refuses an id already held, writing nothing) and `data asset list|add|update|activate|deactivate` keep a repository's datasets in `data/datasets/` (`create` is named `add`). A dataset's `update` changes its name, description, reference date or `privateOnly`; `definition add --from-state <State>` writes the fields once from a contract State; a field's type never changes; an asset's id never changes; a command writes real values and needs the id, and a date relative to the reference date is written by editing the file, then `data dataset check`. `data dataset add <code> --known <contract>` makes a dataset of exactly the record types of a known contract. Nothing is deleted. `check [dataset]` reports everything the seam refuses, hand edits included, and writes a clean dataset's files back in their fixed form. A site is a dataset of the site contract: `data site add <code> --type <site type>` makes one in `data/sites/<code>/`, `data site page add <site> --kind <page type>` adds one page record, `data site list` names the sites, and `data site check [site]` reads what the site's type needs; `data site add` refuses a site type the repository's kind does not take.
+**Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). The `repo` group means repository-level change and never the content of code, tests or documents. `data dataset list|show|add|update|activate|deactivate|check`, `data definition add|update|activate|deactivate`, `data field add|update|activate|deactivate`, `data record search|get|add|append|update|activate|deactivate` (`append <dataset> <record-type> --file <json|jsonl>` adds records to a LOG record type and refuses an id already held, writing nothing) and `data asset list|add|update|activate|deactivate` keep a repository's datasets in `data/datasets/` (`create` is named `add`). A dataset's `update` changes its name, description, reference date or `privateOnly`; `definition add --from-state <State>` writes the fields once from a contract State; a field's type never changes; an asset's id never changes; a command writes real values and needs the id, and a date relative to the reference date is written by editing the file, then `data dataset check`. `data dataset add <code> --known <contract>` makes a dataset of exactly the record types of a known contract. Nothing is deleted. `data check [code]` checks every dataset and site, or the one named, and `data dataset check [dataset]` reports everything the seam refuses, hand edits included, and writes a clean dataset's files back in their fixed form. A site is a dataset of the site contract: `data site add <code> --kind <site type> --main <dataset>` makes one in `data/sites/<code>/`, its settings in the new shape with `datasets.org` filled from the workspace, `data site page add <site> --kind <page type> --id <id> --title <title>` adds one page record, `data site list` names the sites, and `data site check [site]` reads what the site's type needs; `data site add` refuses a site type the repository's kind does not take.
 
 **Every `data` and `artifacts` command takes `--store <name>`** (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build). `local`, the default, is this checkout's `data/`, and any other is a store the estate declares for an environment, reached through the same seam with the token `spnutils login` writes.
 
-**Building is the `artifacts` group's, and it is not `repo`'s** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build). `artifacts gen [code]` builds each site from its dataset, the datasets its slots name and the organization's, `artifacts publish [code] [--plan] [--local]` builds and stamps each bundle for delivery, `artifacts check [code]` says everything gen refuses and each built file a hand edit changed (exit 1 on any finding), and `artifacts readers [code]` lists the link keys a reader owes, `VITE_` first for a web app. `infra artifacts deploy` and `rollback` stay in `infra`, and `workspace artifacts serve` and `watch` stay in `workspace`, reading `data/`.
+**Building is the `artifacts` group's, and it is not `repo`'s** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build). `artifacts gen [code]` builds each site from its dataset, the datasets its settings' `datasets` name and the organization's, `artifacts publish [code] [--plan] [--local]` builds and stamps each bundle for delivery, `artifacts check [code]` says everything gen refuses and each built file a hand edit changed (exit 1 on any finding), and `artifacts readers [code]` lists the link keys a reader owes, `VITE_` first for a web app. `infra artifacts deploy` and `rollback` stay in `infra`, and `workspace artifacts serve` and `watch` stay in `workspace`, reading `data/`.
 
 ## `repo prove` — the one proving command
 
@@ -228,7 +230,7 @@ behind each tier (`RULE.SUPPORT.APPS.228` · MUST · skill:spn-apps/implement). 
 
 `apps surface <operation> [package]` finds where a design library and a stack's design system differ,
 with no model reading either one. It is one command with an operation, as `migrate` is, so the tool
-keeps four groups. The operations are `construct`, `snapshot`, `library`, `gaps`, `accepted` and `status`,
+adds no group. The operations are `construct`, `snapshot`, `library`, `gaps`, `accepted` and `status`,
 and the options are `--level`, `--unit`, `--file`, `--book` and `--out`. `construct` writes the CONSTRUCT
 snapshot, what the library must draw, from the book: `--book` names the book's folder, and `--out` writes
 the same snapshot to a second file as well, such as the copy a plugin carries. `snapshot <package>` writes a

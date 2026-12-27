@@ -229,5 +229,35 @@ one("a loose file moved into closed/ is not a scope finishing",
   same("and none under SPN_TELEMETRY=off, as the suites run", linesOf(silencedRoot), []);
 }
 
+// A COMMAND THAT RAN AND SUCCEEDED IS KEPT BY ITS WORDS (RULE.DEVEX.AGENT.239, .240): the ledger holds the words after the program, so a changed command
+// can be checked against a run of itself, and a page check or look counts as the template review a page needs before it is called ready.
+{
+  const { commandWordsOf, patchOf } = await import("../../../../src/scripts/lib/window.ts");
+  const same = (label, got, want) => {
+    n += 1;
+    const ok = JSON.stringify(got) === JSON.stringify(want);
+    if (!ok) failed += 1;
+    console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok ? "" : `\n        got ${JSON.stringify(got)} · want ${JSON.stringify(want)}`}`);
+  };
+  same("[MKT.HOOKS.633] commandWordsOf reads the words after a plugin's program, at most four", commandWordsOf("spn-devex workstream review show 042-restructure now"), "workstream review show");
+  same("[MKT.HOOKS.633] and after a prefix of `cd … &&`", commandWordsOf("cd /repo && spnutils apps check --all"), "apps check");
+  same("[MKT.HOOKS.633] any other command has none", commandWordsOf("git status --short"), null);
+  same("[MKT.HOOKS.633] a program with no word after it has none", commandWordsOf("spn-devex"), null);
+
+  const ran = (name, command, session, extra = {}) => {
+    const root = workspace(name, { [`.spndevex/${WORKSTREAMS}/open/001-a-subject/a-subject-approach.html`]: page([["a", "spn-foundation", "&#x2705; landed"]]) });
+    const payload = { session_id: session, tool_name: "Bash", tool_use_id: "toolu_ran", cwd: root, hook_event_name: "PostToolUse", tool_input: { command }, tool_response: { stdout: "ok\n" }, ...extra };
+    execFileSync("node", [`${HOOKS}/src/scripts/events/closed.ts`], { input: JSON.stringify(payload), encoding: "utf8", cwd: root });
+    return patchOf(root, session);
+  };
+  const ledger = ran("n6-closed-run", "spn-devex workstream review show 042", "sess-run");
+  same("[MKT.HOOKS.633] a command that succeeded is on the window's ledger by its words", (ledger.commandRuns ?? []).map((one) => one.words), ["workstream review show"]);
+  same("[MKT.HOOKS.633] and is no template review", ledger.templateReviews ?? [], []);
+  const looked = ran("n6-closed-look", "spn-devex docs page check docs/a.md", "sess-look");
+  same("[MKT.HOOKS.632] a page check is the template review a page needs, and a run too", [(looked.templateReviews ?? []).length, (looked.commandRuns ?? []).map((one) => one.words)], [1, ["docs page check docs"]]);
+  const other = ran("n6-closed-other", "git status --short", "sess-other");
+  same("[MKT.HOOKS.633] a command that is no plugin's program leaves the ledger without a run", other.commandRuns ?? [], []);
+}
+
 console.log(failed ? `  ${failed} FAILED` : `  all ${n} passed`);
 process.exit(failed ? 1 : 0);

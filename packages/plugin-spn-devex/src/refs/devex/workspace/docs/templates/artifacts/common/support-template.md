@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/common/support-template.md",
         "section": null,
-        "seen": "956d71fc"
+        "seen": "9f76ee33"
       }
     ]
   },
@@ -66,7 +66,7 @@
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "SUPPORT", … } -->`. The site's page unit draws the
+<!-- Keys of the head, `<!-- spn:doc { "type": "SUPPORT", … } -->`. The site's page unit draws the
      trail, the title and the outline beside the body. Never write them as blocks. -->
 
 | Field | Holds |

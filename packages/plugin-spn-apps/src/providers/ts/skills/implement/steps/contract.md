@@ -7,6 +7,14 @@
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/01-contract/01-states.md",
         "section": "Evolution — the change classification",
         "seen": "6cae03ca"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/11-generation.md",
+        "seen": "477b9ee5"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/05-app/01-server/01-lifecycle.md",
+        "seen": "6538d7d2"
       }
     ],
     "decisions": []
@@ -23,11 +31,14 @@
 - **Exempt: resource names and grammars owned by someone else** (`RULE.PLATFORM.CORE.003` · MUST · skill:spn-apps/implement)
 - **A listing line that pairs entities is a `{Anchor}Summary`** (`RULE.SUPPORT.APPS.217` · MUST · skill:spn-apps/implement)
 - **The published specification keeps the ladder: it composes each read level from the one below, keeps each component open and closes a level where it is used** (`RULE.SUPPORT.APPS.219` · MUST · skill:spn-apps/implement)
+- **`spnutils apps format` is never run as a reflex: named files are formatted with `prettier`, and any formatting a change needs is its own commit** (`RULE.SUPPORT.APPS.245` · MUST · skill:spn-apps/implement)
+- **A key that only the first run reads is named `{SPC}_PLATFORM_SEED_*`** (`RULE.SUPPORT.APPS.252` · MUST · skill:spn-apps/implement)
 - **The contract's states folder has four parts, and a shape goes in the lowest part that can hold it** (`RULE.SUPPORT.APPS.275` · MUST · skill:spn-apps/implement)
 - **A name is the prefix, the subject and the name, base first** (`RULE.SUPPORT.APPS.276` · MUST · skill:spn-apps/implement)
 - **Another system's object is `CDTJSON`, and another system's single value is `CDTJSONValue`** (`RULE.SUPPORT.APPS.277` · MUST · skill:spn-apps/implement)
 - **Every search is the same four-part shape, and a module narrows it rather than inventing its own** (`RULE.SUPPORT.APPS.278` · MUST · skill:spn-apps/implement)
 - **A name a tool reads is spelled American** (`RULE.SUPPORT.APPS.281` · MUST · skill:spn-apps/implement)
+- **A module's contract is always a package of its own, whoever owns the module** (`RULE.SUPPORT.APPS.307` · MUST · skill:spn-apps/implement)
 
 Keep the contract triple file-for-file per entity: `contract/states/<entity>.ts` (types), `contract/services/I<MOD><Entity>Service.ts` (the interface), `contract/validators/<entity>.ts` (**generated** Zod — never hand-edit). The rules below are the standard; their provenance is the naming, code-patterns and codegen chapters of the foundation book's TypeScript provider set.
 
@@ -183,6 +194,8 @@ A method with a public route says so in its own JSDoc with one tag, `@route METH
 A module's contract is a package of its own (`RULE.SUPPORT.APPS.304` · MUST · skill:spn-apps/implement): `module-contract-<code>-ts`, kind `CONTRACT` (the one contract kind, DEC.SUPPORT.APPS.285: `support-contract{-usecase}-ts` for Support's own or a shared contract, whose `config.code` is `null` and which carries no `@route`), with `src/contract/` (`constants.ts`, `states/`, `services/`, and the produced `methods/` and `validators/`), `openapi/openapi.json` and, where a method carries `@cli`, `cli/commands.json` beside the barrel. It holds no function and imports only `CONTRACT` packages, with no cycle. Scaffold it with `spnutils apps scaffold kind contract -c <CODE>`. The server half and the web half import it, and `module-server-<code>-ts` stops holding `src/contract/`; a web module still takes its types from the generated API client.
 
 **The contract holds no function** (`RULE.SUPPORT.APPS.305` · MUST · skill:spn-apps/implement): data and types only, with no `utils/`, and it imports nothing but `support-contract-ts`. A helper, a mapper or a queue-name builder lives in the app layer or in a support package (a Support function in `support-ts`).
+
+**A module is born with its seam.** The scaffold writes the contract package and the runtime manager of a new module together, so the module can be promoted later across the line it was born with: `spnutils apps promote <app>/<module> --half server|web` moves one half, keeps every name, and changes where the code sits and nothing a caller writes. The document the contract emits is committed beside it, and `spnutils apps openapi emit <service>` writes it again while `spnutils apps openapi diff <old> <new>` names what would break a consumer, a removed path, method, field or enum value, a type change or a field made required; it reads two `commands.json` files the same way.
 
 To move an existing module: create the package; move `constants.ts`, `states/` and `services/` and delete the old `methods/` and `validators/`; write the `@route` tags; run `gen-validators` and `gen-barrel` on the new package; switch the controllers to `@SPAPIRoute(I<Mod><X>ServiceMethods.<method>)` (entry step) and run `spnutils apps validate`; add `src/modules.ts` to each service that mounts the module (`RULE.SUPPORT.APPS.306` · MUST · skill:spn-apps/implement); point the imports and type-check; run `spnutils apps openapi emit <service>` and regenerate the client.
 

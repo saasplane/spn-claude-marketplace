@@ -15,6 +15,8 @@ import { linesFor } from "../../../../../plugin-support-lib/src/lib/page-styles.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+const TRAILER = "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>";
+const PR_LINE = "🤖 Generated with [Claude Code]";
 const HOOKS = PLUGIN;
 const SCRIPTS = resolve(HOOKS, "scripts");
 const EVENTS = resolve(HOOKS, "src", "scripts", "events");
@@ -212,7 +214,7 @@ function onceForAFile(shown) {
   });
   const waived = { parity: false, why: "the Python dispatcher never carried this check" };
   one("[MKT.HOOKS.121] command-shape's refusal survives the chain",
-    { tool_name: "Bash", cwd: root, tool_input: { command: "git status --short && git commit -m x -- a.ts" } }, "deny", { says: "Run a write as a call of its own", cwd: root, ...waived });
+    { tool_name: "Bash", cwd: root, tool_input: { command: `git status --short && git commit -m "x\n\n${TRAILER}" -- a.ts` } }, "deny", { says: "Run a write as a call of its own", cwd: root, ...waived });
   one("[MKT.HOOKS.121] one plain command passes the chain",
     { tool_name: "Bash", cwd: root, tool_input: { command: "git status --short" } }, "silent", { cwd: root, ...waived });
 }
@@ -303,11 +305,11 @@ console.log("\n=== pretooluse — a push waits for a whole run of its tree, and 
     { tool_name: "Bash", cwd: repo, tool_input: { command: "git status" } },
     "silent", { cwd: root, parity: false, why: "a new guard" });
   one("[MKT.HOOKS.70] a commit on the workstream's branch passes the same chain, with the commit note and no refusal",
-    { tool_name: "Bash", cwd: repo, tool_input: { command: "git commit -m x -- pkg/src/a.ts" } },
+    { tool_name: "Bash", cwd: repo, tool_input: { command: `git commit -m "x\n\n${TRAILER}" -- pkg/src/a.ts` } },
     "note", { says: "Work: commit-pr", cwd: root, parity: false, why: "a new guard" });
   git("checkout", "-q", "-b", "develop");
   one("[MKT.HOOKS.69] a commit on develop is refused by the chain, naming the pull request",
-    { tool_name: "Bash", cwd: repo, tool_input: { command: "git commit -m x -- pkg/src/a.ts" } },
+    { tool_name: "Bash", cwd: repo, tool_input: { command: `git commit -m "x\n\n${TRAILER}" -- pkg/src/a.ts` } },
     "deny", { says: "pull request", cwd: root, parity: false, why: "a new guard" });
 }
 
@@ -587,7 +589,7 @@ console.log("\n=== pretooluse — an order asks for no screenshot unless the dev
   const orders = join(WORKSPACE, ".spndevex", "workstreams", "open", "041-probe", "notes", "N1", "orders");
   mkdirSync(orders, { recursive: true });
   const write = (name, content, tool = "Write") => ({ tool_name: tool, session_id: "order-picture", cwd: WORKSPACE,
-    tool_input: { file_path: join(orders, name), ...(tool === "Write" ? { content } : { old_string: "x", new_string: content }) } });
+    tool_input: { file_path: join(orders, name), ...(tool === "Write" ? { content: `From order-template.md.\n${content}` } : { old_string: "x", new_string: content }) } });
   const waived = { parity: false, why: "the Python has no order-picture check" };
   one("order-picture: a step asking for screenshots is refused, naming the probe",
     write("03-look.md", "# Order\n\n1. Open the page and take a screenshot of the card.\n"), "deny", { says: "browser probe", ...waived });
@@ -632,6 +634,42 @@ console.log("\n=== pretooluse — a Skill call carries its skill's value and nev
   bare("[MKT.SCRIPTS.330] the arguments are written nowhere", !readFileSync(join(telemetryFolder(WORKSPACE), "hooks.jsonl"), "utf8").includes("SECRET-ARGUMENT-TEXT"));
   bare("[MKT.SCRIPTS.325] spn-devex:execute carries skill DEVEX_EXECUTE", r2.length > 0 && r2.every((r) => r.skill === "DEVEX_EXECUTE"), JSON.stringify(r2));
   bare("[MKT.SCRIPTS.325] a skill the copy does not hold is null", r3.length > 0 && r3.every((r) => r.skill === null), JSON.stringify(r3));
+}
+
+console.log("\n=== pretooluse — the refusals of signature, shell-refusals, helper-template, dataset-cap and decided-anchor reach the turn (RULE.DEVEX.WORKSPACE.756, .758, .554, .733, RULE.DEVEX.AGENT.100)");
+{
+  const C = "git " + "commit";
+  const none = { parity: false, why: "a check the Python never held" };
+  // A commit that names its path passes the commit-by-path refusal, so only the signature check can stop this one.
+  one("[MKT.HOOKS.601] [RULE.DEVEX.WORKSPACE.756] signature's refusal survives the chain: a commit message with no trailer",
+    { tool_name: "Bash", tool_input: { command: `${C} -m "feat: a" -- a.ts` } }, "deny", { says: "Co-Authored-By", ...none });
+  one("[MKT.HOOKS.601] [RULE.DEVEX.WORKSPACE.756] a commit message that ends with the trailer is let through, with only the commit work note",
+    { tool_name: "Bash", tool_input: { command: `${C} -m "feat: a\n\n${TRAILER}" -- a.ts` } }, "note", { says: "commit-pr", ...none });
+  one("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] signature's refusal survives the chain: a pull request with no repository",
+    { tool_name: "Bash", tool_input: { command: `gh pr create --head feat/y --title t --body "x\n\n${PR_LINE}"` } }, "deny", { says: "-R", ...none });
+
+  one("[MKT.HOOKS.620] [RULE.DEVEX.WORKSPACE.758] shell-refusals' refusal survives the chain: an in-place sed",
+    { tool_name: "Bash", tool_input: { command: "sed " + "-i s/a/b/ src/a.ts" } }, "deny", { says: "editor tools", ...none });
+  one("[MKT.HOOKS.620] [RULE.DEVEX.WORKSPACE.318] shell-refusals' refusal survives the chain: a script that holds a push, written with Write",
+    { tool_name: "Write", tool_input: { file_path: join(PROBE_REPO, "scripts", "ship.sh"), content: "#!/bin/sh\ngit " + "push origin x\n" } }, "deny", { says: "inside a script", ...none });
+
+  const ORDERS = join(workstreamsDir(WORKSPACE, "open"), "041-probe", "notes", "N001", "orders");
+  one("[MKT.HOOKS.621] [RULE.DEVEX.WORKSPACE.554] helper-template's refusal survives the chain: an order's brief that names no template",
+    { tool_name: "Write", tool_input: { file_path: join(ORDERS, "part.md"), content: "# Brief\n\nWrite the page.\n" } }, "deny", { says: "names no template", ...none });
+  one("[MKT.HOOKS.621] [RULE.DEVEX.WORKSPACE.554] a brief that names its template passes the chain",
+    { tool_name: "Write", tool_input: { file_path: join(ORDERS, "part.md"), content: "# Brief\n\ntemplate: order-template.md\n" } }, "silent", none);
+
+  const SITE_PAGE = join(WORKSPACE, "data", "sites", "x", "records", "site-page", "p", "body.md");
+  one("[MKT.HOOKS.622] [RULE.DEVEX.WORKSPACE.733] dataset-cap's refusal survives the chain: a site page that maps a dataset with no cap",
+    { tool_name: "Write", tool_input: { file_path: SITE_PAGE, content: "## Orders\n\n::dataset{source=orders}\n" } }, "deny", { says: "no cap", ...none });
+  one("[MKT.HOOKS.622] [RULE.DEVEX.WORKSPACE.733] the same section with a limit is let through, with only the file-kind note",
+    { tool_name: "Write", tool_input: { file_path: SITE_PAGE, content: "## Orders\n\n::dataset{source=orders limit=12}\n" } }, "note", { says: "File kind: site-page", ...none });
+
+  const DECIDED = "The structure was decided with the developer and is final.";
+  one("[MKT.HOOKS.623] [RULE.DEVEX.AGENT.100] decided-anchor's refusal survives the chain: a helper launch whose prompt cites no decision",
+    { tool_name: "Agent", tool_input: { subagent_type: "general-purpose", prompt: DECIDED } }, "deny", { says: "decided with the developer", ...none });
+  one("[MKT.HOOKS.623] [RULE.DEVEX.AGENT.100] decided-anchor's refusal survives the chain: an order's brief written with the same claim",
+    { tool_name: "Write", tool_input: { file_path: join(ORDERS, "part.md"), content: `# Brief\n\ntemplate: order-template.md\n\n${DECIDED}\n` } }, "deny", { says: "decided with the developer", ...none });
 }
 
 console.log("\n=== pretooluse — the chain's cost per call");
@@ -685,8 +723,8 @@ console.log("\n=== pretooluse — the chain's cost per call");
   n += 1;
   if (!widened[1].includes("Work: preview, web-module")) failed += 1;
   console.log(`  ${widened[1].includes("Work: preview, web-module") ? "PASS" : "FAIL"}  [MKT.HOOKS.494] a layer the preview did not draw before is told, and the row already told is not\n        ${widened[1].slice(0, 120)}`);
-  one("[MKT.HOOKS.495] a commit gives the commit row", { tool_name: "Bash", session_id: "w495", cwd: room, tool_input: { command: "git commit -m x -- a.ts" } }, "note", { says: "Work: commit-pr", parity: false, why, ...at });
-  one("[MKT.HOOKS.495] and a pull request gives it too, in another window", { tool_name: "Bash", session_id: "w495b", cwd: room, tool_input: { command: "gh pr create --title x" } }, "note", { says: "Work: commit-pr", parity: false, why, ...at });
+  one("[MKT.HOOKS.495] a commit gives the commit row", { tool_name: "Bash", session_id: "w495", cwd: room, tool_input: { command: `git commit -m "x\n\n${TRAILER}" -- a.ts` } }, "note", { says: "Work: commit-pr", parity: false, why, ...at });
+  one("[MKT.HOOKS.495] and a pull request gives it too, in another window", { tool_name: "Bash", session_id: "w495b", cwd: room, tool_input: { command: `gh pr create -R saasplane/x --head feat/y --title x --body "x\n\n${PR_LINE}"` } }, "note", { says: "Work: commit-pr", parity: false, why, ...at });
   {
     // THE TOLD MARK clears after a compaction or a resume (E79): the session start continues the window and the note is said again.
     const sid = "w496r";
@@ -704,8 +742,8 @@ console.log("\n=== pretooluse — the chain's cost per call");
   const contract = { tool_name: "Edit", session_id: "w497c", cwd: room, tool_input: { file_path: join(room, "packages", "m", "src", "contract", "states", "job.ts"), new_string: "isActive: CDTBoolean;" } };
   one("[MKT.HOOKS.494] a write under a contract's states folder opens the server-contract row", contract, "note", { says: "Work: server-contract", parity: false, why, ...at });
   const triggers = [{ ...skill, session_id: "d0" }, { ...layered, session_id: "d1" }, { ...skill, session_id: "d2", tool_input: { skill: "spn-apps:implement" } },
-    { ...contract, session_id: "d3" }, { tool_name: "Bash", session_id: "d4", cwd: room, tool_input: { command: "git commit -m x -- a.ts" } },
-    { tool_name: "Bash", session_id: "d5", cwd: room, tool_input: { command: "gh pr create" } }, { ...skill, session_id: "d6", tool_input: { skill: "spn-apps:release" } }];
+    { ...contract, session_id: "d3" }, { tool_name: "Bash", session_id: "d4", cwd: room, tool_input: { command: `git commit -m "x\n\n${TRAILER}" -- a.ts` } },
+    { tool_name: "Bash", session_id: "d5", cwd: room, tool_input: { command: `gh pr create -R saasplane/x --head feat/y --body "x\n\n${PR_LINE}"` } }, { ...skill, session_id: "d6", tool_input: { skill: "spn-apps:release" } }];
   const verdicts = triggers.map((payload) => run("node", [`${HOOKS}/src/scripts/events/pretooluse.ts`], payload, room));
   n += 1;
   const denied = verdicts.filter(([kind]) => kind === "deny");

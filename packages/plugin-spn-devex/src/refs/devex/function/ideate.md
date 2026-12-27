@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-        "seen": "9fcbeb4a"
+        "seen": "315249c6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
-        "seen": "c5f347f6"
+        "seen": "c59f46d6"
       }
     ]
   }
@@ -39,6 +39,12 @@ What the `IDEATE` stage decides, where the decision lives, how a partner platfor
 
 **A repository has one concept, however many nodes it grows.** `CONCEPT.md` belongs to the repository root, never to a node — adding a package, an application or a module changes *sections* of the repository's concept. A concept file beside a node manifest is always wrong; this is the likeliest wrong turn on a growing repository, because the new node feels like the thing being decided.
 
+## What the concept holds, and how it is agreed
+
+**A concept opens with a head and a boundary.** The head is the punchline, the statement and the description a site draws as the masthead. The boundary comes first and shortest, in the Approach section: what the node owns and what it deliberately does not, with a refusal as specific as the inclusion ("not payments", never "we will keep it focused"). The outline is the nine shared sections (Overview, Problem, Vision, The Way, Approach, People, Goals, Domains, Start here), each a glance that links its pocket, and what varies sits in Domains and the shipping sections. The concept is one file and a repository's, so its own outline follows the repository's world (a foundation repository names what it standardizes and refuses; an apps repository its domains, surfaces and why each project is separate; an infra repository the estate it declares and the packages it publishes; a general repository what its own work is, naming no nodes), while the sections about a node inside it follow that node's kind (a support package, a domain module, an application). A toolchain and a generated client have nothing to ideate, and saying so is the answer. The shape is drawn in the same diagram grammar the approach documents use, and open questions are written out with real options and a recommendation; a concept with open questions is normal, one that hides them is not.
+
+**A concept is agreed in four steps, each a gate.** Boundary (until the refusal is as specific as the inclusion), then outline (until the set of sections is agreed, so nobody writes one that should not exist), then one section at a time as a glance, previewed and written (until the reviewer says so), then the open questions (each answered, deferred with a trigger, or escalated to an approach document).
+
 ## A partner platform starts from its industry
 
 **On a partner platform, before the boundary is drawn, the lenses write the industry brief in the partner's own purpose part** (`RULE.DEVEX.AGENT.099` · MUST · skill:spn-devex/ideate). A partner builds for an industry, such as health, payments or logistics, and never has to learn the constructs to describe its business: that bridge is the lenses' job. The brief holds the industry, its people and buyers, its workflows and words, its data and exchange standards, its rules and its usual systems, and each fact carries its source and the date it was read. Each lens learns its share for its own discipline and maps it onto the constructs: the domain model becomes modules, a rule becomes controls, a workflow becomes journeys. Every lens convenes for it, each for its own discipline.
@@ -54,7 +60,7 @@ What the `IDEATE` stage decides, where the decision lives, how a partner platfor
 5. **Shape the design** — behaviours first, contract second, and what changes at each layer.
 6. **Record what the design decided**, where the choice is one others depend on.
 
-**The design is spec-first, so it produces no document beside the docs.** It lands as planned rows in the owning node's behaviours and capabilities seats. Implementation later flips a status rather than reconciling two texts — a planned row is a design note, not a claim, and reading a seat tells you what is designed as well as what is running.
+**The design is spec-first, so it produces no document beside the docs** (`RULE.DEVEX.FUNCTION.007` · MUST · skill:spn-devex/ideate). The loop is: restate the ask, classify it, locate the owner, write the delta as rows, and record any deviation as a decision entry. A breaking change never rides in as a planned row; it goes through the decision register first. It lands as planned rows in the owning node's behaviours and capabilities seats. Implementation later flips a status rather than reconciling two texts — a planned row is a design note, not a claim, and reading a seat tells you what is designed as well as what is running.
 
 ## Classify the altitude before you classify the change
 
@@ -146,6 +152,12 @@ A first proposal starts where the book already stands, so the developer reads a 
 - **One option moves where the thing lives.** A proposal offers at least one option that places the thing somewhere else, not only options that adjust it where it already stands (`RULE.DEVEX.FUNCTION.102` · MUST · skill:spn-devex/ideate). Options that all keep the placement leave its cost unexamined, as Q32's rounds did.
 - **The proposal says how the laptop gets the same fact as the cloud.** A fact the cloud holds has a stated way to reach a local run (`RULE.DEVEX.FUNCTION.103` · MUST · skill:spn-devex/ideate). A proposal that is silent here works in one place and fails in the other, and the developer finds the gap at the first local run.
 
+## What is asked of each category's journey
+
+**After the category tree, each category is asked how its people arrive, what is asked of the org and of each person and when, and who sees it, and the answers are one journey for each category.** The journeys become the categories' journey tests, and they are written from what the partner says, never filled in by the agent. Eleven questions: how they arrive (register themselves, are invited, or are created by the parent; vetted or not); what the org must tell the platform and when; who joins and with which default roles; what each person must tell it and when, how sensitive, who sees it and whether the person edits it; what the org is offered; who sees which part of its data; how they sign in; what they are told at each step; which groups they segment by; what a demo or test environment needs to show; and whether the parent may add fields of its own for the child.
+
+**Where an answer lands depends on what it is.** What the product's code, flows or tests rely on lands as a migration contribution the agent proposes, the same in every environment. What differs per environment (secrets, hosts, provider accounts) lands in the estate's declaration and config. A tenant's own choice is made in the console at runtime and is tenant data, never promoted. Sample records for a demo or test are a per-environment seed, never a product migration. A tenant's own fields and tags stay the extensible-records module's, added at runtime; the catalog's fields are the product's.
+
 ## An idea is unfolded on day zero in one order
 
 A partner's or developer's idea is unfolded in the order their own words lead (`RULE.DEVEX.FUNCTION.098` · MUST · skill:spn-devex/ideate). The bootstrap and ideate skills take it in this order, and each step waits for the one before it:
@@ -172,7 +184,7 @@ It comes from a study of one day-zero workstream's windows, where the pages that
 
 **The failure cases, as error codes rather than prose.** Which are the caller's fault and which are the system's decides the response class, and it cannot be retrofitted cheaply.
 
-- **A structural addition needs a recorded decision.** Where the platform's own documented structure has a ceiling — a new top-level chapter, a new module, a new kind — the design produces the chapter that states it, with the rule's id on the rule, and a register row only where a choice was weighed, an answer reversed or a conflict settled; never a fait accompli.
+- **A structural addition needs a recorded decision.** Where the platform's own documented structure has a ceiling — a new top-level chapter, a new module, a new kind — the design produces a register row, since a structural addition is a choice weighed, and the chapter that states it with the rule's id on the rule; never a fait accompli.
 - **Contracts are the only cross-module surface.** If the design needs another module's internals or its storage, the design is wrong, not the rule.
 - **Additive by default.** A breaking change is a planned, versioned event with a migration path — if the design contains one, that is the headline, never a footnote.
 - **The phase does not design the implementation.** Naming files, choosing loop structures or writing pseudo-code here is wasted, because the standards decide most of it. A design says *what* and *where*, never *how*.
@@ -236,15 +248,33 @@ An argument closes by being consumed: the half that outlives it is a register ro
 
 ## The challenge round
 
-**A proposal with one sign of complexity or more goes to one fresh panel before you see it.** The panel is given the problem and the nearest constructs and answers first. It then reads the draft and tries to reject it with the cut test in the brief: *which layer could go with nothing failing?* The challenger is never told the agent's goal. A second round runs only if the first changed the shape.
+**A proposal with one sign of complexity or more goes to one fresh panel before you see it** (`RULE.DEVEX.FUNCTION.115` · MUST · skill:spn-devex/ideate). The panel is given the problem and the nearest constructs and answers first. It then reads the draft and tries to reject it with the cut test in the brief: *which layer could go with nothing failing?* The challenger is never told the agent's goal. A second round runs only if the first changed the shape.
 
-**Before any card is raised, at any number of signs, the agent asks whether what you have already said in the exchange answers it.** Where it does, the agent records the answer with your words quoted and raises no card, and the stop check that asks for a whole card accepts that record. The structure of the idea is the agent's to propose, so ideation also states which chapter's shape it followed (the agent chapter, § *The agent loads what the work needs*).
+**Before any card is raised, at any number of signs, the agent asks whether what you have already said in the exchange answers it** (`RULE.DEVEX.FUNCTION.116` · MUST · skill:spn-devex/ideate). Where it does, the agent records the answer with your words quoted and raises no card, and the stop check that asks for a whole card accepts that record. The structure of the idea is the agent's to propose, so ideation also states which chapter's shape it followed (the agent chapter, § *The agent loads what the work needs*).
 
-**A docs finding in a file the turn wrote is sent back and fixed before the reply.** A finding in a file the turn did not touch stays a warning. Code, the estate and the Surface need no send-back of their own, because their hooks check a file as it is written and their validate commands run at commit.
+**A docs finding in a file the turn wrote is sent back and fixed before the reply** (`RULE.DEVEX.FUNCTION.117` · MUST · skill:spn-devex/ideate). A finding in a file the turn did not touch stays a warning. Code, the estate and the Surface need no send-back of their own, because their hooks check a file as it is written and their validate commands run at commit.
+
+## The product's whole shape
+
+For a product, this stage is the Product function's work and holds the whole shape, not only a concept file. **Each part is decided once, in this order, and the stage ends in approved pages that build takes as input** (`RULE.DEVEX.FUNCTION.114` · MUST · skill:spn-devex/ideate).
+
+| Part | What it decides |
+| --- | --- |
+| Purpose and people | the industry, who the product serves, the jobs they come to do |
+| Business | how it earns: plans, what each plan unlocks, what is billed, the measures that say it works (no Product chapter models it yet) |
+| The platform's shape | the category tree and the apps: which app serves which audience, its code and its deployments (no Product chapter models it yet) |
+| Surfaces | for each app, its sites and consoles, the flows each audience walks, the page kinds |
+| Domains and their data | the modules, what each owns, its records and its seams |
+| Design | the design language, the samples, the Figma library |
+| Review | the pages approved, which is the hand-off |
+
+A page nobody approved is a draft, and nothing downstream reads a draft. A miss that measure raises comes back here as a card and is decided like any other.
 
 ## Who is in the room, and who can still block
 
 **Which views take part, and how many, is one rule, and this phase keeps no list of its own.** A lens takes part in a discussion about a shape as a view, at any moment of a workstream and not only while a concept is written. `refs/devex/agent/lenses.md` states the rule: the views follow what is being decided, and their number follows the signs of complexity. A concept's boundary, and why the thing exists, is a decision about direction, so it starts from the group that rule names for direction, and the business manager's view joins it.
+
+**Which lens is convened follows the section.** The industry brief convenes every lens, each for its own discipline. Boundary and why convene business, product and lead. Who and what they can do convene product. Domains, surfaces and the shape convene the architect. A design before its rows land convenes architect, lead, product, trust and quality. An open question convenes whichever lens it belongs to.
 
 **Wearing a lens while drafting is not reviewing through it.** The context that drafted a design contains every justification for it, so it agrees with itself — the architect's lens is convened over the draft as well as worn while writing it, because the reviewer who can still block is the one who did not write the thing.
 

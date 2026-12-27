@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/03-repos.md",
-        "seen": "679e32fe"
+        "seen": "8bffcbd7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
-        "seen": "18c3c1cb"
+        "seen": "c3d063a6"
       }
     ]
   }
@@ -29,14 +29,17 @@ export enum SPDevExRepoType {
   FOUNDATION = 'FOUNDATION',  // states the standards — the book and the providers, no runtime
   APPS = 'APPS',              // realizes them — its nodes declare a kind, and `apps` commands act
   INFRA = 'INFRA',            // provisions for them — its nodes declare an estate type
+  WORKSPACE = 'WORKSPACE',    // an organization's own documents; its config names the organization alone
+  DEVEX = 'DEVEX',            // an organization's workstreams and the review site built from them; no docs tree
   CLAUDE_MARKETPLACE = 'CLAUDE_MARKETPLACE',        // no nodes and one docs tree; `apps` and `infra` refuse it by name
+  GENERAL = 'GENERAL',        // datasets, sites and docs with no SaaS Plane role; config null, no nodes
 }
 
 export interface SPDevExRepo {
   type: SPDevExRepoType;             // the world, and the whole of what a tool dispatches on
   name: CDTString;              // what a person calls this repository — declared, never taken
                                  //   from the folder a checkout happens to sit in
-  config: SPDevExRepoConfig | null;  // the claims; null in every world but APPS
+  config: SPDevExRepoConfig | null;  // the claims; only APPS carries claims, WORKSPACE carries its organization, every other world null
 }
 ```
 
@@ -51,11 +54,14 @@ export interface SPDevExRepo {
 | `FOUNDATION` | **states** the standards — the book, and the providers that realize it | nothing; the root itself is the corpus |
 | `APPS` | **realizes** them as one repository holding a stack's projects | an apps node manifest, naming one of the declared kinds |
 | `INFRA` | **provisions** for the stacks — an estate, or the shared material behind one | an estate node manifest, naming one of the estate types |
+| `WORKSPACE` | **holds** an organization's own documents: its purpose, product docs, domain maps, journeys and decisions | nothing; the root is one docs tree, and its config names the organization and who decides |
+| `DEVEX` | **keeps** an organization's workstreams and the review site built from them; it carries no docs tree | nothing; the root holds `workstreams/`, the site's `data/sites/` and `data/datasets/`, and its built `artifacts/` |
 | `CLAUDE_MARKETPLACE` | is a plugin marketplace: it grants **no nodes and one docs tree**, loads spn-devex and spn-product and no stack plugin, and answers to no stack | nothing beneath it declares a kind |
+| `GENERAL` | **holds** datasets, sites and docs and has no SaaS Plane role; a sample repository is one | nothing; its config is `null`, and it grants no nodes |
 
-**A general repository is the one worth reading twice.** The `apps` and `infra` command families refuse it by name rather than failing through to a default. What you manage there is the docs tree and the repository's own files. Its source may be laid out any way at all, and it may carry no conventional source or test folder — the documentation still mirrors whatever the source **is**, and the face declares where that root is rather than assuming one.
+**The worlds that grant no nodes are worth reading twice.** The `apps` and `infra` command families refuse each of them by name rather than failing through to a default. What you manage there is the repository's own files and, in the workspace repository, its docs tree. `GENERAL` is the world of a repository that holds datasets, sites and docs and nothing a stack could claim, such as a sample workspace: it has no SaaS Plane role and its config is `null`. A tool that looks for the workspace by the `WORKSPACE` type never takes a `GENERAL` repository for it. A world is admitted only when its nodes need a law no existing world dispatches, and it arrives as a decision, never as a folder that appeared.
 
-## Why a general repository is a value, not a missing file
+## A world is a value, never an absence
 
 **Before this value existed, a repository with no manifest was handled by each reader's own catch.** The orientation printed "no claim," the documentation generator defaulted to "not the foundation," the status command said "no law." That is one fact restated once per reader, and a stale restatement describes a repository wrongly.
 
@@ -75,11 +81,13 @@ export interface SPDevExRepo {
 
 **The packaging manifest, `spinfrapkg.json`, is not a fourth identity file.** It shares the family's naming and is easy to mistake for one. The release and reference-resolution machinery reads it, nothing else does, and it never decides what a node **is** — it says what an artifact publishes. The one word it shares with the others is `version`: inside a package reference it is what a pin resolves to; inside the packaging manifest it is the artifact's own number. Same word, same fact, wherever you meet it.
 
+**Every SaaS Plane file is named by its root type, in the pattern `spn.<domain>.<noun>.json`.** A root type is the kind of root the file belongs to, such as repo, kind or estate. The names above, `sprepo.json`, `spkind.json` and `spestate.json`, are the ones read today; the older ones are read for one major release, and each repository switches by one command. Keep the current names until the new file names are fixed.
+
 **The file's own name says which system owns its values.** No value inside any of these files carries a system prefix, because you already know which system a value belongs to from the file it sits in.
 
 ## What an apps repository claims, and what it is coupled to
 
-Only an apps repository carries claims. Every other world writes its configuration as `null`, because there is nothing there for a claim to be about.
+Only an apps repository carries claims. A `WORKSPACE` repository's config holds its organization alone, and every other world writes its configuration as `null` — the key present and empty, because there is nothing there for a claim to be about.
 
 ```jsonc
 // an apps repository that deploys
@@ -125,13 +133,16 @@ You change a pin by editing this one file, and the one-line difference is the wh
 | `FOUNDATION` | the book, authored by hand, and the providers tree with one folder per domain and one per instance beneath it; **no source** |
 | `APPS` | the deployable projects, everything else a node may be, the repository's own operations, the journeys that cross projects, and one docs tree — plus the stack's workspace manifest, lockfile and build graph |
 | `INFRA` | self-declaring estate nodes, the repository's own operations, and one docs tree; **no workspace manifest, no lockfile, no build graph** |
-| `CLAUDE_MARKETPLACE` | one docs tree, its manifest, and whatever shape its own work takes |
+| `WORKSPACE` | the manifest, `README.md`, `CONCEPT.md` and one docs tree (purpose, constructs, behaviors, capabilities and the registers pocket), with its `data/sites/` sources, its datasets and its built artifacts at the root |
+| `DEVEX` | the manifest, `README.md`, `workstreams/`, the `data/sites/workstreams/` source and the built `artifacts/private/workstreams/`; no docs tree |
+| `CLAUDE_MARKETPLACE` | the manifest, the plugins, and whatever shape that source takes |
+| `GENERAL` | the manifest and what its datasets, sites and docs need; no nodes |
 
-**Every root shares exactly two things: the manifest and the docs tree.** Nothing else has to agree, because nothing else is shared work — an apps root builds and ships, an estate root provisions, a foundation root publishes, and a general root does whatever it is for.
+**Every root shares exactly two things: the manifest and the docs tree.** Nothing else has to agree, because nothing else is shared work — an apps root builds and ships, an estate root provisions, a foundation root publishes, and a `GENERAL` root does whatever it is for.
 
 **Two absences are deliberate.** An apps root carries no estate file anywhere, because the estate is its own repository and is reached only through the reference in the manifest. An estate root carries no workspace manifest, lockfile or build graph, because nothing in it is a language package — each node declares itself instead of joining a shared toolchain root.
 
-**A general root has no canonical folder set at all**, and that follows from its own grant: it declares no nodes, so nothing derives a layout from a kind. What does not vary is the pair — the declaration at the root, and the one docs tree beside it.
+**A marketplace root has no canonical folder set beyond its plugins**, and that follows from its own grant: it declares no nodes, so nothing derives a layout from a kind. What does not vary in any world is the declaration at the root.
 
 **An estate repository's package count is bounded by a rule, not by taste**: at most one organization resolution package per repository, one platform package per platform, and the organization's own modules beside them.
 
@@ -174,7 +185,7 @@ A team's workspace then holds its own service, and usually the organization's bo
 
 | If you… | Then |
 | --- | --- |
-| write a config claim in a `FOUNDATION`, `INFRA` or `CLAUDE_MARKETPLACE` repository | there is nothing for the claim to be about — write `null` instead |
+| write a config claim in a `FOUNDATION`, `DEVEX`, `INFRA`, `CLAUDE_MARKETPLACE` or `GENERAL` repository | there is nothing for the claim to be about — write `null` instead |
 | infer a repository's world from what you find inside it | you have replaced a declared fact with a guess, and the guess disagrees with the next reader's guess |
 | add a second `sprepo.json` beneath the root | roots are never nodes — no system expects to find one there, and nothing reads it |
 | write a "demand" file naming what the estate must grant | there is no such file — a grant belongs where it is reviewed, in the estate's own row |

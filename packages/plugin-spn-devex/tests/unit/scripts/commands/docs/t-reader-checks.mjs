@@ -20,6 +20,12 @@ ok("so is an enum, and an _ENV_KEYS list", checkContractViews("a.md", fence("", 
 ok("a fence that names its view passes", checkContractViews("a.md", fence(" view=model root=Foo", "export interface Foo { a: string }")).length === 0);
 ok("a fence that shows no contract passes", checkContractViews("a.md", fence("", "const a = 1;")).length === 0);
 ok("the finding names the line", /line 3/.test(checkContractViews("a.md", fence("", "export interface Foo {}"))[0].message));
+const other = (tag, info, body) => `text\n\n\`\`\`${tag}${info}\n${body}\n\`\`\`\n`;
+ok("[RULE.DEVEX.WORKSPACE.638] an `env` fence of keys with no view is a finding, and with `view=keys` passes",
+  checkContractViews("a.md", other("env", "", "# Database\nATELIER_DB_HOST=localhost")).length === 1 && checkContractViews("a.md", other("env", " view=keys", "ATELIER_DB_HOST=localhost")).length === 0);
+ok("[RULE.DEVEX.WORKSPACE.638] a `sql` fence of `CREATE TABLE` with no view is a finding, and with `view=model` passes",
+  checkContractViews("a.md", other("sql", "", "CREATE TABLE orders (id TEXT);")).length === 1 && checkContractViews("a.md", other("sql", " view=model", "CREATE TABLE orders (id TEXT);")).length === 0);
+ok("[RULE.DEVEX.WORKSPACE.638] an `env` fence with no key and a `sql` fence with no table are not read", checkContractViews("a.md", other("env", "", "# only a note")).length === 0 && checkContractViews("a.md", other("sql", "", "select 1;")).length === 0);
 
 console.log("\n=== a reader's words");
 const words = (text, file = "docs/02-constructs/x.md") => checkReaderWords(file, text);

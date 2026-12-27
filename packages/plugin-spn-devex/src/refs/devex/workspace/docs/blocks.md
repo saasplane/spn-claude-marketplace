@@ -6,12 +6,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The masthead, and the opening",
-        "seen": "f78e60b7"
+        "seen": "ddba79ac"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "The blocks — what a page reaches for instead of prose",
-        "seen": "a59381e6"
+        "seen": "b83bc9f5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -21,22 +21,32 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Each block, once",
-        "seen": "8fe6880a"
+        "seen": "9b4d216d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Which block a content takes, and how its fence is written",
-        "seen": "99a81868"
+        "seen": "8b07479c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Records, panels and tabs in full",
-        "seen": "158e65a1"
+        "seen": "d38af461"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Code on a page is read from a file",
         "seen": "e2bdf683"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "A code fence holds its code, and a view reads only that",
+        "seen": "bc0369c7"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "A dataset in a page",
+        "seen": "b489158a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -46,7 +56,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "A domain README is the overview",
-        "seen": "6dd042bb"
+        "seen": "11b57df1"
       }
     ]
   }
@@ -62,27 +72,24 @@ links supplies every border, background and colour. That gives a block the same 
 and in both themes, so you never add styling to a page. So this file is the whole vocabulary you
 need: what a block is *typed as* in a seat file. The HTML blocks template is the **rendered**
 reference a person opens to see what a block looks like. It is much larger than this file and tells
-you nothing you can type, so do not open it (Q135, 2026-09-22).
+you nothing you can type, so do not open it.
 
 The rules behind this file are `06-blocks.md § The blocks`. When the two
 disagree, the chapter wins and this file is wrong.
 
 ## The masthead comes first, and it is three levels
 
-**A page opens on its Title, its Summary and its Description, and nothing else sits above the
-first heading.** In a construct seat you type them in three places:
+**Every page kind opens on a Title, a Summary and a Description, in that order, and nothing else sits above the first heading.** The Title names the page, the Summary says in one sentence what the thing is or what the page decides, and the Description is the opening: one paragraph in everyday words. The page's `summary` field is the Summary, word for word. In a construct seat you type them in three places:
 
 | Level | What you type in the seat | What it holds |
 | --- | --- | --- |
 | **Title** | the `# Title` line, matching the block's `title` | the construct's own name, in full |
-| **Description** | a `description` field in the `spn:doc` block (one sentence of at most 160 characters, the line a list, a card and a search row read; a `subtitle` is refused, and the sentence the page shows under its title is the `summary` field). Never a paragraph in the body, because `docs page` reads the first lead paragraph as the standfirst | one plain sentence: the construct's one-line promise |
-| **Description** | the first paragraph after the tag line, and only one | what it is · why read this page · at most two short sentences on how the page runs |
+| **Summary** | the `summary` field of the `spn:doc` block; `docs page` draws it as the subtitle directly under the title | one plain sentence: the construct's one-line promise |
+| **Description** | the first lead paragraph after the head block, and only one; `docs page` draws it as the standfirst | what it is · why read this page · at most two short sentences on how the page runs |
 
-**All three are plain language** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check): everyday
-words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same
-sentence does not explain. The block's `summary` is the sentence the page shows under its title.
-**Show a new Title or Summary to the developer before you write it.** The only exemption is the
-foundation Concept page's Title and Summary, fixed by `DEC.DEVEX.WORKSPACE.143`. What each level holds on the
+**A Docs page's head is its own, and its body opens on `## Overview`.** The head runs: the eyebrow (the page type's word, or a category's depth), the title, the `description` (one sentence under the title, read from the head block and never from the body), the head facts (Status and Updated), the optional `summary` paragraph, the facts grid (`For` and the longer facts the page type carries), then the body. After the head block the file holds nothing until its first `##`: no `# Title` line, no lead paragraph, no `For:` or `Status:` line, and the build refuses text there. Every block sits under a `##` section or a `###` sub-section.
+
+**All levels are plain language** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check): everyday words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same sentence does not explain. **You write the Title and the Summary of every page yourself and keep them current as the page grows** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check): hold the draft against the kind's approved example, run the masthead check, and name the change in one line; nobody is asked to approve it. The only exemption from the plain rule is the foundation Concept page, whose Title and Summary are fixed by `DEC.DEVEX.WORKSPACE.143`. What each level holds on the
 other page kinds is [`doc-sets.md`](doc-sets.md) § Every page opens on a masthead of three levels.
 
 ## Most of a page is not a block
@@ -130,8 +137,9 @@ second an explaining page's.
 | `COMMAND` | something the reader runs, in a terminal or asks of the agent | a fence tagged `sh` (or `bash`), one command a line, `run=claude` after the tag for a step asked of the agent; in a guide, a step's command. Drawn in a frame: where it runs with a copy button, a quiet `$` never selected or copied, the step's What you see below | one command a line, never a script (a script stays `CODE`); its result is a line, not pasted output | the page script and `doc-check` |
 | `diff` fence | what a file says today and will say | a `diff` fence, with `file=<path>` | an approach page or a preview only | the page writer (532) |
 | **Figure** | a shape: parts, a path, participants, data | a sentence before, the drawing, a caption after | drawn from a `dg` spec, or an authored asset (629) | `docs figure check` |
-| `records` | a set of named things, no order | an item: name, line, facts | one line an item | the page writer (532) |
-| **Panel** | a named set with a head, or a box that leads somewhere | `:::panel[Name]{…}` over one `tabs` or `records`; `frame=card href` for a door | one block in its body, never nested (565) | the page writer (565) |
+| **Items** | a set of named things, no order | an item: name, line, facts | one line an item | the page writer (532) |
+| **Dataset** | the records of a dataset, kept by somebody else | `::dataset{source=… view=…}`, no body | not for a set of named things you write by hand (use items) | `doc-check` (733) |
+| **Panel** | a named set with a head, or a box that leads somewhere | `:::panel[Name]{…}` over one `tabs` or `items`; `frame=card href` for a door | one block in its body, never nested (565) | the page writer (565) |
 | **Doors** | pages a reader might go to next | a link, its title and its line | one grid for a subsection | the page writer (532) |
 | **Pager** | the two pages either side | a title and a direction | two doors, no paragraph | the page writer (532) |
 | **Sample link** | a whole file of the work | a link into `samples/` | never framed in the page | read at review |
@@ -169,11 +177,12 @@ A container opens on a line of three or more colons and closes on a line of the 
 | Callout | a rule, a warning or a note | `> [!IMPORTANT]` then the text; the words after the marker on that first line (`> [!NOTE] Title words`) are its title; the names are `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION` |
 | Divider | a change of subject in one section | `---` |
 | List | loose points, or steps in order | `- item`, `1. item` (a start number is kept), `- [ ]` and `- [x]`, `- ❌` |
-| Records | a set of things with a name, a line and facts | `:::records{view=rows\|grid\|table\|facts\|pager}` over bullets |
+| Items | a set of things with a name, a line and facts | `:::items{view=rows\|grid\|table\|facts\|pager}` over bullets |
+| Dataset | a page shows a record type's records, as a table, items or facts | `::dataset{source="dataset:<repo>/<dataset>/<TYPE>" view=table\|rows\|grid\|facts columns=… sort=… limit=… filter=…}`, no body; the rows are filled from the seam at build or read live |
 | Table | conditions, five or more things, numbers | a pipe table; `:---:` aligns a column; a line `Table: caption words` directly under it is its caption |
-| Facts | a record's head: status, owner, date | `:::records{view=facts display=line}` over `- Key: value` |
-| Doors | pages a reader might go to next | `:::records{view=grid}` over `- [**Title**](page.md) — line`; a `cards` fence (`Title \| line \| link`) reads as the same block |
-| Pager | the page before and after | `:::records{view=pager}` over `- [Previous: Title](a.md)`, `- [Next: Title](b.md)` |
+| Facts | a record's head: status, owner, date | `:::items{view=facts display=line}` over `- Key: value` |
+| Doors | pages a reader might go to next | `:::items{view=grid}` over `- [**Title**](page.md) — line`; a `cards` fence (`Title \| line \| link`) reads as the same block |
+| Pager | the page before and after | `:::items{view=pager}` over `- [Previous: Title](a.md)`, `- [Next: Title](b.md)` |
 | Panel | a named set with a head; a box that leads somewhere | `:::panel[Name]{description="…" count=auto}`; `frame=card href="page.md"` for a door; `frame=widget` over `::::group[Name]` parts |
 | Card | a question or decision marked by its state | `:::card[Title]{accent=warning}`, no `accent` for none |
 | Tabs | whole alternatives, or one block in several forms | `::::tabs{look=pill\|line\|switch}` over `:::tab[Label]` |
@@ -207,8 +216,8 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 **Read down these questions to the first yes** (rule RULE.DEVEX.WORKSPACE.549 · GUIDE). Headings and fact keys are words, never sentences.
 
 1. Is the first thing on each line a condition, a question or a case ("when…", "if…")? Write a plain table.
-2. Are two to four things compared fact by fact? Write `records view=table`.
-3. Is each line a thing with a name and a sentence a reader reads? Write `records view=grid`, or `view=rows` when the names are long.
+2. Are two to four things compared fact by fact? Write `items view=table`.
+3. Is each line a thing with a name and a sentence a reader reads? Write `items view=grid`, or `view=rows` when the names are long.
 4. Otherwise, write a plain table.
 
 - **Grid or rows:** a grid for a fixed set a reader scans, when every item fits a tile (a name of up to four words, a line of about fifteen words, at most three short facts); rows for anything longer. A set too long for one list takes a panel each.
@@ -229,7 +238,7 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 
 **A door shows its link's address as a small third line when the link leaves the site** (`RULE.DEVEX.WORKSPACE.686` · GUIDE). A door shows its title as the link and its line, and, for a link to another site or an app, the address it opens as a small third line under them. A link inside the same site shows no address.
 
-**A panel is one box with its title, description and count in its head, holding one `tabs` or one `records`** (`RULE.DEVEX.WORKSPACE.565` · GUIDE). Its body is flush, and panels never nest. A panel that leads somewhere is `frame=card` with an `href`, one block and never a card beside a panel. A named set of items is a panel over `records view=rows`; a set split into two to six sub-sets is a panel over `tabs`; peer sets are a run of panels; groups in one card are `frame=widget`; a list with nothing to name is plain `records`; alternatives with no group to name are `tabs` alone.
+**A panel is one box with its title, description and count in its head, holding one `tabs` or one `items`** (`RULE.DEVEX.WORKSPACE.565` · GUIDE). Its body is flush, and panels never nest. A panel that leads somewhere is `frame=card` with an `href`, one block and never a card beside a panel. A named set of items is a panel over `items view=rows`; a set split into two to six sub-sets is a panel over `tabs`; peer sets are a run of panels; groups in one card are `frame=widget`; a list with nothing to name is plain `records`; alternatives with no group to name are `tabs` alone.
 
 - **A row in a panel draws the title, its description, one line of facts, and one closed-set fact as a badge at its end** (`RULE.DEVEX.WORKSPACE.566` · GUIDE).
 - **An item's `For:`, `Choose when:`, `Not when:` (`condition → instead`) and `Rules:` sub-bullets are one closed Guidance fold under the row** (`RULE.DEVEX.WORKSPACE.567` · GUIDE).
@@ -259,6 +268,33 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 
 **A long table folds** (`RULE.DEVEX.WORKSPACE.575` · GUIDE): `<details><summary>one line</summary>`, a blank line, the table, `</details>`. A table past about 20 rows that a reader looks one row up in folds; one read down stays open. A fold with no summary stops the write.
 
+## A code fence holds its code, and a view reads only that
+
+**A code fence holds its code in its body, and its view reads only that body** (`RULE.DEVEX.WORKSPACE.638` · MUST · check:doc-check). The view tag is `view=model`, `view=service`, `view=seam` or `view=keys`, and a fence never mixes views. **Views name drawings:** a fence that shows a contract (a state, command, event or enum, a service interface, a module's `_ENV_KEYS`, a provider interface with its classes) names its view; a plain fence shows source as text. **Whole bodies:** a fence with a view holds the code it draws in its own body, from the contract file (`file=` names it): the root and every type its fields name, a doc comment on each declaration and field, `@deprecated`, a comment on each enum value; a `sql` model holds each `CREATE TABLE` with keys, indexes and one-line comments; env keys are `# Group`, `# meaning`, an optional `# secret · required · number`, then `KEY=default`; a `ts` seam holds the interface methods with types, the doc comment with `@gate` and `@throws`, and one class for each provider. The agent writes the body from the contract file when it writes the page. Nothing reads the symbol index, at generation or when the page is drawn, so a name the body does not hold is drawn as plain code, never as a link.
+
+A page shows a module's contract in separate fences, split as the contract's folders, and each sits in the chapter that owns it:
+
+| The contract folder | The fence | It sits in |
+| --- | --- | --- |
+| `contract/states/` (states, commands, events, enums) | `ts view=model file=contract/states/order.ts`, the construct's declarations in the body | the construct chapter |
+| `contract/services/I<Mod><Entity>Service` | `ts view=service file=<path>`, the service in the body | the capability chapter |
+| Support's `I<X>Provider` | `ts view=seam file=<path>`, the interface and its provider classes in the body | the capability chapter where that technology is chosen |
+| a module's keys | `env view=keys`, the env lines in the body | the capability chapter's configuration section |
+
+| Word or key | Reads | The write stops when |
+| --- | --- | --- |
+| `view=` | the body, by its language, drawn as its view | the word is not one of the four, or the body cannot be drawn as the view |
+| `root=` | the declaration a view starts from | the body does not declare that name |
+| `opens=code` | the face the fence shows first, the code instead of the map | the value is not `code` |
+| `group=` and `tab=` | fences with one group name become one block of tabs, each tab named by `tab=` | `tab=` stands with no `group=` |
+| `file=` `lines=` `mark=` `fold` | an excerpt of a file | as in the section on code read from a file |
+
+A word the reader does not know stops the build and is named in the error. A view needs a language its reader reads: TypeScript and SQL for a model, TypeScript for a service and a seam, env for keys. **A planned contract is written in a `ts view=model` fence, and its body is the plan**; when the contract step moves the code into the package, the body becomes the declarations from that file. The keys `symbol=` and `package=` are retired: a fence names its view and its source file. `root=` stays, on a `view=model` fence only.
+
+## A dataset in a page
+
+**A `::dataset` block draws a dataset's records as the table, items or facts block, has no body, and is filled from the seam** (`RULE.DEVEX.WORKSPACE.733` · MUST · check:doc-check). A page that shows records of a dataset needs no copy of them: `::dataset{source="dataset:<repo>/<dataset>/<TYPE>" view=table columns=name,stage sort=name limit=10}`. The keys are `source` (the dataset link to a record type), `view` (`table`, `rows`, `grid` or `facts`), `columns` (the field codes shown, in order), and `sort`, `limit` and `filter`. A static site's build fills the rows through the seam and refuses a private dataset in a public site, a field the record type does not hold and a link whose target is gone; an app reads the published bundle live. `:::items` draws a list a writer types by hand, and `::dataset` draws records somebody else keeps.
+
 ## Figures, and when a section earns one
 
 **Every figure is a `dg` block of one of the drawer's kinds, or an authored asset** (`RULE.DEVEX.WORKSPACE.629` · MUST · check:doc-check). `map`, `chain`, `flowchart`, `sequence`, `skeleton`, `entities`, `system`; the kinds are in `figures.md`. A figure no kind can say is an authored SVG in the site's figure folder, placed by an image line, and its kind is `AUTHORED`, never a `map` standing in for it. A mermaid fence is refused (628).
@@ -267,7 +303,7 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 
 ## A domain README is the overview
 
-**A domain's README is its overview, one hand-written section for each chapter, kept current with every chapter change as `CONCEPT.md` is** (`RULE.DEVEX.WORKSPACE.631` · GUIDE). In order: the intro and the promise; who it is for; the first-session note; a map figure; one section for each chapter (a short account of what it says, then `**Helps you decide:**` for what the reader settles there, written to the reader in the active voice, and the link; the reason to open it is folded into the account); shared rules as a table (rule, where decided, where relied on), where the overview ends: its words are in each chapter's `Terms` table and in the site's one Glossary. Where the chapters fall into reading paths, a `##` heading names each path and its chapters stand beneath it as `###`, each with two to four paragraphs, its `**Helps you decide:**` line and its door. It has no Next section: a neighbouring domain the reader needs is linked in its own text. A chapter that changes moves its section in the same arc.
+**A domain's README is its overview: one hand-written section for each chapter, kept current with every chapter change as `CONCEPT.md` is** (`RULE.DEVEX.WORKSPACE.631` · GUIDE). In order: `## Overview`, the intro and the promise, in the reader's words (the readers are the page's `For` fact and no section of their own, and no *first session* section stands on any page); a map, a `map` or `chain` figure of the chapters in reading order; one section for each chapter, headed by the chapter's name alone (at most three words, never `Name: sentence`), 120 to 180 words: a lead sentence, one paragraph on what the chapter decides and why, one figure where it has a model or a flow, then `**Helps you decide:**` for what the reader settles there, written to the reader in the active voice, and the link; shared rules as a table (rule, where decided, where relied on), where the overview ends. A README opens on its first `##` and writes no `# Title` line, no lead paragraph and no `For:` or `Status:` line: the head block carries them. Where the chapters fall into reading paths, a `##` heading names each path and its chapters stand beneath it as `###`, each with two to four paragraphs, its `**Helps you decide:**` line and its door. A generated block of constructs may stand under the intro; the sections are written by hand and never generated. A chapter that changes moves its section in the same arc.
 
 ## Generated surface blocks
 

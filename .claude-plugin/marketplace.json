@@ -3,7 +3,7 @@
   "owner": {
     "name": "SaaS Plane"
   },
-  "description": "The SaaS Plane agent plugin marketplace \u2014 four plugins, one per domain and the set is closed. spn-devex installs in every repository; spn-surface carries what a person sees and touches, for the repositories that build a page; spn-apps acts on the nodes an apps repository declares; spn-infra acts on the estate. A stack or a cloud is a folder inside the plugin that owns its domain, never a plugin of its own.",
+  "description": "The SaaS Plane agent plugin marketplace \u2014 five plugins, one per domain and the set is closed. spn-devex installs in every repository; spn-product carries what a product is, written before any code; spn-surface carries what a person sees and touches, for the repositories that build a page; spn-apps acts on the nodes an apps repository declares; spn-infra acts on the estate. A stack or a cloud is a folder inside the plugin that owns its domain, never a plugin of its own.",
   "plugins": [
     {
       "name": "spn-devex",
@@ -16,7 +16,7 @@
     {
       "name": "spn-product",
       "source": "./packages/plugin-spn-product/src",
-      "description": "SaaS Plane product domain \u2014 what a product is, written before any code, stack-agnostic. Three skills in the Ideate stage: brief (researches a partner's industry lens by lens from named, dated sources into the purpose part), shape (writes a product's purpose, people, domains, journeys, requirements and goals in the workspace repository) and review (reads the shape back against the book before Build takes the approved pages). The Product refs and the Analytics references a goal's measure leans on: how a product counts what happens in it, for the people using it every day and for the team after each change ships. No commands and no hooks: the docs tooling stays spn-devex's.",
+      "description": "SaaS Plane product domain \u2014 what a product is, written before any code, stack-agnostic. Four skills in the Ideate stage: brief (researches a partner's industry lens by lens, pricing included, from named, dated sources into the purpose part), shape (writes a product's purpose, people, domains, journeys, requirements, goals, offer and readings in the workspace repository), document (renders a business document from the offer and the readings, dated and sourced) and review (reads the shape back against the book before Build takes the approved pages). The Product refs and the Analytics references a goal's measure leans on: how a product counts what happens in it, for the people using it every day and for the team after each change ships. No commands and no hooks: the docs tooling stays spn-devex's.",
       "author": {
         "name": "SaaS Plane"
       }
@@ -24,7 +24,7 @@
     {
       "name": "spn-surface",
       "source": "./packages/plugin-spn-surface/src",
-      "description": "SaaS Plane surface domain \u2014 what a person sees and touches, stack-agnostic. One skill, design: it states a page, a flow or a mock as a tree of named blocks, and draws it in Figma where the window holds the connector. The surface standards (content, interaction, patterns, names), the architecture of the design system, its library and its delivery, and the app, site and flow patterns a page starts from, with the specs each pattern is drawn from. A hook that reads a script before the Figma connector runs it, refusing what the connector does not support and noting what the text cannot settle.",
+      "description": "SaaS Plane surface domain \u2014 what a person sees and touches, stack-agnostic. Its skills are design, language and review; design states a page, a flow or a mock as a tree of named blocks, and draws it in Figma where the window holds the connector. The surface standards (content, interaction, patterns, names), the architecture of the design system, its library and its delivery, and the app, site and flow patterns a page starts from, with the specs each pattern is drawn from. A hook that reads a script before the Figma connector runs it, refusing what the connector does not support and noting what the text cannot settle.",
       "author": {
         "name": "SaaS Plane"
       }

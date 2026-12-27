@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/home-template.md",
         "section": null,
-        "seen": "04d778bf"
+        "seen": "c68e4fec"
       }
     ]
   },
@@ -104,7 +104,7 @@
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "HOME", … } -->`. A home page has no trail and no kind line: the site draws
+<!-- Keys of the head, `<!-- spn:doc { "type": "HOME", … } -->`. A home page has no trail and no kind line: the site draws
      the title and the description as the page's opening, and nothing else. Never write either as a block. -->
 
 | Field | Holds |
@@ -128,7 +128,7 @@
 ## Body
 
 <!-- A home page has no body. The file is its head and nothing after it; what the reader sees below the
-     opening comes from the site, by its type. Only an INSIGHTS home, the workspace's docs/05-reports/README.md,
+     opening comes from the site, by its type. Only an INSIGHTS home, the Insights site's own home page,
      carries a body of its own, and it holds doors only: Search, Organization, Products, Functions, Teams,
      Repositories and Measures, in that order, one section for each, a sentence and a link. With one product the
      Organization door opens the product's page. A figure, a flag or a finding is never on a home; it is on the page

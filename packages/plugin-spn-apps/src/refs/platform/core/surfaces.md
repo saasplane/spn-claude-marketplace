@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/03-surfaces.md",
-        "seen": "3d2c0559"
+        "seen": "1bab4de5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/03-surfaces/",
-        "seen": "3a90c389"
+        "seen": "0afd24a6"
       }
     ]
   }
@@ -26,7 +26,7 @@ A surface is defined by **who reaches it**, never by its technology. An operator
 
 ## The app catalog: rows on four app scopes
 
-An application is a row on one app scope. There are four app scopes, they are closed, and the core branches on them. What a platform builds on top is rows: it adds an application by adding a row, and no catalog of seven is released with the platform.
+An application is a row on one app scope. There are four app scopes, they are closed, and the core branches on them. What a platform builds on top is rows: it adds an application by adding a row in its product module, and the identity module ships no application at all.
 
 ```ts
 export enum AppScopeType {
@@ -59,7 +59,7 @@ Never read the anchor as the bound organization — MUST NOT. A site anchored to
 
 You resolve a request in two reads and no code: the host finds the site's application, its anchor and its branding; the site then carries that context into sign-in, where the server — never the client — resolves it to the organization, application and scope a session will bind to. A caller sends a host and nothing else about itself, which is what makes the site behave like a registered client identifier: nothing a caller asserts can put it on an organization its site does not name.
 
-**A new customer touchpoint is a row somebody adds, never a release somebody ships.** If the developer wants to onboard an organization onto its own branded domain, add that organization's org app site, a row naming the host, the application, and the owning organization — no code changes, and no deploy. The host serves because the running platform writes its route — which environment and application it opens — through the edge seam, and never a DNS record (`RULE.SUPPORT.INFRA.105` · MUST · skill:spn-infra/run); deactivating the site deletes every host's route.
+**A new customer touchpoint is a row somebody adds, never a release somebody ships.** To onboard an organization onto its own branded domain, add that organization's org app site, a row naming the host, the application, and the owning organization — no code changes, and no deploy. The host serves because the running platform writes its route — which environment and application it opens — through the edge seam, and never a DNS record (`RULE.SUPPORT.INFRA.105` · MUST · skill:spn-infra/run); deactivating the site deletes every host's route.
 
 ## Custom domains
 
@@ -90,7 +90,7 @@ These four coordinates are estate declarations, read from the platform's own man
 
 The namespace token a scheduled deployment declares is a **blast-radius and exposure boundary, never an organizational one** — teams do not get namespaces. A vendor is reached only through a seam it does not define, which is what makes it replaceable without a rewrite when it fails. A service namespace is not a service domain: a service domain is an additional DNS apex the estate manages, with its own zones and certificates, declared in the organization's `providers.domains` by code and bound by an app row's `domain` code — nothing about a namespace decides DNS, and nothing about a domain decides ownership.
 
-The platform namespace's core is nine shipped modules — MDM, IAM, ORG, CMP, DOC, ENT, NTF, JOB, LNG — each a strict module with its own contract, implementation, entries and migrations, independently removable, each declaring its own upstream dependencies. **One test draws the boundary between platform and product: if a second product would need it, it is platform.**
+Every module in the platform namespace carries one **module code**, 3 to 8 of A–Z and 0–9, that its tables, permissions, labels, environment keys, API path and CLI namespace all start with, so two platforms never collide on a cache key or a lock name while sharing infrastructure. The platform namespace's core is nine shipped modules — MDM, IAM, ORG, CMP, DOC, ENT, NTF, JOB, LNG — each a strict module with its own contract, implementation, entries and migrations, independently removable, each declaring its own upstream dependencies. **One test draws the boundary between platform and product: if a second product would need it, it is platform.** Two resolution chains answer two different questions and neither absorbs the other: the chain along organizations, and a chain along surfaces that runs strictly inside the platform organization and never crosses an organization (`RULE.PLATFORM.CORE.030` · MUST · skill:spn-apps/implement). So a credential is never found by falling back from one organization to another.
 
 When you meet a new need, enter it at the cheapest rung, and descend only with justification — MUST:
 
@@ -121,7 +121,7 @@ So a public door charges for the **attempt**, on two rungs the route declares fo
 
 **The first attempts are always free.** A challenge on the very first request costs real sign-ups from legitimate callers and catches nothing a counter would not have caught a moment later.
 
-Never put verification inside the framework layer — MUST NOT. The seam runs between counting and verifying: counting is the same question on every route in every application, so the framework owns it with its own store; verifying calls a vendor the developer chose, so the application owns that. If you declare a rung, you owe it an answer — a route asking for proof of person needs a challenge to hand back, supplied by the application's own authentication handler, the same bargain an authorization declaration already strikes.
+Never put verification inside the framework layer — MUST NOT. The seam runs between counting and verifying: counting is the same question on every route in every application, so the framework owns it with its own store; verifying calls a vendor somebody chose, so the application owns that. If you declare a rung, you owe it an answer — a route asking for proof of person needs a challenge to hand back, supplied by the application's own authentication handler, the same bargain an authorization declaration already strikes.
 
 Boot-check that a route asking for a protection has one wired — MUST. Write the route so it refuses to boot when the application never wired the protection it asks for, so you find the gap at start-up rather than from an invoice.
 

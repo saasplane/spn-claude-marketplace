@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/arc-follow-ups-template.md",
         "section": null,
-        "seen": "a410437e"
+        "seen": "d93f5d2d"
       }
     ]
   },
@@ -73,7 +73,7 @@
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "ARC", "code": "follow-ups" } -->`. The head is drawn: the breadcrumb, the kind
+<!-- Keys of the head, `<!-- spn:doc { "type": "ARC", "code": "follow-ups" } -->`. The head is drawn: the breadcrumb, the kind
      eyebrow (FOLLOW-UPS), the title and summary (the arc record's `title` and `goal`), and the badges: status,
      *Ready to close n of 6* and questions. -->
 

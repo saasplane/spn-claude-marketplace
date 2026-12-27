@@ -33,7 +33,7 @@ The folder under this plugin's `skills/` is named for a command of the Surface g
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
 | Designing a page | `src/skills/design/SKILL.md` | the layout, the containers, the pattern of each task and the blocks, stated as a tree of named blocks |
-| The steps the skill names | `src/skills/design/steps/draw.md` and `change-library.md` | draw the tree in Figma from the published libraries, and change a library file through the connector, held by the skill because they name no stack |
+| The steps the skill names | `src/skills/design/steps/draw.md` | draw the tree in Figma from the published libraries, held by the skill because it names no stack |
 | The scripts the steps run | `src/skills/design/scripts/` | the scripts that read a page, lay out a set and check what was drawn, run through the connector |
 | What the skill restates | the `spn:plugin` block right after the frontmatter of `SKILL.md` | the skills chapter, the ideate chapter and the Surface chapters it follows |
 
@@ -46,8 +46,8 @@ The folder under this plugin's `skills/` is named for a command of the Surface g
 
 ### One skill holds its own steps, because the steps name no stack
 
-**Why** — *a step is read when the work reaches it*. A window with no Figma connector never reaches the drawing or the change of a library file, so it never loads those files.
-**What** — `design` serves the ideate stage. You ask it to design, lay out or draw a page, and it states the page as a tree of named blocks. Its steps are `draw`, which draws that tree in Figma, and `change-library`, which changes a library file through the connector.
+**Why** — *a step is read when the work reaches it*. A window with no Figma connector never reaches the drawing, so it never loads those files.
+**What** — `design` serves the ideate stage. You ask it to design, lay out or draw a page, and it states the page as a tree of named blocks. Its step `draw` draws that tree in Figma.
 **How** — the steps are written in no language, so they sit in the skill's own folder and no provider holds them. `packages/plugin-spn-surface/src/skills/design/steps/draw.md`.
 
 ### A step opens with the rules its skill holds

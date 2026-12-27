@@ -5,15 +5,15 @@
   "title": "Record a correction",
   "stage": "build",
   "owner": "spn-devex",
-  "version": 1,
+  "version": 3,
   "triggers": [
     "the developer corrects something the agent made or proposed"
   ],
   "steps": [
     {
       "id": "record",
-      "do": "Record the change and its owner, then the reason with its scope and strength, with workstream correction write (--owner, --reason, --scope, --strength, --breaks, --reply-kind)",
-      "command": "spn-devex workstream correction write",
+      "do": "Record the change and its owner, then the reason with its scope and strength, with workstream correction write",
+      "command": "spn-devex workstream correction write <workstream>/<arc> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason \"…\" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>]",
       "rule": "RULE.DEVEX.AGENT.223"
     },
     {
@@ -31,7 +31,7 @@
   ],
   "doneWhen": {
     "check": null,
-    "artifact": "the correction on the arc's log with its owner and scope, and each file it breaks brought to the standard"
+    "artifact": "the correction on the workstream's record with its owner and scope, and each file it breaks brought to the standard"
   },
   "blocking": false,
   "trust": true,
@@ -42,7 +42,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/correction.md",
         "section": null,
-        "seen": "aca63a79"
+        "seen": "76421a05"
       }
     ]
   }
@@ -51,7 +51,7 @@
 
 # Record a correction
 
-`Runbook: build · spn-devex · v1`
+`Runbook: build · spn-devex · v3`
 
 A correction is recorded in two parts, the change with its one owner, and the reason with its scope and strength, so a thing asked for one app never reaches another.
 
@@ -61,13 +61,15 @@ The developer corrects a file, a proposal or a reply the agent made, and the cor
 
 ## Steps
 
-1. Record the change and its owner, then the reason with its scope and strength, with workstream correction write (--owner, --reason, --scope, --strength, --breaks, --reply-kind).
+1. Record the change and its owner, then the reason with its scope and strength, with `spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>]`.
 2. Write it at the highest node that owns it, and only where the reason holds: scope NONE is a decision of its owner and suggests nothing for the book or the plugins.
 3. Run a backwards pass only over the owners the reason breaks today.
 
+**A workstream of the old shape** names the arc the correction belongs to, `<workstream>/N<nnn>`, `<workstream>/ideate` or `<workstream>/follow-ups`; the command takes an arc.
+
 ## Done when
 
-The correction on the arc's log with its owner and scope, and each file it breaks brought to the standard.
+The correction on the workstream's record with its owner and scope, and each file it breaks brought to the standard.
 
 ## Why
 

@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/05-lifecycle.md",
-        "seen": "7522b591"
+        "seen": "bb9d03d3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/05-lifecycle/",
-        "seen": "71c0c959"
+        "seen": "79477340"
       }
     ]
   }
@@ -35,7 +35,7 @@ export enum RegistrationOutcomeType {
 
 Treat `EXISTING_FOUND` as a step in the flow, carried as a state the way a sign-in carries its own — MUST NOT answer a known arrival with a refusal. A platform that does sends somebody back to a form that cannot help them, and leaves the caller guessing whether it met a duplicate or hit a fault. `EXISTING_FOUND` is the member worth building deliberately for: it is easy to wire `CREATED` and skip the found-case entirely, and that is exactly the gap that turns an ordinary re-arrival into a support ticket.
 
-What varies between the create-an-organization and resolve-or-refuse flows is which category is created, whose child it is, and whether the person names it — the identity ref carries the stored decision (`OrgSignupModeType`) that says whether a given surface may create one at all. Read that ref before you wire a signup form; the two constructs share this one boundary and disagree nowhere.
+What varies between the create-an-organization and resolve-or-refuse flows is which category is created, whose child it is, and whether the person names it — the identity ref carries the stored decision (`OrgAppSignupModeType`) that says whether a given surface may create one at all. Read that ref before you wire a signup form; the two constructs share this one boundary and disagree nowhere.
 
 ## Reshaping is routine, not an exception
 

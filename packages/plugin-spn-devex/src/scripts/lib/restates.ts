@@ -767,6 +767,7 @@ export function writeRulesIndex(book: string, marketplace: string): { commit: st
     written.push(path.slice(marketplace.length + 1));
   };
   put(join(marketplace, "packages", "plugin-spn-devex", "src", "refs", "rules.json"), JSON.stringify(index, null, 2) + "\n");
-  for (const [path, rules] of skillBlocks(index, marketplace)) put(path, withRulesBlock(read(path), rules, path.endsWith("/SKILL.md")));
+  // A rule the book still tags to a skill this marketplace no longer ships (the removed Surface library skill) has no file to carry its block.
+  for (const [path, rules] of skillBlocks(index, marketplace)) if (isFile(path)) put(path, withRulesBlock(read(path), rules, path.endsWith("/SKILL.md")));
   return { commit, rules: index.rules.length, faults, written };
 }

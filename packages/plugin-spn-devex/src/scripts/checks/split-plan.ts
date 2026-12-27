@@ -51,7 +51,7 @@ import { APPROACH_SUFFIX, ARCS, DEVEX, SESSIONS, WORKSTREAM_STATES, WORKSTREAMS,
 import { OWN_COPY, linksSharedStyles } from "../../../../plugin-support-lib/src/lib/page-styles.ts";
 import { workstreamNamingFile, worktreeWrite } from "./confirmed.ts";
 import { alreadyTold, fromWorkspace, named, windowSet } from "../lib/window.ts";
-import { logLinesOf, arcStatus as readArcStatus, readArc, readQuestions } from "../lib/workstream.ts";
+import { arcIdsOf, logLinesOf, arcStatus as readArcStatus, readArc, readQuestions, readSheet, workstreamsOf } from "../lib/workstream.ts";
 import { planScope, readGo, staleEntries, unheldEntries } from "../lib/go-plan.ts";
 import { logFiles, telemetryFolder } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
 import { telemetryDir } from "../../../../plugin-support-lib/src/lib/timing.ts";
@@ -1108,6 +1108,34 @@ function goFindings(folders: string[]): string[] {
     }
   }
   return out;
+}
+
+/** A reply that says a proposal, plan or go is approved, past the words that make it a wish or a wait. */
+const APPROVED = /\b(?:(?:proposal|plan|go|everything|all|items?|patches)\b[^.!?\n]{0,60}\b(?:is|are|was|were)\s+(?:now\s+|all\s+)?approved|you\s+approved|approved\b[^.!?\n]{0,40}\b(?:proposal|plan|go|patches)\b|with\s+(?:the\s+)?approval)\b/i;
+const NOT_APPROVED = /\b(?:not|never|until|once|when|if|awaiting|needs?|waits?|without|pending|before|should|must|will)\b|n't\b/i;
+
+/**
+ * After an approval, the window holds the detailed patches as rows or order patch entries before work starts (RULE.DEVEX.WORKSPACE.762): a reply that says a proposal is approved, while none of the window's workstreams holds a row or a sheet entry, is sent back once.
+ * What a patch holds (the file, before → after, why) is the sheet's own form, which the sheet commands already check.
+ *
+ * @param mine  the workstreams this window works on
+ */
+export function checkApprovalPatches(reply: string, root: string, mine: ReadonlySet<string>): Array<{ check: string; message: string }> {
+  const prose = reply.replace(/```[\s\S]*?```/g, "");
+  const said = prose.split(/(?<=[.!?])\s+|\n+/).some((sentence) => APPROVED.test(sentence) && !NOT_APPROVED.test(sentence));
+  if (!said || !mine.size) return [];
+  try {
+    for (const ws of workstreamsOf(root, ["open"])) {
+      if (!mine.has(basename(ws))) continue;
+      for (const arc of arcIdsOf(ws)) {
+        if ((readArc(ws, arc)?.rows ?? []).length || (readSheet(ws, arc)?.entries ?? []).length) return [];
+      }
+    }
+  } catch { return []; }
+  return [{ check: "approval-patches", message:
+    "This reply says a proposal is approved, and none of this window's workstreams holds a row or a patch entry for it. After an approval the detailed patches are written first, " +
+    "each with its file, before → after and why, as rows (`spn-devex workstream row add`) or as entries of the arc's change sheet (`spn-devex workstream sheet add`); then the work starts and keeps going. " +
+    "A proposal that changes changes its rows the same day, and an item it supersedes is closed as CHANGED with the decision that changed it. The close gate refuses while a row is open (RULE.DEVEX.WORKSPACE.762)." }];
 }
 
 export function gateClose(payload: Payload): Verdict {

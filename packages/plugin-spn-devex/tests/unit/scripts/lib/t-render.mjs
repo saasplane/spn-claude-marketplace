@@ -332,8 +332,8 @@ console.log("\n=== the page renderer — a skeleton of a built unit, and a table
 
   const rows = (n) => Array.from({ length: n }, (_, k) => [`Thing ${k + 1}`, `what thing ${k + 1} is`]);
   const catalog = made(table(["Name", "Description"], ...rows(5)));
-  ok("[MKT.SCRIPTS.630] a plain table of a name column and a description column past four rows is a soft finding that points to a records block",
-    catalog.findings.length === 1 && !catalog.findings[0].stops && catalog.findings[0].message.includes("reads as a catalog") && catalog.findings[0].message.includes(":::records"), JSON.stringify(catalog.findings));
+  ok("[MKT.SCRIPTS.630] a plain table of a name column and a description column past four rows is a soft finding that points to an items block",
+    catalog.findings.length === 1 && !catalog.findings[0].stops && catalog.findings[0].message.includes("reads as a catalog") && catalog.findings[0].message.includes(":::items"), JSON.stringify(catalog.findings));
   ok("[MKT.SCRIPTS.630] four rows, a wide comparison of attributes, and a Terms table draw none",
     made(table(["Name", "Description"], ...rows(4))).findings.length === 0
       && made(table(["Name", "Reads", "Writes", "Owns"], ...rows(6).map((r) => [...r, "x", "y"]))).findings.length === 0
@@ -729,20 +729,20 @@ console.log("\n=== the page renderer — the page's name and its title are two t
     workspace: "/workspace", location: "/workspace/docs/02-constructs/probe.md",
     furniture: { stylesheet: "", script: "", footer: "" },
   });
-  const grid = made2(":::records{view=grid}\n- **Hub** — the page every path starts from\n- **Guide** — stages and steps\n:::\n");
-  ok("[RULE.DEVEX.WORKSPACE.532] `:::records{view=grid}` over bullets draws the tiles the catalog fence drew, with no finding",
+  const grid = made2(":::items{view=grid}\n- **Hub** — the page every path starts from\n- **Guide** — stages and steps\n:::\n");
+  ok("[RULE.DEVEX.WORKSPACE.532] `:::items{view=grid}` over bullets draws the tiles the catalog fence drew, with no finding",
     grid.html.includes('data-layout="GRID"') && grid.html.includes('<h4>Hub</h4><p class="sds-tile-line">the page every path starts from</p>') && grid.html.includes("<h4>Guide</h4>") && grid.findings.length === 0, JSON.stringify(grid.findings));
-  const rows = made2(":::records{view=rows name=Form facts=end}\n- **Trees** — boxes\n  - Items: 11\n  - State: new\n- **Tables** — rows\n  - Items: 24\n  - State: old\n:::\n");
+  const rows = made2(":::items{view=rows name=Form facts=end}\n- **Trees** — boxes\n  - Items: 11\n  - State: new\n- **Tables** — rows\n  - Items: 24\n  - State: old\n:::\n");
   ok("[RULE.DEVEX.WORKSPACE.563] `view=rows facts=end` puts the sub-bullet facts in columns under a header that names the main column",
     rows.html.includes("data-facts") && rows.html.includes("Form") && rows.findings.length === 0, JSON.stringify(rows.findings));
-  const table = made2(":::records{view=table}\n- **A** — first\n  - Layouts: x\n  - Pages: p\n- **B** — second\n  - Layouts: y\n  - Sections: s\n:::\n");
+  const table = made2(":::items{view=table}\n- **A** — first\n  - Layouts: x\n  - Pages: p\n- **B** — second\n  - Layouts: y\n  - Sections: s\n:::\n");
   ok("[RULE.DEVEX.WORKSPACE.532] `view=table` draws the things in columns", table.html.includes("sds-catalog-table") && table.findings.length === 0, JSON.stringify(table.findings));
-  const doors = made2(":::records{view=grid}\n- [**Reading path**](path.md) — what it covers\n- [**Other**](other.md) — a second door\n:::\n");
+  const doors = made2(":::items{view=grid}\n- [**Reading path**](path.md) — what it covers\n- [**Other**](other.md) — a second door\n:::\n");
   ok("[RULE.DEVEX.WORKSPACE.532] `view=grid` over `[**Title**](page.md) — line` bullets draws doors, each tile one link",
     doors.html.includes('<a class="sds-tile sds-door" href="path.md">') && doors.html.includes('href="other.md"') && doors.findings.length === 0, JSON.stringify(doors.findings));
-  const pager = made2(":::records{view=pager}\n- [Previous: Why](01-why.md)\n- [Next: Vision](02-vision.md)\n:::\n");
+  const pager = made2(":::items{view=pager}\n- [Previous: Why](01-why.md)\n- [Next: Vision](02-vision.md)\n:::\n");
   ok("[RULE.DEVEX.WORKSPACE.532] `view=pager` draws the two doors either side of the page", pager.html.includes("sds-nextnav") && pager.html.includes('href="01-why.md"') && pager.html.includes('href="02-vision.md"') && pager.findings.length === 0, JSON.stringify(pager.findings));
-  const facts = made2(":::records{view=facts display=line}\n- Status: DONE\n- Owner: Mira\n:::\n");
+  const facts = made2(":::items{view=facts display=line}\n- Status: DONE\n- Owner: Mira\n:::\n");
   ok("[RULE.DEVEX.WORKSPACE.532] `view=facts` is one line of labelled values", facts.html.includes("<strong>Status:</strong> DONE") && facts.html.includes("<strong>Owner:</strong> Mira") && facts.findings.length === 0, JSON.stringify(facts.findings));
   const tabs = made2("::::tabs{look=pill}\n:::tab[Rooms]\nThe wheel room.\n:::\n:::tab[Teaching]\nMornings at the wheel.\n:::\n::::\n");
   ok("[RULE.DEVEX.WORKSPACE.570] `::::tabs{look=pill}` over `:::tab[Label]` draws one tab set, every panel in the markup", tabs.html.includes('data-type="PILL"') && tabs.html.includes(">Rooms</button>") && tabs.html.includes("Mornings at the wheel.") && tabs.findings.length === 0, JSON.stringify(tabs.findings));
@@ -750,8 +750,8 @@ console.log("\n=== the page renderer — the page's name and its title are two t
   ok("[RULE.DEVEX.WORKSPACE.565] `:::panel[Name]{description=\"…\"}` over bullets is one panel with its name, description and count", panel.html.includes("Teachers") && panel.html.includes("who runs each session") && panel.findings.length === 0, JSON.stringify(panel.findings));
   const fold = made2("<details><summary>More on the wheel</summary>\n\nThe wheel turns.\n\n</details>\n");
   ok("[RULE.DEVEX.WORKSPACE.532] `<details><summary>…</summary>` over Markdown is a closed fold", fold.html.includes('<summary>More on the wheel</summary>') && fold.html.includes("The wheel turns.") && fold.findings.length === 0, JSON.stringify(fold.findings));
-  const fenced = made2(":::records{view=rows}\n- **A** — a\n:::\n\n```md\n:::records{view=grid}\n- **Kept** — literal\n:::\n```\n");
-  ok("[RULE.DEVEX.WORKSPACE.627] a container written inside a code fence is the fence's text, never drawn", fenced.html.includes(":::records{view=grid}") && !fenced.html.includes("<h4>Kept</h4>"), fenced.html.slice(-500));
+  const fenced = made2(":::items{view=rows}\n- **A** — a\n:::\n\n```md\n:::items{view=grid}\n- **Kept** — literal\n:::\n```\n");
+  ok("[RULE.DEVEX.WORKSPACE.627] a container written inside a code fence is the fence's text, never drawn", fenced.html.includes(":::items{view=grid}") && !fenced.html.includes("<h4>Kept</h4>"), fenced.html.slice(-500));
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — t-render` : `\n  all ${total} passed — t-render`);

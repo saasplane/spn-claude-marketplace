@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/01-api.md",
-        "seen": "f00713d2"
+        "seen": "904a509a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/02-queue.md",
-        "seen": "43cfedae"
+        "seen": "66ce1771"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/03-cli.md",
-        "seen": "3130ea93"
+        "seen": "1abb8414"
       }
     ],
     "decisions": [],
@@ -47,9 +47,11 @@ Entries parse transport input into a Command, execute the contract service metho
 
 A `run mode` that executes commands rather than serving traffic still goes through the same seam. A CLI controller is a class in `entry/cli/`, thin and delegating, exactly like an HTTP controller.
 
-- One method per command, decorated `@SPCLICommand(name, commandSchema, resultSchema)`. The schemas are the contract's own. The CLI validates its input and shapes its output with the same Zod the API uses. So a command and its HTTP sibling cannot diverge.
+- One method per command. A command's words and options are declared in the contract by the `@cli` tag on the service method, and the controller takes them from there, as an API controller takes its route. Today `@SPCLICommand(name, commandSchema, resultSchema)` stays valid, with the command written on the decorator; once the framework's CLI manager reads the method data, `@SPCLICommand(I<Mod><X>ServiceMethods.<method>)` replaces it. The schemas are the contract's own, and the flag surface is never a hand-kept twin. The CLI validates its input and shapes its output with the same Zod the API uses. So a command and its HTTP sibling cannot diverge.
 - **Every guarantee still sits on the service.** Authorization, transactions, audit and cache gate the contract method, not the controller. That is what makes an operator at a terminal pass the identical checks as a browser request.
 - Commands are **one level deep under their group**. A new concern gets a new group, never a deeper nesting.
+- A run is one-shot: it executes once, the outcome becomes the exit code, and the app tears down. It carries the `CLI` entry descriptor, and a command with a secret field prompts at a terminal or, with none, reads the variable the manifest names or fails naming it.
+- The CLI starts only under its own run mode and is not part of `ALL`; a scheduled run arrives as a CLI run, because a scheduler is not an entry.
 - Output obeys the two-channel rule: the result goes to stdout alone, so a pipe stays clean; progress, warnings and ✓ markers go to stderr.
 
 ## Route grammar (mechanical — no debates per endpoint)
@@ -65,6 +67,12 @@ A `run mode` that executes commands rather than serving traffic still goes throu
 - Read levels share the entity path with a suffix: `/<x>` · `/<x>/bulk` · `/<x>/meta[/bulk]` · `/<x>/info[/bulk]` · `/<x>/all` · `/<x>/details` · `POST /<x>/search` · `POST /<x>/info/search`. Key lookups: `/<x>/by-code`, `/by-token`, `/by-host`; bulk `/<x>/bulk/by-codes`.
 - Authz altitude on the surface: details + State search → `<MOD>_<FAMILY>_VIEW`; create/update/active/junctions → `_MANAGE`; hard delete → `_ADMIN`; other reads authenticated. **Generate only what the entity needs** — a method joins the surface when a frontend or another service uses it.
 
+## Public routes, the remote route and simulated time
+
+- A public route declares its own defenses in the serving options: a rate limit and a proof-of-person dial. The framework counts (in the service's shared cache) and never verifies; the app answers the challenge, and a route that asks while the app cannot answer refuses to boot.
+- The API entry also serves the module's contract services to the platform's other services on the **remote route** (`POST /remote`, on its own port). It checks the calling service's credential before the body is read, finds the service and method only among those registered and listed in the methods data, validates the command and the result, and builds the context from the passport. It keeps no list of who may call what: authorization stays on the service method. A method with no route tag is reached through this route only. A call that gets no answer fails after `{APP}_REMOTE_TIMEOUT_MS` and is never sent twice, and a breaker for each remote module opens after five unanswered calls in thirty seconds and stays open for fifteen.
+- `x-spn-simulate-at` is honoured only where `{APP}_PLATFORM_WORKLOAD` is `NP` and `{APP}_API_SIMULATION_TRUSTED` is `true`; elsewhere it is ignored, and a value the entry cannot use is refused before any service runs. Between services and on queued events a value that cannot be used is treated as absent, never an error.
+
 ## GET/POST binding
 
 Command binding follows the verb: **GET binds from the querystring, POST from the body.** An array field on a GET command has two wire forms — always test both `?ids=a` and `?ids=a&ids=b`.
@@ -73,7 +81,10 @@ Command binding follows the verb: **GET binds from the querystring, POST from th
 
 - `entry/queue/listeners/<MOD><Event>Listener.ts`, handler `handle<Event>`, delegating to the service's queue handler — no logic in the listener.
 - Actor-carrying events rehydrate the originating actor via the authenticated listener base, so authz, context, and `created_by` stamping behave like the online request. System topics use the plain listener base and establish their own context.
-- Register in `getQueueListeners` with a stable `subscriberId` (consumer-group name) — renaming it re-delivers the retained backlog. Topics are pre-created by `*-queue-topics` migrations; an undeclared topic is a boot/write-time error.
+- A listener subscribes only to a topic its module's migration made, and every such topic comes with a paired `{topic}-error` topic; subscribing to or publishing on a topic that does not exist is an error naming the topic.
+- A topic is named `{module}[-{usecase}]-{kind}`, the kind one of `events`, `requests`, `answers` or `tasks`. An event is named in the past tense, carries ids and minimal context, and is published after commit; a reader ignores an `mtype` it does not know and dedupes on the event's `requestKey`, relying on no order.
+- An event carries the producing request's simulation as the message's `x-spn-simulate-at` header, never in its body; the consumer restores it under its own trust, and retries and delivery deadlines run on the real clock.
+- Register in `getQueueListeners` with a stable `subscriberId` (the reader's `{reader}-{topic}`; a module's own `tasks` topic stands for itself) — renaming it re-delivers the retained backlog. Topics are pre-created by `*-queue-topics` migrations; an undeclared topic is a boot/write-time error.
 
 ## After wiring
 

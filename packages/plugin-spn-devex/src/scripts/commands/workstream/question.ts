@@ -38,6 +38,8 @@ import { panelsVisible } from "../../checks/split-plan.ts";
 import { QUESTION_ID, RECORD_VERSION, cardFaults, cardId, cardName, type Card, type Question } from "../../lib/workstream-schema.ts";
 import { precedentLines } from "../../lib/precedent.ts";
 import { windowWorkstreams } from "../../lib/window.ts";
+import { loopEvent } from "../../lib/loop-log.ts";
+import { workspaceRoot } from "../../../../../plugin-support-lib/src/lib/timing.ts";
 import { afterWrite, arcNamed, arcSignatures, listOf, refreshIfMoved, typed } from "./_shared.ts";
 import { actions as goActions } from "./go.ts";
 
@@ -116,6 +118,8 @@ function raise(args: string[]): number {
   records.push(record);
   const lines = finish(ws, records);
   if (readArc(ws, arc)) logEvent(ws, arc, "question", null, `${cardName(id)} raised · ${title}`);
+  // A CARD RAISED IS ON THE LOOP STREAM (discuss): its name and the arc, never its words.
+  loopEvent(workspaceRoot(process.cwd()), raiser || undefined, `${ws.split("/").pop() ?? ws}/${arc}`, { step: "discuss", event: "card-raised", kind: cardName(id) });
   const open = records.filter((one) => one.state === "open").map((one) => cardName(one.id)).join(" · ");
   console.log(`${cardName(id)} · open · ${page ? basename(page) : "approach.html"} Open — ${open}`);
   for (const line of lines) console.log(line);

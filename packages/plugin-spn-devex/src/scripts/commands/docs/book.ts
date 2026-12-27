@@ -1,7 +1,8 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § In an arc that keeps a sheet, a row lands on a run of its tests
 // The chapter is the source of truth; a rule change is edited there first, then here.
 //
-// The book check over the whole book: every chapter's parentheses read, name a level and name a holder that exists.
+// The book check over the whole book: every chapter's parentheses read, name a level and name a holder that exists, and
+// every relative link resolves to a file and, where it names one, a heading.
 //
 //   spn-devex docs book check [<book>] [--run <name>]
 //
@@ -15,9 +16,10 @@ import { type Action, readWords, UsageFault, VALUE } from "../../../../../plugin
 import { POCKET } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { writeRunFile } from "../../../../../plugin-support-lib/src/lib/runs.ts";
 import { bookClassFaults, knownHolders, ownMarketplace } from "../../checks/book-classes.ts";
+import { bookLinkFaultsOf } from "../../checks/book-links.ts";
 import { bookLine, findBook, noBookReason } from "../restates/check.ts";
 
-export const describe = "the book check over the whole book — every parenthesis reads, names a level and a holder that exists";
+export const describe = "the book check over the whole book — every parenthesis reads, names a level and a holder that exists, and every relative link resolves";
 
 /** Every chapter of a book: the markdown under `docs/`, but the produced pages of `artifacts/`. */
 export function chapters(book: string): string[] {
@@ -48,6 +50,10 @@ function check(args: string[]): number {
       faults += 1;
       console.log(`✗ ${relative(book, file)}: ${fault}`);
     }
+  for (const fault of bookLinkFaultsOf(book, read)) {
+    faults += 1;
+    console.log(`✗ ${fault}`);
+  }
   console.log(faults ? `\n${read.length} chapters read, ${faults} fault(s)` : `\nclean — ${read.length} chapters read`);
 
   const run = words.value("run");

@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
-        "seen": "645a5564"
+        "seen": "02cbbd34"
       }
     ]
   }
@@ -43,7 +43,7 @@ A design language is described for each surface category it states, in the same 
 | --- | --- |
 | **Shared** | Brand, how the brand is used: its marks and where they stand, never a colour; Drawing, the scale, the line weights and how blocks meet; Motion, speed and easing; Voice, how the product speaks |
 | **Layouts** | The layouts the category takes from the catalogue, and the room a page gets: how much a section says, how long its lines run, and how much room a section takes above and below. Tablet and phone |
-| **Pages** | The page kinds it picks, customises or adds, and for each kind of a site its sections in order, each written or data, or for each kind of an app its arrangement of units |
+| **Pages** | The page kinds it picks, customises or adds, and for each kind of a site its sections in order, or for each kind of an app its arrangement of units |
 | **Containers** | The container kinds it picks, customises or adds, and how a section is built: its ground, its two layers and its scene. The form of each kind: the hero beside a product screen or over a backdrop, the proof beside its points or under them |
 | **Widgets** | The units inside a container, its cards, items and buttons, and their states and alignment |
 | **Media** | How a product screen is framed, how a diagram is drawn with its node, line and accent, how photos and illustrations meet the ground, what stands behind a picture, and where media go and at what size |
@@ -53,17 +53,20 @@ A design language is described for each surface category it states, in the same 
 The groups and parts are the language's outline and the outline of its samples. A part or a category the language does not use says so in one line, and is never left out.
 
 - **A language is described for each surface category it states, in the same seven parts, in the groups Structure and Style, beside one Shared group** (`RULE.SUPPORT.SURFACE.642` · MUST · skill:spn-surface/language). Structure is Layouts, Pages, Containers and Widgets, and Style is Media, Motion and Words. A category holds no Theme part, because a colour, a mode, a size or a radius is the app's theme and never the language's; `spn-surface language check` refuses a `THEME` key, and says to move its values to the app's `src/spn.surface.json`. An agent finds a choice at the same heading in every language, a partner's included. A category is described under `categories`, in one decision for each part, in the spec format of the blank template a partner starts from.
-- **A language works on each part's kinds with three verbs: pick, customise and add.** Customising never changes a kind's meaning, an added kind or case is built from units and never reuses a code or changes the kind's reason, and the floor is never customised: the standard pages, and the task and flow patterns. A language gives a page kind another case with a customised `order`, and adds a case to a catalogue kind with `{ "to": …, "case": … }`. A `pick` is `ALL`, a list of `KIND` and `KIND.CASE` codes, or an object of kinds each with a list of cases or `ALL`, and `customise` and `notUsed` may name a `KIND.CASE`. A kind named with no case takes the cases the language it extends picked. The spec mirrors the catalogue key for key, so a script can check a spec against the catalogue.
+- **A part is typed as `{ source, why, values, kinds }`, and a category's part holds its kinds as `isPickAll`, `pick`, `customize`, `add` and `notUsed`** (`RULE.SUPPORT.SURFACE.664` · MUST · skill:spn-surface/language). `source` is OWN, INHERITED or NONE, `why` the reason, and `values` the part's own choices. `kinds` is null for a Shared part and for one that is INHERITED or NONE. Each field holds one shape: `pick` is a list of `KIND` and `KIND.CASE` codes, `customize` holds `{ code, change, config }`, `add` holds `{ to, case }` and `notUsed` a list of codes.
+- **What a language leaves open is three typed gaps, and a reference is read into notes for each part** (`RULE.SUPPORT.SURFACE.665` · MUST · skill:spn-surface/language). `designSystemGaps`, `notInTheLanguage` and `whatTheAgentMustAsk` are each `{ source, why, cases, from }`, and a case is `{ what, why }`. A reference is `{ name, url, readOn, pages, notes }`, and a note is `{ part, does, taken, status }`, its status MAPPED, GAP or NOT_TAKEN; a GAP note is a line of `designSystemGaps` too.
+- **A language holds its flows as data, in two places, and a site draws a flow from the language and never from steps written by hand** (`RULE.SUPPORT.SURFACE.714` · MUST · skill:spn-surface/language). A flow is `{ code, title, description, steps }`, and a step is `{ page, line }`: the page kind the person is on and the one line the step says. A category's own tasks are its `flows`, in `categories.<CATEGORY>.flows`, and a step names a page kind of that category; a journey across categories is in the language's top-level `flows`, and a step names `<CATEGORY>.<PAGE_KIND>`. A child inherits its parent's flows, and a flow of the same code in the child replaces the parent's. The site draws each step's screen from its page kind and the language's records.
+- **A language works on each part's kinds with three verbs: pick, customize and add.** Customizing never changes a kind's meaning, an added kind or case is built from units and never reuses a code or changes the kind's reason, and the floor is never customised: the standard pages, and the task and flow patterns. A language gives a page kind another case with a customised `order`, and adds a case to a catalogue kind with `{ "to": …, "case": … }`. A `pick` is a list of `KIND` and `KIND.CASE` codes, or `isPickAll`, and `customize` and `notUsed` may name a `KIND.CASE`. A kind named with no case takes the cases the language it extends picked. The spec mirrors the catalogue key for key, so a script can check a spec against the catalogue.
 - **A child language states only what it sets differently.** It names its parent, `extends: "base"`, and keys what it sets by surface category. Every part it does not state is INHERITED, and a parent never lists its children.
 - **Each part carries a fixed id and its source.** The id, such as `categories.MARKETING.MEDIA`, stays when a heading's words change, so a tool or an agent finds the part by its id. The source, OWN, INHERITED or NONE, says whether the language set the choice, took it from its parent or the design system, or uses none, so a blank is never read as a decision.
 - **One language covers every surface category of the platform, and it depends on no app and names none.** A web app names its language in its `spsurface.json` and keeps its own theme in `src/spn.surface.json`, and its platform, Web or Native, is a separate axis, so a native app keeps the same two files where its own code reads data.
 - **An app uses the language and never forks it.** Its capability chapter says how that app fills a part, by the part's id, and holds only the values where it differs, part by part. Its colours are its theme's, never the language's.
 - **The language's values are one spec file, keyed by the parts' ids, and its page draws them.** The page's generated section is written from that file and never by hand, so the words and the values cannot drift apart.
-- **A language's own samples stand beside it, and generated site samples are another thing.** A language's own samples show each of its choices, at `docs/artifacts/public/surface/<language>/`, drawn from the datasets its Surface site links. Generated site samples are whole pages the agent makes from a language for a brief, and they stand in the showcase's Sites or in the product's own app; they prove the language can generate a site, and are never a language's own samples. A sample page's title never ends in "Design Language", which the reader of a language's theme refuses.
+- **A language's samples are pages of the repository's Surface site, and generated site samples are another thing.** A language's samples show each of its choices as pages of the repository's Surface site, drawn from its `spdl.json` and the site's datasets, and the language holds none. The language's page has one door, "View samples", which opens the site's home in a new window. Generated site samples are whole pages the agent makes from a language for a brief, and they stand in the showcase's Sites or in the product's own app; they prove the language can generate a site, and are never a language's own samples. A sample page's title never ends in "Design Language", which the reader of a language's theme refuses.
 - **A language's samples read as a real product, drawn from its data** (`RULE.SUPPORT.SURFACE.648` · MUST · skill:spn-surface/language). A record carries the media its definition has, each an IMAGE field holding an asset id listed in the dataset's `assets.json`: a logo and a wide logo on an Org, a banner on an Org and on an Item, an avatar on a Person and on a Review, a picture on a Category. A mark, an icon on a tinted square, is never a logo, and a proof strip draws logo images or wide logos alone. A page carries the counts that read as real: 5 to 8 logos, 3 to 6 testimonials, 3 plans with an 8 to 12 row comparison, 5 to 9 FAQ, 3 or 4 stats, 4 KPI cards, 5 or 6 table rows, 6 to 9 posts, a team of 6 to 8. The marketing words are data, by section, each item with its icon, picture and link. Pages, containers and widgets draw from that data, never from placeholder words, and a section is composed from design-system components where no one unit fits, so no section has to be a `DSFeature`. A thin page shows none of these gaps: text-only logos, initials for people, a card with no cover, a hero with no visual, no stats band, identical icons, a pricing page of cards only, a short FAQ, a missing signature section, a table under 5 rows, a flat settings form.
 - **No part holds a pointer in place of its rule, and a part with nothing of the app's own names the design system's default it follows** (`RULE.SUPPORT.SURFACE.590` · MUST · skill:spn-surface/language). A part the language sets holds the choice; one it leaves to the design system has the status `DEFAULT` and names the default; one it does not use has `NONE`. `spn-surface language check` refuses a part whose words are a pointer alone, such as *Decided in the hiring arc.*
 - **A sample page draws each drawing in a frame that scales it whole and carries the app's own tokens** (`RULE.SUPPORT.SURFACE.591` · MUST · skill:spn-surface/language). A drawing placed at a width of its own making with no token map draws black fills and overlapping units.
-- **A review of a site, and an arc's final re-check of one, walks every page of the live site at a phone, a tablet and a desktop width, in light and dark, by computed values** (`RULE.SUPPORT.SURFACE.592` · MUST · skill:spn-surface/review), with `skills/review/scripts/site-walk.mjs`.
+- **A review of a site, and an arc's final re-check of one, walks every page of the live site at a phone, a tablet and a desktop width, in light and dark, by computed values** (`RULE.SUPPORT.SURFACE.592` · MUST · skill:spn-surface/review), with `skills/review/scripts/site-walk.mjs`. The widths are the design system's screen classes (`RULE.SUPPORT.SURFACE.588` · MUST · skill:spn-surface/design): phone under 768 px, tablet from 768 to 1023 px, desktop from 1024 px.
 - **A reference site is read into the same parts.** One reference read for each site, written from the reference template, records part by part what the site does, the values measured from it, our choice, and whether that choice is MAPPED, a GAP in the design system or NOT_TAKEN. The construct's references compare each site with the language part by part.
 
 - **A backdrop may move, and stands still for a visitor who asked for reduced motion** (`RULE.SUPPORT.SURFACE.444` · MUST · skill:spn-surface/language). The visitor's setting outranks the interaction style, and the backdrop stands still too where the app's own motion setting is off.
@@ -142,7 +145,21 @@ A design language is kept as the platform's construct, and each app's capability
 
 ## The media kinds, by the scale — 🔮
 
-Each kind's record states its frame for each placement and the parts of the scale it takes. Photography: an aspect ratio per placement, its crop and grade, a frame at the scale's radius and shadow, and no words baked into the image. A product screenshot: captured at 2x, framed at the scale's radius, callouts on the scale's text and lines. A drawing: the whole scale.
+Each kind's record states its frame for each placement and the parts of the scale it takes (`RULE.SUPPORT.SURFACE.548` · MUST · skill:spn-surface/language). Photography: an aspect ratio per placement, its crop and grade, a frame at the scale's radius and shadow, and no words baked into the image. A product screenshot: captured at 2x, framed at the scale's radius, callouts on the scale's text and lines. A drawing: the whole scale. The book states each kind, when a page chooses it, and the rules that bind it:
+
+| Kind | What it is and when a page chooses it | Rules |
+| --- | --- | --- |
+| `ART_DRAWING` | a drawn medium made on the whole scale; the feature's media beside or under the words, with a numbered list of steps or layers beside it, never beside a grid of peers | 527, 536, 542, 544, 547, 548, 557, 558, 565, 567, 569, 589 |
+| Illustration | a picture drawn flat on its section, whose lines are the drawing and take the ink at full; a landing hero's scene, one to a page, never behind a section whose feature has media | 552, 559, 560, 561, 562, 563, 564 |
+| `VIEW_PRODUCT` | the product itself, drawn or captured; a demo or a section about the live product, under the words; a screenshot in a drawn window crops to the top of its page | 293, 548, 566 |
+| Photography | a captured picture framed flush and rounded; the one picture a feature's words introduce, or of the person in a quote | 293, 541, 548 |
+| `ICON_MARK` | a mark for a thing of its own, or a bare icon for a line a person reads; icons go on all of a group's items or on none | 287, 344 |
+| `DATA_CHART` | the figures a page draws; axis labels take the scale's text levels and the grid its lines; a wide table or chart under the words, or a stats section | 536, 542 |
+| `MOTION_VIDEO` | a medium that moves or plays, framed at 16:9, or as the art behind a section's words; a moving backdrop stands still for reduced motion | 444 |
+| Three-dimensional | no property of its own; placed where its size fits, in the design system's tokens only | 526 |
+| Icons (an app's) | an app's small and functional pictures: the Lucide set, an empty state's icon in a plate, an avatar's initials or photo | none |
+
+(Rule numbers are `RULE.SUPPORT.SURFACE.<n>`.)
 
 ## Where media go — 🔮
 
@@ -155,7 +172,7 @@ Each kind's record states its frame for each placement and the parts of the scal
 - **A medium is placed on the section, the feature or the item that its size fits, and its colours are the design system's tokens** (`RULE.SUPPORT.SURFACE.526` · MUST · skill:spn-surface/language).
 - **A hero form is the one its media calls for**: a scene is `BACKDROP`, one picture `SPLIT_END`, and a wide picture or two panes `MEDIA_BOTTOM`.
 - **A drawing takes its colours from the design system's tokens and mixes of them, never a raw colour**, so any brand's theme recolours it. An icon comes from the app's own lucide set only.
-- **A module holds `assets/` and `entry/` and nothing else.** Under `assets/` a folder holds folders or files, never both, grouped by kind first and then by page.
+- **A web module keeps an `assets/` folder beside `entry/`.** It holds folders only, grouped by kind, such as `drawings/<page>/`. Captures of the live product sit in `public/assets/images/captures/<page>/`, and only where a section is about the live product.
 
 ### A section's two layers — 🔮
 
@@ -188,14 +205,11 @@ A scene is drawn at 1:1 and never stretched, and its land runs past the content 
 
 A medium's size follows where it is placed. **Each size is read from the design system's container that holds it, and a drawing is made for its frame, never scaled from another placement** (`RULE.SUPPORT.SURFACE.527` · MUST · skill:spn-surface/language).
 
-| Placement | The frame |
+| Placement | Its size |
 | --- | --- |
-| A hero | the media column beside the words |
-| Beside the words | the feature's split |
-| Under the words | the section's content width, lined up with the grid or items above it; never a side-sized drawing centred in an empty band |
-| A band of media only | the content width |
-| A container's ground | the container, edge to edge, drawn quiet |
-| An item's picture | the item's media box |
+| Beside the words | the media column |
+| Under the words | the section's content width, lined up with what is above it; never a side-sized drawing centred in an empty band |
+| A hero | the hero's media column |
 
 - **A drawing beside the words stays legible at the narrowest column it stands in, the column at 1024 px** (`RULE.SUPPORT.SURFACE.589` · MUST · skill:spn-surface/language). A drawing whose smallest text renders under 11 px there, or whose scale falls below half, is redrawn for that column.
 - **A drawing is never cut: it fits its frame whole, on its ground, and only empty sky is trimmed** (`RULE.SUPPORT.SURFACE.565` · MUST · skill:spn-surface/language)
@@ -211,7 +225,7 @@ Text is start-aligned by default, set per container kind. It is centred only for
 
 Where a section's items stand beside a medium, the kind of items decides the form. The words stand across the section, the items at the start beside the medium, and the medium is centred on the items.
 
-- **A list of steps or layers stands beside its drawing, numbered and in the drawing's order; where the drawing already labels each step, the items go (`RULE.SUPPORT.SURFACE.528` · MUST · skill:spn-surface/language)** (`RULE.SUPPORT.SURFACE.567` · MUST · skill:spn-surface/language)
+- **A list of steps or layers stands beside its drawing, numbered and in the drawing's order** (`RULE.SUPPORT.SURFACE.567` · MUST · skill:spn-surface/language). Where the drawing already labels each step, the items go (`RULE.SUPPORT.SURFACE.528` · MUST · skill:spn-surface/language).
 - **A list of doors stands beside the group's picture** (`RULE.SUPPORT.SURFACE.568` · MUST · skill:spn-surface/language)
 - **A grid of peers takes no drawing beside it** (`RULE.SUPPORT.SURFACE.569` · MUST · skill:spn-surface/language)
 
@@ -233,7 +247,7 @@ So one language can serve many apps that each wear their own colours.
 - **A theme is layered in one order: the design system's defaults, then the theme of the page's surface category, then an account's branding** (`RULE.SUPPORT.SURFACE.575` · MUST · skill:spn-surface/language). Each layer sets only what it holds, so an account's branding changes colours and never a category's other values, and a page whose route group names no category takes the theme of the app's main one. There is no shared layer under the categories: a value two categories share, such as the primary colour, is written in each.
 - **A design language and an app's theme are disconnected** (`RULE.SUPPORT.SURFACE.576` · GUIDE). The language holds no colour, mode, size or radius, and the theme holds no choice of layout, page, section or widget. A partner's brand is the partner's theme, and its marks are the language's Shared Brand part only as where they stand.
 - **A language is written as one spec file, `spdl.json`, and its page draws the whole spec as one generated section** (`RULE.SUPPORT.SURFACE.578` · MUST · skill:spn-surface/language). The people who read the page and the render that draws its samples read one answer. The page is written from the file and never by hand, and the spec template shows the form.
-- **A web app names its language in `spsurface.json` and keeps its theme in `src/spn.surface.json`; the scaffold writes both** (`RULE.SUPPORT.SURFACE.586` · MUST · skill:spn-surface/language). `spsurface.json` is `{ "mtype", "language", "shippedLanguages" }`, `mtype` being `APP_WEB`, `MODULE_WEB` or `SUPPORT_WEB`, and `language` is required for an APP_WEB and a MODULE_WEB; an app-owned module takes its app's language and has neither. One app may serve several categories: saasplane.ai serves `MARKETING` pages and a `RESOURCES` docs section, and a console serves `DASHBOARD` pages and a person's own `PORTAL` pages. A category's family follows from the category, so no file names a family. The shape is the contract's `SPSurfaceNodeData`, and the design system reads the themes as `IDSAppThemes`. A partner's design language starts on day 0 from the blank template, and the app's colours are asked in the same round and written into its `src/spn.surface.json`.
+- **A web app names its language in `spsurface.json` and keeps its theme in `src/spn.surface.json`; the scaffold writes both** (`RULE.SUPPORT.SURFACE.586` · MUST · skill:spn-surface/language). `spsurface.json` is `{ "mtype", "language", "shippedLanguages" }`, `mtype` being `APP_WEB`, `MODULE_WEB` or `SUPPORT_WEB`. `language` is required and never null for an APP_WEB and a MODULE_WEB, and null for a SUPPORT_WEB that draws no pages; `shippedLanguages` is a list, empty by default, and refused on an APP_WEB. The file is required for an APP_WEB and a published MODULE_WEB, and stands in a SUPPORT_WEB only where it draws pages or ships a language; an app-owned module takes its app's language and has none. One app may serve several categories: saasplane.ai serves `MARKETING` pages and a `RESOURCES` docs section, and a console serves `DASHBOARD` pages and a person's own `PORTAL` pages. A category's family follows from the category, so no file names a family. The shape is the contract's `SPSurfaceNodeData`, and the design system reads the themes as `IDSAppThemes`. A partner's design language starts on day 0 from the blank template, and the app's colours are asked in the same round and written into its `src/spn.surface.json`.
 - **A page that shows a render links the design system's stylesheet, and the render carries the theme it was drawn in** (`RULE.SUPPORT.SURFACE.595` · MUST · skill:spn-surface/design). A render drawn with `--app` wears that app's theme for the tree's category, one drawn with `--theme` wears the theme file given, and one drawn with neither wears the design system's default. A page links `design-system.css`, and an app's own stylesheet only where the app gives one. Nothing writes a stylesheet from a design language, so a language never adds a token.
 - **Layout type is the app's layout setting and never a theme value** (`RULE.SUPPORT.SURFACE.139` · MUST · skill:spn-surface/design). A language's Layouts part points at the app's layout setting and never copies it into a theme.
 
@@ -250,13 +264,13 @@ A language is one spec file, `docs/specs/surface/languages/<name>/spdl.json`, ho
 | `records/<record-type>.json` | the records of one definition, each with an `id`; a reference is the other record's id |
 | `assets/` and `assets.json` | `brand/`, `pictures/<record-type>/<key>.webp` and `drawings/`; one entry for each file that exists, with its id, source and licence |
 
-`spn-surface language resolve <name>` finds a language live, in one order: the repository's own, then an installed package's (`spnutils apps installed`), then the `base` this plugin carries, and prints each step (`RULE.SUPPORT.SURFACE.640` · MUST · skill:spn-surface/language). `spn-surface language check <name>` keeps its language checks and calls `spnutils data dataset check` for the data, and reads the language against its contract states and the catalogue, and `spn-surface language diff <name>` refuses a break against the chain at the branch's base.
+`spn-surface language resolve <name>` finds a language live, in one order: the repository's own, then an installed package's (`spnutils apps installed`), then a language the plugin lists in its `languages.json`, then the plugin's `base`, and prints each step (`RULE.SUPPORT.SURFACE.640` · MUST · skill:spn-surface/language). `spn-surface language check <name>` keeps its language checks and calls `spnutils data dataset check` for the data, and reads the language against its contract states and the catalogue, and `spn-surface language diff <name>` refuses a break against the chain at the branch's base.
 
 ## What is not checked yet
 
-- **`spn-surface check page` refuses what it can read in a spec**: a raw colour in a drawing, a class on a unit, an icon outside the app's lucide set, a hero form its media does not call for, two emphases in a section, media on the wrong level, and a drawing under the words narrower than its section's content. `spn-surface check module` refuses a folder outside a module's taxonomy.
-- **No check reads a medium against the drawing scale yet**: text sizes, line weights and styles, a frame's radius and shadow, and spacing off the scale go to a review.
-- **The rest of a page's design language is read by a review**, beside the design language. Nothing checks an app's theme against its language, because the two are kept apart; `apps validate` reads `src/spn.surface.json` against its contract state only.
+- **No check reads a page for its design language.** A review reads the page beside the design language, and walks the live site for what a viewer gets. Nothing checks an app's theme against its language, because the two are kept apart; `apps validate` reads `src/spn.surface.json` against its contract state only.
+- **No check reads a medium against the drawing scale yet.** Text sizes, line weights and styles, a frame's radius and shadow, and spacing off the scale go unread; a review reads the medium beside the language's scale.
+- **The design system lacks some choices today**, such as sections parted by hairlines, a lit edge, a reveal through a blur, edges that fade, dot and line patterns, and a backdrop behind a picture. Each arrives with a default, in the chapters that own the units.
 
 ## The data, the files and the typed parts — 🔮
 
@@ -268,8 +282,8 @@ These rules of the book bind how a language's data, files and parts are written.
 | `RULE.SUPPORT.SURFACE.630` | a design language, its data and the catalogue are never versioned; they only grow, and a kind, case, role or field is retired with `"status": "DEPRECATED"` and `"replacedBy"`, never removed or renamed |
 | `RULE.SUPPORT.SURFACE.631` | a child names its parent alone, `extends: "base"`, and what it inherits is the vocabulary |
 | `RULE.SUPPORT.SURFACE.632` | specs sit under `docs/specs/`, in the folder of the domain that states them: `docs/specs/surface/catalogue/`, `docs/specs/surface/tokens/` and `docs/specs/surface/languages/<name>/` |
-| `RULE.SUPPORT.SURFACE.633` | a surface page's `page`, written `<CATEGORY>.<KIND>`, names the category whose person the page is drawn for |
-| `RULE.SUPPORT.SURFACE.634` | a surface page holds `kind` SURFACE, `title`, `description`, `page` and `records`, and a Surface site holds no navigation or sections records |
+| `RULE.SUPPORT.SURFACE.633` | a category case's `page`, written `<CATEGORY>.<KIND>`, names the category whose person the case is drawn for |
+| `RULE.SUPPORT.SURFACE.634` | a Surface site holds no navigation or sections records, and its pages are the Surface page types |
 | `RULE.SUPPORT.SURFACE.635` | a dataset's `assets/` holds what its pictures are made from, and `assets.json` says where each came from |
 | `RULE.SUPPORT.SURFACE.636` | a language's samples draw the tenancy, so one dataset shows B2C, B2B, B2B2B, B2B2C and a marketplace |
 | `RULE.SUPPORT.SURFACE.637` | a web module's pages keep the structure their owner designed, and the host app gives them its frame, menu, theme, words and records |
@@ -283,6 +297,7 @@ These rules of the book bind how a language's data, files and parts are written.
 | `RULE.SUPPORT.SURFACE.649` | a language's samples show none of the gaps of a thin page |
 | `RULE.SUPPORT.SURFACE.664` | a part is typed as `{ source, why, values, kinds }`, and a category's part holds its kinds as `isPickAll`, `pick`, `customize`, `add` and `notUsed` |
 | `RULE.SUPPORT.SURFACE.665` | what a language leaves open is three typed gaps, `designSystemGaps`, `notInTheLanguage` and `whatTheAgentMustAsk`, and a reference is read into notes for each part |
+| `RULE.SUPPORT.SURFACE.714` | a language holds its flows as data, a category's own and journeys across categories, and a site draws a flow from the language |
 
 ## Boundary
 

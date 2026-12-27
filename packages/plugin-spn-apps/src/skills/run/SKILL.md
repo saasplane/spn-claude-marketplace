@@ -9,11 +9,11 @@ description: Start a SaaS Plane TS platform locally or run its test suites. Use 
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "a86aba57"
+        "seen": "182455b8"
       }
     ]
   }
@@ -280,6 +280,8 @@ npx nx run-many -t test:unit --all --run <run>   # every unit suite, under one r
 **FE journeys**: `pnpm build test` → `pnpm start` → `spnutils apps test journey <run> <node>`, then `--phase serialized` and `--phase window` under the same run name where the node carries those cases — after the BE suite, on a quiesced stack (no concurrent resets/builds), with the stack seeded.
 
 Codegen freshness comes before any suite. Run `spnutils apps gen-validators <pkg>` for packages with edited `contract/states/**`. Run `spnutils apps gen-barrel <pkg>` for lib packages that gained/lost files — never apps, never the API client.
+
+Each gate runs at exactly one placement, and none is inferred from another: a passing build says nothing about structure, and a passing lint says nothing about tests. The unit, component and integration suites of the nodes a change touches run before the commit; a contract tier needs real resources, so it runs scoped, in the pull request; journeys need a quiesced running stack, so they run after the branch is deployed to its rung and never on a machine mid-work. A commit's own check stays offline.
 
 Report per-suite results honestly — a suite you did not run is "not run", never assumed green. Test-state hygiene rules: the `implement` skill steps/test.md.
 

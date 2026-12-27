@@ -73,6 +73,25 @@ export function checkProposalMarks(reply: string, options: boolean): Warning[] {
   return [];
 }
 
+/** How many parts a reply marks Today, Decided or New, and how many Today lines name a source: what the loop log counts as `marked` and `cited`. */
+export function proposalMarkStats(reply: string): { marked: number; cited: number } {
+  const marked = [...reply.matchAll(MARKED)];
+  return { marked: marked.length, cited: marked.filter((one) => one[1].toLowerCase() === "today" && SOURCE.test(one[2])).length };
+}
+
+/**
+ * A handover whose `live now:` line says nothing runs while the ledger holds a serve started and not stopped (RULE.DEVEX.AGENT.218): the next
+ * window is told what is up. A reply with no `live now:` line, or one that names what runs, is not read.
+ */
+export function checkLiveNow(reply: string, running: readonly string[]): Warning[] {
+  if (!running.length) return [];
+  const line = /^\s*live now\s*:\s*(.*)$/im.exec(reply);
+  if (!line || !/^(?:none|nothing|no\b|n\/a|—|-)/i.test(line[1].trim().replace(/[`*]/g, ""))) return [];
+  return [{ check: "handover", message:
+    `The handover says nothing is live, and this window's ledger holds ${running.join(", ")} started and not stopped. ` +
+    "Name what runs on the `live now:` line, so the next window finds it up (RULE.DEVEX.AGENT.218)." }];
+}
+
 /** A claim that the work is done or ready, said about the work: not "rows ready to run". */
 const CLAIMS = /\b(?:all done|is done|are done|work is done|that(?:'s| is) done|ready for (?:your )?review|is ready for|are ready for|is ready\b|are all ready|PRs? (?:is|are) (?:up|open))\b/i;
 /** The narrower claim of ready, which the trigger floor leaves checked even for a small patch. */
@@ -107,6 +126,8 @@ type Commit = { at: number; paths: string[]; project?: string; lines?: number };
 type Proof = { at: number; kind: string; project: string; ok: boolean };
 export type Ledger = {
   commits: ReadonlyArray<Commit>; reviewAt?: number; proofs?: ReadonlyArray<Proof>;
+  templateReviews?: ReadonlyArray<{ at: number; page: string }>;
+  commandRuns?: ReadonlyArray<{ at: number; words: string }>;
   /** The work context's steps, and when each was gained. Absent where none was set, which reads as all four. */
   work?: { steps?: ReadonlyArray<string>; stepAt?: Partial<Record<string, number>> };
 };
@@ -190,6 +211,30 @@ export function checkChangeReviewed(reply: string, ledger: Ledger, on: boolean):
     `This window committed work and ${parts.join(", and ")}. ` +
     "Start the change reviewer in the background on the patch, run the proof the work owes, and say ready once both are on record. " +
     "If a commit or a run failed, say so. Gate 2 reads each file whole for what a machine cannot check (RULE.DEVEX.AGENT.205, .206)." }];
+}
+
+/** A reply that says a showcase, a site or a page is ready: the sentence names the page and the readiness. */
+const PAGE_READY = /\b(?:showcase|site|sites|page|pages|screen|screens)\b[^.!?\n]{0,80}\b(?:is|are)\s+(?:now\s+|all\s+)?ready\b|\bready for (?:your )?review\b[^.!?\n]{0,60}\b(?:showcase|site|page|pages)\b|\b(?:showcase|site|page|pages)\b[^.!?\n]{0,60}\bready for (?:your )?review\b/i;
+/** Words in the sentence that make it a plan or a condition, not a claim. */
+const READY_NOT = /\b(?:not|never|no|until|before|once|when|if|should|must|will|would|needs?|waits?|awaiting)\b|n't\b/i;
+
+/**
+ * A showcase or site page is never called ready before it has been looked at against its template (RULE.DEVEX.AGENT.239): a reply that says
+ * so while the window's ledger holds no template review of a page is sent back once, with the table the developer is told ready with. A
+ * template review is the surface review skill, or a `docs page check` or `docs look` of a page. A window that wrote nothing is not held.
+ */
+export function checkTemplateReviewed(reply: string, ledger: Ledger, on: boolean): Warning[] {
+  if (!on) return [];
+  const steps = ledger.work?.steps;
+  if (steps && !steps.includes("write") && !steps.includes("prove")) return [];
+  const prose = reply.replace(/```[\s\S]*?```/g, "");
+  const claim = prose.split(/(?<=[.!?])\s+|\n+/).some((sentence) => PAGE_READY.test(sentence) && !READY_NOT.test(sentence));
+  if (!claim || (ledger.templateReviews ?? []).length) return [];
+  return [{ check: "template-review", message:
+    "This reply says a showcase or site page is ready, and this window has reviewed no page against its template. " +
+    "Before it is ready, read the page's template and the brief's section → present tables, look at the page itself in a browser, light and dark at 1440 and 390, " +
+    "and finish only when the page matches its template; a clean check is not finished (RULE.DEVEX.AGENT.239). " +
+    "Then say it once with the Ready table: build line first, a row for each page with what to look at and the full address last, and what is not ready apart." }];
 }
 
 /** The acts a reply can claim, and the ledger kind that backs each. */

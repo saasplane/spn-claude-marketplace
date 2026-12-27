@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
-        "seen": "6a8980e1"
+        "seen": "7045f8fe"
       }
     ]
   }
@@ -28,7 +28,7 @@
 
 **So two skills with nearly the same description compete**, and the matching gets worse as the pair grows. A skill answering several close asks keeps one description and routes inside itself.
 
-**A match needs the description in front of the session, so a `SKILL.md` opens with its frontmatter** (`RULE.DEVEX.AGENT.108` · MUST · skill:spn-devex/build). Its first line is `---`, then `name` and `description`; the `spn:restates` stamp and anything else come after it. The runtime reads frontmatter only at the start of the file, and a skill that opens with anything else is still a command you can type, but the session is never offered it, so no ask in plain words reaches it. A check in the marketplace refuses one of its own plugins' `SKILL.md` files whose first line is not `---`, and reads no partner's file.
+**A match needs the description in front of the session, so a `SKILL.md` opens with its frontmatter** (`RULE.DEVEX.AGENT.108` · MUST · skill:spn-devex/build). Its first line is `---`, then `name` and `description`; the `spn:plugin` head and anything else come after it. The runtime reads frontmatter only at the start of the file, and a skill that opens with anything else is still a command you can type, but the session is never offered it, so no ask in plain words reaches it. A check in the marketplace refuses one of its own plugins' `SKILL.md` files whose first line is not `---`, and reads no partner's file.
 
 **A skill's description names every job the skill walks** (`RULE.DEVEX.AGENT.150` · GUIDE). The session chooses a skill by its description before it reads a single step, and a job the description leaves out is one it does without the skill.
 

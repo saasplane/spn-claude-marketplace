@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/04-site-container-kinds.md",
-        "seen": "71ba6cab"
+        "seen": "789b7a18"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/02-web/02-site-container-kinds.md",
-        "seen": "c0fde4f2"
+        "seen": "0a8c44e9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/02-site-page-kinds.md",
-        "seen": "91c47384"
+        "seen": "7be70f79"
       }
     ]
   }
@@ -78,12 +78,15 @@ The order matters. A grid of things that each open a page is `EXPLAIN_CATEGORIES
 
 - **A kind of page orders its sections as its reader asks their questions, and does not count them** (`RULE.SUPPORT.SURFACE.340` · MUST · skill:spn-surface/design). A page skips a question its reader does not ask. A count of sections would make a page add a section with nothing to say, or cut one a reader needs.
 
+- **Every set names its pages from the widest to the narrowest: `{SET}_HOME`, `{SET}_CATEGORY_INDEX`, `{SET}_CATEGORY`, `{SET}_AUTHOR_INDEX`, `{SET}_AUTHOR`, `{SET}_SEARCH`, then `{SET}_TOPIC`, each where the set holds it** (`RULE.SUPPORT.SURFACE.667` · MUST · skill:spn-surface/design). A page is named for the record it draws: one category's page is a `_CATEGORY`, the page of every category is the set's `_CATEGORY_INDEX`, the page of every author its `_AUTHOR_INDEX`, and a page read whole a `_TOPIC`. The docs set holds `DOCS_HOME`, `DOCS_CATEGORY_INDEX`, `DOCS_SEARCH` and `DOCS_TOPIC`; the guides, help centre and blog hold the same endings where they have them, and the changelog `CHANGELOG_HOME` and `CHANGELOG_TOPIC`. The containers keep their names, such as `TOPIC_HERO`, since they name what they show; `MAIN_GROUP` keeps its name, as no category stands behind it.
+- **The code of a page kind is the site type, an underscore and the page type, generated and never typed** (`RULE.SUPPORT.SURFACE.712` · MUST · skill:spn-surface/design). A hand-kept list of every pair would drift from the two enums it repeats.
 - **A resources site's Home is a hub only where it holds several sets, and a small product makes its one set the whole site** (`RULE.SUPPORT.SURFACE.617` · GUIDE): `RESOURCES_HOME` takes the case `HUB`, one search across every set, a `DSSearchBar` with a tab for each set as its scopes, a card for each set with how many pieces it holds, what is new across them, and *Still need help?*; or the case `ONE_SET`, the set's own home at the first level: `DOCS_HOME`, `GUIDE_HOME` or `HELP_HOME`. A resources site keeps no blog of its own: the Blog and its Articles are `MARKETING`'s.
 - **A site holds the floor's `COMMON_SERVER_ERROR` and `COMMON_MAINTENANCE` beside `COMMON_NOT_FOUND`** (`RULE.SUPPORT.SURFACE.605` · MUST · skill:spn-surface/design). `COMMON_SERVER_ERROR` stands in the site's layout where it can still be drawn, and `COMMON_MAINTENANCE` on `CANVAS`.
-- **The search of a site is a `DSSearchBar`, and the head of a page of results is the same bar folded.** The bar stands in `INTRO_HERO` or `BROWSE_SEARCH` with its fields, and tabs by vertical are its `scopes`; folded, it is one line that keeps the words asked, with the count of what answers them: the search head of `BLOG_SEARCH`, `DOCS_SEARCH`, `GUIDE_SEARCH`, `HELP_SEARCH` and `MARKET_SEARCH`. The search of one list is a `DSFilterBar`, not this bar.
+- **The search of a site is a `DSSearchBar`, and the head of a page of results is the same bar folded.** The bar stands in `INTRO_HERO` or `BROWSE_SEARCH` with its fields, and tabs by vertical are its `scopes`; folded, it is one line that keeps the words asked, with the count of what answers them: the search head of `BLOG_SEARCH`, `DOCS_SEARCH`, `GUIDE_SEARCH`, `HELP_SEARCH` and `MARKET_SEARCH`. The filters of one list are `DSDataFilters`, not this bar.
 - **A checkout's payment step offers the ways of paying the site chooses to offer, and says where a payment stands.** A payment that failed comes back to the step as the case `FAILED` of `ACTION_CHECKOUT`, with what went wrong and the details kept, and never charges twice; a payment still on its way is the case `PENDING` of `ACTION_CONFIRMATION`, which says nothing is confirmed yet.
 - **A category is the page of its records, at any depth, and a search is the page of its results.** `MARKET_CATEGORY` and `MARKET_SEARCH` each end on the results section, `BROWSE_RESULTS`, so neither takes a separate Listing page.
-- **A results section's facets, where there are more than four filters, stand in a rail at the start of a desktop**: the aside of a `DSPageFrameAside` with an `asideColumn` of `placement` `START` and the width `NARROW` of `DS_COLUMN_WIDTH`, 256 px, with the records in the main part, so the page writes no row of its own and the rail folds by its place as every frame does. On a tablet and a phone a Filters button opens the same facets in a sheet, with a button that shows the results, and the sort is a button of its own. `DSDataFilters` draws both: the bar as its row, the facets as its rail (`orientation` `VERTICAL`), with the counts of a `SPDataFacet` beside the choices.
+- **Records open on the view they are chosen by**: products on the grid, four to a row on a desktop and two on a tablet and a phone; jobs and cars, chosen by their facts, on the list; the view switch stays either way. Where place decides the choice the list stands beside a map, and where records are scanned fast the chosen record opens in a pane beside the list from 1024 up.
+- **Four filters or fewer stand in a bar above the records; a results section's facets, where there are more than four filters, stand in a rail at the start of a desktop**: the aside of a `DSPageFrameAside` with an `asideColumn` of `placement` `START` and the width `NARROW` of `DS_COLUMN_WIDTH`, 256 px, with the records in the main part, so the page writes no row of its own and the rail folds by its place as every frame does. On a tablet and a phone a Filters button opens the same facets in a sheet, with a button that shows the results, and the sort is a button of its own. `DSDataFilters` draws both: the bar as its row, the facets as its rail (`orientation` `VERTICAL`), with the counts of a `SPDataFacet` beside the choices.
 - **A help centre always draws `DSBreadcrumb` under the bar, one link for each level above the page and the page itself unlinked, and so does any site whose bar does not list its groups or that runs deeper than three levels** (`RULE.SUPPORT.SURFACE.598` · MUST · skill:spn-surface/design). Any other site may draw none.
 
 ## The kinds of page of a marketplace — 🔮
@@ -104,6 +107,8 @@ A marketplace's page kinds, in the groups Find, Choose and Act, are `spn-surface
 
 - **Before and after.** The old way against the new is `EXPLAIN_FEATURES`, and never a table. Each point is a question the reader asks: its line is the new way's answer, and the old way is a text fact labelled *Today*. A data table is an app's reading unit and never draws a site's section (`RULE.SUPPORT.SURFACE.293` · MUST · skill:spn-surface/design).
 
+- **With icons.** When each point has an icon that names its kind, each item takes `media` `ICON`, drawn bare beside the title in the box a mark takes, so the points' words line up. A mark, the icon inside its tile, is a door's (`RULE.SUPPORT.SURFACE.716` · MUST · skill:spn-surface/design).
+
 ### EXPLAIN_SHOWCASE, one picture
 
 - **Look.** A `DSFeature` with its art as `media` of the `CUSTOM` kind. The frame follows the kind of the media (`RULE.SUPPORT.SURFACE.293` · MUST · skill:spn-surface/design): a product is `lookParts` `MEDIA`, `look` raised, `elevation` `MD`, or `LG` in the page's emphasis; an illustration or a diagram is flat on the section; a photo is flush and rounded; code panes are flat, each as tall as its lines. Use `type` `SPLIT_END` when the picture is one thing the title names and reads at half width, about 630px at 1440; `MEDIA_BOTTOM` for two or more panes compared, a wide table or chart, or four thumbnails. Points go beside the picture as a `LIST`, or across above it as a `GRID`. Where the picture and the words differ in height, `verticalAlign` stands the shorter against the taller: a picture shorter than its words takes `CENTER`, the default, or `BOTTOM` where it draws the points and its foot meets the last of them; a picture taller than its words takes `TOP`. Where the words run long and the picture draws the points, use the head across. `reveal`: `text` `RISE`, `media` `FADE`, `items` `RISE`. The fill is `BASE`; `DEFAULT` only where the neighbours hold another kind of reading.
@@ -114,7 +119,7 @@ A marketplace's page kinds, in the groups Find, Choose and Act, are `spn-surface
 
 ### EXPLAIN_DOORS
 
-- **Look.** The items are boxed and raised `MD` on the fill that stands off the section: `items.surface` `color` `DEFAULT`, raised, `elevation` `MD`, on a `BASE` section (`RULE.SUPPORT.SURFACE.293` · MUST · skill:spn-surface/design). Each item has an `anchor`. A door stands for a page of its own, so where it has a picture, the picture is a mark, `media` `MARK`. Each may end on an `endNode`: `ARROW_UP_RIGHT` when it leaves the site, `ARROW_RIGHT` inside it. `GRID` columns follow the count, as for `EXPLAIN_FEATURES`. Use a `LIST` when each door names a person or carries a long line. A door does not stand on a filled section. A button beside the doors opens a different place, such as the group's overview, not a page a door already opens.
+- **Look.** The items are boxed and raised `MD` on the fill that stands off the section: `items.surface` `color` `DEFAULT`, raised, `elevation` `MD`, on a `BASE` section (`RULE.SUPPORT.SURFACE.293` · MUST · skill:spn-surface/design). Each item has an `anchor`. A door stands for a page of its own, so where it has a picture, the picture is a mark, `media` `MARK`. Each may end on an `endNode`: `ARROW_UP_RIGHT` when it leaves the site, `ARROW_RIGHT` inside it. **The pager at the end of a guide, a docs page or a changelog entry is two doors, the page before and the page after, and each says which way it leads** (`RULE.SUPPORT.SURFACE.691` · MUST · skill:spn-surface/design): the door before has `direction` `BACK`, its chevron at the start pointing back, and the door after `FORWARD`, its words lined up at the end with the chevron after them. The direction is `SPSurfaceNavDirectionType`; the door after stands in the last column even alone, and a direction on an item that leads nowhere draws nothing. `GRID` columns follow the count, as for `EXPLAIN_FEATURES`. Use a `LIST` when each door names a person or carries a long line. A door does not stand on a filled section. A button beside the doors opens a different place, such as the group's overview, not a page a door already opens.
 
 ### EXPLAIN_CATEGORIES
 
@@ -235,6 +240,10 @@ This ref states which shape a section of a site's page takes, how it is chosen f
 | `RULE.SUPPORT.SURFACE.372` | a grid cell's eyebrow is its group or kind as text, and a badge only when it says a state |
 | `RULE.SUPPORT.SURFACE.373` | a plan holds one eyebrow, and a second word is a `PRIMARY` badge fact |
 | `RULE.SUPPORT.SURFACE.236` | a feature with an `anchor` is pressed whole and takes no actions, so on the web a door or a grid cell is lit as one target |
+| `RULE.SUPPORT.SURFACE.667` | every set names its pages from the widest to the narrowest, by the record each draws |
+| `RULE.SUPPORT.SURFACE.712` | the code of a page kind is the site type, an underscore and the page type, generated and never typed |
+| `RULE.SUPPORT.SURFACE.691` | the pager at the end of a page is two doors, each saying which way it leads |
+| `RULE.SUPPORT.SURFACE.716` | a point's icon is bare, and a mark, the icon inside its tile, is a door's |
 
 ## Proof
 

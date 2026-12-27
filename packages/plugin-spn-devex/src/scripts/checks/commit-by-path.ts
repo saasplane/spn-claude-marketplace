@@ -1,15 +1,18 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation RULE.DEVEX.WORKSPACE.314 and RULE.DEVEX.WORKSPACE.213, which say a window commits
-// its own files by path and never touches a peer's work, and that the workspace's `.spndevex` is committed
-// locally and never pushed. The chapters are the source of truth; a rule change is edited there first, then here.
+// RESTATES: spn-foundation RULE.DEVEX.WORKSPACE.314, .756, .757 and .213, which say a window commits its own files by path
+// and never touches a peer's work, that a commit limited to paths during a merge names `-i`, that workflows, code owners, the
+// deploy file and the debug folders are never committed, and that the workspace's `.spndevex` is committed locally and never
+// pushed. The chapters are the source of truth; a rule change is edited there first, then here.
 //
 // THE COMMAND IS READ WITH ITS QUOTED STRINGS, `$( ... )` BODIES AND HEREDOC BODIES TAKEN OUT, and only a `git` that is the first word of
 // a part counts: a `-m` message of several lines, or one holding `;`, `|` or `&`, cuts nothing before the `--` that names the paths, and
 // the words `git commit` inside a `grep` or `echo` argument are not a commit.
 //
-// Refuses the four commands that commit or carry more than the window's own files: `git add -A`,
-// `git add .`, a `git commit` with no path after it, and `git stash`. It also refuses `git push` and
-// `git remote add` when the command runs inside `.spndevex`, which has no remote.
+// Refuses what commits or carries more than the window's own files: `git add -A` and `git add .`, a `git commit` with no path after it
+// (unless the command names every deletion the index holds), `git stash`, and `--pathspec-from-file`, whose paths sit in a file nobody
+// reads back. It refuses a path of a file that is never committed (a workflow, the code owners, `deploy.yml`, a `.debug/` folder),
+// a commit limited to paths while a merge is under way, and `git push` or `git remote add` when the command runs inside `.spndevex`,
+// which has no remote.
 //
 // A REFUSAL, BECAUSE EACH OF THESE CANNOT BE TAKEN BACK BY THE WINDOW THAT RUNS IT. A peer window's files
 // swept into a commit, or its work stashed away, are lost to that window without a word. Its fast path is
@@ -18,6 +21,7 @@
 //   called by: events/pretooluse.ts, on a Bash call
 
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
 
@@ -138,6 +142,34 @@ function remoteOutInSpndevex(parts: string[], command: string, cwd: string): boo
   return false;
 }
 
+/** Files never committed (RULE.DEVEX.WORKSPACE.757): workflows, code owners, the deploy file and the debug folders. */
+const NEVER_COMMITTED: ReadonlyArray<{ found: RegExp; name: string }> = [
+  { found: /(?:^|\/)\.github\/workflows\//, name: ".github/workflows/*" },
+  { found: /(?:^|\/)\.github\/CODEOWNERS$/, name: ".github/CODEOWNERS" },
+  { found: /(?:^|\/)deploy\.yml$/, name: "deploy.yml" },
+  { found: /(?:^|\/)apps\/service-platform-ts\/\.debug(?:\/|$)/, name: "apps/service-platform-ts/.debug/" },
+  { found: /(?:^|\/)\.debug(?:\/|$)/, name: ".debug/" },
+];
+const ADD_PART = new RegExp(`${FIRST}${GIT}\\s+add\\b(.*)$`);
+
+/** The paths a part names: after `add`, or after the `--` of a commit; flags are not paths. */
+function pathsOf(part: string): string[] {
+  const add = ADD_PART.exec(part);
+  if (add) return add[1].split(/\s+/).filter((word) => word && !word.startsWith("-"));
+  const commit = COMMIT.exec(part);
+  if (!commit) return [];
+  const at = commit[1].search(/\s--(?:\s|$)/);
+  return at < 0 ? [] : commit[1].slice(at + 3).split(/\s+/).filter(Boolean);
+}
+
+/** Whether a merge is under way in the folder: `MERGE_HEAD` exists in its git folder. */
+function mergeUnderWay(cwd: string): boolean {
+  try {
+    const where = execFileSync("git", ["rev-parse", "--git-path", "MERGE_HEAD"], { cwd: cwd || undefined, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 5000 }).trim();
+    return where !== "" && existsSync(resolve(cwd || process.cwd(), where));
+  } catch { return false; }
+}
+
 /** The refusal for a command, or null. */
 export function refusal(command: string, cwd: string): string | null {
   const parts = partsOf(command);
@@ -148,6 +180,15 @@ export function refusal(command: string, cwd: string): string | null {
   const commits = parts.map((part) => COMMIT.exec(part)).filter((found): found is RegExpExecArray => found !== null);
   if (commits.some((found) => !commitNamesPaths(found[1])) && !namesEveryDeletion(command, cwd))
     return "A `git commit` with no path commits whatever is staged, and a peer window may have staged it. Name your files on the commit itself: `git commit -m \"…\" -- <path> …` (RULE.DEVEX.WORKSPACE.314).";
+  if (parts.some((part) => /\s--pathspec-from-file\b/.test(part)))
+    return "`--pathspec-from-file` names its paths in a file nobody reads back. Name each path on the command: `git add <path> …`, `git commit -F <file> -- <path> …` (RULE.DEVEX.WORKSPACE.314).";
+  for (const part of parts)
+    for (const path of pathsOf(part)) {
+      const never = NEVER_COMMITTED.find((one) => one.found.test(path));
+      if (never) return `\`${path}\` is never committed: ${never.name} stays out of every commit (RULE.DEVEX.WORKSPACE.757).`;
+    }
+  if (commits.some((found) => /\s--(?:\s|$)/.test(found[1]) && !/(?:^|\s)(?:-\w*i\w*|--include)(?=\s|$)/.test(found[1])) && mergeUnderWay(cwd))
+    return "A merge is under way, and git refuses a commit limited to paths during one. Finish it with `git commit -i -F <file> -- <paths>` (RULE.DEVEX.WORKSPACE.756).";
   if (remoteOutInSpndevex(parts, command, cwd))
     return "`.spndevex` is local git: commit there by path, and never add a remote to it or push it (RULE.DEVEX.WORKSPACE.213).";
   return null;

@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/01-tenancy.md",
-        "seen": "6cf6d47f"
+        "seen": "91c4f7c6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/",
-        "seen": "e6dad8bb"
+        "seen": "8815d097"
       }
     ]
   }
@@ -24,7 +24,7 @@ The platform already gives you one organization tree every customer shape fits i
 
 Every business entity on the platform is one node in one hierarchical tree. When you model a customer, you place it on this tree — there is no separate customer table and no separate user table sitting beside it. A customer is a node, and a person acts as a **membership** in exactly one node at a time.
 
-**Three organization types are closed, and categories are data on top of them.** The type is what the core knows and decides security by. A category is a platform's own name for a kind of org, such as Account, Merchant or Shopper. Each category sits on one org type, names its parent category, and names the identity pool its people sign in to.
+**Three organization types are closed, and categories are data on top of them.** The type is what the core knows and decides security by. A category is a platform's own name for a kind of org, such as Account, Merchant or Shopper. Each category sits on one org type, names its parent category, names the identity pool its people sign in to, and names the app they sign in through.
 
 ```ts
 export enum OrgType {
@@ -45,14 +45,15 @@ Platform                   PLATFORM
 └── Shopper                CONSUMER
 ```
 
-An org category is a row, not an enum. It carries the closed type and two links, one up and one across.
+An org category is a row, not an enum. It carries the closed type and three links: the category that sells to it, the pool its people sign in to, and the app they sign in through.
 
 ```ts
 export interface OrgCategory {
   code: CDTString;                       // the category's name in data; never changes and is never reused
   orgType: OrgType;                      // the one org type the category sits on
-  parentCategoryCode: CDTString | null;  // the category whose orgs sell to this one; null only for the platform's own
-  identityPoolCode: CDTString;           // the identity pool the category's people sign in to
+  parentOrgCategoryCode: CDTString | null;  // the category whose orgs sell to this one; null only for the platform's own
+  identityPoolCode: CDTString;              // the identity pool the category's people sign in to
+  appCode: CDTString;                       // the app the category's people sign in through
 }
 ```
 
@@ -67,7 +68,7 @@ Every rule on this page reads off what a type decides, and nothing more. Everyth
 
 A consumer org never resolves a directory before sign-in. The core draws that line by org type, because a directory vouches for a membership and is read before anyone signs in. Opening the directory to consumer orgs later is a change to the core that needs no major version.
 
-**The developer picks a business archetype by choosing which categories to name and where each sits, never by building a second model.** B2C names an Account category alone, as a household. B2B names the same Account category as a company. B2B2C adds an Account Consumer category, and B2B2B adds an Account Enterprise category. A marketplace names Merchant and Shopper categories directly beneath the platform instead. Nothing forks to express any of them, and a platform that adds a second archetype later migrates nothing — it names a category the tree already had room for. Naming one is not a code branch: which customer org types an org may open beneath it is the `IAM_MANAGE_CUSTOMER_ORG_TYPES` cell on its category (see Enablement, below). When you scaffold a new customer shape, look for the category here before you propose a new table.
+**A platform picks a business archetype by choosing which categories to name and where each sits, never by building a second model.** B2C names an Account category alone, as a household. B2B names the same Account category as a company. B2B2C adds an Account Consumer category, and B2B2B adds an Account Enterprise category. A marketplace names Merchant and Shopper categories directly beneath the platform instead. Nothing forks to express any of them, and a platform that adds a second archetype later migrates nothing — it names a category the tree already had room for. Naming one is not a code branch: which customer org types an org may open beneath it is the `IAM_MANAGE_CUSTOMER_ORG_TYPES` cell on its category (see Enablement, below). When you scaffold a new customer shape, look for the category here before you propose a new table.
 
 Read an archetype label from the platform outward, never the other way — MUST. `B2B2B` and `B2B2C` are always platform → business → that business's own businesses or consumers, never read from the customer's own seat. An Account Enterprise is a downstream business of an Account, not a peer of it, and you get the tree wrong if you read the label from the customer's chair.
 
@@ -167,6 +168,7 @@ export interface ModuleEnablementDefinition {
   module: CDTString;               // the module that registered it, and the only owner of what it means
   fieldType: IAMEnablementFieldType;  // BOOLEAN, NUMBER, SELECT_MULTI or AUTOCOMPLETE_MULTI
   fieldConfig: SPDataFieldConfig;  // the field descriptor — a switch or a selection, with its options
+  limitWindow: IAMEnablementLimitWindowType | null;  // a limit's window, fixed for the code's life; null unless NUMBER
   orgTypes: OrgType[];             // the ceiling: every organization type this may ever be set for
   isActive: CDTBoolean;            // whether the definition takes part in the effective read at all
 }
@@ -179,6 +181,7 @@ export interface EffectiveEnablement {
 export interface EffectiveEnablementValue {
   code: CDTString;               // the definition's code, which is the name a gate asks for
   fieldValue: SPDataFieldValue;  // the authored value; on when a switch is true or a selection is not empty
+  limitWindow: IAMEnablementLimitWindowType | null;  // the definition's window, so a reader can tell a monthly limit; null unless NUMBER
 }
 ```
 
@@ -218,7 +221,7 @@ Two rights decide who configures sign-in and policy, and they are granted indepe
 | Is it a promise made about this organization's records? | the org that made the promise |
 | None of those | the organization's own records and values are its own |
 
-An organization type **that employs people** may bring its own directory, for its own workforce — the platform and every enterprise category, which reach the same set of acts. An organization **with orgs beneath it** — the platform, and an enterprise org whose category is another category's parent — owns the sign-in options its customers see. Holding one right never implies the other, and the developer decides which rights an organization type carries by placing it in this table — never by inferring an answer from a business's size or vertical. A parent's acts on its children are one family, whatever the child's category: `ORG_CHILD_VIEW` reads a child's record, `ORG_CHILD_MANAGE` creates or registers a child, renames it and moves its onboarding, and `ORG_CHILD_ADMIN` activates, deactivates and verifies it. An act needs two things at once: the org's `IAM_MANAGE_CUSTOMER_ORG_TYPES` enabling the child's org type, and the code, held through a role in the parent's app. On a read the enablement narrows rather than refuses. The family names no category, so a category a partner adds is run with the same three codes and no module release; an org's acts on itself stay under `ORG_CONFIG_*`. Roles, tags, custom fields and message codes are vocabulary the *surface* publishes; every organization on that surface applies them to its own records, but never defines them — one that could define would fork the surface's shape for everyone standing on it. Outside identity, ownership decides what an organization may configure and its type never does: a thing scoped to the organization is its to change, for every organization type alike, and a thing the surface shares is refused to every type alike (`RULE.PLATFORM.CORE.028` · GUIDE).
+An organization type **that employs people** may bring its own directory, for its own workforce — the platform and every enterprise category, which reach the same set of acts. An organization **with orgs beneath it** — the platform, and an enterprise org whose category is another category's parent — owns the sign-in options its customers see. Holding one right never implies the other, and which rights an organization type carries is decided by placing it in this table — never by inferring an answer from a business's size or vertical. A parent's acts on its children are one family, whatever the child's category: `ORG_CHILD_VIEW` reads a child's record, `ORG_CHILD_MANAGE` creates or registers a child, renames it and moves its onboarding, and `ORG_CHILD_ADMIN` activates, deactivates and verifies it. An act needs two things at once: the org's `IAM_MANAGE_CUSTOMER_ORG_TYPES` enabling the child's org type, and the code, held through a role in the parent's app. On a read the enablement narrows rather than refuses. The family names no category, so a category a partner adds is run with the same three codes and no module release; an org's acts on itself stay under `ORG_CONFIG_*`. Roles, tags, custom fields and message codes are vocabulary the *surface* publishes; every organization on that surface applies them to its own records, but never defines them — one that could define would fork the surface's shape for everyone standing on it. Outside identity, ownership decides what an organization may configure and its type never does: a thing scoped to the organization is its to change, for every organization type alike, and a thing the surface shares is refused to every type alike (`RULE.PLATFORM.CORE.028` · GUIDE).
 
 ## The resolution chain
 

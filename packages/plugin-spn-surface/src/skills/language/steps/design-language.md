@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
         "section": "How one is made",
-        "seen": "38d29b36"
+        "seen": "3884f8e2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
@@ -21,7 +21,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
         "section": "One source for the platform's look",
-        "seen": "7617209f"
+        "seen": "c3a8c653"
       }
     ]
   }
@@ -86,7 +86,7 @@
 - **A child names its parent alone, `extends: "base"`, and what it inherits is the vocabulary** (`RULE.SUPPORT.SURFACE.631` · MUST · skill:spn-surface/language)
 - **Specs sit under `docs/specs/`, in the folder of the domain that states them, and Surface's are `docs/specs/surface/catalogue/`, `docs/specs/surface/tokens/` and `docs/specs/surface/languages/<name>/`** (`RULE.SUPPORT.SURFACE.632` · MUST · skill:spn-surface/language)
 - **A category case's `page`, written `<CATEGORY>.<KIND>`, names the category whose person the case is drawn for** (`RULE.SUPPORT.SURFACE.633` · MUST · skill:spn-surface/language)
-- **A Surface site holds no navigation or sections records, and its pages are written in the four page kinds** (`RULE.SUPPORT.SURFACE.634` · MUST · skill:spn-surface/language)
+- **A Surface site holds no navigation or sections records, and its pages are the Surface page types** (`RULE.SUPPORT.SURFACE.634` · MUST · skill:spn-surface/language)
 - **A dataset's `assets/` holds what its pictures are made from, and `assets.json` says where each came from** (`RULE.SUPPORT.SURFACE.635` · MUST · skill:spn-surface/language)
 - **A language's samples draw the tenancy, so one dataset shows B2C, B2B, B2B2B, B2B2C and a marketplace** (`RULE.SUPPORT.SURFACE.636` · MUST · skill:spn-surface/language)
 - **A web module's pages keep the structure their owner designed, and the host app gives them its frame, menu, theme, words and records** (`RULE.SUPPORT.SURFACE.637` · MUST · skill:spn-surface/language)
@@ -155,14 +155,11 @@ Read two subsections of the construct for each section: Media size by placement 
 
 **Media size follows the placement, and each size is read from the design system's container that holds it, never guessed.** A drawing is made for its frame and never scaled from another placement.
 
-| Placement | The frame |
+| Placement | Its size |
 | --- | --- |
-| A hero | the media column beside the words |
-| Beside the words | the feature's split |
-| Under the words | the section's content width, lined up with the grid or items above it; never a side-sized drawing centred in an empty band |
-| A band of media only | the content width |
-| A container's ground | the container, edge to edge, drawn quiet |
-| An item's picture | the item's media box |
+| Beside the words | the media column |
+| Under the words | the section's content width, lined up with what is above it; never a side-sized drawing centred in an empty band |
+| A hero | the hero's media column |
 
 `spn-surface check page` refuses a drawing under the words narrower than its section's content; pass the content width with `--content <px>`, or write `contentWidth` in the spec.
 
@@ -178,4 +175,4 @@ A hero scene is the section's background, through its `mediaNode`, edge to edge,
 
 A scene is a hero's BACKDROP, one picture is SPLIT_END, and a wide picture or two panes are MEDIA_BOTTOM. 
 
-A module holds `assets/` and `entry/` only, with folders under `assets/` grouped by kind and then by page.
+A web module keeps an `assets/` folder beside `entry/`. It holds folders only, grouped by kind, such as `drawings/<page>/`; captures of the live product sit in `public/assets/images/captures/<page>/`, and only where a section is about the live product.

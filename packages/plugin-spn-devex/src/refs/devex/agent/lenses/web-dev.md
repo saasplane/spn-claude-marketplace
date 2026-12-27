@@ -10,11 +10,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/README.md",
-        "seen": "d43c1211"
+        "seen": "24b0a9db"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/02-support/02-web/README.md",
-        "seen": "a0046184"
+        "seen": "a63be22c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/README.md",
@@ -22,15 +22,15 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/06-app/01-common/01-contexts.md",
-        "seen": "d28b007e"
+        "seen": "5e47af3c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/02-interaction/01-common/01-interaction.md",
-        "seen": "c8497499"
+        "seen": "fe9908e4"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/01-core/01-common/02-accessibility.md",
-        "seen": "74c7d5c2"
+        "seen": "c012cecd"
       }
     ]
   }

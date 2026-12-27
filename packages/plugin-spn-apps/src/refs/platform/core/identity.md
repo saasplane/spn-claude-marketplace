@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/02-identity.md",
-        "seen": "5fccefc9"
+        "seen": "5ec6eda1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/02-identity/",
-        "seen": "80fac050"
+        "seen": "4e23ea26"
       }
     ]
   }
@@ -56,7 +56,7 @@ Never let a client assert its own pool or organization — MUST NOT. When you wr
 
 ## One hub, and a callback everywhere else
 
-Hand every sign-in to the identity module, and mount at most one route of your own: the callback that receives a completed sign-in — MUST. Do not build a login screen inside a business application — that is a second place a credential is handled, a second place a policy is interpreted, and a second thing to fix when either changes.
+Hand every sign-in to the identity module, and mount at most one route of your own: the callback that receives a completed sign-in — MUST. The site is bound when the flow starts and never re-accepted at completion: it derives the pool, the organization where the site names one, the branding and where to return (`RULE.PLATFORM.CORE.023` · MUST · skill:spn-apps/implement). Do not build a login screen inside a business application — that is a second place a credential is handled, a second place a policy is interpreted, and a second thing to fix when either changes.
 
 The methods behind the hub are legs of one surface:
 
@@ -85,6 +85,8 @@ export enum MFAFactorType {
 ```
 
 Never count a passkey as a second factor — MUST NOT. It is a first credential — a person signs in *with* it rather than confirming a sign-in *by* it — so counting it as a second factor would let one credential satisfy both halves of a policy that asked for two. If you are enforcing MFA, remember that a delivered one-time code also proves only a first factor: an organization requiring a second factor still asks for one after an OTP login, because proving control of a mailbox proves only what the address already claimed.
+
+A provider that asserts an address as verified proves control of it, exactly as a one-time code does; an unverified address proves nothing and never matches an existing identity (`RULE.PLATFORM.CORE.024` · MUST · skill:spn-apps/implement).
 
 A second factor is a fact about the **person**, not one membership. Enrol an authenticator once, and every organization that person belongs to sees the same factor; whether it counts toward that organization's own policy is each organization's own call.
 
@@ -119,7 +121,7 @@ Two policies are read on the "does this organization accept how they signed in" 
 
 ## A session belongs to one place
 
-Name the membership, the organization, the application, and the site on every session you mint — MUST. A session that names only a person can be carried somewhere it was never granted; naming the place is what makes "where was this used" answerable, and what makes revoking one place possible without revoking a person everywhere.
+Name the membership, the organization with its type and category, the identity pool, the application, and the site on every session you mint — MUST. A session that names only a person can be carried somewhere it was never granted; naming the place is what makes "where was this used" answerable, and what makes revoking one place possible without revoking a person everywhere.
 
 Two organizations reached from one authentication hold two separate sessions — that is correct, not wasteful. Each carries the permission codes of that membership and the offers of that organization, and each expires on its own organization's clock. Signing in to a second organization the same person belongs to is a **switch**, and a switch mints its own session rather than extending the first.
 
@@ -145,7 +147,7 @@ export enum OrgAppSiteDomainStatusType {
 
 ## The registration boundary is a stored decision
 
-Whether a surface may create an organization at all is a **stored decision** the developer makes per organization and app, from a closed vocabulary of two:
+Whether a surface may create an organization at all is a **stored decision for each organization and app**, from a closed vocabulary of two:
 
 ```ts
 export enum OrgAppSignupModeType {
@@ -189,7 +191,11 @@ A consumer application is not a second identity portal. Self-service is a corner
 | a boolean "can this org type sign up here" | `OrgAppSignupModeType`, stored per organization and app |
 | a second signup screen for "just create my profile" | self-service is a corner of the business app, never a parallel portal |
 
-## A test signs in as its own person
+## Program sign-in, and what a test reads
+
+An organization can give a program of its own a way in without a person. The program is a **service**: a principal of the organization on an identity of its own type, which holds roles as a member does and has no handle, password or second factor. Its way in is an **API key**, made with the service and shown once, with only the hash of its secret stored. The program trades the key and the site it wants for an ordinary access token, and trades again when the token lapses. Every failure of that trade is one answer, a key's expiry date is required and has a ceiling, and a replaced key may keep working for a few days beside its replacement. Which organizations are offered this is a plan setting, decided per category like the other offers.
+
+A test reads the code an action sent to a person from an extra recording that lives only where a build allows it: a module records the value beside its real send, and one audited read returns it once (`RULE.PLATFORM.CORE.078` · MUST · skill:spn-apps/implement). The read needs `IAM_CAPTURE_VIEW`, a missing, foreign or already-read record answers the same not-found, and in a live build capture does not exist — asking for it stops the boot.
 
 The first run makes the Test operator, a second person in the platform organization who holds the owner role and signs in by an address and a password from the environment, so a test signs in as that person and never as the real owner. It is made under the same guard as the owner, and the organization keeps its one owner.
 

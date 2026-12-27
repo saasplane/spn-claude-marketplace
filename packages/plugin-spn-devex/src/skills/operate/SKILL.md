@@ -9,11 +9,11 @@ description: How a running platform is observed, responded to, and maintained - 
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/07-operate.md",
-        "seen": "63d62d11"
+        "seen": "9c50b8b5"
       }
     ]
   }
@@ -58,11 +58,11 @@ An incident that changes nothing but a dashboard will happen again. Closing one 
 
 - **An incident record** in the owning node's `artifacts/` pocket — what happened, what was done, and what changed because of it. It is `KEPT`, dated, and never overwritten.
 - **A behavior row**, where the gap was a capability nobody had specified.
-- **A decision entry**, where the gap was a standard that turned out to be wrong. Treat a standard that produced this failure as the defect; patching the instance and leaving the standard is how the same incident returns under a different name.
-- **A test carrying the behavior id**, where the gap was proof. A fix with no test is a claim.
+- **A register row**, where the gap was a standard that turned out to be wrong. Treat a standard that produced this failure as the defect; patching the instance and leaving the standard is how the same incident returns under a different name.
+- **A case carrying the behavior id**, where the gap was proof. A fix with no case is a claim.
 
 ## What this stage never does
 
-- **Provision on its own initiative.** Bringing infrastructure up or down is the provision stage's, invoked deliberately.
-- **Fix code.** A defect found here becomes work that re-enters at `PLAN`; a hotfix still runs the passes, only faster.
+- **Provision on its own initiative.** Bringing infrastructure up or down belongs to deliver for an estate and bootstrap for the local stack, invoked deliberately against a named target.
+- **Fix code.** A defect found here becomes work that re-enters at ideate; an urgent fix still walks the phases, only faster.
 - **Treat a symptom twice.** The second occurrence of a known failure with no recorded cause is an escalation, not a repeat of the same manual step.

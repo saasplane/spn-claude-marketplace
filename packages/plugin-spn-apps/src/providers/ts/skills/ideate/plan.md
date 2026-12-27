@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
-        "seen": "c5f347f6"
+        "seen": "c59f46d6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/README.md",
-        "seen": "ef89dc4b"
+        "seen": "60423c47"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/README.md",
-        "seen": "d43c1211"
+        "seen": "24b0a9db"
       }
     ],
     "decisions": [],
@@ -36,16 +36,16 @@ Where no module owns it, this is a scaffolding conversation before it is a plann
 
 ## The layers a requirement lands in
 
-**A server module is five seats and a web module is three layers, and each row of a plan names the layer it lands in and the refs read for it.** The refs are named by plugin and path as the work map names them (`devex agent/work-map.md`), so the map's code rows resolve for a partner.
+**A server module is five seats and a web module is up to three layers (the thin form is `entry/ui` alone), and each row of a plan names the layer it lands in and the refs read for it.** The refs are named by plugin and path as the work map names them (`devex agent/work-map.md`), so the map's code rows resolve for a partner.
 
 | Side | Layer | Holds | Refs read |
 | --- | --- | --- | --- |
 | server | Contract | states (Commands, States, Events, constants) and the service interfaces | `apps providers/ts/02-naming.md` · `module/README.md` · `providers/ts/05-code.md` |
 | server | App | services own every guarantee, repositories own storage | `apps providers/ts/06-service.md` · `providers/ts/07-data.md` |
-| server | Entry | HTTP controllers and queue listeners: parse, delegate to a contract service, render | `apps module/README.md` · `providers/ts/09-errors.md` |
+| server | Entry | HTTP controllers, queue listeners and CLI controllers: parse, delegate to a contract service, render | `apps module/README.md` · `providers/ts/09-errors.md` |
 | server | Config and Migrations | the module's typed config, and append-only timestamped schema and seed migrations | `apps providers/ts/07-data.md` · `providers/ts/10-configuration.md` |
-| web | Contract | the states and the generated client the module's hooks call | `apps module/README.md` · `providers/ts/08-web.md` |
-| web | App | the module's local service, only where the thin form is not enough | `apps providers/ts/08-web.md` · `module/README.md` |
+| web | Contract | the module's local states, service interfaces and constants, only in the full form; the thin form's hooks call the platform's API client directly | `apps module/README.md` · `providers/ts/08-web.md` |
+| web | App | the module's client-side services, only in the full form, where it owns client-side domain logic | `apps providers/ts/08-web.md` · `module/README.md` |
 | web | Entry (`ui`) | pages, containers, components and hooks, the transport being a person | `apps providers/ts/08-web.md` · `module/README.md` |
 
 ## Where markdown may not go

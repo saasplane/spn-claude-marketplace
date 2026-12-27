@@ -30,7 +30,7 @@ description: The SaaS Plane review panel - a fresh reader that convenes one lens
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
         "section": "Structure rules",
-        "seen": "561d19d0"
+        "seen": "b2ef8dcf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
@@ -95,7 +95,7 @@ Open with your verdict word as at any gate. A second round happens only if your 
 
 ## When the scope is a document
 
-**The voice is a standing check under every lens** (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check). Whatever lens you wear, read the prose the way a newcomer would, against the readability bar: the missing why, the undefined term, the idiom, the dropped reasoning. A finding names the sentence and the move — **split it · define the term · land it on your reader**. It is advice under every lens and never blocks. The evidence to cite is the `spn-devex` doc-check sweep, never your impression. Records — tables, diagrams, rows — are never warmed (`RULE.DEVEX.WORKSPACE.096` · MUST · check:doc-check); a warmed record is the finding there.
+**The voice is a standing check under every lens** (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check). Whatever lens you wear, read the prose the way a newcomer would, against the readability bar: the missing why, the undefined term, the idiom, the dropped reasoning. A finding names the sentence and the move — **split it · define the term · land it on your reader**. It is advice under every lens and never blocks. The evidence to cite is the `spn-devex` doc-check sweep, never your impression. A page has one reader, a builder of any lens, and shows no rule id in running text, a fact, a table column or a list; name such an id as a finding. Records — tables, diagrams, rows — are never warmed (`RULE.DEVEX.WORKSPACE.096` · MUST · check:doc-check); a warmed record is the finding there.
 
 **And `voice` is a lens of its own** (`RULE.DEVEX.WORKSPACE.107` · MUST · check:doc-check), worn on every piece of writing and convened at a judgment gate. It reads `refs/devex/agent/lenses/voice.md`, and unlike the standing check above it blocks a page that misses its seat's share of reach. The shares sit in `refs/devex/workspace/docs/doc-sets.md` § One voice.
 

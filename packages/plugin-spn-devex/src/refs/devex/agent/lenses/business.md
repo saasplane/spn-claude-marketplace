@@ -10,15 +10,15 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
-        "seen": "d9563d63"
+        "seen": "381c0913"
       },
       {
         "path": "spn-foundation/docs/03-behaviors/README.md",
-        "seen": "bc38cdb1"
+        "seen": "ea5ce378"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/02-organizations.md",
-        "seen": "ad427016"
+        "seen": "ad08417f"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",

@@ -9,11 +9,11 @@ description: Ideate stage - read a product's shape back against the book before 
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/09-ships/",
-        "seen": "32ddea38"
+        "seen": "6dc703b2"
       }
     ]
   }
@@ -39,7 +39,12 @@ Read each page against the ref that states it, and report a finding only where a
 | requirements | original words beside the planned rows; acceptance stated by the product |
 | design | each new or changed screen has an approved tree |
 | goals | each is what the product aims for in a period, naming its measures by Analytics' word, which way each is better and a wrong-if; a target only where a number is held; none defines a measure |
+| offer | who pays, the plans, what each includes and costs, written once; no plan, price or claim elsewhere that the offer does not hold; nothing claims a plan is billed while Subscriptions is planned |
+| readings | each figure names its source and the date it was read, one of the four marks; a missed measure raised a question |
+| documents | each business document is drawn from the offer and the readings, dated, each figure sourced; none states a figure, name or claim they do not hold |
 | repository | the starting files are there; the pages sit in the workspace repository and no code repository holds a purpose |
+
+**A plan sweep reads every page that speaks about money or a figure, and refuses any figure that carries no mark of its source** (`RULE.SUPPORT.PRODUCT.050` · MUST · skill:spn-product/review): a price, a plan limit, a market size, a goal's number. A document that states revenue, traction, a customer name, a forecast or a legal claim the pages and readings do not hold is Blocked (`RULE.SUPPORT.PRODUCT.053` · MUST · skill:spn-product/review).
 
 Every decision is written at one page and cited elsewhere: a decision repeated on two pages is a finding (`RULE.SUPPORT.PRODUCT.003` · MUST · skill:spn-product/shape).
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "95827370"
+    "commit": "5426ae89"
   },
   "rules": [
     {
@@ -354,7 +354,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A `spn:restates` citation names a file, a section of a file, or a whole folder",
+      "sentence": "A plugin stamp's citation (`restates`, on a `spn:plugin` head) names a file, a section of a file, or a whole folder",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
       "heading": "A citation may name a folder, and sometimes it must",
       "decision": null,
@@ -391,7 +391,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/plugins.md",
-          "heading": "The spn:restates stamp"
+          "heading": "The spn:plugin head and its stamp"
         },
         {
           "plugin": "spn-devex",
@@ -840,6 +840,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "Tone"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "The reply while work runs shows what needs you, then what moved"
         }
@@ -1018,6 +1023,11 @@
       "heading": "Built right while it is made, so nothing needs a review after",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/agent.md",
+          "heading": "A declared fact is read, never inferred"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/lenses/README.md",
@@ -1203,7 +1213,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/plugins.md",
-          "heading": "The spn:restates stamp"
+          "heading": "The spn:plugin head and its stamp"
         },
         {
           "plugin": "spn-devex",
@@ -1338,7 +1348,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "The reply while work runs shows what needs you, then what moved",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "While a card is open"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.116",
@@ -1748,6 +1764,11 @@
       "heading": "The reply while work runs shows what needs you, then what moved",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "Tone"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -2786,6 +2807,16 @@
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/readings.md",
+          "heading": "A reading names its source and its date"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/document/SKILL.md",
+          "heading": "What you do"
         }
       ]
     },
@@ -2814,6 +2845,11 @@
       "heading": "The loop is the spine, and each step closes with an enough check",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/agent.md",
+          "heading": "A declared fact is read, never inferred"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -2897,7 +2933,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "An arc is ready when its changed files have been read whole once more, its pages have been walked on a static build, and the proof run has passed",
+      "sentence": "A change is ready when its changed files have been read whole once more, its pages have been walked on a static build, and the proof run has passed",
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
       "heading": "Prove properly: a review and a proof on record before ready",
       "decision": null,
@@ -3265,7 +3301,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
       "heading": "The question",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/replies/question.md",
+          "heading": "Reply: the question"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.230",
@@ -3334,6 +3376,178 @@
       "restated": []
     },
     {
+      "id": "RULE.DEVEX.AGENT.236",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "A decided thing is quoted from its record, never invented",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+      "heading": "A declared fact is read, never inferred",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.237",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "A reply never says something was written before it was written, and a few standing habits keep a reply honest",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+      "heading": "A declared fact is read, never inferred",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/agent.md",
+          "heading": "A declared fact is read, never inferred"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.238",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "A desk review opens when the agent shows a named surface, or when you comment on one that is running, and it reads each comment by its nature",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+      "heading": "A desk review",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/agent.md",
+          "heading": "A declared fact is read, never inferred"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.239",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "A page is never called ready until the agent has looked at it against its template",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Prove properly: a review and a proof on record before ready",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/agent.md",
+          "heading": "A declared fact is read, never inferred"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.240",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "After every batch of work a review pass runs, in the same eight parts, and what each part reads depends on the kind of work",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Prove properly: a review and a proof on record before ready",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/agent.md",
+          "heading": "A declared fact is read, never inferred"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.241",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each gate stays, and each attaches to the moment a record moves",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "The gates attach to a workstream's records",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.242",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "A part moves from READY to DECIDED only with its lenses' findings recorded",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "The gates attach to a workstream's records",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.243",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each direction, answer or correction becomes a decision in the same reply, and the stop hook checks it",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+      "heading": "In a workstream of the new shape, every direction is recorded as a decision",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
       "id": "RULE.DEVEX.FUNCTION.007",
       "level": "MUST",
       "params": {
@@ -3349,6 +3563,11 @@
           "plugin": "spn-apps",
           "path": "skills/new/SKILL.md",
           "heading": "Target: repo"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/ideate.md",
+          "heading": "Designing runs in a fixed order"
         },
         {
           "plugin": "spn-devex",
@@ -3464,7 +3683,13 @@
       "chapter": "02-constructs/01-devex/01-lifecycle/03-build.md",
       "heading": "Layer limits — what each layer may do",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/build.md",
+          "heading": "What each layer may do, and never do"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.060",
@@ -3710,6 +3935,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "The delivery path"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/deliver/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -3775,6 +4005,11 @@
       "heading": "Two levels of wiring",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "The standards travel too"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/deliver/SKILL.md",
@@ -3935,6 +4170,11 @@
       "heading": "Where each gate runs",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/build.md",
+          "heading": "What each layer may do, and never do"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -4518,7 +4758,7 @@
       "class": "stated in a skill",
       "sentence": "A new platform's first workstream, the organization, is written from bootstrap's layout data after a few questions in chat — the path, the workspace's name, who the platform is for and the product in one sentence — and the next one or two, one product's shape and its first build, are written from the same data when the partner takes them; the partner plans the rest",
       "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
-      "heading": "The foundation workstream",
+      "heading": "The first workstream",
       "decision": null,
       "restated": [
         {
@@ -4547,7 +4787,7 @@
       "class": "stated in a skill",
       "sentence": "Each web app's surface categories are named, `MARKETING`, `RESOURCES`, `MARKETPLACE`, `DASHBOARD` or `PORTAL`, and never only `SITE` or `APP`",
       "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
-      "heading": "The foundation workstream",
+      "heading": "The first workstream",
       "decision": null,
       "restated": [
         {
@@ -4641,7 +4881,13 @@
       "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
       "heading": "The product's whole shape — what this phase decides for a product",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/ideate.md",
+          "heading": "The product's whole shape"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.115",
@@ -4667,6 +4913,11 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/function/ideate.md",
+          "heading": "The challenge round"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -4684,6 +4935,11 @@
       "heading": "The challenge round",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/ideate.md",
+          "heading": "The challenge round"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
@@ -4708,6 +4964,11 @@
       "heading": "The challenge round",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/ideate.md",
+          "heading": "The challenge round"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
@@ -4922,9 +5183,9 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "Before a build arc opens on a new shape, the agent draws the model whole, its constructs, its boundaries, its domains, what each owns and how they compose, and walks every reader through it on paper.",
+      "sentence": "Before a change opens on a new shape, the agent draws the model whole, its constructs, its boundaries, its domains, what each owns and how they compose, and walks every reader through it on paper.",
       "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
-      "heading": "A new shape is drawn whole before a build arc opens",
+      "heading": "A new shape is drawn whole before a change opens",
       "decision": null,
       "restated": [
         {
@@ -4941,6 +5202,35 @@
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.129",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A name or a field that is renamed or removed is removed in the same change, with no `@deprecated` alias and no alias kept for a major version",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/03-build.md",
+      "heading": "A renamed or removed thing is removed",
+      "decision": "DEC.DEVEX.FUNCTION.129",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/build.md",
+          "heading": "The rules that carry the weight"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "2 · Edit — a person writes choices, and nothing else"
         }
       ]
     },
@@ -6403,7 +6693,7 @@
       "class": "guidance",
       "sentence": null,
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "The five seats",
+      "heading": "The four seats",
       "decision": null,
       "restated": []
     },
@@ -6509,7 +6799,7 @@
       "class": "guidance",
       "sentence": null,
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "The five seats",
+      "heading": "The four seats",
       "decision": null,
       "restated": []
     },
@@ -6635,7 +6925,7 @@
       "class": "guidance",
       "sentence": "You never meet an absent seat",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "The five seats",
+      "heading": "The four seats",
       "decision": null,
       "restated": [
         {
@@ -6700,17 +6990,6 @@
           "heading": "The templates sit beside the chapters, in templates/"
         }
       ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.089",
-      "level": "GUIDE",
-      "params": {},
-      "class": "guidance",
-      "sentence": null,
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "A capability is realized by halves, and each half maps its own terms",
-      "decision": null,
-      "restated": []
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.090",
@@ -7421,7 +7700,7 @@
       "class": "guidance",
       "sentence": null,
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "A capability is realized by halves, and each half maps its own terms",
+      "heading": "Only the server half stores, and its schema sits beside its migrations",
       "decision": null,
       "restated": []
     },
@@ -7518,23 +7797,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
           "heading": "What each seat holds"
-        }
-      ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.134",
-      "level": "GUIDE",
-      "params": {},
-      "class": "guidance",
-      "sentence": null,
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "A capability is realized by halves, and each half maps its own terms",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The capabilities seat hangs by domain, then package, then construct"
         }
       ]
     },
@@ -8525,11 +8787,6 @@
         },
         {
           "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/decision-cards.md",
-          "heading": "While a card is open"
-        },
-        {
-          "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "A card is only for what the rules leave open"
         },
@@ -8788,8 +9045,18 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/blocks.md",
+          "heading": "The masthead comes first, and it is three levels"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
           "heading": "Every page opens on a masthead of three levels"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/writing-a-page.md",
+          "heading": "The six steps"
         },
         {
           "plugin": "spn-devex",
@@ -9076,7 +9343,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "A guide page is a guide shown as a page of steps, and it is produced from the guide's markdown",
+      "sentence": "A guide is a record of the guides dataset, its body is Markdown, and the guides site draws it as a page of steps",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The guide page — stages, and steps that number themselves",
       "decision": null,
@@ -9095,9 +9362,9 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "Every repository's artifacts open from two index pages, `docs/artifacts/public/index.html` and `docs/artifacts/private/index.html`",
+      "sentence": "A repository's pages open from its site's menu and its home page, and no index file is written",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The index of artifacts — one page that opens every other",
+      "heading": "The index of a repository's pages — its site's menu and home",
       "decision": null,
       "restated": [
         {
@@ -9582,11 +9849,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/agent.md",
           "heading": "Every prompt is read before anything moves"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/decision-cards.md",
-          "heading": "A card is only for what the rules leave open"
         },
         {
           "plugin": "spn-devex",
@@ -12541,6 +12803,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -12560,6 +12827,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -12576,7 +12848,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A card is only for what the rules leave open",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "While a card is open"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.386",
@@ -13437,6 +13715,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "The card"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -13617,6 +13900,11 @@
       "heading": "SKELETON — a mock of a layout",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/figures.md",
+          "heading": "skeleton — a mock of a layout, and nothing about how it looks"
+        },
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/standards-patterns.md",
@@ -14125,13 +14413,18 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "A card is only for what the rules leave open"
         }
       ],
       "line": {
-        "text": "Before you recommend an option, say whether the subject is core or periphery, and for core recommend the option that leaves it right.",
-        "ref": "refs/devex/workspace/workstream.md",
+        "text": "Before recommending an option, say whether the subject is core or periphery.",
+        "ref": "refs/devex/workspace/docs/decision-cards.md",
         "heading": "A card is only for what the rules leave open"
       }
     },
@@ -14555,13 +14848,18 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "A card is only for what the rules leave open"
         }
       ],
       "line": {
         "text": "An answered card binds every later workstream.",
-        "ref": "refs/devex/workspace/workstream.md",
+        "ref": "refs/devex/workspace/docs/decision-cards.md",
         "heading": "A card is only for what the rules leave open"
       }
     },
@@ -14896,7 +15194,7 @@
       "id": "RULE.DEVEX.WORKSPACE.512",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A page's or a unit's look is decided on the arc's preview before the go, and the Figma library is drawn from the book beside the code passes, never from the built code after them",
@@ -14911,7 +15209,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -15276,7 +15574,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A surface preview is one file, the surface page template in `templates/surface/`, used for a surface page review of a site's or an app's pages, and only once the app's design language exists",
+      "sentence": "A surface preview is a Markdown page written from the surface template of its kind, used for a review of a site's or an app's pages, and only once the app's design language exists",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The surface preview",
       "decision": null,
@@ -15285,88 +15583,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
           "heading": "The templates sit beside the chapters, in templates/"
-        }
-      ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.535",
-      "level": "MUST",
-      "params": {
-        "skill": "spn-devex/ideate"
-      },
-      "class": "stated in a skill",
-      "sentence": "The page holds a bar, the frame and the page's markup, and nothing else",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The surface preview",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The templates sit beside the chapters, in templates/"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/ideate/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/review/steps/page-preview.md",
-          "heading": "Traps"
-        }
-      ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.536",
-      "level": "MUST",
-      "params": {
-        "skill": "spn-devex/ideate"
-      },
-      "class": "stated in a skill",
-      "sentence": "The page names the design system and the app's stylesheet in two metas, and the shared script builds the frame's document",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The surface preview",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The templates sit beside the chapters, in templates/"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/ideate/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/review/steps/page-preview.md",
-          "heading": "Traps"
-        }
-      ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.537",
-      "level": "MUST",
-      "params": {
-        "skill": "spn-devex/ideate"
-      },
-      "class": "stated in a skill",
-      "sentence": "The frame's document, the metas, the template names and the notes list change only with a new stylesheet version",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The surface preview",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The templates sit beside the chapters, in templates/"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/ideate/SKILL.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -15522,9 +15738,9 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A decision you give lives on the arc it moves, written in the reply that agrees it",
+      "sentence": "Every direction becomes a decision, and a landed change is never reopened",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "An instruction is recorded before it is executed",
+      "heading": "Two shapes: one reason with its changes, and the arcs before it",
       "decision": "DEC.DEVEX.WORKSPACE.544",
       "restated": [
         {
@@ -15681,9 +15897,9 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A page whose sidebar lists other pages is the index page, built from `templates/docs/pages/index-template.html`, and it never has a sidebar of its own",
+      "sentence": null,
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The index of artifacts — one page that opens every other",
+      "heading": "The index of a repository's pages — its site's menu and home",
       "decision": "DEC.DEVEX.WORKSPACE.550",
       "restated": [
         {
@@ -15695,11 +15911,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "Anything the developer has not reviewed: preview, confirm, record, then code"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/ideate/SKILL.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -15766,7 +15977,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "Every HTML page in a repository's `docs/artifacts/` or an arc's `notes/` starts from one of the docs templates",
+      "sentence": "Every page starts from the Markdown template of its kind",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The templates — the pages, and the two seat files behind them",
       "decision": null,
@@ -15775,6 +15986,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
           "heading": "The artifacts pocket — concept, overview, construct page"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/writing-a-page.md",
+          "heading": "Writing a page — the runbook"
         }
       ]
     },
@@ -16316,7 +16532,7 @@
       "class": "stated in a skill",
       "sentence": "A construct declares the contract it names, as code copied from the contract",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "The five seats",
+      "heading": "The four seats",
       "decision": null,
       "restated": [
         {
@@ -16338,9 +16554,9 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "A repository's world is one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA or CLAUDE_MARKETPLACE, and a workspace repository's config holds its organization alone",
+      "sentence": "A repository's world is one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA, CLAUDE_MARKETPLACE or GENERAL, and a workspace repository's config holds its organization alone",
       "chapter": "04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
-      "heading": "There are six worlds, and no catch-all",
+      "heading": "There are seven worlds, and absence is not one",
       "decision": null,
       "restated": [
         {
@@ -16424,17 +16640,17 @@
       "id": "RULE.DEVEX.WORKSPACE.589",
       "level": "MUST",
       "params": {
-        "skill": "spn-devex/build"
+        "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A workstream is one goal with its done-when and one owner, and what ships together is `go.json`",
+      "sentence": "A workstream is one reason, and every change it needs",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Two places: what is shared in git, and what stays on this machine",
+      "heading": "Two shapes: one reason with its changes, and the arcs before it",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-devex",
-          "path": "skills/build/SKILL.md",
+          "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -16990,6 +17206,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/figures.md",
+          "heading": "Which figure, for what you need to show"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -17199,7 +17420,18 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "A code fence holds its code, and a view reads only that",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "A page: the record and the body"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/blocks.md",
+          "heading": "A code fence holds its code, and a view reads only that"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.639",
@@ -17452,9 +17684,9 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A SURFACE site is an authored site, and its pages are written and kept true by the agent, never built by a generator",
+      "sentence": "A SURFACE site shows one design language, then the apps and modules its owner lists, drawn live on sample data, and its unit and screen pages are generated from the code and never written",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface site — an authored site per repository",
+      "heading": "The Surface site — one site for each design language",
       "decision": "DEC.DEVEX.WORKSPACE.652",
       "restated": [
         {
@@ -17481,9 +17713,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The sidebar is three captions in a fixed order, and each is the rule that makes it",
+      "sentence": "The sidebar groups pages by their path under fixed layer captions, owner first, in the order of the settings' lists",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface site — an authored site per repository",
+      "heading": "The Surface site — one site for each design language",
       "decision": "DEC.DEVEX.WORKSPACE.653",
       "restated": [
         {
@@ -17658,9 +17890,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A screen is drawn, never described",
+      "sentence": "A screen runs live, and a screen not built yet says so",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface site — an authored site per repository",
+      "heading": "The Surface site — one site for each design language",
       "decision": null,
       "restated": [
         {
@@ -17679,7 +17911,7 @@
       "class": "stated in a skill",
       "sentence": "A record unit in a screen is picked by lookup, and a unit's own page names the unit",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface site — an authored site per repository",
+      "heading": "The Surface site — one site for each design language",
       "decision": null,
       "restated": [
         {
@@ -18006,9 +18238,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "Owners stand in dependency order, and items in the owner's own order",
+      "sentence": "The order of the sidebar is the settings' own",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface site — an authored site per repository",
+      "heading": "The Surface site — one site for each design language",
       "decision": null,
       "restated": [
         {
@@ -18025,9 +18257,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A page of a unit or a screen draws it by name and lists no screen that uses it",
+      "sentence": "A unit's or a screen's page is generated, compact and drawn by name",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface site — an authored site per repository",
+      "heading": "The Surface site — one site for each design language",
       "decision": null,
       "restated": [
         {
@@ -18205,9 +18437,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A Surface site has one folder layout, and a folder exists only where it holds something",
+      "sentence": "A Surface site is a dataset of the site contract, and its settings name the language, the apps and the modules",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface site — an authored site per repository",
+      "heading": "The Surface site — one site for each design language",
       "decision": null,
       "restated": [
         {
@@ -18229,9 +18461,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A Surface page is of one of four kinds, HOME, LANGUAGE, TOPIC or CUSTOM, named without a prefix as the guides' are",
+      "sentence": "A Surface site has five kinds of page, and the sidebar groups them by path under fixed captions",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface site — an authored site per repository",
+      "heading": "The Surface site — one site for each design language",
       "decision": null,
       "restated": [
         {
@@ -18258,9 +18490,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The agent follows six rules, and no repository states them again",
+      "sentence": "The agent writes only the words and runs the check",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "The Surface site — an authored site per repository",
+      "heading": "The Surface site — one site for each design language",
       "decision": null,
       "restated": [
         {
@@ -19361,7 +19593,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "A dataset in a page",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/blocks.md",
+          "heading": "A dataset in a page"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.734",
@@ -19394,7 +19632,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A page only places units, and every section it draws is a container of the Artifact pack named for its layer and what it draws",
+      "sentence": "A page only places units, and every section it draws is a container of the Artifacts package named for its layer and what it draws",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "A page places units, and each section is a container",
       "decision": "DEC.DEVEX.WORKSPACE.735",
@@ -19421,8 +19659,13 @@
       "sentence": "Purpose is written at three levels, and a level exists only when it says something its parent does not",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "heading": "The levels",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.736",
       "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/purpose.md",
+          "heading": "The levels, and the template each takes"
+        },
         {
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
@@ -19485,6 +19728,11 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/purpose.md",
+          "heading": "The levels, and the template each takes"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -19499,7 +19747,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "heading": "The rules",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/purpose.md",
+          "heading": "The levels, and the template each takes"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.742",
@@ -19517,6 +19771,11 @@
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/purpose.md",
+          "heading": "The levels, and the template each takes"
         }
       ]
     },
@@ -19532,6 +19791,11 @@
       "heading": "The rules",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/purpose.md",
+          "heading": "The levels, and the template each takes"
+        },
         {
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
@@ -19570,7 +19834,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
       "heading": "The rules",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/purpose.md",
+          "heading": "The levels, and the template each takes"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.747",
@@ -19650,9 +19920,9 @@
       "id": "RULE.DEVEX.WORKSPACE.753",
       "level": "MUST",
       "params": {
-        "short": true
+        "skill": "spn-devex/execute"
       },
-      "class": "stated",
+      "class": "stated in a skill",
       "sentence": "A long check runs on a static build, and hot reload serves only the change being made",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A page is proved by its values, in the arc's final row",
@@ -19660,15 +19930,369 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/agent/agent.md",
+          "heading": "A declared fact is read, never inferred"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "A workstream works on one branch per repository"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
         }
-      ],
-      "line": {
-        "text": "A long check runs on a static build, and hot reload serves only the change being made.",
-        "ref": "refs/devex/workspace/workstream.md",
-        "heading": "A workstream works on one branch per repository"
-      }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.755",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "A repository's pass has four parts, and none counts as done while another is open",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "Documents first, and the order they are written in",
+      "decision": "DEC.DEVEX.WORKSPACE.755",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.756",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every commit and pull request carries the session's signature, and a commit is made by path",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "Commits, pull requests and helpers follow one set of rules",
+      "decision": "DEC.DEVEX.WORKSPACE.756",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.757",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "Some files are never committed, and a few habits keep a commit whole",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "Commits, pull requests and helpers follow one set of rules",
+      "decision": "DEC.DEVEX.WORKSPACE.757",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.758",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "A helper does the work it is given, and nothing around it",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "Commits, pull requests and helpers follow one set of rules",
+      "decision": "DEC.DEVEX.WORKSPACE.758",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.759",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A pull request lands only after every pull request it depends on has landed",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "Commits, pull requests and helpers follow one set of rules",
+      "decision": "DEC.DEVEX.WORKSPACE.759",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.760",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "The agent stops only the programs it started, and leaves the rest running",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "An order is one delegated execution, and every order follows the same rules",
+      "decision": "DEC.DEVEX.WORKSPACE.760",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/test.md",
+          "heading": "Reading a result honestly"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.761",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "The agent does not run again what already passed on the same code",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "An order is one delegated execution, and every order follows the same rules",
+      "decision": "DEC.DEVEX.WORKSPACE.761",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/test.md",
+          "heading": "Reading a result honestly"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.762",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "An approved proposal becomes detailed patches at once, execution runs in batches, and status is read from the rows",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "An instruction is recorded before it is executed",
+      "decision": "DEC.DEVEX.WORKSPACE.762",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/agent.md",
+          "heading": "A declared fact is read, never inferred"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.763",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A fact is written once and every other place reads it; each folder has one writer, a person, the agent or one named command, never two",
+      "chapter": "02-constructs/01-devex/05-workspace/04-docs.md",
+      "heading": "One writer for each folder",
+      "decision": "DEC.DEVEX.WORKSPACE.763",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.764",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "The viewer owns the layout of every page kind, and Markdown holds only a topic page's content blocks",
+      "chapter": "02-constructs/01-devex/05-workspace/04-docs.md",
+      "heading": "One writer for each folder",
+      "decision": "DEC.DEVEX.WORKSPACE.764",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.765",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A page's updated date is the last commit's date, a shallow clone refuses the build and names the fetch, and a cover is `assets/covers/<slug>`",
+      "chapter": "02-constructs/01-devex/05-workspace/04-docs.md",
+      "heading": "One writer for each folder",
+      "decision": "DEC.DEVEX.WORKSPACE.765",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.766",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Alpha removes: nothing is frozen or deprecated, and a name that goes is removed everywhere",
+      "chapter": "02-constructs/01-devex/05-workspace/04-docs.md",
+      "heading": "One writer for each folder",
+      "decision": "DEC.DEVEX.WORKSPACE.766",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.767",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A rail label drops the leading words that repeat its domain's or its group's own name, by this rule and no hand-kept list, and the page's title keeps its full name",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The overview set is fixed, and a name says its source",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.768",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "DevEx reads Artifact, and Artifact never reads DevEx",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "A site's content inside an app",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.769",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each dashboard type has its own sections, and a section that is neither Goals, Work nor evidence has no place on it",
+      "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
+      "heading": "The Work on a dashboard and a goal",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.770",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A product's site is live only, and a new idea is designed where it is made",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The Surface site — one site for each design language",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.771",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "The home draws a door for each caption and each page",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The Surface site — one site for each design language",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.772",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "Surface is only box layout and styling, and the nodes placed inside decide how they render",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The Surface site — one site for each design language",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
@@ -19927,7 +20551,13 @@
       "chapter": "02-constructs/03-platform/01-core/02-identity.md",
       "heading": "Hub — one hub and callbacks",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/platform/core/identity.md",
+          "heading": "One hub, and a callback everywhere else"
+        }
+      ]
     },
     {
       "id": "RULE.PLATFORM.CORE.024",
@@ -19940,7 +20570,13 @@
       "chapter": "02-constructs/03-platform/01-core/02-identity.md",
       "heading": "Hub — one hub and callbacks",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/platform/core/identity.md",
+          "heading": "One hub, and a callback everywhere else"
+        }
+      ]
     },
     {
       "id": "RULE.PLATFORM.CORE.025",
@@ -20046,6 +20682,11 @@
       "heading": "Service namespaces",
       "decision": "DEC.PLATFORM.CORE.030",
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/platform/core/surfaces.md",
+          "heading": "Three namespaces, divided by who owns a service"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -20997,6 +21638,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/platform/core/identity.md",
+          "heading": "Program sign-in, and what a test reads"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -21091,6 +21737,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/lenses/trust.md",
           "heading": "Behaviour"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/trust.md",
+          "heading": "Produces to"
         }
       ]
     },
@@ -21743,11 +22394,6 @@
       "heading": "One registry holds every record type, with an owner marker",
       "decision": "DEC.PLATFORM.MODULES.034",
       "restated": [
-        {
-          "plugin": "spn-apps",
-          "path": "refs/platform/modules/README.md",
-          "heading": "The seven that ship"
-        },
         {
           "plugin": "spn-apps",
           "path": "refs/platform/modules/reference-data.md",
@@ -22494,6 +23140,11 @@
           "plugin": "spn-apps",
           "path": "skills/review/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/analytics/measures.md",
+          "heading": "What reaches the workspace, and the naming split"
         }
       ]
     },
@@ -24280,7 +24931,13 @@
       "chapter": "04-capabilities/02-support/04-apps/10-providers/ts/08-web.md",
       "heading": "Served on its own name",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/ui.md",
+          "heading": "The app frame, routes and overlays"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.112",
@@ -24610,7 +25267,13 @@
       "chapter": "04-capabilities/02-support/04-apps/07-comments/README.md",
       "heading": "A file you edit leaves with its comments in standard",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "Every file you touch is brought fully up to date"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.132",
@@ -24773,7 +25436,7 @@
       "id": "RULE.SUPPORT.APPS.140",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A component, a property and a variable each carry the name the book gives the block, the prop and the token",
@@ -24783,7 +25446,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -24792,7 +25455,7 @@
       "id": "RULE.SUPPORT.APPS.141",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A Figma library draws the look of each named block and token",
@@ -24802,7 +25465,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -24811,7 +25474,7 @@
       "id": "RULE.SUPPORT.APPS.142",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "Each shared state has one picture, on every block and on every platform",
@@ -24826,7 +25489,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -25083,7 +25746,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/05-names/01-common/01-names.md",
       "heading": "A hook names its context",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-names.md",
+          "heading": "A hook names its context — ✅"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.155",
@@ -25113,13 +25782,19 @@
       "chapter": "04-capabilities/02-support/03-surface/02-architecture/06-app/01-common/01-contexts.md",
       "heading": "A service call goes through one gate",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-app.md",
+          "heading": "The contexts and the seams — ✅"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.157",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "Selected has one picture for each kind of entry",
@@ -25129,7 +25804,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -25201,11 +25876,6 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "refs/support/surface/architecture-app.md",
-          "heading": "The theme — 🔮"
-        },
-        {
-          "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-layouts.md",
           "heading": "The three parts — 🔮"
         }
@@ -25258,7 +25928,7 @@
       "id": "RULE.SUPPORT.APPS.164",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "An overlay is drawn as its surface alone, placed over a `DSBackdrop`, and its extent is the size of the instance",
@@ -25268,7 +25938,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -26723,6 +27393,11 @@
         },
         {
           "plugin": "spn-apps",
+          "path": "refs/support/apps/providers/README.md",
+          "heading": "What a stack may never do"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "refs/support/apps/providers/ts/02-naming.md",
           "heading": "Personal name forms"
         },
@@ -26745,6 +27420,11 @@
       "heading": "Code never branches on an environment's name",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/providers/README.md",
+          "heading": "What a stack may never do"
+        },
         {
           "plugin": "spn-apps",
           "path": "refs/support/apps/providers/ts/10-configuration.md",
@@ -27125,7 +27805,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/contract.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -27278,7 +27958,7 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
+          "path": "providers/ts/skills/implement/steps/contract.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -28510,13 +29190,13 @@
       "restated": [
         {
           "plugin": "spn-apps",
-          "path": "refs/support/apps/app.md",
-          "heading": "Schema ownership is part of what an app decides"
+          "path": "providers/ts/skills/implement/steps/contract.md",
+          "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-apps",
-          "path": "skills/implement/SKILL.md",
-          "heading": "The rules this step holds"
+          "path": "refs/support/apps/app.md",
+          "heading": "Schema ownership is part of what an app decides"
         }
       ]
     },
@@ -29013,6 +29693,11 @@
           "plugin": "spn-apps",
           "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
         }
       ]
     },
@@ -29032,6 +29717,11 @@
           "plugin": "spn-apps",
           "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
         }
       ]
     },
@@ -29160,6 +29850,11 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/test/SKILL.md",
           "heading": "The one command, the three places and whose verdict counts"
         }
@@ -29181,6 +29876,11 @@
           "plugin": "spn-apps",
           "path": "providers/ts/skills/implement/steps/test.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
         }
       ]
     },
@@ -29222,6 +29922,11 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/test/SKILL.md",
           "heading": "The one command, the three places and whose verdict counts"
         }
@@ -29248,6 +29953,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/apps/tests.md",
           "heading": "The selective loop: what runs while work is under way"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
         },
         {
           "plugin": "spn-devex",
@@ -29592,7 +30302,7 @@
       "sentence": "A known dataset has one folder of record States, one file for each record type, and the known datasets are ten: organization, workspace, insights, workstreams, site, help, guide, changelog, blog and custom.",
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
       "heading": "A known dataset has one folder, and one file for each record type",
-      "decision": null,
+      "decision": "DEC.SUPPORT.APPS.353",
       "restated": [
         {
           "plugin": "spn-apps",
@@ -29603,6 +30313,100 @@
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.354",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A PER_RECORD or LOG record type holds a sorted `files.jsonl`, an ARRAY type holds none, the check rebuilds it and refuses a missing, wrong or unsorted list, and `.gitattributes` merges it by union.",
+      "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
+      "heading": "A folder of records is read by its list of files",
+      "decision": "DEC.SUPPORT.APPS.354",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.355",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A dataset's labels, option names and record type names use the words an end user would use, never modelling words.",
+      "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
+      "heading": "A dataset speaks in an end user's words",
+      "decision": "DEC.SUPPORT.APPS.355",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.356",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A dataset is sized by the scenarios its journeys play, in a fixed base layer for tests and named scenario layers for the demo.",
+      "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
+      "heading": "A dataset is sized by the scenarios it plays",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Scenarios: a dataset is sized by the stories it plays"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "Data and isolation"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "A partner's own lists, and the data a screen shows"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.357",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "`gen` reports and never gates a state with no record, a dangling reference, a record nothing reads and a scenario layer with no named story.",
+      "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
+      "heading": "A dataset is sized by the scenarios it plays",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Scenarios: a dataset is sized by the stories it plays"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "Data and isolation"
         }
       ]
     },
@@ -33424,6 +34228,11 @@
         },
         {
           "plugin": "spn-infra",
+          "path": "refs/support/infra/resources.md",
+          "heading": "Locally, a workspace answers over HTTP from one host"
+        },
+        {
+          "plugin": "spn-infra",
           "path": "skills/run/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -34255,6 +35064,11 @@
         {
           "plugin": "spn-product",
           "path": "skills/brief/SKILL.md",
+          "heading": "What you do"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -34285,7 +35099,7 @@
         "skill": "spn-product/shape"
       },
       "class": "stated in a skill",
-      "sentence": "The workspace repository keeps one list of people, in `01-purpose/03-people.md`, and a code repository names only people from that list.",
+      "sentence": "The workspace repository keeps one list of people, in `01-purpose/03-who.md`, and a code repository names only people from that list.",
       "chapter": "04-capabilities/02-support/01-product/03-people/01-people.md",
       "heading": "The people are one list for the organization",
       "decision": null,
@@ -34421,6 +35235,11 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/people.md",
+          "heading": "The two trees"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -34440,6 +35259,11 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/people.md",
+          "heading": "The two trees"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -34457,6 +35281,11 @@
       "heading": "No measure is split by person",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/people.md",
+          "heading": "The two trees"
+        },
         {
           "plugin": "spn-product",
           "path": "skills/review/SKILL.md",
@@ -34480,6 +35309,11 @@
           "plugin": "spn-devex",
           "path": "skills/check/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/people.md",
+          "heading": "Codes and time"
         }
       ]
     },
@@ -34642,6 +35476,16 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "The blueprint, from day one"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
+          "heading": "What the parts must hold"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The order, one page at a time"
         },
@@ -34666,6 +35510,11 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "The blueprint, from day one"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The order, one page at a time"
         },
@@ -34688,6 +35537,11 @@
       "heading": "The blueprint",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "The blueprint, from day one"
+        },
         {
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
@@ -34716,6 +35570,16 @@
           "plugin": "spn-product",
           "path": "refs/support/product/README.md",
           "heading": "The offer, the readings and the documents"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/offer.md",
+          "heading": "SaaS Plane decides and records, and never operates"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/document/SKILL.md",
+          "heading": "Never"
         },
         {
           "plugin": "spn-product",
@@ -34748,6 +35612,11 @@
         },
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/offer.md",
+          "heading": "The offer is written once, as the commercial spine"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The order, one page at a time"
         },
@@ -34774,6 +35643,16 @@
           "plugin": "spn-product",
           "path": "refs/support/product/README.md",
           "heading": "The offer, the readings and the documents"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/readings.md",
+          "heading": "A reading names its source and its date"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/review/SKILL.md",
+          "heading": "What you read, page by page"
         },
         {
           "plugin": "spn-product",
@@ -34806,6 +35685,11 @@
         },
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/readings.md",
+          "heading": "What runs returns to the decided ground"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The order, one page at a time"
         },
@@ -34835,6 +35719,16 @@
         },
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/documents.md",
+          "heading": "Rendered, never written apart"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/document/SKILL.md",
+          "heading": "document — draw the business from what is decided, never write it apart"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The order, one page at a time"
         },
@@ -34861,6 +35755,21 @@
           "plugin": "spn-product",
           "path": "refs/support/product/README.md",
           "heading": "The offer, the readings and the documents"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/documents.md",
+          "heading": "Never invented"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/document/SKILL.md",
+          "heading": "Never"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/review/SKILL.md",
+          "heading": "What you read, page by page"
         },
         {
           "plugin": "spn-product",
@@ -34960,6 +35869,11 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/analytics/measures.md",
+          "heading": "What reaches the workspace, and the naming split"
+        },
+        {
+          "plugin": "spn-product",
           "path": "refs/support/product/goals.md",
           "heading": "The scorecard and the goals"
         },
@@ -35038,7 +35952,7 @@
       "id": "RULE.SUPPORT.SURFACE.006",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -35064,7 +35978,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/05-names/01-common/01-names.md",
       "heading": "The three shared names",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-names.md",
+          "heading": "The three shared names — ✅"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.008",
@@ -35101,7 +36021,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/05-names/01-common/01-names.md",
       "heading": "CUSTOM is the one way a page sets a colour of its own",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-names.md",
+          "heading": "The three shared names — ✅"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.010",
@@ -35301,6 +36227,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-showcase.md",
+          "heading": "The opening of a main page — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -35348,7 +36279,7 @@
       "id": "RULE.SUPPORT.SURFACE.023",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -35361,7 +36292,7 @@
       "id": "RULE.SUPPORT.SURFACE.024",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A reading only reads",
@@ -35371,7 +36302,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -35380,7 +36311,7 @@
       "id": "RULE.SUPPORT.SURFACE.025",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A change of the surface is stated in the construct first, drawn in the library second, and built in the web or a native stack third",
@@ -35390,7 +36321,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -35399,7 +36330,7 @@
       "id": "RULE.SUPPORT.SURFACE.026",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The library draws every state and every case a unit's column names",
@@ -35409,7 +36340,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -35418,7 +36349,7 @@
       "id": "RULE.SUPPORT.SURFACE.027",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The agent changes the library through the Figma connector, and in no other way",
@@ -35428,12 +36359,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
-          "heading": "library — the design system's Figma files, changed through the connector"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -35442,7 +36368,7 @@
       "id": "RULE.SUPPORT.SURFACE.028",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "SaaS Plane's design library is managed by its builder, and a partner is given the published library, as a copy from the Community page of each Support release, and does not change it",
@@ -35452,7 +36378,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -35461,7 +36387,7 @@
       "id": "RULE.SUPPORT.SURFACE.029",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -35474,7 +36400,7 @@
       "id": "RULE.SUPPORT.SURFACE.030",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -35493,7 +36419,7 @@
       "id": "RULE.SUPPORT.SURFACE.031",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -35512,7 +36438,7 @@
       "id": "RULE.SUPPORT.SURFACE.032",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A page holds one section for each unit of its group, and nothing else at its top level",
@@ -35522,13 +36448,8 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/change-library.md",
-          "heading": "What the library draws, and what it does not"
         }
       ]
     },
@@ -35536,7 +36457,7 @@
       "id": "RULE.SUPPORT.SURFACE.033",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The Core file's pages, after its cover, are the showcase's Core entries that show tokens: Colour, Type, Scale, Icons and States",
@@ -35546,7 +36467,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -35598,7 +36519,7 @@
       "id": "RULE.SUPPORT.SURFACE.036",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -35617,7 +36538,7 @@
       "id": "RULE.SUPPORT.SURFACE.037",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -35630,7 +36551,7 @@
       "id": "RULE.SUPPORT.SURFACE.038",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -35675,7 +36596,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/05-names/01-common/01-names.md",
       "heading": "A prop that takes a vocabulary is stated with its values",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-names.md",
+          "heading": "A prop that takes a vocabulary is stated with its values — ✅"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.041",
@@ -35693,6 +36620,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/lenses/ui.md",
           "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-names.md",
+          "heading": "A prop that takes a vocabulary is stated with its values — ✅"
         },
         {
           "plugin": "spn-surface",
@@ -35715,6 +36647,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-names.md",
+          "heading": "A prop that takes a vocabulary is stated with its values — ✅"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -35724,7 +36661,7 @@
       "id": "RULE.SUPPORT.SURFACE.043",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A unit or a prop of the design library follows one order: the construct in this book, then the library in Figma as its visual proof, then each stack, then the showcase",
@@ -35734,7 +36671,12 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "refs/support/surface/architecture-names.md",
+          "heading": "A prop that takes a vocabulary is stated with its values — ✅"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -35743,7 +36685,7 @@
       "id": "RULE.SUPPORT.SURFACE.044",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -36918,7 +37860,7 @@
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
-          "heading": "The core units, and a stack's own — 🔮"
+          "heading": "Stack units — Base and stack units — 🔮"
         },
         {
           "plugin": "spn-surface",
@@ -36978,11 +37920,6 @@
           "plugin": "spn-surface",
           "path": "skills/design/steps/draw.md",
           "heading": "Before you write in Figma"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/change-library.md",
-          "heading": "What the library draws, and what it does not"
         }
       ]
     },
@@ -37445,7 +38382,7 @@
       "id": "RULE.SUPPORT.SURFACE.099",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The library draws only what the Surface construct says is drawn: the core units with their properties and their cases, the icons, and the places of the layout",
@@ -37505,18 +38442,13 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/design/steps/draw.md",
-          "heading": "Before you write in Figma"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/steps/change-library.md",
-          "heading": "What the library draws, and what it does not"
+          "path": "skills/design/steps/draw.md",
+          "heading": "Before you write in Figma"
         }
       ]
     },
@@ -38537,6 +39469,11 @@
         },
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-app.md",
+          "heading": "The theme — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-widgets.md",
           "heading": "DSCardWidget — 🔮"
         },
@@ -38776,7 +39713,7 @@
       "id": "RULE.SUPPORT.SURFACE.137",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -40388,6 +41325,11 @@
         },
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-containers.md",
+          "heading": "The card"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-core.md",
           "heading": "The roles, by job — ✅"
         },
@@ -40932,7 +41874,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The main page of `DSApp` keeps one sample app, the Dashboard, under its Usage and links to one page for each sample app, Marketing, Marketplace, Resources, Dashboard, Portal and Identity, each page holding one tab for each screen of the sample with its code under it, and keeps the app's theme settings in a sheet",
+      "sentence": "The main page of `DSApp` keeps one sample app, the Dashboard, under its Usage and links to one page for each sample app, Marketing, Marketplace, Dashboard, Portal and Identity, each page holding one tab for each screen of the sample with its code under it, and keeps the app's theme settings in a sheet",
       "chapter": "04-capabilities/02-support/03-surface/05-delivery/02-showcase/01-common/01-showcase.md",
       "heading": "The container, and the units of App",
       "decision": null,
@@ -41236,6 +42178,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "The tabs by level"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-names.md",
+          "heading": "Names with a rule of their own"
         },
         {
           "plugin": "spn-surface",
@@ -41627,11 +42574,6 @@
           "plugin": "spn-surface",
           "path": "skills/design/steps/draw.md",
           "heading": "Before you write in Figma"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/change-library.md",
-          "heading": "What the library draws, and what it does not"
         }
       ]
     },
@@ -41699,6 +42641,16 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-app.md",
           "heading": "The theme — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-app.md",
+          "heading": "The theme — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-app.md",
+          "heading": "The whole theme — 🔮"
         },
         {
           "plugin": "spn-surface",
@@ -43681,7 +44633,7 @@
       "id": "RULE.SUPPORT.SURFACE.295",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -43700,7 +44652,7 @@
       "id": "RULE.SUPPORT.SURFACE.296",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A vocabulary whose every value names one set of tokens is a mode, and the page level is one: the collection Level, whose modes are the six values of `SPSurfacePageLevelType`",
@@ -43715,7 +44667,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -43813,7 +44765,13 @@
       "chapter": "04-capabilities/02-support/03-surface/02-architecture/06-app/01-common/02-settings-and-theme.md",
       "heading": "The whole theme",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-app.md",
+          "heading": "The whole theme — 🔮"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.301",
@@ -44092,11 +45050,6 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "DSStepper"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "refs/support/surface/flow-patterns.md",
-          "heading": "A flow pattern and the patterns it is built from — 🔮"
         },
         {
           "plugin": "spn-surface",
@@ -45559,7 +46512,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A mark's colour says a state, from [the badge's hue table](#the-badge), or the brand, in `PRIMARY`, and else is `DEFAULT`",
+      "sentence": "A mark's colour says a state, from [the badge's hue table](09-components-display.md#dsbadge), or the brand, in `PRIMARY`, and else is `DEFAULT`",
       "chapter": "04-capabilities/02-support/03-surface/03-packages/01-base/01-common/09-components-display.md",
       "heading": "The mark",
       "decision": null,
@@ -45754,7 +46707,7 @@
       "id": "RULE.SUPPORT.SURFACE.392",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -45877,7 +46830,7 @@
       "id": "RULE.SUPPORT.SURFACE.397",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A unit or a prop of the library goes construct, then Figma, then stack, then showcase, and its work starts from the domain and the user's goals",
@@ -45892,7 +46845,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -45949,7 +46902,7 @@
       "id": "RULE.SUPPORT.SURFACE.400",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The agent never hands the developer a Figma step to draw, rebind, delete or tick",
@@ -45964,13 +46917,8 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
-          "heading": "What you do not do"
         }
       ]
     },
@@ -46019,7 +46967,7 @@
       "id": "RULE.SUPPORT.SURFACE.403",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A Figma task starts at the design skill's own walk, its shipped scripts and the cached surface status, and never at the connector's generic discovery calls or a script made during the run",
@@ -46034,7 +46982,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -46106,7 +47054,7 @@
       "id": "RULE.SUPPORT.SURFACE.407",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A Figma file is named `DS <n>-<Name>`, with a hyphen and no middle dot, and its theme collections are named the same way",
@@ -46121,7 +47069,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -46205,7 +47153,7 @@
       "id": "RULE.SUPPORT.SURFACE.411",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A unit's look is read from the running showcase into records, which name the cells to draw and are what a drawn cell is checked against",
@@ -46230,18 +47178,13 @@
         },
         {
           "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/steps/draw.md",
           "heading": "What the page is drawn from"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/change-library.md",
-          "heading": "What the library draws, and what it does not"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -46278,7 +47221,7 @@
       "id": "RULE.SUPPORT.SURFACE.413",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "Surface and Strength take their variables from [the modes of the collections](../../../02-architecture/01-core/01-common/01-tokens.md#the-modes-of-the-collections), as Treatment and Color do: a cell of a surface table sets both modes. `PRIMARY`'s `SOLID` fill holds the result of the brand formula at the default seed. The four theme collections of the panel look hold the default theme's mode first, and a designer sets another on a frame",
@@ -46293,7 +47236,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -46437,7 +47380,7 @@
       "id": "RULE.SUPPORT.SURFACE.419",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The notice stands flush in its place.",
@@ -46457,7 +47400,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -46466,7 +47409,7 @@
       "id": "RULE.SUPPORT.SURFACE.420",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -46485,7 +47428,7 @@
       "id": "RULE.SUPPORT.SURFACE.421",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A case prop whose look an instance cannot reach, a layout change such as an alignment, a placement of parts or a column count, is a look drawn once: one version for each value other than the default, on the default version only, crossed with nothing, named `prop=value`, and the case is an instance of that version",
@@ -46495,7 +47438,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -46504,7 +47447,7 @@
       "id": "RULE.SUPPORT.SURFACE.422",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -46526,16 +47469,6 @@
           "plugin": "spn-surface",
           "path": "skills/design/steps/draw.md",
           "heading": "What the page is drawn from"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/change-library.md",
-          "heading": "What the library draws, and what it does not"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
-          "heading": "What you do not do"
         }
       ]
     },
@@ -46543,7 +47476,7 @@
       "id": "RULE.SUPPORT.SURFACE.423",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The library's text styles bind to the theme's typefaces and never name a stand-in font",
@@ -46553,7 +47486,7 @@
       "restated": [
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -46620,7 +47553,7 @@
       "id": "RULE.SUPPORT.SURFACE.426",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The Main page holds these sections in this order, each in one format",
@@ -46640,7 +47573,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/steps/mock.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -46841,7 +47774,7 @@
       "id": "RULE.SUPPORT.SURFACE.435",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The library draws coverage, and never combinations",
@@ -46856,7 +47789,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/SKILL.md",
+          "path": "skills/design/steps/mock.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -47216,7 +48149,7 @@
       "id": "RULE.SUPPORT.SURFACE.445",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The states a pointer makes, hover, pressed and the Open group, which no page of the showcase holds, are driven on the case rest of the unit, and every other state is read from the page that holds it",
@@ -47231,12 +48164,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/steps/change-library.md",
-          "heading": "What the library draws, and what it does not"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -47267,16 +48195,6 @@
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/change-library.md",
-          "heading": "What the library draws, and what it does not"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
-          "heading": "What you do not do"
         }
       ]
     },
@@ -47284,7 +48202,7 @@
       "id": "RULE.SUPPORT.SURFACE.447",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A part of a unit that is another unit is an instance of that unit's set",
@@ -47299,18 +48217,8 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/steps/change-library.md",
-          "heading": "What the library draws, and what it does not"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
-          "heading": "A section"
         }
       ]
     },
@@ -47318,7 +48226,7 @@
       "id": "RULE.SUPPORT.SURFACE.448",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "Every page of a file is read into records at once, and a unit is drawn only after every unit it is built from that the same file holds",
@@ -47333,7 +48241,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/library/steps/writer-brief.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -47981,6 +48889,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/design-languages.md",
           "heading": "The drawing scale — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/design-languages.md",
+          "heading": "The media kinds, by the scale — 🔮"
         },
         {
           "plugin": "spn-surface",
@@ -48917,6 +49830,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/design-languages.md",
+          "heading": "The parts — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "refs/support/surface/site-patterns.md",
           "heading": "What holds across — 🔮"
         },
@@ -49251,7 +50169,7 @@
       "sentence": "`DSPageCategory` gives a surface category to what it holds, and renders nothing",
       "chapter": "04-capabilities/02-support/03-surface/02-architecture/06-app/01-common/02-settings-and-theme.md",
       "heading": "The category's theme",
-      "decision": null,
+      "decision": "DEC.SUPPORT.SURFACE.603",
       "restated": [
         {
           "plugin": "spn-surface",
@@ -49450,6 +50368,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "Page — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-names.md",
+          "heading": "A name says its layer — ✅"
         }
       ]
     },
@@ -49740,6 +50663,11 @@
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-containers.md",
+          "heading": "RECORD_HOME with its GROUPS case"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-containers.md",
           "heading": "Two containers side by side"
         },
         {
@@ -49953,7 +50881,7 @@
         "skill": "spn-surface/language"
       },
       "class": "stated in a skill",
-      "sentence": "A Surface site holds no navigation or sections records, and its pages are written in the four page kinds",
+      "sentence": "A Surface site holds no navigation or sections records, and its pages are the Surface page types",
       "chapter": "04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
       "heading": "The parts",
       "decision": null,
@@ -50289,6 +51217,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-names.md",
+          "heading": "The closed lists are the contract's"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -50369,7 +51302,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "`DSDataFilters` is the one unit that draws filters, and `DSFilterBar` and `DSFilterFacets` are removed",
+      "sentence": "`DSDataFilters` is the one unit that draws filters",
       "chapter": "04-capabilities/02-support/03-surface/02-architecture/02-components/01-common/02-data-driven.md",
       "heading": "What data carries, and how the design system takes it",
       "decision": null,
@@ -50414,7 +51347,13 @@
       "chapter": "02-constructs/02-support/03-surface/01-standards/05-names.md",
       "heading": "Surface names",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-names.md",
+          "heading": "The closed lists are the contract's"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.658",
@@ -50569,6 +51508,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/design-languages.md",
+          "heading": "The parts — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/language/steps/design-language.md",
           "heading": "The rules this step holds"
         }
@@ -50586,6 +51530,11 @@
       "heading": "The parts",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/design-languages.md",
+          "heading": "The parts — 🔮"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/language/steps/design-language.md",
@@ -50624,6 +51573,11 @@
       "heading": "The kinds of page, by level",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/site-patterns.md",
+          "heading": "The kinds of page, by level — 🔮"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -50990,6 +51944,11 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/site-patterns.md",
+          "heading": "EXPLAIN_DOORS"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/steps/mock.md",
           "heading": "The rules this step holds"
         }
@@ -51021,9 +51980,9 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The head of a group, in a form, a card, a popover or a builder, is a `DSItem` at `GROUP`, its title and the line on what the group holds as its description",
-      "chapter": "04-capabilities/02-support/03-surface/03-packages/01-base/01-common/09-components-display.md",
-      "heading": "DSItem",
+      "sentence": "An `OVERLAY` stands each cell over its first child, which is the base and sets the size",
+      "chapter": "04-capabilities/02-support/03-surface/03-packages/01-base/01-common/11-components-structure.md",
+      "heading": "DSArrange",
       "decision": null,
       "restated": [
         {
@@ -51432,6 +52391,11 @@
         },
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/site-patterns.md",
+          "heading": "The kinds of page, by level — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -51449,6 +52413,11 @@
       "heading": "Rows",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-core.md",
+          "heading": "The scale — ✅"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -51470,8 +52439,18 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/design-languages.md",
+          "heading": "The parts — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/language/steps/design-language.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/review/steps/page-preview.md",
+          "heading": "A group of pages"
         }
       ]
     },
@@ -51488,13 +52467,71 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "skills/verify/SKILL.md",
+          "heading": "Mode: app — health checks on what is running"
+        },
+        {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
           "heading": "The choice table of DSFeature"
         },
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/site-patterns.md",
+          "heading": "EXPLAIN_FEATURES"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.717",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "The head of a group, in a form, a card, a popover or a builder, is a `DSItem` at `GROUP`, its title and the line on what the group holds as its description",
+      "chapter": "04-capabilities/02-support/03-surface/03-packages/01-base/01-common/09-components-display.md",
+      "heading": "DSItem",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.718",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A web module declares its units in `<MOD>_WEB_UNITS`, one declaration for each layer, and keeps options under review in a sandbox that never ships",
+      "chapter": "02-constructs/02-support/03-surface/02-architecture/02-components.md",
+      "heading": "How a web module declares its units",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/module/README.md",
+          "heading": "The web module — the same layers, a person as the transport"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "How a web module declares its units"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/steps/mock.md",
           "heading": "The rules this step holds"
         }
       ]

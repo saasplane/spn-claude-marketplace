@@ -1,6 +1,6 @@
-// `checks/write-loop.ts` — after the agent writes a source file, the tests of that file run through
-// `spnutils repo prove --suite <test file>`, in the background, and the outcome comes back as one line
-// (RULE.DEVEX.WORKSPACE.712, RULE.DEVEX.UTILS.542).
+// `checks/write-loop.ts` — after the agent writes a source file, Prettier, `spnutils apps check` and the tests its key reaches
+// (`spnutils repo prove --node <package> --tier unit,component`, or `--suite <file>` for a test file written) run in the
+// background, and the outcome comes back as one line (RULE.DEVEX.WORKSPACE.712, RULE.DEVEX.UTILS.542).
 //
 // Each case builds a throwaway TypeScript repository with a node in it and puts a stand-in `spnutils`
 // first on the PATH. The stand-in logs the call it got, so a case sees what ran, where, and whether
@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 
-const { testsOfFile, writeLoopNote } = await import("../../../../src/scripts/checks/write-loop.ts");
+const { planOfFile, testsOfFile, writeLoopNote } = await import("../../../../src/scripts/checks/write-loop.ts");
 const WORKER = resolve(import.meta.dirname, "..", "..", "..", "..", "src", "scripts", "events", "written.ts");
 
 let total = 0, failed = 0;
@@ -103,7 +103,7 @@ console.log("=== which tests a written file has");
   ok("[MKT.HOOKS.95] a repository whose stack has no `repo prove` is left alone", testsOfFile(other, join(other, "pkg/src/app/tested.ts")).length === 0);
 }
 
-console.log("\n=== a written file with tests runs them in the background and reports one line");
+console.log("\n=== a written file is checked, and the tests its key reaches run, in the background, and report one line");
 {
   const top = repo("with-tests");
   fake("with-tests");
@@ -114,22 +114,61 @@ console.log("\n=== a written file with tests runs them in the background and rep
   const note = await outcome(top, first.session_id);
   ok("[MKT.HOOKS.96] the outcome comes back as one line naming the file and the result", typeof note === "string" && !note.includes("\n") && note.includes("pkg/src/app/tested.ts") && /passed/.test(note), String(note));
   const calls = logOf("with-tests");
-  ok("[MKT.HOOKS.95] it ran `repo prove --suite <the test file>` from the repository's top, once",
-    calls.length === 1 && realpathSync(calls[0].split("|")[0]) === top && calls[0].split("|")[1] === "repo prove --suite pkg/tests/unit/app/tested.spec.ts", JSON.stringify(calls));
+  ok("[MKT.HOOKS.95] it asked `apps check` for the package and `repo prove --node <package> --tier unit,component` for the tests whose key reaches the file, from the top",
+    calls.length === 2 && calls.every((call) => realpathSync(call.split("|")[0]) === top) && calls[0].split("|")[1] === "apps check pkg" && calls[1].split("|")[1] === "repo prove --node pkg --tier unit,component", JSON.stringify(calls));
   ok("[MKT.HOOKS.96] the line is said once", writeLoopNote({ tool_name: "Write", hook_event_name: "PostToolUse", cwd: top, session_id: first.session_id, tool_input: { file_path: join(top, "pkg/README.md") } }, WORKER) === null);
+
+  const testFile = repo("test-file");
+  fake("test-file");
+  const call = payload(testFile, "pkg/tests/unit/app/tested.spec.ts");
+  writeLoopNote(call, WORKER);
+  const said = await outcome(testFile, call.session_id);
+  const testCalls = logOf("test-file");
+  ok("[MKT.HOOKS.95] a test file written is its own suite: `repo prove --suite <the file>`", typeof said === "string" && testCalls.length === 2 && testCalls[1].split("|")[1] === "repo prove --suite pkg/tests/unit/app/tested.spec.ts", JSON.stringify(testCalls));
 }
 
-console.log("\n=== a written file with no tests is skipped without a word");
+console.log("\n=== a package that fails `apps check` is reported in the one line, and a spnutils with no `apps check` is not a failure");
 {
-  const top = repo("no-tests");
-  fake("no-tests");
-  const call = payload(top, "pkg/src/app/untested.ts");
-  const first = writeLoopNote(call, WORKER);
+  const top = repo("check-fails");
+  fake("check-fails", { stderr: "error TS2322: Type 'string' is not assignable to type 'number'.", exit: 1 });
+  const call = payload(top, "pkg/src/app/tested.ts");
+  writeLoopNote(call, WORKER);
+  const note = await outcome(top, call.session_id);
+  ok("[MKT.HOOKS.96] a failed `apps check` is FAILED in the one line, naming the first line the tool said and the package it ran on",
+    typeof note === "string" && !note.includes("\n") && /FAILED/.test(note) && note.includes("check (error TS2322: Type 'string' is not assignable to type 'number'.)") && note.includes("pkg/src/app/tested.ts"), String(note));
+  ok("[MKT.HOOKS.96] the line names the command that proves the tests, so the failure is rerun by hand", typeof note === "string" && note.includes("spnutils repo prove --node pkg --tier unit,component"), String(note));
+  ok("[MKT.HOOKS.95] the failed check was asked for the package, from the top", logOf("check-fails")[0]?.split("|")[1] === "apps check pkg", JSON.stringify(logOf("check-fails")));
+
+  const old = repo("check-unknown");
+  fake("check-unknown", { stderr: "unknown command `apps check`", exit: 1 });
+  const older = payload(old, "pkg/src/app/tested.ts");
+  writeLoopNote(older, WORKER);
+  const quiet = await outcome(old, older.session_id);
+  ok("[MKT.HOOKS.96] a spnutils that does not know `apps check` says the step was not run, and no failure", typeof quiet === "string" && !/FAILED/.test(quiet) && quiet.includes("check not run"), String(quiet));
+}
+
+console.log("\n=== a written file with a stale format says so, and a file that asks nothing is skipped without a word");
+{
+  const top = repo("format");
+  fake("format");
+  mkdirSync(join(top, "node_modules", ".bin"), { recursive: true });
+  writeFileSync(join(top, "node_modules", ".bin", "prettier"), "#!/bin/sh\necho '[warn] needs format'\nexit 1\n", { mode: 0o755 });
+  const call = payload(top, "pkg/src/app/tested.ts");
+  writeLoopNote(call, WORKER);
+  const note = await outcome(top, call.session_id);
+  ok("[MKT.HOOKS.96] a file Prettier would change is reported in the one line, naming the command that fixes it", typeof note === "string" && /FAILED/.test(note) && note.includes("pnpm exec prettier --write pkg/src/app/tested.ts") && !note.includes("\n"), String(note));
+
+  const none = repo("no-plan");
+  fake("no-plan");
+  const readme = payload(none, "pkg/README.md");
+  const first = writeLoopNote(readme, WORKER);
   await new Promise((done) => setTimeout(done, 600));
-  ok("[MKT.HOOKS.95] a source file with no tests starts nothing and says nothing", first === null && logOf("no-tests").length === 0 && writeLoopNote({ ...call, tool_input: { file_path: join(top, "pkg/README.md") } }, WORKER) === null, JSON.stringify(logOf("no-tests")));
-  const edit = writeLoopNote({ ...payload(top, "pkg/src/app/tested.ts"), tool_name: "Bash", tool_input: { command: "ls" } }, WORKER);
+  ok("[MKT.HOOKS.95] a document starts nothing and says nothing", first === null && logOf("no-plan").length === 0);
+  ok("[MKT.HOOKS.95] a source file outside any node asks nothing", planOfFile(none, join(none, "loose.ts")) === null);
+  ok("[MKT.HOOKS.95] a source file of a node asks for the node's tests by package name", JSON.stringify(planOfFile(none, join(none, "pkg/src/app/untested.ts"))) === JSON.stringify({ folder: "pkg", name: "pkg", mode: "node", tests: [] }));
+  const edit = writeLoopNote({ ...payload(none, "pkg/src/app/tested.ts"), tool_name: "Bash", tool_input: { command: "ls" } }, WORKER);
   await new Promise((done) => setTimeout(done, 400));
-  ok("[MKT.HOOKS.95] a call that writes no file starts nothing", edit === null && logOf("no-tests").length === 0);
+  ok("[MKT.HOOKS.95] a call that writes no file starts nothing", edit === null && logOf("no-plan").length === 0);
 }
 
 console.log("\n=== a failing or missing prove says so, in one line");

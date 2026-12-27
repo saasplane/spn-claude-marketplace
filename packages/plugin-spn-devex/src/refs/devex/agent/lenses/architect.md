@@ -10,27 +10,27 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/01-shape/README.md",
-        "seen": "66cfd3a9"
+        "seen": "795ce67a"
       },
       {
         "path": "spn-foundation/docs/02-constructs/README.md",
-        "seen": "0bda0028"
+        "seen": "b0eb75f6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/README.md",
-        "seen": "d95a3a38"
+        "seen": "1c53b237"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/README.md",
-        "seen": "37fe6575"
+        "seen": "71b27b9b"
       },
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-        "seen": "7da1e142"
+        "seen": "76fe3dfa"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/02-app/01-services.md",
-        "seen": "0e6d22ee"
+        "seen": "d2d0faa5"
       }
     ]
   }
@@ -48,8 +48,8 @@
 
 - *Where does this go, who owns it, and how do I name it?* — the owning node and layer, the names, a drafted chapter change, and a register row only where a choice was weighed, an answer reversed or a conflict settled.
 - *Which writes follow a request's simulated time, and which never do?* — a date a service writes for a business record is the trusted simulated time, or the real time when there is none; what grants, limits, bills or proves access, and every audit row, stays on the real clock (`01-services.md`).
-- *What order should the work run in, and what does each file need?* — the step order, and what each file of the arc holds.
-- *Which kind does each method reach by, and does anything cross an owner?* — the data reach kind and relations each method declares, the refusal test that proves each, and the named case of any switch to a system principal (`04-data-and-trust.md` · `01-services.md`).
+- *What order should the work run in, and what does each file need?* — the row order, and what each file of the arc holds.
+- *Which kind does each method reach by, and does anything cross an owner?* — the data reach kind and relations each method declares, the refusal test that proves each, and the named case of any switch to a system principal, taken from Platform's closed list or from the cases the switching module declares for itself (`04-data-and-trust.md` · `01-services.md`).
 
 ## Mastery
 

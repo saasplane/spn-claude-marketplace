@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/arc-build-template.md",
         "section": null,
-        "seen": "fa87d16f"
+        "seen": "0fd69036"
       }
     ]
   },
@@ -125,7 +125,7 @@
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "ARC", "code": … } -->`. The head is drawn: the breadcrumb, the kind
+<!-- Keys of the head, `<!-- spn:doc { "type": "ARC", "code": … } -->`. The head is drawn: the breadcrumb, the kind
      eyebrow (ARC <n>), the title and summary (the arc record's `title` and `goal`), and the badges: status, *n of m rows*,
      KPIs and questions. Never write them as a block and never type a status or a count. -->
 

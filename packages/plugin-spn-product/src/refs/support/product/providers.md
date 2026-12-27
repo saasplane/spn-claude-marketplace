@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/10-providers.md",
-        "seen": "0985b351"
+        "seen": "7664b34f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/10-providers/",
-        "seen": "227ce143"
+        "seen": "0543b644"
       }
     ]
   }
@@ -36,7 +36,7 @@ A product's pages say what to build. They do not care which tool the team tracks
 
 ## Tools that operate
 
-A product's business is run by tools made for it, such as payments and a CRM. Each connects as a provider through a seam and returns readings with their source, and the provider type stays open, so any payment provider fits. SaaS Plane decides and records the business and never operates it.
+A product's business is run by tools made for it, such as payments and a CRM. Each connects as a provider through a seam and returns readings with their source, and the provider type stays open, so any payment provider fits. SaaS Plane decides and records the business and never operates it (`offer.md`), and what comes back is read as `readings.md` says. The seams are payments, books, CRM, campaigns, legal and the support desk.
 
 ## Research
 

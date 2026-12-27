@@ -18,6 +18,10 @@
 
 **Every provider answers the same questions under the same file names.** A provider with no capability writes the file and says what to do instead — and a refusal is a ruling rather than a gap. The machine is one environment, so pointing an environment command at it is refused by name.
 
+## The estate is the partner's own account
+
+**Launchpad never vends or manages a partner's AWS account.** A partner's estate, its ground, platforms and environments, lives only in the partner's own AWS account, through a role they grant, with approval for each apply. There is no vended or managed-account mode, and before AWS is connected the work runs with no cloud.
+
 ## Estate caution, wherever you are
 
 **Cloud mutation goes through the CLI's own doors.** `tofu apply` and `tofu destroy` are never hand-run, on any cloud, at any layer — and the habit holds on a laptop, because the habit is what carries to the estate.
