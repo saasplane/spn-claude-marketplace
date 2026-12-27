@@ -23,7 +23,7 @@ import { readCatalogue, readChain, renderCatalogue, renderLanguage, resolve as r
 import { filesUnder as proseFilesUnder, paragraphs as proseParagraphs, score as proseScore } from "./prose.ts";
 
 import { withOffset } from "../../lib/clock.ts";
-import { GUIDE_PAGE_SUFFIX, ARTIFACT_FOLDERS, VISIBILITY, VISIBILITY_OF, visibilityOf, ARTIFACT_INDEX, DEVEX_WORKSTREAMS, DOCS, FACE, HUB, PEOPLE_KINDS, POCKET, SEAT, SEATS, TEMPLATES,
+import { GUIDE_PAGE_SUFFIX, ARTIFACT_FOLDERS, VISIBILITY, VISIBILITY_OF, visibilityOf, ARTIFACT_INDEX, DEVEX_WORKSTREAMS, DOCS, FACE, HUB, PEOPLE_KINDS, PEOPLE_SIDES, POCKET, SEAT, SEATS, TEMPLATES,
   artifactDocsDir, artifactFolderOf, behaviorsDir, bookTemplatesDir, capabilitiesDir, constructsDir, docsOf, domainDirOf, hubPage, inSeat, inTemplates,
   docsRootOf, isApproachPage, isOverview, isProducedPage, isSeatFile, mirrorPath, pagePlaceOf, producedPageOf, seatOf, slashes, splitAtSeat,
   workstreamDirOf, WORKSTREAMS as WORKSTREAMS_FOLDER, DEVEX as DEVEX_FOLDER } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
@@ -2555,7 +2555,7 @@ export function behaviourRows(file: string): BehaviourRow[] {
     if (!/^[A-Z]/.test(id.replace(/[`*]/g, ""))) continue;   // a continuation line, not a row
     out.push({
       id: id.replace(/[`*]/g, ""),
-      // `Who` is the actor the row is written for, and `personaCoverage` joins it to the people table, `01-purpose/03-people.md`.
+      // `Who` is the actor the row is written for, and `personaCoverage` joins it to the people table, `01-purpose/03-who.md`.
       who: cells[at("who")] ?? cells[at("actor")] ?? "",
       does: cells[at("does")] ?? cells[at("journey")] ?? "",
       tier: cells[at("tier")] ?? "—",
@@ -2818,17 +2818,17 @@ export function duplicateIds(repo: string): Finding[] {
  * idea, disagreeing about the same estate.
  *
  * **A check that cannot run says so.** An absent scan and an absent finding must never share a
- * verdict, so a seat with no ids and a repository with no `03-people.md` are each reported by name with the
+ * verdict, so a seat with no ids and a repository with no `03-who.md` are each reported by name with the
  * reason, rather than counted clean.
  *
  * **Every one of them ships SOFT.** An agent once read a rule off a buggy check and renamed a page to
  * satisfy it; a check firing over a whole corpus on day one is read as noise and then obeyed anyway.
  */
 
-/** A seat file that is neither a face nor the people table — the files the seats mirror. */
+/** A seat file that is neither a face nor the Who page — the files the seats mirror. */
 export const isTopicFile = (p: string) => {
   const name = basename(p);
-  return name !== "README.md" && name !== "03-people.md";
+  return name !== "README.md" && name !== "03-who.md";
 };
 
 /** Every topic file under a seat, as paths relative to that seat. */
@@ -2960,8 +2960,8 @@ export function personaKey(value: string): string {
   return value.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*]/g, "").replace(/^(?:a|an|the)\s+/i, "").replace(/\s+/g, " ").trim().toLowerCase();
 }
 
-/** The page the people table lives on, inside the purpose seat. */
-export const PEOPLE_PAGE = "03-people.md";
+/** The Who page, which draws the people table, inside the purpose seat (`03-who`, titled Who). */
+export const PEOPLE_PAGE = "03-who.md";
 /** The people page as a repository's docs name it, for the messages. */
 const PEOPLE_AT = `docs/${SEAT.purpose}/${PEOPLE_PAGE}`;
 
@@ -2974,13 +2974,13 @@ export interface PeopleRow {
   kind: string;
   /** The Group cell; `""` where there is none. */
   group: string;
-  /** A row whose Who cell links to another repository's `03-people.md`: it counts as a local row, and is never checked in reverse. */
+  /** A row whose Who cell links to another repository's `03-who.md`: it counts as a local row, and is never checked in reverse. */
   cited: boolean;
 }
 
 /**
  * Every row of the people table, by header. THE COLUMNS ARE FOUND BY NAME, in any order: `Who` is the
- * person's name, `Kind` is one of the four, `Group` is the repository's own family. The page also carries
+ * person's name, `Kind` is one of the five (`PEOPLE_KINDS`), `Group` is the repository's own family. The page also carries
  * explanatory tables (a legend of the kinds, for one), and reading every table as people would index
  * prose as people, so a table is the people table when its header holds `Who` and `Kind`, and where
  * more than one does, the one that also holds `Group`.
@@ -3010,7 +3010,7 @@ export function peopleRows(file: string): PeopleRow[] {
         shown, key: personaKey(shown),
         kind: (cells[at("kind")] ?? "").replace(/[`*]/g, "").trim().toUpperCase(),
         group: at("group") < 0 ? "" : (cells[at("group")] ?? "").replace(/[`*]/g, "").trim(),
-        cited: !!link && /(?:^|\/)03-people\.md(?:#.*)?$/.test(link[1].trim()),
+        cited: !!link && /(?:^|\/)03-who\.md(?:#.*)?$/.test(link[1].trim()),
       });
     }
   }
@@ -3027,19 +3027,19 @@ export function personasIn(file: string): Map<string, string> {
 /**
  * Every `Who` resolves to the people table, and every role is named by a row.
  *
- * The table is `01-purpose/03-people.md`. The rule is `02-document.md`'s — *every `Who` resolves to one
+ * The table is drawn on the Who page, `01-purpose/03-who.md`. The rule is `02-document.md`'s — *every `Who` resolves to one
  * people table, and a person is invented nowhere else*. It is anchored to the CELL, so a seat whose
  * rows carry no `Who` owes no people table: `spn-infra` and `spn-support-infra` write their rows as
  * `Observably · Where · Because`, with neither an id nor an actor, and there is nothing to compare.
  *
- * **A `Who` is somebody who acts**, so it resolves only to a ROLE, PERSON or SYSTEM row, never an AUDIENCE
- * (an audience is a kind of person the product serves, with the job they come for). **A name is one row.**
+ * **A `Who` is somebody who acts**, so it resolves only to a ROLE, PERSON or SYSTEM row, never a CUSTOMER or
+ * BUILDER row (those two kinds name the sides of Who, whoever uses what it makes and whoever makes it, RULE.DEVEX.WORKSPACE.746). **A name is one row.**
  * **Every row has a Kind and a Group**, the Group being the repository's own family and never SaaS Plane's.
- * **A cited row**, whose Who cell links to another repository's `03-people.md`, counts as a local row
+ * **A cited row**, whose Who cell links to another repository's `03-who.md`, counts as a local row
  * and is skipped by the reverse check, which belongs to the level that owns the row.
  *
  * Both directions, because each is invisible to the other. A `Who` nobody declared is a person
- * invented in a row; a ROLE no row names is a role the seat promises nothing to. Audiences, persons
+ * invented in a row; a ROLE no row names is a role the seat promises nothing to. Sides, persons
  * and systems are never checked in reverse.
  */
 export function personaCoverage(repo: string): Finding[] {
@@ -3074,7 +3074,7 @@ export function personaCoverage(repo: string): Finding[] {
   const rows = peopleRows(people);
   if (!rows.length) {
     f.push({ check: "personas", grade: "SOFT", file: people,
-      message: "`03-people.md` is here and holds no people table, so nothing was compared — the table's header names `Kind`, `Who` and `Group`" });
+      message: "`03-who.md` is here and holds no people table, so nothing was compared — the table's header names `Kind`, `Who` and `Group`" });
     return f;
   }
 
@@ -3099,16 +3099,16 @@ export function personaCoverage(repo: string): Finding[] {
   const byKey = new Map<string, PeopleRow>();
   for (const r of rows) {
     const had = byKey.get(r.key);
-    if (!had || (had.kind === "AUDIENCE" && r.kind !== "AUDIENCE")) byKey.set(r.key, r);
+    if (!had || (PEOPLE_SIDES.includes(had.kind) && !PEOPLE_SIDES.includes(r.kind))) byKey.set(r.key, r);
   }
   for (const [key, { shown, file }] of used) {
     const row = byKey.get(key);
     if (!row)
       f.push({ check: "personas", grade: "SOFT", file,
         message: `\`${shown}\` is a \`Who\` and the people table declares no such person — a person is invented nowhere else (02-document.md)` });
-    else if (row.kind === "AUDIENCE")
+    else if (PEOPLE_SIDES.includes(row.kind))
       f.push({ check: "personas", grade: "SOFT", file,
-        message: `\`${shown}\` is a \`Who\` and the people table lists it as an AUDIENCE — an audience is who the product serves, never who acts; a \`Who\` names a ROLE, PERSON or SYSTEM row` });
+        message: `\`${shown}\` is a \`Who\` and the people table lists it as a ${row.kind} — a customer or a builder names a side of Who, never who acts; a \`Who\` names a ROLE, PERSON or SYSTEM row` });
   }
   for (const [key, r] of byKey)
     if (r.kind === "ROLE" && !r.cited && !used.has(key))

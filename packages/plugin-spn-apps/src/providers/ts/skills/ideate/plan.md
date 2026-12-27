@@ -4,7 +4,7 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
         "seen": "c59f46d6"
       },
       {

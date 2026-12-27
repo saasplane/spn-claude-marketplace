@@ -88,7 +88,7 @@ not decided yet: which areas a new workspace starts with beyond the ones the Tea
 
 ## The people are one list for the organization
 
-The workspace repository keeps one list of people, in `01-purpose/03-people.md`, and a code repository names only people from that list. A person described twice is described two ways. With one list, every promise made to a person is found from that person, and the check refuses a name the list does not hold. The list is one table with a Kind column (`AUDIENCE`, `ROLE`, `PERSON`, `SYSTEM`) and a Group column; a `Who` cell of a behaviour row resolves only to a `ROLE`, `PERSON` or `SYSTEM` row, never to an `AUDIENCE`, and one name is one row.
+The workspace repository keeps one list of people, in `01-purpose/03-who.md`, and a code repository names only people from that list. A person described twice is described two ways. With one list, every promise made to a person is found from that person, and the check refuses a name the list does not hold. The list is one table with a Kind column (`CUSTOMER`, `BUILDER`, `ROLE`, `PERSON`, `SYSTEM`) and a Group column; a `Who` cell of a behaviour row resolves only to a `ROLE`, `PERSON` or `SYSTEM` row, never to a `CUSTOMER` or `BUILDER`, and one name is one row.
 
 ## Where it stops
 
