@@ -70,7 +70,7 @@ export type PatchLedger = {
   reviewed?: Array<{ at: number; agent: string }>;
   read?: string[];
   proofs?: ProofRun[];
-  /** The acts that changed the world beyond the working tree: a push, a pull request opened, a merge, a release. Each is recorded from a command's own success output. */
+  /** The acts that changed the world beyond the working tree: a push, a pull request opened, a merge, a release, a serve started or stopped, an install. Each is recorded from a command's own success output. */
   acts?: ActRun[];
   /** The template reviews of a page this window made: the surface review skill, or a docs check or a look at a page (RULE.DEVEX.AGENT.239). */
   templateReviews?: Array<{ at: number; page: string }>;
@@ -79,7 +79,7 @@ export type PatchLedger = {
   work?: WorkContext;
 };
 
-/** The four acts the ledger holds, and what a claim of each is held to. */
+/** The seven acts the ledger holds — a push, a pull request opened, a merge, a release, a serve started, a serve stopped and an install — and what a claim of each is held to. */
 export type ActKind = "push" | "pr-open" | "merge" | "release" | "serve-start" | "serve-stop" | "install";
 /** One act that succeeded: when, which kind, in which project, and the reference its output named (a branch, a pull request address, a tag). */
 export type ActRun = { at: number; kind: ActKind; project: string; ref?: string };
