@@ -106,6 +106,33 @@ console.log("=== prepare writes all four and commits");
   } finally { f.cleanup(); }
 }
 
+console.log("\n=== prepare carries the generated command list the build stamps, and refuses any other file it changes");
+{
+  /** Points the fixture's build at a script that also writes `path`, and commits that, so the tree is clean for prepare. */
+  const buildAlsoWrites = (f, path) => {
+    const pkg = JSON.parse(readFileSync(join(f.work, "package.json"), "utf8"));
+    pkg.scripts["build:plugins"] += ` && node -e "require('fs').mkdirSync(require('path').dirname('${path}'),{recursive:true});`
+      + `require('fs').writeFileSync('${path}','<!-- stamped -->')"`;
+    writeFileSync(join(f.work, "package.json"), JSON.stringify(pkg, null, 2) + "\n", "utf8");
+    f.git(f.work, "commit", "-q", "-am", "build also writes");
+  };
+  const carried = fixture();
+  try {
+    buildAlsoWrites(carried, "packages/plugin-spn-devex/src/refs/commands.md");
+    const result = carried.release("prepare", "0.76.0");
+    ok("a stamped src/refs/commands.md is carried", result.status === 0, said(result));
+    const files = carried.git(carried.work, "show", "--name-only", "--format=", "HEAD").split("\n");
+    ok("the release commit holds it", files.includes("packages/plugin-spn-devex/src/refs/commands.md"), files.join(", "));
+  } finally { carried.cleanup(); }
+  const stray = fixture();
+  try {
+    buildAlsoWrites(stray, "packages/plugin-spn-devex/src/refs/other.md");
+    const result = stray.release("prepare", "0.76.0");
+    ok("another ref the build changes is refused", result.status !== 0 && /does not carry/.test(said(result)), said(result));
+    ok("and nothing is committed", stray.git(stray.work, "log", "-1", "--format=%s") === "build also writes");
+  } finally { stray.cleanup(); }
+}
+
 console.log("\n=== prepare refuses a dirty tree, a malformed version, and one not above the newest tag");
 {
   const f = fixture();
