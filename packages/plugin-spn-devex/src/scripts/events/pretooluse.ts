@@ -78,6 +78,9 @@ import { checkRestatesFirst } from "../checks/restates-first.ts";
 import { checkReportAsked } from "../checks/report-asked.ts";
 import { applies as keptPathsApplies, checkKeptPaths } from "../checks/kept-paths.ts";
 import { applies as commitByPathApplies, checkCommitByPath } from "../checks/commit-by-path.ts";
+import { applies as signatureApplies, checkSignature } from "../checks/signature.ts";
+import { applies as shellRefusalsApplies, checkShellRefusals } from "../checks/shell-refusals.ts";
+import { applies as helperTemplateApplies, checkHelperTemplate } from "../checks/helper-template.ts";
 import { applies as commitStagedApplies, checkCommitStaged } from "../checks/commit-staged.ts";
 import { checkAgentModel, launchDefaultModel, launchOrderModel } from "../checks/agent-model.ts";
 import { applies as workstreamOpenApplies, checkWorkstreamOpen } from "../checks/workstream-open.ts";
@@ -145,6 +148,12 @@ const CHECKS: Check[] = [
     applies: (_path, command) => seatPrintApplies(command) },
   { name: { group: "commit-by-path", action: "commit-by-path" }, run: checkCommitByPath, needs: ["command"],
     applies: (path, command) => commitByPathApplies(path, command) },
+  { name: { group: "signature", action: "signature" }, run: checkSignature, needs: ["command"],
+    applies: (path, command) => signatureApplies(path, command) },
+  { name: { group: "shell-refusals", action: "shell-refusals" }, run: checkShellRefusals, needs: ["command", "file_path"],
+    applies: (path, command) => shellRefusalsApplies(path, command) },
+  { name: { group: "helper-template", action: "helper-template" }, run: checkHelperTemplate, needs: ["file_path"],
+    applies: (path) => helperTemplateApplies(path) },
   { name: { group: "commit-staged", action: "commit-staged" }, run: checkCommitStaged, needs: ["command"],
     applies: (path, command) => commitStagedApplies(path, command) },
   { name: { group: "publish-lockstep", action: "publish-lockstep" }, run: checkPublishLockstep, needs: ["command"],

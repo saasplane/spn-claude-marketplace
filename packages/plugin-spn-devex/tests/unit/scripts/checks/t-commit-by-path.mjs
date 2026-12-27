@@ -102,5 +102,27 @@ console.log("\n=== a pathless commit of staged deletions the command names (MKT.
   } finally { rmSync(repo, { recursive: true, force: true }); }
 }
 
+console.log("\n=== files never committed, paths read from a file, and a path-limited commit during a merge (RULE.DEVEX.WORKSPACE.757, .314, .756)");
+{
+  const C = "git " + "commit";
+  const never = ".github/workflows/ci.yml";
+  for (const path of [".github/workflows/ci.yml", ".github/CODEOWNERS", "apps/x/deploy.yml", "apps/service-platform-ts/.debug/log.txt", "packages/a/.debug/x.json"]) {
+    const added = checkCommitByPath(bash(`git add ${path}`));
+    ok(`[MKT.HOOKS.609] [RULE.DEVEX.WORKSPACE.757] known-bad: adding ${path} is refused`, kind(added) === "deny" && added.deny.includes("never committed"), JSON.stringify(added));
+  }
+  ok("[MKT.HOOKS.609] [RULE.DEVEX.WORKSPACE.757] known-bad: a commit that names a workflow after -- is refused", kind(checkCommitByPath(bash(`${C} -m "x" -- a.ts ${never}`))) === "deny");
+  ok("[MKT.HOOKS.609] [RULE.DEVEX.WORKSPACE.757] a file that only looks like one passes", kind(checkCommitByPath(bash("git add packages/a/src/deploy-plan.ts docs/debug.md"))) === "silent");
+  ok("[MKT.HOOKS.610] [RULE.DEVEX.WORKSPACE.314] known-bad: --pathspec-from-file is refused", kind(checkCommitByPath(bash(`${C} -m "x" --pathspec-from-file=list.txt`))) === "deny" && kind(checkCommitByPath(bash("git add --pathspec-from-file list.txt"))) === "deny");
+  const repo = mkdtempSync(join(tmpdir(), "spn-cbp-merge-"));
+  try {
+    execFileSync("git", ["init", "-q"], { cwd: repo, stdio: "ignore" });
+    ok("[MKT.HOOKS.611] [RULE.DEVEX.WORKSPACE.756] a path-limited commit with no merge under way passes", kind(checkCommitByPath(bash(`${C} -m "x" -- a.ts`, repo))) === "silent");
+    writeFileSync(join(repo, ".git", "MERGE_HEAD"), "0000000000000000000000000000000000000000\n");
+    const during = checkCommitByPath(bash(`${C} -m "x" -- a.ts`, repo));
+    ok("[MKT.HOOKS.611] [RULE.DEVEX.WORKSPACE.756] known-bad: a path-limited commit during a merge is refused, naming -i", kind(during) === "deny" && during.deny.includes("-i"), JSON.stringify(during));
+    ok("[MKT.HOOKS.611] [RULE.DEVEX.WORKSPACE.756] the same commit with -i during a merge passes", kind(checkCommitByPath(bash(`${C} -i -m "x" -- a.ts`, repo))) === "silent");
+  } finally { rmSync(repo, { recursive: true, force: true }); }
+}
+
 console.log(failed ? `\n  ${failed} of ${total} FAILED — commit by path` : `\n  all ${total} passed — commit by path`);
 process.exit(failed ? 1 : 0);

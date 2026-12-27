@@ -94,6 +94,7 @@ import { checkWorkstream, heldByStop } from "../checks/workstream-state.ts";
 import { ARC_FILE, PREVIEW_FILE, approachOf, arcDataDir, arcStatus, stepsMayStart, arcIdsOf, leafRows, logLinesOf, notesDirOf, previewOf, previewWouldChange, readArc, readJsonl, readQuestions, readyRows, stateFileOf,
          suggestionsFileOf, workstreamsOf } from "../lib/workstream.ts";
 import { findWorkingDetail } from "../lib/working-detail.ts";
+import { checkCloseFormat } from "../checks/close-format.ts";
 import { readAreas, type AreaViews } from "../lib/areas.ts";
 import { ARC_ID, cardName, type ArcData, type LogLine, type Question } from "../lib/workstream-schema.ts";
 import { applyLine, standings } from "../lib/migration.ts";
@@ -2332,6 +2333,8 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "close-message" }, () => withRunbook(checkCloseMessage(reply, event.transcript_path ? toolResultsOf(event.transcript_path) : []), "close-and-retire")),
     // A RUNBOOK WHOSE MOMENT PASSED AND WHOSE DONE-WHEN IS UNMET STOPS THE REPLY AND NAMES IT. A main window only: a helper's hand-back waits on nothing.
     ...span({ group: "stop", action: "runbook-unmet" }, () => event.agent_id ? [] : unmetMoments(root, session)),
+    // A REPLY THAT RETIRES THE WINDOW TAKES A CLOSING MOMENT'S SHAPE (RULE.DEVEX.AGENT.170); a main window only.
+    ...span({ group: "stop", action: "close-format" }, () => event.agent_id ? [] : checkCloseFormat(reply)),
     ...span({ group: "stop", action: "card-case" }, () => checkCardCase(reply)),
     // A MAIN WINDOW ONLY: a helper's hand-back ends its run, and waits on nothing.
     ...span({ group: "stop", action: "in-flight" }, () => {

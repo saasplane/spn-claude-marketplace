@@ -303,6 +303,36 @@
 **What** — a Chrome or Playwright launch that names the developer's own profile is refused, and the message names `spn-devex docs look` on the tool's own profile.
 **How** — `packages/plugin-spn-devex/src/scripts/checks/browser-profile.ts`.
 
+### A commit and a pull request carry the session's signature
+
+**Why** — *a commit without its trailer and a pull request without its closing line cannot be told from work nobody signed* (RULE.DEVEX.WORKSPACE.756 · MUST).
+**What** — a `git commit` whose message (`-m` or the file `-F` names) does not end with `Co-Authored-By: Claude <model> <noreply@anthropic.com>` is refused; a `gh pr create` with no `-R`, no `--head`, or a body that does not end with the `🤖 Generated with [Claude Code]` line is refused. A commit that takes no message from the call passes.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/signature.ts`.
+
+### Some files are never committed, and a merge is finished with `-i`
+
+**Why** — *a workflow, the code owners, the deploy file and a debug folder reach every window that pulls* (RULE.DEVEX.WORKSPACE.757 · MUST, RULE.DEVEX.WORKSPACE.314).
+**What** — `git add` or a path after the `--` of a commit that names `.github/workflows/*`, `.github/CODEOWNERS`, `deploy.yml`, `apps/service-platform-ts/.debug/` or any `.debug/` is refused; so is `--pathspec-from-file`, and a path-limited commit while `MERGE_HEAD` exists, which names `git commit -i`.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/commit-by-path.ts`.
+
+### A helper's habits are held by the hook, not by one machine's settings
+
+**Why** — *a helper that removes recursively, resets hard, edits in place or pushes from a script does it where no review reads it* (RULE.DEVEX.WORKSPACE.758, RULE.DEVEX.WORKSPACE.318, RULE.DEVEX.WORKSPACE.757 · MUST).
+**What** — `rm -rf`, `git reset --hard`, `sed -i`, Prettier on a Markdown file and a push or commit inside a script (written, run with a shell, or passed to `-c`) are refused; a program run with a variable in front of it is noted. A raw `git stash` and `git worktree add` keep their own refusals.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/shell-refusals.ts`.
+
+### An order's brief names its template
+
+**Why** — *a helper that never opened its template writes the page without it* (RULE.DEVEX.WORKSPACE.554 · MUST).
+**What** — a write of `notes/<arc>/orders/<part>.md` that names no template (`…-template.md`, `…-template.html` or a `template:` line) is refused, naming the order template.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/helper-template.ts`.
+
+### A reply that retires the window takes the closing shape
+
+**Why** — *a retire line in an ordinary reply skips the thanks and the handover the construct gives a close* (RULE.DEVEX.AGENT.170 · MUST).
+**What** — a reply that asks for the window to be retired and opens with no closing moment's icon is sent back once with the shapes to use.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/close-format.ts`, read by the turn's end.
+
 ### A command group's usage is learned from the CLI's own error
 
 **Why** — *the error a command prints names the shape it wanted, so a check that sends the agent to read the usage first spends a call to say what the error says* (RULE.DEVEX.AGENT.163 · GUIDE).
