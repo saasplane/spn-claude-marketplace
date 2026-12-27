@@ -2,21 +2,21 @@
   {
     "id": "site",
     "isActive": true,
+    "mtype": "DOCS",
     "identity": {
-      "mtype": "DOCS",
       "product": null,
       "brand": null
     },
     "datasets": {
-      "workspace": null
+      "org": "spn-workspace/saasplane",
+      "main": "spn-workspace/saasplane",
+      "deps": []
     },
-    "reads": [],
     "referenceDate": null,
     "guard": {
       "privateOnly": true
     },
     "look": {
-      "language": null,
       "themes": {
         "main": "RESOURCES",
         "categories": {

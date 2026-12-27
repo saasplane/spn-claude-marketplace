@@ -2,21 +2,21 @@
   {
     "id": "site",
     "isActive": true,
+    "mtype": "GUIDE",
     "identity": {
-      "mtype": "GUIDE",
       "product": null,
       "brand": null
     },
     "datasets": {
-      "items": "spn-claude-marketplace/foundation-guides"
+      "org": "spn-workspace/saasplane",
+      "main": "spn-claude-marketplace/foundation-guides",
+      "deps": []
     },
-    "reads": [],
     "referenceDate": null,
     "guard": {
       "privateOnly": false
     },
     "look": {
-      "language": null,
       "themes": {
         "main": "RESOURCES",
         "categories": {
