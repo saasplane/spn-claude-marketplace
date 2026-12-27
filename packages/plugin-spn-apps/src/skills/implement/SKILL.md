@@ -9,23 +9,27 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "6d6ca455"
+        "seen": "827e9b30"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/README.md",
+        "seen": "31da7966"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "a86aba57"
+        "seen": "182455b8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/",
-        "seen": "67aae231"
+        "seen": "788c8365"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/03-widgets/",
-        "seen": "f67ddea9"
+        "seen": "651b498c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/",
-        "seen": "bb8afef1"
+        "seen": "45b00353"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/01-intent.md",
@@ -111,6 +115,10 @@ The `ui` step follows this section for every page a change adds or rearranges. *
 - **Name each gap in the report**: the unit, what it does not do, and the line of the tree that waits for it. The gap is then proposed to the design system, where one change serves every page.
 - **Never write a second table, a second filter bar, a second sheet or a second header inside a module to close a gap.** A copy built inside a page gets none of the theme, the density, the accessibility or the translation the unit has. It also hides the gap from the stack that has to close it.
 - **Where the page cannot be built at all without the missing part, stop at that line and say so.** The page waits for the unit.
+
+## Every file you touch is brought fully up to date
+
+**A file you touch is brought up to date for the change's purpose, never fixed in one line while the rest of it goes stale** (`RULE.SUPPORT.APPS.131` · MUST · skill:spn-apps/implement). You know the purpose of the change, so write for it: the comments of every code file you edit, the docs of the capability in full detail, the names and failure messages of its tests, and the showcase and sample pages as far as the facts allow. On a file that already departs from its standard, the first touch brings the lines you edit to standard and counts what remains; a defect you introduce and correct inside one change is not a finding. The same habit for a document is `RULE.DEVEX.WORKSPACE.142` (spn-devex), and `RULE.DEVEX.AGENT.208` holds the agent to both.
 
 ## 4. Close
 
