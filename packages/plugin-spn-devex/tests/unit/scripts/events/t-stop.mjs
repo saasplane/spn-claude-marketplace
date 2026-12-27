@@ -2400,5 +2400,14 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
   }
 }
 
+console.log("\n=== stop — a reply shows an open point's S<n> or Q<n> with its words, and a rule id is still working detail (RULE.DEVEX.AGENT.237)");
+{
+  const stopModule = await import("../../../../src/scripts/events/stop.ts");
+  const check = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${String(detail).slice(0, 400)}`}`); };
+  const shaped = (reply) => stopModule.checkReplyShape(reply).filter((one) => one.check === "reply-shape" && one.message.includes("working detail"));
+  check("[MKT.HOOKS.113] [RULE.DEVEX.AGENT.237] a reply that shows an open point as S298 passes the working-detail check", shaped("S298 · should a monthly log read only the months it needs? It is waiting on you.").length === 0, JSON.stringify(shaped("S298 · should a monthly log read only the months it needs?")));
+  check("[MKT.HOOKS.113] [RULE.DEVEX.AGENT.237] a reply that names a rule id is still sent back", shaped("S298 follows RULE.DEVEX.WORKSPACE.486 to the letter.").length === 1);
+}
+
 console.log(failed ?`\n  ${failed} FAILED` : `\n  all ${n} passed`);
 process.exit(failed ? 1 : 0);

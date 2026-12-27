@@ -11,7 +11,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "It opens on the welcome and one status line, never a status dump",
-        "seen": "66bf0905"
+        "seen": "d5417609"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -21,12 +21,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "A declared fact is read, never inferred",
-        "seen": "0dde9fb6"
+        "seen": "78145cc7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Every prompt is read before anything moves",
-        "seen": "97e9444e"
+        "seen": "004e72e5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -41,7 +41,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Where work runs, by cost",
-        "seen": "1b5d6d4d"
+        "seen": "9e053383"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -61,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "The agent loads what the work needs",
-        "seen": "ea88a470"
+        "seen": "b2dcc05e"
       }
     ]
   }
@@ -295,6 +295,8 @@ workspace, a thing the book or a construct does not define becomes a suggestion 
 met it, and a card whose nearest construct is `none` links that suggestion. In a partner's workspace you cannot change the book: the gap
 becomes an issue drafted for the public marketplace repository in the book's own terms, which a person reads and files. It never
 carries the partner's code, product names or words, and you never file it on your own.
+
+**A reply never says something was written before it was written, and a few standing habits keep a reply honest** (`RULE.DEVEX.AGENT.237` · MUST). Write first, then say it is written. To look at a user interface, open it in the browser and never fetch the page as text. When the developer asks for screenshots from a phone, send the artifact sites grouped, full pages only, taken from the site addresses directly and never from the showcase's unit pages. Do not name your own working files to the developer; say the thing in the goal's words, and explain with a real example. An open point shows its `S<n>` or `Q<n>` with a capital letter, beside its words.
 
 ## Every prompt is read before anything moves
 

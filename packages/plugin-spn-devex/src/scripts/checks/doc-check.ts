@@ -923,8 +923,7 @@ export function unfilledPage(path: string, text: string): Finding[] {
 
 /**
  * The agent's working detail on an approach page or a preview, by the list the turn's end reads too
- * (`lib/working-detail.ts`): each sentence that names a row or order number, an order's file, a bare suggestion
- * number, a rule id or a check's file name is flagged with the sentence to rewrite. A code block, a table, a
+ * (`lib/working-detail.ts`): each sentence that names a row or order number, an order's file, a rule id or a check's file name is flagged with the sentence to rewrite. A code block, a table, a
  * heading and a file's frame title are not read.
  */
 export function workingDetail(path: string, text: string): Finding[] {
