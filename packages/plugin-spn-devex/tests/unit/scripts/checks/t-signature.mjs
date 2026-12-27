@@ -31,6 +31,10 @@ console.log("=== a commit message ends with the session's trailer");
   ok("[MKT.HOOKS.601] [RULE.DEVEX.WORKSPACE.756] a message file that ends with the trailer passes", kind(checkSignature(bash(`${C} -F ${file} -- a.ts`))) === "silent");
   writeFileSync(file, "feat: a\n");
   ok("[MKT.HOOKS.601] [RULE.DEVEX.WORKSPACE.756] known-bad: a message file with no trailer is refused", kind(checkSignature(bash(`${C} -F ${file} -- a.ts`))) === "deny");
+  const buried = checkSignature(bash(`${C} -m "feat: a\n\n${TRAILER}\n\nmore words after it" -- a.ts`));
+  ok("[MKT.HOOKS.601] [RULE.DEVEX.WORKSPACE.756] known-bad: a trailer in the middle of the message, with words after it, is refused", kind(buried) === "deny" && buried.deny.includes("ends with"), JSON.stringify(buried));
+  ok("[MKT.HOOKS.601] [RULE.DEVEX.WORKSPACE.756] a trailer followed only by blank lines passes", kind(checkSignature(bash(`${C} -m "feat: a\n\n${TRAILER}\n\n" -- a.ts`))) === "silent");
+  ok("[MKT.HOOKS.601] [RULE.DEVEX.WORKSPACE.756] two -m words, the second the trailer, pass", kind(checkSignature(bash(`${C} -m "feat: a" -m "${TRAILER}" -- a.ts`))) === "silent");
   ok("[MKT.HOOKS.601] an amend that keeps its message has none to read and passes", kind(checkSignature(bash(`${C} --amend --no-edit -- a.ts`))) === "silent");
   ok("[MKT.HOOKS.601] a call that is not a commit is not read", applies("", "git status") === false);
 }

@@ -23,8 +23,15 @@ export function applies(_path: string, command: string): boolean {
   return /\bgit\b[^\n]*\bcommit\b|\bgh\b[^\n]*\bpr\b[^\n]*\bcreate\b/.test(command);
 }
 
-/** The session's trailer as a commit message ends with it. */
-const TRAILER = /^Co-Authored-By:[ \t]*Claude\b[^\n<]*<noreply@anthropic\.com>[ \t]*$/im;
+/** The session's trailer as one line of a commit message. */
+const TRAILER = /^Co-Authored-By:[ \t]*Claude\b[^\n<]*<noreply@anthropic\.com>[ \t]*$/i;
+
+/** Whether a message ends with the trailer: its last line, past blank lines and the closing words of a heredoc (`EOF`, quotes, brackets). */
+export function endsWithTrailer(message: string): boolean {
+  const lines = message.split("\n");
+  while (lines.length && /^[\s"')]*(?:EOF)?[\s"')]*$/.test(lines[lines.length - 1])) lines.pop();
+  return lines.length > 0 && TRAILER.test(lines[lines.length - 1].trim());
+}
 
 /** The line a pull request body ends with, its link target allowed after it. */
 const PR_LINE = /🤖 Generated with \[Claude Code\](?:\([^)\n]*\))?/u;
@@ -88,7 +95,7 @@ function commitRefusal(rest: string[], cwd: string): string | null {
   if (rest.includes("--amend") && messageOf(rest, cwd) === null) return null;
   const message = messageOf(rest, cwd);
   if (message === null) return null;
-  if (TRAILER.test(message)) return null;
+  if (endsWithTrailer(message)) return null;
   return "A commit message ends with the session's trailer, `Co-Authored-By: Claude <model> <noreply@anthropic.com>`, the one the session's attribution gives " +
     "(RULE.DEVEX.WORKSPACE.756). Write the message to a file, end it with that line, and commit with `git commit -F <file> -- <paths>`.";
 }
