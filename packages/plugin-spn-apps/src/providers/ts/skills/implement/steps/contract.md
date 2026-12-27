@@ -31,11 +31,14 @@
 - **Exempt: resource names and grammars owned by someone else** (`RULE.PLATFORM.CORE.003` · MUST · skill:spn-apps/implement)
 - **A listing line that pairs entities is a `{Anchor}Summary`** (`RULE.SUPPORT.APPS.217` · MUST · skill:spn-apps/implement)
 - **The published specification keeps the ladder: it composes each read level from the one below, keeps each component open and closes a level where it is used** (`RULE.SUPPORT.APPS.219` · MUST · skill:spn-apps/implement)
+- **`spnutils apps format` is never run as a reflex: named files are formatted with `prettier`, and any formatting a change needs is its own commit** (`RULE.SUPPORT.APPS.245` · MUST · skill:spn-apps/implement)
+- **A key that only the first run reads is named `{SPC}_PLATFORM_SEED_*`** (`RULE.SUPPORT.APPS.252` · MUST · skill:spn-apps/implement)
 - **The contract's states folder has four parts, and a shape goes in the lowest part that can hold it** (`RULE.SUPPORT.APPS.275` · MUST · skill:spn-apps/implement)
 - **A name is the prefix, the subject and the name, base first** (`RULE.SUPPORT.APPS.276` · MUST · skill:spn-apps/implement)
 - **Another system's object is `CDTJSON`, and another system's single value is `CDTJSONValue`** (`RULE.SUPPORT.APPS.277` · MUST · skill:spn-apps/implement)
 - **Every search is the same four-part shape, and a module narrows it rather than inventing its own** (`RULE.SUPPORT.APPS.278` · MUST · skill:spn-apps/implement)
 - **A name a tool reads is spelled American** (`RULE.SUPPORT.APPS.281` · MUST · skill:spn-apps/implement)
+- **A module's contract is always a package of its own, whoever owns the module** (`RULE.SUPPORT.APPS.307` · MUST · skill:spn-apps/implement)
 
 Keep the contract triple file-for-file per entity: `contract/states/<entity>.ts` (types), `contract/services/I<MOD><Entity>Service.ts` (the interface), `contract/validators/<entity>.ts` (**generated** Zod — never hand-edit). The rules below are the standard; their provenance is the naming, code-patterns and codegen chapters of the foundation book's TypeScript provider set.
 
