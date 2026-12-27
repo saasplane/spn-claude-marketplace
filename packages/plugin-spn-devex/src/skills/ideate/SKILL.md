@@ -9,11 +9,11 @@ description: Decide what a node IS, and design a requirement inside that shape -
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "072e885e"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "315249c6"
+        "seen": "52fd4299"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",

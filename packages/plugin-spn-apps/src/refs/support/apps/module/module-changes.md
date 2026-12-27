@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/registers/conformance.md",
-        "seen": "876a222f"
+        "seen": "a88138a4"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/01-contract/01-states.md",

@@ -9,11 +9,11 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "1f926cb1"
+        "seen": "1e7153a9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "6467debf"
+        "seen": "852779d8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -33,17 +33,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "Two dot-homes",
-        "seen": "96091410"
+        "seen": "86a5cb32"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The state file has a node for each owner",
-        "seen": "e68250f5"
+        "seen": "d8341233"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The worktree set",
-        "seen": "91d6dde8"
+        "seen": "b5c6f52c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
@@ -63,7 +63,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "DevEx Workspace — One Window, Laws by Declaration",
-        "seen": "f584b7fc"
+        "seen": "ff37288d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -215,7 +215,7 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 
 | In the set | What it is |
 | --- | --- |
-| a worktree, for each repository the workstream's orders name (in the old shape, its rows) | on `feat/<NNN>-<subject>`, cut from a fresh `origin/develop` |
+| a worktree, for each repository the workstream's orders name (in the old shape, its rows) | on `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change), cut from a fresh `origin/develop` |
 | a link, for each other member | to the member's main checkout, so a sibling path such as `../spn-infra` still resolves |
 | `.spndevex` | a link to the workspace's one store, so every window reads the same workstreams |
 | `.claude/settings.json` | written by the writer `workspace init` uses |

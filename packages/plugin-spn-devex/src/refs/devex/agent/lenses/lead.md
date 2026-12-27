@@ -22,7 +22,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "b0cafd18"
+        "seen": "d0f368d2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",

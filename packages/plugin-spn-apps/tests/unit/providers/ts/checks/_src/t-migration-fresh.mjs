@@ -50,6 +50,30 @@ one("[MKT.PROVIDERS.35] a migration that creates a table and alters it in the sa
   expect: "",
 });
 
+one("[MKT.PROVIDERS.35] a cyclic foreign key, two CREATEs then ALTER ADD CONSTRAINT in one file, passes", {
+  script: "migration-fresh", root: tree({ [CREATING]: SETUP }),
+  input: { file_path: LATER, content: wrap(`CREATE TABLE platform.rec_a (id uuid, b_id uuid, ${TAIL});\nCREATE TABLE platform.rec_b (id uuid, a_id uuid, ${TAIL});\nALTER TABLE platform.rec_a ADD CONSTRAINT rec_a_b FOREIGN KEY (b_id) REFERENCES platform.rec_b (id);`) },
+  expect: "",
+});
+
+one("[MKT.PROVIDERS.35] a seed migration that only INSERTs passes", {
+  script: "migration-fresh", root: tree({ [CREATING]: SETUP }),
+  input: { file_path: LATER, content: wrap("INSERT INTO platform.rec_field (id, name) VALUES (gen_random_uuid(), 'first');") },
+  expect: "",
+});
+
+one("[MKT.PROVIDERS.35] an ALTER over a table a sibling makes with PARTITION OF is refused", {
+  script: "migration-fresh", root: tree({ [CREATING]: wrap("CREATE TABLE platform.rec_2026 PARTITION OF platform.rec_log FOR VALUES FROM (1) TO (2);") }),
+  input: { file_path: LATER, content: wrap("ALTER TABLE platform.rec_2026 ADD COLUMN code text;") },
+  expect: "deny", says: "rec_2026",
+});
+
+one("[MKT.PROVIDERS.35] an ALTER over a table a sibling makes with AS SELECT is refused", {
+  script: "migration-fresh", root: tree({ [CREATING]: wrap("CREATE TABLE platform.rec_copy AS SELECT * FROM platform.rec_field;") }),
+  input: { file_path: LATER, content: wrap("ALTER TABLE platform.rec_copy ADD COLUMN code text;") },
+  expect: "deny", says: "rec_copy",
+});
+
 one("[MKT.PROVIDERS.35] an ALTER inside a comment is not judged", {
   script: "migration-fresh", root: tree({ [CREATING]: SETUP }),
   input: { file_path: LATER, content: "// ALTER TABLE platform.rec_field ADD COLUMN code text;\n" + wrap("SELECT 1;") },

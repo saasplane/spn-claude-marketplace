@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/09-ships/",
-        "seen": "6dc703b2"
+        "seen": "ad1c2de6"
       }
     ]
   }

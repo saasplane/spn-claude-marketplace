@@ -27,7 +27,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "901974e4"
+        "seen": "57c9cd3f"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
@@ -35,7 +35,7 @@
       },
       {
         "path": "spn-foundation/CONCEPT.md",
-        "seen": "5aba1f0a"
+        "seen": "0dc4d792"
       }
     ],
     "decisions": [

@@ -9,11 +9,11 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "072e885e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/",
-        "seen": "059155cb"
+        "seen": "98da4000"
       }
     ]
   }

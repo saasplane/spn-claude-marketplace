@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/",
-        "seen": "f85ffbfc"
+        "seen": "022f299b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/05-names/",

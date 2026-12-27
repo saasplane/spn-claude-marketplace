@@ -9,11 +9,11 @@ description: Author an estate node - locate it, write the choices a person actua
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "072e885e"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "182455b8"
+        "seen": "5adfdf55"
       }
     ]
   }

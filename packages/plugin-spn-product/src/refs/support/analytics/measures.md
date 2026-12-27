@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",
-        "seen": "c8b69e35"
+        "seen": "8fa9947c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/05-measures/",
@@ -50,7 +50,7 @@ Read this before you write a goal, a lens file or a report. Teams use words like
 
 **A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report). Each run line records a count digest for every KPI it measured. Where a digest differs from the current catalogue's, the trend shows a break for that KPI alone, worded "counted differently from <date>". Bands and direction change freely.
 
-**A source code names its family, and REPO, NODE and TEAM are dimensions** (`RULE.SUPPORT.ANALYTICS.039` · MUST · skill:spn-devex/report). DevEx measures use `DVX.PROGRESS`, `DVX.SETUP`, `DVX.CODE`, `DVX.DOCS`, `DVX.TEST_RUNS`, `DVX.DELIVERY` and `DVX.WORK`, a product's KPI keeps its module's code, and a KPI the organisation defines for a function starts with the reserved `KPI.`. REPO, NODE and TEAM are dimensions in the DevEx group of the standard catalogue.
+**A source code names its family, and REPO, NODE and TEAM are dimensions** (`RULE.SUPPORT.ANALYTICS.039` · MUST · skill:spn-devex/report). DevEx measures use `DVX.PROGRESS`, `DVX.SETUP`, `DVX.CODE`, `DVX.DOCS`, `DVX.TEST_RUNS`, `DVX.DELIVERY` and `DVX.WORK`, a product's KPI keeps its module's code, and a KPI the organisation defines for a function starts with the reserved `KPI.`. REPO, NODE and TEAM are dimensions in the DevEx group of the standard catalogue. `DVX.WORK` and `DVX.DELIVERY` are built from the usage lines of the workstream chapter, each one day, person and stage, kept in the shared dataset of the organization's workstreams; `report refresh` reads them, workstream pages show totals only, and team, function, product and goal are joined from the organization model when a reading is made and never stored on a line.
 
 ## What reaches the workspace, and the naming split
 

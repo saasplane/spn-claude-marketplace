@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "072e885e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
-        "seen": "7045f8fe"
+        "seen": "15941b39"
       }
     ]
   }

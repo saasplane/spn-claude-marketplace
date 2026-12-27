@@ -9,11 +9,11 @@ description: Open the door of an empty workspace and start a partner's new platf
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "072e885e"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/00-bootstrap.md",
-        "seen": "891983b5"
+        "seen": "fa12376d"
       }
     ]
   }
@@ -384,7 +384,7 @@ A repo is wired by `repo`; the folder the repos sit in is minted by `workspace`.
 | `workspace init` | mints the folder — the permission floor, the marketplace, the state directory, the engine check | the workspace root |
 | `workspace agent-sync` | brings the floor back to what the members imply | the workspace root |
 | `workspace status` | the orientation — members, world, wiring, every workstream, and any split-plan row still unlanded | reads only |
-| `workspace worktree add <NNN>` · `remove <NNN>` | opens and removes the workstream's worktree set, `.worktrees/<NNN>-<subject>/`, with the branch `feat/<NNN>-<subject>` cut from `origin/develop` in each repository its rows name (`--from <branch>` cuts a fix's set from `main`, `uat` or `qa`) | the set, never a member |
+| `workspace worktree add <NNN>` · `remove <NNN>` | opens and removes the workstream's worktree set, `.worktrees/<NNN>-<subject>/`, with the branch `feat/<nnn>-<subject>` cut from `origin/develop` in each repository its rows name (`--from <branch>` cuts a fix's set from `main`, `uat` or `qa`) | the set, never a member |
 
 **The saasplane env sits one level above again: `~/.spnenv`, one file for every SaaS Plane value.** `init` and `sync` provision its **shape** — five marked regions, the producer and managed regions rewritten whole, the devex region's two tokens written once when missing, the keep region laid out. **They derive no key from a declaration.** You add a key when you build what needs it, and the developer supplies the value. The tool writes no shell profile, and you never edit one either. **Never print or expand a value from that file** — test that a key is set, and nothing more. Run `init` inside a scratch folder and it rewrites the real saasplane env, so point `HOME` at a temp directory for a demo. Read `refs/devex/workspace/workspace.md` § The saasplane env for the regions, the layout and the namespacing rule.
 

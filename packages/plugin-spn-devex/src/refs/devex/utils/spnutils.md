@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-        "seen": "e9f33a40"
+        "seen": "96b976dd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "6467debf"
+        "seen": "852779d8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -24,7 +24,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The state file has a node for each owner",
-        "seen": "e68250f5"
+        "seen": "d8341233"
       }
     ],
     "decisions": [
@@ -285,8 +285,9 @@ one Kafka UI, `spnutils-queue-console`, showing every running world's broker as 
 
 ## `login` and `help`
 
-`login` is one sign-in: a cloud session plus a short-lived token per registry endpoint, started through
-the sign-in portal the organization declaration holds, `providers.cloud.signIn`. `help`
+A person needs GitHub alone to sign in. `login` is the registry sign-in, run only where a registry token is missing or
+expired: a cloud session plus a short-lived token per registry endpoint, started through the sign-in portal the
+organization declaration holds, `providers.cloud.signIn`. `help`
 lists every runnable command, and `--json` gives each one as data: its path, intent, signature,
 arguments and options. `-v` prints this build and the standards range it implements.
 

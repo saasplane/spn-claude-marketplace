@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "fe4624d8"
+    "commit": "b0fd2780"
   },
   "rules": [
     {
@@ -11889,6 +11889,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "An arc keeps a change sheet, and only its commands write it"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the number, the patch entries and the usage lines"
         }
       ]
     },
@@ -12381,6 +12386,11 @@
       "heading": "The next number is read from the dataset",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the number, the patch entries and the usage lines"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -20320,6 +20330,11 @@
       "heading": "An order's patch entries, and its life",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the number, the patch entries and the usage lines"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",

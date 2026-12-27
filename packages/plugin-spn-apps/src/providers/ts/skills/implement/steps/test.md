@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "seen": "1bf64127"
+        "seen": "b8968143"
       }
     ],
     "decisions": [],

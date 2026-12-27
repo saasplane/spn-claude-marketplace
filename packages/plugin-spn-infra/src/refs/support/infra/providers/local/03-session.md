@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/local/03-session.md",
-        "seen": "346cae51"
+        "seen": "8e44ded6"
       }
     ]
   }
@@ -35,7 +35,7 @@
 | Act | Needs | Why |
 | --- | --- | --- |
 | a local `plan` or `up` | nothing | it reaches no account |
-| resolving the pinned blueprint or module package | a short-lived registry token from `spnutils login` | the packages come from the organization's own registry pair |
+| resolving the pinned blueprint or module package | a short-lived registry token, from `spnutils login` only where none is held or the one held has expired | the packages come from the organization's own registry pair |
 | anything with `--cloud` | the cloud session, and an approval | it mutates real accounts |
 
 **`spnutils login` is declared and not yet realized**, and that gap is recorded as a conformance finding against the tool rather than dropped from its contract.

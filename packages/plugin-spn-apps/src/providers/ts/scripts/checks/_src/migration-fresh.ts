@@ -9,6 +9,9 @@
 // It judges only the SQL the write introduces (a migration already in the repository is never read unless it is edited), and
 // it reads its siblings only to find which table each one creates. A table that no sibling creates is not judged: the
 // framework's own tables are created outside the module's migrations.
+// A table counts as created however it is made: `CREATE TABLE x (...)` (with or without LIKE), `CREATE TABLE x PARTITION OF y` and
+// `CREATE TABLE x AS SELECT ...`. An ALTER inside the file that creates the table (a foreign key two tables hold on each other)
+// passes, and so does a seed migration that holds no ALTER.
 //
 //   hook :  migration-fresh.ts       (PreToolUse JSON on stdin; denies with the creating migration named)
 
@@ -29,7 +32,7 @@ export const watched = (path: string) => /\/migrations\/[^/]+\.ts$/.test(slashed
 
 const IDENT = String.raw`[A-Za-z_]\w*`;
 const QUALIFIER = String.raw`(?:(?:\$\{[^}]*\}|${IDENT})\s*\.\s*)?`;
-const CREATE_TABLE = new RegExp(String.raw`\bCREATE\s+(?:UNLOGGED\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?${QUALIFIER}(${IDENT})\s*\(`, "gi");
+const CREATE_TABLE = new RegExp(String.raw`\bCREATE\s+(?:UNLOGGED\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?${QUALIFIER}(${IDENT})\s*(?:\(|PARTITION\s+OF\b|AS\b)`, "gi");
 const ALTER_TABLE = new RegExp(String.raw`\bALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?${QUALIFIER}(${IDENT})\b([^;]*)`, "gi");
 
 /** The tables a migration's text creates, lower case, outside its comments. */
