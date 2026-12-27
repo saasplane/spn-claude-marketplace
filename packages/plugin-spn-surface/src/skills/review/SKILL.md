@@ -12,7 +12,7 @@ description: Review the pages of a site or an app that exist. Use when the user 
         "seen": "827e9b30"
       },
       {
-        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
         "seen": "315249c6"
       },
       {

@@ -130,6 +130,10 @@
       "signature": "spnutils data asset update [options] <dataset> <id>"
     },
     {
+      "command": "data check",
+      "signature": "spnutils data check [options] [code]"
+    },
+    {
       "command": "data dataset activate",
       "signature": "spnutils data dataset activate [options] <dataset>"
     },
@@ -426,12 +430,24 @@
       "signature": "spnutils repo create [options] <name>"
     },
     {
+      "command": "repo docs concept",
+      "signature": "spnutils repo docs concept [options]"
+    },
+    {
+      "command": "repo docs split",
+      "signature": "spnutils repo docs split [options] <file> <heading>"
+    },
+    {
       "command": "repo promote",
       "signature": "spnutils repo promote [options] <to>"
     },
     {
       "command": "repo prove",
       "signature": "spnutils repo prove [options] [command]"
+    },
+    {
+      "command": "repo prove prune",
+      "signature": "spnutils repo prove prune [options]"
     },
     {
       "command": "repo prove push",

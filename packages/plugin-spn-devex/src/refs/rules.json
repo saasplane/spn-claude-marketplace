@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "5426ae89"
+    "commit": "fe4624d8"
   },
   "rules": [
     {
@@ -121,7 +121,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Model",
       "decision": null,
       "restated": [
@@ -732,7 +732,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "Before the agent produces content, it designs the structure that content will live in and shows it to you",
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Structure before content",
       "decision": null,
       "restated": [
@@ -2684,7 +2684,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The design of a page comes after the contract, in real units",
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Design landing — what the design lands as",
       "decision": null,
       "restated": [
@@ -2713,7 +2713,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Every term a construct page defines has its term in the contract, and the contract holds nothing a construct did not decide",
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Construct to contract — The Contract term column is the bridge",
       "decision": null,
       "restated": [
@@ -3555,7 +3555,7 @@
       },
       "class": "stated in a skill",
       "sentence": "spec-first",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "The design is the docs, never a document beside them",
       "decision": null,
       "restated": [
@@ -3643,7 +3643,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Named ends — both ends are named",
       "decision": null,
       "restated": []
@@ -3723,7 +3723,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The DevEx stages are seven, and this phase covers both deciding a node's shape and designing a requirement inside it",
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Model",
       "decision": null,
       "restated": [
@@ -3751,8 +3751,8 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "Bootstrap is a stage of its own, it reads first, before ideate, and it is what `DEVEX_BOOTSTRAP` serves",
-      "chapter": "02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
+      "sentence": "Bootstrap is no stage: it comes before the seven, and `DEVEX_BOOTSTRAP` is a skill that reads at ideate",
+      "chapter": "02-constructs/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "Overview",
       "decision": null,
       "restated": [
@@ -4142,7 +4142,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The local stack keeps one domain for each app and one database, and a workstream resets and migrates it rather than registering a second host or database",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The local stack",
       "decision": null,
       "restated": [
@@ -4305,7 +4305,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": "DEC.DEVEX.FUNCTION.090",
       "restated": [
@@ -4329,7 +4329,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": "DEC.DEVEX.FUNCTION.091",
       "restated": [
@@ -4353,7 +4353,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": "DEC.DEVEX.FUNCTION.092",
       "restated": [
@@ -4377,7 +4377,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": "DEC.DEVEX.FUNCTION.093",
       "restated": [
@@ -4401,7 +4401,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": "DEC.DEVEX.FUNCTION.094",
       "restated": [
@@ -4425,7 +4425,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": "DEC.DEVEX.FUNCTION.095",
       "restated": [
@@ -4449,7 +4449,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4473,7 +4473,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4497,7 +4497,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A partner's or developer's idea is unfolded in one order, the one their own words lead",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How an idea is unfolded on day zero",
       "decision": null,
       "restated": [
@@ -4531,7 +4531,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4555,7 +4555,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4579,7 +4579,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4603,7 +4603,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4627,7 +4627,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4670,7 +4670,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Bootstrap opens on a door with three paths — start a new platform, join an existing platform, or just look around — and only the first two create anything; after the one install and `spnutils workspace init`, every skill and every `spnutils` command is the agent's to run",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The door",
       "decision": null,
       "restated": [
@@ -4699,7 +4699,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The accounts and sign-ins no tool can create are the foundation workstream's Ground section, each item with the check that says it is already done; the agent checks the ground and never decides it, an item turns Done only when its check passes, and a check that reads a cloud account runs only with the developer's approval at that step",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The ground",
       "decision": null,
       "restated": [
@@ -4728,7 +4728,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The joining path asks one question, where the team lives — its GitHub organization or its estate repository — then mints the workspace, clones and wires the repositories the estate declares, walks the sign-ins and the team's provider keys, runs the local stack from the pinned versions, and closes on an onboarding read; it asks no estate question and creates nothing beyond the local workspace",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The joining path",
       "decision": null,
       "restated": [
@@ -4757,7 +4757,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A new platform's first workstream, the organization, is written from bootstrap's layout data after a few questions in chat — the path, the workspace's name, who the platform is for and the product in one sentence — and the next one or two, one product's shape and its first build, are written from the same data when the partner takes them; the partner plans the rest",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The first workstream",
       "decision": null,
       "restated": [
@@ -4786,7 +4786,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Each web app's surface categories are named, `MARKETING`, `RESOURCES`, `MARKETPLACE`, `DASHBOARD` or `PORTAL`, and never only `SITE` or `APP`",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The first workstream",
       "decision": null,
       "restated": [
@@ -4878,7 +4878,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "The product's whole shape — what this phase decides for a product",
       "decision": null,
       "restated": [
@@ -4897,7 +4897,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A proposal with one sign of complexity or more goes to one fresh panel before you see it",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "The challenge round",
       "decision": null,
       "restated": [
@@ -4931,7 +4931,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Before any card is raised, at any number of signs, the agent asks whether what you have already said in the exchange answers it",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "The challenge round",
       "decision": null,
       "restated": [
@@ -4960,7 +4960,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A docs finding in a file the turn wrote is sent back and fixed before the reply",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "The challenge round",
       "decision": null,
       "restated": [
@@ -5184,7 +5184,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Before a change opens on a new shape, the agent draws the model whole, its constructs, its boundaries, its domains, what each owns and how they compose, and walks every reader through it on paper.",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "A new shape is drawn whole before a change opens",
       "decision": null,
       "restated": [
@@ -6358,7 +6358,7 @@
       "sentence": "Every `data` and `artifacts` command takes `--store <name>`",
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "data — the datasets a repository holds",
-      "decision": null,
+      "decision": "DEC.DEVEX.UTILS.545",
       "restated": [
         {
           "plugin": "spn-apps",
@@ -8300,7 +8300,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Classify the altitude before you classify the change",
       "decision": null,
       "restated": []
@@ -8693,7 +8693,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "The `workstreams` node holds only what the folder tree cannot show",
+      "sentence": "In the old shape the `workstreams` node holds only what the folder tree cannot show; the new shape has no such node",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The number is assigned once",
       "decision": null,
@@ -11648,7 +11648,7 @@
         "check": "permanent-branch"
       },
       "class": "checked",
-      "sentence": "A workstream commits on one branch in each repository its rows name, `feat/<NNN>-<subject>`, and every arc commits on it by path",
+      "sentence": "A workstream commits on one branch in each repository its rows name, `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change), and every arc commits on it by path",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A workstream works on one branch per repository",
       "decision": "DEC.DEVEX.WORKSPACE.314",
@@ -12360,6 +12360,25 @@
       "sentence": "Every workstream folder carries a number, assigned once in creation order",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The number is assigned once",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.356",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "The next workstream number is the highest number in the `<org>-workstreams` dataset on origin plus one, and no counter lives on the machine",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "The next number is read from the dataset",
       "decision": null,
       "restated": [
         {
@@ -19920,9 +19939,9 @@
       "id": "RULE.DEVEX.WORKSPACE.753",
       "level": "MUST",
       "params": {
-        "skill": "spn-devex/execute"
+        "check": "long-run"
       },
-      "class": "stated in a skill",
+      "class": "checked",
       "sentence": "A long check runs on a static build, and hot reload serves only the change being made",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A page is proved by its values, in the arc's final row",
@@ -19937,11 +19956,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "A workstream works on one branch per repository"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/execute/SKILL.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -20196,7 +20210,7 @@
       "sentence": "A rail label drops the leading words that repeat its domain's or its group's own name, by this rule and no hand-kept list, and the page's title keeps its full name",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The overview set is fixed, and a name says its source",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.767",
       "restated": []
     },
     {
@@ -20209,7 +20223,7 @@
       "sentence": "DevEx reads Artifact, and Artifact never reads DevEx",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "A site's content inside an app",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.768",
       "restated": [
         {
           "plugin": "spn-devex",
@@ -20228,7 +20242,7 @@
       "sentence": "Each dashboard type has its own sections, and a section that is neither Goals, Work nor evidence has no place on it",
       "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
       "heading": "The Work on a dashboard and a goal",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.769",
       "restated": [
         {
           "plugin": "spn-devex",
@@ -20247,7 +20261,7 @@
       "sentence": "A product's site is live only, and a new idea is designed where it is made",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface site — one site for each design language",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.770",
       "restated": [
         {
           "plugin": "spn-surface",
@@ -20266,7 +20280,7 @@
       "sentence": "The home draws a door for each caption and each page",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface site — one site for each design language",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.771",
       "restated": [
         {
           "plugin": "spn-surface",
@@ -20285,11 +20299,30 @@
       "sentence": "Surface is only box layout and styling, and the nodes placed inside decide how they render",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface site — one site for each design language",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.772",
       "restated": [
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.773",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "The agent picks each entry's form, and the review checks the choice",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "An order's patch entries, and its life",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -34930,7 +34963,7 @@
         "skill": "spn-product/review"
       },
       "class": "stated in a skill",
-      "sentence": "Build starts from approved pages, as [RULE.DEVEX.FUNCTION.114](../../../01-devex/01-lifecycle/02-ideate.md#the-products-whole-shape) says.",
+      "sentence": "Build starts from approved pages, as [RULE.DEVEX.FUNCTION.114](../../../01-devex/01-lifecycle/01-ideate.md#the-products-whole-shape) says.",
       "chapter": "04-capabilities/02-support/01-product/09-ships/01-ships.md",
       "heading": "Build starts from approved pages only",
       "decision": null,

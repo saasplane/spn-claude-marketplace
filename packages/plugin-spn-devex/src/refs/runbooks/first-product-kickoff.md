@@ -3,7 +3,7 @@
   "id": "first-product-kickoff",
   "type": "RUNBOOK",
   "title": "Kick off the first product",
-  "stage": "bootstrap",
+  "stage": "ideate",
   "owner": "spn-devex",
   "version": 1,
   "triggers": [
@@ -55,7 +55,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/first-product-kickoff.md",
         "section": null,
-        "seen": "08c2aad5"
+        "seen": "44d825bb"
       }
     ]
   }

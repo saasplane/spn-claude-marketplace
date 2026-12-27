@@ -37,6 +37,20 @@ ok("a check line counts nothing", rows.every((r) => r.dimensions.DAY !== undefin
 ok("the rows pass the source's own check", checkRows(rows).length === 0, checkRows(rows).join(" · "));
 ok("a row with no day and a stage outside the set are refused", checkRows([{ metricCode: "DVX.WORK.TOKENS", value: 1, dimensions: { DAY: "", WORKSTREAM: "1", STAGE: "BOOTSTRAP" }, labels: null }]).length === 2);
 
+console.log("\n=== the stage list is the book's: Ideate, Design, Build, Test, Deliver, Measure, Operate, and Bootstrap is no stage");
+{
+  const staged = ledgerRows([
+    { mtype: "COMMAND", at: "2026-12-22T10:00:00Z", ms: 60000, workstream: 42, stage: "BOOTSTRAP" },
+    { mtype: "COMMAND", at: "2026-12-22T10:05:00Z", ms: 120000, workstream: 42, stage: "DESIGN" },
+  ]);
+  const at = (stage) => staged.rows.find((r) => r.metricCode === "DVX.WORK.COMMAND_MINUTES" && r.dimensions.STAGE === stage)?.value;
+  ok("a command tagged BOOTSTRAP counts as IDEATE work", at("IDEATE") === 1 && at("BOOTSTRAP") === undefined, JSON.stringify(staged.rows.map((r) => r.dimensions)));
+  ok("DESIGN is a stage of the ledger and is not noted as foreign", at("DESIGN") === 2 && staged.notes.foreignStage === 0, String(staged.notes.foreignStage));
+  const { STAGES, stageLabel } = await import(join(LIB, "..", "commands", "debug", "time.ts"));
+  ok("the time table runs Ideate, Design, Build, Test, Deliver, Measure, Operate, with no Bootstrap", STAGES.join(",") === "IDEATE,DESIGN,BUILD,TEST,DELIVER,MEASURE,OPERATE", STAGES.join(","));
+  ok("the time table counts a BOOTSTRAP line under IDEATE", stageLabel("BOOTSTRAP") === "IDEATE" && stageLabel("DESIGN") === "DESIGN");
+}
+
 console.log("\n=== cost");
 {
   const priced = ledgerRows([

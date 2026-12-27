@@ -23,7 +23,10 @@ export const describe = "where the commands' time went: a window or a workstream
 const KINDS: { kind: Kind; label: string }[] = [
   { kind: "reading", label: "Reading" }, { kind: "change", label: "Changing" }, { kind: "proof", label: "Running" }, { kind: "managing", label: "Bookkeeping" },
 ];
-const STAGES = ["BOOTSTRAP", "IDEATE", "BUILD", "TEST", "DELIVER", "MEASURE", "OPERATE"];
+/** The lifecycle stages in order. Bootstrap is no stage: a line tagged `BOOTSTRAP` is counted under IDEATE (`stageLabel`). */
+export const STAGES = ["IDEATE", "DESIGN", "BUILD", "TEST", "DELIVER", "MEASURE", "OPERATE"];
+/** The stage a telemetry tag counts under. */
+export const stageLabel = (stage: string): string => (stage === "BOOTSTRAP" ? "IDEATE" : stage);
 const OUTSIDE = "Outside a stage";
 
 export type TimeLine = { stage: string; commands: number; minutes: number; byKind: Record<string, number> };
@@ -47,7 +50,8 @@ export function readTimeByStage(root: string, target: string, session: string | 
         if (!(key === named || (/^\d{3}$/.test(named) && !!key && key.startsWith(`${named}-`)))) continue;
       }
       const ms = typeof one.ms === "number" && one.ms > 0 ? one.ms : 0;
-      const stage = word(one.stage) ?? OUTSIDE;
+      const tagged = word(one.stage);
+      const stage = tagged ? stageLabel(tagged) : OUTSIDE;
       const call = (one.call && typeof one.call === "object" ? one.call : {}) as Record<string, unknown>;
       const kind = one.mtype === "TEST" ? "proof" : classOfCommand(call);
       const held = lines.get(stage) ?? { stage, commands: 0, minutes: 0, byKind: {} };

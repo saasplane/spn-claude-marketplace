@@ -3,7 +3,7 @@
   "id": "{{kebab-case id, the file's name}}",
   "type": "RUNBOOK",
   "title": "{{the moment, in the reader's words}}",
-  "stage": "{{bootstrap · ideate · build · test · deliver · measure · operate · window}}",
+  "stage": "{{ideate · design · build · test · deliver · measure · operate · window}}",
   "owner": "{{the plugin that carries it: spn-devex, spn-apps or spn-infra}}",
   "version": 1,
   "triggers": [
@@ -30,7 +30,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/runbook/runbook-template.md",
         "section": null,
-        "seen": "c46d87c2"
+        "seen": "2f955af1"
       }
     ]
   }

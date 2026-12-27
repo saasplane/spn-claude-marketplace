@@ -55,7 +55,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/industry-brief.md",
         "section": null,
-        "seen": "484860d1"
+        "seen": "f737e11d"
       }
     ]
   }
@@ -76,7 +76,7 @@ A partner has described its business and the brief does not exist yet, or a part
 
 1. Name the lenses the brief covers, in the reader's words.
 2. Research one lens at a time from named and dated sources, and record each fact read with `spn-devex workstream fact write`.
-3. Write the brief into the purpose part of the workspace repository, one agreed page at a time, with the [brief skill](../02-ideate.md).
+3. Write the brief into the purpose part of the workspace repository, one agreed page at a time, with the [brief skill](../01-ideate.md).
 4. Give every figure its source mark; nothing in the business is invented.
 5. When a part is stale, refresh that part and leave the rest.
 

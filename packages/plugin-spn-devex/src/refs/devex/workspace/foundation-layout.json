@@ -1,7 +1,7 @@
 {
   "layout": "foundation",
   "version": 2,
-  "restates": "spn-foundation docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md § The short bootstrap · docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md § The foundation workstream · docs/02-constructs/01-devex/05-workspace/02-workstream.md § Written from a layout",
+  "restates": "spn-foundation docs/02-constructs/01-devex/01-lifecycle/00-bootstrap.md § The short bootstrap · docs/04-capabilities/01-devex/01-lifecycle/00-bootstrap.md § The foundation workstream · docs/02-constructs/01-devex/05-workspace/02-workstream.md § Written from a layout",
   "questions": [
     {
       "id": "path",

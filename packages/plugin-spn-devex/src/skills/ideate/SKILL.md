@@ -12,11 +12,11 @@ description: Decide what a node IS, and design a requirement inside that shape -
         "seen": "827e9b30"
       },
       {
-        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
         "seen": "315249c6"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
         "section": "The challenge round",
         "seen": "66dd6f81"
       },
@@ -220,7 +220,7 @@ The full text of all three is in [`refs/devex/workspace/workstream.md`](../../re
 
 ## What you hand over, and what you never do
 
-`FRAME` reads **only `AGREED` sections** and writes the seats: `Why` → `01-purpose` (the six pages: why, vision, people, what, how, goals), `Who` → `01-purpose/03-people.md`, the outcomes → behavior rows with ids. Those sections then flip to `REALIZED`.
+`FRAME` reads **only `AGREED` sections** and writes the seats: `Why` → `01-purpose` (the six pages: why, vision, who, what, how, goals), `Who` → `01-purpose/03-who.md`, the outcomes → behavior rows with ids. Those sections then flip to `REALIZED`.
 
 - **Never write into `docs/`.** One file, at the repository root.
 - **Never design.** Fields, tables, signatures are `plan` and later.
