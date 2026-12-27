@@ -49,6 +49,7 @@ The ground is what must exist before you can create a repository or stand an est
 - **An item turns Done only when its check passes.** `gh auth status`, `spnutils workspace status`, a registry read as the person, `spnutils workspace env show` for the keys. Their word that it is done is not the check.
 - **A cloud read waits for their yes at that step.** The cloud account, Organizations, the quota case and the identity seat are read only, each on the developer's approval at that step, and no AWS read happens before it. Ask each time.
 - **The first build waits only on the items marked `GO`.** The organization and a product's shape need Node and `spnutils` only, and Docker, keys and the local stack are checked at the first build. A founder with no domain or cloud account yet finishes both, and the `CLOUD` items carry to the cloud walk.
+- **The cloud is the partner's own account, never one Launchpad hosts.** Launchpad never vends or manages a partner's AWS account, so the ground's cloud items name the partner's own account and the role they grant, and each apply waits for their approval; there is no vended or managed-account mode. Before AWS is connected the work runs with no cloud: the bootstrap pages and the runner's local estate.
 - **The decisions stay in the workstreams.** The domain's name, the cloud and the region are the founder's answers, never the ground's; the ground only says whether what was decided exists yet.
 
 ## A new platform — a short bootstrap, and the partner plans the rest
