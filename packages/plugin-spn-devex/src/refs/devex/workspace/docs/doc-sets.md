@@ -5,16 +5,16 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/README.md",
-        "seen": "828cfedf"
+        "seen": "2a0090d2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "05645ab4"
+        "seen": "a3c551a3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The masthead, and the opening",
-        "seen": "f78e60b7"
+        "seen": "ddba79ac"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
@@ -23,19 +23,19 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-        "seen": "1af7efc6"
+        "seen": "ca3da106"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "f06f1c51"
+        "seen": "901974e4"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-        "seen": "64e463fc"
+        "seen": "d8396313"
       },
       {
         "path": "spn-foundation/CONCEPT.md",
-        "seen": "e030a4da"
+        "seen": "5aba1f0a"
       }
     ],
     "decisions": [
@@ -112,6 +112,22 @@ Documentation is not one place. Resolve which surface a change belongs to **befo
 - **A page speaks to you, never about "the developer".** Say *you*, *your team* or *SaaS Plane's team*. Name the role that acts when a role matters (*the architect signs off*), and say *you* when the actor is the reader.
 - **A reader never meets a rule id in running text.** A rule's tag belongs to the source: it is how a check, a test and a restatement find the rule. A sentence a person reads says the rule in words and leaves the id out. The source keeps its tag, and the build that draws a page strips it, so a drawn page holds no rule id at all.
 - **A house word is explained where a page first uses it, and the list of house words is data.** A house word is one this book gives its own meaning, such as seam, port, estate, lens, construct, register, enablement, seat, arc, tier, node and kind. Each page explains one in a clause the first time it appears, and then uses it. A new house word enters the list in the same change that first uses it.
+
+## A docs page's head and its facts grid
+
+**A page runs top to bottom in one order: the head, an optional summary, the facts grid, then the sections, and the first section is `## Overview`.** The head is the eyebrow, the title, the description and the head facts. The eyebrow is the page type's word, or, for a category, its depth: Section, Area, Domain or Subdomain. The head facts are the short ones, `Status` and `Updated`, and they are never a list. The facts grid holds `For` and the longer facts the page type carries. `For` is always in the grid, drawn from the `personaCodes` records, and there is no "Who it's for" widget. Each part is read from the page's head block and never from the body.
+
+| Page type | Head facts | Facts grid |
+| --- | --- | --- |
+| CONCEPT | none | `For` |
+| CATEGORY | `Status` · `Updated` | `For` |
+| SEAT › PURPOSE | `Status` · `Updated` | `For` |
+| SEAT › CONSTRUCT | `Status` (none in a foundation repository) · `Updated` | `For` |
+| SEAT › BEHAVIORS | `Status` (rolled up) · `Updated` | `For` · the domain |
+| SEAT › COMPASS | `Updated` | the organization or the product · its environments |
+| SEAT › GLOSSARY, RULES, DECISIONS | `Updated` | nothing |
+
+The templates in `templates/docs/` carry the same head, so a page copied from one starts in this shape.
 
 ## Seats by repository kind
 
