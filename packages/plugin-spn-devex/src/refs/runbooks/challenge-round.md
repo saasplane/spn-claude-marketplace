@@ -34,6 +34,18 @@
       "do": "End the proposal as a card or a suggestion, and keep one proposal current",
       "command": "spn-devex workstream question raise",
       "rule": "RULE.DEVEX.AGENT.185"
+    },
+    {
+      "id": "marks",
+      "do": "Mark each part of the proposal Today (with its source), Decided (with its anchor) or New; a New part names its nearest existing construct, or says none was found",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.221"
+    },
+    {
+      "id": "views",
+      "do": "Show the panel's verdict in the proposal's Views",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.203"
     }
   ],
   "doneWhen": {
@@ -49,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/challenge-round.md",
         "section": null,
-        "seen": "d57cba3a"
+        "seen": "5f071f97"
       }
     ]
   }
@@ -72,6 +84,8 @@ You are about to put a shape in chat, or to write a go's first plan. Fresh panel
 2. Convene the lenses with the `spn-panel` agent, one lens each, and read their first answers before any proposal is written.
 3. Draft from what they said, and cut it.
 4. Propose once, and end it as a card or a suggestion so the proposal is kept current in one place.
+5. Mark each part of the proposal Today (with its source), Decided (with its anchor) or New; a New part names its nearest existing construct, or says none was found.
+6. Show the panel's verdict in the proposal's Views.
 
 ## Done when
 

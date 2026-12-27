@@ -58,6 +58,12 @@
       "do": "Log the milestone",
       "command": null,
       "rule": "RULE.DEVEX.WORKSPACE.275"
+    },
+    {
+      "id": "approval",
+      "do": "A release is an outside change: the developer's approval comes first, the release goes on the ledger from the command's own success line, and a claim of released is checked against it",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.218"
     }
   ],
   "doneWhen": {
@@ -73,7 +79,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/candidate-and-release.md",
         "section": null,
-        "seen": "4a9b23ae"
+        "seen": "4b19912a"
       }
     ]
   }
@@ -102,6 +108,7 @@ The developer has said go for a release, or a candidate is due before one. A maj
 8. Log the [milestone](milestone.md).
 
 Never `npm publish` or `pnpm publish`; `publish-lockstep` refuses both.
+9. A release is an outside change: the developer's approval comes first, the release goes on the ledger from the command's own success line, and a claim of released is checked against it.
 
 ## Done when
 

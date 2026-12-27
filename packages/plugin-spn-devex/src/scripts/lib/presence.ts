@@ -171,12 +171,12 @@ export function readPresence(root: string, now: number = Date.now()): PresenceRe
 // ---------------------------------------------------------------------------- the greeting
 
 /** The clock line for a welcome, and whether the catch-up follows it, or null where there is no `developer` node. */
-export function clockLine(root: string, name: string | null, now: number = Date.now()): { line: string; catchUp: boolean } | null {
+export function clockLine(root: string, name: string | null, now: number = Date.now()): { line: string; catchUp: boolean; since?: string } | null {
   const developer = readDeveloper(root);
   if (!developer) return null;
   const last = lastMessageAt(root);
   if (last !== null && now - last >= NIGHT_AWAY_MS)
-    return { line: `Welcome back. You've been away since ${clockText(localTime(last, developer))}.`, catchUp: true };
+    return { line: `Welcome back. You've been away since ${clockText(localTime(last, developer))}.`, catchUp: true, since: clockText(localTime(last, developer)) };
   const { hour } = localTime(now, developer);
   const who = name ? `, ${name}` : "";
   if (hour < 5) return { line: `It's ${hour % 12 || 12} a.m. for you, a late one.`, catchUp: false };

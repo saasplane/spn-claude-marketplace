@@ -117,8 +117,6 @@ try {
     ...stopRun("12:06:01", "x", { "go-next": "DENY" }),
     ...stopRun("12:07:01", "y", { window: "DENY" }),
   ].join("\n") + "\n");
-  // The old sendbacks.jsonl is gone from the code; one left on disk adds nothing.
-  writeFileSync(join(folder, "sendbacks.jsonl"), JSON.stringify({ at: "2026-10-10T12:00:00Z", session: "w", agent: null, event: "Stop", check: "runnable", workstream: null, finding: "0123456789ab" }) + "\n");
   const data = JSON.parse(typed(second, "show", "--json").out);
   const turn = data.sendBacks?.turnEnd, calls = data.sendBacks?.toolCalls;
   const of = (part, name) => part?.checks.find((one) => one.check === name);
@@ -131,7 +129,7 @@ try {
   ok("where the log holds nothing to judge by, Unanswered is null", of(turn, "go-next")?.unanswered === null && of(turn, "window")?.unanswered === null);
   ok("Checks to fix lists the check with more than half unanswered, and not the one with exactly half",
     data.toFix.length === 1 && data.toFix[0].check === "runnable" && data.toFix[0].unanswered === 2, JSON.stringify(data.toFix));
-  ok("[MKT.SCRIPTS.328] a sendbacks.jsonl left on disk adds nothing: the send-backs are the DENY rows", turn?.sent === 8 && calls?.sent === 3);
+  ok("[MKT.SCRIPTS.328] the send-backs are the DENY rows of hooks.jsonl alone", turn?.sent === 8 && calls?.sent === 3);
 
   const printed = typed(second, "show").out;
   const found = printed.indexOf("Found"), denies = printed.indexOf("Denies"), events = printed.indexOf("Event");

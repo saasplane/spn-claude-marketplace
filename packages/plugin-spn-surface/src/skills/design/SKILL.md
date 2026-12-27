@@ -747,6 +747,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A feature's title line takes facts of its own, `titleFacts`** (`RULE.SUPPORT.SURFACE.687` · MUST · skill:spn-surface/design)
 - **The row draws Clear only where it saves work: two filters or more, and one of them off its default** (`RULE.SUPPORT.SURFACE.688` · MUST · skill:spn-surface/design)
 - **`lookParts` frames one part, and a frame round the whole feature is `DSFeatureCard`'s** (`RULE.SUPPORT.SURFACE.689` · MUST · skill:spn-surface/design)
+- **A feature's items stand by whether they open something: a `GRID` with no picture beside, doors with a mark and an arrow, plain points with a bare icon** (`RULE.SUPPORT.SURFACE.716` · MUST · skill:spn-surface/design)
 - **A card pads nothing, and the unit it holds is the whole of it** (`RULE.SUPPORT.SURFACE.690` · MUST · skill:spn-surface/design)
 - **A record's controls belong to the host that holds it** (`RULE.SUPPORT.SURFACE.692` · MUST · skill:spn-surface/design)
 - **The head of a group, in a form, a card, a popover or a builder, is a `DSItem` at `GROUP`, its title and the line on what the group holds as its description** (`RULE.SUPPORT.SURFACE.693` · MUST · skill:spn-surface/design)

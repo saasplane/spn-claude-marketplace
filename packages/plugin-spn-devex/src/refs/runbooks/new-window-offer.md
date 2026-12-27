@@ -34,6 +34,12 @@
       "do": "Give the handover only when the developer says yes; a forced stop gives it at once",
       "command": "spn-devex workstream handover",
       "rule": "RULE.DEVEX.WORKSPACE.387"
+    },
+    {
+      "id": "short-welcome",
+      "do": "A window opened on a handover is welcomed short, so it needs no orientation",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.164"
     }
   ],
   "doneWhen": {
@@ -49,7 +55,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/new-window-offer.md",
         "section": null,
-        "seen": "449f694e"
+        "seen": "d6d58f1b"
       }
     ]
   }
@@ -72,6 +78,7 @@ You are in a window that has run long, or a night go keeps rows and helpers runn
 2. Find the clean point with `spn-devex workstream go show`: nothing of this window's arcs running, no helper of its own out. When none is near, offer anyway once past the line above.
 3. End the reply with the offer, as its last line.
 4. Give nothing more until the developer answers. On yes, run the [handover](handover.md).
+5. A window opened on a handover is welcomed short, so it needs no orientation.
 
 ## Message shape
 

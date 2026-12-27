@@ -3461,7 +3461,8 @@
           },
           "item": {
             "surface": "NONE",
-            "raised": false
+            "raised": false,
+            "media": "ICON"
           }
         },
         "status": "BUILT",

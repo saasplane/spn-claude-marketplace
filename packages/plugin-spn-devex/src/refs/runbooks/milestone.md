@@ -36,6 +36,12 @@
       "do": "Tell it to the developer as a teammate would, in one warm line",
       "command": null,
       "rule": "RULE.DEVEX.WORKSPACE.206"
+    },
+    {
+      "id": "review",
+      "do": "After a group of changes, run the change reviewer before the work is called ready; ready needs that review and a passing proof",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.206"
     }
   ],
   "doneWhen": {
@@ -51,7 +57,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/milestone.md",
         "section": null,
-        "seen": "0dca43b6"
+        "seen": "97c73562"
       }
     ]
   }
@@ -74,6 +80,7 @@ A pull request has merged, a release has shipped, an arc has landed or a workstr
 2. Write a note in the arc's log with `spn-devex workstream row note`.
 3. Write the progress line with `spn-devex workstream progress write`.
 4. Say it to the developer in one warm line.
+5. After a group of changes, run the change reviewer before the work is called ready; ready needs that review and a passing proof.
 
 ## Done when
 

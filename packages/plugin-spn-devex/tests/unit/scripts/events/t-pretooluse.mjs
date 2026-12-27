@@ -638,7 +638,7 @@ console.log("\n=== pretooluse — the chain's cost per call");
 // ---------------------------------------------------------------- the root and the send-back line (036 N015 E23, E24)
 {
   const { telemetryFolder, writeSwitch } = await import("../../../../../plugin-support-lib/src/lib/debug-store.ts");
-  // A send-back is a CHECK row with verdict DENY in hooks.jsonl; sendbacks.jsonl is gone.
+  // A send-back is a CHECK row with verdict DENY in hooks.jsonl; no log of its own holds it.
   const sendbacks = () => { try { return readFileSync(join(telemetryFolder(WORKSPACE), "hooks.jsonl"), "utf8").trim().split("\n").filter(Boolean).map((line) => JSON.parse(line)).filter((row) => row.mtype === "CHECK" && row.verdict === "DENY"); } catch { return []; } };
   const check = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${String(detail).slice(0, 400)}`}`); };
   const HOOK = `${HOOKS}/src/scripts/events/pretooluse.ts`;
@@ -713,8 +713,8 @@ console.log("\n=== pretooluse — the chain's cost per call");
   console.log(`  ${denied.length ? "FAIL" : "PASS"}  [MKT.HOOKS.497] no trigger ever denies: ${triggers.length} triggers, ${verdicts.map(([kind]) => kind).join(" ")}\n        ${denied.map(([, said]) => said.slice(0, 200)).join(" | ")}`);
   n += 1;
   const sizes = verdicts.filter((_, index) => triggers[index].tool_name !== "Write").map(([, said]) => Buffer.byteLength(said));
-  if (sizes.some((size) => size > 1500)) failed += 1;
-  console.log(`  ${sizes.some((size) => size > 1500) ? "FAIL" : "PASS"}  [MKT.HOOKS.497] a note stays within 1,500 bytes: ${sizes.join(", ")}`);
+  if (sizes.some((size) => size > 1800)) failed += 1;
+  console.log(`  ${sizes.some((size) => size > 1800) ? "FAIL" : "PASS"}  [MKT.HOOKS.497] a note stays within its cap (1,800 bytes shared by a kind's card and the work note): ${sizes.join(", ")}`);
 }
 
 {

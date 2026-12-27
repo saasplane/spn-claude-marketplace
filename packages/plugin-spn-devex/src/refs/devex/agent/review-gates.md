@@ -1,0 +1,89 @@
+<!-- spn:plugin
+{
+  "type": "REFERENCE",
+  "restates": {
+    "docs": [
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+        "seen": "7a463fcf"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md",
+        "seen": "c5df2b38"
+      }
+    ]
+  }
+}
+-->
+
+# Review gates and file kinds — read, discuss, write, prove, each closes with an enough check
+
+Read this when you propose a shape, write a file of a kind you have not written in this window, commit, or are about to say *done* or *ready*. A **step** is one of read, discuss, write, prove. An **enough check** says a step has gone far enough to leave. A **patch** is the commits since the last change review was started.
+
+## An ask reaches only the steps it needs
+
+Decide which steps an ask reaches before you act, and record them as the work context's `steps`: a question or a read **reads**; a discussion **reads and discusses**; a small fix **reads, writes and proves**; a change or a go takes **all four**. Only the checks of those steps run, and the review and proof check at *Stop* applies only when write or prove is among them, so a read-only answer is never sent back for a missing review. An ask can move up a step (a question turns into *so fix it*); the step is gained from there and never backdated. When nothing sets it, the last request reads only, until the window writes a file, which adds write and prove from that write on.
+
+## A review is owed by what an act changes
+
+**1 · Read only** (a file, an external website, a doc, a status, `infra show`, `git log`): no review and no ledger check; a claim drawn from a read names its source (file, URL or command). **2 · A change in the workspace**: the thing's own review, from its card. **3 · A change beyond the workspace** (infra local or cloud, a registry release, a GitHub push or merge, anything another person receives): its review and the developer's approval before; for infra, the declaration diff as one line for each choice, then `spnutils infra validate`, `spnutils infra test <run>`, the plan read back against the spn-infra review skill, approval, then the pipeline (cloud) or the layer's own up or down command (local). The loop stream counts only acts that change something, and the read ledger feeds source checks alone.
+
+## The loop, the checks and the hook events
+
+| Step | Enough means | The check | Hook event |
+| --- | --- | --- | --- |
+| **Read** | every claim about today has a source you read | a source cited before the claim; the paths you read are on the ledger | `PreToolUse` on a read, `Stop` |
+| **Discuss** | the choice was argued, and what is open is the developer's | marks with an anchor, the challenge round, cards | `Stop`, `SubagentStop` (the panel) |
+| **Write** | each file has its kind's place, name and shape, and the patch was read whole | the kind's card and notes at the write, one reader for each patch | `PreToolUse` on a write, `PostToolUse` on a commit |
+| **Prove** | reviewed and run before ready | a review and a passing proof on the ledger | `PostToolUse` on a proof run, `Stop` on a claim |
+
+In **ideation** read and discuss dominate (facts pinned, a marked preview, a fresh panel view for each sign). In **discussion** a reply that sets out a shape carries marks and sources. In **a go** write and prove dominate, and a helper's report lists what it read, the files it touched and its proof.
+
+## Twelve things, each with a card, a gate and a proof
+
+Files (the map below), workstream records (by command only), briefs and helpers, git (commit by path, branches, push tiers), pull requests and merges, releases, running things, the estate (the declaration only; *applied* is the developer's approval and the pipeline's, never your claim), the machine (plugin installs, env values, caches, worktrees), words (replies, proposals, handovers, commit and PR text), memory, and telemetry (hooks only). Most gates exist already (the check names are in the book's table); the ledger holds commits, pushes, pull requests opened, merges, releases, proof runs, reviews and reads today, each put there from the command's own success line (a refused, failed or dry-run command is never an act). The events for a server start and stop and an install are later work.
+
+## The map: where a file may stand
+
+Read the map before you write, not only at the write. Levels: the workspace (repositories, `.spndevex`, `.worktrees`, `spndesk`, `.claude`), a repository (its fixed top folders, from `sprepo.json`), a node (its internals by kind, from `spkind.json`), a workstream (`arcs/` by commands, `notes/` by you), the machine (`~/.saasplane`). Every file is one kind in one of four families: **hand-written** (a card), **command-written** (never by hand: run the command; a hand edit is refused and names it), **built** (never edited or committed: rebuild) and **never touched** (secrets, signing files, personal settings). `spn-devex rules show --path <file>` says what a path is and who writes it; `spn-devex rules place <kind> [--for <subject>]` says where a new file goes; `spn-devex rules show --unknown [<repository>]` lists tracked files no kind names. Every kind has a full card today. `rules place` answers a real path in this workspace for the kinds a new file most often is (contract state, service, entry, web module page, record unit, test spec, docs seat page, dataset record, site page, order and report, work note): its folders are derived from the workspace's repositories (`sprepo.json`) and nodes (`spkind.json`), never typed, and the file's own name is `--for <subject>`. A kind with several files names each (`rules place workstream-order:report`).
+
+## The work context
+
+The window's note keeps what the work is for (purpose), what it rests on (anchors: the order, the decided lines, the developer's words it quotes) and its scope. An order read or written under `notes/N<nnn>/orders/` sets it; before that, the last request is the purpose. The first write of a kind repeats the purpose beside the kind's card. The note also holds the ledger: paths read, commits (success only, with sha), pushes, pull requests opened, merges and releases (success only), reviews, proof runs.
+
+## Read and discuss: mark every part
+
+Mark each part of a proposal **Today** (what exists, with the file and line, record or rule it was read from), **Decided** (settled, with an anchor: the card, the decided line, or the developer's words in quotes) or **New** (added, with why and the book rule the shape follows). A mechanism the developer asked to see proposed is **New**. Open choices are cards. The stop hook sends a reply back once when a part has no mark, a Today line has no source or a Decided line has no anchor; it checks the form, and the panel checks the truth.
+
+```
+| Today   | The write hook reads a docs page against its template by path | checks/page-template.ts:5 |
+| Decided | Notes only, never a refusal                                    | "it should not slow"       |
+| New     | A card of 900 bytes on the first write of a kind               | follows RULE.DEVEX.AGENT.190 |
+```
+
+A **New** part names its nearest existing construct: the file and lines of the nearest real record, type, page or rule and what the part adds, or that you searched and found none; a rule id alone is not a neighbour. A block that shows a file or record of a known kind (a site settings record, a manifest, a definition, a contract state) starts from the map: resolve the kind with `rules show --path` or `rules place`, read its card and one real file of it, and cite that file and its lines beside the block. The stop hook sends a reply back once when either is missing. A correction is a book rule, a plugin check and a backwards pass over the files of that kind that already hold the mistake.
+
+A proposal that adds, changes or removes files shows them as a **tree**, never a table: real paths from the repository root down, each line marked `+` new, `~` changed or `−` removed with one short note, and an unchanged folder only where it places a changed file. A reply that lists three or more files with such marks in a table gets a note to show a tree.
+
+## Write: the kind's card, three notes, one reader
+
+The first write of a kind in a window gets the kind's card (place, name, header and comments, template, up to five rule ids) and the work's purpose; a later write says nothing unless a note fires. The index is `refs/file-kinds.json`, written from the book's file-kinds chapter, and each kind names the work-map row it belongs to. `spn-devex rules show --path <file>` prints the whole entry. A path no kind names gets nothing. The three notes: a file name that departs from its pattern, an exported declaration with no doc comment (contract states and web module pages), and a comment that names a symbol your edit removed. A fourth, for a NEW file whose name only one kind can have (`JOBFooService.ts`) and whose path no kind names: the right place, from `rules place`. A built or never-touched path gets one line, and the loop stream counts it. None refuses; the one refusal of the families is a hand edit of a command-written file.
+
+After a commit, start `spn-devex:spn-change-reviewer` in the background with the patch's files and the work context, and go on. It reports to the arc's `work/` folder and hands back at most 300 words. It runs on `sonnet` for every patch; after twenty reviews compare cost (`debug cost show`) with escapes (`debug loop show`), and move docs-only patches to a smaller model only if their escape rate holds. One runs at a time; a commit made meanwhile joins the next patch.
+
+## Prove: a review and a proof before ready
+
+At `Stop`, on a claim of *done* or *ready*, a patch past the floor (more than three files or more than a hundred changed lines, or a contract, doc, ref or agent path; the lines are read once after each successful commit) with no review started after its last commit, or code, a book page or data with no passing proof in its project, is sent back once. A smaller patch is checked only at *ready*. A claim that the work is *pushed*, *merged* or *released* is sent back once when the ledger holds no such act; a sentence that denies, plans or reports somebody else's act is no claim. It is on in the builders' workspace; `SPN_REVIEW_GATES=on` turns it on elsewhere and `off` turns it off. An arc is ready when its changed files are read whole once more, its pages walked on a static build, and the proof has passed.
+
+## What each check may cost
+
+Lookup at a write 1 ms median, 5 ms slowest 1 in 100; write notes 3 ms and 20 ms (at most 256 KB read, a 50 ms deadline); a ledger append under 1 ms; the stop check 1 ms and 10 ms, reading the ledger only; the reviewer 1 to 3 minutes in the background, about 60,000 tokens in. A check that fails or times out passes.
+
+## The loop stream
+
+`spn-devex debug loop show [--work <arc>] [--since <date>]` shows, for each step, how often its checks fired, were acted on and escaped. `workstream correction write … --step read|discuss|write|prove` records an escape. Estate work owes `infra validate` and `infra test` on the ledger before *ready*. Paths, kinds and counts only.
+
+## Two rules for every window
+
+- **Bring every touched file fully up to date for the change's purpose**: code comments, docs in the same detail for a sample as for the core, tests' names. Never fix one line and leave the rest stale. On a file that already departs from its standard, bring the edited lines to standard and count the rest.
+- **When the direction is clear, act, and ask only what is the developer's to decide.** In the builders' workspace a correction is recorded in two parts: the change and its one **owner** (the app, site or repository it lands in, and nowhere else; a partner never inherits SaaS Plane's own words or layout), then the **reason** with three answers. Does it hold beyond this owner? No is scope `NONE`: stop, it is that owner's decision, and no book or plugin change is suggested. If yes, how far: `PRODUCT`, `STACK` or `BOOK`, written at the highest node that owns it. How firmly: `RULE` with a check when it can fail, `GUIDANCE` when it is judgment. It becomes a book rule, a plugin check and a backwards pass only when the scope is `BOOK` and the strength `RULE`, and the pass runs only over the owners the reason breaks today. `workstream correction write` takes `--owner`, `--reason`, `--scope`, `--strength` and `--breaks`.

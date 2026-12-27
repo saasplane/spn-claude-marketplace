@@ -174,13 +174,13 @@ console.log("\n=== appendLog — a log whose first line has no `v` is moved befo
   same("[MKT.SCRIPTS.179] an empty log is not moved", [existsSync(join(telemetryFolder(empty), "hooks.1.jsonl")), readFileSync(blank, "utf8")], [false, '{"v":1}\n']);
 }
 
-console.log("\n=== no sendbacks.jsonl — a send-back is a DENY row of hooks.jsonl");
+console.log("\n=== a send-back is a DENY row of hooks.jsonl, with no log of its own");
 {
   same("[MKT.SCRIPTS.179] the library no longer exports recordSendBack", "recordSendBack" in store, false);
   const root = fresh();
   writeSwitch(root, "telemetry", true);
   appendLog(join(telemetryFolder(root), "hooks.jsonl"), '{"v":1,"mtype":"CHECK","verdict":"DENY"}');
-  same("[MKT.SCRIPTS.179] the telemetry folder holds the two logs and no sendbacks.jsonl", readdirSync(telemetryFolder(root)), ["hooks.jsonl"]);
+  same("[MKT.SCRIPTS.179] a send-back is written to hooks.jsonl and the telemetry folder holds no other log for it", readdirSync(telemetryFolder(root)), ["hooks.jsonl"]);
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — debug store` : `\n  all ${total} passed — debug store`);

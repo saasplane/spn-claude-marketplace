@@ -41,6 +41,18 @@
       "do": "Give the block once, in the reply, in a fence, with the closing paragraph",
       "command": null,
       "rule": "RULE.DEVEX.AGENT.175"
+    },
+    {
+      "id": "moment",
+      "do": "Write the approved handover moment: the closing shape, the fenced block and the retire paragraph, with a line marked with the ask mark for anything that needs the developer, and list the facts the next window should reuse under read first",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.228"
+    },
+    {
+      "id": "welcome",
+      "do": "The next window opens with the short welcome for a handover: the return heading, the clock line, and three lines",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.164"
     }
   ],
   "doneWhen": {
@@ -56,7 +68,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/handover.md",
         "section": null,
-        "seen": "3e8cee6d"
+        "seen": "ac1add80"
       }
     ]
   }
@@ -80,6 +92,8 @@ The developer has said yes to a new window, the window is stopping with rows sta
 3. Check `live now:` against the helpers that are running in this window. The command reads go-plan parts, so a helper launched on its own is not in it.
 4. Add only what the data cannot say, under the nine labels in their order, each value in the column `do not touch:` sets.
 5. Give the block once, in a fence, under `## ✈️ Handing over <arc> (<title>)` and its two sections, *What we delivered* and *What we learned*, then one paragraph: where the next window picks up, `Thank you 👍`, and asking you to retire this window. The [handover template](../../04-docs/templates/workstream/handover-template.md) holds the nine labels.
+6. Write the approved handover moment: the closing shape, the fenced block and the retire paragraph, with a line marked with the ask mark for anything that needs the developer, and list the facts the next window should reuse under read first.
+7. The next window opens with the short welcome for a handover: the return heading, the clock line, and three lines.
 
 ## Message shape
 

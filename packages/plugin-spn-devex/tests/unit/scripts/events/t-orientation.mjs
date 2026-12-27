@@ -90,7 +90,7 @@ const IN_WORKSPACE = existsSync(resolve(WORKSPACE, ".spndevex"));
 console.log(IN_WORKSPACE ? "\n=== orientation — the real workspace"
   : "\n=== orientation — the real workspace: not run, this copy sits outside one");
 if (IN_WORKSPACE) compare("this workspace, as a window actually sees it", `${WORKSPACE}`,
-  ["Welcome back to SaaS Plane!", "🧭 I hold every stage to its own standards", "The ground is read on asking", "what are we building today?"],
+  ["Welcome back", "The ground is read on asking", "what are we building today?"],
   ["Your team's time belongs to your product.", "I am the DevEx agent"]);
 
 console.log("\n=== orientation — the states this workspace is not in");
@@ -453,16 +453,16 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
     console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}`);
   };
 
-  // THE 🤖 LINE GREETS BY NAME AS THE HEADING DOES, so the body is built for the name a case runs under (DEC.DEVEX.AGENT.105).
-  const PARTNER_SENTENCE = "And I speak for every partner who builds on SaaS Plane, so nothing we change breaks them without a version and a way across.";
+  // THE APPROVED WORDS, 12-26: the first visit's three lines carry no name beyond the heading, and the partner sentence is folded into the 👥 line.
+  const PARTNER_SENTENCE = "I'll also speak up for the partners who build on what we ship.";
   const body = (name = null, builder = false) => [
     "*The AI-native, DevEx-first foundation for building and launching secure, scalable, compliance-ready SaaS products.*",
     "\n&nbsp;\n",
-    `🤖 **I'm your DevEx agent${name ? `, ${name}` : ""}.** Think of me as the teammate who has read every standard in this workspace, so your time goes to the product.`,
+    "🤖 I'm your DevEx agent. I've read every standard in this workspace, so you can spend your time on the product, not on the rules.",
     "\n&nbsp;\n",
-    "🧭 I hold every stage to its own standards, and we prove each step together: **Start** (Bootstrap, Source control) · **Plan** (Ideate) · **Build** (Develop, Test) · **Ship** (Provision, Deliver) · **Run** (Operate).",
+    "🧭 We'll take things from the first idea to a running product together, one stage at a time, and I'll make sure each step is proven before we move on.",
     "\n&nbsp;\n",
-    "👥 I bring every role's view to the table as we talk the work through: **Leadership** (Chief executive, Product leader, Engineering leader) · **Product and design** (Product, Business, Growth, Marketing, UX, UI) · **Engineering** (Architect, Backend, Web) · **Quality, DevOps and Security**, each with its lead · **Data and AI** · **Editor**, across every function · **Go-to-market and finance** (Sales, Customer success, Finance)."
+    "👥 When we talk something through, I'll bring in the voices you'd want in the room: product and design, engineering, quality and security, data, and the people who sell and support it."
       + (builder ? ` ${PARTNER_SENTENCE}` : ""),
   ].join("\n");
   /** The approved welcome under `heading`, for `name`, then exactly one status line, and nothing else. */
@@ -525,10 +525,12 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
     "spn-app-ts/.claude/settings.json": wired,
     [`.spndevex/${WORKSTREAMS}/closed/041-finished/arcs/N1/state.json`]: "{}\n",
   });
-  says("any workstream, even a closed one, makes it a returning visit",
-    isWelcome(hook(returning, "Dhruv").message, "# 👋 Good to see you again, Dhruv. Welcome back to SaaS Plane!", "Dhruv"));
+  const returned = hook(returning, "Dhruv");
+  says("any workstream, even a closed one, makes it a returning visit: the return heading, then the status line, and no body lines",
+    returned.message.startsWith("# 👋 Welcome back, Dhruv.\n\n") && !returned.message.includes("DevEx agent") && !returned.message.includes("🧭")
+    && returned.message.split("\n").filter(Boolean).length === 2, returned.message);
   says("a returning visit with no name drops only the name's clause",
-    isWelcome(hook(returning, null).message, "# 👋 Good to see you again. Welcome back to SaaS Plane!"));
+    hook(returning, null).message.startsWith("# 👋 Welcome back.\n\n"));
 
   // THE KNOWN-BAD CASE. The check above has to reject the welcome it replaced, or it proves nothing.
   const OLD = "# Welcome to SaaS Plane, Dhruv! Good to see you 👋\n\n## Your team's time belongs to your product. 🚀\n\n"
@@ -537,7 +539,7 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
     + "1 repo · 1 workstream open (042)";
   says("the old welcome fails the same check, under either heading",
     !isWelcome(OLD, "# Welcome to SaaS Plane, Dhruv! Good to see you 👋")
-    && !isWelcome(OLD, "# 👋 Good to see you again, Dhruv. Welcome back to SaaS Plane!"));
+    && !isWelcome(OLD, "# 👋 Welcome back, Dhruv."));
   says("and no render carries a word of it",
     [firstNamed.message, firstNamed.context].every((text) =>
       !text.includes("Your team's time belongs to your product.") && !text.includes("I am the DevEx agent")
@@ -656,9 +658,11 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
   says("the agent's context opens with the lead line, then the same opening, then the closing question, and no table",
     offer.context.startsWith(`${WELCOME_LEAD}\n\n${offer.message}`) && closing.every((t) => offer.context.includes(t))
     && tables.every((t) => !offer.context.includes(t)));
-  says("the lead line says the welcome comes word for word and whole, before any tool call, and names every part",
+  says("the lead line says the welcome comes word for word and whole, before any tool call, and names every part of each form",
     WELCOME_LEAD.includes("word for word and whole, before any tool call")
-    && WELCOME_LEAD.includes("the heading, the italic line, and the 🤖, 🧭 and 👥 lines, each whole, with the `&nbsp;` spacer line after the italic line and after each of the three, then the status line. Trim nothing."));
+    && WELCOME_LEAD.includes("the heading, the italic line, and the 🤖, 🧭 and 👥 lines, each whole, with the `&nbsp;` spacer line after the italic line and after each of the three, then the status line and the clock line.")
+    && WELCOME_LEAD.includes("A return's is the heading, the status line and the clock line, nothing more.")
+    && WELCOME_LEAD.includes("# 👋 Picking up where we left off") && WELCOME_LEAD.includes("Trim nothing."));
   // N116 row 8, F1: a question and a pasted handover were the prompts that cut the welcome short.
   says("the lead line names the two prompts that cut the welcome, and puts the answer after it",
     WELCOME_LEAD.includes("a question and a pasted handover included") && WELCOME_LEAD.includes("The prompt is answered after it, never instead of it."));
@@ -929,7 +933,7 @@ console.log("\n=== orientation — the fetch, the behind-develop clause and the 
     groundOf(late.context).includes("1 branch behind origin/develop, rebase before the next push: spn-x feat/031-x by 1")
       && !groundOf(late.context).includes("pull before reading the book"), groundOf(late.context));
   says("the status line stays counts, and the welcome is whole above it",
-    statusOf(late.message) === "1 repo" && !late.message.includes("behind origin") && late.message.includes("🧭 I hold every stage to its own standards"));
+    statusOf(late.message) === "1 repo" && !late.message.includes("behind origin") && late.message.includes("🧭 We'll take things from the first idea"));
   git(member, "checkout", "-q", "develop");
   const onDevelop = groundOf(hookIn(root).context);
   says("[MKT.HOOKS.144] a member on develop one commit behind origin/develop is told how far, and to pull before reading the book",
@@ -973,7 +977,14 @@ console.log("\n=== orientation — the fetch, the behind-develop clause and the 
   writeFileSync(join(slow, "spn-slow", "sprepo.json"), repo("APPS", { stack: "TS" }));
   const waited = hookIn(slow, { GIT_SSH_COMMAND: "sh -c 'sleep 30' sh" });
   says("a remote that never answers is given up on within the five-second budget, and the window still opens",
-    waited.ms < 9000 && waited.ms >= 4000 && waited.message.includes("🧭 I hold every stage to its own standards"), `${waited.ms} ms`);
+    waited.ms < 9000 && waited.ms >= 4000 && waited.message.includes("🧭 We'll take things from the first idea"), `${waited.ms} ms`);
+  // THE WINDOW-START WORK ITSELF (map, facts, welcome forms, presence) stays a small share of the budget: no remote, no wait.
+  const bare = fixture("start-share", { ".spndevex/README.md": "state\n", "spn-a/sprepo.json": repo("APPS", { stack: "TS" }) });
+  orient(bare, bare);
+  const began = performance.now();
+  for (let at = 0; at < 5; at += 1) orient(bare, bare);
+  const share = (performance.now() - began) / 5;
+  says("the window-start work on its own takes a small share of the budget (under 300 ms on a fixture workspace)", share < 300, `${Math.round(share)} ms`);
   const parallel = fixture("fetch-parallel", { ".spndevex/README.md": "state\n" });
   for (const name of ["spn-a", "spn-b", "spn-c"]) {
     mkdirSync(join(parallel, name), { recursive: true });
@@ -1049,8 +1060,8 @@ console.log("\n=== orientation — the fetch, the behind-develop clause and the 
   const { commandsRef } = await import("../../../../src/scripts/cli.ts");
   const treeDebug = (await commandsRef()).split("\n").filter((one) => one.startsWith("spn-devex debug "));
   const shown = big.context.split("\n").filter((one) => one.startsWith("spn-devex debug "));
-  says(`the command tree renders the twelve debug commands, ${treeDebug.length} lines`,
-    treeDebug.length === 12 && treeDebug.every((one) => /^spn-devex debug \w+ \w+/.test(one)), treeDebug.join("\n"));
+  says(`the command tree renders the thirteen debug commands, ${treeDebug.length} lines`,
+    treeDebug.length === 13 && treeDebug.every((one) => /^spn-devex debug \w+ \w+/.test(one)), treeDebug.join("\n"));
   says(`past the ceiling an ordinary start leaves the debug lines out first, ${shown.length} lines`,
     shown.length === 0 && big.context.length <= SESSION_START_CEILING + 200);
   says("and names `refs/commands.md` as read on asking",
@@ -1118,7 +1129,7 @@ console.log("\n=== orientation — the short welcome, and the whole one for ever
   };
   const first = start("w1", "startup"), again = start("w2", "startup"), cleared = start("w3", "clear"), bare = start("w4");
   const second = start("w5", "compact"), resumed = start("w6", "resume");
-  const whole = (r) => r.message.includes("I'm your DevEx agent") && r.context.startsWith(`${WELCOME_LEAD}\n\n`);
+  const whole = (r) => r.message.startsWith("# 👋 Welcome back") && r.context.startsWith(`${WELCOME_LEAD}\n\n`);
   says("[MKT.HOOKS.326] a start carries the whole welcome", whole(first), first.message);
   says("[MKT.HOOKS.326] a second start the same day gets the whole welcome too", whole(again), again.message);
   says("[MKT.HOOKS.326] a clear gets the whole welcome", whole(cleared), cleared.message);
@@ -1141,7 +1152,7 @@ console.log("\n=== orientation — the short welcome, and the whole one for ever
   const mark = join(root, ".spndevex", ".debug", "workspace", "welcome.json");
   says("[MKT.HOOKS.326] no start writes welcome.json", !existsSync(mark));
   const hand = run("node", [`${HOOKS}/src/scripts/events/orientation.ts`, root], root);
-  says("[MKT.HOOKS.326] a hand run shows the whole welcome and records nothing", hand.includes("DevEx agent") && !existsSync(mark), hand.slice(0, 200));
+  says("[MKT.HOOKS.326] a hand run shows the whole welcome and records nothing", hand.includes("Welcome back") && !existsSync(mark), hand.slice(0, 200));
 }
 
 // ── the developer's clock: one line under the status line of a whole welcome (041 N009) ──
@@ -1171,7 +1182,7 @@ console.log("\n=== orientation — the clock line under the status line");
     base(lineAt(clockRoot("clock-tz"), "2026-11-17T20:30:00Z")).at(-1) === "It's 2 a.m. for you, a late one.");
   const none = lineAt(clockRoot("clock-none", null), "2026-11-18T02:00:00+05:30");
   says("[MKT.HOOKS.517] clock line: with no developer node the welcome is as before, with no clock line", !base(none).some((line) => /a late one|^Morning|^Afternoon|^Evening|Welcome back\. You/.test(line)), none.message.slice(-200));
-  says("[MKT.HOOKS.517] clock line: the welcome's heading and fixed lines are unchanged beside it", late.message.includes("I'm your DevEx agent") && late.message.includes("🧭 I hold every stage to its own standards") && late.context.startsWith(`${WELCOME_LEAD}\n\n`));
+  says("[MKT.HOOKS.517] clock line: the welcome's heading and fixed lines are unchanged beside it", late.message.includes("I'm your DevEx agent") && late.message.includes("🧭 We'll take things from the first idea") && late.context.startsWith(`${WELCOME_LEAD}\n\n`));
   const away = clockRoot("clock-away");
   const stamp = join(away, ".spndevex", ".debug", "sessions", "old", "prompt.at");
   mkdirSync(join(stamp, ".."), { recursive: true }); writeFileSync(stamp, "x");
@@ -1179,8 +1190,8 @@ console.log("\n=== orientation — the clock line under the status line");
   const back = lineAt(away, "2026-11-18T11:00:00+05:30");
   says("[MKT.HOOKS.517] clock line: after a night away (6 hours or more) it welcomes the developer back and names when they left",
     base(back).at(-1) === "Welcome back. You've been away since 23:40.", base(back).at(-1));
-  says("[MKT.HOOKS.517] clock line: after a night away the agent's context asks for the catch-up: what landed, what needs them, what is next", /what landed, what needs them, what is next/.test(back.context));
-  says("clock line: the catch-up is not asked on an ordinary start", !/what landed, what needs them/.test(late.context));
+  says("[MKT.HOOKS.517] clock line: after a night away the agent's context asks for the catch-up list: what landed, what is running, what needs the developer", /what landed ✅, what is running ⏳, what needs the developer ❓/.test(back.context));
+  says("clock line: the catch-up is not asked on an ordinary start", !/what landed ✅/.test(late.context));
   says(`clock line: the session start stays inline, under ${SESSION_START_CEILING} characters (${back.context.length})`, back.context.length <= SESSION_START_CEILING);
   const [shortMessage] = orient(clockRoot("clock-short"), clockRoot("clock-short"), false, at("2026-11-18T02:00:00+05:30"));
   says("[MKT.HOOKS.517] clock line: a compaction or a resume keeps the status line alone", shortMessage.trim().split("\n").length === 1);

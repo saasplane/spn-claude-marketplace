@@ -34,6 +34,12 @@
       "do": "Log the milestone",
       "command": null,
       "rule": "RULE.DEVEX.WORKSPACE.275"
+    },
+    {
+      "id": "approval",
+      "do": "A pull request and a merge are outside changes: the developer's approval comes first, both go on the ledger from the command's own success line, and a claim of merged is checked against it",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.218"
     }
   ],
   "doneWhen": {
@@ -49,7 +55,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/pr-and-merge.md",
         "section": null,
-        "seen": "640b7426"
+        "seen": "038cab60"
       }
     ]
   }
@@ -72,6 +78,7 @@ A branch is pushed and its change should reach `develop`, or a promotion should 
 2. Read the files the pull request changes and compare them with the tested commit. `spnutils repo promote <to>` opens one pull request, merges by merge commit, and says whether the files equal the tested commit; stop on a mismatch.
 3. Merge when the checks are green, then remove the worktree set once the branch is on origin.
 4. Log the [milestone](milestone.md).
+5. A pull request and a merge are outside changes: the developer's approval comes first, both go on the ledger from the command's own success line, and a claim of merged is checked against it.
 
 ## Done when
 
