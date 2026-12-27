@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/03-widgets.md",
-        "seen": "b5e22ea4"
+        "seen": "38d75811"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/03-widgets/",
-        "seen": "f67ddea9"
+        "seen": "651b498c"
       }
     ]
   }
@@ -101,6 +101,10 @@ A card widget is chosen the way a card is, by what it holds: a head, and a body 
 - **A widget runs alone or in a page of blocks, and it is the same widget in both** (`RULE.SUPPORT.SURFACE.656` · MUST · skill:spn-surface/design). The analytics widget, `DSAnalyticsWidget`, is built on `DSCardWidget`: a card with a head, its actions and its own filters, over the blocks it holds. Its own filters apply to the blocks inside it alone, a widget holds no widget, and a way out to a report is one of its head's actions, never the whole card. In a page of the contract it is the WIDGET block, drawn by `DSAnalyticsBlockWidget`.
 - **A section of figures runs alone or in a page of blocks too, and it is the same section in both** (`RULE.SUPPORT.SURFACE.689` · MUST · skill:spn-surface/design). `DSAnalyticsContainer` is a panel with its head, its actions and its own filters over what it holds, and it holds its own level of the filter chain. In a page of the contract it is the CONTAINER block, drawn by `DSAnalyticsBlockContainer`. A section is a part of the page and a widget is a card: a widget holds no widget, and a section holds widgets.
 - **A card holds tabs on one line with its filters** (`RULE.SUPPORT.SURFACE.690` · MUST · skill:spn-surface/design). Where a widget's one block is a tabs block, the widget draws a row under its head: the tabs at its start, as a switch, and the widget's own filters at its end, never on two rows. On a phone the row wraps, the tabs first.
+
+## The packages that hold units of this layer
+
+Widgets are held by three packages: Base (`DSCardWidget`), Analytics (`DSAnalyticsWidget`) and Artifacts (the widgets built on `DSCardWidget`, in Shared and in the packs). `packages.md` lists them.
 
 ## Boundary
 

@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/04-containers.md",
-        "seen": "a937ec1f"
+        "seen": "cbc0451d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/",
-        "seen": "bb8afef1"
+        "seen": "f70c5762"
       }
     ]
   }
@@ -401,6 +401,10 @@ Where the groups are few and fixed, the page needs no swap. Each group is a pane
   | it holds small facts about the one record the page is about | widgets | the aside of `DSPageFrameAside`, `DSCardWidget`s one under another |
 
 - **A part in a page frame's slot fills it.** In a frame with `fullHeight` a panel scrolls its own content and keeps its header and footer in view, and in a frame with `attached` it squares the corners it touches and the line between two panels is drawn once (`RULE.SUPPORT.SURFACE.623` · MUST · skill:spn-surface/design). A card widget stands apart, so a slot of cards is never attached.
+
+## The packages that hold units of this layer
+
+Containers are held by three packages: Base (the panel, the section of a page, the grid section and the data table panel), Analytics (`DSAnalyticsContainer`) and Artifacts (the `DSArtifact<Thing>Container` units, in Shared and in the packs). `packages.md` lists them.
 
 ## Boundary
 

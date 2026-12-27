@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/05-layouts.md",
-        "seen": "ec2cbb9e"
+        "seen": "5ad91685"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/05-layouts/",
-        "seen": "6e292bbc"
+        "seen": "a96876fb"
       }
     ]
   }
@@ -224,6 +224,10 @@ Each layout type draws its navigation the same way, whatever the type.
 - **A closed group that holds the current page shows the selected mark, in every layout type.** The top bar marks the selected row of its panel.
 - **The flyout of a shut group opens on a press, and hover shows the group's name, as a tooltip.** Hover opens nothing.
 - **The narrow dock keeps its back link.** An item does the same thing on every screen.
+
+## The packages that hold units of this layer
+
+Layouts are held by Base only: the layout and the site page's wrapper. A package after Base adds no layout. `packages.md` lists the packages.
 
 ## Boundary
 

@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/06-app.md",
-        "seen": "5dd364c0"
+        "seen": "caf9be19"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/06-app/",
-        "seen": "6ae5aaec"
+        "seen": "3e573027"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/08-web.md",
@@ -225,6 +225,10 @@ The web's own share of the device type — screen class and orientation — is s
 ## What a stack adds
 
 How a block is built belongs to the stack, and its build steps state it; `providers.md` in this plugin states the TypeScript design system. One rule of it applies every time a block changes: **no file under `_shadcn/` is edited by hand.** The shadcn CLI emits or copies every file there, the hooks and helpers included. Make the change in the block's `DS*` wrapper.
+
+## The packages that hold units of this layer
+
+The app layer is held by two packages: Base (the app with its two contexts) and Artifacts (the root of a hosted artifact app, `ArtifactSiteApp`, under Shared). `packages.md` lists the packages.
 
 ## Boundary
 

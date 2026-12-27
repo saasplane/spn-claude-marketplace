@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/02-components.md",
-        "seen": "9773bd83"
+        "seen": "d84b603c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/02-components/",
-        "seen": "5e600db0"
+        "seen": "af3e4ddd"
       }
     ]
   }
@@ -3229,6 +3229,10 @@ These are the rules of the units that draw the contract's data, as the book stat
 A page composes these blocks, and never restyles a copy of one. A control that is missing is proposed to the design system. One that every stack should build is named and grouped here first. One that helps a single stack may be that stack's own unit. **A block takes data and props, and a class on one is a missing prop or a place's room** (`RULE.SUPPORT.SURFACE.177` · GUIDE). Where a block has a prop for what a class would say, such as the tone and the weight of a text, the colour of a card, or where a table cell holds its content, the page gives the prop. Where the class is the room the block stands in, the parent gives it: a row, a grid or a part, or a plain element with the width around the block. Where no prop exists and three or more calls need it, the block gains the prop, and that the design system builds. A list or an item is not given a `flex` and a gap to lay a row of things: a plain row holds blocks, and an item holds its content in its own slots. A class stays on a block only on a page that shows how a primitive is styled, and in the showcase's own chrome. What a page writes here is advice. The reason is that a class on a block is copied by the next page, and the theme and the density never reach it.
 
 An overlay a block opens — a popover, a tooltip, a dropdown menu — is a private part of that block, shown by a switch such as `open`, and never a block a designer places on its own.
+
+## The packages that hold units of this layer
+
+Components are held by all five packages: Base (the component groups), Data (the forms and builders of a record), Analytics (the figure, the seam and the blocks), Content (the block, its drawers, the rail and the door) and Artifacts (Shared, and the components of each site type's pack). `packages.md` lists them.
 
 ## Boundary
 
