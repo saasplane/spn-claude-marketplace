@@ -5,10 +5,10 @@
   "title": "Offer a new window as the conversation grows",
   "stage": "window",
   "owner": "spn-devex",
-  "version": 1,
+  "version": 2,
   "triggers": [
     "the window's context has grown long",
-    "the window reaches a clean point of its own arcs"
+    "the window reaches a clean point of its own orders"
   ],
   "steps": [
     {
@@ -19,8 +19,8 @@
     },
     {
       "id": "clean-point",
-      "do": "Find the window's clean point: no row of its arcs running and no helper of its own out",
-      "command": "spn-devex workstream go show",
+      "do": "Find the window's clean point: no order of its own running and no helper of its own out",
+      "command": "spn-devex workstream status --me",
       "rule": "RULE.DEVEX.AGENT.182"
     },
     {
@@ -55,7 +55,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/new-window-offer.md",
         "section": null,
-        "seen": "d6d58f1b"
+        "seen": "01a666fa"
       }
     ]
   }
@@ -64,21 +64,23 @@
 
 # Offer a new window as the conversation grows
 
-`Runbook: window · spn-devex · v1`
+`Runbook: window · spn-devex · v2`
 
 A long window reads its own early turns less well, so the agent offers a fresh one before that costs the work.
 
 ## Trigger
 
-You are in a window that has run long, or a night go keeps rows and helpers running so that no clean point comes. Past 200k of context the offer is due at the next clean point; at 400k it is said at the next reply anyway. Check `spn-devex presence` first, since a developer who is away mutes the offer's line, and the offer still stands for when they return.
+You are in a window that has run long, or a night release keeps orders and helpers running so that no clean point comes. Past 200k of context the offer is due at the next clean point; at 400k it is said at the next reply anyway. Check `spn-devex presence` first, since a developer who is away mutes the offer's line, and the offer still stands for when they return.
 
 ## Steps
 
 1. Read the size of the window's context before you write the reply.
-2. Find the clean point with `spn-devex workstream go show`: nothing of this window's arcs running, no helper of its own out. When none is near, offer anyway once past the line above.
+2. Find the clean point with `spn-devex workstream status --me`: no order of this window's running, no helper of its own out. When none is near, offer anyway once past the line above.
 3. End the reply with the offer, as its last line.
 4. Give nothing more until the developer answers. On yes, run the [handover](handover.md).
 5. A window opened on a handover is welcomed short, so it needs no orientation.
+
+**A workstream of the old shape** finds the clean point with `spn-devex workstream go show`: no row of the window's arcs running and no helper of its own out.
 
 ## Message shape
 
@@ -96,4 +98,4 @@ The `window` check reads the last line of the reply and the context size. No che
 
 ## Why
 
-On 12-21 a night go held rows and helpers running from start to finish, so the clean point never came and the offer was never made. The check fires only after the reply and only at a clean point, so the agent has to read the size itself and say the line.
+On 12-21 a night run held orders and helpers running from start to finish, so the clean point never came and the offer was never made. The check fires only after the reply and only at a clean point, so the agent has to read the size itself and say the line.

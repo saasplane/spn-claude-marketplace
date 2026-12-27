@@ -5,7 +5,7 @@
   "title": "Commit and push",
   "stage": "deliver",
   "owner": "spn-devex",
-  "version": 1,
+  "version": 4,
   "triggers": [
     "a change is ready to commit",
     "a branch is ready to push"
@@ -13,19 +13,31 @@
   "steps": [
     {
       "id": "gates",
-      "do": "Run the repository's gates on the tree, and format only what the gate names; never run Prettier on Markdown",
+      "do": "Run the repository's gates on the tree as the order's TEST step; the push needs a whole green run recorded at the tree",
       "command": "spnutils apps test",
       "rule": "RULE.DEVEX.WORKSPACE.281"
     },
     {
+      "id": "format",
+      "do": "Format only the files the gate names; Markdown in the book belongs to the docs tooling, so run no Prettier on a Markdown file",
+      "command": null,
+      "rule": null
+    },
+    {
+      "id": "review",
+      "do": "Run the change reviewer on the batch; ready needs the review report and a passing proof",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.206"
+    },
+    {
       "id": "commit",
-      "do": "Commit by explicit path, on the workstream's branch, never in a main checkout",
-      "command": "git commit",
-      "rule": "RULE.DEVEX.WORKSPACE.382"
+      "do": "Commit by explicit path with git commit -F, on the workstream's branch, never in a main checkout; the message ends with the session's Co-Authored-By trailer and the Change: and Order: trailers, and the never-committed files stay out",
+      "command": "git commit -F",
+      "rule": "RULE.DEVEX.WORKSPACE.756"
     },
     {
       "id": "push",
-      "do": "Push once per repository per pass, from the typed command and never from inside a script",
+      "do": "Push once per repository per pass, from the typed command and never from inside a script; the push is the order's LAND step",
       "command": "git push",
       "rule": "RULE.DEVEX.WORKSPACE.318"
     },
@@ -49,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/commit-and-push.md",
         "section": null,
-        "seen": "7821cea0"
+        "seen": "6bf4abc6"
       }
     ]
   }
@@ -58,9 +70,9 @@
 
 # Commit and push
 
-`Runbook: deliver · spn-devex · v1`
+`Runbook: deliver · spn-devex · v4`
 
-What it takes for a change to leave the working tree: proved, committed by path, pushed once.
+What it takes for a change to leave the working tree: proved, committed by path, pushed once. These are the TEST and LAND steps of every order that commits.
 
 ## Trigger
 
@@ -70,9 +82,12 @@ A change is done and you are about to commit it, or a branch is about to go to o
 
 1. Run the gates on the tree. The push needs a whole green run recorded at the tree, and a hidden result is refused.
 2. Format only the files the gate names. Markdown in the book belongs to the docs tooling, so run no Prettier on a `.md` file.
-3. Commit by explicit path. A backtick in a `-m` message goes through a heredoc, not the shell line.
-4. Push from the typed command, once per repository per pass.
-5. The commit goes on the ledger with its sha and its changed lines; a push is an outside change, recorded when it succeeds, and a claim of pushed is checked against it.
+3. Run the change reviewer on the batch before the commit; ready needs the review report and a passing proof.
+4. Commit by explicit path with `git commit -F <message file> -- <paths>`; a message has no backticks and ends with the session's `Co-Authored-By` trailer and the `Change:` and `Order:` trailers that lead a commit back to its ask. Workflows, code owners, `deploy.yml` and the service's debug folder are never committed.
+5. Push from the typed command, once per repository per pass; the push lands the order's LAND step.
+6. The commit goes on the ledger with its sha and its changed lines; a push is an outside change, recorded when it succeeds, and a claim of pushed is checked against it.
+
+**A workstream of the old shape** commits with the trailer `Workstream: <n>-<subject>/N<k>` in place of the `Change:` and `Order:` trailers.
 
 ## Done when
 

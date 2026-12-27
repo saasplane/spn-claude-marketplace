@@ -5,17 +5,17 @@
   "title": "Write a helper's order",
   "stage": "build",
   "owner": "spn-devex",
-  "version": 1,
+  "version": 3,
   "triggers": [
-    "a part of a go is about to be delegated",
+    "an order is about to be delegated",
     "a helper is about to be launched"
   ],
   "steps": [
     {
       "id": "write",
-      "do": "Write the brief from a part of the plan, naming its rows and entries",
-      "command": "spn-devex workstream go write",
-      "rule": "RULE.DEVEX.WORKSPACE.327"
+      "do": "Write the brief from the order, naming its steps and its patch entries",
+      "command": "spn-devex workstream order brief",
+      "rule": "RULE.DEVEX.WORKSPACE.326"
     },
     {
       "id": "template",
@@ -31,14 +31,14 @@
     },
     {
       "id": "fold",
-      "do": "Fold the helper's report before any new work",
-      "command": "spn-devex workstream report write",
+      "do": "Fold the helper's report into the order before any new work; the order's REVIEW step reads it",
+      "command": "spn-devex workstream order report write",
       "rule": "RULE.DEVEX.WORKSPACE.462"
     },
     {
       "id": "facts",
       "do": "Ask for the facts the helper read, each recorded with workstream fact write, and name the change and its owner",
-      "command": null,
+      "command": "spn-devex workstream fact write <workstream>/<arc> --source <repository>/<path>[:<line>] --fact \"…\"",
       "rule": "RULE.DEVEX.AGENT.228"
     },
     {
@@ -50,7 +50,7 @@
   ],
   "doneWhen": {
     "check": "pretooluse",
-    "artifact": "the order naming its row and entries, and the launch naming its model"
+    "artifact": "the order naming its steps and patch entries, and the launch naming its model"
   },
   "blocking": false,
   "trust": false,
@@ -61,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/helper-order.md",
         "section": null,
-        "seen": "9f091e45"
+        "seen": "63b0257a"
       }
     ]
   }
@@ -70,26 +70,28 @@
 
 # Write a helper's order
 
-`Runbook: build · spn-devex · v1`
+`Runbook: build · spn-devex · v3`
 
 One brief for one delegated piece of work, with its limits, and the report folded back afterwards.
 
 ## Trigger
 
-A go is running and a part of it goes to a helper, or a page is to be written by one. The brief is the only context the helper has.
+An order is running and a piece of it goes to a helper, or a page is to be written by one. The brief is the only context the helper has.
 
 ## Steps
 
-1. Run `spn-devex workstream go write` to write the brief from a part of the plan; `workstream sheet show` prints the entries it holds.
-2. Start from the [order template](../05-workspace/04-docs/templates/workstream/order-template.md). Name the row and the entries, and name the template for every page the helper will write.
+1. Run `spn-devex workstream order brief <order>` to write the brief from the order, naming its steps and its patch entries.
+2. Start from the [order template](../../05-workspace/04-docs/templates/workstream/order-template.md). Name the steps and the entries, and name the template for every page the helper will write.
 3. State what the helper never does, and the model it runs on.
-4. When the report returns, fold it with `spn-devex workstream report write` before starting new work.
-5. Ask for the facts the helper read, each recorded with workstream fact write, and name the change and its owner.
+4. When the report returns, fold it into the order with `spn-devex workstream order report write` before starting new work; the order's REVIEW step reads it.
+5. Ask for the facts the helper read, each recorded with `spn-devex workstream fact write <workstream>/<arc> --source <repository>/<path>[:<line>] --fact "…"`, and name the change and its owner.
 6. Show the files as a diff tree, and make the acceptance include a fresh review of the patch.
+
+**A workstream of the old shape** carries the order's work as a part of a go, with rows and sheet entries: it writes the brief with `spn-devex workstream go write` and folds the report with `spn-devex workstream report write`.
 
 ## Done when
 
-`pretooluse` reads the order for its row and entries, `agent-model` reads that a launch names its model, and `child-size` reads the size. `page-template` is soft advice and never refuses, so a page written without its template is not stopped.
+`pretooluse` reads the order for its steps and entries, `agent-model` reads that a launch names its model, and `child-size` reads the size. `page-template` is soft advice and never refuses, so a page written without its template is not stopped.
 
 ## Why
 

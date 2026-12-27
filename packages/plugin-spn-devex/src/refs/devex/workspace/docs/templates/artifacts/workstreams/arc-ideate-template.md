@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/arc-ideate-template.md",
         "section": null,
-        "seen": "b34bce21"
+        "seen": "eeefeaab"
       }
     ]
   },
@@ -42,7 +42,7 @@
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "ARC", "code": "ideate" } -->`. The head is drawn: the breadcrumb, the kind
+<!-- Keys of the head, `<!-- spn:doc { "type": "ARC", "code": "ideate" } -->`. The head is drawn: the breadcrumb, the kind
      eyebrow (IDEATE), the title and summary (the arc record's `title` and `goal`), and the badges: status, *Settled n of m suggestions*
      and questions. -->
 

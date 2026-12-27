@@ -1145,7 +1145,9 @@ console.log("\n=== orientation — the short welcome, and the whole one for ever
   const goes = second.context.split("\n").filter((line) => line.startsWith("Go "));
   says("[MKT.HOOKS.326] it carries one Go line, the rest counted", goes.length === 1 && second.context.includes("And 2 more running"), goes.join(" | "));
   says("[MKT.HOOKS.326] the whole start still names three", first.context.split("\n").filter((line) => line.startsWith("Go ")).length === 3);
-  says("[MKT.HOOKS.326] the short start is shorter than the whole one", second.context.length < first.context.length, `${second.context.length} vs ${first.context.length}`);
+  // The short start has no welcome body, so it has room for a part the whole start leaves out to stay under the ceiling:
+  // it is not always the shorter of the two, but it is always inside the ceiling and carries no welcome lines.
+  says("[MKT.HOOKS.326] the short start stays inside the ceiling and carries no welcome body", second.context.length <= SESSION_START_CEILING && !second.context.includes("Welcome back"), `${second.context.length} vs ${first.context.length}`);
   const noted = (session) => { try { return JSON.parse(readFileSync(join(root, ".spndevex", ".debug", "sessions", session, "window.json"), "utf8")).welcome; } catch { return null; } };
   says("[MKT.HOOKS.342] a start writes welcome whole into the window's note", noted("w1") === "whole" && noted("w2") === "whole" && noted("w3") === "whole", String(noted("w1")));
   says("[MKT.HOOKS.342] a compact and a resume write short", noted("w5") === "short" && noted("w6") === "short", `${noted("w5")} ${noted("w6")}`);

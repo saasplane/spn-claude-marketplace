@@ -781,7 +781,7 @@
             "why": "RULE.SUPPORT.SURFACE.611",
             "units": [
               {
-                "unit": "DSPageFrameListDetail",
+                "unit": "DSPageFrameGroups",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -1194,7 +1194,7 @@
             "why": "RULE.SUPPORT.SURFACE.611",
             "units": [
               {
-                "unit": "DSPageFrameListDetail",
+                "unit": "DSPageFrameGroups",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -1642,7 +1642,7 @@
                 "props": {}
               },
               {
-                "unit": "DSCodeBlockView",
+                "unit": "DSCodeView",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -3597,7 +3597,7 @@
         },
         "units": [
           {
-            "unit": "DSPageFrameListDetail, with columns of DSItemCard",
+            "unit": "DSPageFrameGroups in its list and detail form, with columns of DSItemCard",
             "part": null,
             "role": "unit",
             "props": {}
@@ -4464,7 +4464,7 @@
         },
         "units": [
           {
-            "unit": "DSDialog, DSCodeBlockView, DSButton",
+            "unit": "DSDialog, DSCodeView, DSButton",
             "part": null,
             "role": "unit",
             "props": {}
@@ -5390,7 +5390,7 @@
             "when": "a value read as code: a key, an address or a token in code type, with a copy",
             "units": [
               {
-                "unit": "DSCodeBlockView",
+                "unit": "DSCodeView",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -6791,7 +6791,7 @@
         },
         "units": [
           {
-            "unit": "DSCodeBlockView, DSJSONView",
+            "unit": "DSCodeView, DSJSONView",
             "part": null,
             "role": "carrier",
             "props": {}

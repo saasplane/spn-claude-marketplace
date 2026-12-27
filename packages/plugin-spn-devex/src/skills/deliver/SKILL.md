@@ -113,3 +113,6 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver)
 - **A candidate stamps its verdict key into each package it publishes, and a release publishes the candidate whose key matches** (`RULE.DEVEX.WORKSPACE.682` · MUST · skill:spn-devex/deliver)
 - **The foundation's changelog is the standard's changes** (`RULE.DEVEX.WORKSPACE.731` · MUST · skill:spn-devex/deliver)
+- **Every commit and pull request carries the session's signature, and a commit is made by path** (`RULE.DEVEX.WORKSPACE.756` · MUST · skill:spn-devex/deliver)
+- **Some files are never committed, and a few habits keep a commit whole** (`RULE.DEVEX.WORKSPACE.757` · MUST · skill:spn-devex/deliver)
+- **A pull request lands only after every pull request it depends on has landed** (`RULE.DEVEX.WORKSPACE.759` · MUST · skill:spn-devex/deliver)

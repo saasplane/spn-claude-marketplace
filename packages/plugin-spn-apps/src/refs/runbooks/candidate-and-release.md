@@ -5,7 +5,7 @@
   "title": "Cut a candidate and release with consumer proof",
   "stage": "deliver",
   "owner": "spn-apps",
-  "version": 1,
+  "version": 3,
   "triggers": [
     "the developer gives the go for a release",
     "a candidate is due before a release"
@@ -30,6 +30,12 @@
       "rule": "RULE.SUPPORT.SURFACE.408"
     },
     {
+      "id": "review",
+      "do": "Run the change reviewer on the batch; ready needs the review report and a passing proof",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.206"
+    },
+    {
       "id": "dry-run",
       "do": "Run the release as a dry run and read what it would publish",
       "command": "spnutils apps release --dry-run",
@@ -40,6 +46,12 @@
       "do": "Publish a candidate and prove it in a consumer that pins it",
       "command": "spnutils apps release --candidate",
       "rule": null
+    },
+    {
+      "id": "approval",
+      "do": "A release is an outside change: the developer's approval comes first, the release goes on the ledger from the command's own success line, and a claim of released is checked against it",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.218"
     },
     {
       "id": "release",
@@ -58,12 +70,6 @@
       "do": "Log the milestone",
       "command": null,
       "rule": "RULE.DEVEX.WORKSPACE.275"
-    },
-    {
-      "id": "approval",
-      "do": "A release is an outside change: the developer's approval comes first, the release goes on the ledger from the command's own success line, and a claim of released is checked against it",
-      "command": null,
-      "rule": "RULE.DEVEX.AGENT.218"
     }
   ],
   "doneWhen": {
@@ -79,7 +85,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/candidate-and-release.md",
         "section": null,
-        "seen": "4b19912a"
+        "seen": "65b8c7d5"
       }
     ]
   }
@@ -88,7 +94,7 @@
 
 # Cut a candidate and release with consumer proof
 
-`Runbook: deliver · spn-apps · v1`
+`Runbook: deliver · spn-apps · v3`
 
 A release publishes every releasable project together, after a candidate has been proved by a consumer that pins it. The stack supplies the commands; this page orders the steps. An estate package is released by the `spn-infra` plugin's own release skill.
 
@@ -101,14 +107,15 @@ The developer has said go for a release, or a candidate is due before one. A maj
 1. Confirm the go. Never begin a release the developer has not asked for.
 2. Run `spnutils apps gen-symbols` per node before anything publishes.
 3. For a design-system unit or prop the release adds, find its showcase case, and add the case before the dry run where there is none: a unit joins the showcase, and a prop is shown by a case.
-4. Run `spnutils apps release --dry-run` and read what it would publish.
-5. Publish a candidate with `--candidate`, and prove it in a consumer that pins it.
-6. Release with `NX_DAEMON=false`, since the daemon hangs the build.
-7. Look at what was published: every package at one version, none empty.
-8. Log the [milestone](milestone.md).
+4. Run the change reviewer on the batch before the dry run; ready needs the review report and a passing proof.
+5. Run `spnutils apps release --dry-run` and read what it would publish.
+6. Publish a candidate with `--candidate`, and prove it in a consumer that pins it.
+7. A release is an outside change: the developer's approval comes first, the release goes on the ledger from the command's own success line, and a claim of released is checked against it.
+8. Release with `NX_DAEMON=false`, since the daemon hangs the build.
+9. Look at what was published: every package at one version, none empty.
+10. Log the [milestone](milestone.md).
 
 Never `npm publish` or `pnpm publish`; `publish-lockstep` refuses both.
-9. A release is an outside change: the developer's approval comes first, the release goes on the ledger from the command's own success line, and a claim of released is checked against it.
 
 ## Done when
 

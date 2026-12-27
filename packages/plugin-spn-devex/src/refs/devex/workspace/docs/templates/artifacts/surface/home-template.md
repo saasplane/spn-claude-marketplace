@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/home-template.md",
         "section": null,
-        "seen": "1f1b720a"
+        "seen": "2417d171"
       }
     ]
   },
@@ -23,15 +23,14 @@
         "heading": null,
         "required": true,
         "blocks": [
-          "PARAGRAPH"
+          "FEATURE"
         ]
       },
       {
         "heading": "What it holds",
         "required": true,
         "blocks": [
-          "TABLE",
-          "PARAGRAPH"
+          "ITEMS"
         ]
       },
       {
@@ -43,13 +42,13 @@
   "page": {
     "id": "template-surface-home",
     "title": "Surface home page",
-    "description": "The outline a surface home page is written to: its sections, in order, and the blocks each holds.",
+    "description": "The outline a surface home page is written to: a hero, then a door for each caption and each page.",
     "status": "DONE"
   }
 }
 -->
 
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — an authored site per repository
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — one site for each design language
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
@@ -61,7 +60,7 @@
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "HOME" } -->`. The file has no body keys beyond the shared ones. -->
+<!-- Keys of the head, `<!-- spn:doc { "type": "HOME" } -->`. The file has no body keys beyond the shared ones. -->
 
 | Field | Holds |
 | --- | --- |
@@ -85,11 +84,11 @@
 
 ### Opening
 
-<!-- Heading: none. Blocks: a paragraph, what a design language is and who this one is for; a second sentence on what it extends. Reader gets: what this is. -->
+<!-- Heading: none. Blocks: a hero, a feature with a picture, the design language's name as its title, one sentence on who the language is written for and one on what it extends. Reader gets: what this is. -->
 
 ### What it holds
 
-<!-- Heading: "What it holds", level 2. Blocks: a table, `Caption | What it holds | Page`, one row for each of the three captions the site has, Design language, Modules and Apps (a caption the repository has nothing for is left out), each linking its first page; then a paragraph linking the flow pages. Reader gets: the doors. -->
+<!-- Heading: "What it holds", level 2. Blocks: doors, `:::items{view=grid}`, a door for each caption the site has, Design language, Modules and Apps (a caption the repository has nothing for is left out), and a door for each page the sidebar does not group under a caption, such as a flow; each door is a link with its line, and the home repeats no group the sidebar holds. Reader gets: the doors. -->
 
 ### Where the records come from
 

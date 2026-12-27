@@ -280,7 +280,7 @@
           "notes": [
             {
               "on": "facets",
-              "value": "DSPageFrameAside with asidePlacement START and asideWidth NARROW: the facets (DSDataFilters, orientation VERTICAL) in the aside at the start, the records in the main part; four filters or fewer stand in a bar above the records instead (DSDataFilters, orientation HORIZONTAL) and the page needs no frame (Q82 A)",
+              "value": "DSPageFrameAside with its asideColumn at placement START and width NARROW: the facets (DSDataFilters, orientation VERTICAL) in the aside at the start, the records in the main part; four filters or fewer stand in a bar above the records instead (DSDataFilters, orientation HORIZONTAL) and the page needs no frame (Q82 A)",
               "values": [],
               "data": null
             }
@@ -566,7 +566,7 @@
           "notes": [
             {
               "on": "facets",
-              "value": "DSPageFrameAside with asidePlacement START and asideWidth NARROW: the facets (DSDataFilters, orientation VERTICAL) in the aside at the start, the records in the main part; four filters or fewer stand in a bar above the records instead (DSDataFilters, orientation HORIZONTAL) and the page needs no frame (Q82 A)",
+              "value": "DSPageFrameAside with its asideColumn at placement START and width NARROW: the facets (DSDataFilters, orientation VERTICAL) in the aside at the start, the records in the main part; four filters or fewer stand in a bar above the records instead (DSDataFilters, orientation HORIZONTAL) and the page needs no frame (Q82 A)",
               "values": [],
               "data": null
             }
@@ -2608,7 +2608,7 @@
             "props": {}
           },
           {
-            "unit": "DSSurface raised",
+            "unit": "DSBox raised",
             "part": null,
             "role": "surface",
             "props": {}
@@ -3193,7 +3193,7 @@
             "why": "the developer, 2026-11-25, Q70 A: 'think how those market places sites ahve sections also in common do one fullscan in bg and then propose final catalog for marketplace', 'Q70 - A'",
             "units": [
               {
-                "unit": "DSPageFrameListDetail",
+                "unit": "DSPageFrameGroups",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -6474,7 +6474,7 @@
             "part": null,
             "role": "feature",
             "props": {
-              "value": "none: DSText, DSCodeBlockView, DSTable, DSAlert in the column"
+              "value": "none: DSText, DSCodeView, DSTable, DSAlert in the column"
             }
           }
         ],
@@ -8555,7 +8555,7 @@
         },
         "units": [
           {
-            "unit": "DSSurface raised, DSFeature with title, line and DSButton actions, DSImage or DSCarousel, over a background effect",
+            "unit": "DSBox raised, DSFeature with title, line and DSButton actions, DSImage or DSCarousel, over a background effect",
             "part": null,
             "role": null,
             "props": {}
@@ -8603,7 +8603,7 @@
         },
         "units": [
           {
-            "unit": "DSSurface raised, DSFeature with its line and DSButton, DSFormatNumber for stats",
+            "unit": "DSBox raised, DSFeature with its line and DSButton, DSFormatNumber for stats",
             "part": null,
             "role": null,
             "props": {}

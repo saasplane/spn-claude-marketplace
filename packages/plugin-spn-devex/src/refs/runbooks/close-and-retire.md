@@ -5,7 +5,7 @@
   "title": "Close or retire a window",
   "stage": "window",
   "owner": "spn-devex",
-  "version": 1,
+  "version": 4,
   "triggers": [
     "the developer says to retire this window",
     "a workstream is closed",
@@ -19,22 +19,34 @@
       "rule": "RULE.DEVEX.WORKSPACE.206"
     },
     {
-      "id": "close-gate",
-      "do": "For a workstream, run the close; it checks the gate, stamps DONE and moves the folder",
-      "command": "spn-devex workstream close",
-      "rule": "RULE.DEVEX.WORKSPACE.313"
+      "id": "open-rows",
+      "do": "List every open row by the suggestion's or question's number before the close; a row is finished, dropped with a reason or carried to a named successor",
+      "command": "spn-devex workstream rows show <workstream>",
+      "rule": "RULE.DEVEX.WORKSPACE.762"
     },
     {
       "id": "worktree",
       "do": "Remove the worktree set before the close, never after",
-      "command": "spnutils workspace worktree remove",
+      "command": "spnutils workspace worktree remove <NNN>",
       "rule": "RULE.DEVEX.WORKSPACE.325"
+    },
+    {
+      "id": "close-gate",
+      "do": "For a workstream, run the close; it checks the gate over decisions, changes, orders and releases, writes the retro and stamps CLOSED",
+      "command": "spn-devex workstream close <workstream>",
+      "rule": "RULE.DEVEX.WORKSPACE.313"
     },
     {
       "id": "message",
       "do": "Write the closing message in its shape",
       "command": null,
       "rule": "RULE.DEVEX.WORKSPACE.452"
+    },
+    {
+      "id": "handover",
+      "do": "If decisions, changes or orders still stand, this is a handover and not a close",
+      "command": null,
+      "rule": null
     },
     {
       "id": "moments",
@@ -56,7 +68,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/close-and-retire.md",
         "section": null,
-        "seen": "b4f6f14c"
+        "seen": "5bc89183"
       }
     ]
   }
@@ -65,7 +77,7 @@
 
 # Close or retire a window
 
-`Runbook: window · spn-devex · v1`
+`Runbook: window · spn-devex · v4`
 
 A window ends in one of six shapes, and each has its own closing message. This runbook picks the shape and writes the message.
 
@@ -76,10 +88,14 @@ The developer tells you to retire this window, or a workstream is closed, or the
 ## Steps
 
 1. Pick the shape from the closing moments table in the [agent construct](../../../../../02-constructs/01-devex/03-agent/01-agent.md).
-2. For a workstream, remove its worktree set with `spnutils workspace worktree remove <NNN>`, then run `spn-devex workstream close`.
-3. Write the message in the shape below. The close command names it as the next step.
-4. If rows still stand, this is a [handover](handover.md) and not a close.
-5. Close with the approved closing moments of the construct, marking anything that needs the developer with the ask mark.
+2. For a workstream, list its open rows first with `spn-devex workstream rows show <workstream>`: each is finished, dropped with a reason, or carried to a named successor.
+3. Remove its worktree set with `spnutils workspace worktree remove <NNN>`, before the close and never after.
+4. Run `spn-devex workstream close <workstream>`.
+5. Write the message in the shape below. The close command names it as the next step.
+6. If decisions, changes or orders still stand, this is a [handover](handover.md) and not a close.
+7. Close with the approved closing moments of the construct, marking anything that needs the developer with the ask mark.
+
+**A workstream of the old shape** is closed on its arcs and rows, by the same command: the gate refuses an arc still `PROPOSED` or `DECIDED`.
 
 ## Message shape
 

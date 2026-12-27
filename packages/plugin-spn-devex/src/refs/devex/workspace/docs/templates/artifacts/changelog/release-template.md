@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/changelog/release-template.md",
         "section": null,
-        "seen": "d7feb78d"
+        "seen": "3b59c1c9"
       }
     ]
   },
@@ -115,7 +115,7 @@
 
 ## Head
 
-<!-- Keys of the head, `<!-- spn:page { "mtype": "RELEASE", … } -->`. The site's page unit draws the title and its date;
+<!-- Keys of the head, `<!-- spn:doc { "type": "RELEASE", … } -->`. The site's page unit draws the title and its date;
      the feed lists the description. Never write any of them as a block. -->
 
 | Field | Holds |

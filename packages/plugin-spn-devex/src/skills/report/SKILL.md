@@ -398,6 +398,7 @@ You never write this page. The site draws it for any run from the run's own file
 - **The Progress report names how each behaviour was proven, and one Test run page shows any run** (`RULE.DEVEX.WORKSPACE.716` · MUST · skill:spn-devex/report)
 - **A repository has a dashboard, and Standards is only a section of it** (`RULE.DEVEX.WORKSPACE.717` · MUST · skill:spn-devex/report)
 - **Setup, Code and Docs are also the agent's repair list, and their target is no finding** (`RULE.DEVEX.WORKSPACE.718` · MUST · skill:spn-devex/report)
+- **Each dashboard type has its own sections, and a section that is neither Goals, Work nor evidence has no place on it** (`RULE.DEVEX.WORKSPACE.769` · MUST · skill:spn-devex/report)
 - **A measure whose source has not landed reads "not measured yet" and raises no card, as [RULE.DEVEX.FUNCTION.110](../../../01-devex/01-lifecycle/06-measure.md#every-measure-names-its-source) says** (`RULE.SUPPORT.ANALYTICS.022` · MUST · skill:spn-devex/report)
 - **An organisation defines every KPI once, in one catalogue file** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report)
 - **A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report)

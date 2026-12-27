@@ -384,6 +384,7 @@ Three more that decide whether a symbol appears at all:
 - **A long text is a RICH_TEXT field that a record on disk holds by reference, and the seam gives it inline.** (`RULE.SUPPORT.APPS.351` · MUST · skill:spn-apps/implement)
 - **A definition's layout is ARRAY, PER_RECORD or LOG, and text files sit in the record's folder whatever it is.** (`RULE.SUPPORT.APPS.352` · MUST · skill:spn-apps/implement)
 - **A known dataset has one folder of record States, one file for each record type, and the known datasets are ten: organization, workspace, insights, workstreams, site, help, guide, changelog, blog and custom.** (`RULE.SUPPORT.APPS.353` · MUST · skill:spn-apps/implement)
+- **A PER_RECORD or LOG record type holds a sorted `files.jsonl`, an ARRAY type holds none, the check rebuilds it and refuses a missing, wrong or unsorted list, and `.gitattributes` merges it by union.** (`RULE.SUPPORT.APPS.354` · MUST · skill:spn-apps/implement)
 - **Every field type has one typed form for a reader and one raw form on disk, joined by one mapping that lives once, and no reader parses a raw value or builds a typed one by hand.** (`RULE.SUPPORT.DATA.001` · MUST · skill:spn-apps/implement)
 - **A money value carries its currency and two amounts in different currencies are never added.** (`RULE.SUPPORT.DATA.002` · MUST · skill:spn-apps/implement)
 - **A value groups fields one level deep or repeats one field, and anything deeper or with a life of its own is its own record type linked by id.** (`RULE.SUPPORT.DATA.003` · MUST · skill:spn-apps/implement)

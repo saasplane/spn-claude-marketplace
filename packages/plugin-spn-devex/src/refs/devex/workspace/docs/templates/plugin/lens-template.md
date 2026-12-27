@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/plugin/lens-template.md",
         "section": null,
-        "seen": "b62b51b5"
+        "seen": "366542c2"
       }
     ]
   },
@@ -31,7 +31,7 @@
 **Consumer first:** {{whose work this serves, named before anything else}}.
 **Persona:** {{who, and how senior}}. **Carries:** the SaaS Plane way {{principle numbers}} (`refs/devex/agent/way.md`).
 **Worn** {{when}}. **Convened** {{at which judgment gate}}. **{{Blocks: the rule | Advises — never blocks}}.**
-{{The Source of truth line: the chapters this lens produces to, by path, each declared in the spn:restates block. This file restates them and adds no rule of its own.}}
+{{The Source of truth line: the chapters this lens produces to, by path, each declared in the plugin stamp (`restates`, on a `spn:plugin` head). This file restates them and adds no rule of its own.}}
 
 ## Asks it owns
 
