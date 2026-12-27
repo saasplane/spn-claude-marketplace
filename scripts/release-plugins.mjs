@@ -149,6 +149,19 @@ async function bookFaults(root) {
   return faults;
 }
 
+/**
+ * THE PLUGINS STAND IN STEP WITH THE BOOK (F8.30): `restates check`, every kind at once, against the book the build reads. The count it returns
+ * is drift, level, undeclared, unstamped, broken-header and misplaced lines together; any above 0 is a refusal. Null where there is no book or no
+ * restates module, as for `bookFaults`, so a checkout with no book beside it still prepares a candidate it cannot judge.
+ */
+async function restatesDrift(root) {
+  const restates = await restatesModule(root);
+  if (restates === null) return null;
+  const book = restates.findBook(process.env.SPN_BOOK || undefined, root);
+  if (book === null) return null;
+  return restates.main([book], root);
+}
+
 /** The paths changed since the newest release, or null where that release's tag is not in this checkout (then the cases run). */
 function changedSince(root, newest) {
   if (newest === null) return null;
@@ -178,6 +191,12 @@ async function prepare(root, version, skipReason = null, allSuites = false) {
   if (faults.length > 0) {
     throw new Refusal(`the book holds ${faults.length} parenthes(es) that do not read — nothing is written, built or committed:\n${faults.join("\n")}`);
   }
+
+  const drift = await restatesDrift(root);
+  if (drift !== null && drift > 0) {
+    throw new Refusal(`restates check reads ${drift} line(s) above 0 against the book — bring the plugins in step with the book (\`spn-devex restates check\`); nothing is written, built or committed`);
+  }
+  if (drift === 0) console.log("restates check: drift 0");
 
   const plugins = listedPlugins(root);
   for (const plugin of plugins) {

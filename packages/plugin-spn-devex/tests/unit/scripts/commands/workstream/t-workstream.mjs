@@ -836,6 +836,40 @@ console.log("\n=== workstream close — an arc whose provedBy row never landed h
   ok("[MKT.SCRIPTS.551] a provedBy row carried to a successor that exists closes as carried", carried.code === 0 && existsSync(closed) && !existsSync(w.ws), carried.out);
 }
 
+console.log("\n=== workstream close — a worktree of the workstream that still stands holds the close and names the removal command (F12.43)");
+{
+  const w = await dataWorkspace("close-worktree");
+  writeClosingBlock(w.ws);
+  const closed = join(w.root, ".spndevex", "workstreams", "closed", "031-probe");
+  const tree = join(w.root, ".worktrees", "031-probe", "spn-x");
+  const at = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  const identity = ["-c", "user.name=t", "-c", "user.email=t@t"];
+  // A bare remote, one clone of it standing as the workstream's worktree, with a commit the remote already holds.
+  const remote = join(w.root, "remote.git");
+  mkdirSync(remote, { recursive: true });
+  at(remote, "init", "--bare", "-q", "-b", "develop");
+  mkdirSync(join(w.root, ".worktrees", "031-probe"), { recursive: true });
+  at(w.root, "clone", "-q", remote, tree);
+  writeFileSync(join(tree, "a.txt"), "a\n");
+  at(tree, "add", "a.txt");
+  at(tree, ...identity, "commit", "-q", "-m", "a");
+  const refusedUnpushed = cli(w.root, ["workstream", "close", "031"]);
+  ok("[MKT.SCRIPTS.754] red: a worktree holding an unpushed commit holds the close, and the folder stays",
+    refusedUnpushed.code === 1 && /holds commits no remote branch has/.test(refusedUnpushed.out) && existsSync(w.ws) && !existsSync(closed), refusedUnpushed.out);
+  at(tree, "push", "-q", "origin", "HEAD:develop");
+  writeFileSync(join(tree, "b.txt"), "b\n");
+  const refusedDirty = cli(w.root, ["workstream", "close", "031"]);
+  ok("[MKT.SCRIPTS.754] red: a worktree with uncommitted work holds the close", refusedDirty.code === 1 && /has uncommitted changes/.test(refusedDirty.out), refusedDirty.out);
+  rmSync(join(tree, "b.txt"));
+  const refusedClean = cli(w.root, ["workstream", "close", "031"]);
+  ok("[MKT.SCRIPTS.754] red: a merged and clean worktree still holds the close and names `spnutils workspace worktree remove 031`",
+    refusedClean.code === 1 && /is merged and clean/.test(refusedClean.out) && refusedClean.out.includes("spnutils workspace worktree remove 031"), refusedClean.out);
+  rmSync(tree, { recursive: true });
+  const passed = cli(w.root, ["workstream", "close", "031"]);
+  // The fixture's arc is not terminal, so the gate may still hold the close; what is asserted is that the worktree no longer does.
+  ok("[MKT.SCRIPTS.754] green: with the set removed the close no longer names a worktree", !/worktree/.test(passed.out), passed.out);
+}
+
 console.log("\n=== a proof row lands on a full run of the same tree; on a moved tree the refusal names only the entries whose files changed");
 {
   const proof = (id, title) => ({ id, parent: "N001", title, kind: "change", repo: "spn-x", work: "PROOF", blockedBy: [], touches: [], state: "ready" });

@@ -9,6 +9,7 @@
 // Runs the retrospective, then the close gate, stamps the approach page DONE and moves the folder into `closed/`. A go that `go check` finds
 // anything in refuses the close before the gate runs, and a refused close leaves the page and the folder as they were.
 
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
@@ -290,6 +291,46 @@ function retrospective(ws: string, root: string): string[] {
   return raised;
 }
 
+/** One worktree of the workstream's set: its folder, and what it holds that a removal would lose. */
+export type WorktreeState = { path: string; dirty: boolean; unpushed: boolean };
+
+const gitOut = (cwd: string, args: string[]): string | null => {
+  try { return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; }
+};
+
+/**
+ * THE WORKTREES OF A WORKSTREAM ARE REMOVED BEFORE IT CLOSES (F12.43). The set stands in `<workspace>/.worktrees/<workstream folder>/<repository>`.
+ * Each member is read: `git status --porcelain` for uncommitted work, and whether its HEAD is reachable from a remote branch
+ * (`git branch -r --contains HEAD`); no remote holding it means the commits are unpushed. A member that is clean and pushed is merged work that
+ * only needs removing. Nothing here removes anything and nothing is forced: removal is `spnutils workspace worktree remove <number>`.
+ */
+export function worktreesOf(root: string, ws: string): WorktreeState[] {
+  const set = join(root, ".worktrees", basename(ws));
+  if (!existsSync(set)) return [];
+  return readdirSync(set)
+    .map((name) => join(set, name))
+    .filter((path) => existsSync(join(path, ".git")))
+    .map((path) => ({
+      path,
+      dirty: (gitOut(path, ["status", "--porcelain"]) ?? "x") !== "",
+      unpushed: (gitOut(path, ["branch", "-r", "--contains", "HEAD"]) ?? "") === "",
+    }));
+}
+
+/** The refusal naming each worktree still standing and what it holds, or null where none stands. */
+export function worktreeRefusal(root: string, ws: string): string | null {
+  const standing = worktreesOf(root, ws);
+  if (!standing.length) return null;
+  const number = basename(ws).split("-")[0];
+  const what = (one: WorktreeState): string =>
+    one.dirty ? "has uncommitted changes: save them as a patch under the arc's work folder, commit or drop them first"
+      : one.unpushed ? "holds commits no remote branch has: push them first"
+        : "is merged and clean";
+  return `${standing.length === 1 ? "a worktree of this workstream still stands" : `${standing.length} worktrees of this workstream still stand`}: ` +
+    `${standing.map((one) => `${one.path} ${what(one)}`).join(" · ")}. Remove the set with \`spnutils workspace worktree remove ${number}\` once each one is clean and pushed; ` +
+    "it never forces, and a recursive delete is never the way (F12.43)";
+}
+
 /** The refusal naming each suggestion that reads raised or shaped, the retrospective's included, or null where none does. */
 function openRefusal(ws: string): string | null {
   const open = suggestionsOf(ws).filter(suggestionOpen);
@@ -313,6 +354,10 @@ export function run(args: string[]): number {
   // A SUGGESTION LEFT OPEN IS A CHOICE NOBODY MADE (RULE.DEVEX.WORKSPACE.489): the close names each one, before anything is stamped, raised or moved.
   const undecided = openRefusal(ws);
   if (undecided) return refuse(undecided);
+
+  // A WORKTREE LEFT STANDING IS SPACE NOBODY WILL CLAIM BACK (F12.43): the close names each one and the command that removes the set.
+  const standing = worktreeRefusal(root, ws);
+  if (standing) return refuse(standing);
 
   // A DECISION IS MADE ONCE, IN A DOCUMENT (RULE.DEVEX.WORKSPACE.676): a decided card or suggestion with no `landedIn` refuses the close.
   const unlanded = unlandedItems(ws);
