@@ -1,15 +1,18 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation RULE.DEVEX.WORKSPACE.314 and RULE.DEVEX.WORKSPACE.213, which say a window commits
-// its own files by path and never touches a peer's work, and that the workspace's `.spndevex` is committed
-// locally and never pushed. The chapters are the source of truth; a rule change is edited there first, then here.
+// RESTATES: spn-foundation RULE.DEVEX.WORKSPACE.314, .756, .757 and .213, which say a window commits its own files by path
+// and never touches a peer's work, that a commit limited to paths during a merge names `-i`, that workflows, code owners, the
+// deploy file and the debug folders are never committed, and that the workspace's `.spndevex` is committed locally and never
+// pushed. The chapters are the source of truth; a rule change is edited there first, then here.
 //
 // THE COMMAND IS READ WITH ITS QUOTED STRINGS, `$( ... )` BODIES AND HEREDOC BODIES TAKEN OUT, and only a `git` that is the first word of
 // a part counts: a `-m` message of several lines, or one holding `;`, `|` or `&`, cuts nothing before the `--` that names the paths, and
 // the words `git commit` inside a `grep` or `echo` argument are not a commit.
 //
-// Refuses the four commands that commit or carry more than the window's own files: `git add -A`,
-// `git add .`, a `git commit` with no path after it, and `git stash`. It also refuses `git push` and
-// `git remote add` when the command runs inside `.spndevex`, which has no remote.
+// Refuses what commits or carries more than the window's own files: `git add -A` and `git add .`, a `git commit` with no path after it
+// (unless the command names every deletion the index holds), `git stash`, and `--pathspec-from-file`, whose paths sit in a file nobody
+// reads back. It refuses a path of a file that is never committed (a workflow, the code owners, `deploy.yml`, a `.debug/` folder),
+// a commit limited to paths while a merge is under way, and `git push` or `git remote add` when the command runs inside `.spndevex`,
+// which has no remote.
 //
 // A REFUSAL, BECAUSE EACH OF THESE CANNOT BE TAKEN BACK BY THE WINDOW THAT RUNS IT. A peer window's files
 // swept into a commit, or its work stashed away, are lost to that window without a word. Its fast path is
