@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The sources of a site — data and artifacts",
-        "seen": "e0fc25e6"
+        "seen": "8859fdcc"
       }
     ],
     "decisions": [],
@@ -112,7 +112,7 @@ A site's own dataset holds four record types (`RULE.DEVEX.WORKSPACE.725` · MUST
 | | `WORKSTREAMS_WORKSTREAM` | `workstreams/workstream-template.md` |
 | | `WORKSTREAMS_ARC` | `workstreams/arc-template.md` |
 | | `WORKSTREAMS_SEARCH` | none: the viewer draws it |
-| any | `COMMON_CUSTOM` | `common/custom-template.md` |
+| any | `COMMON_CUSTOM` | none: a page of content blocks alone, written freely |
 | | `COMMON_NOT_FOUND`, `COMMON_POLICY`, `COMMON_SUPPORT` | none: the viewer draws them from the site and the company's records |
 
 Every template of the table is in this plugin's `refs/devex/workspace/docs/templates/`, a copy of the book's, so no kind has a gap. The pages that are not a site's (`CONCEPT.md`, a README, a seat chapter, a register, a workstream's plan, handover and order) have their templates in the same folder, and `writing-a-page.md` has a row for each.

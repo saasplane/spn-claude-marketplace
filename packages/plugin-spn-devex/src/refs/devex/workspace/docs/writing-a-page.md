@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "05645ab4"
+        "seen": "4bb7da26"
       }
     ]
   }
@@ -28,7 +28,7 @@
    | an arc's page | `arc-template.html` | `docs page new arc`, or the arc's own write | `notes/<arc>/preview.html` |
    | the index of artifacts, or of an arc's samples | `index-template.html` | `docs index write` | the pocket's `index.html`, or `samples/index.html` |
    | a surface page, for review | `surface-page-template.html` | `docs page new surface-page` | `notes/<arc>/samples/` or the pocket's `surface/` |
-   | a page of a Surface site | `refs/devex/workspace/docs/templates/artifacts/surface/`: `home-template.md`, `language-template.md`, `unit-template.md`, `screen-template.md`, `module-template.md`, `app-template.md`, `flow-template.md` | `spnutils data site page add <site> --kind <page type>` (the Surface page types are HOME, LANGUAGE, TOPIC and CUSTOM; a unit, a screen, a module, an app and a flow are TOPIC pages) | `data/sites/surface/records/site-page/<id>/body.md`, the slug being the page's path: `home`, `language/…`, `modules/<code>/…`, `apps/<package>/…` |
+   | a page of a Surface site | `refs/devex/workspace/docs/templates/artifacts/surface/`: `home-template.md`, `module-template.md`, `app-template.md`, `flow-template.md` | `spnutils data site page add <site> --kind <page type>` (the Surface page types are HOME, LANGUAGE, TOPIC and CUSTOM; a module, an app and a flow are TOPIC pages; a LANGUAGE page is written by the `language` skill, and a unit, a screen or a CUSTOM page has no template, its blocks being the page) | `data/sites/surface/records/site-page/<id>/body.md`, the slug being the page's path: `home`, `language/…`, `modules/<code>/…`, `apps/<package>/…` |
    | a construct, overview, guide or Concept page | its own template | `docs page write <seat>` from a seat | the pocket's `docs/` or `reports/` folder |
    | `CONCEPT.md` | `refs/devex/workspace/docs/templates/docs/concept/concept-template.md` | copy the template to the repository root; the `ideate` skill's Outline says what Domains holds for the node's kind | the repository root |
    | a domain README | `refs/devex/workspace/docs/templates/docs/readmes/domain-readme-template.md` | copy the template; one section for each chapter | `docs/<seat>/<NN-domain>/README.md` |
