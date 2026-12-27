@@ -22,7 +22,8 @@
 // PREPARE refuses a dirty tree, a version that is not `X.Y.Z`, one not above the newest `vX.Y.Z`
 // tag on `origin`, read by number as Support reads it, and a book whose parentheses do not read, checked before anything is written. It writes the version into every manifest
 // the listing names (the field only, every other byte kept), runs `build:plugins` and the whole
-// test run, and commits the manifests and any rebuilt `dist/` by path. It pushes nothing: the commit
+// test run, and commits the manifests, any rebuilt `dist/` and each plugin's generated command list (`src/refs/commands.md`, whose
+// head the build stamps with the version) by path; any other file the build or the tests changed refuses the release. It pushes nothing: the commit
 // travels by the usual PRs, to `develop` and then to `main`.
 //
 // TAG runs on `main` once that commit has landed. It refuses unless `HEAD` is `origin/main`, the
@@ -219,7 +220,11 @@ async function prepare(root, version, skipReason = null, allSuites = false) {
   // `-z` keeps each entry's two status columns intact, where a trimmed line would lose the first.
   const changed = execFileSync("git", ["-C", root, "status", "--porcelain", "-z", "--untracked-files=all"], { encoding: "utf8" })
     .split("\0").filter(Boolean).map((entry) => entry.slice(3));
-  const stray = changed.filter((path) => !manifests.has(path) && !/^packages\/[^/]+\/src\/dist\//.test(path));
+  // A release carries the manifests, the rebuilt `dist/`, and each plugin's generated command list (`src/refs/commands.md`), whose
+  // head `build:plugins` stamps with the version being released. Anything else the build or the tests changed is stray.
+  const carried = (path) =>
+    manifests.has(path) || /^packages\/[^/]+\/src\/dist\//.test(path) || /^packages\/[^/]+\/src\/refs\/commands\.md$/.test(path);
+  const stray = changed.filter((path) => !carried(path));
   if (stray.length > 0) {
     throw new Refusal(`the build or the tests changed files a release does not carry — nothing is committed:\n${stray.join("\n")}`);
   }
