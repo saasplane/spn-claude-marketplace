@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "02a1ec1c"
+    "commit": "5426ae89"
   },
   "rules": [
     {
@@ -15194,7 +15194,7 @@
       "id": "RULE.DEVEX.WORKSPACE.512",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A page's or a unit's look is decided on the arc's preview before the go, and the Figma library is drawn from the book beside the code passes, never from the built code after them",
@@ -20049,6 +20049,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/function/test.md",
+          "heading": "Reading a result honestly"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -20066,6 +20071,11 @@
       "heading": "An order is one delegated execution, and every order follows the same rules",
       "decision": "DEC.DEVEX.WORKSPACE.761",
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/test.md",
+          "heading": "Reading a result honestly"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
@@ -25421,7 +25431,7 @@
       "id": "RULE.SUPPORT.APPS.140",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A component, a property and a variable each carry the name the book gives the block, the prop and the token",
@@ -25434,7 +25444,7 @@
       "id": "RULE.SUPPORT.APPS.141",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A Figma library draws the look of each named block and token",
@@ -25447,7 +25457,7 @@
       "id": "RULE.SUPPORT.APPS.142",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "Each shared state has one picture, on every block and on every platform",
@@ -25762,7 +25772,7 @@
       "id": "RULE.SUPPORT.APPS.157",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "Selected has one picture for each kind of entry",
@@ -25890,7 +25900,7 @@
       "id": "RULE.SUPPORT.APPS.164",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "An overlay is drawn as its surface alone, placed over a `DSBackdrop`, and its extent is the size of the instance",
@@ -35908,7 +35918,7 @@
       "id": "RULE.SUPPORT.SURFACE.006",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -36235,7 +36245,7 @@
       "id": "RULE.SUPPORT.SURFACE.023",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -36248,7 +36258,7 @@
       "id": "RULE.SUPPORT.SURFACE.024",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A reading only reads",
@@ -36261,7 +36271,7 @@
       "id": "RULE.SUPPORT.SURFACE.025",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A change of the surface is stated in the construct first, drawn in the library second, and built in the web or a native stack third",
@@ -36274,7 +36284,7 @@
       "id": "RULE.SUPPORT.SURFACE.026",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The library draws every state and every case a unit's column names",
@@ -36287,7 +36297,7 @@
       "id": "RULE.SUPPORT.SURFACE.027",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The agent changes the library through the Figma connector, and in no other way",
@@ -36300,7 +36310,7 @@
       "id": "RULE.SUPPORT.SURFACE.028",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "SaaS Plane's design library is managed by its builder, and a partner is given the published library, as a copy from the Community page of each Support release, and does not change it",
@@ -36313,7 +36323,7 @@
       "id": "RULE.SUPPORT.SURFACE.029",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -36326,7 +36336,7 @@
       "id": "RULE.SUPPORT.SURFACE.030",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -36345,7 +36355,7 @@
       "id": "RULE.SUPPORT.SURFACE.031",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -36364,7 +36374,7 @@
       "id": "RULE.SUPPORT.SURFACE.032",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A page holds one section for each unit of its group, and nothing else at its top level",
@@ -36377,7 +36387,7 @@
       "id": "RULE.SUPPORT.SURFACE.033",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The Core file's pages, after its cover, are the showcase's Core entries that show tokens: Colour, Type, Scale, Icons and States",
@@ -36433,7 +36443,7 @@
       "id": "RULE.SUPPORT.SURFACE.036",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -36452,7 +36462,7 @@
       "id": "RULE.SUPPORT.SURFACE.037",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -36465,7 +36475,7 @@
       "id": "RULE.SUPPORT.SURFACE.038",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -36575,7 +36585,7 @@
       "id": "RULE.SUPPORT.SURFACE.043",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A unit or a prop of the design library follows one order: the construct in this book, then the library in Figma as its visual proof, then each stack, then the showcase",
@@ -36594,7 +36604,7 @@
       "id": "RULE.SUPPORT.SURFACE.044",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -37769,7 +37779,7 @@
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-components.md",
-          "heading": "The core units, and a stack's own — 🔮"
+          "heading": "Stack units — Base and stack units — 🔮"
         },
         {
           "plugin": "spn-surface",
@@ -38291,7 +38301,7 @@
       "id": "RULE.SUPPORT.SURFACE.099",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The library draws only what the Surface construct says is drawn: the core units with their properties and their cases, the icons, and the places of the layout",
@@ -39617,7 +39627,7 @@
       "id": "RULE.SUPPORT.SURFACE.137",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -44537,7 +44547,7 @@
       "id": "RULE.SUPPORT.SURFACE.295",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -44556,7 +44566,7 @@
       "id": "RULE.SUPPORT.SURFACE.296",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A vocabulary whose every value names one set of tokens is a mode, and the page level is one: the collection Level, whose modes are the six values of `SPSurfacePageLevelType`",
@@ -46606,7 +46616,7 @@
       "id": "RULE.SUPPORT.SURFACE.392",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -46729,7 +46739,7 @@
       "id": "RULE.SUPPORT.SURFACE.397",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A unit or a prop of the library goes construct, then Figma, then stack, then showcase, and its work starts from the domain and the user's goals",
@@ -46796,7 +46806,7 @@
       "id": "RULE.SUPPORT.SURFACE.400",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The agent never hands the developer a Figma step to draw, rebind, delete or tick",
@@ -46856,7 +46866,7 @@
       "id": "RULE.SUPPORT.SURFACE.403",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A Figma task starts at the design skill's own walk, its shipped scripts and the cached surface status, and never at the connector's generic discovery calls or a script made during the run",
@@ -46938,7 +46948,7 @@
       "id": "RULE.SUPPORT.SURFACE.407",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A Figma file is named `DS <n>-<Name>`, with a hyphen and no middle dot, and its theme collections are named the same way",
@@ -47032,7 +47042,7 @@
       "id": "RULE.SUPPORT.SURFACE.411",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A unit's look is read from the running showcase into records, which name the cells to draw and are what a drawn cell is checked against",
@@ -47095,7 +47105,7 @@
       "id": "RULE.SUPPORT.SURFACE.413",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "Surface and Strength take their variables from [the modes of the collections](../../../02-architecture/01-core/01-common/01-tokens.md#the-modes-of-the-collections), as Treatment and Color do: a cell of a surface table sets both modes. `PRIMARY`'s `SOLID` fill holds the result of the brand formula at the default seed. The four theme collections of the panel look hold the default theme's mode first, and a designer sets another on a frame",
@@ -47249,7 +47259,7 @@
       "id": "RULE.SUPPORT.SURFACE.419",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The notice stands flush in its place.",
@@ -47273,7 +47283,7 @@
       "id": "RULE.SUPPORT.SURFACE.420",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -47292,7 +47302,7 @@
       "id": "RULE.SUPPORT.SURFACE.421",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A case prop whose look an instance cannot reach, a layout change such as an alignment, a placement of parts or a column count, is a look drawn once: one version for each value other than the default, on the default version only, crossed with nothing, named `prop=value`, and the case is an instance of that version",
@@ -47305,7 +47315,7 @@
       "id": "RULE.SUPPORT.SURFACE.422",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": null,
@@ -47334,7 +47344,7 @@
       "id": "RULE.SUPPORT.SURFACE.423",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The library's text styles bind to the theme's typefaces and never name a stand-in font",
@@ -47405,7 +47415,7 @@
       "id": "RULE.SUPPORT.SURFACE.426",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The Main page holds these sections in this order, each in one format",
@@ -47621,7 +47631,7 @@
       "id": "RULE.SUPPORT.SURFACE.435",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The library draws coverage, and never combinations",
@@ -47991,7 +48001,7 @@
       "id": "RULE.SUPPORT.SURFACE.445",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "The states a pointer makes, hover, pressed and the Open group, which no page of the showcase holds, are driven on the case rest of the unit, and every other state is read from the page that holds it",
@@ -48039,7 +48049,7 @@
       "id": "RULE.SUPPORT.SURFACE.447",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "A part of a unit that is another unit is an instance of that unit's set",
@@ -48058,7 +48068,7 @@
       "id": "RULE.SUPPORT.SURFACE.448",
       "level": "MUST",
       "params": {
-        "skill": "spn-surface/library"
+        "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
       "sentence": "Every page of a file is read into records at once, and a unit is drawn only after every unit it is built from that the same file holds",
@@ -52350,6 +52360,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/apps/module/README.md",
           "heading": "The web module — the same layers, a person as the transport"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/architecture-components.md",
+          "heading": "How a web module declares its units"
         },
         {
           "plugin": "spn-surface",

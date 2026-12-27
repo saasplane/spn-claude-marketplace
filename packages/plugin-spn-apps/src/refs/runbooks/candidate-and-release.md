@@ -109,7 +109,7 @@ The developer has said go for a release, or a candidate is due before one. A maj
 3. For a design-system unit or prop the release adds, find its showcase case, and add the case before the dry run where there is none: a unit joins the showcase, and a prop is shown by a case.
 4. Run the change reviewer on the batch before the dry run; ready needs the review report and a passing proof.
 5. Run `spnutils apps release --dry-run` and read what it would publish.
-6. Publish a candidate with `--candidate`, which writes `X.Y.Z-dev.N` from `develop` or `X.Y.Z-rc.N` from a `qa` or `uat` round under the registry tag `next`, and prove it in a consumer that pins it. The delivery standard's *What a release candidate is* states both forms.
+6. Publish a candidate with `--candidate`, which writes `X.Y.Z-dev.N` from `develop` or `X.Y.Z-rc.N` from a `qa` or `uat` round under the registry tag `next`, and prove it in a consumer that pins it. [What a candidate is](../05-deliver.md#what-a-release-candidate-is) states both forms.
 7. A release is an outside change: the developer's approval comes first, the release goes on the ledger from the command's own success line, and a claim of released is checked against it.
 8. Release with `NX_DAEMON=false`, since the daemon hangs the build.
 9. Look at what was published: every package at one version, none empty.
