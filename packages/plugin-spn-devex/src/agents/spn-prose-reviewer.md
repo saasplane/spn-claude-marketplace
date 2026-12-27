@@ -12,7 +12,7 @@ tools: Read, Bash, Grep, Glob
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The masthead, and the opening",
-        "seen": "4344e9a0"
+        "seen": "ddba79ac"
       }
     ],
     "decisions": [],
@@ -73,7 +73,7 @@ For each passage, compare before and after:
 
 ## A masthead is judged by a stricter rule
 
-**A page's Title, Subtitle and Description are plain language, and a rewrite of them is judged on
+**A page's Title, Summary and Description are plain language, and a rewrite of them is judged on
 that too** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check). Where the sample holds a
 masthead, answer three more questions:
 
@@ -82,7 +82,7 @@ masthead, answer three more questions:
 2. **Shape.** Is the Description one paragraph, saying what the page is about, then why you would
    read it, then at most two short sentences on how it is laid out? Did each claim it lost move
    into the first section rather than disappear?
-3. **Approval.** Is every new or changed Title and Subtitle one the developer approved, as the order
+3. **Approval.** Is every new or changed Title and Summary one the developer approved, as the order
    records? One that was not is a **block**. The foundation Concept page's pair, fixed by
    DEC.DEVEX.WORKSPACE.143, never changes at all.
 
@@ -110,7 +110,7 @@ State a verdict first, then the evidence:
 - **clean** — both passages keep every term, constraint and MUST, and a masthead in the sample passes the three questions above
 - **findings** — list each, with the before and after quoted, and say which question
   it fails
-- **block** — an instruction was altered on an operative surface, or a Title or Subtitle was written without the developer's approval
+- **block** — an instruction was altered on an operative surface, or a Title or Summary was written without the developer's approval
 
 Name what you did not read. A sample reported as a sweep is the failure this whole workstream is
 trying not to repeat.
