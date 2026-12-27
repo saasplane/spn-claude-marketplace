@@ -41,6 +41,8 @@ description: Ideate stage - research a partner's industry lens by lens from name
 
 **A partner's own lists map to CUSTOM record types.** When the brief names the lists the partner keeps for itself (suppliers, assets, members), record each as a candidate CUSTOM record type, beside the standard workflows that become journeys; `shape` places it by the SYSTEM or CUSTOM rule (`refs/support/data/records.md`, spn-apps) and never makes a module of it.
 
+**A pricing lens comes before any price is proposed.** Research how the industry prices what the partner sells, from named, dated sources: who pays, which plans similar products offer, what each includes and what it costs (`offer.md`). Write it into the brief as sourced facts and hand `shape` the proposals for its offer step; a price is the partner's to decide, and a figure you cannot source is a question, never a guess (`RULE.SUPPORT.PRODUCT.028` · MUST · skill:spn-product/brief).
+
 ## What the parts must hold
 
 - **A title, a description and a statement for the org and each product, in the owners' words** (`RULE.SUPPORT.PRODUCT.004` · MUST · skill:spn-product/brief). Propose; never replace what the partner chose.
