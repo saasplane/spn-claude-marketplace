@@ -42,6 +42,14 @@ Write or check a product's Goals page. A purpose says where a product is going. 
 
 **A goal is written in the words a leader would use to describe where the product stands** (`RULE.SUPPORT.PRODUCT.022` · GUIDE).
 
+## The blueprint, from day one
+
+**The full scorecard exists from day one as a blueprint** (`RULE.SUPPORT.PRODUCT.045` · MUST · skill:spn-product/shape). It is the seven areas below across five levels: organization, function, team, product and repository. It shows how SaaS Plane helps run organizations and products whatever stage they are in. You propose it from SaaS Plane's own set, tune it with the industry brief, and the organization confirms it in Organization.
+
+**Every KPI of the blueprint carries a definition, a direction, an owner, the stage it becomes active and its source** (`RULE.SUPPORT.PRODUCT.046` · MUST · skill:spn-product/shape). The stage is alpha, beta or open. The source is the work ledger, Analytics, Payments, a CRM, a tagged bill or monitoring.
+
+**The stage decides what is measured and in front, not what exists** (`RULE.SUPPORT.PRODUCT.047` · MUST · skill:spn-product/shape). A KPI that is not active yet shows what it will be, such as "starts at beta, from Analytics", and is never an empty cell.
+
 ## The scorecard and the goals
 
 Start from seven areas, in the order a leader reads them: the north star, growth (reach, activation, retention, trial to paid), revenue (recurring revenue, net revenue retention, expansion, churn), efficiency (cost to serve, gross margin, value share, agent cost per value), customers (tickets per customer, time to resolve, satisfaction), delivery (lead time, releases, change failure rate, time to restore) and reliability (availability, latency, error rate). Define only what the standard measures do not cover: the measures the product adds, the events behind them, the commercial lines they divide by and the cost tags.

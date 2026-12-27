@@ -5,11 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",
-        "seen": "1b0dc795"
+        "seen": "c8b69e35"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/05-measures/",
-        "seen": "51c7e14c"
+        "seen": "103b40ea"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/07-providers/",
+        "seen": "48b131f3"
       }
     ]
   }
@@ -47,6 +51,12 @@ Read this before you write a goal, a lens file or a report. Teams use words like
 **A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report). Each run line records a count digest for every KPI it measured. Where a digest differs from the current catalogue's, the trend shows a break for that KPI alone, worded "counted differently from <date>". Bands and direction change freely.
 
 **A source code names its family, and REPO, NODE and TEAM are dimensions** (`RULE.SUPPORT.ANALYTICS.039` · MUST · skill:spn-devex/report). DevEx measures use `DVX.PROGRESS`, `DVX.SETUP`, `DVX.CODE`, `DVX.DOCS`, `DVX.TEST_RUNS`, `DVX.DELIVERY` and `DVX.WORK`, a product's KPI keeps its module's code, and a KPI the organisation defines for a function starts with the reserved `KPI.`. REPO, NODE and TEAM are dimensions in the DevEx group of the standard catalogue.
+
+## What reaches the workspace, and the naming split
+
+**A workspace KPI is `CATALOGUE.NAME` and names the source it reads, an app measure is a source and its metric, and the two never share a code** (`RULE.SUPPORT.PRODUCT.057` · MUST · skill:spn-product/shape). An app keeps its own measures in its own words. The workspace takes a product's total only when a goal names it, so a partner's figures are never copied across wholesale.
+
+**Above an organization an answer holds aggregates only, never a record, and no cell is shown from fewer than 5 records** (`RULE.SUPPORT.ANALYTICS.030` · MUST · skill:spn-apps/review). The source applies the rule when it answers, and the browser never does. Per-organization and per-record views stay with the organization's own apps.
 
 ## The standard set
 
