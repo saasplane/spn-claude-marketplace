@@ -17255,7 +17255,18 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "A code fence holds its code, and a view reads only that",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "A page: the record and the body"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/blocks.md",
+          "heading": "A code fence holds its code, and a view reads only that"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.639",
@@ -19417,7 +19428,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "A dataset in a page",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/blocks.md",
+          "heading": "A dataset in a page"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.734",
