@@ -30,17 +30,17 @@ const reporting = (transcript_path, file_path = REPORT) => ({ ...write(file_path
 
 console.log("=== an unasked report");
 const refused = checkReportAsked(reporting(transcript("report-unasked", ["fix the build", [{ type: "text", text: "now the tests" }]])));
-ok("[MKT.HOOKS.140] a report write with no prompt asking for one is refused", verdictOf(refused) === "deny", JSON.stringify(refused));
-ok("[MKT.HOOKS.140] the refusal says to write one only when somebody asks", (refused?.deny ?? "").includes("only when somebody asks"), refused?.deny);
+ok("[MKT.HOOKS.636] a report write with no prompt asking for one is refused", verdictOf(refused) === "deny", JSON.stringify(refused));
+ok("[MKT.HOOKS.636] the refusal says to write one only when somebody asks", (refused?.deny ?? "").includes("only when somebody asks"), refused?.deny);
 
 console.log("\n=== an asked report");
-ok("[MKT.HOOKS.140] a report some prompt asks for passes",
+ok("[MKT.HOOKS.636] a report some prompt asks for passes",
   verdictOf(checkReportAsked(reporting(transcript("report-asked", ["fix the build", "write the coverage report"])))) === "silent");
-ok("[MKT.HOOKS.140] a tool result that says report is not a prompt",
+ok("[MKT.HOOKS.636] a tool result that says report is not a prompt",
   verdictOf(checkReportAsked(reporting(transcript("report-result", ["fix it", [{ type: "tool_result", content: "the report" }]])))) === "deny");
-ok("[MKT.HOOKS.140] a write elsewhere is not judged",
+ok("[MKT.HOOKS.636] a write elsewhere is not judged",
   verdictOf(checkReportAsked(reporting(transcript("report-else", ["fix it"]), "/repo/docs/a.md"))) === "silent");
-ok("[MKT.HOOKS.140] no transcript to read is not a finding",
+ok("[MKT.HOOKS.636] no transcript to read is not a finding",
   verdictOf(checkReportAsked(write(REPORT, "x"))) === "silent");
 
 console.log(`\n${total - failed}/${total} passed`);
