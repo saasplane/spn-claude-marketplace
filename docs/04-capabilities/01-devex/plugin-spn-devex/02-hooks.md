@@ -402,8 +402,8 @@
 ### A dataset record has one writer
 
 **Why** — *commands are a dataset's one writer in every place* (RULE.SUPPORT.APPS.360), because a command keeps definitions, codes, links and the `createdAt` and `updatedAt` stamps consistent, and a hand edit can break any of them where the dataset check finds it only later.
-**What** — a Write, Edit or MultiEdit of a `.json` or `.jsonl` file under `data/datasets/**/records/**`, or under a built bundle's `artifacts/**/records/**`, is refused. The refusal names `spnutils data record update <dataset> <definition> <id> --set …` with the dataset's code and the record type read from the path, and the other record commands (`add`, `append`, `activate`, `deactivate`); for a bundle's copy it says to change the source record and rebuild. A record's Markdown body, `dataset.json`, `definitions.json`, `assets.json` and a site's `data/sites/**` are not read.
-**How** — `packages/plugin-spn-devex/src/scripts/checks/record-write.ts`, registered beside `estate-card-first` in `events/pretooluse.ts`; one pattern over the path, and no file read.
+**What** — a Write, Edit or MultiEdit of a `.json` or `.jsonl` file under `data/datasets/**/records/**`, a site's `data/sites/**/records/**` (a site is a dataset of the site contract), or a built bundle's `artifacts/**/records/**`, is refused. The refusal names `spnutils data record update <dataset> <definition> <id> --set …` with the dataset's code and the record type read from the path, and the other record commands (`add`, `append`, `activate`, `deactivate`). A `.jsonl` file is a LOG record type's part file, so its refusal names `spnutils data record append <dataset> <definition> --file …` and never `update`. For a bundle's copy it says to change the source record and rebuild. A record's Markdown body, `dataset.json`, `definitions.json` and `assets.json` are not records, and pass.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/record-write.ts`, registered beside `estate-card-first` in `events/pretooluse.ts`; two patterns over the path, one for a dataset or a site in git and one for a built bundle, and no file read.
 
 ### A page title is a topic name
 
