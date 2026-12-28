@@ -42,6 +42,7 @@ import { withOffset } from "../../lib/clock.ts";
 import { KPI_METRICS, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
 import { datasetDeliveryRows, datasetWorkReadings, machineWorkReadings } from "../../lib/usage-rows.ts";
 import { recordsOf } from "../../lib/order-records.ts";
+import { datasetDefining } from "../../lib/kpis.ts";
 import { currentPerson } from "../../lib/person.ts";
 import { PROVED_BY_HAND, withManualProofs } from "../../lib/manual-proofs.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
@@ -447,13 +448,14 @@ function productRepos(workspace: string): string[] {
   return repos;
 }
 
-/** The active repositories of the organization's company data: the records of the `<org>-workspace` dataset, `workspace-repo.json` or a `repos/` folder. */
+/** The active repositories of the organization's company data: the records of the workspace dataset (the one that defines `WORKSPACE_REPO`), `workspace-repo.json` or a `repos/` folder. */
 function companyRepos(workspace: string): string[] {
   const out: string[] = [];
   for (const base of [join(workspace, "data", "datasets"), join(workspace, "data")]) {
-    for (const name of existsSync(base) ? readdirSync(base).sort() : []) {
+    const found = datasetDefining(base, "WORKSPACE_REPO", "-workspace");
+    for (const name of found === null ? [] : [found]) {
       const records = join(base, name, "records");
-      if (!name.endsWith("-workspace") || !existsSync(records)) continue;
+      if (!existsSync(records)) continue;
       const rows = readJSON(join(records, "workspace-repo.json"));
       for (const row of Array.isArray(rows) ? rows : []) if (row?.isActive !== false && typeof row?.id === "string" && !out.includes(row.id)) out.push(row.id);
     }
@@ -544,11 +546,11 @@ const idOf = (...parts: string[]): string => parts.join("-").replace(/[^A-Za-z0-
 /** A moment as an id carries it: `2026-12-16T17:54+05:30` is `2026-12-16T17-54-0530`. */
 const stampOf = (at: string): string => at.replace(/[+-](\d\d):(\d\d)$/, "-$1$2").replace(/:/g, "-");
 
-/** The workspace's insights dataset: the folder `<org>-insights` of `data/datasets/`, or of `data/` before the folders moved. Null where there is none. */
+/** The workspace's insights dataset: the folder of `data/datasets/` (or of `data/` before the folders moved) that defines `INSIGHTS_REPORT_RUN`, `spn-metrics` for SaaS Plane. Null where there is none. */
 function insightsDataset(workspace: string): { code: string; folder: string } | null {
   for (const base of [join(workspace, "data", "datasets"), join(workspace, "data")]) {
-    const name = existsSync(base) ? readdirSync(base).sort().find((one) => one.endsWith("-insights") && existsSync(join(base, one, "dataset.json"))) : undefined;
-    if (name !== undefined) return { code: name, folder: join(base, name) };
+    const name = datasetDefining(base, "INSIGHTS_REPORT_RUN", "-insights");
+    if (name !== null) return { code: name, folder: join(base, name) };
   }
   return null;
 }
@@ -648,11 +650,11 @@ function run(args: string[], write: boolean): number {
   if (words.paths.length > 0) throw new UsageFault("takes no path; it runs from the workspace and reads the product map.");
   const workspace = workspaceOf();
   const insights = insightsDataset(workspace);
-  if (insights === null) { console.error("the workspace holds no insights dataset (a folder `<org>-insights` under `data/datasets/`): make it with `spnutils data dataset add`, then refresh"); return 1; }
+  if (insights === null) { console.error("the workspace holds no insights dataset (a folder under `data/datasets/` that defines INSIGHTS_REPORT_RUN, `<org>-metrics`): make it with `spnutils data dataset add <org>-metrics --known insights`, then refresh"); return 1; }
   // The organization model: the catalogue, the teams and each product's repositories sit in the records of the private
-  // `<org>-workspace` dataset (the one dataset folder whose name ends in `-workspace`), beside the insights dataset.
+  // workspace dataset (the one that defines WORKSPACE_REPO, `<org>-org`), beside the insights dataset.
   const dataDir = dirname(insights.folder);
-  const datasetName = readdirSync(dataDir).filter((name) => name.endsWith("-workspace") && existsSync(join(dataDir, name, "records"))).sort()[0];
+  const datasetName = datasetDefining(dataDir, "WORKSPACE_REPO", "-workspace") ?? undefined;
   const records = join(dataDir, datasetName ?? "-workspace", "records");
   const catalogue = readJSON(join(records, "catalogue.json"));
   const productsDir = join(records, "products");

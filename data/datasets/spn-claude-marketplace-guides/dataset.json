@@ -1,7 +1,7 @@
 {
   "code": "spn-claude-marketplace-guides",
   "name": "Marketplace guides items",
-  "description": "The items of the guides site: GUIDE_TASK, GUIDE_CATEGORY. The site itself is data/sites/guides.",
+  "description": "The items of the guides site: GUIDE_TASK, GUIDE_CATEGORY. The site itself is data/sites/spn-claude-marketplace-guides-site.",
   "referenceDate": null,
   "isActive": true
 }

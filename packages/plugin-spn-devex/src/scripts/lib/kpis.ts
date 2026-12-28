@@ -84,12 +84,28 @@ const memo = new Map<string, Catalogue | null>();
 /** The folder that holds a repository's dataset folders: `data/datasets/`, and the earlier `data/` of a repository not yet moved. */
 export const datasetsRootOf = (repo: string): string => existsSync(join(repo, "data", "datasets")) ? join(repo, "data", "datasets") : join(repo, "data");
 
-/** The workspace's dataset folder: `data/datasets/<org>-workspace` of the workspace repository. Null where there is none. */
-export const workspaceDataset = (repo: string): string | null => {
-  const root = datasetsRootOf(repo);
-  const names = (() => { try { return readdirSync(root); } catch { return []; } })();
-  return names.sort().find((name) => name.endsWith("-workspace") && existsSync(join(root, name, "dataset.json"))) ?? null;
+/**
+ * The dataset folder of `root` that defines a record type: a code leads with its level and names its purpose
+ * (`spn-org`, `spn-metrics`), so a dataset is found by what it holds first. Where none defines it, a folder is found by
+ * the suffix codes carried before codes by level (`<org>-workspace`, `<org>-insights`).
+ */
+export const datasetDefining = (root: string, recordType: string, suffix: string): string | null => {
+  const names = (() => { try { return readdirSync(root).sort(); } catch { return []; } })();
+  const defines = (name: string): boolean => {
+    try {
+      const definitions = JSON.parse(readFileSync(join(root, name, "definitions.json"), "utf8"));
+      return Array.isArray(definitions) && definitions.some((one) => one?.code === recordType);
+    } catch {
+      return false;
+    }
+  };
+  return names.find((name) => existsSync(join(root, name, "dataset.json")) && defines(name))
+    ?? names.find((name) => name.endsWith(suffix) && (existsSync(join(root, name, "dataset.json")) || existsSync(join(root, name, "records"))))
+    ?? null;
 };
+
+/** The workspace's dataset folder: the one of the workspace repository that defines `WORKSPACE_KPI` (`spn-org`). Null where there is none. */
+export const workspaceDataset = (repo: string): string | null => datasetDefining(datasetsRootOf(repo), "WORKSPACE_KPI", "-workspace");
 
 /** Every KPI the catalogue holds, by code, read from the workspace's dataset through `SPDatasetProviderFile`; null where the workspace has no dataset or Support 27.1.0 is not installed. */
 export function kpiCatalogue(root: string): Catalogue | null {
