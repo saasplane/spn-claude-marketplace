@@ -24,7 +24,7 @@ description: The contract-first build loop and the repository standard it is bui
 
 **Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
 
-**When the work writes or refreshes a docs site's pages, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** It holds the site types and the page types each takes, `data site add`, `data site page add`, `artifacts gen` and `artifacts check`, and how a page that restates a doc is kept current. A page of any kind starts from its template: the Pick table of [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names it.
+**When the work writes or refreshes a docs site's pages, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** It holds the site types and the page types each takes, `data site add`, `data site page add`, `data site refresh` for a Docs or Surface site and `data site check`, and how a page that restates a doc is kept current. A page of any kind starts from its template: the Pick table of [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names it.
 
 **When an app or a site reads a live dataset, it names that dataset in its own `envs/<env>.env`**, with where it lives, and `infra config` composes its provider: `FILES` over a static pair, or `API` through the dataset service's client. Only the CLI derives the service from the estate, through `@saasplane/client-datasets-api-ts`, which spnutils carries as a lockstep dependency, so nothing is fetched at run time. A record is written by `spnutils data record …`, never by hand. While the dataset service is in development its private API and console have no sign-in, and the private network is the gate. [`refs/devex/utils/spnutils.md`](../../refs/devex/utils/spnutils.md) § `data` holds the commands.
 
@@ -190,7 +190,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **The allow tier is derived, never learned** (`RULE.DEVEX.UTILS.084` · MUST · skill:spn-devex/build)
 - **Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build)
 - **Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright** (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build)
-- **Building is the `artifacts` group's, and it is not `repo`'s** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build)
+- **A site is never built, so no command group builds one** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build)
 - **A workspace is minted by a command; its members are discovered** (`RULE.DEVEX.WORKSPACE.036` · MUST · skill:spn-devex/build)
 - **So the rails sit on the floor, and the tier a command sits in is a property of the command rather than of the repo somebody typed it in** (`RULE.DEVEX.WORKSPACE.040` · MUST · skill:spn-devex/build)
 - **A permission rule names only a command form the CLI accepts, and the tier writer proves each one against the command table** (`RULE.DEVEX.WORKSPACE.046` · MUST · skill:spn-devex/build)
@@ -290,8 +290,8 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **Each site type states the contract its items take, and `CUSTOM` builds every page from content blocks** (`RULE.DEVEX.WORKSPACE.723` · MUST · skill:spn-devex/build)
 - **A type's SEARCH page names the record types and fields it searches, and a result has one shape whether the search is static or live** (`RULE.DEVEX.WORKSPACE.724` · MUST · skill:spn-devex/build)
 - **An artifact site is a dataset of the site contract, and nothing in it copies another record** (`RULE.DEVEX.WORKSPACE.725` · MUST · skill:spn-devex/build)
-- **A site is drawn live by `DSArtifactSite`, and `artifacts publish` writes the site's keys as the run-time file `spn.artifact.env.json` beside its pages and renders each page's HTML for search engines and link previews** (`RULE.DEVEX.WORKSPACE.726` · MUST · skill:spn-devex/build)
-- **An app never reads a built site's pages** (`RULE.DEVEX.WORKSPACE.727` · MUST · skill:spn-devex/build)
+- **A site is drawn live by `DSArtifactSite`, and a site's host serves the viewer beside a copy of the site's datasets, with env lines, `spn.env`, that name the site and each dataset's address** (`RULE.DEVEX.WORKSPACE.726` · MUST · skill:spn-devex/build)
+- **An app never reads a site's pages** (`RULE.DEVEX.WORKSPACE.727` · MUST · skill:spn-devex/build)
 - **An area is drawn by the site type from records, by `DSArtifactSite`, and it is never stored in a dataset or a bundle** (`RULE.DEVEX.WORKSPACE.728` · MUST · skill:spn-devex/build)
 - **Each site has one purpose, and the repository's kind decides what it covers** (`RULE.DEVEX.WORKSPACE.730` · MUST · skill:spn-devex/build)
 - **The workstreams of the devex repository are records of the known dataset `<org>-workstreams`, written only by the workstream commands through the seam, and the check refuses a hand edit.** (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build)

@@ -187,7 +187,7 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 
 ## The docs site — drawn from the seats by one map
 
-**A repository's docs site is drawn from its `docs/` by one map, and nobody writes it by hand.** Two repositories with the same seats get the same menu. The site is `data/sites/docs/`, whose dataset holds its settings, its home's overrides and its figures and no pages: the pages come from `docs/`, and `artifacts gen docs` writes the built site, its data files and its figures into `artifacts/`.
+**A repository's docs site is drawn from its `docs/` by one map, and nobody writes it by hand.** Two repositories with the same seats get the same menu. The site is `data/sites/<code>/`, whose dataset holds its settings, its home's overrides and its figures and no pages written by hand: the pages come from `docs/`, and `data site refresh <code>` writes them, the site's parts and its figures as the site dataset's derived records.
 
 | Source file | Site page | Menu |
 | --- | --- | --- |
@@ -199,9 +199,9 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 | `02-constructs/<area>/<domain>/README.md` | the domain overview, with no counted line for the promises: the Behaviors entry in its menu carries the link | Area › Domain |
 | `02-constructs/…/NN-x.md` | the construct page, with no Behaviors section: the domain's Behaviors entry in the menu holds its promises | Area › Domain › x |
 | `03-behaviors/<area>/<domain>/` | one *Behaviors* page for each domain, last in its menu: a section for each construct, and each promise drawn as an item | Area › Domain |
-| `releases/versions/<version>.md` | one changelog page, built by `artifacts gen` | Changelog site |
+| `releases/versions/<version>.md` | one changelog page, drawn from its record by the viewer | Changelog site |
 | `releases/moves/<version>-<subject>.md` | not on a docs site: a move guide goes on the guide site, in its Moves group | none |
-| `04-capabilities/`, `registers/` | capability pages are on no docs site, they are for building; the Rules and Decisions pages are drawn from them, under Reference, by `artifacts gen`: the Rules page lists every rule id the book states with its weight and one line, grouped by area and domain, and the Decisions page lists every resolved row of `registers/decisions.md` | Reference › Rules, Decisions |
+| `04-capabilities/`, `registers/` | capability pages are on no docs site, they are for building; the Rules and Decisions pages are drawn from them, under Reference, by `data site refresh`: the Rules page lists every rule id the book states with its weight and one line, grouped by area and domain, and the Decisions page lists every resolved row of `registers/decisions.md` | Reference › Rules, Decisions |
 
 **A promise is drawn as an item, and the item carries only what a reader needs.** The person is the item's eyebrow, the outcome is its title, and what the person sees is its description. A badge appears only when the promise is proved or refused. The promise's id is an anchor and never shows as text.
 
@@ -209,9 +209,9 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 
 ### The sites by kind
 
-**Each repository kind builds the sites below and no others.** A site is built from its dataset in `data/sites/<site>/` and the repository's `data/datasets/`, and nothing in a built site's folder is written by hand. Each is a folder of `data/sites/` that holds a site's settings, and its estate row's `expose` puts the build in `public/` or `private/`. `data site add` refuses a site type the repository's kind does not take.
+**Each repository kind builds the sites below and no others.** A site is its dataset in `data/sites/<site>/` and the datasets of the repository it names, and nothing is built. Each is a folder of `data/sites/` that holds a site's settings, and its estate row's `expose` places it in the level's pair under `public/` or `private/`. `data site add` refuses a site type the repository's kind does not take.
 
-| Repository kind | `artifacts/public/` | `artifacts/private/` |
+| Repository kind | Public sites | Private sites |
 | --- | --- | --- |
 | WORKSPACE, one for each organization | `docs/`: the organization's site, with a page for each product | `insights/`: every repository's reports and dashboards |
 | FOUNDATION | none until SaaS Plane opens | `docs/`: the book · `guides/` · `changelog/` |
@@ -230,11 +230,11 @@ A repository's reports are the workspace's Insights pages, so `reports` is no si
 
 ## The sources of a site — content, data and artifacts
 
-**Sites are built from three folders.** `data/sites/<code>/` is one site, a dataset of the site contract, `data/datasets/<code>/` is every other dataset, which sites and languages read as records, and `docs/` is the book a DOCS site draws. `data site add <code> --type <type>` writes the site, `artifacts gen <code>` builds `artifacts/public|private/<site>/`, and `artifacts check` reads everything gen refuses and finds a built file somebody edited by hand. Gen is the only writer of `artifacts/`. `artifacts.md` holds the agent's runbook.
+**Sites are read from three folders.** `data/sites/<code>/` is one site, a dataset of the site contract, `data/datasets/<code>/` is every other dataset, which sites and languages read as records, and `docs/` is the book a DOCS site draws. `data site add <code> --type <type>` writes the site, `data site refresh <code>` writes a Docs or Surface site's derived records, and `data site check` and `data dataset check` read what a site needs and refuse a derived site whose sources changed. Nothing is built: the viewer draws each site from these folders. `artifacts.md` holds the agent's runbook.
 
 | Path | Holds | Read by |
 | --- | --- | --- |
-| `data/sites/<code>/` | a site, as a dataset of the site contract: `SITE_SETTINGS` (the site's type, its product, its slots, the guard `privateOnly`, its look), `SITE_PAGE`, `SITE_MENU`, `SITE_PART` and, for Surface, `SITE_LOGIN`; no company, no address | `artifacts gen`, and the viewer through the bundle |
+| `data/sites/<code>/` | a site, as a dataset of the site contract: `SITE_SETTINGS` (the site's type, its product, its slots, the guard `privateOnly`, its look), `SITE_PAGE`, `SITE_MENU`, `SITE_PART` and, for Surface, `SITE_LOGIN`; no company, no address | the viewer, by the site's env line, and `data site refresh` for a derived site's records |
 | `records/<record-type>/<id>/body.md` of a site or an items dataset | a page's or an item's text, Markdown with no head | gen |
 | `data/datasets/<code>/` | one dataset: `dataset.json`, `definitions.json`, `records/` with a layout for each record type and the texts its fields reference, `assets/` and `assets.json`; a site's items and a language's sample records are examples | a site that links it as `dataset:{code}/{record-type}/{id}`, the code leading with its level's codes |
 | `docs/specs/surface/languages/<name>/spdl.json` | a design language, the spec alone | a Surface site that names it, the showcase |
@@ -396,7 +396,7 @@ and a repository that cannot run a tier today may ship a runner tomorrow (`RULE.
 | `04-capabilities` | what must exist for that to be possible — in this book the standard for one topic; in a built repository **one chapter per construct per package that realizes it** | engineering content in the one voice (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), and **normative wherever a consumer can violate the statement** — the sequence, the guard, the reason a rule exists (`RULE.DEVEX.WORKSPACE.098` · MUST · check:book-classes) (`RULE.DEVEX.WORKSPACE.133` · GUIDE); see the altitude note below |
 | `registers/` | the repository's own rules and decisions | lookup material, consulted rather than read start to end |
 
-**A repository's guides are a guide site, never a seat** (`RULE.DEVEX.WORKSPACE.074` · MUST · skill:spn-apps/new). The source is the guides site `data/sites/guides/` over a guides items dataset in `data/datasets/<code>/` — a `GUIDE_CATEGORY` record for each category, a `GUIDE_TASK` record and its `body.md` for each guide, each named as the task — and `artifacts gen guides` builds it. A guide is task-shaped — install, mount, configure, run. It carries no id and nothing tests it; the site's home is the adoption path in phases, each naming the guides it takes. **An app's design language guide is a page in that app's own docs, never the repository's** (`RULE.DEVEX.WORKSPACE.521` · GUIDE), because the apps of one repository serve different people; it says the pick in plain words, and the app's code holds the same pick as a data file.
+**A repository's guides are a guide site, never a seat** (`RULE.DEVEX.WORKSPACE.074` · MUST · skill:spn-apps/new). The source is the guides site `data/sites/guides/` over a guides items dataset in `data/datasets/<code>/` — a `GUIDE_CATEGORY` record for each category, a `GUIDE_TASK` record and its `body.md` for each guide, each named as the task — and the viewer draws it from those records. A guide is task-shaped — install, mount, configure, run. It carries no id and nothing tests it; the site's home is the adoption path in phases, each naming the guides it takes. **An app's design language guide is a page in that app's own docs, never the repository's** (`RULE.DEVEX.WORKSPACE.521` · GUIDE), because the apps of one repository serve different people; it says the pick in plain words, and the app's code holds the same pick as a data file.
 
 **A domain's pages run Overview, topics, Behaviors, and it keeps no glossary page.** Each topic carries its words in its own `Terms` table, three columns — the word a consumer uses, the term the contract uses, and what it means. The docs site builds one Glossary from every `Terms` table, A to Z, each word linked to its row and to the pages that use it, in the rail under Reference. A domain face and an overview carry no generated glossary block, and `docs face` takes one out where it finds it.
 
@@ -405,7 +405,7 @@ named a table in none of 252 rows measured; deleting it repaired the defect that
 the files could. Storage is read in the data model itself, which is grouped by table and says which
 constraint matters and why each index exists.
 
-**A domain's overview is its face in HTML**: it sits in `artifacts/public/docs/<domain>/` and links into the `constructs/` folder beside it.
+**A domain's overview is its face in HTML**: it sits in the domain's folder of the docs site and links to the construct pages beside it.
 
 **A domain overview may group its topics into reading paths, and the rail nests them** (`RULE.DEVEX.WORKSPACE.582` · MUST · skill:spn-devex/build). A path is a `##` heading, named before its colon, with its topics as `###` beneath it, each linking its construct file. Each path opens on an overview page of its own, built from its `##` section, and standing at `/<domain>/<path name>/`: it opens with a lead, then says who the path is for, what to unlearn on a first page and what you can decide after it, and it carries a figure where it walks three or more steps; each topic then gets two to four paragraphs in the path's order, a figure where one helps, its **Helps you decide** line and its door. The domain overview shows the path as one card (its name, its first paragraph, one door to the path's page); the rail shows the path as a group that opens on that page and lists it first as Overview, then the topics in order; and a domain whose overview names none stays flat. A path named as a topic of its domain stands at its name followed by `-overview`, and one whose address is still taken is refused at build. Topic addresses do not change. The rail label of a topic drops the name that already leads it (the path's, the domain's, or a word most of the domain's topics lead with), while the page title keeps every word.
 
@@ -452,12 +452,12 @@ The pocket holds what the node **authors** rather than derives, and its three au
 | Kind | Path | Holds | Earned when |
 | --- | --- | --- | --- |
 | **Concept** | `CONCEPT.md`, the repository root | the whole model, once — shape, never depth | the repo exists |
-| **Overview** | `artifacts/public/docs/<folder>/<name>-overview.html`; the Concept page is `artifacts/public/docs/concept-overview.html` | one source expanded to reading depth, one level down | the fixed set below names it |
-| **Construct page** | `artifacts/public/docs/<folder>/constructs/<slug>-construct.html` | one construct at reading depth, produced from its seat file | a construct exists |
+| **Overview** | the docs site, in its domain; the Concept page at the top of the docs site | one source expanded to reading depth, one level down | the fixed set below names it |
+| **Construct page** | the docs site, a page of its domain | one construct at reading depth, produced from its seat file | a construct exists |
 
 **A concept is not an artifact.** It sits at the repository root beside `README.md`, a scaffold marker written before `docs/` exists and read by somebody who may never open the tree. It is listed here because it is the first altitude of the progression, not because the pocket holds it.
 
-**`artifacts/public/docs/` mirrors the constructs seat folder for folder.** `<folder>` is the seat's folder path under `02-constructs/`, so the seat `02-constructs/<folder>/<slug>.md` gives the page `artifacts/public/docs/<folder>/constructs/<slug>-construct.html`, and **no folder inside the pocket holds a `README.md`**. An overview is named `<name>-overview.html`, with no `concept-` before the name, because its folder says which domain it belongs to. An overview that no single folder owns sits beside the Concept page. That is what lets the audit pair a page with its seat file by path alone, rather than by an index somebody maintains.
+**The docs site mirrors the constructs seat folder for folder.** `<folder>` is the seat's folder path under `02-constructs/`, so the seat `02-constructs/<folder>/<slug>.md` gives the docs site's page of that construct in the domain `<folder>`. An overview is named `<name>-overview`, with no `concept-` before the name, because its folder says which domain it belongs to. An overview that no single folder owns sits beside the Concept page. That is what lets the audit pair a page with its seat file by path alone, rather than by an index somebody maintains.
 
 **Four page kinds cover everything somebody writes by hand**, and each answers one reader: an **approach** for the person deciding, a **Concept page** for the person arriving, an **overview** for the person taking one reading path, and a **construct** for the person building against the model. Only the approach carries cards, and only the approach lives outside the pocket.
 

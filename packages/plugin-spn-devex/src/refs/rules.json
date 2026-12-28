@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "19f626bf"
+    "commit": "1baf27a0"
   },
   "rules": [
     {
@@ -6389,9 +6389,9 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "Building is the `artifacts` group's, and it is not `repo`'s",
+      "sentence": "A site is never built, so no command group builds one",
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "heading": "artifacts — building and publishing sites and datasets",
+      "heading": "Sites — refreshed by data, deployed by infra",
       "decision": null,
       "restated": [
         {
@@ -17380,7 +17380,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "A site has one search file, `data/search.data.json`, and gen builds it in the same pass as the site's address list",
+      "sentence": "A site has one search index, and the viewer's compile makes it in the same pass as the site's address list",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "What a site's search holds",
       "decision": null,
@@ -17393,7 +17393,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "Every address is indexed, or left out for a reason gen states",
+      "sentence": "Every address is indexed, or left out for a reason the compile states",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "What a site's search holds",
       "decision": null,
@@ -19425,7 +19425,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A site is drawn live by `DSArtifactSite`, and `artifacts publish` writes the site's keys as the run-time file `spn.artifact.env.json` beside its pages and renders each page's HTML for search engines and link previews",
+      "sentence": "A site is drawn live by `DSArtifactSite`, and a site's host serves the viewer beside a copy of the site's datasets, with env lines, `spn.env`, that name the site and each dataset's address",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "Build, storage and hosting",
       "decision": "DEC.DEVEX.WORKSPACE.726",
@@ -19449,7 +19449,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "An app never reads a built site's pages",
+      "sentence": "An app never reads a site's pages",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "A site's content inside an app",
       "decision": null,
@@ -20328,7 +20328,7 @@
       "sentence": "The agent picks each entry's form, and the review checks the choice",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "An order's patch entries, and its life",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.773",
       "restated": [
         {
           "plugin": "spn-devex",

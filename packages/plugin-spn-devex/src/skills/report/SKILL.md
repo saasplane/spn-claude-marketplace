@@ -89,7 +89,7 @@ The block names the type with one `SPDevExDocReportType` value: `PROGRESS` · `S
 
 **Never publish a report unless the developer asks** (`RULE.DEVEX.WORKSPACE.117` · MUST · check:publish). Hand it over as the **full path** to the drawn page on the site, which the developer opens in a browser. A publishing tool's own default to publish without being asked does not apply. When the developer does ask, the records stay the source, and you hand the URL back with the full path beside it.
 
-- **The Insights site is the workspace's.** `spnutils artifacts gen insights` builds it into the workspace's `artifacts/private/insights/` from the Insights site, `data/sites/insights/`, and the insights and workspace datasets it names; a repository writes no report and keeps no Insights site of its own. A repository that has never had a report has no records yet, and its first report appends them.
+- **The Insights site is the workspace's.** The viewer draws it from the Insights site, `data/sites/<code>/`, and the insights and workspace datasets it names, and nothing is built; a repository writes no report and keeps no Insights site of its own. A repository that has never had a report has no records yet, and its first report appends them.
 - **A report is not an approach document.** An approach page argues a design and lives in its workstream folder; the `ideate` skill writes it. If what you are writing weighs options and chooses one, it is not a report.
 
 ## Write the records, then draw the site
@@ -98,7 +98,7 @@ The block names the type with one `SPDevExDocReportType` value: `PROGRESS` · `S
 
 **The agent writes data and never a data page** (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build). Run the measuring commands, decide what is worth saying, append the records through the dataset's own commands (`spnutils data record add`) and the readings through the commands `spn-devex report refresh write` prints, and add the optional note as a record. A command's output stays a raw contract apart from the dataset record that composes it (`RULE.SUPPORT.APPS.349` · MUST · skill:spn-apps/implement).
 
-**Write the records by the runbook:** [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names what a written page starts from; a report is not one of them. Append the records, run `spnutils artifacts gen insights` and `spnutils artifacts check insights`, look at the page on the site, hand on (`RULE.DEVEX.WORKSPACE.560` · MUST · check:doc-check).
+**Write the records by the runbook:** [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names what a written page starts from; a report is not one of them. Append the records, run `spnutils data site check` and `spnutils data dataset check`, look at the page on the site, hand on (`RULE.DEVEX.WORKSPACE.560` · MUST · check:doc-check).
 
 **Write a report's notes in two passes, the text first and the blocks second** (`RULE.DEVEX.WORKSPACE.533` · MUST · skill:spn-devex/ideate). A note's paragraphs hold the bound of an explaining page, 120 words beside another block and 200 alone (`RULE.DEVEX.WORKSPACE.531` · MUST · check:doc-check).
 
@@ -313,7 +313,7 @@ You never write this page. The site draws it for any run from the run's own file
 
 ## Voice
 
-**A report takes the one voice** (`RULE.DEVEX.WORKSPACE.096` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), with the plain words above: second person where you address the reader, present tense, short sentences. The tables stay records and are never warmed. Load `refs/devex/workspace/docs/doc-sets.md` § One voice before writing. `spnutils artifacts check insights` checks the page.
+**A report takes the one voice** (`RULE.DEVEX.WORKSPACE.096` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), with the plain words above: second person where you address the reader, present tense, short sentences. The tables stay records and are never warmed. Load `refs/devex/workspace/docs/doc-sets.md` § One voice before writing. `spnutils data dataset check` checks the records the page is drawn from.
 
 ## How to write one
 
@@ -322,7 +322,7 @@ You never write this page. The site draws it for any run from the run's own file
 3. **Read the sources, not summaries of them.** The point of a report is the difference between what the tree contains and what the docs claim.
 4. **Append the records** to the workspace's insights dataset: the findings, the records and the measured rows the five sections below draw, in that order, from what you measured, and the optional note. Write no page.
 5. **Set Decided by on every record**, by § Who decides, and write the Needs you cards.
-6. **Draw and check the site**: run `spnutils artifacts gen insights` and `spnutils artifacts check insights`, look at the page on the site, and make sure every number on it traces to a Measured row.
+6. **Check and look at the site**: run `spnutils data site check` and `spnutils data dataset check`, look at the page on the site, and make sure every number on it traces to a Measured row.
 7. **Hand it over as the full path.** Say the verdict in one line. Then open an arc for the records you may close, and raise the Needs you cards as `Q<n>` cards on its page. Publish nothing unless the developer asks.
 
 ## What a report's "current" is, the dashboard, and the repair loop

@@ -134,7 +134,7 @@ You change a pin by editing this one file, and the one-line difference is the wh
 | `APPS` | the deployable projects, everything else a node may be, the repository's own operations, the journeys that cross projects, and one docs tree — plus the stack's workspace manifest, lockfile and build graph |
 | `INFRA` | self-declaring estate nodes, the repository's own operations, and one docs tree; **no workspace manifest, no lockfile, no build graph** |
 | `WORKSPACE` | the manifest, `README.md`, `CONCEPT.md` and one docs tree (purpose, constructs, behaviors, capabilities and the registers pocket), with its `data/sites/` sources, its datasets and its built artifacts at the root |
-| `DEVEX` | the manifest, `README.md`, `workstreams/`, the `data/sites/workstreams/` source and the built `artifacts/private/workstreams/`; no docs tree |
+| `DEVEX` | the manifest, `README.md`, `workstreams/`, the workstreams site, `data/sites/<code>/`, that the viewer draws from the workstreams dataset; no docs tree |
 | `CLAUDE_MARKETPLACE` | the manifest, the plugins, and whatever shape that source takes |
 | `GENERAL` | the manifest and what its datasets, sites and docs need; no nodes |
 

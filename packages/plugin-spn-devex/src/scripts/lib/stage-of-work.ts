@@ -3,8 +3,8 @@
 // A COMMAND'S STAGE COMES FROM THE COMMAND ITSELF, FIRST (`stageOfCommand`):
 //   TEST     a test run: `isTestCommand` (vitest, jest, playwright, `spnutils apps|infra test`, `nx test`, a `run.mjs`), `tofu test`,
 //            and a shell script whose name or body runs them (`full-run.sh`, `rerun-nodes.sh`)
-//   DELIVER  `git push`, `gh pr create|merge`, `spnutils repo promote`, `spnutils apps|infra release`, `spnutils artifacts publish`
-//   BUILD    `git commit`, a build (`nx run … build`, `nx build`, `spnutils apps build`), `gen-*`, `codegen`, `spnutils artifacts gen`
+//   DELIVER  `git push`, `gh pr create|merge`, `spnutils repo promote`, `spnutils apps|infra release`
+//   BUILD    `git commit`, a build (`nx run … build`, `nx build`, `spnutils apps build`), `gen-*`, `codegen`
 //   none     any other command: the row keeps the window's stage.
 // A command that is several of these takes the first of TEST, DELIVER, BUILD: a test run is proving work even in a release (rule 125).
 //
@@ -59,11 +59,11 @@ export function runsTests(found: Reading): boolean {
 }
 
 /**
- * The `spnutils` actions that deliver and that build, by group. `artifacts publish` delivers and `artifacts gen` builds
- * (RULE.DEVEX.UTILS.546): the action names which. The groups are keys, as `DEFAULT_PROGRAMS` holds them.
+ * The `spnutils` actions that deliver and that build, by group: the action names which. A site is never built (RULE.DEVEX.UTILS.546),
+ * so no site command is either. The groups are keys, as `DEFAULT_PROGRAMS` holds them.
  */
-const SPNUTILS_DELIVERS: Record<string, readonly string[]> = { repo: ["promote"], apps: ["release"], infra: ["release"], artifacts: ["publish"] };
-const SPNUTILS_BUILDS: Record<string, readonly string[]> = { apps: ["build"], artifacts: ["gen"] };
+const SPNUTILS_DELIVERS: Record<string, readonly string[]> = { repo: ["promote"], apps: ["release"], infra: ["release"] };
+const SPNUTILS_BUILDS: Record<string, readonly string[]> = { apps: ["build"] };
 
 /** Whether `spnutils <group> <action>` is one of the actions a table names. */
 const spnutilsIn = (table: Record<string, readonly string[]>, group: string | null, action: string | null): boolean =>

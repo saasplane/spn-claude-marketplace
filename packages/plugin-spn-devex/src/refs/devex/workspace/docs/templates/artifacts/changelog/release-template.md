@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/changelog/release-template.md",
         "section": null,
-        "seen": "3b59c1c9"
+        "seen": "676409a8"
       }
     ]
   },
@@ -107,7 +107,7 @@
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A RELEASE: one version, what changed, for whom, and what to do. Read this outline, collect, then write
      the record docs/releases/versions/<version>.md and its page
-     the `CHANGELOG_RELEASE` record for <version> in the changelog items dataset, with its body file. `artifacts gen changelog` builds it
+     the `CHANGELOG_RELEASE` record for <version> in the changelog items dataset, with its body file. The viewer draws it from the record
      and the feed lists it, newest first.
      Placeholders: {{PRODUCT}} the product or repository · {{VERSION}} the version released ·
      {{HEADLINE}} the change a reader most cares about, in one sentence. -->

@@ -27,7 +27,7 @@ check("5.1: the five sections are listed in the book's order", order.every((at, 
 check("5.1: the header's second line is Repo · Commit · Generated", SKILL.includes("Repo: <folder name> | Commit: <short hash> | Generated: <time>"));
 check("5.1: a report is a data page, so the agent writes its records and never the page, and the Insights site draws it from the insights dataset",
   /the insights dataset/.test(SKILL) && /RULE\.DEVEX\.WORKSPACE\.719/.test(SKILL) && /RULE\.DEVEX\.WORKSPACE\.720/.test(SKILL) && /never the page/.test(SKILL)
-  && SKILL.includes("spnutils artifacts gen insights") && SKILL.includes("spnutils artifacts check insights") && !SKILL.includes("docs/05-reports/03-repos/<repo>/<type>.md"));
+  && SKILL.includes("spnutils data site check") && !/artifacts gen|artifacts check/.test(SKILL) && !SKILL.includes("docs/05-reports/03-repos/<repo>/<type>.md"));
 check("5.1: the outline is one set of HEADING blocks", ["## Summary", "## Findings", "## Records", "## Measured", "## Recommendations"].every((heading) => SKILL.includes(`\`${heading}\``)));
 check("5.1: no status and no comparison with an earlier report", /No status, and no comparison with an earlier report\*\* \(`RULE\.DEVEX\.WORKSPACE\.192` · MUST/.test(SKILL));
 check("5.1: Measured shows Scope, Measure again and Not looked at, and folds Method",
