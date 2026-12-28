@@ -40,6 +40,8 @@ import { type Action, VALUE, readWords, repositoryOf, UsageFault } from "../../.
 import { constructsDir, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { withOffset } from "../../lib/clock.ts";
 import { KPI_METRICS, LEDGER_COST, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, lastDayIn, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
+import { datasetDeliveryRows, datasetWorkRows, datasetWorkstreams } from "../../lib/usage-rows.ts";
+import { recordsOf } from "../../lib/order-records.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
 import { foundationAbsence as coverageAbsence, levelRows, measure as measureCoverage } from "../coverage/measure.ts";
 
@@ -678,6 +680,8 @@ function run(args: string[], write: boolean): number {
   // The releases, cut by repository: the tags are the whole record of them. The lead time and the failed releases name no source here, so they are not read.
   const releaseRowsOf = measured.filter((repo) => (tagsOf.get(repo) ?? []).length > 0)
     .map((repo) => ({ metricCode: "DVX.DELIVERY.RELEASES", value: (tagsOf.get(repo) ?? []).length, dimensions: { REPO: repo }, labels: null }));
+  const sharedRecords = ledgerRoot(workspace) === null ? null : recordsOf(ledgerRoot(workspace) as string);
+  if (sharedRecords !== null) releaseRowsOf.push(...datasetDeliveryRows(sharedRecords));
   if (releaseRowsOf.length > 0) add(DELIVERY_READING, { id: idOf("DVX.DELIVERY", digestOf(releaseRowsOf).slice(7, 19)), isActive: true, source: "DVX.DELIVERY", measuredAt: at, caller, rows: releaseRowsOf });
   // THE TIME LEDGER, `DVX.WORK`: the days of the hooks' telemetry after the last day the dataset holds, written only where the Support checkout reads them.
   // The ledger and the Support checkout sit at the workspace root, one folder above the workspace repository, found the way every command finds it.
@@ -688,7 +692,11 @@ function run(args: string[], write: boolean): number {
   if (unreachable !== null || ledgerFolder === null) notes.push(`! DVX.WORK: not written; ${unreachable}`);
   else {
     const today = at.slice(0, 10), after = lastDayIn(workFile), afterCost = lastDayIn(workFile, [LEDGER_COST]);
-    const all = ledgerRows(readLines(ledgerFolder));
+    // The shared dataset's usage lines answer for every workstream it holds; this machine's ledger adds only the work outside them (MKT.SCRIPTS.759).
+    const shared = recordsOf(ledgerFolder);
+    const held = shared === null ? new Set<string>() : datasetWorkstreams(shared);
+    const machine = ledgerRows(readLines(ledgerFolder));
+    const all = { notes: machine.notes, rows: [...machine.rows.filter((row) => !held.has(row.dimensions.WORKSTREAM)), ...(shared === null ? [] : datasetWorkRows(shared))] };
     // The cost was added after the other metrics, so its own last day decides which of its days are new: the days already written for time and tokens get their cost once.
     const fresh = all.rows.filter((row) => { const since = row.metricCode === LEDGER_COST ? afterCost : after; return row.dimensions.DAY < today && (since === null || row.dimensions.DAY > since); });
     const refused = checkRows(fresh);

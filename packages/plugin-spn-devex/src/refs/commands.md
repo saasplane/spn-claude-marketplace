@@ -239,6 +239,20 @@ spn-devex workstream layout show <workstream> [--json] — print each section's 
 
 spn-devex workstream open --file <block.json> --note "<the developer's words>" (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>") [--backlog "<the blocker>"] — open a workstream from the six-things block: the next number, its folder, its approach page, its ideate arc and its follow-up arc
 
+spn-devex workstream order claim <order-id> — claim an order for three days
+
+spn-devex workstream order take <order-id> --reason <why> — take an order another holds, with the reason
+
+spn-devex workstream order hold <order-id> --reason <why> — hold an order while an ask changes what it builds
+
+spn-devex workstream order stop <order-id> --reason <why> — stop an order cut short
+
+spn-devex workstream order entry add <order-id> --kind <kind> --form-reason <why> [--repo --path --operation --reason --part --branch --base --head --script --input --scope --dry-run-report --command] — add a patch entry (PLANNED, WRITTEN, TRANSFORM or GENERATE) with the line on why it took that form
+
+spn-devex workstream order step done|drop <order-id> <n> --proof <text> | --reason <text> [--lens --result --branch --base --head --merge --commit <repo>=<sha>] — mark a step done with its proof (REVIEW records the review, LAND the merge commit), or drop it with its reason
+
+spn-devex workstream order usage <workstream> [--order <order-id>] — append this machine's finished days to the orders' and the workstream's usage.jsonl
+
 spn-devex workstream progress write <workstream> — regenerate the progress block in the approach page's Plan
 
 spn-devex workstream question list [<workstream>] [--state open|answered|withdrawn|all] [--every] — list the cards of this window's own workstreams, or of the one named, in one state; --every reads every open and backlog workstream
