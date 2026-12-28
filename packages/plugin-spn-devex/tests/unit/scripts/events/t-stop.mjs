@@ -2458,6 +2458,21 @@ console.log("\n=== stop — close-format, decided-anchor, template-review, chang
     one("[MKT.HOOKS.631] the same reply with the card it rests on is not sent back",
       build("stop-decided-anchor-ok"), "silent", { reply: "The developer decided the layout on Q12, so I built it.", ...none });
 
+    // F4.19: a quoted direction with no decision recorded is sent back once; with a decision recorded it passes.
+    {
+      const records = (root) => join(root, "devex", "data", "datasets", "saasplane-workstreams", "records");
+      const seed = (decision) => (root) => {
+        mkdirSync(join(records(root), "workstreams-workstream"), { recursive: true });
+        writeFileSync(join(records(root), "workstreams-workstream", "51-x.json"), JSON.stringify({ id: "51-x", shape: "DOMAINS", status: "OPEN", owner: "ana" }));
+        if (decision) { mkdirSync(join(records(root), "workstreams-decision"), { recursive: true }); writeFileSync(join(records(root), "workstreams-decision", "D1.json"), JSON.stringify({ id: "D1", isActive: true, words: decision })); }
+      };
+      const dataRoot = (name, decision) => { const root = workspace(name, { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) }); seed(decision)(root); return root; };
+      const said = "You said \"Drop the arc for new workstreams\", so I will.";
+      one("[MKT.HOOKS.635] [F4.19] direction-recorded: a reply that quotes a direction no decision holds is sent back",
+        dataRoot("stop-direction", null), "warns", { says: "[direction-recorded]", reply: said, session: "t-dr-1", ...none });
+      one("[MKT.HOOKS.635] the same reply, with the decision recorded, is not sent back",
+        dataRoot("stop-direction-ok", "Drop the arc for new workstreams?"), "silent", { reply: said, session: "t-dr-2", ...none });
+    }
     one("[MKT.HOOKS.632] [RULE.DEVEX.AGENT.239] template-review reaches the turn: a page called ready when none was reviewed against its template",
       build("stop-template-review"), "warns", { says: "[template-review]", reply: "The showcase page is ready for your review.", session: "t-tr-1", ...none });
 

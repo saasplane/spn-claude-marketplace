@@ -96,6 +96,8 @@ import { ARC_FILE, PREVIEW_FILE, approachOf, arcDataDir, arcStatus, stepsMayStar
 import { findWorkingDetail } from "../lib/working-detail.ts";
 import { checkCloseFormat } from "../checks/close-format.ts";
 import { checkDecidedAnchor } from "../checks/decided-anchor.ts";
+import { checkDirectionRecorded } from "../checks/direction-recorded.ts";
+import { recordsOf } from "../lib/order-records.ts";
 import { checkChangedCommand } from "../checks/changed-command.ts";
 import { checkApprovalPatches } from "../checks/split-plan.ts";
 import { readAreas, type AreaViews } from "../lib/areas.ts";
@@ -2349,6 +2351,12 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "proposal-record" }, () => (deskOpen ? [] : checkProposalRecorded(reply, root, mine))),
     // A DECISION IS LOOKED UP AND NEVER INVENTED (RULE.DEVEX.AGENT.100): words that say the developer decided cite what holds it; a main window only.
     ...span({ group: "stop", action: "decided-anchor" }, () => (event.agent_id ? [] : checkDecidedAnchor(reply))),
+    // EVERY DIRECTION THE DEVELOPER GIVES IS A DECISION IN THE REPLY THAT QUOTES IT (F4.19): sent back once; a main window only.
+    ...span({ group: "stop", action: "direction-recorded" }, () => {
+      if (event.agent_id) return [];
+      const found = checkDirectionRecorded(reply, recordsOf(root));
+      return found.length && alreadyTold(root, session, "direction-recorded", found[0].message) ? [] : found;
+    }),
     // GATE 0, A FORM CHECK, AND GATE 2, A CLAIM OF DONE OR READY AFTER A COMMIT NO CHANGE REVIEW FOLLOWED (RULE.DEVEX.AGENT.202, .205, .206).
     // A main window only: the transcript is read only when the reply claims the work done, so an ordinary turn pays one pattern.
     ...span({ group: "stop", action: "proposal-marks" }, () => {
