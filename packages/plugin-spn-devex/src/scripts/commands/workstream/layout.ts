@@ -2,7 +2,7 @@
 //           docs/04-capabilities/01-devex/01-lifecycle/00-bootstrap.md § The foundation workstream
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream layout write <workstream> [--part <organization|product-shape|first-build>] [--known <section>=<words> …] [--layout <file>]
+//   spn-devex workstream layout write <workstream> [--part <organization|first-build>] [--known <section>=<words> …] [--layout <file>]
 //   spn-devex workstream layout answer <workstream> <section>[,<section>…] --said "…" [--known "…"]
 //   spn-devex workstream layout change <workstream> <decision> --said "…"
 //   spn-devex workstream layout decide <workstream> <section>[,<section>…]
@@ -267,7 +267,7 @@ function show(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
-  write: { describe: "write the workstream's sections from bootstrap's layout data, every one Pending, and print the arcs to open", usage: "<workstream> [--part <organization|product-shape|first-build>] [--known <section>=<words> …] [--layout <file>]", run: write },
+  write: { describe: "write the workstream's sections from bootstrap's layout data, every one Pending, and print the arcs to open", usage: "<workstream> [--part <organization|first-build>] [--known <section>=<words> …] [--layout <file>]", run: write },
   answer: { describe: "record the founder's answer once, as a decision every named section cites, each then Proposed", usage: "<workstream> <section>[,<section>…] --said \"…\" [--known \"…\"]", run: answer },
   change: { describe: "change a recorded answer, reopening every section that cites it", usage: "<workstream> <decision> --said \"…\"", run: change },
   decide: { describe: "mark sections Decided on the founder's yes", usage: "<workstream> <section>[,<section>…]", run: decide },

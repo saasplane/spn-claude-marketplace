@@ -253,7 +253,7 @@ spn-devex workstream go wait <workstream>/<arc> <part> (--on "…" | --clear) �
 
 spn-devex workstream handover <workstream> [--continue "…"] [--do-not-touch "…"] — the handover block, written from the rows, the cards, the live orders and the pins into the arc's log, and printed
 
-spn-devex workstream layout write <workstream> [--part <organization|product-shape|first-build>] [--known <section>=<words> …] [--layout <file>] — write the workstream's sections from bootstrap's layout data, every one Pending, and print the arcs to open
+spn-devex workstream layout write <workstream> [--part <organization|first-build>] [--known <section>=<words> …] [--layout <file>] — write the workstream's sections from bootstrap's layout data, every one Pending, and print the arcs to open
 
 spn-devex workstream layout answer <workstream> <section>[,<section>…] --said "…" [--known "…"] — record the founder's answer once, as a decision every named section cites, each then Proposed
 

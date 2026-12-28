@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "a952a5e9"
+        "seen": "64cea3cf"
       }
     ]
   }
@@ -50,7 +50,9 @@
    | a part's page, as a source page | `refs/devex/workspace/docs/templates/artifacts/workstreams/arc-ideate-template.md`, `arc-build-template.md` or `arc-follow-ups-template.md`, by the part's type: a build part writes **Today** and **Proposed**, a follow-ups part writes **Outcome** at close, and an ideate part writes nothing | the workstream commands, as above | an arc record of `<org>-workstreams` |
    | an arc's plan | `refs/devex/workspace/docs/templates/workstream/plan-template.md` | copy the template at the go, keeping only the sections the arc needs | `notes/<arc>/plan.md` |
    | a handover | `refs/devex/workspace/docs/templates/workstream/handover-template.md` | copy the template into the reply and the arc's log | the arc's log, and the reply |
-   | an order | `refs/devex/workspace/docs/templates/workstream/order-template.md` | `spn-devex workstream go write`, which writes the front matter | `notes/<arc>/orders/<part>.md` |
+   | an order, in the old shape | `refs/devex/workspace/docs/templates/workstream/order-template.md` | `spn-devex workstream go write`, which writes the front matter | `notes/<arc>/orders/<part>.md` |
+   | an order, in the new shape (front matter: change, order, repository, branch, model, claim, steps WRITE · GENERATE · REVIEW · TEST · PROVE · LAND, blockedBy; sections: the repository and change table, **Patch entries** keyed by kind, **The rule**, **Steps**, **Claim and review**) | the same template | `spn-devex workstream order brief <order>` writes the brief from the order's record, and `order report write` folds the report back | the order's `brief.md` and `report.md`, by reference from its record |
+   | a workstreams home | `refs/devex/workspace/docs/templates/artifacts/workstreams/home-template.md` | nothing writes it: the page is drawn from the records, as cards grouped Open, Paused, Backlog and Closed | the `WORKSTREAMS_HOME` page of the site |
    | an arc record | `refs/devex/workspace/docs/templates/workstream/arc-record-template.md` | the `workstream` commands write it; read the template to know the files | `arcs/<arc>/` and `notes/<arc>/` |
    | anything else | `page-template.html` | `docs page new page` | where its subject is |
 

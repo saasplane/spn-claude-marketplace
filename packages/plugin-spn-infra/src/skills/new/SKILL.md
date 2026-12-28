@@ -9,7 +9,7 @@ description: Stand up a new estate node or a new estate repository with spnutils
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "072e885e"
+        "seen": "d6afc946"
       },
       {
         "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",

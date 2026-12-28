@@ -110,7 +110,7 @@ A site's own dataset holds four record types (`RULE.DEVEX.WORKSPACE.725` · MUST
 | | `SURFACE_TOPIC` | `surface/module-template.md`, `surface/app-template.md` or `surface/flow-template.md`; a sample page of an arc is `workstreams/sample-template.md` |
 | | `SURFACE_UNIT`, `SURFACE_SCREEN`, `SURFACE_SEARCH` | none: generated or drawn live |
 | INSIGHTS | `INSIGHTS_HOME`, `INSIGHTS_DASHBOARD`, `INSIGHTS_REPORT`, `INSIGHTS_SEARCH` | none: each is a data page, whose kind lists data sections that read typed records through a known dataset's reader; the agent writes the records and never the page (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build) and the fill-in templates do not exist (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build) |
-| WORKSTREAMS | `WORKSTREAMS_HOME` | `home-template.md` |
+| WORKSTREAMS | `WORKSTREAMS_HOME` | `workstreams/home-template.md` |
 | | `WORKSTREAMS_WORKSTREAM` | `workstreams/workstream-template.md` |
 | | `WORKSTREAMS_DOMAIN` | `workstreams/domain-<domain>-template.md`, by the page's domain |
 | | `WORKSTREAMS_DELIVERY` | `workstreams/delivery-template.md`: a data page |

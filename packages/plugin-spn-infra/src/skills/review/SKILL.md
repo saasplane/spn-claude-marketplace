@@ -9,7 +9,7 @@ description: Read an estate plan or a declaration diff back before anything appl
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "072e885e"
+        "seen": "d6afc946"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",

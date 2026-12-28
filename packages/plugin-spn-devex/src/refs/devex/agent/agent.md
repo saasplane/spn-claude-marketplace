@@ -25,6 +25,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+        "section": "Once all is approved, the agent goes at full speed, and the push gate runs the whole proof once per head",
+        "seen": "add5fd3f"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Every prompt is read before anything moves",
         "seen": "004e72e5"
       },
@@ -553,3 +558,7 @@ its `agent`, so the cost of a child is read from telemetry as a window's is (`RU
 **A command group's usage is learned from the CLI's own usage error, and no check refuses a first write for want of reading it** (rule RULE.DEVEX.AGENT.163 · GUIDE). The error a command prints names the shape it wanted, so a check that sends the agent to read the usage first spends a call to say what the error says, and it refuses a read as a write when the word after the group is one it does not know. Every workspace command takes one address, `<NNN>/<arc>`, `<NNN>/q<nn>` or `<NNN>/s<nn>`, or the bare arc, `q<nn>` or `s<nn>` where the window holds one workstream, so the shape is learned once. An arc is `N<nnn>`, `ideate` or `follow-ups`, and no other value.
 
 **The alternative is a lever that is only a sentence.** On 2026-10-26 a tool's results of 10 KB and more were half the bytes read again on later turns, with the sentence about them already in the book. A refusal that names the form to use costs one turn, where a read past the line cost every turn after it.
+
+## Once all is approved, the agent goes at full speed, and the push gate runs the whole proof once per head
+
+**When the developer has said *all approved*, you work at full speed and miss no step, and the push gate runs the whole proof once for each head** (rule RULE.DEVEX.WORKSPACE.755 · MUST · skill:spn-devex/execute). The pass has four parts, docs, source, tests and everything else, and a push that changes source with no docs seat and no test beside it is refused once for that head, naming the part that is open, Docs or Tests. Do not push a part at a time and report the rest as owed; push again only after the open part is closed. Read the patch entries of your orders to know which seats a push owes, because the gate reads the pushed commits' paths. Going fast never skips the book, the tests or the showcase: a missed step is found at the gate and not by the developer.
