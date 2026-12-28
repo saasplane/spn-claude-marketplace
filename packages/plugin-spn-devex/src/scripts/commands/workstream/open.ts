@@ -24,6 +24,7 @@ import { subjectFault } from "../../lib/workstream-schema.ts";
 import { type KpiLine, assertKpis, writeValue } from "../../lib/workstream-value.ts";
 import { DOMAINS, all, today, writer } from "../../lib/workstream-records.ts";
 import { recordsOf } from "../../lib/order-records.ts";
+import { nextNumber, numbersTaken } from "../../lib/workstream-number.ts";
 import { kpiLinesFrom, listOf } from "./_shared.ts";
 import { actions as arcActions } from "./arc.ts";
 import { actions as valueActions } from "./value.ts";
@@ -157,12 +158,9 @@ function openRecord(root: string, block: Block, words: ReturnType<typeof readWor
   const domainsGiven = words.given("domains") ? (listOf(words, "domains") ?? []).map((one) => one.toUpperCase()) : [];
   const bad = domainsGiven.filter((one) => !(DOMAINS as readonly string[]).includes(one));
   if (bad.length) return refuse(`\`${bad.join(", ")}\` is no domain: ${DOMAINS.join(", ")}`);
-  const stateFile = join(root, DEVEX, "state.json");
-  let state: Record<string, unknown> = {};
-  try { state = JSON.parse(readFileSync(stateFile, "utf8")); } catch { /* a dataset-only workspace keeps no number file */ }
-  const recorded = Number((state.workstreams as { lastNumber?: unknown } | undefined)?.lastNumber ?? 0);
-  const held = all<{ number: number }>(records, "workstream").reduce((top, one) => Math.max(top, Number(one.number) || 0), 0);
-  const next = Math.max(recorded, highestFolder(root), held) + 1;
+  // THE NUMBER COMES FROM THE SHARED DATASET (F4.1, F4.20): the records here and on every branch of origin, and the pre-043 folders; no counter is kept on the machine.
+  const held = all<{ number: number }>(records, "workstream").map((one) => Number(one.number) || 0);
+  const next = nextNumber(numbersTaken(records, [...held, highestFolder(root)]));
   const id = `${next}-${block.subject}`;
   const record = {
     id, isActive: true, number: next, subject: block.subject, name: titleCase(block.subject), goal: block.goal,
@@ -177,7 +175,6 @@ function openRecord(root: string, block: Block, words: ReturnType<typeof readWor
   if (code !== 0) { rmSync(file, { force: true }); rmSync(join(records, "workstreams-value", `${id}.json`), { force: true }); return code; }
   mkdirSync(join(records, "workstreams-workstream", id), { recursive: true });
   appendFileSync(join(records, "workstreams-workstream", id, "events.jsonl"), `${JSON.stringify({ at: new Date().toISOString(), by: login, what: "open", note, reaches: block.reaches, limits: block.limits, ...(blocker ? { blocker } : {}) })}\n`);
-  if (existsSync(stateFile)) writeWhole(stateFile, `${JSON.stringify({ ...state, workstreams: { ...(state.workstreams as object), lastNumber: next } }, null, 2)}\n`);
   console.log(`ok · ${id} opened as a DOMAINS record in ${blocker ? "backlog" : "open"} · owner ${login} · next: \`workstream page add ${id} --domain <DOMAIN> --title "…"\``);
   return 0;
 }

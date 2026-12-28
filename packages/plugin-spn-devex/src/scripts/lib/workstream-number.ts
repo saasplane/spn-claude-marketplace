@@ -1,0 +1,32 @@
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's `patch/` holds entries (RULE.DEVEX.WORKSPACE.326)
+// The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
+//
+// The next workstream number is read from the shared devex dataset, never from a counter on the machine (F4.1, F4.20; the developer, 12-28): the highest number any
+// workstream record holds, in the checkout and on every branch of origin after a fetch, and any pre-043 `.spndevex/` folder, plus one. Two people on two machines read
+// the same origin, so they take different numbers.
+
+import { execFileSync } from "node:child_process";
+import { dirname, relative } from "node:path";
+import { realpathSync } from "node:fs";
+import { fetchRecords } from "./record-share.ts";
+
+const attempt = (repo: string, args: string[]): string => { try { return execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 60000 }); } catch { return ""; } };
+
+/** The numbers of the workstream records a branch (or any ref) holds: `workstreams-workstream/<number>-<subject>.json` under the records folder. */
+export function numbersOnRef(root: string, ref: string, recordsRel: string): number[] {
+  return attempt(root, ["ls-tree", "--name-only", ref, `${recordsRel}/workstreams-workstream/`]).split("\n")
+    .flatMap((line) => { const made = /\/(\d+)-[^/]+\.json$/.exec(line); return made ? [Number(made[1])] : []; });
+}
+
+/** Every number taken in the dataset on every local and origin branch, the pull of origin first; a checkout that is no git repository answers from its files alone. */
+export function numbersTaken(records: string, working: readonly number[]): number[] {
+  const root = attempt(dirname(records), ["rev-parse", "--show-toplevel"]).trim();
+  if (root === "") return [...working];
+  fetchRecords(records);
+  const rel = relative(root, realpathSync(records));
+  const refs = attempt(root, ["for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes/origin"]).split("\n").filter(Boolean);
+  return [...working, ...refs.flatMap((ref) => numbersOnRef(root, ref, rel))];
+}
+
+/** The next free number: one past the highest taken. */
+export const nextNumber = (taken: readonly number[]): number => Math.max(0, ...taken) + 1;
