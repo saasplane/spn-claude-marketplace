@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSy
 import { dirname, join, resolve, basename, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { docsRoot, hrefForPage, nameWords, renderPage } from "../../lib/render.ts";
+import { newestCut } from "./_pages.ts";
 import { cardsOf } from "../../checks/split-plan.ts";
 import { STATUSES } from "../../checks/arc-status.ts";
 import { masthead, type MastheadKind } from "../../checks/doc-check.ts";
@@ -27,7 +28,7 @@ import { GUIDE_PAGE_SUFFIX, ARTIFACT_FOLDERS, VISIBILITY, VISIBILITY_OF, visibil
   artifactDocsDir, artifactFolderOf, behaviorsDir, bookTemplatesDir, capabilitiesDir, constructsDir, docsOf, domainDirOf, hubPage, inSeat, inTemplates,
   docsRootOf, isApproachPage, isOverview, isProducedPage, isSeatFile, mirrorPath, pagePlaceOf, producedPageOf, seatOf, slashes, splitAtSeat,
   workstreamDirOf, WORKSTREAMS as WORKSTREAMS_FOLDER, DEVEX as DEVEX_FOLDER } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
-import { ANY_SERVED_NAMES, OWN_COPY, PAGE_SCRIPT, STYLESHEET, anyNameOf, cutVersions, linksSharedStyles,
+import { ANY_SERVED_NAMES, OWN_COPY, PAGE_SCRIPT, STYLESHEET, anyNameOf, cutVersions, integrityFor, linesFor, linksSharedStyles, nameIn,
   stylesDir, BUNDLED_SUFFIX } from "../../../../../plugin-support-lib/src/lib/page-styles.ts";
 import { under } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { REGION_CLOSE, generatedOpen, regionKind } from "../../../../../plugin-support-lib/src/lib/tags.ts";
@@ -2463,14 +2464,14 @@ export function statusFor(seat: string, workspace: string, write: boolean, say: 
  * produced page is read by somebody else, so the produced footer is empty. A seat carries no footer
  * of its own today; when it does, it is rendered from the seat, never from the template.
  */
-export function furniture(templates: string): { stylesheet: string; script: string; footer: string } {
-  const template = readFileSync(join(templates, "docs", "pages", "construct-template.html"), "utf8");
-  const stylesheet = new RegExp(`<link\\b[^>]*\\bhref="[^"]*${anyNameOf(STYLESHEET)}"[^>]*>`, "i").exec(template)?.[0];
-  const script = new RegExp(`<script\\b[^>]*\\bsrc="[^"]*${anyNameOf(PAGE_SCRIPT)}"[^>]*>\\s*</script>`, "i").exec(template)?.[0];
-  if (!stylesheet || !script)
-    throw new Error(`\`construct-template.html\` holds no line that loads \`${stylesheet ? PAGE_SCRIPT : STYLESHEET}\`, ` +
-      "so a page produced from it would link no shared file (08-stylesheet.md, One stylesheet, served in versions)");
-  return { stylesheet, script, footer: "" };
+export function furniture(_templates: string): { stylesheet: string; script: string; footer: string } {
+  // The book keeps no HTML template of a construct page, so the two lines are written from the newest cut of the shared files.
+  const version = newestCut();
+  const styles = process.env.SPN_STYLES ?? stylesDir(fileURLToPath(import.meta.url));
+  if (styles === null) throw new Error("no `styles/` folder was found, so a page cannot link the shared files (08-stylesheet.md, One stylesheet, served in versions)");
+  const hashes = integrityFor(styles, version, [nameIn(version, STYLESHEET), nameIn(version, PAGE_SCRIPT)]);
+  const lines = linesFor(version, PAGE_SCRIPT, hashes);
+  return { stylesheet: lines.stylesheet, script: lines.script, footer: "" };
 }
 
 /** The location field: a declared name, never a folder. */

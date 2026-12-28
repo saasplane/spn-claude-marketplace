@@ -1,4 +1,5 @@
 import { PLUGIN, TEMPLATES_DIR } from "../../../../helpers/harness.mjs";
+import { furniture } from "../../../../../src/scripts/commands/docs/_lib.ts";
 // `docs audit` — the invariants a page must hold: the block, the outline, headers, links, Binds and
 // Proof, the generated columns, a closed vocabulary against what realizes it, and the gap scan.
 //
@@ -1183,7 +1184,7 @@ console.log("\n=== a page's furniture is the shared files': a version that exist
   one("a page `docs page` produced links the shared stylesheet, and the audit finds it clean", audit(produced),
     // The page takes its two lines from the template, so it links the version the template links.
     (g) => /<link rel="stylesheet" href="[^"]*\/assets\/docs\/\d+\.\d+\.\d+\/docs-language\.css" integrity="sha384-[^"]+" crossorigin="anonymous">/.test(produced)
-      && produced.includes(/<link rel="stylesheet"[^>]*>/.exec(readFileSync(resolve(templates, "docs", "pages", "construct-template.html"), "utf8"))[0])
+      && produced.includes(furniture(templates).stylesheet)
       && g.includes("clean — 1 page"));
   one("known-bad: the same page edited by hand is not what the seat produces",
     audit(produced.replace("<h2>Model</h2>", "<h2>Model</h2>\n<p>typed into the page</p>")), has("✗ RULE produced"));
@@ -1408,9 +1409,9 @@ console.log("\n=== a guide page and the index of artifacts are pages the audit k
 
 console.log("\n=== a preview page: variant `preview`, its own title, a Status chip, and the shared furniture");
 {
-  // THE BOOK'S OWN TEMPLATE GIVES THE TWO LINES, so a clean case links what the book links.
+  // THE NEWEST CUT GIVES THE TWO LINES (the book keeps no HTML template), so a clean case links what a produced page links.
   const templates = TEMPLATES_DIR;
-  const previewTemplate = readFileSync(resolve(templates, "workstream", "arc-template.html"), "utf8");
+  const previewTemplate = `<title>T</title>\n${furniture(templates).stylesheet}\n<p>{{x}}</p>\n${furniture(templates).script}\n`;
   const linkLine = previewTemplate.match(/<link\b[^>]*docs-language\.css"[^>]*>/)[0];
   const scriptLine = previewTemplate.match(/<script\b[^>]*docs-page\.js"[^>]*><\/script>/)[0];
   const notes = `.spndevex/${WORKSTREAMS}/open/001-a/notes/N001`;
