@@ -137,7 +137,7 @@ const tree = (dir) => !existsSync(dir) ? [] : readdirSync(dir, { withFileTypes: 
 const FAMILIES = ["PROGRESS", "SETUP", "CODE", "DOCS"];
 const worktreesOf = (root) => GIT(root, "worktree", "list", "--porcelain").split("\n").filter((line) => line.startsWith("worktree "));
 /** A prove run file as `repo prove` writes it, with the stamp of #512; `commit` is the commit it proved. */
-const runFile = (run, commit, { isCold = false, isPlan = false, stamp = true } = {}) => JSON.stringify({
+const runFile = (run, commit, { isCold = false, isPlan = false, stamp = true, environment = "CI" } = {}) => JSON.stringify({
   run, base: "origin/develop", ranAt: "2026-12-24T09:00:00Z", isPlan, casesOnly: false, durationMs: 1200,
   rows: [
     { project: "store", tier: "UNIT", outcome: "RAN", files: [{ file: "a.spec.ts" }, { file: "b.spec.ts" }] },
@@ -145,7 +145,7 @@ const runFile = (run, commit, { isCold = false, isPlan = false, stamp = true } =
     { project: "web", tier: "UNIT", outcome: "NOT_AFFECTED", files: [] },
   ],
   ...(stamp ? { stamp: {
-    repo: "spn-sample-ts", branch: "develop", commit, trigger: "PROVE", environment: { code: "LOCAL", identity: null }, runner: { kind: "MACHINE", signer: "tester" },
+    repo: "spn-sample-ts", branch: "develop", commit, trigger: "PROVE", environment: { code: environment, identity: null }, runner: { kind: "MACHINE", signer: "tester" },
     isCold, counts: [{ project: "store", tier: "UNIT", files: 2, cases: 5, failed: 1 }], verdicts: [],
     failures: [{ outcome: "FAILED", titlePath: ["a case"], file: "a.spec.ts", tier: "UNIT", behaviourId: "COR.STORE.01", retries: 0, error: "boom", stack: null, attachments: [] }],
   } } : {}),
@@ -241,15 +241,16 @@ console.log("\n=== report refresh — a prove run is one test run, a release tag
     "tests/.output/prove/prove-cold.json": runFile("prove-cold", commit, { isCold: true }),
     "tests/.output/prove/prove-plan.json": runFile("prove-plan", commit, { isPlan: true }),
     "tests/.output/prove/prove-old.json": runFile("prove-old", commit, { stamp: false }),
+    "tests/.output/prove/prove-machine.json": runFile("prove-machine", commit, { environment: "LOCAL" }),
   });
   const ran = w.agent("write");
   const testRuns = held(w.workspace, "INSIGHTS_TEST_RUN");
   const one = testRuns[0];
-  ok("[MKT.SCRIPTS.81] a run file with a stamp is one test run; a plan and a file before the stamp are left out",
+  ok("[MKT.SCRIPTS.81] a run file with a stamp is one test run; a plan, a file before the stamp and a run on a machine (LOCAL) are left out",
     ran.code === 0 && testRuns.length === 1 && one.id === "prove-cold", ran.out);
   ok("[MKT.SCRIPTS.81] the test run holds the run's own report (its moment with milliseconds, as the contract has it) and the stamp's members, and the link to its file",
     one?.run === "prove-cold" && one.ranAt === "2026-12-24T09:00:00.000Z" && one.base === "origin/develop" && one.durationMs === 1200 && one.rows.length === 3 && one.repo === "spn-sample-ts" && one.commit === commit && one.branch === "develop"
-      && one.trigger === "PROVE" && one.environment.code === "LOCAL" && one.runner.signer === "tester" && one.isCold === true && one.counts[0].cases === 5 && one.failures[0].behaviourId === "COR.STORE.01"
+      && one.trigger === "PROVE" && one.environment.code === "CI" && one.runner.signer === "tester" && one.isCold === true && one.counts[0].cases === 5 && one.failures[0].behaviourId === "COR.STORE.01"
       && one.link === "spn-sample-ts/tests/.output/prove/prove-cold.json" && !("stamp" in one), JSON.stringify(one));
   const release = held(w.workspace, "INSIGHTS_RELEASE")[0];
   ok("[MKT.SCRIPTS.81] a release tag is one release, with its commit and the day it was cut",
