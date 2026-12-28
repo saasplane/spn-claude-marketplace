@@ -36,7 +36,8 @@ export type ParentLink = { name: string; link: string | null };
 
 /**
  * The parent a spec's `extends` names. Either a bare name: `base`; `base@1` and `surface` for one release more. Or a link, like a JSON Schema
- * `$ref`: the internal form `dataset:<code>/<path>/<name>/spdl.json` (or `site:<code>/…`), the dataset or site named by its code alone, or a full URL ending in `<name>/spdl.json`. A link carries no
+ * `$ref`: the internal form `dataset:<code>/<path>/<name>/spdl.json` (or `site:<code>/<file>`, a file of a site; the site itself is
+ * `site:<code>`), the dataset or site named by its code alone, or a full URL ending in `<name>/spdl.json`. A link carries no
  * version. Null for a language with no parent, and for text that is neither.
  */
 export function parentOf(extendsRef: unknown): ParentLink | null {
@@ -70,7 +71,8 @@ export function datasetFolder(code: string, repository: string): string | null {
 }
 
 /**
- * The file an internal link points at: `dataset:<code>/<path>` (or `site:<code>/<path>`) is that path in the dataset's folder, found by its
+ * The file an internal link points at: `dataset:<code>/<path>` (or `site:<code>/<file>`, a file of a site, whose reference alone is
+ * `site:<code>`) is that path in the dataset's folder, found by its
  * code in the repository or the workspace beside it (`datasetFolder`). A URL is never fetched here, and a link whose file is not there is
  * null, so the name resolves the way a bare name does.
  */
