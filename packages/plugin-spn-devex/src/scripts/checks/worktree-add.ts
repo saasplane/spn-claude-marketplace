@@ -2,7 +2,7 @@
 // RESTATES: spn-foundation docs/02-constructs/01-devex/05-workspace/01-workspace.md § A worktree has an owner
 // (RULE.DEVEX.WORKSPACE.673). The chapter is the source of truth; a rule change is edited there first, then here.
 //
-// Refuses a raw `git worktree add`, and names `spnutils workspace worktree add`, which records the workstream, the arc and the branch.
+// Refuses a raw `git worktree add`, and names `spnutils workspace worktree add`, which records the workstream as the owner and the branch `feat/<nnn>-<subject>`.
 // A worktree nobody owns is one nobody sweeps. One regular expression over the command, so every other call stops there.
 //
 //   called by: events/pretooluse.ts, on a Bash call
@@ -30,7 +30,7 @@ export function checkWorktreeAdd(payload: Payload): Verdict {
   if (!segments(command).some(addsWorktree)) return null;
   return { deny:
     "Denied: a raw `git worktree add` makes a worktree nobody owns (RULE.DEVEX.WORKSPACE.673). " +
-    "Use `spnutils workspace worktree add`, which records the workstream, the arc and the branch." };
+    "Use `spnutils workspace worktree add`, which records the workstream as the owner and the branch `feat/<nnn>-<subject>`." };
 }
 
 if (runAlone("worktree-add.ts")) {

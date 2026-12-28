@@ -15,7 +15,7 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "fca29a72"
+        "seen": "590000c5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -85,6 +85,8 @@ it gives while work runs,
 **How a session opens on the welcome, reads every prompt before it moves, and keeps the front desk
 open while work runs is stated once, in `refs/devex/agent/agent.md`.** This file states the
 workstream's own rules beside it, and links there rather than repeating it.
+
+A workstream still in the old arc shape is read by the fallback until the 043–051 migration moves it; its rules stay as they were.
 
 ## The seven states
 

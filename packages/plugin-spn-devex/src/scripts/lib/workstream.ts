@@ -10,7 +10,6 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
 import { namedRun, worst, type Run } from "../../../../plugin-support-lib/src/lib/runs.ts";
 import { STATUSES, TERMINAL, type Status } from "../checks/arc-status.ts";
 import { contentHash } from "../checks/push-tiers.ts";
@@ -18,7 +17,7 @@ import { withOffset } from "./clock.ts";
 import { arcFromWire, arcToWire, lineFromWire, lineToWire } from "./workstream-wire.ts";
 import { isDir, isFile, listdir, workspaceRoot } from "./payload.ts";
 import { REGION_CLOSE, generatedOpen, generatedOpenPattern } from "../../../../plugin-support-lib/src/lib/tags.ts";
-import { APPROACH_PAGE, ARCS, PLUGIN_TEMPLATES, WORKSTREAM_STATES, isApproachPage, workstreamPrefixSource, workstreamsDir, type WorkstreamState } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { APPROACH_PAGE, ARCS, WORKSTREAM_STATES, isApproachPage, workstreamPrefixSource, workstreamsDir, type WorkstreamState } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import {
   ARC_ID, BUILD_ARC_ID, DONE_STATES, QUESTION_ID, SCHEMA_VERSION, VERSIONED_RECORDS, arcFaults, cardName, parentIds, recordVersionFault, versioned,
   type ArcData, type ArcRow, type Card, type LogLine, type Question, type RowState, type Sheet, type SheetEntry,
@@ -1232,18 +1231,6 @@ export function writeOpenBlocks(ws: string, questions: readonly Question[] = rea
 /** The id an arc's entry in the approach page's What carries, on its heading or as an anchor on a subject heading. */
 export const whatId = (arc: string): string => `${arc}-what`;
 
-/** Where the plugin keeps the book's templates for a workstream: the nearest folder above this file, or the bundle that holds it, that has them. */
-function workstreamTemplates(): string | null {
-  let dir = dirname(fileURLToPath(import.meta.url));
-  for (;;) {
-    const found = join(dir, PLUGIN_TEMPLATES, "workstream");
-    if (isDir(found)) return found;
-    const up = dirname(dir);
-    if (up === dir) return null;
-    dir = up;
-  }
-}
-
 /** A slug as words in title case: `evidence-export` reads `Evidence Export`. */
 export const titleCase = (slug: string): string => slug.split("-").filter(Boolean).map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
 
@@ -1255,39 +1242,15 @@ export function workstreamName(ws: string): { number: string; title: string } {
 }
 
 /**
- * A new arc's preview from the book's template: the masthead filled from the arc and its workstream, the back link
- * naming the arc's What entry, the badge reading the arc's status, and the template's own header comment left out.
- * The subtitle, the description and each section's standfirst stay slots for the agent.
+ * A new arc's preview of the old arc shape, written whole here: the book carries no arc template since F2.14, so the page is
+ * the document header, the arc's numbered name and its status, and nothing the agent has yet to write.
  */
 export function previewFromTemplate(ws: string, data: Pick<ArcData, "arc" | "subject" | "title" | "status">): string {
-  const dir = workstreamTemplates();
-  if (!dir) throw new Error("finds no arc-template.html among the plugin's references");
-  let text = readFileSync(join(dir, "arc-template.html"), "utf8");
-  const start = text.indexOf("<meta charset");
-  if (start > 0) text = text.slice(start);
-  const { number, title } = workstreamName(ws);
-  const page = approachOf(ws);
-  const workspace = page ? /<span class="sds-line1">(?:<a\b[^>]*>)?([^<&]*?)(?:<\/a>)?\s*(?:&nbsp;\|&nbsp;|&middot;)/.exec(readFileSync(page, "utf8"))?.[1] : undefined;
+  const { title } = workstreamName(ws);
   const json = (value: string): string => JSON.stringify(value).slice(1, -1);
   const arcName = /^N\d+/.test(data.arc) ? `${data.arc} ${data.title}` : data.title;
-  text = text.replace(/<!-- spn:doc[\s\S]*?-->/, (block) => block
-    .replace("ws-{{NNN}}-{{slug}}-{{preview-slug}}", json(`ws-${basename(ws)}-${data.subject}`))
-    .replace("{{NAME}}", json(arcName)));
-  // The arc's page names itself with its numbered name, `N018 Docs tooling`, in its tab, its outline, its heading and its eyebrow alike; the
-  // eyebrow chains the workstream's numbered name above it, and the eyebrow's workstream level links the approach page's What entry.
-  const slots: Array<[string, string]> = [
-    ["{{NAME}}", escapeHtml(arcName)],
-    ["{{WORKSTREAM}}", escapeHtml(title)],
-    ["{{NNN}}", number],
-    ["N{{nnn}}", data.arc],
-    ["{{arc}}", data.arc],
-    ["{{arc status}}", data.status.toLowerCase()],
-    ["{{THE ARC'S STATUS}}", data.status],
-    ["{{date}}", now().slice(0, 10)],
-  ];
-  if (workspace) slots.push(["{{WORKSPACE}}", workspace]);
-  for (const [slot, value] of slots) text = text.split(slot).join(value);
-  return previewWithStatus(text, data.arc, data.status);
+  const head = `<!-- spn:doc\n{\n  "id": "${json(`ws-${basename(ws)}-${data.subject}`)}",\n  "variant": "preview",\n  "title": "${json(arcName)}"\n}\n-->`;
+  return previewWithStatus(`${head}\n<h1>${escapeHtml(arcName)}</h1>\n<p>${escapeHtml(title)} · ${escapeHtml(data.status.toLowerCase())} · ${now().slice(0, 10)}</p>\n`, data.arc, data.status);
 }
 
 /**

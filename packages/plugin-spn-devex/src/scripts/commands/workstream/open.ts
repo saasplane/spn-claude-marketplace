@@ -15,9 +15,8 @@
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { DEVEX, PLUGIN_TEMPLATES, WORKSTREAM_STATES, workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { DEVEX, WORKSTREAM_STATES, workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { REGION_CLOSE, generatedOpen } from "../../../../../plugin-support-lib/src/lib/tags.ts";
 import { escapeHtml, titleCase, workspaceOf, writeWhole } from "../../lib/workstream.ts";
 import { subjectFault } from "../../lib/workstream-schema.ts";
@@ -47,18 +46,6 @@ const FOLLOW_UPS = {
 
 const refuse = (why: string): number => { console.log(`Refused: ${why}. Nothing was written.`); return 1; };
 
-/** The book's workstream templates, found in the nearest folder above this file that has them. */
-function templateText(): string {
-  let dir = dirname(fileURLToPath(import.meta.url));
-  for (;;) {
-    const found = join(dir, PLUGIN_TEMPLATES, "workstream", "approach-template.html");
-    if (existsSync(found)) return readFileSync(found, "utf8");
-    const up = dirname(dir);
-    if (up === dir) throw new UsageFault("finds no approach-template.html among the plugin's references.");
-    dir = up;
-  }
-}
-
 /** The highest number any workstream folder carries, in any of the three states. */
 function highestFolder(root: string): number {
   let top = 0;
@@ -70,22 +57,15 @@ function highestFolder(root: string): number {
   return top;
 }
 
-/** The approach page from the template: its masthead filled, and the four sections written from the block. */
-function pageFrom(text: string, block: Block, number: string, workspace: string, blocker: string | null): string {
+/** The approach page of the old arc shape, written whole here: the book carries no approach template since F2.14, so its masthead is the document header and a title, and its four sections are written from the block. */
+function pageFrom(block: Block, number: string, workspace: string, blocker: string | null): string {
   const title = `${number} ${titleCase(block.subject)}`;
-  const head = text.slice(0, text.indexOf('<section id="s1"'));
-  const tail = text.slice(text.indexOf("<script src="));
-  const filled = head
-    .replace(/^(?:<!--(?!\s*spn:doc)[\s\S]*?-->\n?)+/, "")
-    .replace(/<!-- spn:doc[\s\S]*?-->/, () => `<!-- spn:doc\n${JSON.stringify({
-      id: `ws-${number}-${block.subject}`, variant: "approach", title, lenses: ["LEAD"], status: "PLANNING",
-      description: block.goal, keywords: [block.subject],
-    }).replace(/[^\x00-\x7f]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`)}\n-->`)
-    .replace('<span class="sds-badge sds-lens">{{ROLE}}</span><span class="sds-badge sds-lens">{{ROLE}}</span>', '<span class="sds-badge sds-lens">LEAD</span>')
-    .replace("{{SUBTITLE}}", escapeHtml(block.goal))
-    .replace("{{LEAD}}", escapeHtml(`${block.goal} ${block.whyNow}`))
-    .split("{{NAME}}").join(escapeHtml(title))
-    .split("{{WORKSPACE}}").join(escapeHtml(workspace));
+  const header = `<!-- spn:doc\n${JSON.stringify({
+    id: `ws-${number}-${block.subject}`, variant: "approach", title, lenses: ["LEAD"], status: "PLANNING",
+    description: block.goal, keywords: [block.subject],
+  }).replace(/[^\x00-\x7f]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`)}\n-->`;
+  const head = [header, `<h1>${escapeHtml(title)}</h1>`, `<p class="sds-standfirst">${escapeHtml(`${block.goal} ${block.whyNow}`)}</p>`,
+    `<p>${escapeHtml(workspace)}</p>`, ``].join("\n");
   const p = (value: string): string => `  <p>${escapeHtml(value)}</p>`;
   const body = [
     `<section id="s1" data-block="reasons">`,
@@ -123,11 +103,8 @@ function pageFrom(text: string, block: Block, number: string, workspace: string,
     `  ${REGION_CLOSE}`,
     `</section>`,
     ``,
-    `</div>`,
-    `</div>`,
-    ``,
   ].join("\n");
-  return `${filled}${body}\n${tail}`;
+  return `${head}\n${body}`;
 }
 
 /** The lines a devex repository carries so two clones' appended lists merge by union: the dataset's file lists and every record's event log (F4.20). */
@@ -227,7 +204,7 @@ export function run(args: string[]): number {
   writeWhole(stateFile, `${JSON.stringify({ ...state, workstreams: { ...(state.workstreams as object), lastNumber: next } }, null, 2)}\n`);
   mkdirSync(folder, { recursive: true });
   const workspace = typeof (state.workspace as { name?: unknown } | undefined)?.name === "string" ? (state.workspace as { name: string }).name : "Workspace";
-  writeWhole(join(folder, "approach.html"), pageFrom(templateText(), block, number, workspace, blocker));
+  writeWhole(join(folder, "approach.html"), pageFrom(block, number, workspace, blocker));
   console.log(`ok · ${name} opened in ${blocker ? "backlog" : "open"} · lastNumber ${next}`);
 
   // The workstream's two arcs with no number (Q33): the ideate arc, for what the developer wants to see first, and the one follow-up arc, with no rows. No N001 is written.
