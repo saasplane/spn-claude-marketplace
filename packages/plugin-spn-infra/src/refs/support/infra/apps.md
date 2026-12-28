@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/05-apps.md",
-        "seen": "945a160b"
+        "seen": "7424bd5a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/05-apps/",
-        "seen": "d57d23b7"
+        "seen": "1ac977d5"
       }
     ]
   }
@@ -33,7 +33,8 @@ Two independent statements have to agree before anything runs, made in two diffe
 ```ts
 export interface SPInfraEstateApp {
   kindCode: CDTString;                     // the token the code node declares for itself
-  repo: CDTString;                         // one of the repositories the platform declared
+  repo: CDTString | null;                  // one of the organization's own repositories, built by its pipeline …
+  source: SPInfraEstateAppSource | null;   // … or an app SaaS Plane ships, { package, version }: exactly one of the two
   space: CDTString | null;                 // a binding: which space holds its data; absent is the platform's resources
   platform: CDTBoolean | null;             // a binding: the platform's settings beside its space's; absent is false
   domain: CDTString;                       // a binding, required: which domain its hosts root at, by the code the organization registered
@@ -44,6 +45,47 @@ export interface SPInfraEstateApp {
 ```
 
 **An app with `localOnly` true stands on a laptop and nowhere else.** An environment does not choose its apps, so this is a yes or no for the whole cloud, and not a list per environment. It is for what is not part of the product, such as a sample. The cloud plan and the deploy workflow leave the row out, and a row that stands in the cloud cannot bind a space that is `localOnly`. `null` reads as false.
+
+## An app runs at the level that declares it
+
+**The row has one shape at every level, and the level decides where the app runs and how it reaches production** (`RULE.SUPPORT.INFRA.181` · MUST · skill:spn-infra/implement): `apps.organization` in the organization's file, `apps.shared` and `apps.environment` in a platform's. Which list a row sits in decides where it runs and how it reaches production.
+
+| Level | Where it runs | How it reaches production | Logs |
+| --- | --- | --- | --- |
+| `apps.organization` | the organization cluster in its internal account, stood with the first organization app or module, never before; only the organization adds a cluster (`RULE.SUPPORT.INFRA.178` · MUST · skill:spn-infra/implement) | one copy, proved by local runs and its release tiers, deployed on an approved tag | `{org}-obs`, stood with the organization cluster |
+| `apps.shared` | np on the NP cluster, prod on the production cluster in the home region; the shared level adds no cluster | an np copy deploys on a push to develop, the prod copy on an approved tag promoted from np | the platform's np or prod stack |
+| `apps.environment` | each environment, on its workload's cluster (a production environment's own, the non-production environments' shared one) | each environment's own `deploy` trigger | the environment's stack |
+
+- `infra validate` refuses an `apps.shared` row when no production environment stands in the home region.
+- An organization app's hosts are `{subdomain}.{domain}` and `{subdomain}.internal.{domain}`; a shared app's carry its workload, `{workload}-{subdomain}.{domain}`, so the np and prod copies never share a name. A `PUBLIC` organization app adds a public entry to the organization's internal network, which has none until then.
+- Migrations run on every deploy, from the `migration` schema, at every level. A level's apps and modules read their database only when the level declares one.
+
+## An app is built by you or shipped by SaaS Plane
+
+**A row names where its image comes from in one of two ways, and never both** (`RULE.SUPPORT.INFRA.179` · MUST · skill:spn-infra/implement):
+
+- **`repo`** — one of the organization's own repositories (`providers.scm.repos`), built and deployed by its pipeline.
+- **`source: { package, version }`** — an app SaaS Plane ships (`DSETS`, the dataset service; `DSETW`, its console; `ARTFW`, the site renderer; `SMPLS`, the sample service), pulled from SaaS Plane's registry by version. A partner has no Support repository, so `source` is the only way it names one. `source` is the partner's form: SaaS Plane's own estate names these apps by `repo` (`spn-support-ts`), since it builds them, so its local runs test every path.
+
+```jsonc
+"apps": { "organization": [
+  { "kindCode": "DSETS",
+    "source": { "package": "@saasplane/service-datasets-ts", "version": "30.1.0" },
+    "deployments": [
+      { "mtype": "API", "deploymentCode": "api",         "ns": "PRD", "expose": "PUBLIC",  "subdomains": ["datasets"] },
+      { "mtype": "API", "deploymentCode": "api-private", "ns": "PRD", "expose": "PRIVATE", "subdomains": ["datasets"] } ] },
+  { "kindCode": "DSETW",                                   // its console, always PRIVATE
+    "source": { "package": "@saasplane/web-datasets-ts", "version": "30.1.0" },
+    "deployments": [
+      { "mtype": "WEB", "deploymentCode": "web", "ns": "PRD", "expose": "PRIVATE", "subdomains": ["datasets-console"] } ] }
+] }
+```
+
+- **A shipped app's release carries a manifest** beside its image: its kind, the deployment types it offers, the schema its level must declare, the settings keys it reads with their defaults, and its migrations. `infra validate` checks the row against it; a key the manifest does not list is refused at the app's seats by name.
+- **Shipped kind codes are reserved** (`DSETS`, `DSETW`, `ARTFW`, `SMPLS`) to the repository that defines them: no partner repository's `spkind.json` may claim one.
+- **The deployments layer pulls, verifies and copies** (`RULE.SUPPORT.INFRA.186` · MUST · skill:spn-infra/run): it resolves the version to a digest, checks SaaS Plane's release signature, copies the image into the organization's registry by digest, runs the migration job, then rolls out each deployment; admission checks the attestation. An upgrade is a one-line `version` bump: plan, merge, roll — to `NP` on merge and to `PROD` on the approved tag.
+- **Locally** the same pinned image runs in Docker on the level's ports, with its schema created on the local Postgres and its `lc-` hosts registered.
+- **What speaks the app contract is an app; what does not is a module** (`RULE.SUPPORT.INFRA.180` · MUST · skill:spn-infra/implement). An app reads its settings keys, serves its health port and `/metrics`, sends traces and runs migrations. An external image that does none of that is never an app row: wrap it in a module (`modules.md` § *An image you do not build*), the partner's choice per image.
 
 **Names derive, engines are declared once elsewhere, and everything else is refused by shape.** No hostname, no schema, no topic, no prefix and no secret name ever appears in a row — the name grammar owns the hostnames, the migrations own the schemas and topics, the coordinates own the prefixes.
 
@@ -308,5 +350,9 @@ export interface SPInfraEstateAppDeploymentScale {
 | exposure inferred rather than declared | something is reachable from somewhere nobody chose |
 | exposure exceeding its namespace | an application granted itself reach the level above never allowed |
 | the estate consulted for a local run | the estate was put between a developer and their own machine, protecting nothing |
+| an app row with both `repo` and `source`, or neither | the image would come from two places, or from none (RULE.SUPPORT.INFRA.179) |
+| a partner repository's kind claiming `DSETS`, `DSETW`, `ARTFW` or `SMPLS` | a shipped kind would be built twice, once by SaaS Plane and once by the partner |
+| an `apps.shared` row with no production environment in the home region | the prod copy would have no cluster to run on |
+| an external image declared as an app row | an image that speaks no app contract would get keys, a health port and migrations it cannot read |
 
 Try it: `spnutils infra show dmo` — it lists the applications a platform grants, without reaching any account.

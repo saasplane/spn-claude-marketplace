@@ -5,12 +5,12 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/01-shape/02-coordinates.md",
-        "seen": "c1c51465"
+        "seen": "8cf5ac80"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/06-modules/02-config.md",
         "section": "The published vocabulary",
-        "seen": "7b6d6ac0"
+        "seen": "c61a8d2a"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/06-modules.md",
@@ -31,8 +31,10 @@
 ## The resource name grammar
 
 ```text
-{org}[-{spc}][-{env}]-{noun}      coordinates in scope order, the noun last
+{org}[-{spc}][-{workload}|-{env}]-{noun}      coordinates in scope order, the noun last
 ```
+
+**Each level's names carry exactly its own codes** (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement): the organization's lead with `{org}-` (`spn-s3-static`, `spn-rds-main`, `spn-obs`); a platform's shared level, stood once for each workload, leads with `{org}-{spc}-{workload}-`, the workload lowercased to `np` or `prod` in place of an environment (`spn-dmo-np-s3-static`, `spn-dmo-prod-rds-main`); an environment leads with `{org}-{spc}-{env}-` (`spn-dmo-in-dev-s3-static`). **`np` and `prod` are reserved** (`RULE.SUPPORT.INFRA.177` · MUST · skill:spn-infra/implement): no environment's `setup` takes either, so a reader of `np-dmo-static` never has to open the declaration to tell a shared level from an environment. A shared or organization name that carries an `{env}` is a defect: the level's state would be lost or copied when that environment is replaced.
 
 1. Put coordinates in scope order, the noun last.
 2. A name carries the coordinates of its **sharing boundary** — nothing more, nothing less.
@@ -54,8 +56,11 @@ remote port        {env}-{app}-remote.internal.{spd}   {app} = the application's
 gateway            {env}-gateway.{spd} · {env}-gateway.internal.{spd}   each gateway's own host; a route's host points at it
 module services    {env}-{module}-{service}.{spd}   the estate owns the namespace; the module names its services
 store              {env}-{world}-storage-{store}.{spd}   a store's public root, the default store's being storage-app; locally {world}-storage-app.lc-{domain}
-platform static    {env}-{spc}-static.{spd} · {env}-{spc}-static.internal.{spd}   the environment's static pair: the CDN, and the internal load balancer
+environment static {env}-{spc}-static.{spd} · {env}-{spc}-static.internal.{spd}   the environment's static pair: the CDN, and the internal load balancer
+shared static      {workload}-{spc}-static.{spd} · {workload}-{spc}-static.internal.{spd}   a shared level's static pair, {workload} = np or prod
 organization static static.{company domain} · static.internal.{company domain}   the organization's static pair
+shared app         {workload}-{subdomain}.{domain} · {workload}-{subdomain}.internal.{domain}   an apps.shared deployment, one copy for each workload
+organization app   {subdomain}.{domain} · {subdomain}.internal.{domain}   an apps.organization deployment; the organization has one copy
 storage API        {env}-{world}-storage.{spd}  CLUSTER only — the engine's S3 API, a route on a gateway, TLS from the zone wildcard
 tenant             {env}-{tenant}.{spd}         canonical; a pretty name is a site entry; a route, never a record
 custom domain      customer-owned               outside the zone, its own certificate
@@ -69,6 +74,7 @@ custom domain      customer-owned               outside the zone, its own certif
 - **Module namespaces are validated** (`RULE.SUPPORT.INFRA.056` · MUST · skill:spn-infra/implement): no kindCode may equal a declared module code or begin with one plus a hyphen.
 - **Three labels belong to the grammar and never to a deployment** (`RULE.SUPPORT.INFRA.119` · MUST · skill:spn-infra/implement): `gateway`, which is each gateway's own host, any label that ends `-remote`, which is an application's remote port, and `workspace-static`, the local workspace host, reserved as `static` and `{world}-static` are. `spnutils infra validate` refuses a deployment whose `subdomains` hold any of them, and names the row; the blueprint refuses a deployment label `gateway` as well, because it would take the record every route's host points at.
 - **Engine records**: the environment apply writes them into the private zone, pointing at whatever the hosting rendered. Use these names in published endpoint facts, **never provider hostnames** — an engine swap flips a record, and every consumer follows.
+- **An organization or shared app follows the same flat grammar**: `datasets.{company domain}` for the organization's dataset service, `np-datasets.{spd}` for a platform's shared one. A label is checked against every level's hosts at once, so an organization app's `datasets` and an environment's `{env}-datasets` never meet. The organization's internal network has no public entry until a `PUBLIC` organization app is declared, and that declaration adds one.
 - **PROD keeps `{env}` like every environment.** A bare name never exists as grammar, so published facts, config documents and minted URLs are env-pinned always.
 - One single-level wildcard per zone covers every present and future name — adding an environment, app, space, or module service never issues a certificate. Adding a service domain issues exactly that domain's own pair.
 

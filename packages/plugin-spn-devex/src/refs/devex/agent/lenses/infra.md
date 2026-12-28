@@ -97,7 +97,7 @@
 ## Produces to
 
 - **The infra design of record and the delivery standard** — held by `spnutils infra` and its checks, and by the estate guard.
-  - **Every resource is declared once, in a manifest.** A logical resource sits in an estate node's `spestate.json` (organization or platform) or the platform declaration's `apps[]` row; local containers and cloud resources are two realizations of one declaration. A resource only in a tool invocation or a hand-run command is a defect.
+  - **Every resource is declared once, in a manifest.** A logical resource sits in an estate node's `spestate.json` (organization or platform) or the declaration's `apps.{level}` row; local containers and cloud resources are two realizations of one declaration. A resource only in a tool invocation or a hand-run command is a defect.
   - **Nothing is named by hand.** Every name, address and identifier is derived from the declared variables and composition rules.
   - **The change runs locally first.** A full platform comes up on a developer's machine from the same manifests; a capability that cannot come up under `infra` is not done.
   - **Configuration follows the config plane**: logical keys per namespace and app, local env files and cloud paths as two realizations of one list — never a value pasted into code.

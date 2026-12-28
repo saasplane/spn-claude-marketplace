@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md",
-        "seen": "3ac0e5ca"
+        "seen": "80ef6f9e"
       }
     ]
   }

@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/06-modules.md",
-        "seen": "b6c16a08"
+        "seen": "fa40fd50"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/06-modules/",
-        "seen": "1993a1be"
+        "seen": "0f4dc850"
       }
     ]
   }
@@ -41,9 +41,12 @@ export interface SPInfraEstateModule {
 
 | Declared in | Layer | Instances | Settings seat |
 | --- | --- | --- | --- |
-| the organization's manifest | `GROUND`, `ORGANIZATION` | one for the company | `/organization/modules/{code}/vars` |
-| a platform's manifest | `PLATFORM` | one for the platform | `/platform/modules/{code}/vars` |
-| a platform's manifest | `ENVIRONMENT`, `DEPLOYMENTS` | one in each environment | `/environments/{env}/modules/{code}/vars` |
+| the organization's `modules.organization` | `GROUND`, `ORGANIZATION` | one for the company | `/organization/modules/{code}/vars` |
+| a platform's `modules.shared` | the shared level's own step | one for each workload, `np` and `prod` | `/shared/{workload}/modules/{code}/vars` |
+| a platform's `modules.environment` | `PLATFORM` | one for the platform | `/platform/modules/{code}/vars` |
+| a platform's `modules.environment` | `ENVIRONMENT`, `DEPLOYMENTS` | one in each environment | `/environments/{env}/modules/{code}/vars` |
+
+The three lists are one grammar (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement): a row keeps `code`, `layer`, `after`, `source`, `hosting` and `config` at every level, and the list it sits in says which level stands it. A module gets its database at its level, `{spc}_{module}`, and at the organization `{org}_{module}`.
 
 **An application is given a module's settings only when its row names the module — MUST** (`RULE.SUPPORT.INFRA.157` · MUST · skill:spn-infra/implement). A row lists the modules it is given, `"modules": ["mail", "idp"]`, and nothing else reaches it, because a module's settings may hold credentials. Refused by name: a row that names a module no level declares, a module whose layer does not match the file that declares it, two modules with one code in one scope, and a product's name used as a code.
 
@@ -61,7 +64,7 @@ A module consumes only the outputs published at the step it named, runs under it
 
 ## Where a module may attach
 
-**A module's layer is validated, never assumed.** One declared in a company's manifest names the ground or organization layer; one declared in a product's manifest names the platform, environment or deployments layer. Declaring across that line is refused by name.
+**A module's layer is validated, never assumed.** One declared in a company's manifest names the ground or organization layer; one declared in a product's manifest sits in `modules.shared`, at the shared level's step, or in `modules.environment`, naming the platform, environment or deployments layer. Declaring across that line is refused by name.
 
 **A module sits at company scope only where what it stands is singular for the whole company** (`RULE.SUPPORT.INFRA.065` · MUST · skill:spn-infra/implement):
 
@@ -74,6 +77,15 @@ A module consumes only the outputs published at the step it named, runs under it
 **A hosted vendor is a module whose purpose is a running thing.** It lands in the `VND` namespace, internal only, and modules are that namespace's only writers; a vendor reached over the network is application configuration behind a support seam, and the estate never sees it. **SaaS Plane provides the shape and never a catalogue** — no per-vendor code anywhere in the tooling, so a module needing a tooling release before it could be added is a module a partner could not add at all.
 
 **A module chooses its own hosting where it has a choice.** Shipping one rendering, that rendering is what runs; shipping both, it follows the environment unless its row pins one — a search index may stay in-cluster while the platform's own engines stay managed, or the reverse where a module's whole point is the managed service's behaviour. **What a pin can never do is put one of the platform's own engine families on containers in production** — a module's own workload is pods wherever it runs, which is why a hosted vendor is pods in every environment, that one included.
+
+## An image you do not build is a module, never an app
+
+**An image no repository of yours builds, and that does not speak the app contract, runs as a module** — the partner's choice per image (`RULE.SUPPORT.INFRA.180` · MUST · skill:spn-infra/implement). What speaks the app contract (its settings keys, a health port, `/metrics`, traces, migrations) is an app row, with `repo` or `source` (`apps.md` § *An app is built by you or shipped by SaaS Plane*); an image that does not is wrapped here.
+
+- **Its package is `infra-module-<purpose>`**, named by its purpose. The package pins the image **by digest**, never by a tag such as `latest`, and carries its local compose rendering and its cloud rendering into `vnd`.
+- **Trust:** the module's release copies the image into the organization's registry, scans it and signs an attestation for its digest, so admission accepts it. Its deployments are `PRIVATE` or `INTERNAL`, never `PUBLIC`.
+- **It gets what any module gets through the library:** its database, its host, its keys and its logs.
+- **Its settings:** the package declares its variables; the declaring row values only the choices, in `config`; the team's own values (a licence key, a feature switch) go in the level's module seat, secrets on the secret half; the estate mints the rest at apply (its database credentials, its host, its internal address). Each rendering maps those values to the image's own variable names — compose `environment:` locally, the deployment's environment in the cloud — so the image never reads the stores. It publishes its facts as `{PREFIX}_{CODE}_*`, and per-consumer credentials only to an app whose row names the module.
 
 ## The two renderings, and what carries them
 
@@ -137,8 +149,14 @@ An environment's configuration is either a fact the estate discovered or a choic
 ```text
 /organization/vars
 /organization/modules/{code}/vars
+/organization/apps/{app}/vars
+/organization/apps/{app}/deployments/{deployment}/vars
 /platform/vars
 /platform/modules/{code}/vars
+/shared/{workload}/vars
+/shared/{workload}/modules/{code}/vars
+/shared/{workload}/apps/{app}/vars
+/shared/{workload}/apps/{app}/deployments/{deployment}/vars
 /environments/{env}/vars
 /environments/{env}/spaces/{code}/vars
 /environments/{env}/modules/{code}/vars
@@ -160,11 +178,14 @@ the standard block
     → /organization/modules/{code}/vars       — each organization module the row names
       → /platform/vars
         → /platform/modules/{code}/vars       — each platform module the row names
+          → /shared/{workload}/vars           — the environment's workload's shared facts, as globals
           → the application's world rungs — the platform's, the bound space's, or both
             → /environments/{env}/modules/{code}/vars   — each environment module the row names
               → /environments/{env}/apps/{app}/vars
                 → /environments/{env}/apps/{app}/deployments/{deployment}/vars
 ```
+
+That is an environment app's composition: its environment's workload's shared facts reach it as globals (`RULE.SUPPORT.INFRA.182` · MUST · skill:spn-infra/implement), so its env file can cite `${{SPC}_SHARED_…}`. An organization app composes `/organization/vars`, the organization modules its row names, then `/organization/apps/{app}/vars` and its deployment's seat. A shared app composes the organization's and the platform's rungs, then `/shared/{workload}/vars`, the shared modules its row names, `/shared/{workload}/apps/{app}/vars` and its deployment's seat. A shipped app's keys are the ones its manifest lists, and a key it does not list is refused at its seats by name.
 
 **Later rungs win — MUST.** A team's value overrides a standard default by construction, and no deployment lists a path anywhere; the coordinate is the whole address. **The sequence can never be declared** (`RULE.SUPPORT.INFRA.054` · MUST · skill:spn-infra/implement): extending it is a change to this rule in its chapter, with a register row only where a choice was weighed, an answer reversed or a conflict settled, uniformly — a space's own rung entered exactly that way. The sanctioned ways to reach around it are to promote a value up a rung, to write a `${…}` reference, to author in the application plane, or to use a module's own seat. The narrowest rung is the deployment's own, and it is last because two deployments of one application differ in exactly the values that make them different deployments.
 

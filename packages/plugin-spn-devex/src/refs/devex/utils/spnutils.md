@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-        "seen": "96b976dd"
+        "seen": "7502f48e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "852779d8"
+        "seen": "755af9ed"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -198,7 +198,7 @@ is broken rather than fussy.
 
 **Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). The `repo` group means repository-level change and never the content of code, tests or documents. `data dataset list|show|add|update|activate|deactivate|check`, `data definition add|update|activate|deactivate`, `data field add|update|activate|deactivate`, `data record search|get|add|append|update|activate|deactivate` (`append <dataset> <record-type> --file <json|jsonl>` adds records to a LOG record type and refuses an id already held, writing nothing) and `data asset list|add|update|activate|deactivate` keep a repository's datasets in `data/datasets/` (`create` is named `add`). A dataset's `update` changes its name, description, reference date or `privateOnly`; `definition add --from-state <State>` writes the fields once from a contract State; a field's type never changes; an asset's id never changes; a command writes real values and needs the id, and a date relative to the reference date is written by editing the file, then `data dataset check`. `data dataset add <code> --known <contract>` makes a dataset of exactly the record types of a known contract. Nothing is deleted. `data check [code]` checks every dataset and site, or the one named, and `data dataset check [dataset]` reports everything the seam refuses, hand edits included, and writes a clean dataset's files back in their fixed form. A site is a dataset of the site contract: `data site add <code> --kind <site type> --main <dataset>` makes one in `data/sites/<code>/`, its settings in the new shape with `datasets.org` filled from the workspace, `data site page add <site> --kind <page type> --id <id> --title <title>` adds one page record, `data site list` names the sites, and `data site check [site]` reads what the site's type needs; `data site add` refuses a site type the repository's kind does not take.
 
-**Every `data` and `artifacts` command takes `--store <name>`** (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build). `local`, the default, is this checkout's `data/`, and any other is a store the estate declares for an environment, reached through the same seam with the token `spnutils login` writes.
+**Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright** (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build). Without `--in`, the command finds the dataset as a reader does, from the workspace's env lines, and `git` is this checkout's `data/`. A storage write uses the level's writer role, and a service write uses the dataset service's API through its client, which spnutils carries; `data dataset export`, `import --into` and `remove --from` move a dataset between places.
 
 **Building is the `artifacts` group's, and it is not `repo`'s** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build). `artifacts gen [code]` builds each site from its dataset, the datasets its settings' `datasets` name and the organization's, `artifacts publish [code] [--plan] [--local]` builds and stamps each bundle for delivery, `artifacts check [code]` says everything gen refuses and each built file a hand edit changed (exit 1 on any finding), and `artifacts readers [code]` lists the link keys a reader owes, `VITE_` first for a web app. `infra artifacts deploy` and `rollback` stay in `infra`, and `workspace artifacts serve` and `watch` stay in `workspace`, reading `data/`.
 

@@ -50,6 +50,8 @@ The target is **the same selector `scaffold` takes**. `repo` reads the repositor
 
 This is the build, not a tier: it checks the tree against what the type prescribes, the manifest against the contract, `tofu fmt`/`validate` per rendering, and `docker compose config` where there is a local face. **It prints no case, and a failure here stops the run before any tier starts** — a node with no manifest identity has nothing yet for a case to prove. `--json` emits the validation State on stdout, for when a run has to be read by something other than a person.
 
+**What `validate` refuses about levels**, each by name: a level with no `static` block; an earlier key (`resources.platform`, a top-level `resources.spaces`, `artifacts.deployments`, `artifacts.renderer`), naming the key that replaced it; a `region` on a platform; an environment whose `setup` is `np` or `prod`; an app row with both `repo` and `source`, or neither; a `source` row that does not match its shipped app's manifest, or a partner repository claiming a shipped kind; an `apps.shared` row with no production environment in the home region; a shipped app whose level declares no database with its schema.
+
 ## test — the tiers the node's kind owes
 
 ```text
@@ -62,7 +64,7 @@ spnutils infra test <run> [package]
 | --- | --- | --- |
 | the blueprints (`SUPPORT`) | `UNIT` · `CONTRACT` · `INTEGRATION` | it derives, it declares an interface, and it renders |
 | `ORGANIZATION` | `CONTRACT` · `INTEGRATION` | the ground and organization layers render its declaration from its own seat |
-| `PLATFORM` | `CONTRACT` · `INTEGRATION` | the platform layer renders once, and the environment and deployments layers again per declared environment |
+| `PLATFORM` | `CONTRACT` · `INTEGRATION` | the platform layer renders once, the shared level once for each workload, and the environment and deployments layers again per declared environment |
 | `MODULE` | `CONTRACT` · `INTEGRATION` | identity alone, but the estate stands a seat for its world |
 
 Every owed tier lives in its own folder under `tests/` — `contract/` · `unit/` · `integration/` — and `cloud/` is reserved, unwritten until the cloud tier lands. **The folder is the tier; the extension is the engine**: `*.sh` under `contract/` runs through bash; `*.test.mjs` under `unit/` runs under `node --test`; `*.tftest.hcl` under `unit/` or `integration/` plans under `tofu test`, mock providers only, plan-only, never an account. `integration/` also takes one `*.sh`, `acceptance.sh`, for the one render no test file can stage. A case sitting in the wrong folder, or written as the wrong kind of file, is refused at write time and at run time both — the full table is the foundation's `04-capabilities/02-support/03-infra/02-packages/02-tests.md`.

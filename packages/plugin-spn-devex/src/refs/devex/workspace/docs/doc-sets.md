@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "64cea3cf"
+        "seen": "1b76f85d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -31,7 +31,7 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-        "seen": "4d034a45"
+        "seen": "7e60a08f"
       },
       {
         "path": "spn-foundation/CONCEPT.md",
@@ -236,7 +236,7 @@ A repository's reports are the workspace's Insights pages, so `reports` is no si
 | --- | --- | --- |
 | `data/sites/<code>/` | a site, as a dataset of the site contract: `SITE_SETTINGS` (the site's type, its product, its slots, the guard `privateOnly`, its look), `SITE_PAGE`, `SITE_MENU`, `SITE_PART` and, for Surface, `SITE_LOGIN`; no company, no address | `artifacts gen`, and the viewer through the bundle |
 | `records/<record-type>/<id>/body.md` of a site or an items dataset | a page's or an item's text, Markdown with no head | gen |
-| `data/datasets/<code>/` | one dataset: `dataset.json`, `definitions.json`, `records/` with a layout for each record type and the texts its fields reference, `assets/` and `assets.json`; a site's items and a language's sample records are examples | a site that links it as `dataset:{repo}/{code}/{record-type}/{id}` |
+| `data/datasets/<code>/` | one dataset: `dataset.json`, `definitions.json`, `records/` with a layout for each record type and the texts its fields reference, `assets/` and `assets.json`; a site's items and a language's sample records are examples | a site that links it as `dataset:{code}/{record-type}/{id}`, the code leading with its level's codes |
 | `docs/specs/surface/languages/<name>/spdl.json` | a design language, the spec alone | a Surface site that names it, the showcase |
 | the workspace's `data/datasets/<org>/` and `data/datasets/<org>-workspace/` | the organization's records, the first public (the legal entity, the policies, the contact, the locale and each product's brand) and the second private (the organization model) | every site in every repository |
 
@@ -246,7 +246,7 @@ A repository's reports are the workspace's Insights pages, so `reports` is no si
 
 **A product is not a company.** A product says what a site speaks for; the company is one dataset of the workspace. **A built page carries no address**: the viewer builds the head from the address it is served at.
 
-**A link to another bundle names no version and no host, and each target binds through an environment key** (`RULE.DEVEX.WORKSPACE.654` · MUST · skill:spn-devex/build). A page is linked by its address, `site:spn-foundation/docs/guide/intro`; a site's home is its root and is linked with the trailing slash, `site:spn-foundation/docs/`, because no site holds a page keyed `home`. The key is `{APP}_REMOTE_ARTIFACT_{REPO}_{CODE}_ENDPOINTS`, with `VITE_` before it for a web app. `infra config` offers the derived value, which is the static pair's endpoint (`{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS` or `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS`) plus the path and pointer. **A bundle is kept in a static bucket, a folder for each kind**: `{root}/artifacts/sites/{repo}/{code}/{version}/` for a site and `{root}/artifacts/datasets/{repo}/{code}/{version}/` for a dataset, with `{root}` `public` or `private`, and the pointer `{root}/artifacts/releases/{env}/{repo}/{code}` names the version an environment serves (`RULE.DEVEX.WORKSPACE.655` · MUST · skill:spn-devex/deliver). The organization's static pair holds the organization's bundles, and an environment's holds that environment's.
+**A link to another bundle names no version and no host, and each target binds through an environment key** (`RULE.DEVEX.WORKSPACE.654` · MUST · skill:spn-devex/build). A site or dataset code is unique in the organization and leads with its level's codes, so a link names no repository: a page is linked by its address, `site:spn-foundation-docs/guide/intro`; a site's home is its root and is linked with the trailing slash, `site:spn-foundation-docs/`, because no site holds a page keyed `home`. The key is `{APP}_REMOTE_ARTIFACT_{CODE}_ENDPOINTS`, with `VITE_` before it for a web app. `infra config` offers the derived value, which is the static pair's endpoint (`{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS`, `{SPC}_SHARED_STATIC_PUBLIC_ENDPOINTS` or `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS`) plus the path and pointer. **A bundle is kept in a static bucket, a folder for each kind**: `{root}/artifacts/sites/{code}/{version}/` for a site and `{root}/artifacts/datasets/{code}/{version}/` for a dataset, with `{root}` `public` or `private`, and the pointer `{root}/artifacts/releases/{env}/{code}` names the version an environment serves, a shared level's naming its workload (`RULE.DEVEX.WORKSPACE.655` · MUST · skill:spn-devex/deliver). Each level's static pair holds the bundles its `artifacts.{level}` lists: the organization's, a shared level's for each workload, and each environment's.
 
 ## Before the shape — `CONCEPT.md`
 

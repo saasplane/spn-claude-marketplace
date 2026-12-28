@@ -189,8 +189,10 @@ The repositories the first build makes follow these answers, so they are asked i
 | The category tree the platform declares | the business models | the table below, unioned, duplicates collapsed |
 | The apps, and so the surface set | the categories | one app per category that signs in, plus the `IDENTITY` app. `www` is a host the estate deploys, never an app row |
 | Both repository names | `{org}`, `{spc}` and the stack | `{org}-infra` and `{org}-{spc}-{stack}` |
-| `apps[].repo` and `apps[].kindCode` | the surfaces | declared data, which is why the read-back reads the names back |
-| `modules[].code`, `.layer`, `.after` | the service domains | the module set the domains imply |
+| `apps.environment[].repo` and `.kindCode` | the surfaces | declared data, which is why the read-back reads the names back |
+| `modules.environment[].code`, `.layer`, `.after` | the service domains | the module set the domains imply |
+| Each level's blocks in both estate files | nothing — the template writes them | the static pair at every level, and empty `apps`, `modules` and `artifacts` by level (below) |
+| Whom the organization's admission trusts | nothing — it is fixed | its own pipeline and SaaS Plane's release signer, set once at bootstrap |
 | `networkIndex` and `network.index` | position | `0` for the first |
 | `blueprint.package` and `.version` | the published blueprints | the current pin |
 | The setup, and so the environment | nothing — it is defaulted | `dev`, giving one environment named `{region}-dev` |
@@ -284,6 +286,33 @@ The acts run in the first build workstream, after 001's go. The repositories com
 | 12 | Bring the platform up | `spnutils infra platform up <spc>` | The platform layer reads what the organization layer wrote at act 5 |
 | 13 | Run the stack, and say what they should see | the domain plugin's run skill | This is the acceptance. The go ends on a platform that answers, not on a filled page |
 
+### The two estate files, by level
+
+**The scaffold writes both files in the three-level form, and a person adds rows only for a need** (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement). Each level declares `resources`, `apps`, `modules` and `artifacts` in one grammar; the template writes each level's static pair, and every list starts empty. Nothing that is not declared is created, so a fresh estate costs only its static pairs.
+
+```jsonc
+// packages/infra-organization/src/spestate.json — the organization level
+"resources": { "organization": { "static": { "public": { "lifecycle": [] }, "private": { "lifecycle": [] } } } },
+"apps":      { "organization": [] },
+"modules":   { "organization": [] },
+"artifacts": { "organization": { "sites": [], "datasets": [] } }
+
+// packages/infra-platform-{spc}/src/spestate.json — the shared level (once for each workload) and each environment
+"resources": { "shared":      { "static": { "public": { "lifecycle": [] }, "private": { "lifecycle": [] } } },
+               "environment": { "database": {…}, "cache": {…}, "queue": {…}, "storage": {…},
+                                "static": { "public": { "lifecycle": [] }, "private": { "lifecycle": [] } },
+                                "spaces": [] } },
+"apps":      { "shared": [], "environment": [ …one row for each derived app… ] },
+"modules":   { "shared": [], "environment": [ …the module set the domains imply… ] },
+"artifacts": { "shared":      { "sites": [], "datasets": [] },
+               "environment": { "sites": [], "datasets": [] } }
+```
+
+- **The derived app and module rows go to the `environment` level.** The organization and shared levels stay empty at bootstrap; a row lands there later, when something the whole company or a whole workload reads is asked for.
+- **`np` and `prod` are never an environment's setup** (`RULE.SUPPORT.INFRA.177` · MUST · skill:spn-infra/implement), because they name the shared level. The defaulted `dev` is safe.
+- **Bootstrap sets the organization's admission once, to trust two signers: the organization's own pipeline and SaaS Plane's release signer.** That is what lets an app SaaS Plane ships run later with nothing set per app. It is not asked, because no answer changes it, and it is read back with the derived set.
+- **The dataset service is a later choice, never a default.** Do not add a `DSETS` row, or a database for it, at bootstrap. Offer it in the follow-ups, when the partner has data to keep outside git: the `DSETS` and `DSETW` rows at that level with `source: { package, version }`, and the level's database with its `datasets` schema, added through the `spn-infra` `implement` skill, tried locally before the cloud. Declared at the organization, it stands the organization's cluster and stack, which has a monthly cost the plan names before anything applies.
+
 - **Act 6 is where day zero used to stop.** A partner's first repository is an estate repo, it carries no `package.json`, and that is precisely the case the wiring command refused. If you meet that refusal, say so plainly and name it as the known blocker rather than working around it by hand.
 - **A partner holds no marketplace checkout, and nothing has to be said about it.** The mode follows from where they are standing, so the same command wires the published source. Their plugins resolve from the published marketplace, and the book reaches them as a published rendering rather than a path they can open.
 - **Acts 11 to 13 are the acceptance.** A partner who has never seen this estate finishes the go, runs the local stack, and sees their platform's skeleton answer. Anything short of that is a form somebody filled in.
@@ -333,7 +362,7 @@ Then say, in plain words, what they are looking at:
 
 ## Closing the first build
 
-**It closes when the platform runs and they have seen it answer**, and the follow-ups arc names what the partner plans next: one workstream per module, the design language rounds on the running apps, and the cloud walk with the ground's `CLOUD` items. Each of the three short workstreams closes through the workspace chapter's close gate. Say in one line what landed: the two repository names, the two package versions, the surfaces that came up, and where the decisions now live. **The decisions outlive the workstream inside `CONCEPT.md` and the constructs**, which the go writes, so closing loses nothing.
+**It closes when the platform runs and they have seen it answer**, and the follow-ups arc names what the partner plans next: one workstream per module, the design language rounds on the running apps, the cloud walk with the ground's `CLOUD` items, and, as an offer and never a default, the dataset service at the level that needs it. Each of the three short workstreams closes through the workspace chapter's close gate. Say in one line what landed: the two repository names, the two package versions, the surfaces that came up, and where the decisions now live. **The decisions outlive the workstream inside `CONCEPT.md` and the constructs**, which the go writes, so closing loses nothing.
 
 ## The joining path
 

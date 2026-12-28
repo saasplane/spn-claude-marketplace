@@ -23,7 +23,7 @@ kind, or an authored SVG (rules 628 and 629).
 - **A table becomes items** where each row is a name and a sentence a reader scans: `:::items{view=grid}` for short
   items, `view=rows` for long ones, `view=table` for two to four things compared fact by fact. Items become a table
   where the reader compares columns or the first column is a condition (rule 549).
-- **A set of records of a dataset is a `::dataset` leaf**, never typed by hand: `::dataset{source="dataset:<repo>/<dataset>/<TYPE>" view=table}`
+- **A set of records of a dataset is a `::dataset` leaf**, never typed by hand: `::dataset{source="dataset:<dataset>/<TYPE>" view=table}`
   on one line, with no body (rule 733). A People table is a `::dataset` block filtered to the repository's own personas.
 - **A contract on a page is a fenced code block with a view**: `ts view=model root=<Name>`, `ts view=service`, `ts view=seam`
   or `env view=keys`, the declarations in the fence's own body and `file=` naming the source. Never a fence with the symbol

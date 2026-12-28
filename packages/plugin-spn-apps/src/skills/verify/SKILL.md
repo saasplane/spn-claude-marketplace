@@ -88,7 +88,7 @@ Report per gate: the command run and its **actual output**. Read each gate's own
 
 ## Mode: app — health checks on what is running
 
-Read the ports and hosts from the pinned platform declaration's `apps[]` row — never assume them.
+Read the ports and hosts from the pinned platform declaration's `apps.environment` row (or `apps.shared`) — never assume them.
 
 1. **API up** — the service's OpenAPI endpoint returns 200. A 200 means boot, migrations, and module wiring all held.
 2. **Infra layers** — `spnutils infra platform status <spc>` and `spnutils infra organization status` report healthy. `<spc>` is the platform code `sprepo.json` pins (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build).
