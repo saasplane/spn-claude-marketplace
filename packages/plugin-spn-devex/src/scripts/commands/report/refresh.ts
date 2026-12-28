@@ -599,8 +599,9 @@ function runFilesOf(root: string): any[] {
   return [...byRun.values()];
 }
 
-/** The environments whose runs the workspace records; a run elsewhere (LOCAL, NONE) is a machine run. */
-const SHARED_ENVIRONMENTS = new Set(["CI", "DEV", "QA", "UAT"]);
+/** The environments whose runs the workspace records. LOCAL is a run on a machine: it is recorded and labelled, and never proves an environment. */
+const RECORDED_ENVIRONMENTS = new Set(["LOCAL", "CI", "DEV", "QA", "UAT"]);
+const ENVIRONMENT_PROOF = new Set(["CI", "DEV", "QA", "UAT"]);
 
 /** The reading of one prove run, from its run file alone: the run's own report and its stamp, and the link to the file. */
 function testRunRecord(file: any): Record<string, unknown> {
@@ -689,10 +690,11 @@ function run(args: string[], write: boolean): number {
     // A behaviour proved by hand in an earlier run is carried into this one, never overwritten by the measure (F2.92).
     add(REPORT_RUN, ...made.map((one) => withManualProofs(one as any, held[REPORT_RUN] as any[])));
     // The test runs of `repo prove`, each read from its run file alone; a cold run is the proof of the release at its commit.
-    // A run on a machine stays on the machine: the workspace shows only the runs of an environment (F2.90 item 2, E42).
-    const files = runFilesOf(root).filter((file) => SHARED_ENVIRONMENTS.has(file.stamp.environment?.code));
+    // A local run is recorded with environment LOCAL, so it is never mixed with an environment's run (F2.90 item 2, changed 12-28).
+    const files = runFilesOf(root).filter((file) => RECORDED_ENVIRONMENTS.has(file.stamp.environment?.code));
     add(TEST_RUN, ...files.map(testRunRecord));
-    const cold = files.filter((file) => file.stamp.isCold === true && file.stamp.commit);
+    // A local run never counts as an environment's proof of a release.
+    const cold = files.filter((file) => file.stamp.isCold === true && file.stamp.commit && ENVIRONMENT_PROOF.has(file.stamp.environment?.code));
     add(RELEASE, ...tags.map((tag) => {
       const proof = cold.find((file) => file.stamp.commit === tag.commit);
       return { id: idOf(repo, tag.tag), isActive: true, repo, tag: tag.tag, commit: tag.commit, releasedAt: tag.releasedAt, caller, title: null,

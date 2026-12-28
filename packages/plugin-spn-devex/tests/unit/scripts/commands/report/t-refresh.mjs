@@ -246,8 +246,8 @@ console.log("\n=== report refresh — a prove run is one test run, a release tag
   const ran = w.agent("write");
   const testRuns = held(w.workspace, "INSIGHTS_TEST_RUN");
   const one = testRuns[0];
-  ok("[MKT.SCRIPTS.81] a run file with a stamp is one test run; a plan, a file before the stamp and a run on a machine (LOCAL) are left out",
-    ran.code === 0 && testRuns.length === 1 && one.id === "prove-cold", ran.out);
+  ok("[MKT.SCRIPTS.81] a run file with a stamp is one test run; a plan and a file before the stamp are left out",
+    ran.code === 0 && testRuns.length === 2 && one.id === "prove-cold" && testRuns.some((r) => r.id === "prove-machine" && r.environment.code === "LOCAL" && r.runner.signer === "tester"), ran.out);
   ok("[MKT.SCRIPTS.81] the test run holds the run's own report (its moment with milliseconds, as the contract has it) and the stamp's members, and the link to its file",
     one?.run === "prove-cold" && one.ranAt === "2026-12-24T09:00:00.000Z" && one.base === "origin/develop" && one.durationMs === 1200 && one.rows.length === 3 && one.repo === "spn-sample-ts" && one.commit === commit && one.branch === "develop"
       && one.trigger === "PROVE" && one.environment.code === "CI" && one.runner.signer === "tester" && one.isCold === true && one.counts[0].cases === 5 && one.failures[0].behaviourId === "COR.STORE.01"
@@ -268,7 +268,7 @@ console.log("\n=== report refresh — a prove run is one test run, a release tag
   write(root, { "tests/.output/prove/prove-warm.json": runFile("prove-warm", commit) });
   w.agent("write");
   ok("[MKT.SCRIPTS.81] a later write appends the new run alone, and the run and release already held once only",
-    held(w.workspace, "INSIGHTS_TEST_RUN").map((r) => r.id).sort().join() === "prove-cold,prove-warm" && held(w.workspace, "INSIGHTS_RELEASE").length === 1);
+    held(w.workspace, "INSIGHTS_TEST_RUN").map((r) => r.id).sort().join() === "prove-cold,prove-machine,prove-warm" && held(w.workspace, "INSIGHTS_RELEASE").length === 1);
 }
 
 console.log("\n=== report refresh — a workspace with no insights dataset");
