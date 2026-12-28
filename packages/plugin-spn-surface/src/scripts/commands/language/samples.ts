@@ -18,7 +18,7 @@ import { DOCS, surfacePagesDir } from "../../../../../plugin-support-lib/src/lib
 import { type Action, FLAG, UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { readCarriedCatalogue, specsRoot } from "../catalogue/show.ts";
 import { surfaceShell } from "../page/copy.ts";
-import { bookFrom, findLanguage, loadData, type LanguageData } from "./_folder.ts";
+import { bookFrom, datasetFolder, findLanguage, loadData, type LanguageData } from "./_folder.ts";
 import { unnamedTypes } from "./_trees/data.ts";
 import { INDEX_SHELL } from "./_trees/index-shell.ts";
 import { type Catalogue, type Spec, localize, pagesOf, run as draw, screensOf, wrapperOf } from "./_trees/draw.ts";
@@ -97,15 +97,20 @@ function listSurfacePages(dir: string): string[] {
   return found.sort();
 }
 
-/** The records of a screen's `dataset:{repo}/{code}/{file}` links, read from `data/datasets/<code>/<file>` of the site's repository, as the data a drawer takes. */
+/**
+ * The records of a screen's `dataset:<code>/<file>` links, the dataset named by its code alone and found in the site's repository or the
+ * workspace beside it (`data/datasets/<code>/` or `data/sites/<code>/`), as the data a drawer takes.
+ */
 function recordsOf(repoRoot: string, links: string[], where: string): LanguageData {
   const files: LanguageData["files"] = {};
   for (const link of links) {
-    const found = /^dataset:([A-Za-z0-9._-]+)\/([A-Za-z0-9._-]+)\/(.+)$/.exec(link);
-    if (!found) throw new UsageFault(`${where}: \`${link}\` is no \`dataset:{repo}/{code}/{file}\` link.`);
-    const file = join(repoRoot, "data", "datasets", found[2], ...found[3].split("/"));
+    const found = /^dataset:([a-z0-9]+(?:-[a-z0-9]+)*)\/(.+)$/.exec(link);
+    if (!found) throw new UsageFault(`${where}: \`${link}\` is no \`dataset:<code>/<file>\` link.`);
+    const folder = datasetFolder(found[1], repoRoot);
+    if (folder === null) throw new UsageFault(`${where}: ${link} names the dataset '${found[1]}', which no repository of the workspace holds.`);
+    const file = join(folder, ...found[2].split("/"));
     if (!existsSync(file)) throw new UsageFault(`${where}: ${link} reaches no file (${relative(repoRoot, file)}).`);
-    const stem = found[3].replace(/^.*\//, "").replace(/\.json$/, "");
+    const stem = found[2].replace(/^.*\//, "").replace(/\.json$/, "");
     files[stem] = JSON.parse(readFileSync(file, "utf8"));
   }
   return { folder: repoRoot, index: null, files, types: {}, assets: null, sources: null };
