@@ -27,7 +27,9 @@ import { refFile } from "../../lib/work-map.ts";
 import { arcDataDir, arcIdsOf, logEvent, logFileOf, notesDirOf, readArc, readJson, readJsonl, readSheet, unlandedItems, workspaceOf, writeWhole } from "../../lib/workstream.ts";
 import { DONE_STATES, GO_PART_SETTLED, renameDataToWork, type ArcData, type GoPart, type GoPlan, type SheetEntry } from "../../lib/workstream-schema.ts";
 import { arcNamed, listOf, workstreamNamed } from "./_shared.ts";
-import { layoutFindings, readLayout } from "./layout.ts";
+import { layoutFindings, readLayout, readLayoutOf } from "./layout.ts";
+import { all, writer } from "../../lib/workstream-records.ts";
+import { planLines, releasePlan } from "../../lib/record-lifecycle.ts";
 import { sizedStop } from "../../checks/child-size.ts";
 import { panelOnRecord, panelsVisible } from "../../checks/split-plan.ts";
 import { patchOwed, renameFirstRead, sheetFindings, stepIsWhole } from "./sheet.ts";
@@ -619,7 +621,25 @@ function drop(args: string[]): number {
   return 0;
 }
 
+/** `go plan <workstream>` on a DOMAINS workstream: the release plan from its orders, in dependency order, printed; nothing is written (the dry plan). */
+function planRecords(args: string[]): number {
+  const [workstream] = readWords(args).paths;
+  if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
+  const { records } = writer();
+  const layout = readLayoutOf(workstream);
+  const waits = layout ? layoutFindings(layout) : [];
+  if (waits.length) { console.log(`Refused: the go waits on ${waits.length} section${waits.length === 1 ? "" : "s"}.`); for (const line of waits) console.log(`  ${line}`); return 1; }
+  const open = all<any>(records, "release").filter((one) => one.workstreamId === workstream && one.status !== "SHIPPED" && one.isActive);
+  const plan = releasePlan(records, workstream);
+  if ("fault" in plan) { console.log(`Refused: ${plan.fault}`); return 1; }
+  if (!plan.waves.length) { console.log("nothing to plan: no order is waiting"); return 0; }
+  if (open.length) console.log(`note · ${open[0].id} is ${open[0].status}: one release is open at a time (a release of fixes alone may ship beside it)`);
+  for (const line of planLines(plan.waves)) console.log(line);
+  return 0;
+}
+
 export const actions: Record<string, Action> = {
+  plan: { describe: "on a DOMAINS workstream: print the release plan from its orders in dependency order (Product, Apps, Infra, Surface, Analytics), writing nothing", usage: "<workstream>", run: planRecords },
   write: { describe: "after the go: derive the plan from the scope's sheets and the telemetry, and write every part's brief; run again it keeps landed and running parts; an arc is N<nnn>, ideate or follow-ups, and --scope takes a mixed list; --after-close makes the lead carry an after-close batch itself, as one part", usage: "<workstream>/<arc> --scope <arc>,… [--after-close]", run: write },
   propose: { describe: "before the go: print each proposed scope, the decided arcs that share a repository grouped in chain order, with the full runs and releases the grouping saves", usage: "<workstream>", run: propose },
   show: { describe: "print the parts: their files, their tests, their measured time and what each waits on", usage: "<workstream>/<arc> [--part <id>] [--json]", run: show },

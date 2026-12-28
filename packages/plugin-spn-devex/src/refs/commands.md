@@ -225,6 +225,8 @@ spn-devex workstream finding decide <workstream>/<arc> F<n> --carried E1,E2 | --
 
 spn-devex workstream finding show <workstream>/<arc> [--open] [--json] — print an arc's findings, with --open only those not answered
 
+spn-devex workstream go plan <workstream> — on a DOMAINS workstream: print the release plan from its orders in dependency order (Product, Apps, Infra, Surface, Analytics), writing nothing
+
 spn-devex workstream go write <workstream>/<arc> --scope <arc>,… [--after-close] — after the go: derive the plan from the scope's sheets and the telemetry, and write every part's brief; run again it keeps landed and running parts; an arc is N<nnn>, ideate or follow-ups, and --scope takes a mixed list; --after-close makes the lead carry an after-close batch itself, as one part
 
 spn-devex workstream go propose <workstream> — before the go: print each proposed scope, the decided arcs that share a repository grouped in chain order, with the full runs and releases the grouping saves

@@ -10,7 +10,7 @@
 // anything in refuses the close before the gate runs, and a refused close leaves the page and the folder as they were.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
@@ -26,6 +26,8 @@ import { OUTCOMES, cardName, suggestionFaults, type Suggestion } from "../../lib
 import { readSplit, type SplitRow } from "../debug/cost.ts";
 import { checkGo, renameGo } from "./go.ts";
 import { workstreamNamed } from "./_shared.ts";
+import { closeFaults } from "../../lib/record-lifecycle.ts";
+import { recordsOf } from "../../lib/order-records.ts";
 
 export const describe = "close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/";
 export const usage = "<workstream>";
@@ -339,10 +341,33 @@ function openRefusal(ws: string): string | null {
     "Decide, park or drop each with `workstream suggestion state` before the workstream closes (RULE.DEVEX.WORKSPACE.489)";
 }
 
+/** `close` on a DOMAINS workstream: the gate reads the records; where it holds, the record is stamped CLOSED with the day. */
+function closeRecord(records: string, ref: string, root: string): number {
+  const faults = closeFaults(records, ref);
+  const standing = worktreeRefusal(root, ref);
+  if (standing) faults.push(standing);
+  if (faults.length) return refuse(`${ref} is not ready to close: ${faults.join("; ")}`);
+  const file = join(records, "workstreams-workstream", `${ref}.json`);
+  const held = JSON.parse(readFileSync(file, "utf8"));
+  const day = new Date().toISOString().slice(0, 10);
+  writeWhole(file, `${JSON.stringify({ ...held, status: "CLOSED", closedAt: day, updatedAt: day }, null, 2)}\n`);
+  mkdirSync(join(records, "workstreams-workstream", ref), { recursive: true });
+  appendFileSync(join(records, "workstreams-workstream", ref, "events.jsonl"), `${JSON.stringify({ at: new Date().toISOString(), what: "close" })}\n`);
+  console.log(`ok · ${ref} closed`);
+  return 0;
+}
+
 export function run(args: string[]): number {
   const words = readWords(args);
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one workstream.");
+  const dataset = (() => { const where = workspaceOf(); return where ? recordsOf(where) : null; })();
+  if (ref && dataset && existsSync(join(dataset, "workstreams-workstream", `${ref}.json`))) {
+    const where = workspaceOf();
+    if (!where) throw new UsageFault("runs inside a workspace.");
+    if (JSON.parse(readFileSync(join(dataset, "workstreams-workstream", `${ref}.json`), "utf8")).status === "CLOSED") return refuse(`${ref} is already closed`);
+    return closeRecord(dataset, ref, where);
+  }
   const ws = workstreamNamed(ref);
   const root = workspaceOf();
   if (!root) throw new UsageFault("runs inside a workspace.");
