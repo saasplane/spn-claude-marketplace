@@ -164,7 +164,7 @@ function openRecord(root: string, block: Block, words: ReturnType<typeof readWor
   const id = `${next}-${block.subject}`;
   const record = {
     id, isActive: true, number: next, subject: block.subject, name: titleCase(block.subject), goal: block.goal,
-    doneWhen: words.value("done-when")?.trim() || block.seeFirst, reason: blocker ?? block.whyNow, owner: login, status: blocker ? "BACKLOG" : "OPEN",
+    doneWhen: words.value("done-when")?.trim() || block.seeFirst, owner: login, status: blocker ? "BACKLOG" : "OPEN",
     openedAt: today(), closedAt: null, claims: [], summary: null, updatedAt: today(), shape: "DOMAINS", domains: domainsGiven, products: [], overview: null,
     approach: null, subtitle: null, lead: block.whyNow, readers: [], keywords: [],
   };

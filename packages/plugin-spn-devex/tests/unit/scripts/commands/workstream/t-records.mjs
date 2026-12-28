@@ -89,11 +89,13 @@ console.log("\n=== the commands write the dataset");
   const factRecord = factId ? JSON.parse(readFileSync(join(records, "workstreams-fact", `${factId}.json`), "utf8")) : null;
   ok("[MKT.SCRIPTS.779] green: fact add writes a record pinned to the source's commit, with an event line", fact.code === 0 && /^[0-9a-f]{8}$/.test(factRecord?.commit ?? "") && factRecord.usedBy[0] === decId && existsSync(join(records, "workstreams-fact", factId, "events.jsonl")), fact.out);
   ok("[MKT.SCRIPTS.779] red: a fact on a workstream the dataset lacks is refused", ana("fact", "add", "99-none", "--source", "devex/a.md", "--fact", "x").code !== 0);
-  const bad = ana("correction", "add", "51-x", "--said", "no", "--answered-by", "book", "--ref", "a.md:1", "--work", "doc-page", "--scope", "BOOK");
-  ok("[MKT.SCRIPTS.779] red: a scope with no owner and reason is refused", bad.code !== 0, bad.out);
-  const fix = ana("correction", "add", "51-x", "--said", "keep it plain", "--answered-by", "book", "--ref", "a.md:1", "--work", "doc-page", "--decision", decId, "--scope", "NONE", "--owner", "spn-x", "--reason", "only its app");
-  const fixId = /\b(K\d{8}-[a-z]+-\d+)/.exec(fix.out)?.[1];
-  ok("[MKT.SCRIPTS.779] green: correction add writes a record carrying scope, owner and the decision it came from", fix.code === 0 && fixId && JSON.parse(readFileSync(join(records, "workstreams-correction", `${fixId}.json`), "utf8")).decisionId === decId, fix.out);
+  ok("[MKT.SCRIPTS.779] green: a fact record holds the contract's `v` and `partId`, and no `readBy` or `partIds`", factRecord?.v === 1 && factRecord.partId === null && !("readBy" in factRecord) && !("partIds" in factRecord), JSON.stringify(factRecord));
+  const partFact = ana("fact", "add", "51-x", "--source", "devex/a.md:2", "--fact", "about a part", "--part", partId);
+  const partFactId = /\b(F\d{8}-[a-z]+-\d+)/.exec(partFact.out)?.[1];
+  ok("[MKT.SCRIPTS.779] green: a fact about one part names it as `partId`", partFact.code === 0 && JSON.parse(readFileSync(join(records, "workstreams-fact", `${partFactId}.json`), "utf8")).partId === partId, partFact.out);
+  ok("[MKT.SCRIPTS.779] red: a fact names one part, never two", ana("fact", "add", "51-x", "--source", "devex/a.md:3", "--fact", "x", "--part", `${partId},${partId}`).code !== 0);
+  const held = ana("correction", "add", "51-x", "--said", "keep it plain", "--answered-by", "book", "--ref", "a.md:1", "--work", "doc-page", "--decision", decId, "--scope", "NONE", "--owner", "spn-x", "--reason", "only its app");
+  ok("[MKT.SCRIPTS.779] red: correction add says its record type arrives with Support 30.0.1 and writes nothing", held.code !== 0 && /Support 30\.0\.1/.test(held.out) && !existsSync(join(records, "workstreams-correction")), held.out);
 }
 console.log(failed ? `\n${failed} failed` : "\nall passed");
 process.exit(failed ? 1 : 0);
