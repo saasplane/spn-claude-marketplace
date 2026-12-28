@@ -43,6 +43,7 @@ import { KPI_METRICS, checkRows, describeNotes, ledgerReachable, ledgerRoot, led
 import { datasetDeliveryRows, datasetWorkReadings, machineWorkReadings } from "../../lib/usage-rows.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { currentPerson } from "../../lib/person.ts";
+import { PROVED_BY_HAND, withManualProofs } from "../../lib/manual-proofs.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
 import { foundationAbsence as coverageAbsence, levelRows, measure as measureCoverage } from "../coverage/measure.ts";
 
@@ -107,6 +108,8 @@ const CAUSES: Record<string, { short: string; group: Group; reason: string }> = 
     reason: "a Where row for a built seat is closed by the agent; no code changes" },
   "Where rows that name a whole folder": { short: "WHER", group: { count: "{n} row(s)", count2: null, facts: null },
     reason: "a Where row that names a layer folder is closed by naming the files in it; no code changes" },
+  [PROVED_BY_HAND]: { short: "HAND", group: { count: "{n} behaviour(s)", count2: "{n} behaviour(s)", facts: null },
+    reason: "a proof made by hand is kept by the person who made it, who says where it was made and why it holds; a measured run does not close it" },
   "Ids used twice": { short: "DUPL", group: { count: "{n} id(s)", count2: null, facts: null },
     reason: "giving a row an id of its own is local and the book states it" },
 };
@@ -665,7 +668,8 @@ function run(args: string[], write: boolean): number {
     measured.push(repo);
     roots.push(root);
     tagsOf.set(repo, tags);
-    add(REPORT_RUN, ...made);
+    // A behaviour proved by hand in an earlier run is carried into this one, never overwritten by the measure (F2.92).
+    add(REPORT_RUN, ...made.map((one) => withManualProofs(one as any, held[REPORT_RUN] as any[])));
     // The test runs of `repo prove`, each read from its run file alone; a cold run is the proof of the release at its commit.
     const files = runFilesOf(root);
     add(TEST_RUN, ...files.map(testRunRecord));
