@@ -7,7 +7,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { all, DOMAINS, read } from "./workstream-records.ts";
-import { type Order, ordersOf, readOrder } from "./order-records.ts";
+import { type Order, briefFault, briefText, logEvent, orderDir, ordersOf, readOrder, writeOrder } from "./order-records.ts";
+import { writeWhole } from "./workstream.ts";
 
 export type Wave = { tier: string; orders: Order[] };
 
@@ -94,4 +95,50 @@ export function handoverText(records: string, workstream: string, since: string 
     `continue: ${said.continue ?? "(yours to add: `--continue \"…\"`)"}`,
     `do not touch: ${said.doNotTouch ?? "(yours to add: `--do-not-touch \"…\"`, or `nothing`)"}`,
   ].join("\n");
+}
+
+/** Whether the workstream is a record of the dataset (a DOMAINS workstream), so `go` reads orders and releases rather than an arc's sheet. */
+export const isRecordWorkstream = (records: string, workstream: string): boolean => all<any>(records, "workstream").some((one) => one.id === workstream);
+
+/**
+ * A fault, or null: the go may start. A release of the workstream is APPROVED and not shipped, and the plan has an order to run; one release is open at a time, so the
+ * approved one is the release the go runs.
+ */
+export function startFault(records: string, workstream: string): string | null {
+  const open = all<any>(records, "release").filter((one) => one.workstreamId === workstream && one.status !== "SHIPPED" && one.isActive !== false);
+  if (!open.length) return "no release is planned: `workstream release plan` first.";
+  const approved = open.find((one) => one.status === "APPROVED");
+  if (!approved) return `${open[0].id} is ${open[0].status}; the owner approves it (\`workstream release approve\`) before the go starts.`;
+  const plan = releasePlan(records, workstream);
+  if ("fault" in plan) return plan.fault;
+  return plan.waves.length ? null : "no order is waiting.";
+}
+
+/** The briefs a go writes: one `brief.md` for each open order that has none, with the model and limits given. Returns the ids written, or a fault. */
+export function writeBriefs(records: string, workstream: string, opts: { model: string; limits: string }, by: string): { written: string[] } | { fault: string } {
+  const plan = releasePlan(records, workstream);
+  if ("fault" in plan) return plan;
+  const written: string[] = [];
+  for (const order of plan.waves.flatMap((wave) => wave.orders).filter((one) => !one.brief)) {
+    const fault = briefFault(order, opts);
+    if (fault) return { fault: `${order.id}: ${fault}` };
+    writeWhole(`${orderDir(records, order.id)}/brief.md`, briefText(order, opts));
+    writeOrder(records, { ...order, brief: `${order.id}/brief.md` });
+    logEvent(records, order.id, by, new Date().toISOString(), "brief", { model: opts.model, by: "go write" });
+    written.push(order.id);
+  }
+  return { written };
+}
+
+/** Moves every order of the workstream that stands at `from` to `to` (hold: RUNNING to HELD; resume: HELD to RUNNING), each with its event line. Returns the ids moved. */
+export function moveOrders(records: string, workstream: string, from: "RUNNING" | "HELD", to: "RUNNING" | "HELD", by: string, reason: string | null): string[] {
+  const moved: string[] = [];
+  for (const id of ordersOf(records, workstream)) {
+    const order = readOrder(records, id);
+    if (order === null || order.status !== from) continue;
+    writeOrder(records, { ...order, status: to });
+    logEvent(records, id, by, new Date().toISOString(), to === "HELD" ? "hold" : "resume", { reason, by: "go" });
+    moved.push(id);
+  }
+  return moved;
 }

@@ -225,9 +225,13 @@ spn-devex workstream finding decide <workstream>/<arc> F<n> --carried E1,E2 | --
 
 spn-devex workstream finding show <workstream>/<arc> [--open] [--json] — print an arc's findings, with --open only those not answered
 
+spn-devex workstream go hold <workstream> --reason <why> — on a DOMAINS workstream (the owner): hold every running order mid-run, with the reason
+
+spn-devex workstream go resume <workstream> — on a DOMAINS workstream (the owner): run the held orders again
+
 spn-devex workstream go plan <workstream> — on a DOMAINS workstream: print the release plan from its orders in dependency order (Product, Apps, Infra, Surface, Analytics), writing nothing
 
-spn-devex workstream go write <workstream>/<arc> --scope <arc>,… [--after-close] — after the go: derive the plan from the scope's sheets and the telemetry, and write every part's brief; run again it keeps landed and running parts; an arc is N<nnn>, ideate or follow-ups, and --scope takes a mixed list; --after-close makes the lead carry an after-close batch itself, as one part
+spn-devex workstream go write <workstream>/<arc> --scope <arc>,… [--after-close] — after the go (a DOMAINS workstream: `<workstream> [--model --limits]` writes each waiting order its brief): derive the plan from the scope's sheets and the telemetry, and write every part's brief; run again it keeps landed and running parts; an arc is N<nnn>, ideate or follow-ups, and --scope takes a mixed list; --after-close makes the lead carry an after-close batch itself, as one part
 
 spn-devex workstream go propose <workstream> — before the go: print each proposed scope, the decided arcs that share a repository grouped in chain order, with the full runs and releases the grouping saves
 
@@ -235,7 +239,7 @@ spn-devex workstream go show <workstream>/<arc> [--part <id>] [--json] — print
 
 spn-devex workstream go check <workstream>/<arc> — read the plan against the sheets: an entry no part holds, or a part whose entries changed since the plan was written, which it marks held; exits 1 on any
 
-spn-devex workstream go start <workstream>/<arc> <part> — mark a baseline, a full run or a release as running; only a baseline or a full run lets the test-run check open the whole suite
+spn-devex workstream go start <workstream>/<arc> <part> — on a DOMAINS workstream: `<workstream>` starts the approved release and prints the first wave; otherwise mark a baseline, a full run or a release as running; only a baseline or a full run lets the test-run check open the whole suite
 
 spn-devex workstream go drop <workstream>/<arc> <part> --words "…" — mark a part that has not landed and is not running `dropped`, with the developer's words as they typed them: a run, a release or a proof they decided will not happen; the close reads it as accounted for, and a part that waits on it is dropped by its own command
 

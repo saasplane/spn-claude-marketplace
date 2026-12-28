@@ -28,8 +28,9 @@ import { arcDataDir, arcIdsOf, logEvent, logFileOf, notesDirOf, readArc, readJso
 import { DONE_STATES, GO_PART_SETTLED, renameDataToWork, type ArcData, type GoPart, type GoPlan, type SheetEntry } from "../../lib/workstream-schema.ts";
 import { arcNamed, listOf, workstreamNamed } from "./_shared.ts";
 import { layoutFindings, readLayout, readLayoutOf } from "./layout.ts";
-import { all, writer } from "../../lib/workstream-records.ts";
-import { planLines, releasePlan } from "../../lib/record-lifecycle.ts";
+import { all, ownerFault, save as saveRecord, writer } from "../../lib/workstream-records.ts";
+import { isRecordWorkstream, moveOrders, planLines, releasePlan, startFault, writeBriefs } from "../../lib/record-lifecycle.ts";
+import { recordsOf } from "../../lib/order-records.ts";
 import { sizedStop } from "../../checks/child-size.ts";
 import { panelOnRecord, panelsVisible } from "../../checks/split-plan.ts";
 import { patchOwed, renameFirstRead, sheetFindings, stepIsWhole } from "./sheet.ts";
@@ -317,8 +318,59 @@ function patchApplies(ws: string, arc: string, entry: SheetEntry, root: string):
   try { gitIn(dir, ["apply", "--3way", "--check", patchFileOf(ws, arc, entry)]); return true; } catch { return false; }
 }
 
+/** The records folder where the first word names a DOMAINS workstream (no `/<arc>`), else null: the arc-shaped go runs. */
+function recordsFor(ref: string | undefined): string | null {
+  if (!ref || ref.includes("/")) return null;
+  const records = recordsOf(workspaceOf() ?? process.cwd());
+  return records !== null && isRecordWorkstream(records, ref) ? records : null;
+}
+
+/** `go write <workstream> [--model <m> --limits <text>]` on a DOMAINS workstream: the plan is checked as `go plan` checks it, and each waiting order that has no brief gets one. */
+function writeRecords(workstream: string, args: string[]): number {
+  const words = readWords(args, { model: VALUE, limits: VALUE });
+  const layout = readLayoutOf(workstream);
+  const waits = layout ? layoutFindings(layout) : [];
+  if (waits.length) { console.log(`Refused: the go waits on ${waits.length} section${waits.length === 1 ? "" : "s"} of the layout: ${waits.join(" · ")}. Nothing was written.`); return 1; }
+  const { records, login } = writer();
+  const made = writeBriefs(records, workstream, { model: words.value("model") ?? "", limits: words.value("limits") ?? "" }, login);
+  if ("fault" in made) { console.log(`Refused: ${made.fault} Nothing was written.`); return 1; }
+  console.log(made.written.length ? `ok · briefs written for ${made.written.join(", ")}` : "nothing to write: every waiting order has its brief");
+  return 0;
+}
+
+/** `go start <workstream>` on a DOMAINS workstream: refused unless the release is APPROVED; prints the first wave to claim, and logs the start on the release. */
+function startRecords(workstream: string): number {
+  const { records, login } = writer();
+  const fault = startFault(records, workstream);
+  if (fault) { console.log(`Refused: ${fault} Nothing was changed.`); return 1; }
+  const plan = releasePlan(records, workstream);
+  if ("fault" in plan) { console.log(`Refused: ${plan.fault}`); return 1; }
+  const release = all<any>(records, "release").find((one) => one.workstreamId === workstream && one.status === "APPROVED" && one.isActive !== false);
+  saveRecord(records, "release", release, login, "start", { workstream });
+  console.log(`ok · ${release.id} starts: claim each order of the first wave with \`workstream order claim\``);
+  for (const line of planLines(plan.waves.slice(0, 1))) console.log(line);
+  return 0;
+}
+
+/** `go hold|resume <workstream>` on a DOMAINS workstream: the owner moves every running order to HELD, or every held order back to RUNNING, in one write. */
+const moveRecords = (to: "HELD" | "RUNNING") => (args: string[]): number => {
+  const words = readWords(args, { reason: VALUE });
+  const [workstream] = words.paths;
+  if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
+  if (to === "HELD" && !words.value("reason")) throw new UsageFault("needs a `--reason`.");
+  const { records, login } = writer();
+  if (!isRecordWorkstream(records, workstream)) throw new UsageFault(`${workstream} is no DOMAINS workstream; an arc's parts are held with \`go wait\`.`);
+  const fault = ownerFault(records, workstream, login, to === "HELD" ? "a hold" : "a resume");
+  if (fault) throw new UsageFault(fault);
+  const moved = moveOrders(records, workstream, to === "HELD" ? "RUNNING" : "HELD", to, login, words.value("reason"));
+  console.log(moved.length ? `ok · ${moved.join(", ")} ${to === "HELD" ? "held" : "running again"}` : `nothing to ${to === "HELD" ? "hold" : "resume"}`);
+  return 0;
+};
+
 function write(args: string[]): number {
-  const words = readWords(args, { scope: VALUE, "after-close": FLAG });
+  const words = readWords(args, { scope: VALUE, "after-close": FLAG, model: VALUE, limits: VALUE });
+  const records = recordsFor(words.paths[0]);
+  if (records !== null) return writeRecords(words.paths[0], args);
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one arc.");
   const { ws, arc: lead } = arcNamed(ref);
@@ -546,6 +598,7 @@ function startApply(ws: string, arc: string, plan: GoPlan, part: GoPart, refuse:
 
 function start(args: string[]): number {
   const words = readWords(args);
+  if (recordsFor(words.paths[0]) !== null) return startRecords(words.paths[0]);
   const [ref, id, ...more] = words.paths;
   if (!id || more.length) throw new UsageFault("takes an arc and one part: `go start <workstream>/<arc> <part>`.");
   const { ws, arc } = arcNamed(ref);
@@ -639,12 +692,14 @@ function planRecords(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
+  hold: { describe: "on a DOMAINS workstream (the owner): hold every running order mid-run, with the reason", usage: "<workstream> --reason <why>", run: moveRecords("HELD") },
+  resume: { describe: "on a DOMAINS workstream (the owner): run the held orders again", usage: "<workstream>", run: moveRecords("RUNNING") },
   plan: { describe: "on a DOMAINS workstream: print the release plan from its orders in dependency order (Product, Apps, Infra, Surface, Analytics), writing nothing", usage: "<workstream>", run: planRecords },
-  write: { describe: "after the go: derive the plan from the scope's sheets and the telemetry, and write every part's brief; run again it keeps landed and running parts; an arc is N<nnn>, ideate or follow-ups, and --scope takes a mixed list; --after-close makes the lead carry an after-close batch itself, as one part", usage: "<workstream>/<arc> --scope <arc>,… [--after-close]", run: write },
+  write: { describe: "after the go (a DOMAINS workstream: `<workstream> [--model --limits]` writes each waiting order its brief): derive the plan from the scope's sheets and the telemetry, and write every part's brief; run again it keeps landed and running parts; an arc is N<nnn>, ideate or follow-ups, and --scope takes a mixed list; --after-close makes the lead carry an after-close batch itself, as one part", usage: "<workstream>/<arc> --scope <arc>,… [--after-close]", run: write },
   propose: { describe: "before the go: print each proposed scope, the decided arcs that share a repository grouped in chain order, with the full runs and releases the grouping saves", usage: "<workstream>", run: propose },
   show: { describe: "print the parts: their files, their tests, their measured time and what each waits on", usage: "<workstream>/<arc> [--part <id>] [--json]", run: show },
   check: { describe: "read the plan against the sheets: an entry no part holds, or a part whose entries changed since the plan was written, which it marks held; exits 1 on any", usage: "<workstream>/<arc>", run: checkGo },
-  start: { describe: "mark a baseline, a full run or a release as running; only a baseline or a full run lets the test-run check open the whole suite", usage: "<workstream>/<arc> <part>", run: start },
+  start: { describe: "on a DOMAINS workstream: `<workstream>` starts the approved release and prints the first wave; otherwise mark a baseline, a full run or a release as running; only a baseline or a full run lets the test-run check open the whole suite", usage: "<workstream>/<arc> <part>", run: start },
   drop: { describe: "mark a part that has not landed and is not running `dropped`, with the developer's words as they typed them: a run, a release or a proof they decided will not happen; the close reads it as accounted for, and a part that waits on it is dropped by its own command", usage: "<workstream>/<arc> <part> --words \"…\"", run: drop },
   wait: { describe: "mark a part waiting on something outside the plan (a release, a sign-in, another window's hold), with the reason in plain words; `--clear` takes the wait off, and the part reads ready when what it waits on in the plan has landed", usage: "<workstream>/<arc> <part> (--on \"…\" | --clear)", run: wait },
 };
