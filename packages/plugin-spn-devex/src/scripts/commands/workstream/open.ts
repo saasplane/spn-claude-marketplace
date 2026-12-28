@@ -129,6 +129,20 @@ function pageFrom(text: string, block: Block, number: string, workspace: string,
   return `${filled}${body}\n${tail}`;
 }
 
+/** The lines a devex repository carries so two clones' appended lists merge by union: the dataset's file lists and every record's event log (F4.20). */
+export const UNION_LINES = ["data/**/files.jsonl merge=union", "data/datasets/saasplane-workstreams/records/**/events.jsonl merge=union", "data/datasets/saasplane-workstreams/records/**/findings.jsonl merge=union"];
+
+/** Writes the missing union lines into the `.gitattributes` beside the dataset's `data/` folder, keeping every other line; returns the lines it added. */
+export function ensureUnion(records: string): string[] {
+  const repo = dirname(dirname(dirname(dirname(records))));
+  const file = join(repo, ".gitattributes");
+  const held = existsSync(file) ? readFileSync(file, "utf8") : "";
+  const have = new Set(held.split("\n").map((line) => line.trim()));
+  const add = UNION_LINES.filter((line) => !have.has(line));
+  if (add.length) writeWhole(file, `${held}${held === "" || held.endsWith("\n") ? "" : "\n"}${add.join("\n")}\n`);
+  return add;
+}
+
 /** The same KPI flags, as the arguments `value set` takes. */
 function valueArgs(words: ReturnType<typeof readWords>, id: string, why: string): string[] {
   const out = [id, "--why", why];
@@ -157,6 +171,7 @@ function openRecord(root: string, block: Block, words: ReturnType<typeof readWor
     approach: null, subtitle: null, lead: block.whyNow, readers: [], keywords: [],
   };
   const file = join(records, "workstreams-workstream", `${id}.json`);
+  ensureUnion(records);
   writeWhole(file, `${JSON.stringify(record, null, 2)}\n`);
   const code = valueActions.set.run(valueArgs(words, id, block.whyNow));
   if (code !== 0) { rmSync(file, { force: true }); rmSync(join(records, "workstreams-value", `${id}.json`), { force: true }); return code; }

@@ -34,6 +34,9 @@ const one = existsSync(rec("52-layout-model")) ? JSON.parse(readFileSync(rec("52
 ok("[MKT.SCRIPTS.768] green: the next number, the owner, the shape, the domains and Done when", r.code === 0 && one.number === 52 && one.owner === "ana" && one.shape === "DOMAINS" && one.status === "OPEN" && one.doneWhen === "the page reads" && one.domains.join() === "PRODUCT,SURFACE", r.out);
 ok("[MKT.SCRIPTS.768] green: its value records are written", existsSync(join(records, "workstreams-value", "52-layout-model.json")) && existsSync(join(records, "workstreams-value-kpi", "52-layout-model-01.json")), r.out);
 
+const attributes = readFileSync(join(root, "devex", ".gitattributes"), "utf8");
+ok("[MKT.SCRIPTS.768] green: the devex repository merges event logs by union, each line once", /records\/\*\*\/events\.jsonl merge=union/.test(attributes) && attributes.split("events.jsonl merge=union").length === 2, attributes);
+
 console.log("\n=== layout is kept beside the record");
 const dir = join(records, "workstreams-workstream", "52-layout-model");
 r = cli(root, ["workstream", "layout", "write", "52-layout-model", "--known", "1.1=customers outside the company"], env);
