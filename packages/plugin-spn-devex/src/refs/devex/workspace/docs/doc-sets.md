@@ -235,7 +235,7 @@ A repository's reports are the workspace's Insights pages, so `reports` is no si
 | Path | Holds | Read by |
 | --- | --- | --- |
 | `data/sites/<code>/` | a site, as a dataset of the site contract: `SITE_SETTINGS` (the site's type, its product, its slots, the guard `privateOnly`, its look), `SITE_PAGE`, `SITE_MENU`, `SITE_PART` and, for Surface, `SITE_LOGIN`; no company, no address | the viewer, by the site's env line, and `data site refresh` for a derived site's records |
-| `records/<record-type>/<id>/body.md` of a site or an items dataset | a page's or an item's text, Markdown with no head | gen |
+| `records/<record-type>/<id>/body.md` of a site or an items dataset | a page's or an item's text, Markdown with no head | the viewer, and `data site refresh` |
 | `data/datasets/<code>/` | one dataset: `dataset.json`, `definitions.json`, `records/` with a layout for each record type and the texts its fields reference, `assets/` and `assets.json`; a site's items and a language's sample records are examples | a site that links it as `dataset:{code}/{record-type}/{id}`, the code leading with its level's codes |
 | `docs/specs/surface/languages/<name>/spdl.json` | a design language, the spec alone | a Surface site that names it, the showcase |
 | the workspace's `data/datasets/<org>/` and `data/datasets/<org>-workspace/` | the organization's records, the first public (the legal entity, the policies, the contact, the locale and each product's brand) and the second private (the organization model) | every site in every repository |

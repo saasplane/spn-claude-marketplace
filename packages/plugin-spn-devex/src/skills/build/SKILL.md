@@ -263,7 +263,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **An organization keeps one workspace repository, and each of its products is a construct in the workspace's one Products domain, never a domain and never an area** (`RULE.DEVEX.WORKSPACE.602` · MUST · skill:spn-devex/build)
 - **A repository's docs site is drawn from its `docs/` by one map, and nobody writes it by hand** (`RULE.DEVEX.WORKSPACE.603` · MUST · skill:spn-devex/build)
 - **A domain's Behaviors page groups its promises by topic and then by person, and each person's promises are one table** (`RULE.DEVEX.WORKSPACE.604` · MUST · skill:spn-devex/build)
-- **Each repository kind builds the sites below and no others** (`RULE.DEVEX.WORKSPACE.605` · MUST · skill:spn-devex/build)
+- **Each repository kind holds the sites below and no others** (`RULE.DEVEX.WORKSPACE.605` · MUST · skill:spn-devex/build)
 - **`releases/` holds two folders, `versions/` and `moves/`, and nothing in either is numbered** (`RULE.DEVEX.WORKSPACE.606` · MUST · skill:spn-devex/build)
 - **A workstream's page, its approach and its arc pages, has the same reader as a repository's `docs/`, and it follows the same four rules whole** (`RULE.DEVEX.WORKSPACE.607` · MUST · skill:spn-devex/build)
 - **A figure is its `dg` block, and the drawing is an asset a site places** (`RULE.DEVEX.WORKSPACE.625` · MUST · skill:spn-devex/build)

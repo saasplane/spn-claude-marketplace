@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "1baf27a0"
+    "commit": "d72c0039"
   },
   "rules": [
     {
@@ -16893,7 +16893,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "Each repository kind builds the sites below and no others",
+      "sentence": "Each repository kind holds the sites below and no others",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The sites by kind",
       "decision": null,

@@ -49,7 +49,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/site-refresh-deploy.md",
         "section": null,
-        "seen": "b87caa21"
+        "seen": "6b632af2"
       }
     ]
   }
@@ -68,7 +68,7 @@ A derived site's source changed, the docs folder or the design language its sett
 
 ## Steps
 
-1. Run `spnutils data site refresh [code]`. It writes nothing where no source changed, and a one-page edit re-reads that page alone.
+1. Run `spnutils data site refresh [code]`. It writes nothing where no source changed. A one-page edit still rebuilds every page; it asks git about that page alone, every other page's commit time being kept from the last run, so refresh after you commit and the dates are the ones a full refresh writes.
 2. Run `spnutils data check` and read every finding; it refuses a derived site whose sources changed since its refresh.
 3. Commit `data/sites/<code>/` with the source change.
 4. Run `spnutils infra artifacts deploy [spc] [env] --level <level> --code <code>` when the change is approved; a deploy outside the laptop is an outside change and waits for approval.
