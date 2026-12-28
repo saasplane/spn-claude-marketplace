@@ -91,6 +91,7 @@ import { applies as publishLockstepApplies, checkPublishLockstep } from "../chec
 import { applies as processListApplies, checkProcessList } from "../checks/process-list.ts";
 import { applies as worktreeAddApplies, checkWorktreeAdd } from "../checks/worktree-add.ts";
 import { applies as estateCardFirstApplies, checkEstateCardFirst } from "../checks/estate-card-first.ts";
+import { applies as recordWriteApplies, checkRecordWrite } from "../checks/record-write.ts";
 import { applies as seatPrintApplies, checkSeatPrint } from "../checks/seat-print.ts";
 
 type Check = {
@@ -180,6 +181,9 @@ const CHECKS: Check[] = [
     applies: (path, command) => keptPathsApplies(path, command) },
   { name: { group: "estate-card-first", action: "estate-card-first" }, run: checkEstateCardFirst, needs: ["file_path"],
     applies: (path) => estateCardFirstApplies(path) },
+  // A dataset record's JSON has one writer, the commands: a hand edit is refused and the refusal names `spnutils data record …`.
+  { name: { group: "record-write", action: "record-write" }, run: checkRecordWrite, needs: ["file_path"],
+    applies: (path) => recordWriteApplies(path) },
   { name: { group: "memory-lesson", action: "memory-lesson" }, run: checkMemoryLesson, needs: ["file_path"],
     applies: (path, command) => memoryLessonApplies(path, command) },
   // The writes a page or a plugin file is judged for, each by a test of the path first. The two that read
