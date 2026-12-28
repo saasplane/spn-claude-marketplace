@@ -30,14 +30,14 @@ const round = (value: number, places = 2): number => Math.round(value * 10 ** pl
 
 /**
  * The work readings of the dataset's usage log for the logins other than `except` (the signed-in person, whose days the machine's ledger reads with their workstream), one per
- * person, day and stage. A usage line of Support 30.0.0 names no workstream, so these readings name none either (`workstream` null) until 30.0.1 holds the field. A stage outside
- * the contract's set is null. Only a finished day (before `today`) is a reading.
+ * person, day, workstream and stage. A usage line of Support 30.0.1 names its workstream; one written before it names none, and its reading names none either (`workstream` null).
+ * A stage outside the contract's set is null. Only a finished day (before `today`) is a reading.
  */
 export function datasetWorkReadings(records: string, today: string, except: string | null): WorkReading[] {
   const sums = new Map<string, WorkReading>();
   for (const one of allUsage(records)) {
     if (one.day >= today || one.login === except) continue;
-    const entry = { on: one.day, person: one.login, workstream: null, arc: null, stage: READING_STAGES.includes(one.stage) ? one.stage : null };
+    const entry = { on: one.day, person: one.login, workstream: one.workstream ?? null, arc: null, stage: READING_STAGES.includes(one.stage) ? one.stage : null };
     const key = readingId(entry);
     const held = sums.get(key);
     if (held) {

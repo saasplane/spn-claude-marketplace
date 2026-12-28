@@ -40,11 +40,14 @@ export type Order = {
   review?: { lens: string; by: string; at: string; result: string } | null; mergeCommit?: string | null;
 };
 /**
- * One line of the usage log: exactly the contract's `SPDSTWorkstreamsUsage` of Support 30.0.0 (day, login, stage, agentHours, tokensIn, tokensOut, cost, helperRuns) and no
- * more, because a reader of 30.0.0 refuses a field the contract lacks. The workstream and the order a day belongs to, and the turns whose model has no price, stay in the
- * machine's telemetry until Support 30.0.1 holds fields for them; `cost` is the priced turns' sum and never a null.
+ * One line of the usage log: the contract's `SPDSTWorkstreamsUsage` of Support 30.0.1 — the day, login and stage, the hours, tokens, cost and helper runs, and the three fields 30.0.1
+ * added: the `workstream` number and the `order` the work belongs to (null where it belongs to none), and the `unpricedTurns`, the turns whose model has no price. `cost` is the
+ * priced turns' sum and never a null. A line written before 30.0.1 holds none of the three; a reader takes a missing one as null (and `unpricedTurns` as 0).
  */
-export type UsageLine = { day: string; login: string; stage: string; agentHours: number; tokensIn: number; tokensOut: number; cost: number; helperRuns: number };
+export type UsageLine = {
+  day: string; login: string; stage: string; agentHours: number; tokensIn: number; tokensOut: number; cost: number; helperRuns: number;
+  workstream?: number | null; order?: string | null; unpricedTurns?: number | null;
+};
 
 const present = (value: unknown): value is string => typeof value === "string" && value.trim() !== "";
 const SHA = /^[0-9a-f]{7,40}$/;
@@ -293,22 +296,31 @@ export function usageLines(lines: readonly Line[], login: string, fallback: stri
   for (const one of lines) {
     if (!one.at) continue;
     const day = dayOf(one.at), stage = usageStage(one, fallback);
-    const key = `${day}|${stage}`;
-    const held = groups.get(key) ?? { day, login, stage, agentHours: 0, tokensIn: 0, tokensOut: 0, cost: 0, helperRuns: 0, agents: new Set<string>() };
+    const workstream = workstreamOf(one), order = orderOf(one);
+    const key = `${day}|${stage}|${workstream ?? ""}|${order ?? ""}`;
+    const held = groups.get(key) ?? { day, login, stage, agentHours: 0, tokensIn: 0, tokensOut: 0, cost: 0, helperRuns: 0, workstream, order, unpricedTurns: 0, agents: new Set<string>() };
     held.agentHours += one.ms / 3_600_000;
     held.tokensIn += one.input + one.cacheWrite;
     held.tokensOut += one.output;
     const money = priceOf(one.model, one);
-    if (money !== null) held.cost += money;
+    if (money !== null) held.cost += money; else held.unpricedTurns = (held.unpricedTurns ?? 0) + 1;
     if (one.agent) held.agents.add(one.agent);
     groups.set(key, held);
   }
   return [...groups.values()].map(({ agents, ...line }) => ({ ...line, agentHours: round(line.agentHours), cost: round(line.cost, 4), helperRuns: agents.size }))
-    .sort((a, b) => a.day.localeCompare(b.day) || a.stage.localeCompare(b.stage));
+    .sort((a, b) => a.day.localeCompare(b.day) || a.stage.localeCompare(b.stage) || (a.workstream ?? 0) - (b.workstream ?? 0) || (a.order ?? "").localeCompare(b.order ?? ""));
 }
 
+/** The workstream number a telemetry line belongs to (the ledger keys it by number), or null for work outside a workstream. */
+const workstreamOf = (line: Pick<Line, "workstream">): number | null => (line.workstream !== null && /^\d+$/.test(line.workstream) ? Number(line.workstream) : null);
+/** The order a telemetry line belongs to: its part where that is an order id (`<change>-O<n>`), else null. */
+const orderOf = (line: Pick<Line, "part">): string | null => (line.part !== null && /-O\d+$/.test(line.part) ? line.part : null);
+
 export const usageFile = (records: string, login: string): string => join(records, USAGE_FOLDER, `${login}.jsonl`);
-const usageKey = (one: Pick<UsageLine, "day" | "login" | "stage">): string => `${one.day}|${one.login}|${one.stage}`;
+const usageKey = (one: Pick<UsageLine, "day" | "login" | "stage" | "workstream" | "order">): string => `${one.day}|${one.login}|${one.stage}|${one.workstream ?? ""}|${one.order ?? ""}`;
+/** A person's day and stage, whatever the workstream and the order: where a line written before 30.0.1 holds the whole of it. */
+const dayStageKey = (one: Pick<UsageLine, "day" | "login" | "stage">): string => `${one.day}|${one.login}|${one.stage}`;
+const unpriced = (one: Pick<UsageLine, "unpricedTurns">): number => one.unpricedTurns ?? 0;
 
 export function readUsage(file: string): UsageLine[] {
   if (!existsSync(file)) return [];
@@ -335,18 +347,30 @@ export function allUsage(records: string): UsageLine[] {
 export function appendUsage(records: string, login: string, lines: readonly UsageLine[], before: string): UsageLine[] {
   const file = usageFile(records, login);
   const sums = new Map<string, UsageLine>();
+  const legacy = new Set<string>();
+  const sum = (held: UsageLine | undefined, one: UsageLine): UsageLine => held ? { ...held, agentHours: held.agentHours + one.agentHours, tokensIn: held.tokensIn + one.tokensIn, tokensOut: held.tokensOut + one.tokensOut,
+    cost: held.cost + one.cost, helperRuns: held.helperRuns + one.helperRuns, unpricedTurns: unpriced(held) + unpriced(one) } : { ...one };
   for (const one of readUsage(file)) {
-    const held = sums.get(usageKey(one));
-    sums.set(usageKey(one), held ? { ...held, agentHours: held.agentHours + one.agentHours, tokensIn: held.tokensIn + one.tokensIn, tokensOut: held.tokensOut + one.tokensOut, cost: held.cost + one.cost,
-      helperRuns: held.helperRuns + one.helperRuns } : { ...one });
+    // A line with no workstream and no order is the whole of its day and stage where it was written before 30.0.1; the day is then held under the day and stage alone.
+    const whole = one.workstream == null && one.order == null;
+    if (whole) legacy.add(dayStageKey(one));
+    const key = whole ? dayStageKey(one) : usageKey(one);
+    sums.set(key, sum(sums.get(key), one));
+  }
+  // A day and stage that holds a whole line is differenced as one line (the groups of it summed), so a day written before 30.0.1 is never counted twice under its workstream and order.
+  const incoming = new Map<string, UsageLine>();
+  for (const one of lines) {
+    const whole = legacy.has(dayStageKey(one));
+    const key = whole ? dayStageKey(one) : usageKey(one);
+    incoming.set(key, sum(incoming.get(key), whole ? { ...one, workstream: null, order: null } : one));
   }
   const fresh: UsageLine[] = [];
-  for (const one of lines) {
+  for (const [key, one] of incoming) {
     if (one.day >= before) continue;
-    const held = sums.get(usageKey(one));
+    const held = sums.get(key);
     if (!held) { fresh.push(one); continue; }
     const more = { ...one, agentHours: round(one.agentHours - held.agentHours), tokensIn: one.tokensIn - held.tokensIn, tokensOut: one.tokensOut - held.tokensOut, cost: round(one.cost - held.cost, 4),
-      helperRuns: Math.max(0, one.helperRuns - held.helperRuns) };
+      helperRuns: Math.max(0, one.helperRuns - held.helperRuns), unpricedTurns: Math.max(0, unpriced(one) - unpriced(held)) };
     if (more.agentHours > 0 || more.tokensIn > 0 || more.tokensOut > 0) fresh.push(more);
   }
   if (fresh.length === 0) return [];

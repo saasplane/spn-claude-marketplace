@@ -53,8 +53,25 @@ const dayOf = (at) => at.slice(0, 10);
 const rolled = usageLines([line("2026-12-27T01:00:00Z", "build", null), line("2026-12-27T02:00:00Z", "build", "h1"), line("2026-12-28T02:00:00Z", null, null)], "ana", "IDEATE", dayOf);
 ok("[MKT.SCRIPTS.758] green: lines roll up by day and stage with hours, tokens and helper runs", rolled.length === 2 && rolled[0].agentHours === 1 && rolled[0].tokensIn === 30 && rolled[0].tokensOut === 14 && rolled[0].helperRuns === 1
   && rolled[1].stage === "IDEATE", JSON.stringify(rolled));
-ok("[MKT.SCRIPTS.758] green: a line holds the contract's fields of Support 30.0.0 and no other, and an unpriced model's cost is a number, never null",
-  rolled.every((one) => Object.keys(one).sort().join() === "agentHours,cost,day,helperRuns,login,stage,tokensIn,tokensOut") && rolled[0].cost === 0, JSON.stringify(rolled[0]));
+ok("[MKT.SCRIPTS.758] green: a line holds the contract's fields of Support 30.0.1 and no other, and an unpriced model's cost is a number, never null",
+  rolled.every((one) => Object.keys(one).sort().join() === "agentHours,cost,day,helperRuns,login,order,stage,tokensIn,tokensOut,unpricedTurns,workstream") && rolled[0].cost === 0, JSON.stringify(rolled[0]));
+const owned = (at, ws, part, model) => ({ ...line(at, "build", null, model), workstream: ws, part });
+const split = usageLines([owned("2026-12-27T01:00:00Z", "42", "42-x-O1", null), owned("2026-12-27T02:00:00Z", "42", "42-x-O1", null), owned("2026-12-27T03:00:00Z", "42", null, null), owned("2026-12-27T04:00:00Z", "7", null, null)], "ana", "IDEATE", dayOf);
+ok("[MKT.SCRIPTS.758] green: a day is a line for each workstream and order, with the unpriced turns counted",
+  split.length === 3 && split.some((one) => one.workstream === 42 && one.order === "42-x-O1" && one.unpricedTurns === 2 && one.cost === 0) && split.some((one) => one.workstream === 42 && one.order === null) && split.some((one) => one.workstream === 7), JSON.stringify(split));
+const splitRoot = workspace("order-usage-split");
+const splitRecords = join(splitRoot, "data", "records");
+mkdirSync(splitRecords, { recursive: true });
+writeFileSync(join(splitRoot, "data", "definitions.json"), "[]");
+appendUsage(splitRecords, "ana", split, "2026-12-28");
+ok("[MKT.SCRIPTS.758] green: a second append of the same split adds nothing", appendUsage(splitRecords, "ana", split, "2026-12-28").length === 0 && readUsage(usageFile(splitRecords, "ana")).length === 3);
+const olderRoot = workspace("order-usage-older");
+const olderRecords = join(olderRoot, "data", "records");
+mkdirSync(join(olderRecords, "workstreams-usage"), { recursive: true });
+writeFileSync(join(olderRoot, "data", "definitions.json"), "[]");
+const whole = { day: "2026-12-27", login: "ana", stage: "BUILD", agentHours: 2, tokensIn: 60, tokensOut: 28, cost: 0, helperRuns: 0 };
+writeFileSync(usageFile(olderRecords, "ana"), `${JSON.stringify(whole)}\n`);
+ok("[MKT.SCRIPTS.758] green: a day written before 30.0.1 is not counted again under its workstream", appendUsage(olderRecords, "ana", usageLines([owned("2026-12-27T01:00:00Z", "42", "42-x-O1", null), owned("2026-12-27T02:00:00Z", "42", "42-x-O1", null), owned("2026-12-27T03:00:00Z", "42", "42-x-O1", null), owned("2026-12-27T04:00:00Z", "42", "42-x-O1", null)], "ana", "IDEATE", dayOf), "2026-12-28").length === 0);
 const datasetRoot = workspace("order-usage");
 const records0 = join(datasetRoot, "data", "records");
 mkdirSync(records0, { recursive: true });

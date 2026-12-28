@@ -115,9 +115,13 @@ export function deciderFault(decision: { decider: string | null; status: string;
   return null;
 }
 
-/** The next question number of a workstream, `Q<n>` counted over its QUESTION decisions. */
-export function nextQuestion(decisions: readonly { workstreamId: string; kind: string }[], workstream: string): number {
-  return decisions.filter((one) => one.workstreamId === workstream && one.kind === "QUESTION").length + 1;
+/**
+ * The next question number of a workstream, `Q<n>`: one past the highest number a QUESTION decision holds (Support 30.0.1 stores it in `number`), and never below the count of its
+ * QUESTION decisions, which is where a question written before the field existed counts.
+ */
+export function nextQuestion(decisions: readonly { workstreamId: string; kind: string; number?: number | null }[], workstream: string): number {
+  const asked = decisions.filter((one) => one.workstreamId === workstream && one.kind === "QUESTION");
+  return Math.max(asked.length, ...asked.map((one) => one.number ?? 0)) + 1;
 }
 
 /** `decision batch` lines: `quote | decided | …` — the developer's quoted words, then what was decided. Blank and `#` lines are skipped. */
@@ -166,7 +170,7 @@ export const oneOf = (value: string | null, set: readonly string[], what: string
 export const listFrom = (value: string | null): string[] => (value ?? "").split(",").map((one) => one.trim()).filter(Boolean);
 
 /** The Support release this plugin pins (the root `package.json`'s `@saasplane/support-ts`); the lead repins it after a Support release. A test holds the two equal. */
-export const SUPPORT_PIN = "30.0.1-dev.1";
+export const SUPPORT_PIN = "30.0.1";
 
 /** Whether the pinned Support is at least `major.minor.patch`; a pre-release of a version holds that version's fields (the dev build of 30.0.1 is at 30.0.1) and counts as below the next one. */
 export function supportAtLeast(major: number, minor: number, patch: number, pin: string = SUPPORT_PIN): boolean {

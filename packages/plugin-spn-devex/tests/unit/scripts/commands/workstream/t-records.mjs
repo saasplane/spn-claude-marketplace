@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
-import { partMoveFault, deciderFault, parseBatch, nextId, appendLog, supportAtLeast, SUPPORT_PIN } from "../../../../../src/scripts/lib/workstream-records.ts";
+import { partMoveFault, deciderFault, parseBatch, nextId, appendLog, supportAtLeast, nextQuestion, SUPPORT_PIN } from "../../../../../src/scripts/lib/workstream-records.ts";
 
 let failed = 0;
 const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
@@ -98,6 +98,7 @@ console.log("\n=== the commands write the dataset");
   ok("[MKT.SCRIPTS.779] green: correction add writes a line of the workstream's corrections part now that the plugin pins Support 30.0.1", corr.code === 0 && existsSync(join(records, "workstreams-correction", "51-x.jsonl")), corr.out);
   ok("[MKT.SCRIPTS.779] green: a pre-release holds its own version's fields, and is below the next", supportAtLeast(30, 0, 1) && !supportAtLeast(30, 0, 1, "30.0.0") && !supportAtLeast(30, 0, 1, "30.0.0-dev.2") && supportAtLeast(30, 0, 1, "30.0.1-dev.1") && supportAtLeast(30, 0, 1, "30.0.1") && supportAtLeast(30, 0, 1, "30.1.0"));
   ok("[MKT.SCRIPTS.779] green: the plugin's pin is the root package.json's", JSON.parse(readFileSync(new URL("../../../../../../../package.json", import.meta.url), "utf8")).dependencies?.["@saasplane/support-ts"] === SUPPORT_PIN || JSON.parse(readFileSync(new URL("../../../../../../../package.json", import.meta.url), "utf8")).devDependencies?.["@saasplane/support-ts"] === SUPPORT_PIN);
+  ok("[MKT.SCRIPTS.779] green: the next question is one past the highest `number` held, and past the count where older ones hold none", nextQuestion([{ workstreamId: "w", kind: "QUESTION", number: 4 }, { workstreamId: "w", kind: "QUESTION", number: null }, { workstreamId: "v", kind: "QUESTION", number: 9 }, { workstreamId: "w", kind: "DIRECTION" }], "w") === 5 && nextQuestion([{ workstreamId: "w", kind: "QUESTION" }, { workstreamId: "w", kind: "QUESTION" }], "w") === 3 && nextQuestion([], "w") === 1);
   const line = appendLog(records, "correction", "51-x", "ana", "2026-12-28", { v: 1, workstreamId: "51-x", said: "x", answeredBy: "book", ref: "a.md:1", work: "doc-page", at: "2026-12-28T00:00:00Z" });
   ok("[MKT.SCRIPTS.779] green: a correction line lands in the workstream's part of the corrections log with its id, and is listed", /^K20261228-ana-[12]$/.test(line) && readFileSync(join(records, "workstreams-correction", "51-x.jsonl"), "utf8").includes(`"id":"${line}"`) && readFileSync(join(records, "workstreams-correction", "files.jsonl"), "utf8").includes("51-x.jsonl"));
 }
