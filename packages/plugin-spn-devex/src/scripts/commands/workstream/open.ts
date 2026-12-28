@@ -1,16 +1,19 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The commands · § The formats
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream open --file <block.json> --note "<the developer's words>" (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>") [--backlog "<the blocker>"]
+//   spn-devex workstream open --file <block.json> --note "<the developer's words>" [--done-when "<how we know>"] [--domains PRODUCT,APPS,…] [--shape ARCS] (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>") [--backlog "<the blocker>"]
 //
 // A workstream says which KPIs it expects to move, from the workspace's catalogue, or why it moves none (never both): `value.json` is written when the arcs are.
+//
+// Where the workstreams dataset stands beside the workspace, a workstream opens as a DOMAINS record (`workstreams-workstream/<number>-<subject>.json`), with its value
+// written by `value set` in the same command and no arc; `--shape ARCS` (or no dataset) opens the arc-shaped folder below. A record whose value is refused is not left behind.
 //
 // A workstream opens from the six things the agent must know before it exists: the subject, the goal, why now, what it
 // reaches, what the developer wants to see first, and the limits. A block with one missing is refused. Then the next
 // number is taken and recorded, the folder and the approach page are written from the block, the ideate arc is opened
 // for what the developer wants to see first, with the developer's words logged on it, and then the follow-up arc, with no rows. No numbered arc is opened.
 
-import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
@@ -19,11 +22,14 @@ import { REGION_CLOSE, generatedOpen } from "../../../../../plugin-support-lib/s
 import { escapeHtml, titleCase, workspaceOf, writeWhole } from "../../lib/workstream.ts";
 import { subjectFault } from "../../lib/workstream-schema.ts";
 import { type KpiLine, assertKpis, writeValue } from "../../lib/workstream-value.ts";
+import { DOMAINS, all, today, writer } from "../../lib/workstream-records.ts";
+import { recordsOf } from "../../lib/order-records.ts";
 import { kpiLinesFrom, listOf } from "./_shared.ts";
 import { actions as arcActions } from "./arc.ts";
+import { actions as valueActions } from "./value.ts";
 
 export const describe = "open a workstream from the six-things block: the next number, its folder, its approach page, its ideate arc and its follow-up arc";
-export const usage = "--file <block.json> --note \"<the developer's words>\" (--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"<why none>\") [--backlog \"<the blocker>\"]";
+export const usage = "--file <block.json> --note \"<the developer's words>\" (--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"<why none>\") [--backlog \"<the blocker>\"] [--done-when \"<how we know>\"] [--domains PRODUCT,APPS,…] [--shape ARCS]";
 
 /** The six things, in the order the block names them, and the words a refusal calls each. */
 const SIX = [
@@ -123,8 +129,46 @@ function pageFrom(text: string, block: Block, number: string, workspace: string,
   return `${filled}${body}\n${tail}`;
 }
 
+/** The same KPI flags, as the arguments `value set` takes. */
+function valueArgs(words: ReturnType<typeof readWords>, id: string, why: string): string[] {
+  const out = [id, "--why", why];
+  for (const name of ["kpis", "how", "expected", "expected-text", "basis", "no-kpi"])
+    if (words.given(name)) for (const one of words.values(name)) out.push(`--${name}`, one);
+  return out;
+}
+
+/** Opens a DOMAINS workstream: its record, owned by the signed-in login, then its value; the record goes again if the value is refused. */
+function openRecord(root: string, block: Block, words: ReturnType<typeof readWords>, note: string, blocker: string | null): number {
+  const { records, login } = writer();
+  const domainsGiven = words.given("domains") ? (listOf(words, "domains") ?? []).map((one) => one.toUpperCase()) : [];
+  const bad = domainsGiven.filter((one) => !(DOMAINS as readonly string[]).includes(one));
+  if (bad.length) return refuse(`\`${bad.join(", ")}\` is no domain: ${DOMAINS.join(", ")}`);
+  const stateFile = join(root, DEVEX, "state.json");
+  let state: Record<string, unknown> = {};
+  try { state = JSON.parse(readFileSync(stateFile, "utf8")); } catch { /* a dataset-only workspace keeps no number file */ }
+  const recorded = Number((state.workstreams as { lastNumber?: unknown } | undefined)?.lastNumber ?? 0);
+  const held = all<{ number: number }>(records, "workstream").reduce((top, one) => Math.max(top, Number(one.number) || 0), 0);
+  const next = Math.max(recorded, highestFolder(root), held) + 1;
+  const id = `${next}-${block.subject}`;
+  const record = {
+    id, isActive: true, number: next, subject: block.subject, name: titleCase(block.subject), goal: block.goal,
+    doneWhen: words.value("done-when")?.trim() || block.seeFirst, reason: blocker ?? block.whyNow, owner: login, status: blocker ? "BACKLOG" : "OPEN",
+    openedAt: today(), closedAt: null, claims: [], summary: null, updatedAt: today(), shape: "DOMAINS", domains: domainsGiven, products: [], overview: null,
+    approach: null, subtitle: null, lead: block.whyNow, readers: [], keywords: [],
+  };
+  const file = join(records, "workstreams-workstream", `${id}.json`);
+  writeWhole(file, `${JSON.stringify(record, null, 2)}\n`);
+  const code = valueActions.set.run(valueArgs(words, id, block.whyNow));
+  if (code !== 0) { rmSync(file, { force: true }); rmSync(join(records, "workstreams-value", `${id}.json`), { force: true }); return code; }
+  mkdirSync(join(records, "workstreams-workstream", id), { recursive: true });
+  appendFileSync(join(records, "workstreams-workstream", id, "events.jsonl"), `${JSON.stringify({ at: new Date().toISOString(), by: login, what: "open", note, reaches: block.reaches, limits: block.limits, ...(blocker ? { blocker } : {}) })}\n`);
+  if (existsSync(stateFile)) writeWhole(stateFile, `${JSON.stringify({ ...state, workstreams: { ...(state.workstreams as object), lastNumber: next } }, null, 2)}\n`);
+  console.log(`ok · ${id} opened as a DOMAINS record in ${blocker ? "backlog" : "open"} · owner ${login} · next: \`workstream page add ${id} --domain <DOMAIN> --title "…"\``);
+  return 0;
+}
+
 export function run(args: string[]): number {
-  const words = readWords(args, { file: VALUE, note: VALUE, backlog: VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE });
+  const words = readWords(args, { "done-when": VALUE, domains: VALUE, shape: VALUE, file: VALUE, note: VALUE, backlog: VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE });
   if (words.paths.length) throw new UsageFault("takes the block as `--file <block.json>`.");
   const file = words.value("file");
   const note = words.value("note")?.trim();
@@ -151,6 +195,14 @@ export function run(args: string[]): number {
   try { assertKpis(root, kpis); } catch (thrown) { return refuse(`${(thrown as Error).message}`); }
   let lines: KpiLine[] = [];
   try { lines = kpiLinesFrom(words, kpis); } catch (thrown) { return refuse(`${(thrown as Error).message}`); }
+  const shape = words.value("shape")?.trim().toUpperCase() ?? "";
+  if (shape && shape !== "ARCS" && shape !== "DOMAINS") return refuse(`\`--shape ${shape}\` is ARCS or DOMAINS`);
+  if (shape === "DOMAINS" && !recordsOf(root)) return refuse("finds no `saasplane-workstreams` dataset in the devex repository beside the workspace, which a DOMAINS workstream is written to");
+  if (shape !== "ARCS" && recordsOf(root)) {
+    const noHow = lines.filter((line) => !line.how.trim()).map((line) => line.kpi);
+    if (noHow.length) return refuse(`${noHow[0]} has no \`how\`: \`--how ${noHow[0]}="A … so …"\``);
+    return openRecord(root, block, words, note, blocker);
+  }
   const stateFile = join(root, DEVEX, "state.json");
   let state: Record<string, unknown>;
   try { state = JSON.parse(readFileSync(stateFile, "utf8")); } catch { return refuse(`${DEVEX}/state.json is not there or does not read: \`spnutils workspace init\` makes it`); }
