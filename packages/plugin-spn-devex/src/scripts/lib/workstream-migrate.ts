@@ -1,8 +1,8 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's `patch/` holds entries (RULE.DEVEX.WORKSPACE.326)
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Two shapes: one reason with its changes, and the arcs before it
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-// `workstream migrate` (P42, F4.22): an arc-shaped workstream folder becomes records of the `saasplane-workstreams` dataset.
-// `planMigration` reads and touches nothing; `applyMigration` writes what the plan holds. Ids are pure functions of the source and the workstream record is written last (a rerun changes nothing).
+// `workstream migrate` (patch P42, the final map's F4.22 "migration of every workstream", in the 042 workstream's `notes/N031/work/final-map-042.md`): an arc-shaped workstream folder becomes records of the `saasplane-workstreams` dataset.
+// `planMigration` reads and touches nothing; `applyMigration` writes what the plan holds. Ids are pure functions of the source and the workstream record is written last, so a rerun after a COMPLETE run changes nothing; a run that stopped part-way is rerun by hand: its fact lines would be appended again.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, copyFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -21,7 +21,7 @@ const ORDER_ROW = new Set(["READY", "RUNNING", "DONE", "LANDED"]);
 export type Move = { kind: string; id: string; from: string; note?: string };
 type Rec = { type: RecordType | "workstream" | "value" | "value-kpi"; id: string; record: Record<string, unknown>; text?: { name: string; content: string }[] };
 export type Plan = {
-  /** What the plan finds: already migrated (a DOMAINS record stands), a workstream to migrate, or nothing by that name. */
+  /** What the plan finds: already migrated (a DOMAINS record stands), a workstream to migrate, or a folder with no `arcs/` (nothing to move; a name that is no folder is refused before the plan). */
   state: "already" | "migrate" | "none";
   workstream: string;
   moves: Move[];
@@ -172,7 +172,7 @@ export function planMigration(folder: string, records: string, owner: string, to
   // ---- value
   if (value) {
     add({ type: "value", id: ws, record: { id: ws, isActive: true, workstreamId: ws, why: String(value.why ?? ""), noKpi: "migrated from value.json, which names no KPI of the catalogue", products: (Array.isArray(value.products) ? value.products : []).map(cap) } }, "value.json");
-    if (value.bets?.length) plan.unmoved.push("value.json `bets`: the record keeps no bet (F7.20); the file stays");
+    if (value.bets?.length) plan.unmoved.push("value.json `bets`: the record keeps no bet (the 042 final map's F7.20 retires bets); the file stays");
   } else plan.unmoved.push("no value.json: the workstream has no value record; `workstream value set` writes it");
 
   // ---- the Overview, from the data alone, and the approach page kept beside it

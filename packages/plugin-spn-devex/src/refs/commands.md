@@ -267,7 +267,7 @@ spn-devex workstream layout check <workstream> — refuse the go while a section
 
 spn-devex workstream layout show <workstream> [--json] — print each section's state, Known or Needed, and the decisions
 
-spn-devex workstream migrate <workstream> [--plan] — move an arc-shaped workstream into the records of the workstreams dataset (--plan prints every move first)
+spn-devex workstream migrate <workstream> [--plan] — move an arc-shaped workstream into the records of the workstreams dataset (--plan prints every move first; one the dataset already holds prints no change; needs the devex dataset)
 
 spn-devex workstream open --file <block.json> --note "<the developer's words>" (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>") [--backlog "<the blocker>"] [--done-when "<how we know>"] [--domains PRODUCT,APPS,…] [--shape ARCS] — open a workstream from the six-things block: the next number, its folder, its approach page, its ideate arc and its follow-up arc
 

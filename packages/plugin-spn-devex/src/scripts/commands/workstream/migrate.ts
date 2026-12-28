@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's `patch/` holds entries (RULE.DEVEX.WORKSPACE.326)
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Two shapes: one reason with its changes, and the arcs before it
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //   spn-devex workstream migrate <workstream> [--plan]
@@ -15,7 +15,7 @@ import { applyMigration, planMigration, type Plan } from "../../lib/workstream-m
 import { today, writer } from "../../lib/workstream-records.ts";
 import { workstreamNamed } from "./_shared.ts";
 
-export const describe = "move an arc-shaped workstream into the records of the workstreams dataset (--plan prints every move first)";
+export const describe = "move an arc-shaped workstream into the records of the workstreams dataset (--plan prints every move first; one the dataset already holds prints no change; needs the devex dataset)";
 export const usage = "<workstream> [--plan]";
 
 /** The dataset id of a record workstream the ref names (`43`, `43-search-module`), or null. */
@@ -46,7 +46,10 @@ export function run(args: string[]): number {
   if (held !== null) { printPlan({ state: "already", workstream: held, moves: [], unmoved: [], records: [], facts: [], asset: null }); return 0; }
   const folder = workstreamNamed(ref);
   if (words.given("plan")) {
-    printPlan(planMigration(folder, records, "<the login that runs it>", today()));
+    // The printed plan never shows the owner, so the plan needs no login: a placeholder stands in until the run reads the signed-in one.
+    const plan = planMigration(folder, records, "<the login that runs it>", today());
+    if (plan.state === "none") throw new UsageFault(`${folder} holds no arcs; there is nothing to migrate.`);
+    printPlan(plan);
     return 0;
   }
   const { records: dir, login } = writer();
