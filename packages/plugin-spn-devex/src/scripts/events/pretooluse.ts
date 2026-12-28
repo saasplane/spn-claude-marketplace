@@ -44,6 +44,7 @@ import { PUBLISHER, checkPublish } from "../checks/publish.ts";
 import { applies as testRunApplies, checkTestRun } from "../checks/test-run.ts";
 import { applies as permanentBranchApplies, checkPermanentBranch } from "../checks/permanent-branch.ts";
 import { applies as pushTiersApplies, checkPushTiers } from "../checks/push-tiers.ts";
+import { applies as passWholeApplies, checkPassWhole } from "../checks/pass-whole.ts";
 import { applies as longRunApplies, checkLongRun } from "../checks/long-run.ts";
 import { applies as cloudFlagApplies, checkCloudFlag } from "../checks/cloud-flag.ts";
 import { applies as commandShapeApplies, checkCommandShape } from "../checks/command-shape.ts";
@@ -214,6 +215,9 @@ const CHECKS: Check[] = [
     applies: (path, command) => permanentBranchApplies(path, command) },
   { name: { group: "push-tiers", action: "push-tiers" }, run: checkPushTiers, needs: ["command"],
     applies: (path, command) => pushTiersApplies(path, command) },
+  // A pass is whole: source that changes with no docs seat or no test beside it is told once for each head.
+  { name: { group: "pass-whole", action: "pass-whole" }, run: checkPassWhole, needs: ["command"],
+    applies: (path, command) => passWholeApplies(path, command) },
   // It reads the fragment it was handed and opens no file, so its whole cost is the path test above
   // it and a pass over the text being written.
   { name: { group: "comment-check", action: "comment-check" }, run: checkComments, needs: ["file_path"], applies: (path) => commentsApply(path) },

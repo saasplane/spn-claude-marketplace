@@ -483,6 +483,12 @@
 **What** — in a workspace whose dataset holds an open DOMAINS workstream, a main window's reply that quotes a direction (three words or more, in a sentence that gives it as the developer's) which no active decision's `words` holds is sent back once, naming `workstream decision batch <workstream> <file>`; the reply that follows is let through, so a window that cannot record is never held (MKT.HOOKS.635).
 **How** — `checkDirectionRecorded` in `packages/plugin-spn-devex/src/scripts/checks/direction-recorded.ts`, called by the Stop hook's `direction-recorded` entry in `events/stop.ts`, proven by the cases of `t-stop.mjs`.
 
+### A pass is whole
+
+**Why** — *a pass is judged on docs, source, tests and the rest together*, and a change that ships its source and leaves the docs seat or the test for later is the miss the developer named on 12-22.
+**What** — a `git push` that carries a change to source (code under a `src/` or `apps/` folder) with no docs seat or no test file beside it among the commits since the base is refused once for each head, naming the open part, Docs or Tests; the same push at the same head then passes, because a part that does not apply is the author's call. A push with no source change, and a generated file, are not read (MKT.HOOKS.637). The refusal is the push gate's; the stop hook does not repeat it.
+**How** — `checkPassWhole` in `packages/plugin-spn-devex/src/scripts/checks/pass-whole.ts`, wired in `events/pretooluse.ts` beside `push-tiers`, which supplies what a push carries; the head it told is a file named by the head in the repository's git folder. Proven in `packages/plugin-spn-devex/tests/unit/scripts/checks/t-pass-whole.mjs`.
+
 ## Between modules
 
 | Direction | With | What | Why |
