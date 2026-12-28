@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/08-operate.md",
-        "seen": "c4d38c34"
+        "seen": "5b855474"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/08-operate/",
-        "seen": "c0f153bb"
+        "seen": "f6168c37"
       }
     ]
   }
@@ -33,6 +33,8 @@ A running estate owes what a deployment must derive rather than have authored, w
 | Actual state | — | what the provider holds right now |
 | Drift | — | a difference between declared and actual, reported rather than corrected without a decision |
 | Reconciliation loop | — | a controller that reads desired state continuously; it changes who acts, never what is deployed |
+| `FILES` | — | the provider a dataset reader gets when the dataset is files: it reads them over HTTP from a static pair, a published version through its pointer or a storage folder |
+| `API` | — | the provider a dataset reader gets when the dataset is held by the level's dataset service: it reads through the service's client |
 
 ## Nothing about a deployment is authored
 
@@ -175,7 +177,7 @@ A site row is `{ repo, code, expose, subdomains, port }`: it is served at each o
 
 **A bundle's exposure is a fact of the estate row, never of the bundle: each deployment says `expose`, `PUBLIC` or `PRIVATE`, and a bundle that says `privateOnly` is refused a `PUBLIC` deployment** (`RULE.SUPPORT.INFRA.172` · MUST · skill:spn-infra/implement). A bundle is built once and may be public in one estate and private in another, so `expose` leaves `site.json` and `dataset.json`. A site or a dataset says `privateOnly` where its data must never be public, and deploy refuses the listing before anything is copied.
 
-**A published dataset is read by its path, through its reader's link key, and has no host of its own.** A reader of a dataset, such as the workstreams site that builds its navigation from the workspace's private dataset, owes the key `{APP}_REMOTE_ARTIFACT_{CODE}_ENDPOINTS`, and its value is the dataset's pointer `{root}/artifacts/releases/{env}/{code}` on the level's static host, the internal host for a `PRIVATE` row and the public host for a `PUBLIC` one, with no subdomain and no port. The reader reads the pointer for the version and the dataset's checked folder at `{root}/artifacts/datasets/{code}/{version}/`; a value that names a version folder pins that version. A dataset kept in storage (`{root}/datasets/{code}/` in its level's pair) or in the level's dataset service has no row: its reader names the dataset, and where it lives, in its own env file, and `infra config` gives it the endpoint key and the provider (FILES or API).
+**A published dataset is read by its path, through its reader's link key, and has no host of its own.** A reader of a dataset, such as the workstreams site that builds its navigation from the workspace's private dataset, owes the key `{APP}_REMOTE_ARTIFACT_{CODE}_ENDPOINTS`, and its value is the dataset's pointer `{root}/artifacts/releases/{env}/{code}` on the level's static host, the internal host for a `PRIVATE` row and the public host for a `PUBLIC` one, with no subdomain and no port. The reader reads the pointer for the version and the dataset's checked folder at `{root}/artifacts/datasets/{code}/{version}/`; a value that names a version folder pins that version. A dataset kept in storage (`{root}/datasets/{code}/` in its level's pair) or in the level's dataset service has no row: its reader names the dataset, and where it lives, in its own env file, and `infra config` gives it the endpoint key and the provider: `FILES`, the dataset's files over HTTP from a static pair, or `API`, the dataset service's client.
 
 The cache contract derives from the tree and is rendered twice, never configured:
 
@@ -242,14 +244,6 @@ Operate an estate from its declarations, never from inference. Answer against **
 | a drift corrected in a provider console | the declaration is no longer the source of truth |
 | an estate claim asserted with no source | inference was presented as fact |
 
-## Artifacts are an estate row
+## Artifacts, once more
 
-**An estate lists what its deploy copies from a repository, and a bundle's hosting has no owner** (`RULE.SUPPORT.INFRA.167` · MUST · skill:spn-infra/implement). A repository builds a bundle and the estates that list it serve it, so each carries the deployment and the cost, and one bundle may be listed by several estates. A bundle no estate lists is local only. **Each level lists its own sites and datasets, and serves them from its own static pair**, the public or the private bucket by `expose` (`RULE.SUPPORT.INFRA.184` · MUST · skill:spn-infra/implement):
-
-| Level | Lists | Served from, and when |
-| --- | --- | --- |
-| Organization | `artifacts.organization.sites` and `.datasets` | the organization's pair |
-| Shared | `artifacts.shared.sites` and `.datasets`: product-wide bundles that follow no one environment (masters, a brand kit) | each workload's shared pair: np on a push to develop, prod on an approved tag |
-| Environment | `artifacts.environment.sites` and `.datasets` | each environment's pair, on the environment's own `deploy` trigger |
-
-A site row is `{ repo, code, expose, subdomains, port }`: it is served at each of its subdomains by its level's host grammar (an organization site at `{subdomain}.{domain}`, a shared one at `{workload}-{subdomain}.{domain}`) and under `{root}/artifacts/sites/{code}/{version}/`. A dataset row is `{ repo, code, expose }`: a dataset published by version, served by path at `{root}/artifacts/datasets/{code}/{version}/` with a release pointer, and never a subdomain. A row always names its `repo`, and a `code` leads with its level's codes (`spn-foundation-docs`). `infra artifacts deploy`, run by each listing estate's pipeline role, copies the bundle into the pair, writes the pointer `{root}/artifacts/releases/{env}/{code}` (a shared level's names its workload), invalidates the CDN path and writes an audit line; `infra artifacts rollback` writes an earlier pointer. A subdomain two rows claim, a row that names no repository and a subdomain on a dataset are refused. **There is no `artifacts.renderer`:** the renderer every site is drawn by, `ARTFW`, is an app SaaS Plane ships, declared as an `apps.environment` row with `source: { package, version }`, so one pin serves both. **Data written directly into storage, or kept in the dataset service, has no row**: it is data, as an app's records are, and the `spnutils data` commands or the service's API manage it.
+**An estate lists what its deploy copies from a repository, level by level** — the full statement, its table, the row shapes and the pointer, is [*Artifacts are an estate row*](#artifacts-are-an-estate-row) above, which holds both rules it states.

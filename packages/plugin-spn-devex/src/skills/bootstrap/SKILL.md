@@ -192,7 +192,7 @@ The repositories the first build makes follow these answers, so they are asked i
 | `apps.environment[].repo` and `.kindCode` | the surfaces | declared data, which is why the read-back reads the names back |
 | `modules.environment[].code`, `.layer`, `.after` | the service domains | the module set the domains imply |
 | Each level's blocks in both estate files | nothing — the template writes them | the static pair at every level, and empty `apps`, `modules` and `artifacts` by level (below) |
-| Whom the organization's admission trusts | nothing — it is fixed | its own pipeline and SaaS Plane's release signer, set once at bootstrap |
+| Whom the organization's admission trusts | nothing — it is derived | its own pipeline and SaaS Plane's release signer, whose public key ships with the pinned blueprints package version; nothing is written and bootstrap sets nothing |
 | `networkIndex` and `network.index` | position | `0` for the first |
 | `blueprint.package` and `.version` | the published blueprints | the current pin |
 | The setup, and so the environment | nothing — it is defaulted | `dev`, giving one environment named `{region}-dev` |
@@ -308,9 +308,10 @@ The acts run in the first build workstream, after 001's go. The repositories com
                "environment": { "sites": [], "datasets": [] } }
 ```
 
-- **The derived app and module rows go to the `environment` level.** The organization and shared levels stay empty at bootstrap; a row lands there later, when something the whole company or a whole workload reads is asked for.
+- **The derived app and module rows go to the `environment` level.** The organization's `apps` and `modules` are written empty, as are the shared lists; a row lands there later, when something the whole company or a whole workload reads is asked for. The first organization app stands the organization cluster and `{org}-obs` (`RULE.SUPPORT.INFRA.178` · MUST · skill:spn-infra/implement), so an empty list is what keeps a fresh organization free of compute.
+- **A shared level stands only for a workload that has an environment.** The defaulted estate, `dev` alone, is one `NP` environment, so it stands three static pairs: the organization's, the `np` shared pair and `dev`'s own. No `prod` shared level stands until a `PROD` environment is declared.
 - **`np` and `prod` are never an environment's setup** (`RULE.SUPPORT.INFRA.177` · MUST · skill:spn-infra/implement), because they name the shared level. The defaulted `dev` is safe.
-- **Bootstrap sets the organization's admission once, to trust two signers: the organization's own pipeline and SaaS Plane's release signer.** That is what lets an app SaaS Plane ships run later with nothing set per app. It is not asked, because no answer changes it, and it is read back with the derived set.
+- **SaaS Plane's signer is derived, never written.** The organization layer's admission always trusts the organization's own pipeline and SaaS Plane's release signer, whose public key ships with the blueprints package version the organization pins (`RULE.SUPPORT.INFRA.183` · MUST · skill:spn-infra/implement). Nothing about it is written in the estate and bootstrap sets nothing, so an app SaaS Plane ships runs later with nothing set per app. It is not asked, because no answer changes it, and it is read back with the derived set.
 - **The dataset service is a later choice, never a default.** Do not add a `DSETS` row, or a database for it, at bootstrap. Offer it in the follow-ups, when the partner has data to keep outside git: the `DSETS` and `DSETW` rows at that level with `source: { package, version }`, and the level's database with its `datasets` schema, added through the `spn-infra` `implement` skill, tried locally before the cloud. Declared at the organization, it stands the organization's cluster and stack, which has a monthly cost the plan names before anything applies.
 
 - **Act 6 is where day zero used to stop.** A partner's first repository is an estate repo, it carries no `package.json`, and that is precisely the case the wiring command refused. If you meet that refusal, say so plainly and name it as the known blocker rather than working around it by hand.

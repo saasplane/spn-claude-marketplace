@@ -36,9 +36,12 @@ Present a manifest change as **one line per choice** — what was chosen, at whi
 + app grant splt: API (PRD, 9101) + PROCESSOR (PRD)
 + shared app DSETS from @saasplane/service-datasets-ts 30.1.0: api PUBLIC, api-private PRIVATE
     → derives np-datasets.spndemo.app and prod-datasets.spndemo.app, with .internal. twins; needs resources.shared.database schema datasets
+    → monthly cost, as the plan prices it: pods on the existing nodes ≈ 0–30 USD a workload; the shared database ≈ 5–10 USD under np, ≈ 125 USD under prod (one zone)
 + organization database (schemas datasets)
-    → derives spn-rds-main; the first organization app stands the organization cluster and spn-obs, with their monthly cost
+    → derives spn-rds-main; the first organization app stands the organization cluster and spn-obs, ≈ 210 USD a month
 ```
+
+**A line that adds compute or a database names its monthly cost**, read from the plan's pricing at on-demand rates and checked in the provider's calculator before any apply; the figures above are the shape of the line, not prices to quote.
 
 Name the **level** on every line (`organization`, `shared`, `environment`), because the level decides where a row runs, what it costs and how it is promoted.
 

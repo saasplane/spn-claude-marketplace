@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/06-modules/",
-        "seen": "0f4dc850"
+        "seen": "fac9e906"
       }
     ]
   }
@@ -185,7 +185,7 @@ the standard block
                 → /environments/{env}/apps/{app}/deployments/{deployment}/vars
 ```
 
-That is an environment app's composition: its environment's workload's shared facts reach it as globals (`RULE.SUPPORT.INFRA.182` · MUST · skill:spn-infra/implement), so its env file can cite `${{SPC}_SHARED_…}`. An organization app composes `/organization/vars`, the organization modules its row names, then `/organization/apps/{app}/vars` and its deployment's seat. A shared app composes the organization's and the platform's rungs, then `/shared/{workload}/vars`, the shared modules its row names, `/shared/{workload}/apps/{app}/vars` and its deployment's seat. A shipped app's keys are the ones its manifest lists, and a key it does not list is refused at its seats by name.
+That is an environment app's composition: its environment's workload's shared facts reach it as globals (`RULE.SUPPORT.INFRA.182` · MUST · skill:spn-infra/implement), so its env file can cite `${{SPC}_SHARED_…}`. An organization app composes `/organization/vars`, the organization modules its row names, then `/organization/apps/{app}/vars` and its deployment's seat. A shared app composes the organization's and the platform's rungs, then `/shared/{workload}/vars`, the shared modules its row names, `/shared/{workload}/apps/{app}/vars` and its deployment's seat. A shipped app's keys are the ones its manifest lists, and a key it does not list is refused at its seats by name. Each level's keys carry their own prefix: an organization app reads `{ORG}_…` keys; a platform's settings that point at the organization's static pair use `{SPC}_ORGANIZATION_STATIC_…`; and `{SPC}_SHARED_…` resolves through each environment's composition to its own workload's shared level, so one key name serves `np` and `prod`.
 
 **Later rungs win — MUST.** A team's value overrides a standard default by construction, and no deployment lists a path anywhere; the coordinate is the whole address. **The sequence can never be declared** (`RULE.SUPPORT.INFRA.054` · MUST · skill:spn-infra/implement): extending it is a change to this rule in its chapter, with a register row only where a choice was weighed, an answer reversed or a conflict settled, uniformly — a space's own rung entered exactly that way. The sanctioned ways to reach around it are to promote a value up a rung, to write a `${…}` reference, to author in the application plane, or to use a module's own seat. The narrowest rung is the deployment's own, and it is last because two deployments of one application differ in exactly the values that make them different deployments.
 

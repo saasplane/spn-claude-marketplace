@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/05-apps.md",
-        "seen": "7424bd5a"
+        "seen": "810d990f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/05-apps/",
-        "seen": "1ac977d5"
+        "seen": "75fc9bed"
       }
     ]
   }
@@ -35,14 +35,25 @@ export interface SPInfraEstateApp {
   kindCode: CDTString;                     // the token the code node declares for itself
   repo: CDTString | null;                  // one of the organization's own repositories, built by its pipeline …
   source: SPInfraEstateAppSource | null;   // … or an app SaaS Plane ships, { package, version }: exactly one of the two
-  space: CDTString | null;                 // a binding: which space holds its data; absent is the platform's resources
+  space: CDTString | null;                 // a binding: which space holds its data; absent is the environment resources
   platform: CDTBoolean | null;             // a binding: the platform's settings beside its space's; absent is false
   domain: CDTString;                       // a binding, required: which domain its hosts root at, by the code the organization registered
   localOnly: CDTBoolean | null;            // true stands the app on a laptop only; the cloud leaves it out; absent is false
   grants: SPInfraEstateAppGrantType[] | null;   // the cloud services its runtime may call as itself; absent is none
   deployments: SPInfraEstateAppDeployment[];    // the scheduled units this application runs
 }
+
+export interface SPInfraEstateAppSource {
+  package: CDTString;                      // the published package, '@saasplane/service-datasets-ts'
+  version: CDTString;                      // the release, X.Y.Z: the deploy resolves it to a digest and checks SaaS Plane's signature
+}
 ```
+
+**`domain` is required on every row, and the level says which domain it binds.**
+
+- **An organization app binds the company domain**, `"domain": "company"`.
+- **A shared or an environment app binds `{spd}`**, the platform's own domain by its code (`"domain": "dmo"`), **unless its row's `domain` names another of the organization's domains**, such as a marketing app on the company domain.
+- A code the organization never registered in `providers.domains` is refused.
 
 **An app with `localOnly` true stands on a laptop and nowhere else.** An environment does not choose its apps, so this is a yes or no for the whole cloud, and not a list per environment. It is for what is not part of the product, such as a sample. The cloud plan and the deploy workflow leave the row out, and a row that stands in the cloud cannot bind a space that is `localOnly`. `null` reads as false.
 
@@ -57,7 +68,7 @@ export interface SPInfraEstateApp {
 | `apps.environment` | each environment, on its workload's cluster (a production environment's own, the non-production environments' shared one) | each environment's own `deploy` trigger | the environment's stack |
 
 - `infra validate` refuses an `apps.shared` row when no production environment stands in the home region.
-- An organization app's hosts are `{subdomain}.{domain}` and `{subdomain}.internal.{domain}`; a shared app's carry its workload, `{workload}-{subdomain}.{domain}`, so the np and prod copies never share a name. A `PUBLIC` organization app adds a public entry to the organization's internal network, which has none until then.
+- An organization app's hosts are `{subdomain}.{domain}` and `{subdomain}.internal.{domain}`, `{domain}` being the company domain its row binds; a shared app's carry its workload, `{workload}-{subdomain}.{domain}`, so the np and prod copies never share a name. A `PUBLIC` organization app adds a public entry to the organization's internal network, which has none until then.
 - Migrations run on every deploy, from the `migration` schema, at every level. A level's apps and modules read their database only when the level declares one.
 
 ## An app is built by you or shipped by SaaS Plane
@@ -71,11 +82,13 @@ export interface SPInfraEstateApp {
 "apps": { "organization": [
   { "kindCode": "DSETS",
     "source": { "package": "@saasplane/service-datasets-ts", "version": "30.1.0" },
+    "domain": "company",                                   // an organization app binds the company domain
     "deployments": [
       { "mtype": "API", "deploymentCode": "api",         "ns": "PRD", "expose": "PUBLIC",  "subdomains": ["datasets"] },
       { "mtype": "API", "deploymentCode": "api-private", "ns": "PRD", "expose": "PRIVATE", "subdomains": ["datasets"] } ] },
   { "kindCode": "DSETW",                                   // its console, always PRIVATE
     "source": { "package": "@saasplane/web-datasets-ts", "version": "30.1.0" },
+    "domain": "company",
     "deployments": [
       { "mtype": "WEB", "deploymentCode": "web", "ns": "PRD", "expose": "PRIVATE", "subdomains": ["datasets-console"] } ] }
 ] }
@@ -87,6 +100,21 @@ export interface SPInfraEstateApp {
 - **Locally** the same pinned image runs in Docker on the level's ports, with its schema created on the local Postgres and its `lc-` hosts registered.
 - **What speaks the app contract is an app; what does not is a module** (`RULE.SUPPORT.INFRA.180` · MUST · skill:spn-infra/implement). An app reads its settings keys, serves its health port and `/metrics`, sends traces and runs migrations. An external image that does none of that is never an app row: wrap it in a module (`modules.md` § *An image you do not build*), the partner's choice per image.
 
+A shipped app's deploy is five steps, run by the deployments layer in this order for every `source` row, at every level:
+
+```text
+row: source { package, version }
+  │
+  ▼
+1 resolve   the version ──▶ one image digest, from SaaS Plane's release
+2 verify    SaaS Plane's release signature on that digest (the signer is derived, never written)
+3 copy      the image ──▶ the organization's registry, by digest
+4 migrate   the level's migration job, before anything rolls
+5 roll out  each deployment, pulled from the organization's registry; admission checks the attestation
+```
+
+Notice that the cluster never pulls from SaaS Plane's registry: step 3 makes the organization's registry the only source a running workload depends on, and a version bump is the one change that runs the five again.
+
 **Names derive, engines are declared once elsewhere, and everything else is refused by shape.** No hostname, no schema, no topic, no prefix and no secret name ever appears in a row — the name grammar owns the hostnames, the migrations own the schemas and topics, the coordinates own the prefixes.
 
 ## A row reads in two parts: bindings and grants — MUST tell them apart
@@ -97,7 +125,7 @@ The keys on a row besides its code and repository are of two kinds, and telling 
 | --- | --- | --- |
 | Says | which settings the deployment is given, and which face it answers on | which cloud services the runtime may call as itself |
 | Names | a row the platform already declared | a value from a closed list in the contract |
-| Absent means | the platform's resources; `domain` is never absent | no grant |
+| Absent means | the environment resources; `domain` is never absent | no grant |
 
 A code the platform never declared is refused when the declaration is checked. A face bound on a row that registers no host is refused as one nothing would read. **Reading a grant as a binding makes a missing dependency look like a typo; reading a binding as a grant makes a plan quietly create a second copy of something the estate already had.**
 

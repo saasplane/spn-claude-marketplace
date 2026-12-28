@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/07-trust.md",
-        "seen": "73efdf8d"
+        "seen": "37ea467c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/07-trust/",
-        "seen": "60c02eea"
+        "seen": "54dc8802"
       }
     ]
   }
@@ -116,7 +116,7 @@ Each hop adds one claim, and every claim travels with the artifact rather than b
 
 *Every release is trusted* cannot be a convention of the pipeline, because the pipeline is the thing an attacker edits. **The runtime admits what carries a valid attestation and refuses everything else, MUST**, so the guarantee holds even when the process that was supposed to produce it did not. A deployment credential is scoped to an environment's grant rather than to a workflow file for the same reason: a control that lives only inside the thing being controlled is not a control.
 
-**Admission trusts two signers, and bootstrap writes both: the organization's own pipeline and SaaS Plane's release signer** (`RULE.SUPPORT.INFRA.183` · MUST · skill:spn-infra/implement). An app the organization builds (`repo`) is attested by its pipeline. An app SaaS Plane ships (`source: { package, version }`) is built, scanned and signed by SaaS Plane's release; the deployments layer resolves the version to a digest, checks that signature, copies the image into the organization's registry by digest, and admission checks the attestation as for any other. The organization's existing access to SaaS Plane's registry, the one that installs Support packages, also pulls shipped images. Nothing more is set per app.
+**Admission always trusts two signers, the organization's own pipeline and SaaS Plane's release signer, and both are derived, never written** (`RULE.SUPPORT.INFRA.183` · MUST · skill:spn-infra/implement). SaaS Plane's release signer's public key ships with the blueprints package version the organization pins, so the organization layer reads it from there; nothing is written in the estate, and bootstrap sets nothing. An app the organization builds (`repo`) is attested by its pipeline. An app SaaS Plane ships (`source: { package, version }`) is built, scanned and signed by SaaS Plane's release; the deployments layer resolves the version to a digest, checks that signature, copies the image into the organization's registry by digest, and admission checks the attestation as for any other. The organization's existing access to SaaS Plane's registry, the one that installs Support packages, also pulls shipped images. Nothing more is set per app.
 
 **An image nobody signs is attested at its module's release.** An external image runs only as a module (`infra-module-<purpose>`), which pins it by digest; the module's release copies it into the organization's registry, scans it and signs an attestation for that digest, so the same admission rule accepts it. Its deployments are `PRIVATE` or `INTERNAL`, never `PUBLIC`.
 

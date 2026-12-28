@@ -18,7 +18,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/03-surfaces/03-service-namespaces.md",
-        "seen": "a2e13a1d"
+        "seen": "55f8f127"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",

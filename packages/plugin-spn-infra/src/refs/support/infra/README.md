@@ -16,7 +16,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
         "section": "Providers are a pattern, at both scopes",
-        "seen": "842ada47"
+        "seen": "516bf5b9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",

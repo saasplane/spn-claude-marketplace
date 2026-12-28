@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "e0b2dd8d"
+    "commit": "19f626bf"
   },
   "rules": [
     {
@@ -30530,6 +30530,11 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -32171,7 +32176,7 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A resource world's schemas are its own named baseline plus what it declares, which adds and never replaces, and no resource passes from the platform's resources to a space's",
+      "sentence": "A resource world's schemas are its own named baseline plus what it declares, which adds and never replaces, and no resource passes from the environment resources to a space's",
       "chapter": "02-constructs/02-support/05-infra/04-resources.md",
       "heading": "Naming a schema",
       "decision": "DEC.SUPPORT.INFRA.077",
@@ -34213,11 +34218,6 @@
         },
         {
           "plugin": "spn-infra",
-          "path": "refs/support/infra/operate.md",
-          "heading": "Artifacts are an estate row"
-        },
-        {
-          "plugin": "spn-infra",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -34522,6 +34522,11 @@
       "decision": "DEC.SUPPORT.INFRA.178",
       "restated": [
         {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The two estate files, by level"
+        },
+        {
           "plugin": "spn-infra",
           "path": "refs/support/infra/apps.md",
           "heading": "An app runs at the level that declares it"
@@ -34656,15 +34661,25 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "An organization's admission trusts exactly two signers: its own pipeline, and SaaS Plane's release signer, and bootstrap sets both",
+      "sentence": "An organization's admission always trusts exactly two signers, its own pipeline and SaaS Plane's release signer, and both are derived, never written",
       "chapter": "04-capabilities/02-support/05-infra/07-trust/02-chain.md",
-      "heading": "Admission trusts two signers, set at bootstrap",
+      "heading": "Admission trusts two signers, both derived",
       "decision": "DEC.SUPPORT.INFRA.183",
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The two estate files, by level"
+        },
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/trust.md",
           "heading": "The chain from a commit to an admitted process"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "2 · Edit — a person writes choices, and nothing else"
         },
         {
           "plugin": "spn-infra",
@@ -34685,11 +34700,6 @@
       "heading": "Artifacts are an estate row",
       "decision": "DEC.SUPPORT.INFRA.184",
       "restated": [
-        {
-          "plugin": "spn-infra",
-          "path": "refs/support/infra/operate.md",
-          "heading": "Artifacts are an estate row"
-        },
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/operate.md",

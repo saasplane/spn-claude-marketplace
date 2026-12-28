@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/local/04-addressing.md",
-        "seen": "7ed082d9"
+        "seen": "3b9f003f"
       }
     ]
   }
@@ -52,6 +52,14 @@ On `dmo`: the platform's database `9000`; the space `sas`, its database and cach
 **A space's ports derive, and so do a module's** — from `first`, the position in the declaration, and the table above. A space's local `spaces` entry may override one, and the override must sit inside the range, in its own part of it. **A remote port answers plain HTTP on the service's own host**, and nothing is added to the local ingress for it, because no browser calls it: `http://api.lc-spndemo.app:9200`. The tool writes that address into the settings of the services that call it. **`network.index` says nothing about local ports**: it places the platform in the cloud address plan only.
 
 **`spnutils infra validate` refuses** a declared port outside the platform's range, a declared port in the wrong part of the range (a web app's port at `+102`, say, or a remote port that is not its service's port plus 100), and two platforms whose ranges overlap. Each refusal names the port or the two platforms. The overlap check reads the platforms of one estate repository. **A new platform's five hundred is chosen when it is scaffolded:** `spnutils infra scaffold platform <SPC> --ports <first>` writes `first` and `first + 499`, and refuses a `first` that is not a multiple of 500 or whose five hundred overlaps a platform the repository already declares.
+
+## The organization's and the shared level's ports
+
+**Organization apps and modules take the organization's range, `9500`–`9999`, by the same parts:** services from `+100` (`9600`, health plus 50, remote plus 100), web apps from `+300` (`9800`), modules from `+400` (`9900`), each on its `apps.organization` or `modules.organization` row, refused outside its part as a platform's are.
+
+**Shared apps and modules take the platform's own range, by the same parts**, each port declared on its `apps.shared` or `modules.shared` row, since locally the shared level and the environment share the platform's five hundred.
+
+**A shared or an organization database takes no port.** It is a database of its own on the machine's Postgres, so declaring one adds a database, never a port or a container.
 
 ## A declared domain and its local rendering join both ways
 

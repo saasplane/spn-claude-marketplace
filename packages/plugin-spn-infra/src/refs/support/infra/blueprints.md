@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/03-blueprints/",
-        "seen": "ab4af1ec"
+        "seen": "d8352782"
       }
     ]
   }
@@ -42,7 +42,7 @@ The command surface **resolves and drives**; the blueprint library **creates**. 
 | 3 | `ENVIRONMENT` | environment | in order — the network, then the resources that sit in it, then the compute beside them, then under `CLUSTER` the engines on that compute, and last each world's users and published facts |
 | 4 | `DEPLOYMENTS` | environment | what actually runs |
 
-**The organization and shared levels stand in the layers that already own their accounts, and only the organization may add a cluster** (`RULE.SUPPORT.INFRA.178` · MUST · skill:spn-infra/implement). The organization layer stands no cluster until the first organization app or module is declared, so an organization that runs nothing of its own pays for no compute. A shared level, `np` in the non-production account and `prod` in the production account, both in the home region, adds no cluster: its apps run on the clusters the workload already has. Under `np` a shared database follows the environments' hosting (pods in a `shared` namespace of the NP cluster under `CLUSTER`); otherwise, and always under `prod`, it is managed.
+**The organization and shared levels stand in the layers that already own their accounts, and only the organization may add a cluster** (`RULE.SUPPORT.INFRA.178` · MUST · skill:spn-infra/implement). The organization layer stands no cluster until the first organization app or module is declared, so an organization that runs nothing of its own pays for no compute. A shared level stands only for a workload that has an environment, `np` in the non-production account and `prod` in the production account, both in the home region, and adds no cluster: its apps run on the clusters the workload already has. A fresh estate with `dev` alone stands three static pairs, the organization's, the `np` shared pair and `dev`'s, and no `prod` shared level until a `PROD` environment is declared. Under `np` a shared database follows the environments' hosting (pods in a `shared` namespace of the NP cluster under `CLUSTER`); otherwise, and always under `prod`, it is managed.
 
 **The cloud names a deployment `{app}-{deployment}` in lower case**, and that name is the one every Kubernetes object, service account trust and AWS role of the deployment carries: the app `PLATS` with the deployments `api` and `processor` runs as `plats-api` and `plats-processor`. The image repository is `{platform}/apps/{lower(app)}`. The config rung, the releases path, the key prefix and `deployment_kind_code` keep the app code, `PLATS`.
 

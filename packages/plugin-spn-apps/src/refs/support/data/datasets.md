@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/02-data/04-datasets.md",
-        "seen": "2b8b022c"
+        "seen": "5abf36dd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/02-data/04-datasets/",
@@ -24,8 +24,9 @@ A dataset is a named container of record definitions, the records written to the
 
 ## Codes, places and one writer
 
-- **A code leads with its level's codes, is unique in the organization, and is its folder's name** (`RULE.SUPPORT.APPS.358` · MUST · skill:spn-devex/build): the organization's `{org}-{purpose}` (`spn-metrics`), a platform's `{org}-{spc}-{purpose}` (`spn-dmo-insights`), an environment's `{org}-{spc}-{env}-{purpose}`. A site's code follows the same rule (`spn-support-docs`). So a link names no repository: `dataset:{code}/{record-type}/{id}`, `site:{code}/{page}`.
-- **A dataset lives in one of three places, git by default** (`RULE.SUPPORT.APPS.359` · MUST · skill:spn-devex/build): git (`data/datasets/<code>/`, reviewed in pull requests, following branches); its level's storage (`{root}/datasets/<code>/` in the level's public or private static bucket, chosen at add or import with `--expose`); or the dataset service, `DSETS`, a shipped app turned on by an app row at the level that needs it (`RULE.SUPPORT.APPS.362` · MUST · skill:spn-infra/implement). In storage or the service nothing stays in git. Only a dataset published from a repository by version has an estate row, `artifacts.{level}.datasets`; a reader names any other, and where it lives, in its own env file.
+- **A code leads with its level's codes, is unique in the organization, and is its folder's name** (`RULE.SUPPORT.APPS.358` · MUST · skill:spn-devex/build): the organization's `{org}-{purpose}` (`spn-metrics`), a platform's `{org}-{spc}-{purpose}` (`spn-dmo-insights`), an environment's `{org}-{spc}-{env}-{purpose}` (`spn-dmo-in-dev-seed`). A site's code follows the same rule (`spn-foundation-docs`, `spn-support-docs`).
+- **A dataset at the shared level takes the platform's code, `{org}-{spc}-{purpose}`, and the workload is never part of it.** The same code exists in the `np` shared store and in the `prod` one, and `--workload np|prod` picks the store a command works on: `spn-dmo-insights` is one code whichever workload holds it. So a link names no repository: `dataset:{code}/{record-type}/{id}`, `site:{code}/{page}`.
+- **A dataset lives in one of three places, git by default** (`RULE.SUPPORT.APPS.359` · MUST · skill:spn-devex/build): git (`data/datasets/<code>/`, reviewed in pull requests, following branches); its level's storage (`{root}/datasets/<code>/` in the level's public or private static bucket, chosen at add or import with `--expose`); or the dataset service, `DSETS`, a shipped app turned on by an app row at the level that needs it (`RULE.SUPPORT.APPS.362` · MUST · skill:spn-infra/implement). In storage or the service nothing stays in git. Only a dataset published from a repository by version has an estate row, `artifacts.{level}.datasets`; a reader names any other, and where it lives, in its own `envs/<env>.env`, and `infra config` composes its provider: `FILES`, the dataset's files over HTTP from a static pair, or `API`, the dataset service's client.
 - **What stays in git** is data that follows branches: workstreams, site pages, definitions, a goals catalogue. Facts that grow (metrics, a worklog, runs) may move out, each carrying its branch and commit.
 - **Commands are the one writer in every place** (`RULE.SUPPORT.APPS.360` · MUST · skill:spn-devex/build), and one command set works over all three through the one seam and its providers, git, storage and service (`RULE.SUPPORT.APPS.361` · MUST · skill:spn-devex/build). A hand edit of a record's JSON is refused, and the `record-write` hook of `spn-devex` refuses it at the write, naming the `spnutils data record …` command; a record's Markdown body stays hand-written and checked. A move between places is `data dataset export`, then `import --into storage|service`, then the readers' env lines, then `remove --from git`.
 
@@ -40,7 +41,7 @@ The states live in `support-contract-ts`, in `states/models/dataset/`, and **Sup
 | Dataset record | `SPDatasetRecord` | common data's row with `id`, `isActive`, `fields` and the `recordType` |
 | Dataset asset | `SPDatasetAsset` | one file: `id` (what a record's file field holds), `path` (may change; records do not), `media`, `source`, `licence`, `isActive` |
 | Definition type | `SPDatasetRecordDefinitionType` | CONTRACT, fields written once from a contract State, or FIELD, fields written by hand |
-| Layout | — | how a definition's records sit on disk: ARRAY (one file), FILES (a file for each record) or LOG (append-only part files) |
+| Layout | — | how a definition's records sit on disk: ARRAY (one file), PER_RECORD (a file for each record) or LOG (append-only part files) |
 | Known dataset | — | a dataset whose purpose is known to the contract: organization, product, workspace or insights, each with a folder of record States |
 | Known record | `SPDatasetKnownRecord` | what a store adds to a known dataset's record: `id` and `isActive` |
 | Raw value | — | a record's member as it sits on disk ([`values.md`](values.md)) |
@@ -50,7 +51,7 @@ A definition's **schema is always its fields and it names nothing outside its da
 
 ## A dataset stays generic
 
-**A dataset holds record definitions of one of two types, CONTRACT or FIELD, in one of three layouts, ARRAY, FILES or LOG, and it carries no kind of its own** (`RULE.SUPPORT.APPS.344` · MUST · skill:spn-apps/implement). A CONTRACT definition has its fields written once from a contract State, and a FIELD definition has fields written by hand; both read the same way. What a dataset is for is never a member of `dataset.json`: a reader that needs the purpose asks for a known dataset's States.
+**A dataset holds record definitions of one of two types, CONTRACT or FIELD, in one of three layouts, ARRAY, PER_RECORD or LOG, and it carries no kind of its own** (`RULE.SUPPORT.APPS.344` · MUST · skill:spn-apps/implement). A CONTRACT definition has its fields written once from a contract State, and a FIELD definition has fields written by hand; both read the same way. What a dataset is for is never a member of `dataset.json`: a reader that needs the purpose asks for a known dataset's States.
 
 **A LOG definition is append-only: its records live in `records/<record-type>/<part>.jsonl`, split by one `partitionBy` field, each part sorted by id, and an update or a delete of one is refused** (`RULE.SUPPORT.APPS.345` · MUST · skill:spn-apps/implement). The dataset says `isAppendOnly` in `dataset.json`, so a reader knows a closed part is final and a writer knows it may only add. Only the file store knows the form: readers ask the dataset provider, and the writer gets an append on the manage provider.
 
@@ -89,17 +90,17 @@ A definition's **schema is always its fields and it names nothing outside its da
 **A dataset is a folder of `dataset.json`, `definitions.json`, `records/<record-type>.json`, `assets/` and `assets.json`, and a record type's file name and address segment is its code in lowercase with dashes** (`RULE.SUPPORT.APPS.324` · MUST · skill:spn-apps/implement).
 
 ```text
-data/<code>/
+data/datasets/<code>/
   dataset.json        SPDataset
   definitions.json    SPDatasetRecordDefinition[]
   records/<record-type>.json            ARRAY: flat raw records sorted by id
-  records/<record-type>/<id>.json       FILES: a file for each record, for a large definition
+  records/<record-type>/<id>.json       PER_RECORD: a file for each record, for one two branches change at once
   records/<record-type>/<part>.jsonl    LOG: one record a line, append only, one file for each value of partitionBy
   assets/             the files
   assets.json         SPDatasetAsset[]: id, path, source, licence, isActive
 ```
 
-`CANDIDATE` gives `records/candidate.json`; `HIR_CANDIDATE` gives the address segment `hir-candidate`, so a link reads `dataset:spn-hrg-hiring/hir-candidate/hannah-weiss`. Codes stay as they are in JSON, registries and commands. A command writes the folder, the check refuses anything outside it, and a hand edit ends with the check.
+`CANDIDATE` gives `records/candidate.json`; `HIR_CANDIDATE` gives the address segment `hir-candidate`, so a link reads `dataset:spn-hrg-hiring/hir-candidate/hannah-weiss`. Codes stay as they are in JSON, registries and commands. A command writes the folder, and the check refuses anything outside it and any hand edit of a record file.
 
 A record on disk is a plain object, member to raw value ([`values.md`](values.md) has each field type's raw form). **Every record carries its `id` and `isActive`**, true or false: a file that leaves `isActive` out is refused, and the same holds for each definition, each field entry and each asset. The check refuses a missing required member, a value of the wrong raw form, an option code not among its options, a linked id its record type does not hold, an asset id not in `assets.json` or a file that does not exist, and a member the definition does not know.
 
@@ -144,22 +145,28 @@ An organization's custom types live in Platform's REC, its own service in its ow
 
 ## The agent's commands
 
-The agent works on datasets through `spnutils data`, which runs on the dataset seam the sites read, so a command never writes what a site cannot read. `repo` never holds content (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build): without `--in` it finds the dataset as a reader does, from the workspace's env lines, and `git` is this checkout's `data/`. A storage write uses the level's writer role, a service write the dataset service's API, and a hand edit of a record's JSON is refused in every place (`RULE.SUPPORT.APPS.360` · MUST · skill:spn-devex/build).
+The agent works on datasets through `spnutils data`, which runs on the dataset seam the sites read, so a command never writes what a site cannot read. `repo` never holds content (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build): without `--in` it finds the dataset as a reader does, from the workspace's env lines, and `git` is this checkout's `data/`. A storage write uses the level's writer role, a service write the dataset service's private API, and a hand edit of a record's JSON is refused in every place (`RULE.SUPPORT.APPS.360` · MUST · skill:spn-devex/build).
+
+**spnutils carries the dataset service's client, `@saasplane/client-datasets-api-ts`, as a lockstep dependency; nothing is fetched at run time.** `--in service` derives the service from the estate: the code names its level, the command reads that level's `DSETS` row, and calls `datasets.lc-{domain}` locally or, with `--cloud`, `datasets.internal.{domain}` over the VPN; `--workload np|prod` picks the shared store and `--env <code>` an environment's; `--endpoint` or `SPN_DATASETS_ENDPOINT` overrides it. The CLI derives; an app or a site names the live dataset it reads in its own `envs/<env>.env`. While the service is in development the private API and its console, `DSETW`, have no sign-in: the private network is the gate, and sign-in is added before any cloud deploy.
 
 | Command | Does |
 | --- | --- |
-| `data dataset list`, `show <dataset>` | lists the datasets, or shows one dataset's details |
+| `data dataset list`, `show <dataset>`, `where <dataset>` | lists the datasets, shows one dataset's details, or says which place holds it |
 | `data dataset add <code> [--known <dataset>]`, `update`, `activate`, `deactivate <dataset>` | writes a dataset; `--known` makes the record types of a known dataset's folder of States; `update` changes its name, description, reference date or `privateOnly` |
+| `data dataset export <dataset>`, `import <dataset> --into git\|storage\|service`, `remove <dataset> --from git\|storage\|service` | moves a dataset between places: export, import, the readers' env lines, then remove |
+| `data dataset expose <dataset> PUBLIC\|PRIVATE`, `grant <dataset> <principal> WRITE` | publishes a dataset's reads, or lets another writer in |
+| `data dataset snapshot`, `restore <dataset>` | keeps a copy of a dataset and puts it back |
 | `data definition add <dataset> <definition> [--from-state <State>]` | adds a definition; with a State, its fields are written once from it |
 | `data definition update`, `activate`, `deactivate` | a definition's name, description and line view |
 | `data field add <dataset> <definition> <field> [--group <name>]`, `update`, `activate`, `deactivate` | a definition's fields, never a field's type |
-| `data record search <dataset> <definition> [--all]`, `get <dataset> <definition> <id>`, `add`, `update`, `activate`, `deactivate` | records, typed by their definition and written in the fixed form; a command writes real values and needs the id, and a relative date is written by editing the file, then `data dataset check` |
+| `data record search <dataset> <definition> [--all]`, `get <dataset> <definition> <id>`, `add`, `update`, `activate`, `deactivate` | records, typed by their definition and written in the fixed form; a command writes real values and needs the id, and a relative date is written by `data record update` in the `ref` form, which keeps it as written and writes the stamps |
 | `data record append <dataset> <record-type> --file <json\|jsonl>` | adds records to a LOG record type, a part file for each value of its `partitionBy`; an id already held is refused and nothing is written on a refusal |
 | `data asset list <dataset>`, `add <dataset> [--id <id>]`, `update <dataset> <id>`, `activate`, `deactivate` | assets and their sources; an asset's id never changes |
+| `data record apply <dataset> --file <json> [--dry-run]` | writes a batch of adds, updates and activations as one change, or shows what it would write |
 | `data dataset check [<dataset>]` | everything the seam refuses, hand edits too, writing each file back in its fixed form |
 | `data site list`, `add <code> --type <site type>`, `page add <site> --kind <page type>`, `check [site]` | a site is a dataset of the site contract; the record and asset commands work on a site as on any dataset |
 
-A definition or a field changes by command, because definitions, codes and links must stay consistent. Records change either way: a command for a few, a hand edit or a script for many. A dataset with a single writer, such as the workstreams dataset or the Insights readings, takes its writer's command only. A figure a dataset draws is an asset of that dataset, listed in `assets.json` and named by its asset id. **Finish every hand edit and every script with `data dataset check`.** The workstreams dataset and the Insights readings take only their commands, and the check refuses a hand edit of them (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build).
+A definition, a field and a record all change by command, because definitions, codes, links and stamps must stay consistent: a few records by `add` or `update`, many by `append` or `apply --file`. The check tells a command's write from a hand edit, so a record a command has just written is no finding and a file changed by hand is refused. A dataset with a single writer, such as the workstreams dataset or the Insights readings, takes its writer's command only (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build). A figure a dataset draws is an asset of that dataset, listed in `assets.json` and named by its asset id.
 
 ## Boundary
 

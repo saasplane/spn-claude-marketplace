@@ -63,7 +63,17 @@ spnutils infra app down <package> [--clean]
 | `environment` | **no local form exists** — the machine is one environment, and targeting it locally is refused by name | network → resources → compute, in order |
 | `app` | the app's derived converge — schemas, certificates, the ingress vhost; no `/etc/hosts` line, because the local resolver answers every local domain | — deploys ride the pipeline |
 
-**Every level is realized locally.** A shipped app (a row with `source`) runs as its pinned image in Docker on its level's ports, its schema created on the local Postgres and its `lc-` hosts registered, so the partner tries it before anything reaches the cloud.
+**Every level is realized locally.** A shipped app (a row with `source`) runs as its pinned image in Docker on its level's ports, resolved from the local registry first, its schema created on the local Postgres and its `lc-` hosts registered, so the partner tries it before anything reaches the cloud.
+
+**Which port a level's app takes locally:**
+
+| Level | Range | Parts |
+| --- | --- | --- |
+| organization apps and modules | the organization's, `9500`–`9999` | the platform part map: services from `9600` (health plus 50, remote plus 100), web apps from `9800`, modules from `9900` |
+| shared apps and modules | the platform's own five hundred | the same parts, each port declared on its `apps.shared` or `modules.shared` row |
+| a shared or an organization database | none | a database of its own on the local Postgres, with no new port and no new container |
+
+`infra artifacts deploy` runs the pipeline's steps locally at every level, and each artifact site then answers at its own `{subdomain}.lc-{domain}` host from the level's local static pair (`refs/support/infra/providers/local/06-organization.md`).
 
 `--reset-certs` belongs to the local `organization up` and is for one situation: the machine CA was lost. `trust-ca` trusts that CA in the system keychain on its own — what `up` already does as part of its bootstrap.
 
