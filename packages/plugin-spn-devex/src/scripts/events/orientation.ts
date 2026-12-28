@@ -850,7 +850,7 @@ export function migrationLines(root: string): string[] {
 }
 
 /**
- * Each go of the open workstreams that has a part not landed, read from the lead arc's `go.json`: its parts
+ * Each go of the open ARC-SHAPED workstreams that has a part not landed (a workstream of records keeps its orders as records: `workstream go plan <workstream>` prints their release plan and `workstream order report write <order-id> <report.md>` folds a report; this reads no record), read from the lead arc's `go.json`: its parts
  * running, held, waiting (with what they wait on) and ready to launch, the running parts whose report sits beside the brief waiting to be folded,
  * and the next step. `only` keeps the workstreams of one window; a plan that cannot be read is left out. `started` keeps
  * the goes one window started or was handed (`<workstream>/<lead>`, or `<workstream>/*`): ANOTHER WINDOW'S GO ON THE SAME

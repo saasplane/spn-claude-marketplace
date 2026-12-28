@@ -116,6 +116,7 @@ import { cacheState, goStandings, welcome } from "./orientation.ts";
 import { begin, span, end, settle, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { recordUsage, windowSize } from "../lib/usage.ts";
 import { outsideStageNote } from "../lib/person.ts";
+import { all as allRecords } from "../lib/workstream-records.ts";
 import { alreadyTold, deskReviewOf, runningNow, takeTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
 import { type PresenceState, readPresence } from "../lib/presence.ts";
 import { runbookFor, runbookLine, unmetMoments } from "../lib/runbooks.ts";
@@ -1829,6 +1830,16 @@ export function checkProposalRecorded(reply: string, root: string, mine: Set<str
   const named = [...new Set(withoutFences(reply).match(/\b[QSqs]\d+\b/g) ?? [])].map((one) => one.toLowerCase());
   const folders = scoped(openWorkstreamFolders(root), mine);
   const held = new Set<string>();
+  // A workstream of records holds its cards as QUESTION decisions, and their `Q<n>` is the count in order, shown by `decision add` and never written.
+  const dataset = recordsOf(root);
+  if (dataset !== null) {
+    const decisions = allRecords<{ workstreamId: string; kind: string }>(dataset, "decision");
+    for (const ws of folders) {
+      // The folder is padded (`051-x`) and the record's id is not (`51-x`).
+      const name = basename(ws).replace(/^0+(?=\d)/, "");
+      for (let n = 1; n <= decisions.filter((one) => one.workstreamId === name && one.kind === "QUESTION").length; n++) held.add(`q${n}`);
+    }
+  }
   for (const ws of folders) {
     for (const record of readQuestions(ws)) held.add(record.id);
     // A workstream argued before the records held its cards as anchors on the approach page.
@@ -1836,7 +1847,7 @@ export function checkProposalRecorded(reply: string, root: string, mine: Set<str
     if (page) { try { for (const found of readFileSync(page, "utf8").matchAll(/\bid="([qs]\d+)"/g)) held.add(found[1]); } catch { /* an unreadable page holds none */ } }
     for (const line of readJsonl(suggestionsFileOf(ws))) { const id = (line as { id?: unknown } | undefined)?.id; if (typeof id === "string") held.add(id); }
   }
-  const fix = "Record the proposal first: `spn-devex workstream question raise <workstream>/N<nnn> --file card.json` for a card, or `spn-devex workstream suggestion add <workstream>/N<nnn> \"<title>\"` for a suggestion, and name its number in this reply (RULE.DEVEX.WORKSPACE.493). A proposal puts each card in full under an **Open questions** heading at its end instead (RULE.DEVEX.WORKSPACE.711).";
+  const fix = "Record the proposal first: `spn-devex workstream decision add <workstream> --kind QUESTION --words \"<the question>\"` for a card, or `--kind SUGGESTION` for a suggestion (an old arc-shaped workstream: `question raise <workstream>/N<nnn> --file card.json` or `suggestion add <workstream>/N<nnn> \"<title>\"`), and name its number in this reply (RULE.DEVEX.WORKSPACE.493). A proposal puts each card in full under an **Open questions** heading at its end instead (RULE.DEVEX.WORKSPACE.711).";
   if (!named.length)
     return [{ check: "proposal-record", message: `This reply sets out lettered options and names no Q<n> or S<n> that records them. ${fix}` }];
   const missing = named.filter((one) => !held.has(one));

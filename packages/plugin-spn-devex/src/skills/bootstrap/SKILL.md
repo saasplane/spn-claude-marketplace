@@ -93,15 +93,15 @@ spnutils workspace init <code> --name "<Name>" [--github <org>]
 Write these in order, before the founder is asked anything more (`RULE.DEVEX.FUNCTION.108` · MUST · skill:spn-devex/bootstrap):
 
 1. **The page.** Copy `refs/devex/workspace/docs/templates/workstream/approach-template.html` to `approach.html`. Its masthead reads `{NNN} - Organization`; its Why quotes the product sentence; its What has one entry per arc.
-2. **The role arcs**, `spn-devex workstream arc edit {NNN}/ideate` and `spn-devex workstream arc edit {NNN}/follow-ups`.
-3. **The sections**, with what the chat questions told as Known:
+2. **The sections**, with what the chat questions told as Known:
 
    ```sh
    spn-devex workstream layout write {NNN} --part organization --known "1.1=<who it is for, in their words>" --known "1.2=<the product sentence>"
    ```
 
-   Every other section is written `PENDING` with its Needed and its Waits on. The command prints one `arc edit` line for each arc of the part.
-4. **The arcs**, by the lines it printed, each with `{NNN}` in place of `<workstream>`. Each `--note` says the layout opened it, which is the ideate arc's proposal (`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap). None of them is empty, because every section names what it waits on.
+   Every other section is written `PENDING` with its Needed and its Waits on. The layout is kept beside the workstream's record, and the command prints one `spn-devex workstream page add {NNN} --title … --summary …` line for each part of the layout.
+3. **The pages**, by the lines it printed, each run as printed. Each part of a page is added after by `workstream part add <page-id> --kind <kind> --title <text>`. A partner's older arc-shaped workstream, which `open` still reads, prints `arc edit` lines instead, and those are run the old way.
+4. **The decisions**, one `spn-devex workstream decision add {NNN} --kind DIRECTION --words <text> --part <part-id>` for each part, saying the layout opened it, which is the ideate proposal (`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap). None of them is empty, because every section names what it waits on.
 5. **The previews.** The ideate preview holds the Ground table and the flow round by round, each section with Known, Needed and Waits on; each arc's preview holds its tree of where it lands, each leaf `— not yet decided`. Copy `arc-template.html` for each and take out every slot they do not fill.
 6. **The Plan rows**: `spn-devex docs cycles write {NNN}`. No stamp is kept on a Plan row, and `spn-devex workstream state check {NNN}` then reads no finding.
 
@@ -256,7 +256,7 @@ The organization's workstream, 001, ends on its read-back, which covers the firs
 
 **The names are derived and read back, never typed.** `{spc}` is permanent — three lowercase letters, never renamed — and the repository name inherits that permanence. Showing it is how a wrong `{spc}` gets caught while it still costs nothing.
 
-**The go is refused while a section is Pending or out of date** (`RULE.DEVEX.WORKSPACE.542` · MUST · skill:spn-devex/execute). Run `spn-devex workstream layout check {NNN}`; it names each section still `PENDING`, and each citing a decision newer than itself, and `workstream go write` refuses the same way. Once it passes and the founder says yes, record the go on each arc with `spn-devex workstream arc edit {NNN}/<arc> --status DECIDED --note "<their words>"`, then follow the `execute` skill: the change sheets are written arc by arc and the plan derives the running order itself, estate packages and pins first.
+**The go is refused while a section is Pending or out of date** (`RULE.DEVEX.WORKSPACE.542` · MUST · skill:spn-devex/execute). Run `spn-devex workstream layout check {NNN}`; it names each section still `PENDING`, and each citing a decision newer than itself, and `workstream go write` refuses the same way. Once it passes and the founder says yes, record the go on each decision with `spn-devex workstream decision decide <decision-id> --decided "<their words>"`, open the change with `workstream change open {NNN} --decision <id>`, then follow the `execute` skill: the orders are written from the changes and the plan derives the running order itself, estate packages and pins first.
 
 ## The first build's acts, and their order is forced rather than chosen
 

@@ -2350,6 +2350,17 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
     check("[MKT.HOOKS.427] green: a number that holds a record passes", check1(`Q1 records this.\n\n${table}`).length === 0, JSON.stringify(check1(`Q1 records this.\n\n${table}`)));
     cli(root, ["workstream", "suggestion", "add", "031/N001", "a better way"]);
     check("[MKT.HOOKS.427] green: and so does a suggestion's number", check1(`S1 records this.\n\n${list}`).length === 0);
+    // A workstream of records holds its cards as QUESTION decisions, and its `Q<n>` is their count.
+    {
+      const rec = workspace("proposal-record-records", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
+      mkdirSync(join(rec, ".spndevex", "workstreams", "open", "051-x"), { recursive: true });
+      const dir = join(rec, "devex", "data", "datasets", "saasplane-workstreams", "records");
+      mkdirSync(join(dir, "workstreams-decision"), { recursive: true });
+      const asked = (reply) => stopModule.checkProposalRecorded(reply, rec, new Set(["051-x"]));
+      check("[MKT.HOOKS.427] red: a record workstream with no question decision holds no Q1", asked(`Q1 records this.\n\n${table}`).length === 1);
+      writeFileSync(join(dir, "workstreams-decision", "D20261228-ana-1.json"), JSON.stringify({ id: "D20261228-ana-1", workstreamId: "51-x", kind: "QUESTION", status: "PROPOSED" }));
+      check("[MKT.HOOKS.427] green: a question decision of the record workstream holds its Q1, and the fix names `decision add`", asked(`Q1 records this.\n\n${table}`).length === 0 && asked(table)[0].message.includes("decision add"), JSON.stringify(asked(table)));
+    }
     check("[MKT.HOOKS.427] green: a reply with no lettered options owes no number", check1("The page is written and the checks are green. See A. Smith's note.").length === 0);
     check("[MKT.HOOKS.427] green: a fenced list is a quotation and sets out nothing", check1("The block:\n\n```\nA. one\nB. two\n```").length === 0);
     check("[MKT.HOOKS.427] the check is about the reply", payloadLib.REPLY_CHECKS.has("proposal-record"));
